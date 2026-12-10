@@ -1,0 +1,123 @@
+{
+  "id": "content.character-traits.merchant_reincarnation_aptitudes_1",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Haggling",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "character-traits"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/character-traits/merchant_reincarnation_aptitudes_1.json",
+    "legacyIds": [
+      "character-traits:merchant_reincarnation_aptitudes_1"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "aptitude",
+      "name": "Haggling",
+      "customFields": {
+        "legacyPayload": {
+          "name": "Haggling",
+          "sourceField": "aptitudes"
+        },
+        "sourceCollection": "character-traits",
+        "sourceField": "aptitudes"
+      },
+      "mechanicalProfile": {
+        "domain": "aptitude",
+        "operationalLifecycle": [
+          "validate-content-contract",
+          "resolve-context",
+          "expose-content-to-caller",
+          "record-use"
+        ],
+        "candidateEffectFamilies": [],
+        "completionStatus": "definition_ready_handler_required",
+        "assumptionsRequireReview": true
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "merchant_reincarnation_aptitudes_1",
+      "kind": "definition",
+      "payload": {
+        "name": "Haggling",
+        "sourceField": "aptitudes"
+      },
+      "provenance": {
+        "legacyId": "merchant_reincarnation",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/merchant_reincarnation.json",
+        "sourcePath": "pool.aptitudes[0]",
+        "sourceHash": "70cdabf0f9d6ec33317e371c42d0ee3c2de8e0c04c338987135d111758c10dad"
+      }
+    },
+    "sourceHash": "0e321967bbdeaee4020b18cf5b4fa317e0d8e836305d310bb76ea88a1f93dc2a",
+    "sourcePayloadHash": "36a1fbd93ee9fe5d0ea788ba1195f98bb5857a9eec09f487788d68b2e2210cf2",
+    "legacyAliases": [
+      "merchant_reincarnation_aptitudes_1"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "character-traits",
+      "sourceFile": "merchant_reincarnation_aptitudes_1.json",
+      "sourceFields": [
+        "name",
+        "sourceField"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "aptitude",
+      "subtype": "aptitude",
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-content-contract",
+        "resolve-context",
+        "expose-content-to-caller",
+        "record-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "36a1fbd93ee9fe5d0ea788ba1195f98bb5857a9eec09f487788d68b2e2210cf2"
+  }
+}

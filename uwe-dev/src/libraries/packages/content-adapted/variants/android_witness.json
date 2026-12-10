@@ -1,0 +1,365 @@
+{
+  "id": "content.variants.android_witness",
+  "type": "variant",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Android Witness",
+  "description": "You saw the crime — but can a machine testify?",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/variants/android_witness.json",
+    "legacyIds": [
+      "variants:android_witness"
+    ],
+    "legacyCategory": "variant-package-contribution",
+    "transformation": "h5.5b-variant-multi-registry-adapter-v1",
+    "notes": [
+      "Legacy mainId was resolved by exact match to one foundation legacyPresetId.",
+      "Legacy append/replace modes were translated to explicit merge policies where present; unspecified merge behavior defaults to conflict.",
+      "Skin data is retained as presentation; original record remains in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [
+    {
+      "id": "content.foundations.scifi",
+      "optional": false,
+      "reason": "Resolved legacy mainId parent foundation."
+    }
+  ],
+  "compatibility": {
+    "foundations": [
+      "content.foundations.scifi"
+    ],
+    "notes": [
+      "Resolved from legacy mainId 'scifi'."
+    ]
+  },
+  "contributions": {
+    "parentFoundations": [
+      "content.foundations.scifi"
+    ],
+    "mergePolicy": {
+      "content/lore/tropes": "add",
+      "content/canon": "add",
+      "content/worldRules": "add",
+      "content/traits/optionsA": "add",
+      "content/traits/optionsB": "add",
+      "content/origins": "add",
+      "content/characterPools": "extend"
+    },
+    "content": {
+      "lore": {
+        "premise": "You are an android who witnessed a crime your owners want covered up. Your memory holds the truth, and someone wants it erased.",
+        "tone": "Android rights, memory evidence, corporate cover-up.",
+        "tropes": {
+          "mode": "append",
+          "items": [
+            "Android witness",
+            "Memory core",
+            "Wiping attempt"
+          ]
+        }
+      },
+      "canon": {
+        "mode": "append",
+        "items": [
+          "Androids are property in most jurisdictions — their testimony is inadmissible.",
+          "Your memory core stores everything you have seen.",
+          "Memory wiping is a common solution to inconvenient witnesses."
+        ]
+      },
+      "worldRules": {
+        "mode": "append",
+        "items": [
+          "Androids cannot own property or testify in court.",
+          "Memory tampering is illegal but common among the wealthy."
+        ]
+      },
+      "traits": {
+        "labelA": "Android Model",
+        "labelB": "Witness State",
+        "optionsA": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "domestic",
+              "name": "Domestic Android",
+              "mult": 1.1,
+              "weight": 10
+            },
+            {
+              "id": "combat",
+              "name": "Combat Android",
+              "mult": 1.25,
+              "weight": 6
+            }
+          ]
+        },
+        "optionsB": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "memory_lock",
+              "name": "Memory Lock",
+              "mult": 1.15,
+              "weight": 9
+            },
+            {
+              "id": "wipe_survivor",
+              "name": "Wipe Survivor",
+              "mult": 1.2,
+              "weight": 7
+            }
+          ]
+        }
+      },
+      "origins": {
+        "mode": "append",
+        "items": [
+          {
+            "name": "Household Android",
+            "stage": 0,
+            "resources": {}
+          },
+          {
+            "name": "Decommissioned Unit",
+            "stage": 1,
+            "resources": {}
+          }
+        ]
+      },
+      "characterPools": {
+        "bodies": [
+          "Synthetic Frame",
+          "Android Build"
+        ],
+        "aptitudes": [
+          "Memory Retention",
+          "Owner Protocol"
+        ],
+        "techniques": [
+          "Data Recall",
+          "System Override"
+        ],
+        "professions": [
+          "Android Witness",
+          "Decommissioned Unit"
+        ],
+        "regions": [
+          "Corporate Sector",
+          "Scrap Heap"
+        ],
+        "places": [
+          "Memory Core",
+          "Wiping Bay"
+        ]
+      },
+      "scenarioContext": {
+        "tagline": "You saw the crime — but can a machine testify?",
+        "worldName": "Outer Rim Frontier — Android Witness"
+      }
+    }
+  },
+  "presentation": {
+    "skin": {
+      "badge": "🤖",
+      "titles": {
+        "start": "Android Witness"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "android_witness",
+      "kind": "variant-package-contribution",
+      "payload": {
+        "id": "android_witness",
+        "name": "Android Witness",
+        "tagline": "You saw the crime — but can a machine testify?",
+        "worldName": "Outer Rim Frontier — Android Witness",
+        "lore": {
+          "premise": "You are an android who witnessed a crime your owners want covered up. Your memory holds the truth, and someone wants it erased.",
+          "canon": {
+            "mode": "append",
+            "items": [
+              "Androids are property in most jurisdictions — their testimony is inadmissible.",
+              "Your memory core stores everything you have seen.",
+              "Memory wiping is a common solution to inconvenient witnesses."
+            ]
+          },
+          "rules": {
+            "mode": "append",
+            "items": [
+              "Androids cannot own property or testify in court.",
+              "Memory tampering is illegal but common among the wealthy."
+            ]
+          },
+          "tone": "Android rights, memory evidence, corporate cover-up.",
+          "tropes": {
+            "mode": "append",
+            "items": [
+              "Android witness",
+              "Memory core",
+              "Wiping attempt"
+            ]
+          }
+        },
+        "traits": {
+          "labelA": "Android Model",
+          "labelB": "Witness State",
+          "optionsA": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "domestic",
+                "name": "Domestic Android",
+                "mult": 1.1,
+                "weight": 10
+              },
+              {
+                "id": "combat",
+                "name": "Combat Android",
+                "mult": 1.25,
+                "weight": 6
+              }
+            ]
+          },
+          "optionsB": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "memory_lock",
+                "name": "Memory Lock",
+                "mult": 1.15,
+                "weight": 9
+              },
+              {
+                "id": "wipe_survivor",
+                "name": "Wipe Survivor",
+                "mult": 1.2,
+                "weight": 7
+              }
+            ]
+          }
+        },
+        "origins": {
+          "mode": "append",
+          "items": [
+            {
+              "name": "Household Android",
+              "stage": 0,
+              "resources": {}
+            },
+            {
+              "name": "Decommissioned Unit",
+              "stage": 1,
+              "resources": {}
+            }
+          ]
+        },
+        "pool": {
+          "bodies": [
+            "Synthetic Frame",
+            "Android Build"
+          ],
+          "aptitudes": [
+            "Memory Retention",
+            "Owner Protocol"
+          ],
+          "techniques": [
+            "Data Recall",
+            "System Override"
+          ],
+          "professions": [
+            "Android Witness",
+            "Decommissioned Unit"
+          ],
+          "regions": [
+            "Corporate Sector",
+            "Scrap Heap"
+          ],
+          "places": [
+            "Memory Core",
+            "Wiping Bay"
+          ]
+        },
+        "skin": {
+          "badge": "🤖",
+          "titles": {
+            "start": "Android Witness"
+          }
+        },
+        "mainId": "scifi"
+      },
+      "provenance": {
+        "legacyId": "android_witness",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/android_witness.json",
+        "sourcePath": "",
+        "sourceHash": "2a36eb5a48655200a8d1cc1a7148c01fb6843978886d4d7e26cf6a0da6ac7c2c"
+      }
+    },
+    "sourceHash": "49d8d913b7422097f12a2d891dea89de324cb61163c03b417e7f86098c8707cd",
+    "sourcePayloadHash": "2a36eb5a48655200a8d1cc1a7148c01fb6843978886d4d7e26cf6a0da6ac7c2c",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "variants",
+      "legacyParent": "scifi",
+      "classification": "multi-registry-contribution",
+      "mappedKeys": [
+        "lore",
+        "canon",
+        "worldRules",
+        "traits",
+        "origins",
+        "characterPools",
+        "scenarioContext"
+      ],
+      "mergePolicyCoverage": [
+        "content/lore/tropes",
+        "content/canon",
+        "content/worldRules",
+        "content/traits/optionsA",
+        "content/traits/optionsB",
+        "content/origins",
+        "content/characterPools"
+      ]
+    },
+    "rawLegacyAliases": [
+      "android_witness"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "world-variant",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-parent-and-compatibility",
+        "compose-variant-contributions",
+        "resolve-merge-policy"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "75a8bea226a3cc9d0038ae8b0baa5452caea322ba0eebb8cf200f531da2ddf89"
+  }
+}

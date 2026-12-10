@@ -1,0 +1,108 @@
+{
+  "id": "content.narrative-conventions.academy_student_trope_3",
+  "type": "narrative-convention",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Dorm Rivalry",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "narrative-conventions"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/narrative-conventions/academy_student_trope_3.json",
+    "legacyIds": [
+      "narrative-conventions:academy_student_trope_3"
+    ],
+    "legacyCategory": "narrative-conventions",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Narrative convention is narration-only; no simulation or character mechanics are inferred.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "convention": {
+      "kind": "trope",
+      "value": "Dorm Rivalry",
+      "label": "Dorm Rivalry",
+      "application": "narrative-only",
+      "customFields": {
+        "type": "trope",
+        "value": "Dorm Rivalry"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "academy_student_trope_3",
+      "kind": "definition",
+      "payload": {
+        "type": "trope",
+        "value": "Dorm Rivalry"
+      },
+      "provenance": {
+        "legacyId": "academy_student",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/academy_student.json",
+        "sourcePath": "lore.tropes.items[2]",
+        "sourceHash": "08379254498148316f2e2cf7d3da391526f7928abebde5c116ea77e97ede7da9"
+      }
+    },
+    "sourceHash": "251ecfc5848babe993ae6ac700f278abad232a3e673d1c5747f2aff249af11f0",
+    "sourcePayloadHash": "ca9bf2d38197edf808e836fb7dfba45c0ce0f64b58ab33d1f4273f735297d477",
+    "legacyAliases": [
+      "academy_student"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "narrative-conventions",
+      "sourceFile": "academy_student_trope_3.json",
+      "sourceFields": [
+        "type",
+        "value"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "ca9bf2d38197edf808e836fb7dfba45c0ce0f64b58ab33d1f4273f735297d477"
+  }
+}

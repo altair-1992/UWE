@@ -1,0 +1,108 @@
+{
+  "id": "content.narrative-conventions.divine_chosen_trope_4",
+  "type": "narrative-convention",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Heresy Trial",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "narrative-conventions"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/narrative-conventions/divine_chosen_trope_4.json",
+    "legacyIds": [
+      "narrative-conventions:divine_chosen_trope_4"
+    ],
+    "legacyCategory": "narrative-conventions",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Narrative convention is narration-only; no simulation or character mechanics are inferred.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "convention": {
+      "kind": "trope",
+      "value": "Heresy Trial",
+      "label": "Heresy Trial",
+      "application": "narrative-only",
+      "customFields": {
+        "type": "trope",
+        "value": "Heresy Trial"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "divine_chosen_trope_4",
+      "kind": "definition",
+      "payload": {
+        "type": "trope",
+        "value": "Heresy Trial"
+      },
+      "provenance": {
+        "legacyId": "divine_chosen",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/divine_chosen.json",
+        "sourcePath": "lore.tropes.items[3]",
+        "sourceHash": "3717bf2740f6b30d10179bd14427aadfe5025f90ff7639f64d06aa82ead44b72"
+      }
+    },
+    "sourceHash": "569a0d05bef3471cb19ad16e30c53b2f5962064a8b80efad99dbbd60e2f20e2f",
+    "sourcePayloadHash": "b08012964288bbb7e2d2764b1e6e63470f648f022c88df636be003dc644d7c16",
+    "legacyAliases": [
+      "divine_chosen"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "narrative-conventions",
+      "sourceFile": "divine_chosen_trope_4.json",
+      "sourceFields": [
+        "type",
+        "value"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "b08012964288bbb7e2d2764b1e6e63470f648f022c88df636be003dc644d7c16"
+  }
+}

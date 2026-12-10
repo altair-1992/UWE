@@ -1,0 +1,132 @@
+{
+  "id": "source_legacy_variant_apex_entity",
+  "kind": "source-record-preservation",
+  "payload": {
+    "id": "apex_entity",
+    "name": "Apex Entity",
+    "tagline": "Something beyond S-rank watches from beyond the Gate.",
+    "worldName": "Gate Frontier — Apex Entity",
+    "lore": {
+      "premise": "An Apex Entity — a being beyond S-rank — has taken interest in you. Gates react to your presence, and hunters either revere or fear you.",
+      "canon": {
+        "mode": "append",
+        "items": [
+          "Apex Entities are the source of Gate energy and dungeon cores.",
+          "Awakened touched by an Apex gain power beyond normal ranks.",
+          "The Association monitors all Apex contact closely."
+        ]
+      },
+      "rules": {
+        "mode": "append",
+        "items": [
+          "Apex power draws monster attention and Association scrutiny.",
+          "Using Apex abilities risks attracting Entity hunters."
+        ]
+      },
+      "tone": "Cosmic horror, beyond-rank power, Association surveillance.",
+      "tropes": {
+        "mode": "replace",
+        "items": [
+          "Apex Entity",
+          "Beyond S-rank power",
+          "Association watchlist",
+          "Entity mark"
+        ]
+      }
+    },
+    "traits": {
+      "labelA": "Apex Touch",
+      "labelB": "Entity Pact",
+      "optionsA": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "marked",
+            "name": "Apex-Marked",
+            "mult": 1.35,
+            "weight": 4
+          },
+          {
+            "id": "whispered",
+            "name": "Entity-Whispered",
+            "mult": 1.25,
+            "weight": 6
+          }
+        ]
+      },
+      "optionsB": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "pact_bound",
+            "name": "Pact-Bound",
+            "mult": 1.3,
+            "weight": 5
+          },
+          {
+            "id": "entity_touched",
+            "name": "Entity-Touched",
+            "mult": 1.2,
+            "weight": 8
+          }
+        ]
+      }
+    },
+    "origins": {
+      "mode": "append",
+      "items": [
+        {
+          "name": "Gate Contact Survivor",
+          "stage": 0,
+          "resources": {}
+        },
+        {
+          "name": "Awakened Anomaly",
+          "stage": 1,
+          "resources": {}
+        }
+      ]
+    },
+    "pool": {
+      "bodies": [
+        "Apex-Touched Frame",
+        "Anomaly Build"
+      ],
+      "aptitudes": [
+        "Apex Channeling",
+        "Entity Resistance"
+      ],
+      "techniques": [
+        "Apex Strike",
+        "Entity Step"
+      ],
+      "professions": [
+        "Apex Hunter",
+        "Anomaly Asset"
+      ],
+      "regions": [
+        "Apex Gate Zone",
+        "Association Holding"
+      ],
+      "places": [
+        "Entity Altar",
+        "Containment Vault"
+      ]
+    },
+    "skin": {
+      "badge": "👁️",
+      "titles": {
+        "start": "Apex-Touched"
+      }
+    },
+    "mainId": "system_gates"
+  },
+  "provenance": {
+    "legacyId": "apex_entity",
+    "legacyCategory": "legacy-variant",
+    "sourceFile": "data/preset-variants.js",
+    "snapshotFile": "variants/apex_entity.json",
+    "sourcePath": "",
+    "sourceHash": "e8b2175f03001ec3f1de9009c1d0ba3f45cc92990b76ee5d44becef5b152d2bf"
+  }
+}

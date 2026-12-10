@@ -1,0 +1,123 @@
+{
+  "id": "content.character-traits.midnight_detective_aptitudes_1",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Supernatural Investigation",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "character-traits"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/character-traits/midnight_detective_aptitudes_1.json",
+    "legacyIds": [
+      "character-traits:midnight_detective_aptitudes_1"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "aptitude",
+      "name": "Supernatural Investigation",
+      "customFields": {
+        "legacyPayload": {
+          "name": "Supernatural Investigation",
+          "sourceField": "aptitudes"
+        },
+        "sourceCollection": "character-traits",
+        "sourceField": "aptitudes"
+      },
+      "mechanicalProfile": {
+        "domain": "aptitude",
+        "operationalLifecycle": [
+          "validate-content-contract",
+          "resolve-context",
+          "expose-content-to-caller",
+          "record-use"
+        ],
+        "candidateEffectFamilies": [],
+        "completionStatus": "definition_ready_handler_required",
+        "assumptionsRequireReview": true
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "midnight_detective_aptitudes_1",
+      "kind": "definition",
+      "payload": {
+        "name": "Supernatural Investigation",
+        "sourceField": "aptitudes"
+      },
+      "provenance": {
+        "legacyId": "midnight_detective",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/midnight_detective.json",
+        "sourcePath": "pool.aptitudes[0]",
+        "sourceHash": "baa83243186203f98d949bcd4de9f4f2a2ffe02762fb72b5c43f4cc6c172e006"
+      }
+    },
+    "sourceHash": "4541488c1f70a49e98e0b9fddf5fa3a02a555e6eb1843ffe0fd37e40174cb659",
+    "sourcePayloadHash": "683afdc20847079270c94a26ed2cfab146e49509bdce4a02d1a353aa7501ccd7",
+    "legacyAliases": [
+      "midnight_detective_aptitudes_1"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "character-traits",
+      "sourceFile": "midnight_detective_aptitudes_1.json",
+      "sourceFields": [
+        "name",
+        "sourceField"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "aptitude",
+      "subtype": "aptitude",
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-content-contract",
+        "resolve-context",
+        "expose-content-to-caller",
+        "record-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "683afdc20847079270c94a26ed2cfab146e49509bdce4a02d1a353aa7501ccd7"
+  }
+}

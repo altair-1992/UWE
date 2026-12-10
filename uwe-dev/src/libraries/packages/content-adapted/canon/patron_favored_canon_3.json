@@ -1,0 +1,103 @@
+{
+  "id": "content.canon.patron_favored_canon_3",
+  "type": "canon-entry",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "patron_favored_canon_3",
+  "description": "",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/canon/patron_favored_canon_3.json",
+    "legacyIds": [
+      "canon:patron_favored_canon_3"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5a-direct-text-semantic-adapter-v1",
+    "notes": [
+      "Original source record retained without field loss in extensions.migrationRecord.",
+      "Authority/domain/category defaults are explicitly marked as migration classifications, not asserted source facts."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Legacy compatibility was not inferred where no explicit structured references existed."
+    ]
+  },
+  "contributions": {
+    "entry": {
+      "key": "patron_favored_canon_3",
+      "statement": "Patron demands can conflict with Tower rules or team loyalty.",
+      "authority": "provisional",
+      "scope": "variant",
+      "source": {
+        "type": "legacy-migration",
+        "id": "patron_favored"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "patron_favored_canon_3",
+      "kind": "definition",
+      "payload": {
+        "text": "Patron demands can conflict with Tower rules or team loyalty.",
+        "scope": "variant"
+      },
+      "provenance": {
+        "legacyId": "patron_favored",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/patron_favored.json",
+        "sourcePath": "lore.canon.items[2]",
+        "sourceHash": "bdfb4eff76c81afc8c33b11423c1e98686583fee0afd0189562ccf181a16e5ff"
+      }
+    },
+    "sourceHash": "8576b8f5541f9608f90e5b10fd4c6b8a222919b423db7cee249d0b4456d66708",
+    "sourcePayloadHash": "daba0dd63feebed4a10aa645a4732a2ae809be49a3ceec953f17fd1c71bcdcbd",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "canon",
+      "contributionKey": "entry",
+      "classification": "direct-text-field"
+    },
+    "rawLegacyAliases": [
+      "patron_favored_canon_3"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "knowledge",
+      "subtype": null,
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "scope"
+        ],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-authority-and-scope",
+        "retrieve-context",
+        "apply-canon-or-lore-constraint",
+        "record-knowledge-reference"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "3fe873028e19030c4d066b9aeb970d562c97639f2a506d006629d45c893b2fb6"
+  }
+}

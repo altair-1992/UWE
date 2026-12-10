@@ -1,0 +1,132 @@
+{
+  "id": "power_of_friendship",
+  "kind": "variant-package-contribution",
+  "payload": {
+    "id": "power_of_friendship",
+    "name": "Power of Friendship",
+    "tagline": "Your friends are your strength — and your resolve never breaks.",
+    "worldName": "Rising Star Academy — Power of Friendship",
+    "lore": {
+      "premise": "You draw strength from your bonds with friends. When they are in danger, you rise beyond your limits. Alone you are good; together you are unstoppable.",
+      "canon": {
+        "mode": "append",
+        "items": [
+          "Friendship bonds grant power boosts in critical moments.",
+          "Resolving a friend's personal crisis strengthens the whole group.",
+          "Betrayal breaks bonds and weakens everyone."
+        ]
+      },
+      "rules": {
+        "mode": "append",
+        "items": [
+          "Power of friendship activates only when allies are in peril.",
+          "Broken friendships cannot be easily restored."
+        ]
+      },
+      "tone": "Bond-based power, nakama spirit, emotional breakthrough.",
+      "tropes": {
+        "mode": "replace",
+        "items": [
+          "Friendship power-up",
+          "Nakama bond",
+          "Emotional breakthrough",
+          "Group resolve"
+        ]
+      }
+    },
+    "traits": {
+      "labelA": "Bond Type",
+      "labelB": "Resolve Form",
+      "optionsA": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "childhood_friend",
+            "name": "Childhood Friend",
+            "mult": 1.2,
+            "weight": 8
+          },
+          {
+            "id": "rivals_friends",
+            "name": "Rivals Turned Friends",
+            "mult": 1.25,
+            "weight": 6
+          }
+        ]
+      },
+      "optionsB": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "unbreakable",
+            "name": "Unbreakable Resolve",
+            "mult": 1.15,
+            "weight": 10
+          },
+          {
+            "id": "shared_pain",
+            "name": "Shared Pain",
+            "mult": 1.2,
+            "weight": 7
+          }
+        ]
+      }
+    },
+    "origins": {
+      "mode": "append",
+      "items": [
+        {
+          "name": "Loner Finding Friends",
+          "stage": 0,
+          "resources": {}
+        },
+        {
+          "name": "Bonded Group Leader",
+          "stage": 1,
+          "resources": {}
+        }
+      ]
+    },
+    "pool": {
+      "bodies": [
+        "School Frame",
+        "Bonded Build"
+      ],
+      "aptitudes": [
+        "Team Coordination",
+        "Emotional Resolve"
+      ],
+      "techniques": [
+        "Friendship Strike",
+        "Group Guard"
+      ],
+      "professions": [
+        "Student",
+        "Friend Group Leader"
+      ],
+      "regions": [
+        "School",
+        "Hangout Spot"
+      ],
+      "places": [
+        "Rooftop",
+        "Group Hangout"
+      ]
+    },
+    "skin": {
+      "badge": "🤝",
+      "titles": {
+        "start": "Friend"
+      }
+    },
+    "mainId": "shounen"
+  },
+  "provenance": {
+    "legacyId": "power_of_friendship",
+    "legacyCategory": "legacy-variant",
+    "sourceFile": "data/preset-variants.js",
+    "snapshotFile": "variants/power_of_friendship.json",
+    "sourcePath": "",
+    "sourceHash": "05da03f71ce1759b88c5a33271370bad7612cb04113a59f7e714f3bba04cfb37"
+  }
+}

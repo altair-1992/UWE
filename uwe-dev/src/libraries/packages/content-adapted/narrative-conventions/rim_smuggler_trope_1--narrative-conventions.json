@@ -1,0 +1,108 @@
+{
+  "id": "content.narrative-conventions.rim_smuggler_trope_1",
+  "type": "narrative-convention",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Hidden cargo compartment",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "narrative-conventions"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/narrative-conventions/rim_smuggler_trope_1.json",
+    "legacyIds": [
+      "narrative-conventions:rim_smuggler_trope_1"
+    ],
+    "legacyCategory": "narrative-conventions",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Narrative convention is narration-only; no simulation or character mechanics are inferred.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "convention": {
+      "kind": "trope",
+      "value": "Hidden cargo compartment",
+      "label": "Hidden cargo compartment",
+      "application": "narrative-only",
+      "customFields": {
+        "type": "trope",
+        "value": "Hidden cargo compartment"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "rim_smuggler_trope_1",
+      "kind": "definition",
+      "payload": {
+        "type": "trope",
+        "value": "Hidden cargo compartment"
+      },
+      "provenance": {
+        "legacyId": "rim_smuggler",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/rim_smuggler.json",
+        "sourcePath": "lore.tropes.items[0]",
+        "sourceHash": "75a6c194fd09a7eceb55ef1ac56c36e48258f63df5f1685855f0c8327ce25a95"
+      }
+    },
+    "sourceHash": "039a756437c80b49cfaf4ecc7f86bcef0f72c055332b98f1094bff3f988a75a8",
+    "sourcePayloadHash": "d0b6fff9c69c29e392a7773dd80d5ecf918dd3068823f5cbaa38d12b729b3e40",
+    "legacyAliases": [
+      "rim_smuggler"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "narrative-conventions",
+      "sourceFile": "rim_smuggler_trope_1.json",
+      "sourceFields": [
+        "type",
+        "value"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "d0b6fff9c69c29e392a7773dd80d5ecf918dd3068823f5cbaa38d12b729b3e40"
+  }
+}

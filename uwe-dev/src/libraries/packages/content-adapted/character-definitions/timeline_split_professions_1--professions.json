@@ -1,0 +1,231 @@
+{
+  "id": "content.professions.timeline_split_professions_1",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Timeline Split",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "professions"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/professions/timeline_split_professions_1.json",
+    "legacyIds": [
+      "professions:timeline_split_professions_1"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "profession",
+      "name": "Timeline Split",
+      "customFields": {
+        "legacyPayload": {
+          "name": "Timeline Split",
+          "sourceField": "professions"
+        },
+        "sourceCollection": "professions",
+        "sourceField": "professions"
+      },
+      "mechanicalProfile": {
+        "domain": "profession",
+        "operationalLifecycle": [
+          "validate-career-entry",
+          "grant-starting-proficiencies",
+          "expose-career-capabilities",
+          "advance-career-state"
+        ],
+        "candidateEffectFamilies": [
+          "temporal"
+        ],
+        "completionStatus": "proposal_complete_semantics_pending",
+        "assumptionsRequireReview": true
+      },
+      "mechanicalCompletionRef": "extensions.mechanicalCompletion"
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "timeline_split_professions_1",
+      "kind": "definition",
+      "payload": {
+        "name": "Timeline Split",
+        "sourceField": "professions"
+      },
+      "provenance": {
+        "legacyId": "timeline_split",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/timeline_split.json",
+        "sourcePath": "pool.professions[0]",
+        "sourceHash": "7f21173fa6e933cfa28de6eec718c931ab791f70f606e77435ff4d6fd6a5277b"
+      }
+    },
+    "sourceHash": "932e4565c77e6816d44a3c635d3ba391817beb00d0e678250c3135a8e059cf14",
+    "sourcePayloadHash": "971800753073a48e08d6137de6d969a262c96cf08d12ff7ee660861568cc4a76",
+    "legacyAliases": [
+      "timeline_split_professions_1"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "professions",
+      "sourceFile": "timeline_split_professions_1.json",
+      "sourceFields": [
+        "name",
+        "sourceField"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "profession",
+      "subtype": "profession",
+      "method": "context_inferred",
+      "confidence": "medium",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [
+            "temporal"
+          ],
+          "candidateEffectFamilies": [
+            "temporal"
+          ],
+          "evidence": "name-description-and-preserved-payload-keyword-match"
+        }
+      },
+      "executionLifecycle": [
+        "validate-career-entry",
+        "grant-starting-proficiencies",
+        "expose-career-capabilities",
+        "advance-career-state"
+      ],
+      "executionReadiness": "mechanically_complete_assumption_bounded",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true,
+      "resolvedDesignDecisions": [
+        "career-progression",
+        "granted-capabilities",
+        "starting-proficiencies"
+      ]
+    },
+    "mechanizationSourceHash": "971800753073a48e08d6137de6d969a262c96cf08d12ff7ee660861568cc4a76",
+    "mechanicalCompletion": {
+      "completionVersion": "1.0.0",
+      "completionPhase": "H5.6k.1",
+      "completionMethod": "bounded_designed_completion",
+      "sourceFactsChanged": false,
+      "originalPayloadRetained": true,
+      "resolvedDecisions": [
+        {
+          "decision": "career-progression",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        },
+        {
+          "decision": "granted-capabilities",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        },
+        {
+          "decision": "starting-proficiencies",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        }
+      ],
+      "assumptions": [
+        "Generated behavior is a proposed standardized baseline, not recovered authorial intent.",
+        "No absent source fact, numerical resource pool, prerequisite, location coordinate, population or ownership is represented as source-defined.",
+        "Campaign-specific overrides may specialize this definition without changing the preserved legacy payload."
+      ],
+      "reviewStatus": "mechanically_complete_balance_or_context_review_required",
+      "requiresReview": true,
+      "professionDefinition": {
+        "id": "content.professions.timeline_split_professions_1",
+        "entry": {
+          "selection": "one-primary-profession-per-career-track",
+          "requirements": {
+            "characterCreated": true,
+            "compatibleWithCampaign": true
+          }
+        },
+        "startingProficiencies": [
+          {
+            "skillId": "content.skills.research",
+            "rank": 1,
+            "source": "profession-starting-proficiency"
+          },
+          {
+            "skillId": "content.skills.survival",
+            "rank": 1,
+            "source": "profession-starting-proficiency"
+          }
+        ],
+        "grantedCapabilities": [
+          {
+            "capabilityId": "career.timeline_split.research",
+            "actionDomain": "research",
+            "permission": "attempt_with_normal_checks"
+          },
+          {
+            "capabilityId": "career.timeline_split.survival",
+            "actionDomain": "survival",
+            "permission": "attempt_with_normal_checks"
+          }
+        ],
+        "careerProgression": {
+          "trackId": "career.timeline_split",
+          "stages": [
+            {
+              "id": "apprentice",
+              "order": 0,
+              "unlock": "profession_selected"
+            },
+            {
+              "id": "practitioner",
+              "order": 1,
+              "unlock": "documented_milestone_and_authorized_review"
+            },
+            {
+              "id": "expert",
+              "order": 2,
+              "unlock": "advanced_milestone_and_authorized_review"
+            }
+          ],
+          "advancementPolicy": "milestone_gated",
+          "automaticPromotion": false,
+          "stageReset": "never_without_explicit_campaign_event"
+        },
+        "capabilityPolicy": {
+          "doesNotGrantFreeItemsOrUnlistedAbilities": true,
+          "skillsRemainSharedIndependentRecords": true
+        }
+      },
+      "runtimeContract": "career-track-v1"
+    }
+  }
+}

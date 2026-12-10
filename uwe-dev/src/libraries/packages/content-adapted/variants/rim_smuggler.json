@@ -1,0 +1,365 @@
+{
+  "id": "content.variants.rim_smuggler",
+  "type": "variant",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Rim Smuggler",
+  "description": "You move what the corps say cannot be moved — across the black.",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/variants/rim_smuggler.json",
+    "legacyIds": [
+      "variants:rim_smuggler"
+    ],
+    "legacyCategory": "variant-package-contribution",
+    "transformation": "h5.5b-variant-multi-registry-adapter-v1",
+    "notes": [
+      "Legacy mainId was resolved by exact match to one foundation legacyPresetId.",
+      "Legacy append/replace modes were translated to explicit merge policies where present; unspecified merge behavior defaults to conflict.",
+      "Skin data is retained as presentation; original record remains in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [
+    {
+      "id": "content.foundations.scifi",
+      "optional": false,
+      "reason": "Resolved legacy mainId parent foundation."
+    }
+  ],
+  "compatibility": {
+    "foundations": [
+      "content.foundations.scifi"
+    ],
+    "notes": [
+      "Resolved from legacy mainId 'scifi'."
+    ]
+  },
+  "contributions": {
+    "parentFoundations": [
+      "content.foundations.scifi"
+    ],
+    "mergePolicy": {
+      "content/lore/tropes": "add",
+      "content/canon": "add",
+      "content/worldRules": "add",
+      "content/traits/optionsA": "add",
+      "content/traits/optionsB": "add",
+      "content/origins": "add",
+      "content/characterPools": "extend"
+    },
+    "content": {
+      "lore": {
+        "premise": "You run contraband across the Outer Rim, slipping through sensor nets and patrol lanes. The corps want their cut; you want to stay free.",
+        "tone": "Space-western smuggling, cat-and-mouse, frontier freedom.",
+        "tropes": {
+          "mode": "append",
+          "items": [
+            "Hidden cargo compartment",
+            "Sensor ghost run",
+            "Rim station black market"
+          ]
+        }
+      },
+      "canon": {
+        "mode": "append",
+        "items": [
+          "Smuggling routes shift as corps tighten sensor grids.",
+          "Hidden compartments and cold-running drives are the difference between profit and prison.",
+          "Rim stations trade in credits, favors, and black-market cyberware."
+        ]
+      },
+      "worldRules": {
+        "mode": "append",
+        "items": [
+          "Running silent burns extra fuel and stresses the drive.",
+          "Getting boarded by sector patrol means impound and a black mark."
+        ]
+      },
+      "traits": {
+        "labelA": "Running Style",
+        "labelB": "Ship Quirk",
+        "optionsA": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "cold_runner",
+              "name": "Cold-Running Drive",
+              "mult": 1.25,
+              "weight": 6
+            },
+            {
+              "id": "ghost_run",
+              "name": "Sensor Ghost Route",
+              "mult": 1.2,
+              "weight": 8
+            }
+          ]
+        },
+        "optionsB": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "smuggle_hold",
+              "name": "Hidden Smuggle Hold",
+              "mult": 1.1,
+              "weight": 10
+            },
+            {
+              "id": "fast_dock",
+              "name": "Fast-Dock Certification",
+              "mult": 1.05,
+              "weight": 14
+            }
+          ]
+        }
+      },
+      "origins": {
+        "mode": "append",
+        "items": [
+          {
+            "name": "Freelance Runner",
+            "stage": 0,
+            "resources": {}
+          },
+          {
+            "name": "Ex-Corp Pilot",
+            "stage": 1,
+            "resources": {}
+          }
+        ]
+      },
+      "characterPools": {
+        "bodies": [
+          "Zero-G & Exo-Adapted Frame",
+          "Tactical Recon Build"
+        ],
+        "aptitudes": [
+          "Smuggler & Flight Craft",
+          "Low-Latency Synapse"
+        ],
+        "techniques": [
+          "Gyro-Stabilized Shot",
+          "Mag-Grapple & Dash"
+        ],
+        "professions": [
+          "Smuggler / Pilot",
+          "Starship Mechanic"
+        ],
+        "regions": [
+          "Neon Sprawl District",
+          "Deep-Space Relay Belt"
+        ],
+        "places": [
+          "Hab-Block Promenade",
+          "Sensor Relay Outpost"
+        ]
+      },
+      "scenarioContext": {
+        "tagline": "You move what the corps say cannot be moved — across the black.",
+        "worldName": "Outer Rim Frontier — Rim Smuggler"
+      }
+    }
+  },
+  "presentation": {
+    "skin": {
+      "badge": "🚀",
+      "titles": {
+        "start": "Rim Runner"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "rim_smuggler",
+      "kind": "variant-package-contribution",
+      "payload": {
+        "id": "rim_smuggler",
+        "name": "Rim Smuggler",
+        "tagline": "You move what the corps say cannot be moved — across the black.",
+        "worldName": "Outer Rim Frontier — Rim Smuggler",
+        "lore": {
+          "premise": "You run contraband across the Outer Rim, slipping through sensor nets and patrol lanes. The corps want their cut; you want to stay free.",
+          "canon": {
+            "mode": "append",
+            "items": [
+              "Smuggling routes shift as corps tighten sensor grids.",
+              "Hidden compartments and cold-running drives are the difference between profit and prison.",
+              "Rim stations trade in credits, favors, and black-market cyberware."
+            ]
+          },
+          "rules": {
+            "mode": "append",
+            "items": [
+              "Running silent burns extra fuel and stresses the drive.",
+              "Getting boarded by sector patrol means impound and a black mark."
+            ]
+          },
+          "tone": "Space-western smuggling, cat-and-mouse, frontier freedom.",
+          "tropes": {
+            "mode": "append",
+            "items": [
+              "Hidden cargo compartment",
+              "Sensor ghost run",
+              "Rim station black market"
+            ]
+          }
+        },
+        "traits": {
+          "labelA": "Running Style",
+          "labelB": "Ship Quirk",
+          "optionsA": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "cold_runner",
+                "name": "Cold-Running Drive",
+                "mult": 1.25,
+                "weight": 6
+              },
+              {
+                "id": "ghost_run",
+                "name": "Sensor Ghost Route",
+                "mult": 1.2,
+                "weight": 8
+              }
+            ]
+          },
+          "optionsB": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "smuggle_hold",
+                "name": "Hidden Smuggle Hold",
+                "mult": 1.1,
+                "weight": 10
+              },
+              {
+                "id": "fast_dock",
+                "name": "Fast-Dock Certification",
+                "mult": 1.05,
+                "weight": 14
+              }
+            ]
+          }
+        },
+        "origins": {
+          "mode": "append",
+          "items": [
+            {
+              "name": "Freelance Runner",
+              "stage": 0,
+              "resources": {}
+            },
+            {
+              "name": "Ex-Corp Pilot",
+              "stage": 1,
+              "resources": {}
+            }
+          ]
+        },
+        "pool": {
+          "bodies": [
+            "Zero-G & Exo-Adapted Frame",
+            "Tactical Recon Build"
+          ],
+          "aptitudes": [
+            "Smuggler & Flight Craft",
+            "Low-Latency Synapse"
+          ],
+          "techniques": [
+            "Gyro-Stabilized Shot",
+            "Mag-Grapple & Dash"
+          ],
+          "professions": [
+            "Smuggler / Pilot",
+            "Starship Mechanic"
+          ],
+          "regions": [
+            "Neon Sprawl District",
+            "Deep-Space Relay Belt"
+          ],
+          "places": [
+            "Hab-Block Promenade",
+            "Sensor Relay Outpost"
+          ]
+        },
+        "skin": {
+          "badge": "🚀",
+          "titles": {
+            "start": "Rim Runner"
+          }
+        },
+        "mainId": "scifi"
+      },
+      "provenance": {
+        "legacyId": "rim_smuggler",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/rim_smuggler.json",
+        "sourcePath": "",
+        "sourceHash": "75a6c194fd09a7eceb55ef1ac56c36e48258f63df5f1685855f0c8327ce25a95"
+      }
+    },
+    "sourceHash": "6378a1de05a4650f8e1ecc15c79573d9de46f887d5cc9b6e2b89517e25c6cb26",
+    "sourcePayloadHash": "75a6c194fd09a7eceb55ef1ac56c36e48258f63df5f1685855f0c8327ce25a95",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "variants",
+      "legacyParent": "scifi",
+      "classification": "multi-registry-contribution",
+      "mappedKeys": [
+        "lore",
+        "canon",
+        "worldRules",
+        "traits",
+        "origins",
+        "characterPools",
+        "scenarioContext"
+      ],
+      "mergePolicyCoverage": [
+        "content/lore/tropes",
+        "content/canon",
+        "content/worldRules",
+        "content/traits/optionsA",
+        "content/traits/optionsB",
+        "content/origins",
+        "content/characterPools"
+      ]
+    },
+    "rawLegacyAliases": [
+      "rim_smuggler"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "world-variant",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-parent-and-compatibility",
+        "compose-variant-contributions",
+        "resolve-merge-policy"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "386079c542c410cb7173a36966a958150ca3bfb42dfaee98e4d8d9eab2db1e6b"
+  }
+}

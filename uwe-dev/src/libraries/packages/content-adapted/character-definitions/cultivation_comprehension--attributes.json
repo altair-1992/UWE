@@ -1,0 +1,134 @@
+{
+  "id": "content.attributes.cultivation_comprehension",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Comprehension",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "attributes"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/attributes/cultivation_comprehension.json",
+    "legacyIds": [
+      "attributes:cultivation_comprehension"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "attribute",
+      "name": "Comprehension",
+      "customFields": {
+        "legacyPayload": {
+          "id": "comprehension",
+          "name": "Comprehension",
+          "base": 10
+        },
+        "sourceCollection": "attributes"
+      },
+      "attributes": [
+        {
+          "id": "comprehension",
+          "name": "Comprehension",
+          "base": 10
+        }
+      ],
+      "mechanicalProfile": {
+        "domain": "attribute",
+        "operationalLifecycle": [
+          "validate-content-contract",
+          "resolve-context",
+          "expose-content-to-caller",
+          "record-use"
+        ],
+        "candidateEffectFamilies": [],
+        "completionStatus": "definition_ready_handler_required",
+        "assumptionsRequireReview": false
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "cultivation_comprehension",
+      "kind": "definition",
+      "payload": {
+        "id": "comprehension",
+        "name": "Comprehension",
+        "base": 10
+      },
+      "provenance": {
+        "legacyId": "cultivation",
+        "legacyCategory": "legacy-preset",
+        "sourceFile": "data/presets.js",
+        "snapshotFile": "legacy-presets/cultivation.json",
+        "sourcePath": "attributes[1]",
+        "sourceHash": "5c1341a5acc5f29cdeb623581da3bfb91bc6024bbb0e0be9f490c265f1d0c9da"
+      }
+    },
+    "sourceHash": "7b77b7a2055222cdecedfe485a2b010dd1974a2a50a87d8eac892a4b805d74c9",
+    "sourcePayloadHash": "932cda580d989ee4832e6f628912d33a7b5700cb014245fbbfc2531f7f3bf17e",
+    "legacyAliases": [
+      "cultivation_comprehension"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "attributes",
+      "sourceFile": "cultivation_comprehension.json",
+      "sourceFields": [
+        "base",
+        "id",
+        "name"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "attribute",
+      "subtype": "attribute",
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "adapted.attributes"
+        ],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-content-contract",
+        "resolve-context",
+        "expose-content-to-caller",
+        "record-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "e080eba44ebbe0d96a16699632d0c249e010375dfcf7e7053a01e4e09ee91276"
+  }
+}

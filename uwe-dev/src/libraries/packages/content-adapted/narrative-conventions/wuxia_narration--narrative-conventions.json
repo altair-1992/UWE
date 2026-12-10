@@ -1,0 +1,108 @@
+{
+  "id": "content.narrative-conventions.wuxia_narration",
+  "type": "narrative-convention",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Write with lyrical Wuxia warmth and poise: highlight misty inns, mountain trails, lightness steps, blade artistry, sworn oaths, and chivalric honor.",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "narrative-conventions"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/narrative-conventions/wuxia_narration.json",
+    "legacyIds": [
+      "narrative-conventions:wuxia_narration"
+    ],
+    "legacyCategory": "narrative-conventions",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Narrative convention is narration-only; no simulation or character mechanics are inferred.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "convention": {
+      "kind": "narration-directive",
+      "value": "Write with lyrical Wuxia warmth and poise: highlight misty inns, mountain trails, lightness steps, blade artistry, sworn oaths, and chivalric honor.",
+      "text": "Write with lyrical Wuxia warmth and poise: highlight misty inns, mountain trails, lightness steps, blade artistry, sworn oaths, and chivalric honor.",
+      "application": "narrative-only",
+      "customFields": {
+        "type": "narration-directive",
+        "text": "Write with lyrical Wuxia warmth and poise: highlight misty inns, mountain trails, lightness steps, blade artistry, sworn oaths, and chivalric honor."
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "wuxia_narration",
+      "kind": "definition",
+      "payload": {
+        "type": "narration-directive",
+        "text": "Write with lyrical Wuxia warmth and poise: highlight misty inns, mountain trails, lightness steps, blade artistry, sworn oaths, and chivalric honor."
+      },
+      "provenance": {
+        "legacyId": "wuxia",
+        "legacyCategory": "legacy-preset",
+        "sourceFile": "data/presets.js",
+        "snapshotFile": "legacy-presets/wuxia.json",
+        "sourcePath": "narrationDirective",
+        "sourceHash": "be9baccd999675907c4a9fe5e771693849b5236e8d9d00b907ba6cc949fc0814"
+      }
+    },
+    "sourceHash": "091ad1a29a221c5268209e286e0aa73715e08aaeba146a52f18b6f030d745a1a",
+    "sourcePayloadHash": "ccdec27c8fa2d133a19e4974061699b317f2a4ebca32fa80579cb83e8d0d2289",
+    "legacyAliases": [
+      "wuxia"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "narrative-conventions",
+      "sourceFile": "wuxia_narration.json",
+      "sourceFields": [
+        "text",
+        "type"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "593a402cea4b635a0914e3c583e5945b77b32826b069a07a57c2024d7946da3b"
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "id": "content.canon.jianghu_dispatch_canon_3",
+  "type": "canon-entry",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "jianghu_dispatch_canon_3",
+  "description": "",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/canon/jianghu_dispatch_canon_3.json",
+    "legacyIds": [
+      "canon:jianghu_dispatch_canon_3"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5a-direct-text-semantic-adapter-v1",
+    "notes": [
+      "Original source record retained without field loss in extensions.migrationRecord.",
+      "Authority/domain/category defaults are explicitly marked as migration classifications, not asserted source facts."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Legacy compatibility was not inferred where no explicit structured references existed."
+    ]
+  },
+  "contributions": {
+    "entry": {
+      "key": "jianghu_dispatch_canon_3",
+      "statement": "Couriers are neutral — until they are not.",
+      "authority": "provisional",
+      "scope": "variant",
+      "source": {
+        "type": "legacy-migration",
+        "id": "jianghu_dispatch"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "jianghu_dispatch_canon_3",
+      "kind": "definition",
+      "payload": {
+        "text": "Couriers are neutral — until they are not.",
+        "scope": "variant"
+      },
+      "provenance": {
+        "legacyId": "jianghu_dispatch",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/jianghu_dispatch.json",
+        "sourcePath": "lore.canon.items[2]",
+        "sourceHash": "50d6eac1559e8ca5c15b8b42db5d6f8f1af1bedb35bd510f60b87c6e7d942895"
+      }
+    },
+    "sourceHash": "f946193df4c93f219677fd31e83c4412051cc93a65aa26b0e70c4529919b1c66",
+    "sourcePayloadHash": "d7ff020d49f9ad447fff48ef566c52277b70e453e32bb944c44501b60fc9800f",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "canon",
+      "contributionKey": "entry",
+      "classification": "direct-text-field"
+    },
+    "rawLegacyAliases": [
+      "jianghu_dispatch_canon_3"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "knowledge",
+      "subtype": null,
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "scope"
+        ],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-authority-and-scope",
+        "retrieve-context",
+        "apply-canon-or-lore-constraint",
+        "record-knowledge-reference"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "d5db30a6fd28f7c4e8ab82f120d37e4ce1c670cf94dd5babd82dad3ca6189913"
+  }
+}

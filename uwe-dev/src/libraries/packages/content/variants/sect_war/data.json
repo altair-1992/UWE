@@ -1,0 +1,132 @@
+{
+  "id": "sect_war",
+  "kind": "variant-package-contribution",
+  "payload": {
+    "id": "sect_war",
+    "name": "Sect War",
+    "tagline": "Orthodox and demonic sects clash — pick your side or be crushed.",
+    "worldName": "Nine Firmaments Ascent — Sect War",
+    "lore": {
+      "premise": "A great war has erupted between the Orthodox Alliance and the Demonic Coalition. Every cultivator must choose a side, and neutrality is no longer safe.",
+      "canon": {
+        "mode": "append",
+        "items": [
+          "Sect armies march on each other's territories.",
+          "Battlefield promotions decide who rises and who dies.",
+          "Neutral cultivators are pressured or purged by both sides."
+        ]
+      },
+      "rules": {
+        "mode": "append",
+        "items": [
+          "Sect rank determines your war duties and rewards.",
+          "Captured enemy cultivators are interrogated or executed."
+        ]
+      },
+      "tone": "Large-scale conflict, sect loyalty, battlefield cultivation.",
+      "tropes": {
+        "mode": "replace",
+        "items": [
+          "Sect army",
+          "Battlefield breakthrough",
+          "War banner",
+          "Enemy sect spy"
+        ]
+      }
+    },
+    "traits": {
+      "labelA": "Sect Allegiance",
+      "labelB": "War Role",
+      "optionsA": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "orthodox",
+            "name": "Orthodox Sect",
+            "mult": 1.15,
+            "weight": 10
+          },
+          {
+            "id": "demonic",
+            "name": "Demonic Sect",
+            "mult": 1.25,
+            "weight": 6
+          }
+        ]
+      },
+      "optionsB": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "vanguard",
+            "name": "Sect Vanguard",
+            "mult": 1.2,
+            "weight": 8
+          },
+          {
+            "id": "rearguard",
+            "name": "Rearguard",
+            "mult": 1.1,
+            "weight": 12
+          }
+        ]
+      }
+    },
+    "origins": {
+      "mode": "append",
+      "items": [
+        {
+          "name": "Sect Disciple",
+          "stage": 0,
+          "resources": {}
+        },
+        {
+          "name": "Mercenary Cultivator",
+          "stage": 1,
+          "resources": {}
+        }
+      ]
+    },
+    "pool": {
+      "bodies": [
+        "War-Scarred Frame",
+        "Sect Soldier Build"
+      ],
+      "aptitudes": [
+        "Sect Tactics",
+        "Warfare Cultivation"
+      ],
+      "techniques": [
+        "Formation Strike",
+        "Banner Call"
+      ],
+      "professions": [
+        "Sect Soldier",
+        "War Mercenary"
+      ],
+      "regions": [
+        "Sect Fortress",
+        "Battlefield Front"
+      ],
+      "places": [
+        "War Council Tent",
+        "Frontline Camp"
+      ]
+    },
+    "skin": {
+      "badge": "⚔️",
+      "titles": {
+        "start": "War Disciple"
+      }
+    },
+    "mainId": "cultivation"
+  },
+  "provenance": {
+    "legacyId": "sect_war",
+    "legacyCategory": "legacy-variant",
+    "sourceFile": "data/preset-variants.js",
+    "snapshotFile": "variants/sect_war.json",
+    "sourcePath": "",
+    "sourceHash": "7d689ccfb319a85c934fed3c5e0290dc98def1eb55d782c738bf782d2cee60ec"
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "legacyId": "crafting_focused",
+  "category": "legacy-variant",
+  "sourceFile": "data/preset-variants.js",
+  "owners": [
+    "isekai"
+  ],
+  "payload": {
+    "id": "crafting_focused",
+    "name": "Master Crafter",
+    "tagline": "You don't swing the sword — you forge it.",
+    "worldName": "Another Life in Aethelgard — Master Crafter",
+    "lore": {
+      "premise": "You reincarnated with a crafting gift and knowledge of lost techniques. Adventurers will pay fortunes for your gear — if you protect the recipes.",
+      "canon": {
+        "mode": "append",
+        "items": [
+          "Crafting tiers run from Common to Mythic and are gated by materials.",
+          "Forged gear carries your maker's mark and reputation."
+        ]
+      },
+      "rules": {
+        "mode": "append",
+        "items": [
+          "Rare materials are found in dangerous dungeons.",
+          "A famous maker attracts both patrons and copycats."
+        ]
+      },
+      "tone": "Progress-focused crafting fantasy.",
+      "tropes": {
+        "mode": "replace",
+        "items": [
+          "Legendary Forge",
+          "Rare Ore Vein",
+          "Maker's Mark",
+          "Equipment Auction"
+        ]
+      }
+    },
+    "traits": {
+      "labelA": "Craft Discipline",
+      "labelB": "Workshop Role",
+      "optionsA": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "smithed",
+            "name": "Blacksmith",
+            "mult": 1,
+            "weight": 1
+          },
+          {
+            "id": "enchanted",
+            "name": "Enchanter",
+            "mult": 1,
+            "weight": 1
+          }
+        ]
+      },
+      "optionsB": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "artisan",
+            "name": "Independent Artisan",
+            "mult": 1,
+            "weight": 1
+          },
+          {
+            "id": "guild",
+            "name": "Crafter's Guild Member",
+            "mult": 1,
+            "weight": 1
+          }
+        ]
+      }
+    },
+    "origins": {
+      "mode": "append",
+      "items": [
+        {
+          "name": "Journeyman Smith",
+          "stage": 0,
+          "resources": {}
+        },
+        {
+          "name": "Disgraced Master Crafter",
+          "stage": 1,
+          "resources": {}
+        }
+      ]
+    },
+    "pool": {
+      "bodies": [
+        "Smith Build",
+        "Artisan Frame"
+      ],
+      "aptitudes": [
+        "Smithing",
+        "Runecraft"
+      ],
+      "techniques": [
+        "Temper Steel",
+        "Imbue Enchant"
+      ],
+      "professions": [
+        "Blacksmith",
+        "Enchanter"
+      ],
+      "regions": [
+        "Smithing District",
+        "Ore Mine"
+      ],
+      "places": [
+        "Forge Shop",
+        "Crafter's Guildhall"
+      ]
+    },
+    "skin": {
+      "badge": "🛠️",
+      "titles": {
+        "start": "Crafter"
+      }
+    },
+    "mainId": "isekai"
+  }
+}

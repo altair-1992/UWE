@@ -1,0 +1,123 @@
+{
+  "id": "content.character-traits.hunters_academy_bodies_2",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Athletic Build",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "character-traits"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/character-traits/hunters_academy_bodies_2.json",
+    "legacyIds": [
+      "character-traits:hunters_academy_bodies_2"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "body-template",
+      "name": "Athletic Build",
+      "customFields": {
+        "legacyPayload": {
+          "name": "Athletic Build",
+          "sourceField": "bodies"
+        },
+        "sourceCollection": "character-traits",
+        "sourceField": "bodies"
+      },
+      "mechanicalProfile": {
+        "domain": "body-template",
+        "operationalLifecycle": [
+          "validate-content-contract",
+          "resolve-context",
+          "expose-content-to-caller",
+          "record-use"
+        ],
+        "candidateEffectFamilies": [],
+        "completionStatus": "definition_ready_handler_required",
+        "assumptionsRequireReview": true
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "hunters_academy_bodies_2",
+      "kind": "definition",
+      "payload": {
+        "name": "Athletic Build",
+        "sourceField": "bodies"
+      },
+      "provenance": {
+        "legacyId": "hunters_academy",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/hunters_academy.json",
+        "sourcePath": "pool.bodies[1]",
+        "sourceHash": "1b2ebc95da0cc6e5f0d3a3d119708c636aab36525fb95d593e5e3ff91ff72305"
+      }
+    },
+    "sourceHash": "a24ef76e2ab09a709c4e3771dfb197939898e0477f541ab6757047b5ff712b5f",
+    "sourcePayloadHash": "9cddef620f609b853d650ed39419a35feb7b1a7def01d6983e1a6c2d24faf7dd",
+    "legacyAliases": [
+      "hunters_academy_bodies_2"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "character-traits",
+      "sourceFile": "hunters_academy_bodies_2.json",
+      "sourceFields": [
+        "name",
+        "sourceField"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "body-template",
+      "subtype": "body-template",
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-content-contract",
+        "resolve-context",
+        "expose-content-to-caller",
+        "record-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "9cddef620f609b853d650ed39419a35feb7b1a7def01d6983e1a6c2d24faf7dd"
+  }
+}

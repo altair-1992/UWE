@@ -1,0 +1,123 @@
+{
+  "id": "content.character-traits.team_synergy_bodies_1",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Party-Coordinated Frame",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "character-traits"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/character-traits/team_synergy_bodies_1.json",
+    "legacyIds": [
+      "character-traits:team_synergy_bodies_1"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "body-template",
+      "name": "Party-Coordinated Frame",
+      "customFields": {
+        "legacyPayload": {
+          "name": "Party-Coordinated Frame",
+          "sourceField": "bodies"
+        },
+        "sourceCollection": "character-traits",
+        "sourceField": "bodies"
+      },
+      "mechanicalProfile": {
+        "domain": "body-template",
+        "operationalLifecycle": [
+          "validate-content-contract",
+          "resolve-context",
+          "expose-content-to-caller",
+          "record-use"
+        ],
+        "candidateEffectFamilies": [],
+        "completionStatus": "definition_ready_handler_required",
+        "assumptionsRequireReview": true
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "team_synergy_bodies_1",
+      "kind": "definition",
+      "payload": {
+        "name": "Party-Coordinated Frame",
+        "sourceField": "bodies"
+      },
+      "provenance": {
+        "legacyId": "team_synergy",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/team_synergy.json",
+        "sourcePath": "pool.bodies[0]",
+        "sourceHash": "69b8aa662fbbaef0a5c486885b37df8aa7ffb5253b6e374f8d14ec31524e6ecc"
+      }
+    },
+    "sourceHash": "b8c098f3baa4bf85721e95d8d1adf3d2a54ffa34e2401d2d2b5787ea50051790",
+    "sourcePayloadHash": "f9b6b5b4582408543d57993660a3d4e461e54bc0b91e1fe310675ebcd59d352c",
+    "legacyAliases": [
+      "team_synergy_bodies_1"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "character-traits",
+      "sourceFile": "team_synergy_bodies_1.json",
+      "sourceFields": [
+        "name",
+        "sourceField"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "body-template",
+      "subtype": "body-template",
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-content-contract",
+        "resolve-context",
+        "expose-content-to-caller",
+        "record-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "f9b6b5b4582408543d57993660a3d4e461e54bc0b91e1fe310675ebcd59d352c"
+  }
+}

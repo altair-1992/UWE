@@ -1,0 +1,108 @@
+{
+  "id": "content.narrative-conventions.beast_tamer_trope_2",
+  "type": "narrative-convention",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Beast Pact",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "narrative-conventions"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/narrative-conventions/beast_tamer_trope_2.json",
+    "legacyIds": [
+      "narrative-conventions:beast_tamer_trope_2"
+    ],
+    "legacyCategory": "narrative-conventions",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Narrative convention is narration-only; no simulation or character mechanics are inferred.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "convention": {
+      "kind": "trope",
+      "value": "Beast Pact",
+      "label": "Beast Pact",
+      "application": "narrative-only",
+      "customFields": {
+        "type": "trope",
+        "value": "Beast Pact"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "beast_tamer_trope_2",
+      "kind": "definition",
+      "payload": {
+        "type": "trope",
+        "value": "Beast Pact"
+      },
+      "provenance": {
+        "legacyId": "beast_tamer",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/beast_tamer.json",
+        "sourcePath": "lore.tropes.items[1]",
+        "sourceHash": "fa50d54d904c6906f606b0e4fe731799289cc64236fe9f31e7a31c322a23d38e"
+      }
+    },
+    "sourceHash": "30433e67cdd25d1a0fa860f8e26ccff2596f19d3460eaceb9c46c91fe277aaab",
+    "sourcePayloadHash": "c45d4d976d69a8d5d46e16b6137baf240aeded5a124664f431da8c595712c23b",
+    "legacyAliases": [
+      "beast_tamer"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "narrative-conventions",
+      "sourceFile": "beast_tamer_trope_2.json",
+      "sourceFields": [
+        "type",
+        "value"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "c45d4d976d69a8d5d46e16b6137baf240aeded5a124664f431da8c595712c23b"
+  }
+}

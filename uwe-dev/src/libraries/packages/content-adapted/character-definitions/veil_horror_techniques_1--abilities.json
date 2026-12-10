@@ -1,0 +1,241 @@
+{
+  "id": "content.abilities.veil_horror_techniques_1",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Ward Snap",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "abilities"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/abilities/veil_horror_techniques_1.json",
+    "legacyIds": [
+      "abilities:veil_horror_techniques_1"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "ability",
+      "name": "Ward Snap",
+      "customFields": {
+        "legacyPayload": {
+          "name": "Ward Snap",
+          "sourceField": "techniques"
+        },
+        "sourceCollection": "abilities",
+        "sourceField": "techniques"
+      },
+      "mechanicalProfile": {
+        "domain": "ability",
+        "operationalLifecycle": [
+          "validate-activation",
+          "check-requirements",
+          "resolve-cost-policy",
+          "dispatch-effects",
+          "record-use-and-cooldown"
+        ],
+        "candidateEffectFamilies": [],
+        "completionStatus": "proposal_complete_semantics_pending",
+        "assumptionsRequireReview": true
+      },
+      "mechanicalCompletionRef": "extensions.mechanicalCompletion"
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "veil_horror_techniques_1",
+      "kind": "definition",
+      "payload": {
+        "name": "Ward Snap",
+        "sourceField": "techniques"
+      },
+      "provenance": {
+        "legacyId": "veil_horror",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/veil_horror.json",
+        "sourcePath": "pool.techniques[0]",
+        "sourceHash": "05bd624f25da345dd57514415678f5c1435e1bfca8c01076d09d027038c171d8"
+      }
+    },
+    "sourceHash": "99ad785a0d44e47896c3228a6680f16cf59ffd7bd64373c05e0377e52be63344",
+    "sourcePayloadHash": "cb163bd934500728fdfab516d2be211a0651eedd755ceeb094a60329fcb573a7",
+    "legacyAliases": [
+      "veil_horror_techniques_1"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "abilities",
+      "sourceFile": "veil_horror_techniques_1.json",
+      "sourceFields": [
+        "name",
+        "sourceField"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "ability",
+      "subtype": "ability",
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-activation",
+        "check-requirements",
+        "resolve-cost-policy",
+        "dispatch-effects",
+        "record-use-and-cooldown"
+      ],
+      "executionReadiness": "mechanically_complete_assumption_bounded",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true,
+      "resolvedDesignDecisions": [
+        "activation-mode",
+        "targeting",
+        "resource-cost",
+        "effect-magnitude",
+        "range-duration-cooldown",
+        "scaling-curve"
+      ]
+    },
+    "mechanizationSourceHash": "cb163bd934500728fdfab516d2be211a0651eedd755ceeb094a60329fcb573a7",
+    "mechanicalCompletion": {
+      "completionVersion": "1.0.0",
+      "completionPhase": "H5.6k.1",
+      "completionMethod": "bounded_designed_completion",
+      "sourceFactsChanged": false,
+      "originalPayloadRetained": true,
+      "resolvedDecisions": [
+        {
+          "decision": "activation-mode",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        },
+        {
+          "decision": "targeting",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        },
+        {
+          "decision": "resource-cost",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        },
+        {
+          "decision": "effect-magnitude",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        },
+        {
+          "decision": "range-duration-cooldown",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        },
+        {
+          "decision": "scaling-curve",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        }
+      ],
+      "assumptions": [
+        "Generated behavior is a proposed standardized baseline, not recovered authorial intent.",
+        "No absent source fact, numerical resource pool, prerequisite, location coordinate, population or ownership is represented as source-defined.",
+        "Campaign-specific overrides may specialize this definition without changing the preserved legacy payload."
+      ],
+      "reviewStatus": "mechanically_complete_balance_or_context_review_required",
+      "requiresReview": true,
+      "mechanicalDefinition": {
+        "id": "content.abilities.veil_horror_techniques_1",
+        "activation": {
+          "mode": "active",
+          "trigger": null
+        },
+        "targeting": {
+          "mode": "single-entity",
+          "range": 10,
+          "area": null,
+          "lineOfSight": "required_for_hostile_targets",
+          "targetRole": "self_or_ally"
+        },
+        "requirements": [],
+        "costs": [
+          {
+            "resource": "stamina",
+            "amount": 2
+          }
+        ],
+        "effects": [
+          {
+            "type": "shield",
+            "magnitude": 12,
+            "duration": {
+              "unit": "rounds",
+              "value": 2
+            },
+            "scaling": {
+              "input": "attribute",
+              "key": "might",
+              "coefficient": 0.5
+            },
+            "shieldId": "content.abilities.veil_horror_techniques_1.shield"
+          }
+        ],
+        "duration": {
+          "unit": "rounds",
+          "value": 2
+        },
+        "cooldown": {
+          "ticks": 1
+        },
+        "restrictions": [
+          "Resolve through the deterministic effect transaction engine.",
+          "Reject unsupported targets and missing recipe/entity references."
+        ],
+        "balanceProfile": {
+          "tier": "baseline",
+          "magnitudePolicy": "standardized_baseline_10",
+          "requiresTuning": true
+        }
+      },
+      "runtimeContract": "effect-system-v1",
+      "balanceStatus": "baseline_values_require_campaign_tuning"
+    }
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "id": "content.character-traits.vmmorpg_bodies_2",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Player Character Build",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "character-traits"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/character-traits/vmmorpg_bodies_2.json",
+    "legacyIds": [
+      "character-traits:vmmorpg_bodies_2"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "body-template",
+      "name": "Player Character Build",
+      "customFields": {
+        "legacyPayload": {
+          "name": "Player Character Build",
+          "sourceField": "bodies"
+        },
+        "sourceCollection": "character-traits",
+        "sourceField": "bodies"
+      },
+      "mechanicalProfile": {
+        "domain": "body-template",
+        "operationalLifecycle": [
+          "validate-content-contract",
+          "resolve-context",
+          "expose-content-to-caller",
+          "record-use"
+        ],
+        "candidateEffectFamilies": [],
+        "completionStatus": "definition_ready_handler_required",
+        "assumptionsRequireReview": true
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "vmmorpg_bodies_2",
+      "kind": "definition",
+      "payload": {
+        "name": "Player Character Build",
+        "sourceField": "bodies"
+      },
+      "provenance": {
+        "legacyId": "vmmorpg",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/vmmorpg.json",
+        "sourcePath": "pool.bodies[1]",
+        "sourceHash": "8e316b4566cbff55d472cb3374d9ee713e57e2574a1014964e8f3990542d4f7c"
+      }
+    },
+    "sourceHash": "dff8c3ed40470a0836cdda198dd47899870e25c8e55e04f1d3e67f680ef85755",
+    "sourcePayloadHash": "2759c4cf8d06b95676ad54bfc1d3516b6975b4967b37954c072c3e6aa87cc032",
+    "legacyAliases": [
+      "vmmorpg_bodies_2"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "character-traits",
+      "sourceFile": "vmmorpg_bodies_2.json",
+      "sourceFields": [
+        "name",
+        "sourceField"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "body-template",
+      "subtype": "body-template",
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-content-contract",
+        "resolve-context",
+        "expose-content-to-caller",
+        "record-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "2759c4cf8d06b95676ad54bfc1d3516b6975b4967b37954c072c3e6aa87cc032"
+  }
+}

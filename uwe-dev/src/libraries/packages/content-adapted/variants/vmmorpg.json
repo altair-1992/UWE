@@ -1,0 +1,474 @@
+{
+  "id": "content.variants.vmmorpg",
+  "type": "variant",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "VMMO Player",
+  "description": "You are a player in a living virtual world — guilds, raids, respawns, and rank-ups are your reality.",
+  "tags": [
+    "h5.6a-reconciled",
+    "narrative-style-overlay",
+    "legacy-parent:shounen"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/variants/vmmorpg.json",
+    "legacyIds": [
+      "variants:vmmorpg",
+      "vmmorpg"
+    ],
+    "legacyCategory": "variant-package-contribution",
+    "transformation": "h5.6a-cross-foundation-taxonomy-adapter-v1",
+    "notes": [
+      "Shounen is a narrative-style/story-structure layer, not a world foundation. The full original contribution—including lore, rules, traits, origins and character pools—is retained rather than reduced to narrative text.",
+      "Full original source record retained in extensions.migrationRecord.",
+      "Cross-foundation compatibility is permissive; campaign composition must validate conflicts before activation."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "foundations": [
+      "content.foundations.cultivation",
+      "content.foundations.custom",
+      "content.foundations.grimdark",
+      "content.foundations.high_fantasy",
+      "content.foundations.low_fantasy",
+      "content.foundations.post_apocalyptic",
+      "content.foundations.scifi",
+      "content.foundations.seafaring",
+      "content.foundations.system_gates",
+      "content.foundations.tower_trials",
+      "content.foundations.urban_fantasy",
+      "content.foundations.wuxia"
+    ],
+    "notes": [
+      "Shounen is a narrative-style/story-structure layer, not a world foundation. The full original contribution—including lore, rules, traits, origins and character pools—is retained rather than reduced to narrative text.",
+      "No foundation is silently selected as the sole parent."
+    ]
+  },
+  "contributions": {
+    "parentFoundations": [
+      "content.foundations.cultivation",
+      "content.foundations.custom",
+      "content.foundations.grimdark",
+      "content.foundations.high_fantasy",
+      "content.foundations.low_fantasy",
+      "content.foundations.post_apocalyptic",
+      "content.foundations.scifi",
+      "content.foundations.seafaring",
+      "content.foundations.system_gates",
+      "content.foundations.tower_trials",
+      "content.foundations.urban_fantasy",
+      "content.foundations.wuxia"
+    ],
+    "mergePolicy": {
+      "content/lore/tropes": "add",
+      "content/canon": "add",
+      "content/worldRules": "add",
+      "content/traits/optionsA": "add",
+      "content/traits/optionsB": "add",
+      "content/origins": "add",
+      "content/characterPools": "extend"
+    },
+    "content": {
+      "lore": {
+        "premise": "You awoke inside Aether Online, a full-dive virtual world where guild politics, raid lockouts, respawn timers, and daily quests govern life. Patch notes drop as world events, and server resets reshuffle the landscape overnight. You start as a rookie and must grind, train, and bond with teammates to rise through the ranks.",
+        "tone": "Virtual MMO, guild drama, raid culture, respawn mechanics, shonen growth.",
+        "tropes": {
+          "mode": "append",
+          "items": [
+            "Player avatar",
+            "Guild system",
+            "Raid mechanics",
+            "Respawn / death penalty",
+            "Rank climb",
+            "Team bonding",
+            "Server event"
+          ]
+        }
+      },
+      "canon": {
+        "mode": "append",
+        "items": [
+          "Players respawn at bind points after death, with a durability and XP penalty.",
+          "Guilds control territory, raid slots, and server-first achievements.",
+          "Daily quests and weekly raids are the main progression gates.",
+          "Server events and patch notes rewrite world rules without warning.",
+          "Rank is earned through effort and teamwork, not just gear or level."
+        ]
+      },
+      "worldRules": {
+        "mode": "append",
+        "items": [
+          "Death penalty: lose carried currency and XP on respawn.",
+          "Raid lockouts reset weekly — missing a raid week delays progression.",
+          "Party bonding multiplies XP and loot drops.",
+          "PvP duels between players are allowed in designated arenas."
+        ]
+      },
+      "traits": {
+        "labelA": "Character Class",
+        "labelB": "Guild Role",
+        "optionsA": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "tank",
+              "name": "Tank / Guardian",
+              "mult": 1.15,
+              "weight": 9
+            },
+            {
+              "id": "dps",
+              "name": "Damage Dealer",
+              "mult": 1.25,
+              "weight": 6
+            },
+            {
+              "id": "healer",
+              "name": "Healer / Support",
+              "mult": 1.1,
+              "weight": 10
+            }
+          ]
+        },
+        "optionsB": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "guild_leader",
+              "name": "Guild Leader",
+              "mult": 1.1,
+              "weight": 8
+            },
+            {
+              "id": "raid_leader",
+              "name": "Raid Leader",
+              "mult": 1.15,
+              "weight": 7
+            },
+            {
+              "id": "rookie",
+              "name": "Rookie Player",
+              "mult": 1.05,
+              "weight": 12
+            }
+          ]
+        }
+      },
+      "origins": {
+        "mode": "append",
+        "items": [
+          {
+            "name": "Day-One Player",
+            "stage": 0,
+            "resources": {}
+          },
+          {
+            "name": "Beta Tester",
+            "stage": 1,
+            "resources": {}
+          },
+          {
+            "name": "Late Joiner",
+            "stage": 1,
+            "resources": {}
+          }
+        ]
+      },
+      "characterPools": {
+        "namingConvention": "Mixed",
+        "sampleNames": [
+          "John Wu",
+          "Peter Sato",
+          "Maria Chen",
+          "David Park"
+        ],
+        "bodies": [
+          "Avatar Frame",
+          "Player Character Build",
+          "NPC-Model Physique"
+        ],
+        "aptitudes": [
+          "Combo Rotation",
+          "Aggro Management",
+          "AoE Rotation",
+          "Healing Rotation"
+        ],
+        "techniques": [
+          "Auto-Attack Chain",
+          "Ultimate Ability",
+          "Crowd Control",
+          "Heal Over Time"
+        ],
+        "professions": [
+          "Raider",
+          "Crafter",
+          "Trader",
+          "PvP Player"
+        ],
+        "regions": [
+          "Starting Zone",
+          "Raid Instance",
+          "PvP Battleground",
+          "Capital City"
+        ],
+        "places": [
+          "Bind Point",
+          "Auction House",
+          "Guild Hall",
+          "Respawn Shrine"
+        ]
+      },
+      "scenarioContext": {
+        "tagline": "You are a player in a living virtual world — guilds, raids, respawns, and rank-ups are your reality.",
+        "worldName": "Aether Online — VMMO Player"
+      }
+    },
+    "presentation": {
+      "skin": {
+        "badge": "🎮",
+        "titles": {
+          "start": "Player Avatar"
+        }
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "vmmorpg",
+      "kind": "variant-package-contribution",
+      "payload": {
+        "id": "vmmorpg",
+        "name": "VMMO Player",
+        "tagline": "You are a player in a living virtual world — guilds, raids, respawns, and rank-ups are your reality.",
+        "worldName": "Aether Online — VMMO Player",
+        "lore": {
+          "premise": "You awoke inside Aether Online, a full-dive virtual world where guild politics, raid lockouts, respawn timers, and daily quests govern life. Patch notes drop as world events, and server resets reshuffle the landscape overnight. You start as a rookie and must grind, train, and bond with teammates to rise through the ranks.",
+          "canon": {
+            "mode": "append",
+            "items": [
+              "Players respawn at bind points after death, with a durability and XP penalty.",
+              "Guilds control territory, raid slots, and server-first achievements.",
+              "Daily quests and weekly raids are the main progression gates.",
+              "Server events and patch notes rewrite world rules without warning.",
+              "Rank is earned through effort and teamwork, not just gear or level."
+            ]
+          },
+          "rules": {
+            "mode": "append",
+            "items": [
+              "Death penalty: lose carried currency and XP on respawn.",
+              "Raid lockouts reset weekly — missing a raid week delays progression.",
+              "Party bonding multiplies XP and loot drops.",
+              "PvP duels between players are allowed in designated arenas."
+            ]
+          },
+          "tone": "Virtual MMO, guild drama, raid culture, respawn mechanics, shonen growth.",
+          "tropes": {
+            "mode": "append",
+            "items": [
+              "Player avatar",
+              "Guild system",
+              "Raid mechanics",
+              "Respawn / death penalty",
+              "Rank climb",
+              "Team bonding",
+              "Server event"
+            ]
+          }
+        },
+        "traits": {
+          "labelA": "Character Class",
+          "labelB": "Guild Role",
+          "optionsA": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "tank",
+                "name": "Tank / Guardian",
+                "mult": 1.15,
+                "weight": 9
+              },
+              {
+                "id": "dps",
+                "name": "Damage Dealer",
+                "mult": 1.25,
+                "weight": 6
+              },
+              {
+                "id": "healer",
+                "name": "Healer / Support",
+                "mult": 1.1,
+                "weight": 10
+              }
+            ]
+          },
+          "optionsB": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "guild_leader",
+                "name": "Guild Leader",
+                "mult": 1.1,
+                "weight": 8
+              },
+              {
+                "id": "raid_leader",
+                "name": "Raid Leader",
+                "mult": 1.15,
+                "weight": 7
+              },
+              {
+                "id": "rookie",
+                "name": "Rookie Player",
+                "mult": 1.05,
+                "weight": 12
+              }
+            ]
+          }
+        },
+        "origins": {
+          "mode": "append",
+          "items": [
+            {
+              "name": "Day-One Player",
+              "stage": 0,
+              "resources": {}
+            },
+            {
+              "name": "Beta Tester",
+              "stage": 1,
+              "resources": {}
+            },
+            {
+              "name": "Late Joiner",
+              "stage": 1,
+              "resources": {}
+            }
+          ]
+        },
+        "pool": {
+          "namingConvention": "Mixed",
+          "sampleNames": [
+            "John Wu",
+            "Peter Sato",
+            "Maria Chen",
+            "David Park"
+          ],
+          "bodies": [
+            "Avatar Frame",
+            "Player Character Build",
+            "NPC-Model Physique"
+          ],
+          "aptitudes": [
+            "Combo Rotation",
+            "Aggro Management",
+            "AoE Rotation",
+            "Healing Rotation"
+          ],
+          "techniques": [
+            "Auto-Attack Chain",
+            "Ultimate Ability",
+            "Crowd Control",
+            "Heal Over Time"
+          ],
+          "professions": [
+            "Raider",
+            "Crafter",
+            "Trader",
+            "PvP Player"
+          ],
+          "regions": [
+            "Starting Zone",
+            "Raid Instance",
+            "PvP Battleground",
+            "Capital City"
+          ],
+          "places": [
+            "Bind Point",
+            "Auction House",
+            "Guild Hall",
+            "Respawn Shrine"
+          ]
+        },
+        "skin": {
+          "badge": "🎮",
+          "titles": {
+            "start": "Player Avatar"
+          }
+        },
+        "mainId": "shounen"
+      },
+      "provenance": {
+        "legacyId": "vmmorpg",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/vmmorpg.json",
+        "sourcePath": "",
+        "sourceHash": "8e316b4566cbff55d472cb3374d9ee713e57e2574a1014964e8f3990542d4f7c"
+      }
+    },
+    "sourceHash": "266ceef43b7988b0a8d1680f12643995e74c98b7043b277ee5f89cf8f91913d4",
+    "sourcePayloadHash": "8e316b4566cbff55d472cb3374d9ee713e57e2574a1014964e8f3990542d4f7c",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "variants",
+      "legacyParent": "shounen",
+      "classification": "narrative-style-overlay",
+      "mappedKeys": [
+        "lore",
+        "canon",
+        "worldRules",
+        "traits",
+        "origins",
+        "characterPools",
+        "scenarioContext"
+      ],
+      "mergePolicyCoverage": [
+        "content/lore/tropes",
+        "content/canon",
+        "content/worldRules",
+        "content/traits/optionsA",
+        "content/traits/optionsB",
+        "content/origins",
+        "content/characterPools"
+      ],
+      "h5_6a": {
+        "taxonomyReason": "Shounen is a narrative-style/story-structure layer, not a world foundation. The full original contribution—including lore, rules, traits, origins and character pools—is retained rather than reduced to narrative text.",
+        "runtimeActivation": "deferred-to-H5.6h"
+      }
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "world-variant",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-parent-and-compatibility",
+        "compose-variant-contributions",
+        "resolve-merge-policy"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "9d668f706cce4837601bce79ce3765cf62ee44b71e6c52dd7a267ffe536a38b8"
+  }
+}

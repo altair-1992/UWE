@@ -1,0 +1,158 @@
+{
+  "id": "content.world-rules.veil_horror_rule_2",
+  "type": "world-rule",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "veil_horror_rule_2",
+  "description": "",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/world-rules/veil_horror_rule_2.json",
+    "legacyIds": [
+      "world-rules:veil_horror_rule_2"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5a-direct-text-semantic-adapter-v1",
+    "notes": [
+      "Original source record retained without field loss in extensions.migrationRecord.",
+      "Authority/domain/category defaults are explicitly marked as migration classifications, not asserted source facts."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Legacy compatibility was not inferred where no explicit structured references existed."
+    ]
+  },
+  "contributions": {
+    "rule": {
+      "key": "veil_horror_rule_2",
+      "statement": "Ordinary weapons cannot harm Veil horrors — only warded, enchanted, or silver-iron items work.",
+      "domain": "custom",
+      "source": {
+        "type": "legacy-migration",
+        "id": "veil_horror"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "veil_horror_rule_2",
+      "kind": "definition",
+      "payload": {
+        "text": "Ordinary weapons cannot harm Veil horrors — only warded, enchanted, or silver-iron items work.",
+        "scope": "variant"
+      },
+      "provenance": {
+        "legacyId": "veil_horror",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/veil_horror.json",
+        "sourcePath": "lore.rules.items[1]",
+        "sourceHash": "05bd624f25da345dd57514415678f5c1435e1bfca8c01076d09d027038c171d8"
+      }
+    },
+    "sourceHash": "c71b2eaa65542e040d57a67b692db2a5891fb59a463b85d8827f854fabf65d19",
+    "sourcePayloadHash": "e36543cc564638d0da877954120582c49288fbefc319effec0c59c0065d1c169",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "world-rules",
+      "contributionKey": "rule",
+      "classification": "direct-text-field"
+    },
+    "rawLegacyAliases": [
+      "veil_horror_rule_2"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "rules",
+      "subtype": null,
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "scope"
+        ],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "match-rule-scope",
+        "evaluate-conditions",
+        "resolve-priority-and-conflicts",
+        "emit-rule-result"
+      ],
+      "executionReadiness": "mechanically_complete_assumption_bounded",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true,
+      "resolvedDesignDecisions": [
+        "runtime-transition-values",
+        "priority-or-conflict-policy"
+      ]
+    },
+    "mechanizationSourceHash": "07df91382b4602b79e46746e3ec0b30c33a7c6115acfd81e73f3afb686767b20",
+    "mechanicalCompletion": {
+      "completionVersion": "1.0.0",
+      "completionPhase": "H5.6k.1",
+      "completionMethod": "bounded_designed_completion",
+      "sourceFactsChanged": false,
+      "originalPayloadRetained": true,
+      "resolvedDecisions": [
+        {
+          "decision": "runtime-transition-values",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        },
+        {
+          "decision": "priority-or-conflict-policy",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        }
+      ],
+      "assumptions": [
+        "Generated behavior is a proposed standardized baseline, not recovered authorial intent.",
+        "No absent source fact, numerical resource pool, prerequisite, location coordinate, population or ownership is represented as source-defined.",
+        "Campaign-specific overrides may specialize this definition without changing the preserved legacy payload."
+      ],
+      "reviewStatus": "mechanically_complete_balance_or_context_review_required",
+      "requiresReview": true,
+      "transitionDefinition": {
+        "id": "content.world-rules.veil_horror_rule_2",
+        "domain": "rules",
+        "stateModel": "campaign-scoped-authoritative-state",
+        "transactional": true,
+        "aiPolicy": "may_propose_and_narrate_but_engine_validates_and_commits",
+        "idempotency": "same_event_id_applied_once",
+        "evaluation": {
+          "trigger": "explicit_event_or_state_query_only",
+          "condition": "all_declared_conditions_must_pass",
+          "unknownCondition": "fail_closed_with_diagnostic",
+          "effect": "apply_only_declared_effects",
+          "noEffect": "evaluate_as_constraint_or_annotation_without_state_mutation"
+        },
+        "conflictPolicy": "explicit_priority_then_composition_precedence_then_stable_id; mutually_exclusive_conflict_blocks_both_and_emits_diagnostic",
+        "compositionPrecedence": [
+          "campaign_override",
+          "modifier",
+          "variant",
+          "foundation",
+          "global_default"
+        ]
+      },
+      "runtimeContract": "campaign-transition-v1"
+    }
+  }
+}

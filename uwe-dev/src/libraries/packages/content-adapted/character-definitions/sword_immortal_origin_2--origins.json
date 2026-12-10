@@ -1,0 +1,209 @@
+{
+  "id": "content.origins.sword_immortal_origin_2",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Wandering Sword Cultivator",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "origins"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/origins/sword_immortal_origin_2.json",
+    "legacyIds": [
+      "origins:sword_immortal_origin_2"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "origin",
+      "name": "Wandering Sword Cultivator",
+      "customFields": {
+        "legacyPayload": {
+          "name": "Wandering Sword Cultivator",
+          "stage": 1,
+          "resources": {}
+        },
+        "sourceCollection": "origins",
+        "legacyStage": 1,
+        "startingResources": {}
+      },
+      "mechanicalProfile": {
+        "domain": "origin",
+        "operationalLifecycle": [
+          "validate-selection-constraints",
+          "apply-starting-background",
+          "apply-starting-resources",
+          "record-origin"
+        ],
+        "candidateEffectFamilies": [
+          "weapon-technique",
+          "cultivation"
+        ],
+        "completionStatus": "proposal_complete_semantics_pending",
+        "assumptionsRequireReview": true
+      },
+      "mechanicalCompletionRef": "extensions.mechanicalCompletion"
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "sword_immortal_origin_2",
+      "kind": "definition",
+      "payload": {
+        "name": "Wandering Sword Cultivator",
+        "stage": 1,
+        "resources": {}
+      },
+      "provenance": {
+        "legacyId": "sword_immortal",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/sword_immortal.json",
+        "sourcePath": "origins.items[1]",
+        "sourceHash": "5ab2ea973fa4c3610053293889327bceff1dc9231d600d51aeb2ed410661a580"
+      }
+    },
+    "sourceHash": "3f4b49ccc84d7ecc1b837fec0df6b8eca27fe456c0af43f98045e382deb03802",
+    "sourcePayloadHash": "12b7ff77590f3a604f25e64185bd5f7695a78f23edc1e7d77a2dbe20e2917b6c",
+    "legacyAliases": [
+      "sword_immortal_origin_2"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "origins",
+      "sourceFile": "sword_immortal_origin_2.json",
+      "sourceFields": [
+        "name",
+        "resources",
+        "stage"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "origin",
+      "subtype": "origin",
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "resources"
+        ],
+        "keywordCandidates": {
+          "tags": [
+            "weapon-technique",
+            "cultivation"
+          ],
+          "candidateEffectFamilies": [
+            "weapon-technique",
+            "cultivation"
+          ],
+          "evidence": "name-description-and-preserved-payload-keyword-match"
+        }
+      },
+      "executionLifecycle": [
+        "validate-selection-constraints",
+        "apply-starting-background",
+        "apply-starting-resources",
+        "record-origin"
+      ],
+      "executionReadiness": "mechanically_complete_assumption_bounded",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true,
+      "resolvedDesignDecisions": [
+        "selection-constraints",
+        "state-effects",
+        "progression-or-lifecycle-rules"
+      ]
+    },
+    "mechanizationSourceHash": "e289c2376ce222ee02040b4d31e96499dda9ea5c6f3c4f016dfd9babc2afbaed",
+    "mechanicalCompletion": {
+      "completionVersion": "1.0.0",
+      "completionPhase": "H5.6k.1",
+      "completionMethod": "bounded_designed_completion",
+      "sourceFactsChanged": false,
+      "originalPayloadRetained": true,
+      "resolvedDecisions": [
+        {
+          "decision": "selection-constraints",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        },
+        {
+          "decision": "state-effects",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        },
+        {
+          "decision": "progression-or-lifecycle-rules",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        }
+      ],
+      "assumptions": [
+        "Generated behavior is a proposed standardized baseline, not recovered authorial intent.",
+        "No absent source fact, numerical resource pool, prerequisite, location coordinate, population or ownership is represented as source-defined.",
+        "Campaign-specific overrides may specialize this definition without changing the preserved legacy payload."
+      ],
+      "reviewStatus": "mechanically_complete_balance_or_context_review_required",
+      "requiresReview": true,
+      "originDefinition": {
+        "id": "content.origins.sword_immortal_origin_2",
+        "selection": {
+          "slot": "primary_origin",
+          "maxPerCharacter": 1,
+          "requirements": [
+            "character_creation_in_progress",
+            "origin_compatible_with_campaign"
+          ],
+          "speciesAndLineage": "compatible_unless_explicit_constraint_exists",
+          "allowOverrideByCampaign": true
+        },
+        "stateEffects": {
+          "identityTags": [
+            "origin:wandering_sword_cultivator"
+          ],
+          "startingResources": {},
+          "startingAttributes": {},
+          "startingItems": [],
+          "relationships": [],
+          "applyOnlyAtCampaignInitialization": true,
+          "noUnspecifiedStatsOrItemsGranted": true
+        },
+        "lifecycle": {
+          "persistence": "permanent_background_record",
+          "progression": "no_automatic_power_or_career_advancement",
+          "mayChangeThrough": "explicit_campaign_event_or_player_approved_rewrite",
+          "narrativeHooks": "available_to_narrative_context_not_authoritative_state_changes"
+        }
+      },
+      "runtimeContract": "character-origin-v1"
+    }
+  }
+}

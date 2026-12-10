@@ -1,0 +1,102 @@
+{
+  "id": "status.hunter.gate",
+  "type": "status-display",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "hunter_gate status display",
+  "description": "Migrated Beta 2 presentation package: hunter_gate status display.",
+  "provenance": {
+    "origin": "UWE Beta 2 legacy presentation",
+    "sourceFile": "data/genre-ui-dictionary.js",
+    "legacyIds": [
+      "genre-ui:hunter_gate:status"
+    ],
+    "notes": "H5.3 semantic presentation migration. Original source snapshots remain immutable; CSS/runtime authority is not switched in this phase."
+  },
+  "dependencies": [],
+  "compatibility": {},
+  "status": "legacy-preserved",
+  "tags": [
+    "presentation",
+    "legacy-migrated",
+    "status-display"
+  ],
+  "definition": {
+    "indicators": {
+      "identityheading": {
+        "labelKey": "status.identityheading",
+        "display": "text",
+        "visibility": "when-relevant"
+      },
+      "vitalsheading": {
+        "labelKey": "status.vitalsheading",
+        "display": "text",
+        "visibility": "when-relevant"
+      },
+      "detailsheading": {
+        "labelKey": "status.detailsheading",
+        "display": "text",
+        "visibility": "when-relevant"
+      },
+      "xplabel": {
+        "labelKey": "status.xplabel",
+        "display": "text",
+        "visibility": "when-relevant"
+      },
+      "loclabel": {
+        "labelKey": "status.loclabel",
+        "display": "text",
+        "visibility": "when-relevant"
+      }
+    },
+    "layouts": {
+      "legacyStatusTabs": [
+        {
+          "id": "OVERVIEW",
+          "icon": "💠",
+          "label": "Hunter Card"
+        },
+        {
+          "id": "DETAILS",
+          "icon": "🗡️",
+          "label": "Gear & Skills"
+        },
+        {
+          "id": "RELATIONSHIPS",
+          "icon": "💞",
+          "label": "Partners & Bonds"
+        },
+        {
+          "id": "HOUSE",
+          "icon": "🏢",
+          "label": "Guild & Assets"
+        },
+        {
+          "id": "TRIBULATION",
+          "icon": "🌀",
+          "label": "Gate Resonance"
+        },
+        {
+          "id": "CHRONICLE",
+          "icon": "🏅",
+          "label": "Raid Honors"
+        },
+        {
+          "id": "SYSTEM_WINDOW",
+          "icon": "🪟",
+          "label": "System Window"
+        },
+        {
+          "id": "RAID_GEAR",
+          "icon": "🛡️",
+          "label": "Cores & Loadout"
+        }
+      ],
+      "headings": {
+        "identity": "💠 HUNTER CLASS & BLESSING",
+        "vitals": "💠 STATS, MANA & CREDITS",
+        "details": "💠 CLASS TRAITS, ARTIFACTS & GUILD"
+      }
+    }
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "id": "content.character-traits.veil_horror_aptitudes_1",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Veil Lore",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "character-traits"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/character-traits/veil_horror_aptitudes_1.json",
+    "legacyIds": [
+      "character-traits:veil_horror_aptitudes_1"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "aptitude",
+      "name": "Veil Lore",
+      "customFields": {
+        "legacyPayload": {
+          "name": "Veil Lore",
+          "sourceField": "aptitudes"
+        },
+        "sourceCollection": "character-traits",
+        "sourceField": "aptitudes"
+      },
+      "mechanicalProfile": {
+        "domain": "aptitude",
+        "operationalLifecycle": [
+          "validate-content-contract",
+          "resolve-context",
+          "expose-content-to-caller",
+          "record-use"
+        ],
+        "candidateEffectFamilies": [],
+        "completionStatus": "definition_ready_handler_required",
+        "assumptionsRequireReview": true
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "veil_horror_aptitudes_1",
+      "kind": "definition",
+      "payload": {
+        "name": "Veil Lore",
+        "sourceField": "aptitudes"
+      },
+      "provenance": {
+        "legacyId": "veil_horror",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/veil_horror.json",
+        "sourcePath": "pool.aptitudes[0]",
+        "sourceHash": "05bd624f25da345dd57514415678f5c1435e1bfca8c01076d09d027038c171d8"
+      }
+    },
+    "sourceHash": "227086960a61aa760bf1a14f232433b87e5eb28c132e643c028780bcc7fbb60f",
+    "sourcePayloadHash": "92131c3289edf8122d70e0b96fab066405fcf78c3fbc6cbfcbd5bf16de93b83d",
+    "legacyAliases": [
+      "veil_horror_aptitudes_1"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "character-traits",
+      "sourceFile": "veil_horror_aptitudes_1.json",
+      "sourceFields": [
+        "name",
+        "sourceField"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "aptitude",
+      "subtype": "aptitude",
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-content-contract",
+        "resolve-context",
+        "expose-content-to-caller",
+        "record-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "92131c3289edf8122d70e0b96fab066405fcf78c3fbc6cbfcbd5bf16de93b83d"
+  }
+}

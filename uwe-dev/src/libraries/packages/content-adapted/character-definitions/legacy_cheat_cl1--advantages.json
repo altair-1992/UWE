@@ -1,0 +1,205 @@
+{
+  "id": "content.advantages.legacy_cheat_cl1",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Daily Check-In System",
+  "description": "A recurring reward mechanism tied to a daily or periodic check-in ritual.",
+  "tags": [
+    "legacy-migrated",
+    "advantages"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/advantages/legacy_cheat_cl1.json",
+    "legacyIds": [
+      "advantages:legacy_cheat_cl1"
+    ],
+    "legacyCategory": "special-advantage",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "advantage",
+      "name": "Daily Check-In System",
+      "description": "A recurring reward mechanism tied to a daily or periodic check-in ritual.",
+      "customFields": {
+        "legacyPayload": {
+          "id": "legacy_cheat_cl1",
+          "name": "Daily Check-In System",
+          "category": "system",
+          "description": "A recurring reward mechanism tied to a daily or periodic check-in ritual.",
+          "details": {
+            "overview": "A recurring reward mechanism tied to a daily or periodic check-in ritual.",
+            "capabilities": "Claim scheduled rewards; maintain streaks; unlock milestone packages; optionally choose between reward tracks.",
+            "activation": "Requires a defined reset time, valid claim window and check-in action. Decide how time zones, travel, sleep and interrupted days work.",
+            "progression": "Streak milestones unlock better reward pools, bonus choices or permanent perks; define missed-day grace and recovery rules.",
+            "resources": "Rewards may be fixed, random or selected from a bounded pool. Avoid assuming unlimited free resources.",
+            "risks": "Streak pressure, exploit attempts, false claims, escalating obligations or rewards that create unwanted attention.",
+            "hooks": "Who defines the schedule, and can the protagonist negotiate, pause or permanently retire the system?"
+          },
+          "suggestedLimits": "Rewards only come from a fixed daily ritual; missing days resets the streak",
+          "growthStages": [
+            "Day One",
+            "Weekly Streak",
+            "Monthly Streak",
+            "Yearly Streak",
+            "Eternal Streak"
+          ],
+          "compatibleWorlds": "*",
+          "conflictsWith": [],
+          "requires": [],
+          "effects": [],
+          "source": {
+            "type": "legacy_cheat_library",
+            "id": "cl1",
+            "index": 1
+          },
+          "custom": false
+        },
+        "sourceCollection": "advantages"
+      },
+      "mechanicalProfile": {
+        "domain": "advantage",
+        "operationalLifecycle": [
+          "validate-content-contract",
+          "resolve-context",
+          "expose-content-to-caller",
+          "record-use"
+        ],
+        "candidateEffectFamilies": [],
+        "completionStatus": "definition_ready_handler_required",
+        "assumptionsRequireReview": false
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "legacy_cheat_cl1",
+      "kind": "special-advantage",
+      "payload": {
+        "id": "legacy_cheat_cl1",
+        "name": "Daily Check-In System",
+        "category": "system",
+        "description": "A recurring reward mechanism tied to a daily or periodic check-in ritual.",
+        "details": {
+          "overview": "A recurring reward mechanism tied to a daily or periodic check-in ritual.",
+          "capabilities": "Claim scheduled rewards; maintain streaks; unlock milestone packages; optionally choose between reward tracks.",
+          "activation": "Requires a defined reset time, valid claim window and check-in action. Decide how time zones, travel, sleep and interrupted days work.",
+          "progression": "Streak milestones unlock better reward pools, bonus choices or permanent perks; define missed-day grace and recovery rules.",
+          "resources": "Rewards may be fixed, random or selected from a bounded pool. Avoid assuming unlimited free resources.",
+          "risks": "Streak pressure, exploit attempts, false claims, escalating obligations or rewards that create unwanted attention.",
+          "hooks": "Who defines the schedule, and can the protagonist negotiate, pause or permanently retire the system?"
+        },
+        "suggestedLimits": "Rewards only come from a fixed daily ritual; missing days resets the streak",
+        "growthStages": [
+          "Day One",
+          "Weekly Streak",
+          "Monthly Streak",
+          "Yearly Streak",
+          "Eternal Streak"
+        ],
+        "compatibleWorlds": "*",
+        "conflictsWith": [],
+        "requires": [],
+        "effects": [],
+        "source": {
+          "type": "legacy_cheat_library",
+          "id": "cl1",
+          "index": 1
+        },
+        "custom": false
+      },
+      "provenance": {
+        "legacyId": "legacy_cheat_cl1",
+        "legacyCategory": "special-advantage",
+        "sourceFile": "engine/creation-extension-system.js",
+        "snapshotFile": "advantages/legacy_cheat_cl1.json",
+        "sourcePath": "",
+        "sourceHash": "3aaaf725a1ea10cd51087eb48ff8fe956c33b8ea24df6f0d0d6ad2356d6baeec"
+      }
+    },
+    "sourceHash": "7adebd96bb6e20bbeffc6927af1ba3d7eec04ce454f85848a22aceff8d397e34",
+    "sourcePayloadHash": "3aaaf725a1ea10cd51087eb48ff8fe956c33b8ea24df6f0d0d6ad2356d6baeec",
+    "legacyAliases": [
+      "legacy_cheat_cl1"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "advantages",
+      "sourceFile": "legacy_cheat_cl1.json",
+      "sourceFields": [
+        "category",
+        "compatibleWorlds",
+        "conflictsWith",
+        "custom",
+        "description",
+        "details",
+        "effects",
+        "growthStages",
+        "id",
+        "name",
+        "requires",
+        "source",
+        "suggestedLimits"
+      ],
+      "unmappedPayloadFields": [
+        "category",
+        "compatibleWorlds",
+        "conflictsWith",
+        "custom",
+        "details",
+        "effects",
+        "growthStages",
+        "requires",
+        "source",
+        "suggestedLimits"
+      ]
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "advantage",
+      "subtype": "advantage",
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "effects"
+        ],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-content-contract",
+        "resolve-context",
+        "expose-content-to-caller",
+        "record-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "1c3de0a779ee6a1a505cc05f748a7e78fe6578c3b3b89dc6f60e5fd4302a18b9"
+  }
+}

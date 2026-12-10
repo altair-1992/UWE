@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "uwe://schemas/categories/world-region.schema.json",
+  "title": "UWE World Region Package",
+  "description": "Canonical world-region content package.",
+  "allOf": [
+    {
+      "$ref": "uwe://schemas/content-package.schema.json"
+    }
+  ],
+  "properties": {
+    "type": {
+      "const": "world-region"
+    },
+    "contributions": {
+      "type": "object",
+      "required": [
+        "region"
+      ],
+      "properties": {
+        "region": {
+          "type": "object",
+          "required": [
+            "name"
+          ],
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "sourceCollection": {
+              "const": "regions"
+            },
+            "sourceField": {
+              "type": "string"
+            },
+            "customFields": {
+              "type": "object"
+            }
+          },
+          "additionalProperties": true
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "required": [
+    "type",
+    "contributions"
+  ],
+  "unevaluatedProperties": false
+}

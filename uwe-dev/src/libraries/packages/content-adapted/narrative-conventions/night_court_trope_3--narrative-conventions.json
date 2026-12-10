@@ -1,0 +1,108 @@
+{
+  "id": "content.narrative-conventions.night_court_trope_3",
+  "type": "narrative-convention",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Leyline node war",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "narrative-conventions"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/narrative-conventions/night_court_trope_3.json",
+    "legacyIds": [
+      "narrative-conventions:night_court_trope_3"
+    ],
+    "legacyCategory": "narrative-conventions",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Narrative convention is narration-only; no simulation or character mechanics are inferred.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "convention": {
+      "kind": "trope",
+      "value": "Leyline node war",
+      "label": "Leyline node war",
+      "application": "narrative-only",
+      "customFields": {
+        "type": "trope",
+        "value": "Leyline node war"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "night_court_trope_3",
+      "kind": "definition",
+      "payload": {
+        "type": "trope",
+        "value": "Leyline node war"
+      },
+      "provenance": {
+        "legacyId": "night_court",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/night_court.json",
+        "sourcePath": "lore.tropes.items[2]",
+        "sourceHash": "ba7b8f50a083f89c1c434a80353a07ae20bea69e749846aec1a8c0c09624032d"
+      }
+    },
+    "sourceHash": "1ce40b27366ff49e05aac3abf5b5b2c81c344e64dd4d90a93abd71a1a77185b7",
+    "sourcePayloadHash": "c0f49b8d9727eae7ff84ee01a91e14a4f73731bf182be718434a623597ea8c77",
+    "legacyAliases": [
+      "night_court"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "narrative-conventions",
+      "sourceFile": "night_court_trope_3.json",
+      "sourceFields": [
+        "type",
+        "value"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "c0f49b8d9727eae7ff84ee01a91e14a4f73731bf182be718434a623597ea8c77"
+  }
+}

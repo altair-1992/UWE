@@ -1,0 +1,108 @@
+{
+  "id": "content.narrative-conventions.iron_inquisitor_trope_3",
+  "type": "narrative-convention",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Inquisition tribunal",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "narrative-conventions"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/narrative-conventions/iron_inquisitor_trope_3.json",
+    "legacyIds": [
+      "narrative-conventions:iron_inquisitor_trope_3"
+    ],
+    "legacyCategory": "narrative-conventions",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Narrative convention is narration-only; no simulation or character mechanics are inferred.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "convention": {
+      "kind": "trope",
+      "value": "Inquisition tribunal",
+      "label": "Inquisition tribunal",
+      "application": "narrative-only",
+      "customFields": {
+        "type": "trope",
+        "value": "Inquisition tribunal"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "iron_inquisitor_trope_3",
+      "kind": "definition",
+      "payload": {
+        "type": "trope",
+        "value": "Inquisition tribunal"
+      },
+      "provenance": {
+        "legacyId": "iron_inquisitor",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/iron_inquisitor.json",
+        "sourcePath": "lore.tropes.items[2]",
+        "sourceHash": "31cac8ef1324e1e2aeb83a0d4bed5adbb235d5215713f5b5ad9eb3d27e6dd95e"
+      }
+    },
+    "sourceHash": "d52cc956faf0f1b64d2ff31f0bbc4364184699f7c2d930c20ae46c2ce5cd1312",
+    "sourcePayloadHash": "2b5757412de6f92cfd5ef4c67ca51513355d43a27e513ee68ca02deb4c7a64fd",
+    "legacyAliases": [
+      "iron_inquisitor"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "narrative-conventions",
+      "sourceFile": "iron_inquisitor_trope_3.json",
+      "sourceFields": [
+        "type",
+        "value"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "2b5757412de6f92cfd5ef4c67ca51513355d43a27e513ee68ca02deb4c7a64fd"
+  }
+}

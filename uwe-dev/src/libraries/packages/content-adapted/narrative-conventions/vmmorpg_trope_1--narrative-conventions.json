@@ -1,0 +1,108 @@
+{
+  "id": "content.narrative-conventions.vmmorpg_trope_1",
+  "type": "narrative-convention",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Player avatar",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "narrative-conventions"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/narrative-conventions/vmmorpg_trope_1.json",
+    "legacyIds": [
+      "narrative-conventions:vmmorpg_trope_1"
+    ],
+    "legacyCategory": "narrative-conventions",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Narrative convention is narration-only; no simulation or character mechanics are inferred.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "convention": {
+      "kind": "trope",
+      "value": "Player avatar",
+      "label": "Player avatar",
+      "application": "narrative-only",
+      "customFields": {
+        "type": "trope",
+        "value": "Player avatar"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "vmmorpg_trope_1",
+      "kind": "definition",
+      "payload": {
+        "type": "trope",
+        "value": "Player avatar"
+      },
+      "provenance": {
+        "legacyId": "vmmorpg",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/vmmorpg.json",
+        "sourcePath": "lore.tropes.items[0]",
+        "sourceHash": "8e316b4566cbff55d472cb3374d9ee713e57e2574a1014964e8f3990542d4f7c"
+      }
+    },
+    "sourceHash": "16eaf97870a78c9060f6aa3731ab93075f703c495688b1b6a385d557b7c7e98c",
+    "sourcePayloadHash": "574d0b4efa2c88a10c63eec09189dcd3b99767cc37ad1634f46934552e977c62",
+    "legacyAliases": [
+      "vmmorpg"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "narrative-conventions",
+      "sourceFile": "vmmorpg_trope_1.json",
+      "sourceFields": [
+        "type",
+        "value"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "574d0b4efa2c88a10c63eec09189dcd3b99767cc37ad1634f46934552e977c62"
+  }
+}

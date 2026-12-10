@@ -1,0 +1,123 @@
+{
+  "id": "content.character-traits.rim_smuggler_bodies_2",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Tactical Recon Build",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "character-traits"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/character-traits/rim_smuggler_bodies_2.json",
+    "legacyIds": [
+      "character-traits:rim_smuggler_bodies_2"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "body-template",
+      "name": "Tactical Recon Build",
+      "customFields": {
+        "legacyPayload": {
+          "name": "Tactical Recon Build",
+          "sourceField": "bodies"
+        },
+        "sourceCollection": "character-traits",
+        "sourceField": "bodies"
+      },
+      "mechanicalProfile": {
+        "domain": "body-template",
+        "operationalLifecycle": [
+          "validate-content-contract",
+          "resolve-context",
+          "expose-content-to-caller",
+          "record-use"
+        ],
+        "candidateEffectFamilies": [],
+        "completionStatus": "definition_ready_handler_required",
+        "assumptionsRequireReview": true
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "rim_smuggler_bodies_2",
+      "kind": "definition",
+      "payload": {
+        "name": "Tactical Recon Build",
+        "sourceField": "bodies"
+      },
+      "provenance": {
+        "legacyId": "rim_smuggler",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/rim_smuggler.json",
+        "sourcePath": "pool.bodies[1]",
+        "sourceHash": "75a6c194fd09a7eceb55ef1ac56c36e48258f63df5f1685855f0c8327ce25a95"
+      }
+    },
+    "sourceHash": "3f06827051dc6d0b00cf3d4a20e37647583d8deef60909c3136d75f1e7bfb8a9",
+    "sourcePayloadHash": "0fd6b01d60cf0cc60a258cdacd9851c2f0a1e0892cc2bf0ceb37bf565982f937",
+    "legacyAliases": [
+      "rim_smuggler_bodies_2"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "character-traits",
+      "sourceFile": "rim_smuggler_bodies_2.json",
+      "sourceFields": [
+        "name",
+        "sourceField"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "body-template",
+      "subtype": "body-template",
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-content-contract",
+        "resolve-context",
+        "expose-content-to-caller",
+        "record-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "0fd6b01d60cf0cc60a258cdacd9851c2f0a1e0892cc2bf0ceb37bf565982f937"
+  }
+}

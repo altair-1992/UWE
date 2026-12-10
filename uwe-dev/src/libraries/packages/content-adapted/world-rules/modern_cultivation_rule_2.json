@@ -1,0 +1,164 @@
+{
+  "id": "content.world-rules.modern_cultivation_rule_2",
+  "type": "world-rule",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "modern_cultivation_rule_2",
+  "description": "",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/world-rules/modern_cultivation_rule_2.json",
+    "legacyIds": [
+      "world-rules:modern_cultivation_rule_2"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5a-direct-text-semantic-adapter-v1",
+    "notes": [
+      "Original source record retained without field loss in extensions.migrationRecord.",
+      "Authority/domain/category defaults are explicitly marked as migration classifications, not asserted source facts."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Legacy compatibility was not inferred where no explicit structured references existed."
+    ]
+  },
+  "contributions": {
+    "rule": {
+      "key": "modern_cultivation_rule_2",
+      "statement": "Qi nodes in skyscrapers make cities prime cultivation territory.",
+      "domain": "custom",
+      "source": {
+        "type": "legacy-migration",
+        "id": "modern_cultivation"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "modern_cultivation_rule_2",
+      "kind": "definition",
+      "payload": {
+        "text": "Qi nodes in skyscrapers make cities prime cultivation territory.",
+        "scope": "variant"
+      },
+      "provenance": {
+        "legacyId": "modern_cultivation",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/modern_cultivation.json",
+        "sourcePath": "lore.rules.items[1]",
+        "sourceHash": "6a1cf9278f30ebc5b3414a8a4edaf566094ff1d5a8caea4b92ade48ffc3ac30b"
+      }
+    },
+    "sourceHash": "a547af876c2291b0e8401679f32c6da012195052683a0658f13bee31d36de399",
+    "sourcePayloadHash": "2c3e16973df59e8b89315c587c2345ea983cd52eea08ad0666b1bd01566aa1f9",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "world-rules",
+      "contributionKey": "rule",
+      "classification": "direct-text-field"
+    },
+    "rawLegacyAliases": [
+      "modern_cultivation_rule_2"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "rules",
+      "subtype": null,
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "scope"
+        ],
+        "keywordCandidates": {
+          "tags": [
+            "cultivation",
+            "resource-cultivation"
+          ],
+          "candidateEffectFamilies": [
+            "cultivation",
+            "resource-cultivation"
+          ],
+          "evidence": "name-description-and-preserved-payload-keyword-match"
+        }
+      },
+      "executionLifecycle": [
+        "match-rule-scope",
+        "evaluate-conditions",
+        "resolve-priority-and-conflicts",
+        "emit-rule-result"
+      ],
+      "executionReadiness": "mechanically_complete_assumption_bounded",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true,
+      "resolvedDesignDecisions": [
+        "runtime-transition-values",
+        "priority-or-conflict-policy"
+      ]
+    },
+    "mechanizationSourceHash": "2be618c0fa783f654e667aac9ae112ad2ed54f526013f354b036a577e4e69511",
+    "mechanicalCompletion": {
+      "completionVersion": "1.0.0",
+      "completionPhase": "H5.6k.1",
+      "completionMethod": "bounded_designed_completion",
+      "sourceFactsChanged": false,
+      "originalPayloadRetained": true,
+      "resolvedDecisions": [
+        {
+          "decision": "runtime-transition-values",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        },
+        {
+          "decision": "priority-or-conflict-policy",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        }
+      ],
+      "assumptions": [
+        "Generated behavior is a proposed standardized baseline, not recovered authorial intent.",
+        "No absent source fact, numerical resource pool, prerequisite, location coordinate, population or ownership is represented as source-defined.",
+        "Campaign-specific overrides may specialize this definition without changing the preserved legacy payload."
+      ],
+      "reviewStatus": "mechanically_complete_balance_or_context_review_required",
+      "requiresReview": true,
+      "transitionDefinition": {
+        "id": "content.world-rules.modern_cultivation_rule_2",
+        "domain": "rules",
+        "stateModel": "campaign-scoped-authoritative-state",
+        "transactional": true,
+        "aiPolicy": "may_propose_and_narrate_but_engine_validates_and_commits",
+        "idempotency": "same_event_id_applied_once",
+        "evaluation": {
+          "trigger": "explicit_event_or_state_query_only",
+          "condition": "all_declared_conditions_must_pass",
+          "unknownCondition": "fail_closed_with_diagnostic",
+          "effect": "apply_only_declared_effects",
+          "noEffect": "evaluate_as_constraint_or_annotation_without_state_mutation"
+        },
+        "conflictPolicy": "explicit_priority_then_composition_precedence_then_stable_id; mutually_exclusive_conflict_blocks_both_and_emits_diagnostic",
+        "compositionPrecedence": [
+          "campaign_override",
+          "modifier",
+          "variant",
+          "foundation",
+          "global_default"
+        ]
+      },
+      "runtimeContract": "campaign-transition-v1"
+    }
+  }
+}

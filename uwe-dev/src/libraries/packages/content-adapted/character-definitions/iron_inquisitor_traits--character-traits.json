@@ -1,0 +1,197 @@
+{
+  "id": "content.character-traits.iron_inquisitor_traits",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "iron_inquisitor_traits",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "character-traits"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/character-traits/iron_inquisitor_traits.json",
+    "legacyIds": [
+      "character-traits:iron_inquisitor_traits"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "trait",
+      "name": "iron_inquisitor_traits",
+      "customFields": {
+        "legacyPayload": {
+          "labelA": "Inquisition Rank",
+          "labelB": "Seal Method",
+          "optionsA": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "initiator",
+                "name": "Inquisitor Initiate",
+                "mult": 1.1,
+                "weight": 12
+              },
+              {
+                "id": "high_inquisitor",
+                "name": "High Inquisitor",
+                "mult": 1.25,
+                "weight": 6
+              }
+            ]
+          },
+          "optionsB": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "lead_seal",
+                "name": "Lead-Seal Binding",
+                "mult": 1.15,
+                "weight": 9
+              },
+              {
+                "id": "iron_ward",
+                "name": "Iron Ward Technique",
+                "mult": 1.2,
+                "weight": 8
+              }
+            ]
+          }
+        },
+        "sourceCollection": "character-traits"
+      },
+      "mechanicalProfile": {
+        "domain": "trait",
+        "operationalLifecycle": [
+          "validate-content-contract",
+          "resolve-context",
+          "expose-content-to-caller",
+          "record-use"
+        ],
+        "candidateEffectFamilies": [],
+        "completionStatus": "definition_ready_handler_required",
+        "assumptionsRequireReview": true
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "iron_inquisitor_traits",
+      "kind": "definition",
+      "payload": {
+        "labelA": "Inquisition Rank",
+        "labelB": "Seal Method",
+        "optionsA": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "initiator",
+              "name": "Inquisitor Initiate",
+              "mult": 1.1,
+              "weight": 12
+            },
+            {
+              "id": "high_inquisitor",
+              "name": "High Inquisitor",
+              "mult": 1.25,
+              "weight": 6
+            }
+          ]
+        },
+        "optionsB": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "lead_seal",
+              "name": "Lead-Seal Binding",
+              "mult": 1.15,
+              "weight": 9
+            },
+            {
+              "id": "iron_ward",
+              "name": "Iron Ward Technique",
+              "mult": 1.2,
+              "weight": 8
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "legacyId": "iron_inquisitor",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/iron_inquisitor.json",
+        "sourcePath": "traits",
+        "sourceHash": "31cac8ef1324e1e2aeb83a0d4bed5adbb235d5215713f5b5ad9eb3d27e6dd95e"
+      }
+    },
+    "sourceHash": "fdafc425b0b5b612c475f326285ae1bf938bc638f21826636277e4c740b08b36",
+    "sourcePayloadHash": "48c46152e8399ce2b940e63d899f594141032c47bc5c4ab1bfae26d73e76fba0",
+    "legacyAliases": [
+      "iron_inquisitor_traits"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "character-traits",
+      "sourceFile": "iron_inquisitor_traits.json",
+      "sourceFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ],
+      "unmappedPayloadFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ]
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "trait",
+      "subtype": "trait",
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-content-contract",
+        "resolve-context",
+        "expose-content-to-caller",
+        "record-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "6323d0f9a1ebf0e677b07f3749bc38337cbf95132e5577d89a0acb2ed0f7b1a8"
+  }
+}

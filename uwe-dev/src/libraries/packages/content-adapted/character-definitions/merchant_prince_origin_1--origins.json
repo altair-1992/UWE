@@ -1,0 +1,214 @@
+{
+  "id": "content.origins.merchant_prince_origin_1",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Wagon Apprentice",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "origins"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/origins/merchant_prince_origin_1.json",
+    "legacyIds": [
+      "origins:merchant_prince_origin_1"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "origin",
+      "name": "Wagon Apprentice",
+      "customFields": {
+        "legacyPayload": {
+          "name": "Wagon Apprentice",
+          "stage": 0,
+          "resources": {
+            "silver": 50
+          }
+        },
+        "sourceCollection": "origins",
+        "legacyStage": 0,
+        "startingResources": {
+          "silver": 50
+        }
+      },
+      "mechanicalProfile": {
+        "domain": "origin",
+        "operationalLifecycle": [
+          "validate-selection-constraints",
+          "apply-starting-background",
+          "apply-starting-resources",
+          "record-origin"
+        ],
+        "candidateEffectFamilies": [
+          "elemental-ice"
+        ],
+        "completionStatus": "proposal_complete_semantics_pending",
+        "assumptionsRequireReview": true
+      },
+      "mechanicalCompletionRef": "extensions.mechanicalCompletion"
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "merchant_prince_origin_1",
+      "kind": "definition",
+      "payload": {
+        "name": "Wagon Apprentice",
+        "stage": 0,
+        "resources": {
+          "silver": 50
+        }
+      },
+      "provenance": {
+        "legacyId": "merchant_prince",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/merchant_prince.json",
+        "sourcePath": "origins.items[0]",
+        "sourceHash": "2f3b01e2681f62ad666d4498aa38775d6420eb3b1ccca2bbb5d6e6cb68cc4be9"
+      }
+    },
+    "sourceHash": "5d708654e5029240ba16f61f69677ee55d39abb681a9355ee7271e809a278227",
+    "sourcePayloadHash": "4b043514ac3f12bc4048fc6513a8cad9fda97c1a5ac2c29998ab2e5555f5de1b",
+    "legacyAliases": [
+      "merchant_prince_origin_1"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "origins",
+      "sourceFile": "merchant_prince_origin_1.json",
+      "sourceFields": [
+        "name",
+        "resources",
+        "stage"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "origin",
+      "subtype": "origin",
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "resources"
+        ],
+        "keywordCandidates": {
+          "tags": [
+            "elemental-ice"
+          ],
+          "candidateEffectFamilies": [
+            "elemental-ice"
+          ],
+          "evidence": "name-description-and-preserved-payload-keyword-match"
+        }
+      },
+      "executionLifecycle": [
+        "validate-selection-constraints",
+        "apply-starting-background",
+        "apply-starting-resources",
+        "record-origin"
+      ],
+      "executionReadiness": "mechanically_complete_assumption_bounded",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true,
+      "resolvedDesignDecisions": [
+        "selection-constraints",
+        "state-effects",
+        "progression-or-lifecycle-rules"
+      ]
+    },
+    "mechanizationSourceHash": "39e203fb06a179cbe11337b390e1ecaa45693a7766acddc7bb4b178bafa44d74",
+    "mechanicalCompletion": {
+      "completionVersion": "1.0.0",
+      "completionPhase": "H5.6k.1",
+      "completionMethod": "bounded_designed_completion",
+      "sourceFactsChanged": false,
+      "originalPayloadRetained": true,
+      "resolvedDecisions": [
+        {
+          "decision": "selection-constraints",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        },
+        {
+          "decision": "state-effects",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        },
+        {
+          "decision": "progression-or-lifecycle-rules",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        }
+      ],
+      "assumptions": [
+        "Generated behavior is a proposed standardized baseline, not recovered authorial intent.",
+        "No absent source fact, numerical resource pool, prerequisite, location coordinate, population or ownership is represented as source-defined.",
+        "Campaign-specific overrides may specialize this definition without changing the preserved legacy payload."
+      ],
+      "reviewStatus": "mechanically_complete_balance_or_context_review_required",
+      "requiresReview": true,
+      "originDefinition": {
+        "id": "content.origins.merchant_prince_origin_1",
+        "selection": {
+          "slot": "primary_origin",
+          "maxPerCharacter": 1,
+          "requirements": [
+            "character_creation_in_progress",
+            "origin_compatible_with_campaign"
+          ],
+          "speciesAndLineage": "compatible_unless_explicit_constraint_exists",
+          "allowOverrideByCampaign": true
+        },
+        "stateEffects": {
+          "identityTags": [
+            "origin:wagon_apprentice"
+          ],
+          "startingResources": {
+            "silver": 50
+          },
+          "startingAttributes": {},
+          "startingItems": [],
+          "relationships": [],
+          "applyOnlyAtCampaignInitialization": true,
+          "noUnspecifiedStatsOrItemsGranted": true
+        },
+        "lifecycle": {
+          "persistence": "permanent_background_record",
+          "progression": "no_automatic_power_or_career_advancement",
+          "mayChangeThrough": "explicit_campaign_event_or_player_approved_rewrite",
+          "narrativeHooks": "available_to_narrative_context_not_authoritative_state_changes"
+        }
+      },
+      "runtimeContract": "character-origin-v1"
+    }
+  }
+}

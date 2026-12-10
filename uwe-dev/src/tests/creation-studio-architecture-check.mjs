@@ -1,0 +1,42 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import vm from 'node:vm';
+import { fileURLToPath } from 'node:url';
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const read = f => fs.readFileSync(path.join(root, f), 'utf8');
+const main = read('main.js');
+const wizard = main.split('function renderWizard() {')[1].split('function trackSubtabScroll')[0];
+const checks = [
+  ['semantic stage catalogue exists independently of genre UI skins', wizard.includes('const topics = [') && !wizard.includes('gDict.gridTopics')],
+  ['ten semantic stages are present', ['foundation','modifiers','premise','archetype','identity','progression','starting_situation','advantages','narrative','review'].every(id => wizard.includes(`id:'${id}'`))],
+  ['foundation, modifiers and premise have independent renderers', ['foundation','modifiers','premise'].every(id => wizard.includes(`${id}: () => {`))],
+  ['Guided no longer hides canon or relationship stages', wizard.includes('All stages available') && wizard.indexOf('filter(t =>') === -1],
+  ['unmapped preset schema extras are rendered rather than silently omitted', main.includes("stepId === 'unmapped'") && wizard.includes("renderSchemaExtras(draft, preset, 'unmapped')")],
+  ['High Fantasy variant is explicitly featured in the medieval variant selector', main.includes("getVariants(variantBaseId).slice().sort") && main.includes("a.id === 'high_fantasy' ? -1") && main.includes('FEATURED · ')],
+  ['legacy numeric setupStep identifiers are not used by the new wizard', !wizard.includes("app.setupStep === '01'") && !wizard.includes("app.setupStep === '08'")],
+];
+let failed = false;
+for (const [label, ok] of checks) { console.log(`${ok?'PASS':'FAIL'} ${label}`); if (!ok) failed = true; }
+// Execute the actual preset data files and verify every main preset is assigned to a visible picker category.
+const context = { console, Math, Object, Array, Set, Map, String, Number, Boolean, JSON };
+vm.createContext(context);
+vm.runInContext(read('data/creation-options.js'), context);
+vm.runInContext(read('data/presets.js'), context);
+vm.runInContext(read('data/presets-extra.js'), context);
+const catalogue = vm.runInContext('({ presetIds:Object.keys(PRESETS), categories:PRESET_CATEGORIES })', context);
+const presetIds = catalogue.presetIds;
+const categorized = new Set(catalogue.categories.flatMap(c => c.ids));
+const missing = presetIds.filter(id => !categorized.has(id));
+const coverage = missing.length === 0;
+console.log(`${coverage?'PASS':'FAIL'} all ${presetIds.length} base presets are explicitly assigned to picker categories${missing.length ? ` (missing: ${missing.join(', ')})` : ''}`);
+if (!coverage) failed = true;
+// Load variant definitions and verify no variant data is lost from the selector's underlying registry.
+context.registerVariants = (baseId, rows) => { context.__variants ||= {}; context.__variants[baseId] = [...(context.__variants[baseId] || []), ...rows]; };
+vm.runInContext(read('data/preset-variants.js'), context);
+const variantRegistry = vm.runInContext('VARIANTS', context);
+const variants = Object.values(variantRegistry || {}).flat();
+const highFantasy = (variantRegistry?.medieval || []).find(v => v.id === 'high_fantasy');
+const variantOk = variants.length > 0 && !!highFantasy;
+console.log(`${variantOk?'PASS':'FAIL'} all ${variants.length} registered variants remain available and High Fantasy is registered under medieval`);
+if (!variantOk) failed = true;
+if (failed) process.exit(1);

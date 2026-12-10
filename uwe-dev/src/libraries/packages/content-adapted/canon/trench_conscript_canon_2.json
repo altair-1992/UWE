@@ -1,0 +1,107 @@
+{
+  "id": "content.canon.trench_conscript_canon_2",
+  "type": "canon-entry",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "trench_conscript_canon_2",
+  "description": "",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/canon/trench_conscript_canon_2.json",
+    "legacyIds": [
+      "canon:trench_conscript_canon_2"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5a-direct-text-semantic-adapter-v1",
+    "notes": [
+      "Original source record retained without field loss in extensions.migrationRecord.",
+      "Authority/domain/category defaults are explicitly marked as migration classifications, not asserted source facts."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Legacy compatibility was not inferred where no explicit structured references existed."
+    ]
+  },
+  "contributions": {
+    "entry": {
+      "key": "trench_conscript_canon_2",
+      "statement": "Conscripts are expendable; officers care little for individual lives.",
+      "authority": "provisional",
+      "scope": "variant",
+      "source": {
+        "type": "legacy-migration",
+        "id": "trench_conscript"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "trench_conscript_canon_2",
+      "kind": "definition",
+      "payload": {
+        "text": "Conscripts are expendable; officers care little for individual lives.",
+        "scope": "variant"
+      },
+      "provenance": {
+        "legacyId": "trench_conscript",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/trench_conscript.json",
+        "sourcePath": "lore.canon.items[1]",
+        "sourceHash": "333c35b2cfec5e5e23ef5ac5738e28e9c9b1db6fcd6541b7b8ebce0c5ff67be1"
+      }
+    },
+    "sourceHash": "06d7fcad561771e9732c5fbb4e10962b232878368de8e8d0b57bfc3f4f23f513",
+    "sourcePayloadHash": "6c1dabb2daa58c35ce78ff0c1c5fec39dff722488881f5c4333ec532d12bbe96",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "canon",
+      "contributionKey": "entry",
+      "classification": "direct-text-field"
+    },
+    "rawLegacyAliases": [
+      "trench_conscript_canon_2"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "knowledge",
+      "subtype": null,
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "scope"
+        ],
+        "keywordCandidates": {
+          "tags": [
+            "elemental-ice"
+          ],
+          "candidateEffectFamilies": [
+            "elemental-ice"
+          ],
+          "evidence": "name-description-and-preserved-payload-keyword-match"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-authority-and-scope",
+        "retrieve-context",
+        "apply-canon-or-lore-constraint",
+        "record-knowledge-reference"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "b5691c46b544dc7ff37196902b494e60faa45f53d1f55c86850e6e4e203a5445"
+  }
+}

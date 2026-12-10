@@ -1,0 +1,131 @@
+{
+  "id": "frontier_settler",
+  "kind": "variant-package-contribution",
+  "payload": {
+    "id": "frontier_settler",
+    "name": "Frontier Settler",
+    "tagline": "Build a town where maps end.",
+    "worldName": "Another Life in Aethelgard — Frontier Settler",
+    "lore": {
+      "premise": "You reincarnated on the kingdom's wild frontier. Settlers carve homesteads from monster lands while the crown sends too little aid.",
+      "canon": {
+        "mode": "append",
+        "items": [
+          "Frontier towns need walls, farms, and defenders to survive.",
+          "Monster raids scale with settlement prosperity."
+        ]
+      },
+      "rules": {
+        "mode": "append",
+        "items": [
+          "Settlement growth needs food, labor, and protection.",
+          "Neglected frontier draws monsters and raiders."
+        ]
+      },
+      "tone": "Colony-building fantasy.",
+      "tropes": {
+        "mode": "replace",
+        "items": [
+          "Border Homestead",
+          "Monster Raid",
+          "Town Council",
+          "Supply Caravan"
+        ]
+      }
+    },
+    "traits": {
+      "labelA": "Settler Skill",
+      "labelB": "Town Role",
+      "optionsA": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "farm",
+            "name": "Homesteader",
+            "mult": 1,
+            "weight": 1
+          },
+          {
+            "id": "build",
+            "name": "Town Builder",
+            "mult": 1,
+            "weight": 1
+          }
+        ]
+      },
+      "optionsB": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "militia",
+            "name": "Militia Captain",
+            "mult": 1,
+            "weight": 1
+          },
+          {
+            "id": "healer",
+            "name": "Frontier Healer",
+            "mult": 1,
+            "weight": 1
+          }
+        ]
+      }
+    },
+    "origins": {
+      "mode": "append",
+      "items": [
+        {
+          "name": "Homesteader",
+          "stage": 0,
+          "resources": {}
+        },
+        {
+          "name": "Frontier Guard",
+          "stage": 1,
+          "resources": {}
+        }
+      ]
+    },
+    "pool": {
+      "bodies": [
+        "Frontier Frame",
+        "Builder Build"
+      ],
+      "aptitudes": [
+        "Farming",
+        "Fortification"
+      ],
+      "techniques": [
+        "Crop Tend",
+        "Wall Raise"
+      ],
+      "professions": [
+        "Settler",
+        "Militia"
+      ],
+      "regions": [
+        "Border Homestead",
+        "Wild Marches"
+      ],
+      "places": [
+        "Town Hall",
+        "Watchtower"
+      ]
+    },
+    "skin": {
+      "badge": "🏡",
+      "titles": {
+        "start": "Settler"
+      }
+    },
+    "mainId": "isekai"
+  },
+  "provenance": {
+    "legacyId": "frontier_settler",
+    "legacyCategory": "legacy-variant",
+    "sourceFile": "data/preset-variants.js",
+    "snapshotFile": "variants/frontier_settler.json",
+    "sourcePath": "",
+    "sourceHash": "56c96ec75105fcbf7461a255600800052afdd59e10251d5eb43d97f6c0f7dcb5"
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "id": "content.lore.veil_hunter_premise",
+  "type": "lore-entry",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Veil Hunter",
+  "description": "",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/lore/veil_hunter_premise.json",
+    "legacyIds": [
+      "lore:veil_hunter_premise"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5a-direct-text-semantic-adapter-v1",
+    "notes": [
+      "Original source record retained without field loss in extensions.migrationRecord.",
+      "Authority/domain/category defaults are explicitly marked as migration classifications, not asserted source facts."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Legacy compatibility was not inferred where no explicit structured references existed."
+    ]
+  },
+  "contributions": {
+    "entry": {
+      "key": "veil_hunter_premise",
+      "title": "Veil Hunter",
+      "body": "You are a freelance hunter of things that cross the Veil — rogue spirits, escaped familiars, and oathbreakers who expose the hidden world to mundane eyes.",
+      "category": "variant",
+      "tags": [],
+      "visibility": "known",
+      "retrievalHints": [
+        "variant"
+      ]
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "veil_hunter_premise",
+      "kind": "definition",
+      "payload": {
+        "title": "Veil Hunter",
+        "text": "You are a freelance hunter of things that cross the Veil — rogue spirits, escaped familiars, and oathbreakers who expose the hidden world to mundane eyes.",
+        "scope": "variant"
+      },
+      "provenance": {
+        "legacyId": "veil_hunter",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/veil_hunter.json",
+        "sourcePath": "lore.premise",
+        "sourceHash": "ee220a117fece7d5cb5b81cdd121bd3502870f85ca589e55c6e73e841d175c60"
+      }
+    },
+    "sourceHash": "9ff62335dcc3022b685c4a7fc0a320cd8ef0f426460b968ca68ceb4de5d3119e",
+    "sourcePayloadHash": "935476458f699b7e14c2f55cd31ffaf295856dba7997d5931d1a62228f6d7df8",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "lore",
+      "contributionKey": "entry",
+      "classification": "direct-text-field"
+    },
+    "rawLegacyAliases": [
+      "veil_hunter_premise"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "knowledge",
+      "subtype": null,
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "scope"
+        ],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-authority-and-scope",
+        "retrieve-context",
+        "apply-canon-or-lore-constraint",
+        "record-knowledge-reference"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "0afd7bb8eb48969f341f7b51b37150c9830d4a86bf509493a979082a691ef27f"
+  }
+}

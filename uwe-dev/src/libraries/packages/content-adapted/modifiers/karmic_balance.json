@@ -1,0 +1,240 @@
+{
+  "id": "content.modifiers.karmic_balance",
+  "type": "world-modifier",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Karmic Consequences",
+  "description": "Actions accumulate metaphysical consequences that can influence later events.",
+  "tags": [
+    "karma",
+    "fate"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/modifiers/karmic_balance.json",
+    "legacyIds": [
+      "modifiers:karmic_balance"
+    ],
+    "legacyCategory": "world-modifier",
+    "transformation": "h5.4a-safe-modifier-envelope-v1",
+    "notes": [
+      "Original record is preserved byte-semantically in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "foundations": [
+      "cultivation",
+      "high_fantasy",
+      "wuxia",
+      "custom"
+    ],
+    "notes": [
+      "Compatibility values retained as source values; identifier resolution is deferred to H5.4b."
+    ]
+  },
+  "contributions": {
+    "modifier": {
+      "scope": "mixed",
+      "contributions": {
+        "legacyPayload": {
+          "id": "karmic_balance",
+          "name": "Karmic Consequences",
+          "description": "Actions accumulate metaphysical consequences that can influence later events.",
+          "category": "metaphysical",
+          "compatibleWorlds": [
+            "cultivation",
+            "high_fantasy",
+            "wuxia",
+            "custom"
+          ],
+          "addsMechanics": [
+            "karma_records",
+            "karmic_consequences"
+          ],
+          "ruleDirectives": [
+            "Consequential actions may create karmic debts or affinities, but outcomes must follow established causes rather than arbitrary punishment."
+          ],
+          "tags": [
+            "karma",
+            "fate"
+          ],
+          "type": "creation_option",
+          "conflictsWith": [],
+          "requires": [],
+          "overrides": [],
+          "creationFields": [],
+          "categoryGroup": "metaphysical",
+          "compatibilityMode": "warning",
+          "parameters": {
+            "intensity": "moderate",
+            "scope": "global"
+          }
+        }
+      },
+      "compatibility": {
+        "mode": "warning",
+        "foundations": [
+          "cultivation",
+          "high_fantasy",
+          "wuxia",
+          "custom"
+        ]
+      },
+      "conflicts": [],
+      "requirements": [],
+      "mergePolicy": {
+        "legacy": "add"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "karmic_balance",
+      "kind": "world-modifier",
+      "payload": {
+        "id": "karmic_balance",
+        "name": "Karmic Consequences",
+        "description": "Actions accumulate metaphysical consequences that can influence later events.",
+        "category": "metaphysical",
+        "compatibleWorlds": [
+          "cultivation",
+          "high_fantasy",
+          "wuxia",
+          "custom"
+        ],
+        "addsMechanics": [
+          "karma_records",
+          "karmic_consequences"
+        ],
+        "ruleDirectives": [
+          "Consequential actions may create karmic debts or affinities, but outcomes must follow established causes rather than arbitrary punishment."
+        ],
+        "tags": [
+          "karma",
+          "fate"
+        ],
+        "type": "creation_option",
+        "conflictsWith": [],
+        "requires": [],
+        "overrides": [],
+        "creationFields": [],
+        "categoryGroup": "metaphysical",
+        "compatibilityMode": "warning",
+        "parameters": {
+          "intensity": "moderate",
+          "scope": "global"
+        }
+      },
+      "provenance": {
+        "legacyId": "karmic_balance",
+        "legacyCategory": "world-modifier",
+        "sourceFile": "engine/world-composition.js",
+        "snapshotFile": "modifiers/karmic_balance.json",
+        "sourcePath": "",
+        "sourceHash": "8201e17355b6620c87e3ea4e935a05dcf8811acbd71d4368e620d95e80cadd4e"
+      }
+    },
+    "sourceHash": "4c6772aac1edf8d518e3d14cff676eb492a541106c31c04838435bb650f7709a",
+    "sourcePayloadHash": "8201e17355b6620c87e3ea4e935a05dcf8811acbd71d4368e620d95e80cadd4e",
+    "rawLegacyAliases": [
+      "karmic_balance"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "world-system",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-compatibility",
+        "apply-modifier-policy",
+        "recompute-derived-world-capabilities",
+        "record-world-system-change"
+      ],
+      "executionReadiness": "mechanically_complete_assumption_bounded",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true,
+      "resolvedDesignDecisions": [
+        "runtime-transition-values",
+        "priority-or-conflict-policy"
+      ]
+    },
+    "mechanizationSourceHash": "561e7b8990402a3a0d4c7e3d18e2a37ebf206ce1ddb1c50a2ed8b1e7b31cd5e9",
+    "mechanicalCompletion": {
+      "completionVersion": "1.0.0",
+      "completionPhase": "H5.6k.1",
+      "completionMethod": "bounded_designed_completion",
+      "sourceFactsChanged": false,
+      "originalPayloadRetained": true,
+      "resolvedDecisions": [
+        {
+          "decision": "runtime-transition-values",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        },
+        {
+          "decision": "priority-or-conflict-policy",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        }
+      ],
+      "assumptions": [
+        "Generated behavior is a proposed standardized baseline, not recovered authorial intent.",
+        "No absent source fact, numerical resource pool, prerequisite, location coordinate, population or ownership is represented as source-defined.",
+        "Campaign-specific overrides may specialize this definition without changing the preserved legacy payload."
+      ],
+      "reviewStatus": "mechanically_complete_balance_or_context_review_required",
+      "requiresReview": true,
+      "transitionDefinition": {
+        "id": "content.modifiers.karmic_balance",
+        "domain": "world-system",
+        "stateModel": "campaign-scoped-authoritative-state",
+        "transactional": true,
+        "aiPolicy": "may_propose_and_narrate_but_engine_validates_and_commits",
+        "idempotency": "same_event_id_applied_once",
+        "activation": {
+          "mode": "campaign_configuration_toggle",
+          "default": "inactive_unless_selected_or_explicitly_enabled",
+          "stateField": "worldSystems.karmic_consequences.active"
+        },
+        "transitions": [
+          {
+            "event": "enable",
+            "from": [
+              false
+            ],
+            "to": true
+          },
+          {
+            "event": "disable",
+            "from": [
+              true
+            ],
+            "to": false
+          }
+        ],
+        "effects": "only declared feature contributions; no implied numeric effects",
+        "conflictPolicy": "merge_non_conflicting; same-key conflict resolved by campaign override > modifier > variant > foundation > global; equal-priority conflict blocks commit and emits diagnostic"
+      },
+      "runtimeContract": "campaign-transition-v1"
+    }
+  }
+}

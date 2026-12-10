@@ -1,0 +1,197 @@
+{
+  "id": "content.character-traits.post_apocalyptic_traits",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "post_apocalyptic_traits",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "character-traits"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/character-traits/post_apocalyptic_traits.json",
+    "legacyIds": [
+      "character-traits:post_apocalyptic_traits"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "trait",
+      "name": "post_apocalyptic_traits",
+      "customFields": {
+        "legacyPayload": {
+          "labelA": "Wasteland Specialty",
+          "labelB": "Survival Edge",
+          "optionsA": [
+            {
+              "id": "tinker",
+              "name": "Scrap Tinker & Jury-Rigger",
+              "mult": 1.2,
+              "weight": 10
+            },
+            {
+              "id": "tracker",
+              "name": "Ash Tracker & Marksman",
+              "mult": 1.15,
+              "weight": 10
+            },
+            {
+              "id": "medic",
+              "name": "Field Medic & Chem-Brewer",
+              "mult": 1.15,
+              "weight": 9
+            }
+          ],
+          "optionsB": [
+            {
+              "id": "iron_gut",
+              "name": "Cast-Iron Stomach",
+              "mult": 1.15,
+              "weight": 10
+            },
+            {
+              "id": "cold_nerve",
+              "name": "Cold Wasteland Nerve",
+              "mult": 1.15,
+              "weight": 9
+            }
+          ]
+        },
+        "sourceCollection": "character-traits"
+      },
+      "mechanicalProfile": {
+        "domain": "trait",
+        "operationalLifecycle": [
+          "validate-content-contract",
+          "resolve-context",
+          "expose-content-to-caller",
+          "record-use"
+        ],
+        "candidateEffectFamilies": [],
+        "completionStatus": "definition_ready_handler_required",
+        "assumptionsRequireReview": true
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "post_apocalyptic_traits",
+      "kind": "definition",
+      "payload": {
+        "labelA": "Wasteland Specialty",
+        "labelB": "Survival Edge",
+        "optionsA": [
+          {
+            "id": "tinker",
+            "name": "Scrap Tinker & Jury-Rigger",
+            "mult": 1.2,
+            "weight": 10
+          },
+          {
+            "id": "tracker",
+            "name": "Ash Tracker & Marksman",
+            "mult": 1.15,
+            "weight": 10
+          },
+          {
+            "id": "medic",
+            "name": "Field Medic & Chem-Brewer",
+            "mult": 1.15,
+            "weight": 9
+          }
+        ],
+        "optionsB": [
+          {
+            "id": "iron_gut",
+            "name": "Cast-Iron Stomach",
+            "mult": 1.15,
+            "weight": 10
+          },
+          {
+            "id": "cold_nerve",
+            "name": "Cold Wasteland Nerve",
+            "mult": 1.15,
+            "weight": 9
+          }
+        ]
+      },
+      "provenance": {
+        "legacyId": "post_apocalyptic",
+        "legacyCategory": "legacy-preset",
+        "sourceFile": "data/presets.js",
+        "snapshotFile": "legacy-presets/post_apocalyptic.json",
+        "sourcePath": "traits",
+        "sourceHash": "9971a4f3a6689de3aace9fa1c0f31e64e7f6ec9d3b686ddc6cdefa60834d5022"
+      }
+    },
+    "sourceHash": "c70141e75129bcf276a13e9648d1d937186c493f83e8506bfd3fa681cce1e0ec",
+    "sourcePayloadHash": "5828398b776c848e3baf22c6fb75de6e387d7668c032503fd3ef535a820d70e4",
+    "legacyAliases": [
+      "post_apocalyptic_traits"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "character-traits",
+      "sourceFile": "post_apocalyptic_traits.json",
+      "sourceFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ],
+      "unmappedPayloadFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ]
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "trait",
+      "subtype": "trait",
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-content-contract",
+        "resolve-context",
+        "expose-content-to-caller",
+        "record-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "1ae050e0146ef8e5b7fd2d7d8609ee7c1ff12b4b5f245d80171c76b77d9d61b7"
+  }
+}

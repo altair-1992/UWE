@@ -1,0 +1,108 @@
+{
+  "id": "content.narrative-conventions.jianghu_dispatch_trope_2",
+  "type": "narrative-convention",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Sealed letter courier",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "narrative-conventions"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/narrative-conventions/jianghu_dispatch_trope_2.json",
+    "legacyIds": [
+      "narrative-conventions:jianghu_dispatch_trope_2"
+    ],
+    "legacyCategory": "narrative-conventions",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Narrative convention is narration-only; no simulation or character mechanics are inferred.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "convention": {
+      "kind": "trope",
+      "value": "Sealed letter courier",
+      "label": "Sealed letter courier",
+      "application": "narrative-only",
+      "customFields": {
+        "type": "trope",
+        "value": "Sealed letter courier"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "jianghu_dispatch_trope_2",
+      "kind": "definition",
+      "payload": {
+        "type": "trope",
+        "value": "Sealed letter courier"
+      },
+      "provenance": {
+        "legacyId": "jianghu_dispatch",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/jianghu_dispatch.json",
+        "sourcePath": "lore.tropes.items[1]",
+        "sourceHash": "50d6eac1559e8ca5c15b8b42db5d6f8f1af1bedb35bd510f60b87c6e7d942895"
+      }
+    },
+    "sourceHash": "91970401fcb9e1636e012c360da3efef72e1600bdffd14917951989f0ff26d7e",
+    "sourcePayloadHash": "27fba829434179af74476b09119c1045e5b864d745046d8c02ff056f29faeb04",
+    "legacyAliases": [
+      "jianghu_dispatch"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "narrative-conventions",
+      "sourceFile": "jianghu_dispatch_trope_2.json",
+      "sourceFields": [
+        "type",
+        "value"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "27fba829434179af74476b09119c1045e5b864d745046d8c02ff056f29faeb04"
+  }
+}

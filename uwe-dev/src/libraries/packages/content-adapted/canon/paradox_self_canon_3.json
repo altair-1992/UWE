@@ -1,0 +1,103 @@
+{
+  "id": "content.canon.paradox_self_canon_3",
+  "type": "canon-entry",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "paradox_self_canon_3",
+  "description": "",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/canon/paradox_self_canon_3.json",
+    "legacyIds": [
+      "canon:paradox_self_canon_3"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5a-direct-text-semantic-adapter-v1",
+    "notes": [
+      "Original source record retained without field loss in extensions.migrationRecord.",
+      "Authority/domain/category defaults are explicitly marked as migration classifications, not asserted source facts."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Legacy compatibility was not inferred where no explicit structured references existed."
+    ]
+  },
+  "contributions": {
+    "entry": {
+      "key": "paradox_self_canon_3",
+      "statement": "One self must eventually yield — or both collapse.",
+      "authority": "provisional",
+      "scope": "variant",
+      "source": {
+        "type": "legacy-migration",
+        "id": "paradox_self"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "paradox_self_canon_3",
+      "kind": "definition",
+      "payload": {
+        "text": "One self must eventually yield — or both collapse.",
+        "scope": "variant"
+      },
+      "provenance": {
+        "legacyId": "paradox_self",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/paradox_self.json",
+        "sourcePath": "lore.canon.items[2]",
+        "sourceHash": "fad804ba78581140f35fb3fbe1bc4d92c2031d1917bf35679a88cb02c860deeb"
+      }
+    },
+    "sourceHash": "e457e292edd7ce41b73082a0afa89e625fdb91ab0787987c0a1cbef129ae8808",
+    "sourcePayloadHash": "0dae9b5727194e5d2e9e9d9115d97248feb02f61ca739e88458892ddfb29ac37",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "canon",
+      "contributionKey": "entry",
+      "classification": "direct-text-field"
+    },
+    "rawLegacyAliases": [
+      "paradox_self_canon_3"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "knowledge",
+      "subtype": null,
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "scope"
+        ],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-authority-and-scope",
+        "retrieve-context",
+        "apply-canon-or-lore-constraint",
+        "record-knowledge-reference"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "416405b29273ded3fb3d5af8b4d0bff86d0e64bc1de1daabfc81a2acb4514fc8"
+  }
+}

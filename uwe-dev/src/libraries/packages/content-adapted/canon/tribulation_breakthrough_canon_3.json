@@ -1,0 +1,107 @@
+{
+  "id": "content.canon.tribulation_breakthrough_canon_3",
+  "type": "canon-entry",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "tribulation_breakthrough_canon_3",
+  "description": "",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/canon/tribulation_breakthrough_canon_3.json",
+    "legacyIds": [
+      "canon:tribulation_breakthrough_canon_3"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5a-direct-text-semantic-adapter-v1",
+    "notes": [
+      "Original source record retained without field loss in extensions.migrationRecord.",
+      "Authority/domain/category defaults are explicitly marked as migration classifications, not asserted source facts."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Legacy compatibility was not inferred where no explicit structured references existed."
+    ]
+  },
+  "contributions": {
+    "entry": {
+      "key": "tribulation_breakthrough_canon_3",
+      "statement": "Surviving tribulation leaves tribulation marks that other cultivators fear.",
+      "authority": "provisional",
+      "scope": "variant",
+      "source": {
+        "type": "legacy-migration",
+        "id": "tribulation_breakthrough"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "tribulation_breakthrough_canon_3",
+      "kind": "definition",
+      "payload": {
+        "text": "Surviving tribulation leaves tribulation marks that other cultivators fear.",
+        "scope": "variant"
+      },
+      "provenance": {
+        "legacyId": "tribulation_breakthrough",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/tribulation_breakthrough.json",
+        "sourcePath": "lore.canon.items[2]",
+        "sourceHash": "eb13772a451e704eb45333aaf8e01d020c53259eb003a60882a570f4cf495891"
+      }
+    },
+    "sourceHash": "8b1f9aa9ffc3b56180ad1e79a8d3548003d29565927a4aec783f25ef186951fd",
+    "sourcePayloadHash": "215853d1dfa496128eee65faa3a48fbf3fd4afa943fc772e981c5008ae95f68a",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "canon",
+      "contributionKey": "entry",
+      "classification": "direct-text-field"
+    },
+    "rawLegacyAliases": [
+      "tribulation_breakthrough_canon_3"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "knowledge",
+      "subtype": null,
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "scope"
+        ],
+        "keywordCandidates": {
+          "tags": [
+            "cultivation"
+          ],
+          "candidateEffectFamilies": [
+            "cultivation"
+          ],
+          "evidence": "name-description-and-preserved-payload-keyword-match"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-authority-and-scope",
+        "retrieve-context",
+        "apply-canon-or-lore-constraint",
+        "record-knowledge-reference"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "9d9658b33cee766cb4f06f142ae56ca5c781ec04efecb1f115537a039e3bf725"
+  }
+}

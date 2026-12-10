@@ -1,0 +1,205 @@
+{
+  "id": "content.advantages.legacy_cheat_cl22",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Beast / Familiar Companion",
+  "description": "A bonded beast, familiar or companion grows alongside the protagonist while retaining its own needs and agency.",
+  "tags": [
+    "legacy-migrated",
+    "advantages"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/advantages/legacy_cheat_cl22.json",
+    "legacyIds": [
+      "advantages:legacy_cheat_cl22"
+    ],
+    "legacyCategory": "special-advantage",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "advantage",
+      "name": "Beast / Familiar Companion",
+      "description": "A bonded beast, familiar or companion grows alongside the protagonist while retaining its own needs and agency.",
+      "customFields": {
+        "legacyPayload": {
+          "id": "legacy_cheat_cl22",
+          "name": "Beast / Familiar Companion",
+          "category": "companion",
+          "description": "A bonded beast, familiar or companion grows alongside the protagonist while retaining its own needs and agency.",
+          "details": {
+            "overview": "A bonded beast, familiar or companion grows alongside the protagonist while retaining its own needs and agency.",
+            "capabilities": "Scout, fight, assist, communicate, transform, share senses or develop species-specific traits.",
+            "activation": "Define bonding consent, communication range, care requirements and separation effects.",
+            "progression": "Grow through training, age, evolution, trust, environment or rare nourishment.",
+            "resources": "Requires food, shelter, training, healing and possibly shared energy.",
+            "risks": "Injury, fear, disobedience, capture, incompatible evolution or emotional consequences.",
+            "hooks": "Treat the companion as a character with preferences and agency, not equipment."
+          },
+          "suggestedLimits": "It has needs and a will; its fate is tied to yours",
+          "growthStages": [
+            "Hatchling",
+            "Bonded",
+            "Evolved",
+            "Awakened",
+            "Mythic"
+          ],
+          "compatibleWorlds": "*",
+          "conflictsWith": [],
+          "requires": [],
+          "effects": [],
+          "source": {
+            "type": "legacy_cheat_library",
+            "id": "cl22",
+            "index": 22
+          },
+          "custom": false
+        },
+        "sourceCollection": "advantages"
+      },
+      "mechanicalProfile": {
+        "domain": "advantage",
+        "operationalLifecycle": [
+          "validate-content-contract",
+          "resolve-context",
+          "expose-content-to-caller",
+          "record-use"
+        ],
+        "candidateEffectFamilies": [],
+        "completionStatus": "definition_ready_handler_required",
+        "assumptionsRequireReview": false
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "legacy_cheat_cl22",
+      "kind": "special-advantage",
+      "payload": {
+        "id": "legacy_cheat_cl22",
+        "name": "Beast / Familiar Companion",
+        "category": "companion",
+        "description": "A bonded beast, familiar or companion grows alongside the protagonist while retaining its own needs and agency.",
+        "details": {
+          "overview": "A bonded beast, familiar or companion grows alongside the protagonist while retaining its own needs and agency.",
+          "capabilities": "Scout, fight, assist, communicate, transform, share senses or develop species-specific traits.",
+          "activation": "Define bonding consent, communication range, care requirements and separation effects.",
+          "progression": "Grow through training, age, evolution, trust, environment or rare nourishment.",
+          "resources": "Requires food, shelter, training, healing and possibly shared energy.",
+          "risks": "Injury, fear, disobedience, capture, incompatible evolution or emotional consequences.",
+          "hooks": "Treat the companion as a character with preferences and agency, not equipment."
+        },
+        "suggestedLimits": "It has needs and a will; its fate is tied to yours",
+        "growthStages": [
+          "Hatchling",
+          "Bonded",
+          "Evolved",
+          "Awakened",
+          "Mythic"
+        ],
+        "compatibleWorlds": "*",
+        "conflictsWith": [],
+        "requires": [],
+        "effects": [],
+        "source": {
+          "type": "legacy_cheat_library",
+          "id": "cl22",
+          "index": 22
+        },
+        "custom": false
+      },
+      "provenance": {
+        "legacyId": "legacy_cheat_cl22",
+        "legacyCategory": "special-advantage",
+        "sourceFile": "engine/creation-extension-system.js",
+        "snapshotFile": "advantages/legacy_cheat_cl22.json",
+        "sourcePath": "",
+        "sourceHash": "21ba28f7855820e61e19cd928484b14ddb5c160630181d18f33e083534413b72"
+      }
+    },
+    "sourceHash": "12aa454e3af5db3a66ac3ca59ad2463a64b7c52f2e78d0a8c5d2812e94623745",
+    "sourcePayloadHash": "21ba28f7855820e61e19cd928484b14ddb5c160630181d18f33e083534413b72",
+    "legacyAliases": [
+      "legacy_cheat_cl22"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "advantages",
+      "sourceFile": "legacy_cheat_cl22.json",
+      "sourceFields": [
+        "category",
+        "compatibleWorlds",
+        "conflictsWith",
+        "custom",
+        "description",
+        "details",
+        "effects",
+        "growthStages",
+        "id",
+        "name",
+        "requires",
+        "source",
+        "suggestedLimits"
+      ],
+      "unmappedPayloadFields": [
+        "category",
+        "compatibleWorlds",
+        "conflictsWith",
+        "custom",
+        "details",
+        "effects",
+        "growthStages",
+        "requires",
+        "source",
+        "suggestedLimits"
+      ]
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "advantage",
+      "subtype": "advantage",
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "effects"
+        ],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-content-contract",
+        "resolve-context",
+        "expose-content-to-caller",
+        "record-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "0b2e30db2a668dc809a77a6e310f9a55703829abd2a848c49b9be9042841febf"
+  }
+}

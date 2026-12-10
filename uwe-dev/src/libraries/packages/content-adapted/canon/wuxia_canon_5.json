@@ -1,0 +1,103 @@
+{
+  "id": "content.canon.wuxia_canon_5",
+  "type": "canon-entry",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "wuxia_canon_5",
+  "description": "",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/canon/wuxia_canon_5.json",
+    "legacyIds": [
+      "canon:wuxia_canon_5"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5a-direct-text-semantic-adapter-v1",
+    "notes": [
+      "Original source record retained without field loss in extensions.migrationRecord.",
+      "Authority/domain/category defaults are explicitly marked as migration classifications, not asserted source facts."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Legacy compatibility was not inferred where no explicit structured references existed."
+    ]
+  },
+  "contributions": {
+    "entry": {
+      "key": "wuxia_canon_5",
+      "statement": "Legendary manuscripts and rare weapons are tied to specific schools and old grudges.",
+      "authority": "provisional",
+      "scope": "legacy-preset",
+      "source": {
+        "type": "legacy-migration",
+        "id": "wuxia"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "wuxia_canon_5",
+      "kind": "definition",
+      "payload": {
+        "text": "Legendary manuscripts and rare weapons are tied to specific schools and old grudges.",
+        "scope": "legacy-preset"
+      },
+      "provenance": {
+        "legacyId": "wuxia",
+        "legacyCategory": "legacy-preset",
+        "sourceFile": "data/presets.js",
+        "snapshotFile": "legacy-presets/wuxia.json",
+        "sourcePath": "lore.canon[4]",
+        "sourceHash": "be9baccd999675907c4a9fe5e771693849b5236e8d9d00b907ba6cc949fc0814"
+      }
+    },
+    "sourceHash": "d9e915e2f2e84ac35296c1fbb2d7d945d7b60cd0d6c3c35f4a5ae2c64dcce571",
+    "sourcePayloadHash": "48eb1aab80dc7f15fc4e04ea07d65decf9548058df8f984e49fd27c89bf6032b",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "canon",
+      "contributionKey": "entry",
+      "classification": "direct-text-field"
+    },
+    "rawLegacyAliases": [
+      "wuxia_canon_5"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "knowledge",
+      "subtype": null,
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "scope"
+        ],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-authority-and-scope",
+        "retrieve-context",
+        "apply-canon-or-lore-constraint",
+        "record-knowledge-reference"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "d4e42151efb95de62926ef5f31276b85760203654f39e3cc9bb5014c5a912256"
+  }
+}

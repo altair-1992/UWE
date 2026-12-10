@@ -1,0 +1,205 @@
+{
+  "id": "content.advantages.legacy_cheat_cl17",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Growing Relic / Living Weapon",
+  "description": "An item or weapon develops alongside its wielder and may possess instincts, memory or a will.",
+  "tags": [
+    "legacy-migrated",
+    "advantages"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/advantages/legacy_cheat_cl17.json",
+    "legacyIds": [
+      "advantages:legacy_cheat_cl17"
+    ],
+    "legacyCategory": "special-advantage",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "advantage",
+      "name": "Growing Relic / Living Weapon",
+      "description": "An item or weapon develops alongside its wielder and may possess instincts, memory or a will.",
+      "customFields": {
+        "legacyPayload": {
+          "id": "legacy_cheat_cl17",
+          "name": "Growing Relic / Living Weapon",
+          "category": "equipment",
+          "description": "An item or weapon develops alongside its wielder and may possess instincts, memory or a will.",
+          "details": {
+            "overview": "An item or weapon develops alongside its wielder and may possess instincts, memory or a will.",
+            "capabilities": "Change form, store techniques, communicate, adapt to opponents, protect its bearer or unlock special attacks.",
+            "activation": "Define bonding, wielding requirements, consent and whether anyone else can use it.",
+            "progression": "Awaken its will, evolve forms, restore functions or develop new abilities through use and materials.",
+            "resources": "May consume materials, energy, maintenance, memories or the wielder’s vitality.",
+            "risks": "Conflicting will, dependency, theft, damage, corruption or attracting collectors and enemies.",
+            "hooks": "Clarify whether the relic is sentient and what autonomy it has."
+          },
+          "suggestedLimits": "Feeds on specific resources; has a will that may disagree with yours",
+          "growthStages": [
+            "Dull",
+            "Awake",
+            "Bonded",
+            "Evolved",
+            "Divine"
+          ],
+          "compatibleWorlds": "*",
+          "conflictsWith": [],
+          "requires": [],
+          "effects": [],
+          "source": {
+            "type": "legacy_cheat_library",
+            "id": "cl17",
+            "index": 17
+          },
+          "custom": false
+        },
+        "sourceCollection": "advantages"
+      },
+      "mechanicalProfile": {
+        "domain": "advantage",
+        "operationalLifecycle": [
+          "validate-content-contract",
+          "resolve-context",
+          "expose-content-to-caller",
+          "record-use"
+        ],
+        "candidateEffectFamilies": [],
+        "completionStatus": "definition_ready_handler_required",
+        "assumptionsRequireReview": false
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "legacy_cheat_cl17",
+      "kind": "special-advantage",
+      "payload": {
+        "id": "legacy_cheat_cl17",
+        "name": "Growing Relic / Living Weapon",
+        "category": "equipment",
+        "description": "An item or weapon develops alongside its wielder and may possess instincts, memory or a will.",
+        "details": {
+          "overview": "An item or weapon develops alongside its wielder and may possess instincts, memory or a will.",
+          "capabilities": "Change form, store techniques, communicate, adapt to opponents, protect its bearer or unlock special attacks.",
+          "activation": "Define bonding, wielding requirements, consent and whether anyone else can use it.",
+          "progression": "Awaken its will, evolve forms, restore functions or develop new abilities through use and materials.",
+          "resources": "May consume materials, energy, maintenance, memories or the wielder’s vitality.",
+          "risks": "Conflicting will, dependency, theft, damage, corruption or attracting collectors and enemies.",
+          "hooks": "Clarify whether the relic is sentient and what autonomy it has."
+        },
+        "suggestedLimits": "Feeds on specific resources; has a will that may disagree with yours",
+        "growthStages": [
+          "Dull",
+          "Awake",
+          "Bonded",
+          "Evolved",
+          "Divine"
+        ],
+        "compatibleWorlds": "*",
+        "conflictsWith": [],
+        "requires": [],
+        "effects": [],
+        "source": {
+          "type": "legacy_cheat_library",
+          "id": "cl17",
+          "index": 17
+        },
+        "custom": false
+      },
+      "provenance": {
+        "legacyId": "legacy_cheat_cl17",
+        "legacyCategory": "special-advantage",
+        "sourceFile": "engine/creation-extension-system.js",
+        "snapshotFile": "advantages/legacy_cheat_cl17.json",
+        "sourcePath": "",
+        "sourceHash": "6136e7d7763c0fbfc09d46934e03a872d60607a0556f20495d05e9972ce49164"
+      }
+    },
+    "sourceHash": "d5bdf22fb937857f34a12cdb2d031db9c6f73737d09bbf71e488a9ec0ee93deb",
+    "sourcePayloadHash": "6136e7d7763c0fbfc09d46934e03a872d60607a0556f20495d05e9972ce49164",
+    "legacyAliases": [
+      "legacy_cheat_cl17"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "advantages",
+      "sourceFile": "legacy_cheat_cl17.json",
+      "sourceFields": [
+        "category",
+        "compatibleWorlds",
+        "conflictsWith",
+        "custom",
+        "description",
+        "details",
+        "effects",
+        "growthStages",
+        "id",
+        "name",
+        "requires",
+        "source",
+        "suggestedLimits"
+      ],
+      "unmappedPayloadFields": [
+        "category",
+        "compatibleWorlds",
+        "conflictsWith",
+        "custom",
+        "details",
+        "effects",
+        "growthStages",
+        "requires",
+        "source",
+        "suggestedLimits"
+      ]
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "advantage",
+      "subtype": "advantage",
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "effects"
+        ],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-content-contract",
+        "resolve-context",
+        "expose-content-to-caller",
+        "record-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "c8bc94c64094a406815a62a8235bab9aa8fecbf49300cd6fbb16f924bc1f4ba5"
+  }
+}

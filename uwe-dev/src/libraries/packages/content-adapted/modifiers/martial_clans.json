@@ -1,0 +1,240 @@
+{
+  "id": "content.modifiers.martial_clans",
+  "type": "world-modifier",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Martial Clan Networks",
+  "description": "Martial lineages preserve techniques, rivalries and inherited obligations.",
+  "tags": [
+    "martial",
+    "clans"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/modifiers/martial_clans.json",
+    "legacyIds": [
+      "modifiers:martial_clans"
+    ],
+    "legacyCategory": "world-modifier",
+    "transformation": "h5.4a-safe-modifier-envelope-v1",
+    "notes": [
+      "Original record is preserved byte-semantically in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "foundations": [
+      "wuxia",
+      "cultivation",
+      "low_fantasy",
+      "custom"
+    ],
+    "notes": [
+      "Compatibility values retained as source values; identifier resolution is deferred to H5.4b."
+    ]
+  },
+  "contributions": {
+    "modifier": {
+      "scope": "mixed",
+      "contributions": {
+        "legacyPayload": {
+          "id": "martial_clans",
+          "name": "Martial Clan Networks",
+          "description": "Martial lineages preserve techniques, rivalries and inherited obligations.",
+          "category": "society",
+          "compatibleWorlds": [
+            "wuxia",
+            "cultivation",
+            "low_fantasy",
+            "custom"
+          ],
+          "addsMechanics": [
+            "martial_lineages",
+            "clan_duels"
+          ],
+          "ruleDirectives": [
+            "Martial clans have distinct techniques, succession customs, alliances and rivalries; lineage does not guarantee mastery."
+          ],
+          "tags": [
+            "martial",
+            "clans"
+          ],
+          "type": "creation_option",
+          "conflictsWith": [],
+          "requires": [],
+          "overrides": [],
+          "creationFields": [],
+          "categoryGroup": "civilization_society",
+          "compatibilityMode": "warning",
+          "parameters": {
+            "intensity": "moderate",
+            "scope": "global"
+          }
+        }
+      },
+      "compatibility": {
+        "mode": "warning",
+        "foundations": [
+          "wuxia",
+          "cultivation",
+          "low_fantasy",
+          "custom"
+        ]
+      },
+      "conflicts": [],
+      "requirements": [],
+      "mergePolicy": {
+        "legacy": "add"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "martial_clans",
+      "kind": "world-modifier",
+      "payload": {
+        "id": "martial_clans",
+        "name": "Martial Clan Networks",
+        "description": "Martial lineages preserve techniques, rivalries and inherited obligations.",
+        "category": "society",
+        "compatibleWorlds": [
+          "wuxia",
+          "cultivation",
+          "low_fantasy",
+          "custom"
+        ],
+        "addsMechanics": [
+          "martial_lineages",
+          "clan_duels"
+        ],
+        "ruleDirectives": [
+          "Martial clans have distinct techniques, succession customs, alliances and rivalries; lineage does not guarantee mastery."
+        ],
+        "tags": [
+          "martial",
+          "clans"
+        ],
+        "type": "creation_option",
+        "conflictsWith": [],
+        "requires": [],
+        "overrides": [],
+        "creationFields": [],
+        "categoryGroup": "civilization_society",
+        "compatibilityMode": "warning",
+        "parameters": {
+          "intensity": "moderate",
+          "scope": "global"
+        }
+      },
+      "provenance": {
+        "legacyId": "martial_clans",
+        "legacyCategory": "world-modifier",
+        "sourceFile": "engine/world-composition.js",
+        "snapshotFile": "modifiers/martial_clans.json",
+        "sourcePath": "",
+        "sourceHash": "b74771385edb60f48864821d879d6698030f6ab76ea03f48e842139e095d9a00"
+      }
+    },
+    "sourceHash": "9365728844a5b4e16b92968d5415686c19343d0c43d9c48def29db71cd56ef6b",
+    "sourcePayloadHash": "b74771385edb60f48864821d879d6698030f6ab76ea03f48e842139e095d9a00",
+    "rawLegacyAliases": [
+      "martial_clans"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "world-system",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-compatibility",
+        "apply-modifier-policy",
+        "recompute-derived-world-capabilities",
+        "record-world-system-change"
+      ],
+      "executionReadiness": "mechanically_complete_assumption_bounded",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true,
+      "resolvedDesignDecisions": [
+        "runtime-transition-values",
+        "priority-or-conflict-policy"
+      ]
+    },
+    "mechanizationSourceHash": "3bdd08ab57769058742d70a6aae3324c888478e8971883b0b0988db3b525f914",
+    "mechanicalCompletion": {
+      "completionVersion": "1.0.0",
+      "completionPhase": "H5.6k.1",
+      "completionMethod": "bounded_designed_completion",
+      "sourceFactsChanged": false,
+      "originalPayloadRetained": true,
+      "resolvedDecisions": [
+        {
+          "decision": "runtime-transition-values",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        },
+        {
+          "decision": "priority-or-conflict-policy",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        }
+      ],
+      "assumptions": [
+        "Generated behavior is a proposed standardized baseline, not recovered authorial intent.",
+        "No absent source fact, numerical resource pool, prerequisite, location coordinate, population or ownership is represented as source-defined.",
+        "Campaign-specific overrides may specialize this definition without changing the preserved legacy payload."
+      ],
+      "reviewStatus": "mechanically_complete_balance_or_context_review_required",
+      "requiresReview": true,
+      "transitionDefinition": {
+        "id": "content.modifiers.martial_clans",
+        "domain": "world-system",
+        "stateModel": "campaign-scoped-authoritative-state",
+        "transactional": true,
+        "aiPolicy": "may_propose_and_narrate_but_engine_validates_and_commits",
+        "idempotency": "same_event_id_applied_once",
+        "activation": {
+          "mode": "campaign_configuration_toggle",
+          "default": "inactive_unless_selected_or_explicitly_enabled",
+          "stateField": "worldSystems.martial_clan_networks.active"
+        },
+        "transitions": [
+          {
+            "event": "enable",
+            "from": [
+              false
+            ],
+            "to": true
+          },
+          {
+            "event": "disable",
+            "from": [
+              true
+            ],
+            "to": false
+          }
+        ],
+        "effects": "only declared feature contributions; no implied numeric effects",
+        "conflictPolicy": "merge_non_conflicting; same-key conflict resolved by campaign override > modifier > variant > foundation > global; equal-priority conflict blocks commit and emits diagnostic"
+      },
+      "runtimeContract": "campaign-transition-v1"
+    }
+  }
+}

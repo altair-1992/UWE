@@ -1,0 +1,108 @@
+{
+  "id": "content.narrative-conventions.jianghu_dispatch_trope_1",
+  "type": "narrative-convention",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Jianghu dispatch",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "narrative-conventions"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/narrative-conventions/jianghu_dispatch_trope_1.json",
+    "legacyIds": [
+      "narrative-conventions:jianghu_dispatch_trope_1"
+    ],
+    "legacyCategory": "narrative-conventions",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Narrative convention is narration-only; no simulation or character mechanics are inferred.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "convention": {
+      "kind": "trope",
+      "value": "Jianghu dispatch",
+      "label": "Jianghu dispatch",
+      "application": "narrative-only",
+      "customFields": {
+        "type": "trope",
+        "value": "Jianghu dispatch"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "jianghu_dispatch_trope_1",
+      "kind": "definition",
+      "payload": {
+        "type": "trope",
+        "value": "Jianghu dispatch"
+      },
+      "provenance": {
+        "legacyId": "jianghu_dispatch",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/jianghu_dispatch.json",
+        "sourcePath": "lore.tropes.items[0]",
+        "sourceHash": "50d6eac1559e8ca5c15b8b42db5d6f8f1af1bedb35bd510f60b87c6e7d942895"
+      }
+    },
+    "sourceHash": "8ac1b4e0a69e56514deef98cf17b91d195e983f76e823ac137a270c7064392a5",
+    "sourcePayloadHash": "e968052dcc6d773099b29b07a8951318f3ac6f76b86fd3e601b76107819f87ba",
+    "legacyAliases": [
+      "jianghu_dispatch"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "narrative-conventions",
+      "sourceFile": "jianghu_dispatch_trope_1.json",
+      "sourceFields": [
+        "type",
+        "value"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "e968052dcc6d773099b29b07a8951318f3ac6f76b86fd3e601b76107819f87ba"
+  }
+}

@@ -1,0 +1,1393 @@
+{
+  "id": "content.legacy-preset-bundles.medieval",
+  "type": "legacy-preset-bundle",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Thornmarch Kingdoms",
+  "description": "Gritty feudal kingdoms, knightly orders, mercenary companies, succession wars, and trade guilds.",
+  "tags": [
+    "legacy-migrated",
+    "archival-bundle",
+    "non-activating"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/legacy-presets/medieval.json",
+    "legacyIds": [
+      "legacy-presets:medieval"
+    ],
+    "legacyCategory": "legacy-bundle",
+    "transformation": "h5.5g-legacy-preset-bundle-bridge-v1",
+    "notes": [
+      "This is an archival compatibility bundle, not a canonical foundation and not eligible for automatic runtime activation.",
+      "Its original fields are preserved and each field path is linked to the H5.2 extraction destination map.",
+      "Foundation mapping is explicit and may be ambiguous or intentionally absent."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Legacy bundle must not be silently substituted for a current foundation."
+    ]
+  },
+  "contributions": {
+    "bundle": {
+      "legacyPresetId": "medieval",
+      "genre": "Historical / Low-Fantasy Medieval",
+      "foundationResolution": {
+        "status": "ambiguous",
+        "candidates": [
+          "content.foundations.high_fantasy",
+          "content.foundations.low_fantasy"
+        ],
+        "note": "Legacy Medieval maps ambiguously to the separate High Fantasy and Low Fantasy foundations; no automatic selection."
+      },
+      "calendarRef": "content.calendars.medieval",
+      "sourceFields": [
+        "attributes",
+        "calendar",
+        "defaultRules",
+        "description",
+        "factionRanks",
+        "genre",
+        "id",
+        "lore",
+        "name",
+        "narrationDirective",
+        "origins",
+        "progression",
+        "resources",
+        "traits"
+      ],
+      "fieldDestinations": [
+        {
+          "sourcePath": "",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_medieval",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "attributes[0].base",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "medieval_martial",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[0].id",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "medieval_martial",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[0].name",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "medieval_martial",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[0]",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "medieval_martial",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[1].base",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "medieval_stewardship",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[1].id",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "medieval_stewardship",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[1].name",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "medieval_stewardship",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[1]",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "medieval_stewardship",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[2].base",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "medieval_diplomacy",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[2].id",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "medieval_diplomacy",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[2].name",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "medieval_diplomacy",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[2]",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "medieval_diplomacy",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[3].base",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "medieval_intrigue",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[3].id",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "medieval_intrigue",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[3].name",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "medieval_intrigue",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[3]",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "medieval_intrigue",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_medieval",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "calendar.daysPerYear",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "medieval_calendar",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "calendar.minutesPerDay",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "medieval_calendar",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "calendar.startYear",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "medieval_calendar",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "calendar",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "medieval_calendar",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "defaultRules",
+          "destinationCollection": "world-rules",
+          "destinationRecordId": "medieval_default_rules",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "description",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_medieval",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "factionRanks[0]",
+          "destinationCollection": "faction-ranks",
+          "destinationRecordId": "progression_medieval_rank_1",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "factionRanks[1]",
+          "destinationCollection": "faction-ranks",
+          "destinationRecordId": "progression_medieval_rank_2",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "factionRanks[2]",
+          "destinationCollection": "faction-ranks",
+          "destinationRecordId": "progression_medieval_rank_3",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "factionRanks[3]",
+          "destinationCollection": "faction-ranks",
+          "destinationRecordId": "progression_medieval_rank_4",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "factionRanks[4]",
+          "destinationCollection": "faction-ranks",
+          "destinationRecordId": "progression_medieval_rank_5",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "factionRanks",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_medieval",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "genre",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_medieval",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "id",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_medieval",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "lore.canon[0]",
+          "destinationCollection": "canon",
+          "destinationRecordId": "medieval_canon_1",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "lore.canon[1]",
+          "destinationCollection": "canon",
+          "destinationRecordId": "medieval_canon_2",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "lore.canon[2]",
+          "destinationCollection": "canon",
+          "destinationRecordId": "medieval_canon_3",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "lore.canon[3]",
+          "destinationCollection": "canon",
+          "destinationRecordId": "medieval_canon_4",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "lore.canon[4]",
+          "destinationCollection": "canon",
+          "destinationRecordId": "medieval_canon_5",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "lore.canon[5]",
+          "destinationCollection": "canon",
+          "destinationRecordId": "medieval_canon_6",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "lore.canon",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_medieval",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "lore.premise",
+          "destinationCollection": "lore",
+          "destinationRecordId": "medieval_premise",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "lore.rules[0]",
+          "destinationCollection": "world-rules",
+          "destinationRecordId": "medieval_rule_1",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "lore.rules[1]",
+          "destinationCollection": "world-rules",
+          "destinationRecordId": "medieval_rule_2",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "lore.rules[2]",
+          "destinationCollection": "world-rules",
+          "destinationRecordId": "medieval_rule_3",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "lore.rules[3]",
+          "destinationCollection": "world-rules",
+          "destinationRecordId": "medieval_rule_4",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "lore.rules[4]",
+          "destinationCollection": "world-rules",
+          "destinationRecordId": "medieval_rule_5",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "lore.rules",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_medieval",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "lore.tone",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_medieval",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "lore.tropes[0]",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_medieval",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "lore.tropes[1]",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_medieval",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "lore.tropes[2]",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_medieval",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "lore.tropes[3]",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_medieval",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "lore.tropes[4]",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_medieval",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "lore.tropes",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_medieval",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "lore",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_medieval",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "name",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_medieval",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "narrationDirective",
+          "destinationCollection": "narrative-conventions",
+          "destinationRecordId": "medieval_narration",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[0].name",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_medieval_origin_1",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[0].resources.levies",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_medieval_origin_1",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[0].resources.silver",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_medieval_origin_1",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[0].resources",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_medieval_origin_1",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[0].stage",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_medieval_origin_1",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[0]",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_medieval_origin_1",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[1].name",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_medieval_origin_2",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[1].resources.gold_florins",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_medieval_origin_2",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[1].resources.levies",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_medieval_origin_2",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[1].resources.silver",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_medieval_origin_2",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[1].resources",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_medieval_origin_2",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[1].stage",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_medieval_origin_2",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[1]",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_medieval_origin_2",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[2].name",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_medieval_origin_3",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[2].resources.levies",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_medieval_origin_3",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[2].resources.silver",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_medieval_origin_3",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[2].resources",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_medieval_origin_3",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[2].stage",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_medieval_origin_3",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[2]",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_medieval_origin_3",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_medieval",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "progression.baseNeed",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_medieval",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.name",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_medieval",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages[0].name",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_medieval",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages[0]",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_medieval",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages[1].name",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_medieval",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages[1]",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_medieval",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages[2].name",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_medieval",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages[2]",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_medieval",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages[3].name",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_medieval",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages[3]",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_medieval",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages[4].name",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_medieval",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages[4]",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_medieval",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages[5].name",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_medieval",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages[5]",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_medieval",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_medieval",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_medieval",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "resources[0].id",
+          "destinationCollection": "resources",
+          "destinationRecordId": "medieval_silver",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "resources[0].name",
+          "destinationCollection": "resources",
+          "destinationRecordId": "medieval_silver",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "resources[0].start",
+          "destinationCollection": "resources",
+          "destinationRecordId": "medieval_silver",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "resources[0]",
+          "destinationCollection": "resources",
+          "destinationRecordId": "medieval_silver",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "resources[1].id",
+          "destinationCollection": "resources",
+          "destinationRecordId": "medieval_gold_florins",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "resources[1].name",
+          "destinationCollection": "resources",
+          "destinationRecordId": "medieval_gold_florins",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "resources[1].start",
+          "destinationCollection": "resources",
+          "destinationRecordId": "medieval_gold_florins",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "resources[1]",
+          "destinationCollection": "resources",
+          "destinationRecordId": "medieval_gold_florins",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "resources[2].id",
+          "destinationCollection": "resources",
+          "destinationRecordId": "medieval_levies",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "resources[2].name",
+          "destinationCollection": "resources",
+          "destinationRecordId": "medieval_levies",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "resources[2].start",
+          "destinationCollection": "resources",
+          "destinationRecordId": "medieval_levies",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "resources[2]",
+          "destinationCollection": "resources",
+          "destinationRecordId": "medieval_levies",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "resources",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_medieval",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "traits.labelA",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "medieval_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.labelB",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "medieval_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[0].id",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "medieval_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[0].mult",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "medieval_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[0].name",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "medieval_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[0].weight",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "medieval_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[0]",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "medieval_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[1].id",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "medieval_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[1].mult",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "medieval_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[1].name",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "medieval_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[1].weight",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "medieval_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[1]",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "medieval_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[2].id",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "medieval_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[2].mult",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "medieval_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[2].name",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "medieval_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[2].weight",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "medieval_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[2]",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "medieval_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[3].id",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "medieval_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[3].mult",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "medieval_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[3].name",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "medieval_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[3].weight",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "medieval_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[3]",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "medieval_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "medieval_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[0].id",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "medieval_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[0].mult",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "medieval_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[0].name",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "medieval_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[0].weight",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "medieval_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[0]",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "medieval_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[1].id",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "medieval_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[1].mult",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "medieval_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[1].name",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "medieval_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[1].weight",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "medieval_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[1]",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "medieval_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[2].id",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "medieval_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[2].mult",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "medieval_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[2].name",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "medieval_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[2].weight",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "medieval_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[2]",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "medieval_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "medieval_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "medieval_traits",
+          "classification": "semantic"
+        }
+      ],
+      "legacyPayload": {
+        "id": "medieval",
+        "name": "Thornmarch Kingdoms",
+        "genre": "Historical / Low-Fantasy Medieval",
+        "description": "Gritty feudal kingdoms, knightly orders, mercenary companies, succession wars, and trade guilds.",
+        "defaultRules": "Steel, winter logistics, oaths, marriage alliances, and reputation along trade roads decide the fate of houses.",
+        "narrationDirective": "Narrate with grounded medieval realism: emphasize weather and road logistics, steel and shield craft, feudal oaths, heraldry, and political leverage.",
+        "lore": {
+          "premise": "The old king has died without a clear heir, and the shires, great houses and Church maneuver for the crown. Magic has faded to folk charms and half-remembered relics. Plague, banditry and a rising rival realm test every oath.",
+          "canon": [
+            "Society is feudal: king, great houses, knights, burghers, clergy and peasants.",
+            "The Church holds land, courts and moral authority; heretic hunts are real.",
+            "Magic is rare and feared: omens, charms and cursed relics, rarely seen in the open.",
+            "Cities are chartered; guilds control crafts and trade.",
+            "Warfare uses levies, men-at-arms, archers, sieges and mercenary companies.",
+            "Disease, famine and winter are constant pressures."
+          ],
+          "rules": [
+            "Social station decides what you can do; breaking it needs a patron, deed or scandal.",
+            "Combat is dangerous; wounds, infection and equipment matter.",
+            "Oaths and debts bind; reputations travel by rumor.",
+            "Magic appears only as omens, charms, relics or unexplainable events.",
+            "Supply, pay and morale decide wars as much as swords."
+          ],
+          "tone": "Grounded, political, human-scale",
+          "tropes": [
+            "Succession crisis",
+            "Squire to knight",
+            "Merchant guild intrigue",
+            "Plague village",
+            "Mercenary company"
+          ]
+        },
+        "calendar": {
+          "minutesPerDay": 1440,
+          "daysPerYear": 365,
+          "startYear": 1347
+        },
+        "progression": {
+          "name": "Social & Martial Standing",
+          "baseNeed": 100,
+          "stages": [
+            {
+              "name": "Freeman / Squire"
+            },
+            {
+              "name": "Sworn Knight / Guild Master"
+            },
+            {
+              "name": "Landed Baron / Captain"
+            },
+            {
+              "name": "Earl / Count"
+            },
+            {
+              "name": "Duke / Warden"
+            },
+            {
+              "name": "Sovereign Monarch"
+            }
+          ]
+        },
+        "traits": {
+          "labelA": "Birthright & Vocation",
+          "labelB": "Temperament",
+          "optionsA": [
+            {
+              "id": "HedgeKnight",
+              "name": "Landless Hedge Knight",
+              "mult": 1.1,
+              "weight": 30
+            },
+            {
+              "id": "MerchantGuild",
+              "name": "Guild Factor / Merchant",
+              "mult": 1.1,
+              "weight": 25
+            },
+            {
+              "id": "BastardNoble",
+              "name": "Noble Bastard",
+              "mult": 1.2,
+              "weight": 20
+            },
+            {
+              "id": "SiegeEngineer",
+              "name": "Master Siege & Bolt Smith",
+              "mult": 1.15,
+              "weight": 15
+            }
+          ],
+          "optionsB": [
+            {
+              "id": "Pragmatic",
+              "name": "Pragmatic & Shrewd",
+              "mult": 1.1,
+              "weight": 40
+            },
+            {
+              "id": "Chivalrous",
+              "name": "Chivalrous & Inspiring",
+              "mult": 1.1,
+              "weight": 30
+            },
+            {
+              "id": "Ruthless",
+              "name": "Ruthless & Feared",
+              "mult": 1.2,
+              "weight": 20
+            }
+          ]
+        },
+        "attributes": [
+          {
+            "id": "martial",
+            "name": "Martial Prowess",
+            "base": 10
+          },
+          {
+            "id": "stewardship",
+            "name": "Stewardship & Trade",
+            "base": 10
+          },
+          {
+            "id": "diplomacy",
+            "name": "Diplomacy & Rhetoric",
+            "base": 10
+          },
+          {
+            "id": "intrigue",
+            "name": "Spycraft & Intrigue",
+            "base": 10
+          }
+        ],
+        "resources": [
+          {
+            "id": "silver",
+            "name": "Silver Pennies",
+            "start": 120
+          },
+          {
+            "id": "gold_florins",
+            "name": "Gold Florins",
+            "start": 5
+          },
+          {
+            "id": "levies",
+            "name": "Men-at-Arms",
+            "start": 4
+          }
+        ],
+        "factionRanks": [
+          "Squire / Apprentice",
+          "Sworn Knight",
+          "Captain / Factor",
+          "Lord / Master",
+          "High Lord"
+        ],
+        "origins": [
+          {
+            "name": "Squire after a border skirmish",
+            "stage": 0,
+            "resources": {
+              "silver": 60,
+              "levies": 1
+            }
+          },
+          {
+            "name": "Youngest son of a Baron",
+            "stage": 1,
+            "resources": {
+              "silver": 250,
+              "gold_florins": 8,
+              "levies": 6
+            }
+          },
+          {
+            "name": "Free Company Lieutenant",
+            "stage": 1,
+            "resources": {
+              "silver": 180,
+              "levies": 12
+            }
+          }
+        ]
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "medieval",
+      "kind": "legacy-bundle",
+      "payload": {
+        "id": "medieval",
+        "name": "Thornmarch Kingdoms",
+        "genre": "Historical / Low-Fantasy Medieval",
+        "description": "Gritty feudal kingdoms, knightly orders, mercenary companies, succession wars, and trade guilds.",
+        "defaultRules": "Steel, winter logistics, oaths, marriage alliances, and reputation along trade roads decide the fate of houses.",
+        "narrationDirective": "Narrate with grounded medieval realism: emphasize weather and road logistics, steel and shield craft, feudal oaths, heraldry, and political leverage.",
+        "lore": {
+          "premise": "The old king has died without a clear heir, and the shires, great houses and Church maneuver for the crown. Magic has faded to folk charms and half-remembered relics. Plague, banditry and a rising rival realm test every oath.",
+          "canon": [
+            "Society is feudal: king, great houses, knights, burghers, clergy and peasants.",
+            "The Church holds land, courts and moral authority; heretic hunts are real.",
+            "Magic is rare and feared: omens, charms and cursed relics, rarely seen in the open.",
+            "Cities are chartered; guilds control crafts and trade.",
+            "Warfare uses levies, men-at-arms, archers, sieges and mercenary companies.",
+            "Disease, famine and winter are constant pressures."
+          ],
+          "rules": [
+            "Social station decides what you can do; breaking it needs a patron, deed or scandal.",
+            "Combat is dangerous; wounds, infection and equipment matter.",
+            "Oaths and debts bind; reputations travel by rumor.",
+            "Magic appears only as omens, charms, relics or unexplainable events.",
+            "Supply, pay and morale decide wars as much as swords."
+          ],
+          "tone": "Grounded, political, human-scale",
+          "tropes": [
+            "Succession crisis",
+            "Squire to knight",
+            "Merchant guild intrigue",
+            "Plague village",
+            "Mercenary company"
+          ]
+        },
+        "calendar": {
+          "minutesPerDay": 1440,
+          "daysPerYear": 365,
+          "startYear": 1347
+        },
+        "progression": {
+          "name": "Social & Martial Standing",
+          "baseNeed": 100,
+          "stages": [
+            {
+              "name": "Freeman / Squire"
+            },
+            {
+              "name": "Sworn Knight / Guild Master"
+            },
+            {
+              "name": "Landed Baron / Captain"
+            },
+            {
+              "name": "Earl / Count"
+            },
+            {
+              "name": "Duke / Warden"
+            },
+            {
+              "name": "Sovereign Monarch"
+            }
+          ]
+        },
+        "traits": {
+          "labelA": "Birthright & Vocation",
+          "labelB": "Temperament",
+          "optionsA": [
+            {
+              "id": "HedgeKnight",
+              "name": "Landless Hedge Knight",
+              "mult": 1.1,
+              "weight": 30
+            },
+            {
+              "id": "MerchantGuild",
+              "name": "Guild Factor / Merchant",
+              "mult": 1.1,
+              "weight": 25
+            },
+            {
+              "id": "BastardNoble",
+              "name": "Noble Bastard",
+              "mult": 1.2,
+              "weight": 20
+            },
+            {
+              "id": "SiegeEngineer",
+              "name": "Master Siege & Bolt Smith",
+              "mult": 1.15,
+              "weight": 15
+            }
+          ],
+          "optionsB": [
+            {
+              "id": "Pragmatic",
+              "name": "Pragmatic & Shrewd",
+              "mult": 1.1,
+              "weight": 40
+            },
+            {
+              "id": "Chivalrous",
+              "name": "Chivalrous & Inspiring",
+              "mult": 1.1,
+              "weight": 30
+            },
+            {
+              "id": "Ruthless",
+              "name": "Ruthless & Feared",
+              "mult": 1.2,
+              "weight": 20
+            }
+          ]
+        },
+        "attributes": [
+          {
+            "id": "martial",
+            "name": "Martial Prowess",
+            "base": 10
+          },
+          {
+            "id": "stewardship",
+            "name": "Stewardship & Trade",
+            "base": 10
+          },
+          {
+            "id": "diplomacy",
+            "name": "Diplomacy & Rhetoric",
+            "base": 10
+          },
+          {
+            "id": "intrigue",
+            "name": "Spycraft & Intrigue",
+            "base": 10
+          }
+        ],
+        "resources": [
+          {
+            "id": "silver",
+            "name": "Silver Pennies",
+            "start": 120
+          },
+          {
+            "id": "gold_florins",
+            "name": "Gold Florins",
+            "start": 5
+          },
+          {
+            "id": "levies",
+            "name": "Men-at-Arms",
+            "start": 4
+          }
+        ],
+        "factionRanks": [
+          "Squire / Apprentice",
+          "Sworn Knight",
+          "Captain / Factor",
+          "Lord / Master",
+          "High Lord"
+        ],
+        "origins": [
+          {
+            "name": "Squire after a border skirmish",
+            "stage": 0,
+            "resources": {
+              "silver": 60,
+              "levies": 1
+            }
+          },
+          {
+            "name": "Youngest son of a Baron",
+            "stage": 1,
+            "resources": {
+              "silver": 250,
+              "gold_florins": 8,
+              "levies": 6
+            }
+          },
+          {
+            "name": "Free Company Lieutenant",
+            "stage": 1,
+            "resources": {
+              "silver": 180,
+              "levies": 12
+            }
+          }
+        ]
+      },
+      "provenance": {
+        "legacyId": "medieval",
+        "legacyCategory": "legacy-preset",
+        "sourceFile": "data/presets.js",
+        "snapshotFile": "legacy-presets/medieval.json",
+        "sourcePath": "",
+        "sourceHash": "1b43726595ca61e2f479464df0a24c220992e9709b17a33e00945ff71ecfee93"
+      }
+    },
+    "sourceHash": "47a3de81b25ccbe42ea830789f3a87b95de6d5086ef841fa813ca19f99dbc294",
+    "sourcePayloadHash": "1b43726595ca61e2f479464df0a24c220992e9709b17a33e00945ff71ecfee93",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "legacy-presets",
+      "sourceFile": "medieval.json",
+      "sourceFields": [
+        "attributes",
+        "calendar",
+        "defaultRules",
+        "description",
+        "factionRanks",
+        "genre",
+        "id",
+        "lore",
+        "name",
+        "narrationDirective",
+        "origins",
+        "progression",
+        "resources",
+        "traits"
+      ],
+      "fieldMappingCount": 145,
+      "fieldMappingClassification": {
+        "semantic": 122,
+        "preserved": 23
+      }
+    },
+    "rawLegacyAliases": [
+      "medieval"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "composition",
+      "subtype": null,
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "attributes",
+          "progression",
+          "resources"
+        ],
+        "keywordCandidates": {
+          "tags": [
+            "commerce"
+          ],
+          "candidateEffectFamilies": [
+            "commerce"
+          ],
+          "evidence": "name-description-and-preserved-payload-keyword-match"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-dependencies",
+        "validate-composition",
+        "compose-deterministically",
+        "emit-conflict-diagnostics"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "2348957512183847793856e56800b1a3e40ca1b46838a84f1474ff95200a9ae5"
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "id": "content.lore.cold_case_detective_premise",
+  "type": "lore-entry",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Cold Case Detective",
+  "description": "",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/lore/cold_case_detective_premise.json",
+    "legacyIds": [
+      "lore:cold_case_detective_premise"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5a-direct-text-semantic-adapter-v1",
+    "notes": [
+      "Original source record retained without field loss in extensions.migrationRecord.",
+      "Authority/domain/category defaults are explicitly marked as migration classifications, not asserted source facts."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Legacy compatibility was not inferred where no explicit structured references existed."
+    ]
+  },
+  "contributions": {
+    "entry": {
+      "key": "cold_case_detective_premise",
+      "title": "Cold Case Detective",
+      "body": "You investigate cold cases with supernatural connections — missing persons taken by the Veil, murders with no mundane cause, and occult crimes that went cold years ago. The files are dusty, the leads are dead, and the truth is still out there.",
+      "category": "variant",
+      "tags": [],
+      "visibility": "known",
+      "retrievalHints": [
+        "variant"
+      ]
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "cold_case_detective_premise",
+      "kind": "definition",
+      "payload": {
+        "title": "Cold Case Detective",
+        "text": "You investigate cold cases with supernatural connections — missing persons taken by the Veil, murders with no mundane cause, and occult crimes that went cold years ago. The files are dusty, the leads are dead, and the truth is still out there.",
+        "scope": "variant"
+      },
+      "provenance": {
+        "legacyId": "cold_case_detective",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/cold_case_detective.json",
+        "sourcePath": "lore.premise",
+        "sourceHash": "ba9892e04187ad93ba717c81c806a4c17d51ec54cfe433bc6c412a550e4d062f"
+      }
+    },
+    "sourceHash": "da73f102c36b99025eeb29bc84f25a17d720698eaeeb882f020ae27d471463fc",
+    "sourcePayloadHash": "0cd608fe56b891118845c4ae19362d7f748b997404f33499ba688603812a4351",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "lore",
+      "contributionKey": "entry",
+      "classification": "direct-text-field"
+    },
+    "rawLegacyAliases": [
+      "cold_case_detective_premise"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "knowledge",
+      "subtype": null,
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "scope"
+        ],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-authority-and-scope",
+        "retrieve-context",
+        "apply-canon-or-lore-constraint",
+        "record-knowledge-reference"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "b18f3fa309d5acd99a317b3e49dd84a464d25786105ddd3b66163b5b0b53d505"
+  }
+}

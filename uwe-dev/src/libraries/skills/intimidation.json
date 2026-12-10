@@ -1,0 +1,97 @@
+{
+  "id": "content.skills.intimidation",
+  "type": "skill",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Intimidation",
+  "description": "Using credible pressure to influence behaviour.",
+  "tags": [
+    "h5.6-authored",
+    "starter-library",
+    "skill",
+    "social"
+  ],
+  "provenance": {
+    "origin": "uwe-authored-starter-library",
+    "sourceFile": "libraries/skills/intimidation.json",
+    "transformation": "h5.6b-c-curated-definition-v1",
+    "notes": [
+      "New authored baseline definition; not inferred from a legacy name-only record.",
+      "Mechanics are system-neutral defaults and may be extended or overridden by campaign content."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Cross-foundation by default unless explicit compatibility constraints are added."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "skill",
+      "name": "Intimidation",
+      "description": "Using credible pressure to influence behaviour.",
+      "tags": [
+        "social"
+      ],
+      "attributes": {
+        "primary": "campaign-defined",
+        "secondary": []
+      },
+      "mechanics": {
+        "proficiencyScale": [
+          "untrained",
+          "novice",
+          "competent",
+          "expert",
+          "master"
+        ],
+        "resolution": "engine-defined-check",
+        "training": "practice-or-instruction",
+        "specializations": [],
+        "failure": "failure-with-contextual-consequence",
+        "improvement": "recorded-practice-and-milestones"
+      },
+      "requirements": [],
+      "effects": [],
+      "progression": {
+        "advancement": "earned-through-use-training-or-instruction",
+        "masteryMilestones": [
+          "competent",
+          "expert",
+          "master"
+        ]
+      },
+      "capabilities": [
+        {
+          "id": "skill_check",
+          "name": "Intimidation check",
+          "description": "Using credible pressure to influence behaviour."
+        }
+      ],
+      "proficiency": {
+        "scale": [
+          "untrained",
+          "novice",
+          "competent",
+          "expert",
+          "master"
+        ],
+        "advancement": "recorded-practice-and-milestones",
+        "resolution": "engine-defined-check",
+        "specializations": [],
+        "trainingMethods": [
+          "practice",
+          "instruction",
+          "research"
+        ]
+      }
+    }
+  },
+  "status": "experimental",
+  "extensions": {
+    "completeness": "gameplay-ready-baseline",
+    "authorship": "curated-uwe-starter-content",
+    "runtimeActivation": "catalogued-experimental-h5.6l"
+  }
+}

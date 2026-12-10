@@ -1,0 +1,133 @@
+{
+  "id": "source_legacy_variant_cold_case_detective",
+  "kind": "source-record-preservation",
+  "payload": {
+    "id": "cold_case_detective",
+    "name": "Cold Case Detective",
+    "tagline": "You solve the supernatural cases everyone else gave up on.",
+    "worldName": "Midnight Veil City — Cold Case Detective",
+    "lore": {
+      "premise": "You investigate cold cases with supernatural connections — missing persons taken by the Veil, murders with no mundane cause, and occult crimes that went cold years ago. The files are dusty, the leads are dead, and the truth is still out there.",
+      "canon": {
+        "mode": "append",
+        "items": [
+          "Cold case files often hide supernatural truths beneath mundane explanations.",
+          "The mundane police archive these cases and forget them, leaving the Veil intact.",
+          "Every cold case has a Veil connection waiting to be uncovered by someone who knows where to look."
+        ]
+      },
+      "rules": {
+        "mode": "append",
+        "items": [
+          "Revealing magic to mundane clients risks Veil enforcement.",
+          "Supernatural evidence is inadmissible in mundane court — proof must be gathered carefully."
+        ]
+      },
+      "tone": "Noir mystery, supernatural cold cases, Veil-adjacent investigation, dusty archives.",
+      "tropes": {
+        "mode": "append",
+        "items": [
+          "Cold case file",
+          "Supernatural connection",
+          "Veil-adjacent mystery",
+          "Old grudge",
+          "Hidden witness"
+        ]
+      }
+    },
+    "traits": {
+      "labelA": "Investigation Method",
+      "labelB": "Case Type",
+      "optionsA": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "veil_clues",
+            "name": "Veil Clue Seeker",
+            "mult": 1.15,
+            "weight": 9
+          },
+          {
+            "id": "witness_talk",
+            "name": "Spirit Witness Talk",
+            "mult": 1.1,
+            "weight": 11
+          }
+        ]
+      },
+      "optionsB": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "cursed_object",
+            "name": "Cursed Object Expert",
+            "mult": 1.2,
+            "weight": 7
+          },
+          {
+            "id": "missing_person",
+            "name": "Missing Person Specialist",
+            "mult": 1.15,
+            "weight": 8
+          }
+        ]
+      }
+    },
+    "origins": {
+      "mode": "append",
+      "items": [
+        {
+          "name": "Ex-Police Detective",
+          "stage": 0,
+          "resources": {}
+        },
+        {
+          "name": "Veil Witness",
+          "stage": 1,
+          "resources": {}
+        }
+      ]
+    },
+    "pool": {
+      "bodies": [
+        "Noir Frame",
+        "Detective Build"
+      ],
+      "aptitudes": [
+        "Supernatural Investigation",
+        "Veil Lore"
+      ],
+      "techniques": [
+        "Veil Sight",
+        "Curse Trace"
+      ],
+      "professions": [
+        "Cold Case Detective",
+        "Supernatural PI"
+      ],
+      "regions": [
+        "Downtown",
+        "Old Quarter"
+      ],
+      "places": [
+        "Detective Office",
+        "Veil Crossing"
+      ]
+    },
+    "skin": {
+      "badge": "📓",
+      "titles": {
+        "start": "Cold Case Detective"
+      }
+    },
+    "mainId": "urban_fantasy"
+  },
+  "provenance": {
+    "legacyId": "cold_case_detective",
+    "legacyCategory": "legacy-variant",
+    "sourceFile": "data/preset-variants.js",
+    "snapshotFile": "variants/cold_case_detective.json",
+    "sourcePath": "",
+    "sourceHash": "ba9892e04187ad93ba717c81c806a4c17d51ec54cfe433bc6c412a550e4d062f"
+  }
+}

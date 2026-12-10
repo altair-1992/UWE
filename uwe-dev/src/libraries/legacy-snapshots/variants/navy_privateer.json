@@ -1,0 +1,128 @@
+{
+  "legacyId": "navy_privateer",
+  "category": "legacy-variant",
+  "sourceFile": "data/preset-variants.js",
+  "owners": [
+    "seafaring"
+  ],
+  "payload": {
+    "id": "navy_privateer",
+    "name": "Navy Privateer",
+    "tagline": "A letter of marque makes your piracy legal — until it doesn't.",
+    "worldName": "Azure Reach — Navy Privateer",
+    "lore": {
+      "premise": "You sail with a letter of marque, authorized to attack enemy shipping in wartime. You are a privateer when convenient and a pirate when convenient.",
+      "canon": {
+        "mode": "append",
+        "items": [
+          "A letter of marque licenses attacks on enemy vessels during declared war.",
+          "Privateers split prizes with the admiralty — usually half.",
+          "Without a current letter, you are just a pirate to the gallows."
+        ]
+      },
+      "rules": {
+        "mode": "append",
+        "items": [
+          "Attacking neutral shipping voids the marque and brings execution.",
+          "Prize courts decide what is lawful plunder — slowly and politically."
+        ]
+      },
+      "tone": "State-sanctioned piracy, prize courts, shifting loyalties.",
+      "tropes": {
+        "mode": "replace",
+        "items": [
+          "Letter of marque",
+          "Prize court",
+          "Enemy commerce raiding",
+          "Admiralty share"
+        ]
+      }
+    },
+    "traits": {
+      "labelA": "Commission Type",
+      "labelB": "Prize Role",
+      "optionsA": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "commerce_raider",
+            "name": "Commerce Raider",
+            "mult": 1.2,
+            "weight": 8
+          },
+          {
+            "id": "convoy_raider",
+            "name": "Convoy Raider",
+            "mult": 1.15,
+            "weight": 9
+          }
+        ]
+      },
+      "optionsB": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "prize_master",
+            "name": "Prize Master",
+            "mult": 1.1,
+            "weight": 11
+          },
+          {
+            "id": "marine_officer",
+            "name": "Naval Marine",
+            "mult": 1.2,
+            "weight": 7
+          }
+        ]
+      }
+    },
+    "origins": {
+      "mode": "append",
+      "items": [
+        {
+          "name": "Midshipman",
+          "stage": 0,
+          "resources": {}
+        },
+        {
+          "name": "Disgraced Officer",
+          "stage": 1,
+          "resources": {}
+        }
+      ]
+    },
+    "pool": {
+      "bodies": [
+        "Marine-Hardened Frame",
+        "Deck Officer Build"
+      ],
+      "aptitudes": [
+        "Prize Law",
+        "Broadside Gunnery"
+      ],
+      "techniques": [
+        "Rake Fire",
+        "Boarding Action"
+      ],
+      "professions": [
+        "Privateer",
+        "Prize Master"
+      ],
+      "regions": [
+        "Enemy Waters",
+        "Prize Court Port"
+      ],
+      "places": [
+        "Admiralty Office",
+        "Prize Auction Block"
+      ]
+    },
+    "skin": {
+      "badge": "⚓",
+      "titles": {
+        "start": "Privateer"
+      }
+    },
+    "mainId": "seafaring"
+  }
+}

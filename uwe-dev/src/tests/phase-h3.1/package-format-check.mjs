@@ -1,0 +1,51 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { createRequire } from 'node:module';
+const require = createRequire(import.meta.url);
+const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
+const api = require(path.join(root, 'engine/package-format.js'));
+const readJson = p => JSON.parse(fs.readFileSync(path.join(root, p), 'utf8'));
+
+assert.equal(api.compareVersions('1.2.0', '1.1.9'), 1);
+assert.equal(api.compareVersions('1.0.0-alpha.2', '1.0.0-alpha.10'), -1);
+assert.equal(api.compareVersions('1.0.0-rc.1', '1.0.0'), -1);
+assert.equal(api.compareVersions('1.0.0+build.1', '1.0.0+build.2'), 0);
+assert.throws(() => api.parseVersion('1.0.0-alpha.01'), /Invalid semantic-version prerelease/);
+assert.throws(() => api.parseVersion('1.0.0+build..1'), /Invalid semantic version/);
+assert.equal(api.satisfiesVersion('1.4.2', '^1.2.0'), true);
+assert.equal(api.satisfiesVersion('2.0.0', '^1.2.0'), false);
+assert.equal(api.satisfiesVersion('0.2.8', '^0.2.3'), true);
+assert.equal(api.satisfiesVersion('0.3.0', '^0.2.3'), false);
+assert.equal(api.satisfiesVersion('1.2.9', '~1.2.0'), true);
+assert.equal(api.satisfiesVersion('1.3.0', '~1.2.0'), false);
+assert.equal(api.satisfiesVersion('1.5.0', '>=1.2.0 <2.0.0'), true);
+assert.equal(api.satisfiesVersion('2.0.0', '>=1.2.0 <2.0.0'), false);
+assert.equal(api.satisfiesVersion('1.0.0-beta.1', '*'), false);
+assert.equal(api.satisfiesVersion('1.0.0-beta.1', '>=1.0.0-beta.1 <1.0.0'), true);
+
+const descriptor = readJson('libraries/_templates/foundation-template/package.json');
+assert.equal(api.validateDescriptor(descriptor).valid, true);
+assert.equal(api.validateDescriptor({ ...descriptor, version: '01.0.0' }).valid, false);
+assert.equal(api.validateDescriptor({ ...descriptor, files: [{ path: '../outside.json', role: 'content' }] }).valid, false);
+assert.equal(api.validateDescriptor({ ...descriptor, files: [{ path: 'https://example.test/file.json', role: 'content' }] }).valid, false);
+assert.equal(api.validateDescriptor({ ...descriptor, files: [{ path: 'content/a.json', role: 'content' }, { path: 'content/a.json', role: 'content' }] }).valid, false);
+assert.equal(api.validateDescriptor({ ...descriptor, dependencies: [{ id: 'x.y', versionRange: '^not-semver' }] }).valid, false);
+assert.equal(api.validateDescriptor({ ...descriptor, files: [{ path: 'content/a.json', role: 'content', sha256: 'abc' }] }).valid, false);
+assert.equal(api.validateDescriptor(descriptor, { release: true }).valid, false);
+const lock = api.createLockRecord(descriptor, { 'content/foundation.json': 'a'.repeat(64) });
+assert.equal(lock.id, descriptor.id);
+assert.equal(lock.version, descriptor.version);
+assert.equal(lock.files.length, 2);
+
+const schema = readJson('schemas/package-descriptor.schema.json');
+const { UWESchemaValidator } = require(path.join(root, 'engine/library-registry.js'));
+const validator = new UWESchemaValidator({ 'package-descriptor.schema.json': schema });
+assert.equal(validator.validate(descriptor, schema).valid, true);
+assert.equal(validator.validate({ ...descriptor, version: 'invalid' }, schema).valid, false);
+const lockSchema = readJson('schemas/package-lock.schema.json');
+const lockFile = readJson('manifest/package-lock.json');
+assert.equal(validator.validate(lockFile, lockSchema).valid, true);
+const catalog = readJson('manifest/package-catalog.json');
+assert.equal(catalog.packages.length,172); assert.equal(catalog.packages.filter(p=>p.status==='active').length,0); assert.ok(catalog.packages.every(p=>p.status==='experimental')); // H5.6l registers audited authored baselines without campaign activation.
+console.log('H3.1 package format checks passed.');

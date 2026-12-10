@@ -1,0 +1,108 @@
+{
+  "id": "content.narrative-conventions.academy_tournament_trope_4",
+  "type": "narrative-convention",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Tournament arc",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "narrative-conventions"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/narrative-conventions/academy_tournament_trope_4.json",
+    "legacyIds": [
+      "narrative-conventions:academy_tournament_trope_4"
+    ],
+    "legacyCategory": "narrative-conventions",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Narrative convention is narration-only; no simulation or character mechanics are inferred.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "convention": {
+      "kind": "trope",
+      "value": "Tournament arc",
+      "label": "Tournament arc",
+      "application": "narrative-only",
+      "customFields": {
+        "type": "trope",
+        "value": "Tournament arc"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "academy_tournament_trope_4",
+      "kind": "definition",
+      "payload": {
+        "type": "trope",
+        "value": "Tournament arc"
+      },
+      "provenance": {
+        "legacyId": "academy_tournament",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/academy_tournament.json",
+        "sourcePath": "lore.tropes.items[3]",
+        "sourceHash": "04601f2603b8929c542d61324fe841b8701d16a28604b19e2319f528db2f064f"
+      }
+    },
+    "sourceHash": "e8ceb870eae0a3888f3ee7bcfdf02d40c75c5d67f75ebb42b1fd297ad3b39fd2",
+    "sourcePayloadHash": "6f7c4959acc22c2ac7c54b2f0b6704f623e2947b33790362c55dc315ddc83c75",
+    "legacyAliases": [
+      "academy_tournament"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "narrative-conventions",
+      "sourceFile": "academy_tournament_trope_4.json",
+      "sourceFields": [
+        "type",
+        "value"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "6f7c4959acc22c2ac7c54b2f0b6704f623e2947b33790362c55dc315ddc83c75"
+  }
+}

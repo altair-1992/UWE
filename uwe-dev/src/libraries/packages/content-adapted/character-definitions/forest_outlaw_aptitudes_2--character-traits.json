@@ -1,0 +1,129 @@
+{
+  "id": "content.character-traits.forest_outlaw_aptitudes_2",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Greenwood Tracking & Lore",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "character-traits"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/character-traits/forest_outlaw_aptitudes_2.json",
+    "legacyIds": [
+      "character-traits:forest_outlaw_aptitudes_2"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "aptitude",
+      "name": "Greenwood Tracking & Lore",
+      "customFields": {
+        "legacyPayload": {
+          "name": "Greenwood Tracking & Lore",
+          "sourceField": "aptitudes"
+        },
+        "sourceCollection": "character-traits",
+        "sourceField": "aptitudes"
+      },
+      "mechanicalProfile": {
+        "domain": "aptitude",
+        "operationalLifecycle": [
+          "validate-content-contract",
+          "resolve-context",
+          "expose-content-to-caller",
+          "record-use"
+        ],
+        "candidateEffectFamilies": [
+          "tracking"
+        ],
+        "completionStatus": "definition_ready_handler_required",
+        "assumptionsRequireReview": false
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "forest_outlaw_aptitudes_2",
+      "kind": "definition",
+      "payload": {
+        "name": "Greenwood Tracking & Lore",
+        "sourceField": "aptitudes"
+      },
+      "provenance": {
+        "legacyId": "forest_outlaw",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/forest_outlaw.json",
+        "sourcePath": "pool.aptitudes[1]",
+        "sourceHash": "4cc0c1a9e694e16ca4d14e05a5d18f31fe0ebefac0590dc5e761b856a9b6310c"
+      }
+    },
+    "sourceHash": "b45e14f55c7f9460a31533bc764e8fa6e6f98f78bb323e5896d1f608cc1b5311",
+    "sourcePayloadHash": "28b3941444fde0a79c93229af76acbe9f725ea62c6b6424ffd382861be0953f7",
+    "legacyAliases": [
+      "forest_outlaw_aptitudes_2"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "character-traits",
+      "sourceFile": "forest_outlaw_aptitudes_2.json",
+      "sourceFields": [
+        "name",
+        "sourceField"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "aptitude",
+      "subtype": "aptitude",
+      "method": "context_inferred",
+      "confidence": "medium",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [
+            "tracking"
+          ],
+          "candidateEffectFamilies": [
+            "tracking"
+          ],
+          "evidence": "name-description-and-preserved-payload-keyword-match"
+        }
+      },
+      "executionLifecycle": [
+        "validate-content-contract",
+        "resolve-context",
+        "expose-content-to-caller",
+        "record-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "28b3941444fde0a79c93229af76acbe9f725ea62c6b6424ffd382861be0953f7"
+  }
+}

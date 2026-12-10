@@ -1,0 +1,212 @@
+{
+  "id": "content.origins.qi_deviation_origin_2",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Exiled Deviate",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "origins"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/origins/qi_deviation_origin_2.json",
+    "legacyIds": [
+      "origins:qi_deviation_origin_2"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "origin",
+      "name": "Exiled Deviate",
+      "customFields": {
+        "legacyPayload": {
+          "name": "Exiled Deviate",
+          "stage": 1,
+          "resources": {
+            "spirit_stones": 100,
+            "pills": 2
+          }
+        },
+        "sourceCollection": "origins",
+        "legacyStage": 1,
+        "startingResources": {
+          "spirit_stones": 100,
+          "pills": 2
+        }
+      },
+      "mechanicalProfile": {
+        "domain": "origin",
+        "operationalLifecycle": [
+          "validate-selection-constraints",
+          "apply-starting-background",
+          "apply-starting-resources",
+          "record-origin"
+        ],
+        "candidateEffectFamilies": [],
+        "completionStatus": "proposal_complete_semantics_pending",
+        "assumptionsRequireReview": true
+      },
+      "mechanicalCompletionRef": "extensions.mechanicalCompletion"
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "qi_deviation_origin_2",
+      "kind": "definition",
+      "payload": {
+        "name": "Exiled Deviate",
+        "stage": 1,
+        "resources": {
+          "spirit_stones": 100,
+          "pills": 2
+        }
+      },
+      "provenance": {
+        "legacyId": "qi_deviation",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/qi_deviation.json",
+        "sourcePath": "origins.items[1]",
+        "sourceHash": "4f25a248e91a7ccbb2edf048e4275e5b166eedc6352eba784ccfb2fd13da059a"
+      }
+    },
+    "sourceHash": "5394f0d54c955a4ea492a5b05ffff251a7354d04bd8d35fcb31ee8a1bf8e96dc",
+    "sourcePayloadHash": "24be44882e02f15068ab5ae6c424297d3664def7043efa104326bab5c5a2c767",
+    "legacyAliases": [
+      "qi_deviation_origin_2"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "origins",
+      "sourceFile": "qi_deviation_origin_2.json",
+      "sourceFields": [
+        "name",
+        "resources",
+        "stage"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "origin",
+      "subtype": "origin",
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "resources"
+        ],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-selection-constraints",
+        "apply-starting-background",
+        "apply-starting-resources",
+        "record-origin"
+      ],
+      "executionReadiness": "mechanically_complete_assumption_bounded",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true,
+      "resolvedDesignDecisions": [
+        "selection-constraints",
+        "state-effects",
+        "progression-or-lifecycle-rules"
+      ]
+    },
+    "mechanizationSourceHash": "3a9f20eef012b14599fb205db7028dbfb7e5e5ee5a865831d76e6556bb9de743",
+    "mechanicalCompletion": {
+      "completionVersion": "1.0.0",
+      "completionPhase": "H5.6k.1",
+      "completionMethod": "bounded_designed_completion",
+      "sourceFactsChanged": false,
+      "originalPayloadRetained": true,
+      "resolvedDecisions": [
+        {
+          "decision": "selection-constraints",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        },
+        {
+          "decision": "state-effects",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        },
+        {
+          "decision": "progression-or-lifecycle-rules",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        }
+      ],
+      "assumptions": [
+        "Generated behavior is a proposed standardized baseline, not recovered authorial intent.",
+        "No absent source fact, numerical resource pool, prerequisite, location coordinate, population or ownership is represented as source-defined.",
+        "Campaign-specific overrides may specialize this definition without changing the preserved legacy payload."
+      ],
+      "reviewStatus": "mechanically_complete_balance_or_context_review_required",
+      "requiresReview": true,
+      "originDefinition": {
+        "id": "content.origins.qi_deviation_origin_2",
+        "selection": {
+          "slot": "primary_origin",
+          "maxPerCharacter": 1,
+          "requirements": [
+            "character_creation_in_progress",
+            "origin_compatible_with_campaign"
+          ],
+          "speciesAndLineage": "compatible_unless_explicit_constraint_exists",
+          "allowOverrideByCampaign": true
+        },
+        "stateEffects": {
+          "identityTags": [
+            "origin:exiled_deviate"
+          ],
+          "startingResources": {
+            "spirit_stones": 100,
+            "pills": 2
+          },
+          "startingAttributes": {},
+          "startingItems": [],
+          "relationships": [],
+          "applyOnlyAtCampaignInitialization": true,
+          "noUnspecifiedStatsOrItemsGranted": true
+        },
+        "lifecycle": {
+          "persistence": "permanent_background_record",
+          "progression": "no_automatic_power_or_career_advancement",
+          "mayChangeThrough": "explicit_campaign_event_or_player_approved_rewrite",
+          "narrativeHooks": "available_to_narrative_context_not_authoritative_state_changes"
+        }
+      },
+      "runtimeContract": "character-origin-v1"
+    }
+  }
+}

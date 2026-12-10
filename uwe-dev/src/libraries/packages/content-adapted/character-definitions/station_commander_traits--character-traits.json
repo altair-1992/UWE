@@ -1,0 +1,197 @@
+{
+  "id": "content.character-traits.station_commander_traits",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "station_commander_traits",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "character-traits"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/character-traits/station_commander_traits.json",
+    "legacyIds": [
+      "character-traits:station_commander_traits"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "trait",
+      "name": "station_commander_traits",
+      "customFields": {
+        "legacyPayload": {
+          "labelA": "Command Style",
+          "labelB": "Station Crisis",
+          "optionsA": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "diplomat",
+                "name": "Diplomatic Commander",
+                "mult": 1.15,
+                "weight": 9
+              },
+              {
+                "id": "martial",
+                "name": "Martial Commander",
+                "mult": 1.2,
+                "weight": 7
+              }
+            ]
+          },
+          "optionsB": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "life_support",
+                "name": "Life Support Expert",
+                "mult": 1.1,
+                "weight": 11
+              },
+              {
+                "id": "security_chief",
+                "name": "Security Chief",
+                "mult": 1.15,
+                "weight": 9
+              }
+            ]
+          }
+        },
+        "sourceCollection": "character-traits"
+      },
+      "mechanicalProfile": {
+        "domain": "trait",
+        "operationalLifecycle": [
+          "validate-content-contract",
+          "resolve-context",
+          "expose-content-to-caller",
+          "record-use"
+        ],
+        "candidateEffectFamilies": [],
+        "completionStatus": "definition_ready_handler_required",
+        "assumptionsRequireReview": true
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "station_commander_traits",
+      "kind": "definition",
+      "payload": {
+        "labelA": "Command Style",
+        "labelB": "Station Crisis",
+        "optionsA": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "diplomat",
+              "name": "Diplomatic Commander",
+              "mult": 1.15,
+              "weight": 9
+            },
+            {
+              "id": "martial",
+              "name": "Martial Commander",
+              "mult": 1.2,
+              "weight": 7
+            }
+          ]
+        },
+        "optionsB": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "life_support",
+              "name": "Life Support Expert",
+              "mult": 1.1,
+              "weight": 11
+            },
+            {
+              "id": "security_chief",
+              "name": "Security Chief",
+              "mult": 1.15,
+              "weight": 9
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "legacyId": "station_commander",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/station_commander.json",
+        "sourcePath": "traits",
+        "sourceHash": "a166fa8d4d40f65f8ff63a876fc7461e73a50a9bcdac5d2e85ca5056b7913373"
+      }
+    },
+    "sourceHash": "53a7a95cb8a78b091347e39b404cf9261c7aec9156daea0fe94a6c7d329fab12",
+    "sourcePayloadHash": "79c8663d5e88667f0a4752f6a1dfe76ee6ce2529798f2a9981614339139b21d6",
+    "legacyAliases": [
+      "station_commander_traits"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "character-traits",
+      "sourceFile": "station_commander_traits.json",
+      "sourceFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ],
+      "unmappedPayloadFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ]
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "trait",
+      "subtype": "trait",
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-content-contract",
+        "resolve-context",
+        "expose-content-to-caller",
+        "record-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "a3fa63152c725c03daa6722f9a7a210b7c3d1a0972109c7f7405a9c733fa3122"
+  }
+}

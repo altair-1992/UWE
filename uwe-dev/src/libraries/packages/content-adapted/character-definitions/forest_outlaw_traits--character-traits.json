@@ -1,0 +1,197 @@
+{
+  "id": "content.character-traits.forest_outlaw_traits",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "forest_outlaw_traits",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "character-traits"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/character-traits/forest_outlaw_traits.json",
+    "legacyIds": [
+      "character-traits:forest_outlaw_traits"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "trait",
+      "name": "forest_outlaw_traits",
+      "customFields": {
+        "legacyPayload": {
+          "labelA": "Bandit Role",
+          "labelB": "Woodcraft",
+          "optionsA": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "longbow_poacher",
+                "name": "Greenwood Longbow Poacher",
+                "mult": 1.25,
+                "weight": 6
+              },
+              {
+                "id": "bush_raider",
+                "name": "Tax Wagon Raider",
+                "mult": 1.2,
+                "weight": 7
+              }
+            ]
+          },
+          "optionsB": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "tracker_ranger",
+                "name": "Woodland Tracker",
+                "mult": 1.1,
+                "weight": 12
+              },
+              {
+                "id": "outlaw_captain",
+                "name": "Bandit Camp Captain",
+                "mult": 1.15,
+                "weight": 9
+              }
+            ]
+          }
+        },
+        "sourceCollection": "character-traits"
+      },
+      "mechanicalProfile": {
+        "domain": "trait",
+        "operationalLifecycle": [
+          "validate-content-contract",
+          "resolve-context",
+          "expose-content-to-caller",
+          "record-use"
+        ],
+        "candidateEffectFamilies": [],
+        "completionStatus": "definition_ready_handler_required",
+        "assumptionsRequireReview": true
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "forest_outlaw_traits",
+      "kind": "definition",
+      "payload": {
+        "labelA": "Bandit Role",
+        "labelB": "Woodcraft",
+        "optionsA": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "longbow_poacher",
+              "name": "Greenwood Longbow Poacher",
+              "mult": 1.25,
+              "weight": 6
+            },
+            {
+              "id": "bush_raider",
+              "name": "Tax Wagon Raider",
+              "mult": 1.2,
+              "weight": 7
+            }
+          ]
+        },
+        "optionsB": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "tracker_ranger",
+              "name": "Woodland Tracker",
+              "mult": 1.1,
+              "weight": 12
+            },
+            {
+              "id": "outlaw_captain",
+              "name": "Bandit Camp Captain",
+              "mult": 1.15,
+              "weight": 9
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "legacyId": "forest_outlaw",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/forest_outlaw.json",
+        "sourcePath": "traits",
+        "sourceHash": "4cc0c1a9e694e16ca4d14e05a5d18f31fe0ebefac0590dc5e761b856a9b6310c"
+      }
+    },
+    "sourceHash": "e8e54d81abdb56ed057438833ba58207bfe1285573411873685cc5d122dca7db",
+    "sourcePayloadHash": "f0005b7acdd3acf1e9d2af8343f7568436c3b377b012340e17dd2d7dc764b434",
+    "legacyAliases": [
+      "forest_outlaw_traits"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "character-traits",
+      "sourceFile": "forest_outlaw_traits.json",
+      "sourceFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ],
+      "unmappedPayloadFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ]
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "trait",
+      "subtype": "trait",
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-content-contract",
+        "resolve-context",
+        "expose-content-to-caller",
+        "record-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "60c3b1fa04e621db9b4fbffb32bf44a91b5eb7ab3367bba0f757946ef5a21c02"
+  }
+}

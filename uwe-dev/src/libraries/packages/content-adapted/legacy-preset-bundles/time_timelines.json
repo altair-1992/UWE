@@ -1,0 +1,1448 @@
+{
+  "id": "content.legacy-preset-bundles.time_timelines",
+  "type": "legacy-preset-bundle",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Reverse Timeline",
+  "description": "Sent back with foreknowledge, anchor points, and timeline gifts to change a doomed future.",
+  "tags": [
+    "legacy-migrated",
+    "archival-bundle",
+    "non-activating"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/legacy-presets/time_timelines.json",
+    "legacyIds": [
+      "legacy-presets:time_timelines"
+    ],
+    "legacyCategory": "legacy-bundle",
+    "transformation": "h5.5g-legacy-preset-bundle-bridge-v1",
+    "notes": [
+      "This is an archival compatibility bundle, not a canonical foundation and not eligible for automatic runtime activation.",
+      "Its original fields are preserved and each field path is linked to the H5.2 extraction destination map.",
+      "Foundation mapping is explicit and may be ambiguous or intentionally absent."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Legacy bundle must not be silently substituted for a current foundation."
+    ]
+  },
+  "contributions": {
+    "bundle": {
+      "legacyPresetId": "time_timelines",
+      "genre": "Regression / Returner & Time Travel",
+      "foundationResolution": {
+        "status": "unmapped-by-design",
+        "candidates": [],
+        "note": "This legacy preset is a genre/narrative or temporal framework, not a standalone foundation in the current foundation library."
+      },
+      "calendarRef": "content.calendars.time_timelines",
+      "sourceFields": [
+        "attributes",
+        "calendar",
+        "defaultRules",
+        "description",
+        "factionRanks",
+        "genre",
+        "id",
+        "lore",
+        "name",
+        "narrationDirective",
+        "origins",
+        "progression",
+        "resources",
+        "traits"
+      ],
+      "fieldDestinations": [
+        {
+          "sourcePath": "",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_time_timelines",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "attributes[0].base",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "time_timelines_memory",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[0].id",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "time_timelines_memory",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[0].name",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "time_timelines_memory",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[0]",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "time_timelines_memory",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[1].base",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "time_timelines_instinct",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[1].id",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "time_timelines_instinct",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[1].name",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "time_timelines_instinct",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[1]",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "time_timelines_instinct",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[2].base",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "time_timelines_influence",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[2].id",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "time_timelines_influence",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[2].name",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "time_timelines_influence",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[2]",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "time_timelines_influence",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[3].base",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "time_timelines_paradox",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[3].id",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "time_timelines_paradox",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[3].name",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "time_timelines_paradox",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[3]",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "time_timelines_paradox",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_time_timelines",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "calendar.daysPerYear",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "time_timelines_calendar",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "calendar.minutesPerDay",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "time_timelines_calendar",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "calendar.startYear",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "time_timelines_calendar",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "calendar",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "time_timelines_calendar",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "defaultRules",
+          "destinationCollection": "world-rules",
+          "destinationRecordId": "time_timelines_default_rules",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "description",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_time_timelines",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "factionRanks[0]",
+          "destinationCollection": "faction-ranks",
+          "destinationRecordId": "progression_time_timelines_rank_1",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "factionRanks[1]",
+          "destinationCollection": "faction-ranks",
+          "destinationRecordId": "progression_time_timelines_rank_2",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "factionRanks[2]",
+          "destinationCollection": "faction-ranks",
+          "destinationRecordId": "progression_time_timelines_rank_3",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "factionRanks[3]",
+          "destinationCollection": "faction-ranks",
+          "destinationRecordId": "progression_time_timelines_rank_4",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "factionRanks",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_time_timelines",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "genre",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_time_timelines",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "id",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_time_timelines",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "lore.canon[0]",
+          "destinationCollection": "canon",
+          "destinationRecordId": "time_timelines_canon_1",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "lore.canon[1]",
+          "destinationCollection": "canon",
+          "destinationRecordId": "time_timelines_canon_2",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "lore.canon[2]",
+          "destinationCollection": "canon",
+          "destinationRecordId": "time_timelines_canon_3",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "lore.canon[3]",
+          "destinationCollection": "canon",
+          "destinationRecordId": "time_timelines_canon_4",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "lore.canon[4]",
+          "destinationCollection": "canon",
+          "destinationRecordId": "time_timelines_canon_5",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "lore.canon[5]",
+          "destinationCollection": "canon",
+          "destinationRecordId": "time_timelines_canon_6",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "lore.canon",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_time_timelines",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "lore.premise",
+          "destinationCollection": "lore",
+          "destinationRecordId": "time_timelines_premise",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "lore.rules[0]",
+          "destinationCollection": "world-rules",
+          "destinationRecordId": "time_timelines_rule_1",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "lore.rules[1]",
+          "destinationCollection": "world-rules",
+          "destinationRecordId": "time_timelines_rule_2",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "lore.rules[2]",
+          "destinationCollection": "world-rules",
+          "destinationRecordId": "time_timelines_rule_3",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "lore.rules[3]",
+          "destinationCollection": "world-rules",
+          "destinationRecordId": "time_timelines_rule_4",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "lore.rules[4]",
+          "destinationCollection": "world-rules",
+          "destinationRecordId": "time_timelines_rule_5",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "lore.rules",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_time_timelines",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "lore.tone",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_time_timelines",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "lore.tropes[0]",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_time_timelines",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "lore.tropes[1]",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_time_timelines",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "lore.tropes[2]",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_time_timelines",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "lore.tropes[3]",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_time_timelines",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "lore.tropes[4]",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_time_timelines",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "lore.tropes",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_time_timelines",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "lore",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_time_timelines",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "name",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_time_timelines",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "narrationDirective",
+          "destinationCollection": "narrative-conventions",
+          "destinationRecordId": "time_timelines_narration",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[0].name",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_time_timelines_origin_1",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[0].resources.anchor_points",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_time_timelines_origin_1",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[0].resources.gold",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_time_timelines_origin_1",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[0].resources",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_time_timelines_origin_1",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[0].stage",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_time_timelines_origin_1",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[0]",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_time_timelines_origin_1",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[1].name",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_time_timelines_origin_2",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[1].resources.anchor_points",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_time_timelines_origin_2",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[1].resources.divergence",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_time_timelines_origin_2",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[1].resources.gold",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_time_timelines_origin_2",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[1].resources",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_time_timelines_origin_2",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[1].stage",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_time_timelines_origin_2",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[1]",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_time_timelines_origin_2",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[2].name",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_time_timelines_origin_3",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[2].resources.anchor_points",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_time_timelines_origin_3",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[2].resources.gold",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_time_timelines_origin_3",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[2].resources",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_time_timelines_origin_3",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[2].stage",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_time_timelines_origin_3",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[2]",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_time_timelines_origin_3",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_time_timelines",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "progression.baseNeed",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_time_timelines",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.name",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_time_timelines",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages[0].name",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_time_timelines",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages[0]",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_time_timelines",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages[1].name",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_time_timelines",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages[1]",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_time_timelines",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages[2].name",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_time_timelines",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages[2]",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_time_timelines",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages[3].name",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_time_timelines",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages[3]",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_time_timelines",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages[4].name",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_time_timelines",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages[4]",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_time_timelines",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_time_timelines",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_time_timelines",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "resources[0].id",
+          "destinationCollection": "resources",
+          "destinationRecordId": "time_timelines_anchor_points",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "resources[0].name",
+          "destinationCollection": "resources",
+          "destinationRecordId": "time_timelines_anchor_points",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "resources[0].start",
+          "destinationCollection": "resources",
+          "destinationRecordId": "time_timelines_anchor_points",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "resources[0]",
+          "destinationCollection": "resources",
+          "destinationRecordId": "time_timelines_anchor_points",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "resources[1].id",
+          "destinationCollection": "resources",
+          "destinationRecordId": "time_timelines_divergence",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "resources[1].name",
+          "destinationCollection": "resources",
+          "destinationRecordId": "time_timelines_divergence",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "resources[1].start",
+          "destinationCollection": "resources",
+          "destinationRecordId": "time_timelines_divergence",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "resources[1]",
+          "destinationCollection": "resources",
+          "destinationRecordId": "time_timelines_divergence",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "resources[2].id",
+          "destinationCollection": "resources",
+          "destinationRecordId": "time_timelines_gold",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "resources[2].name",
+          "destinationCollection": "resources",
+          "destinationRecordId": "time_timelines_gold",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "resources[2].start",
+          "destinationCollection": "resources",
+          "destinationRecordId": "time_timelines_gold",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "resources[2]",
+          "destinationCollection": "resources",
+          "destinationRecordId": "time_timelines_gold",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "resources",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_time_timelines",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "traits.labelA",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "time_timelines_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.labelB",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "time_timelines_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[0].id",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "time_timelines_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[0].mult",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "time_timelines_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[0].name",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "time_timelines_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[0].weight",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "time_timelines_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[0]",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "time_timelines_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[1].id",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "time_timelines_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[1].mult",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "time_timelines_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[1].name",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "time_timelines_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[1].weight",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "time_timelines_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[1]",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "time_timelines_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[2].id",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "time_timelines_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[2].mult",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "time_timelines_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[2].name",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "time_timelines_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[2].weight",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "time_timelines_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[2]",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "time_timelines_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[3].id",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "time_timelines_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[3].mult",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "time_timelines_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[3].name",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "time_timelines_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[3].weight",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "time_timelines_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[3]",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "time_timelines_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[4].id",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "time_timelines_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[4].mult",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "time_timelines_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[4].name",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "time_timelines_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[4].weight",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "time_timelines_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[4]",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "time_timelines_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "time_timelines_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[0].id",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "time_timelines_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[0].mult",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "time_timelines_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[0].name",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "time_timelines_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[0].weight",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "time_timelines_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[0]",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "time_timelines_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[1].id",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "time_timelines_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[1].mult",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "time_timelines_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[1].name",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "time_timelines_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[1].weight",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "time_timelines_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[1]",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "time_timelines_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[2].id",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "time_timelines_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[2].mult",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "time_timelines_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[2].name",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "time_timelines_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[2].weight",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "time_timelines_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[2]",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "time_timelines_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[3].id",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "time_timelines_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[3].mult",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "time_timelines_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[3].name",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "time_timelines_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[3].weight",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "time_timelines_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[3]",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "time_timelines_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "time_timelines_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "time_timelines_traits",
+          "classification": "semantic"
+        }
+      ],
+      "legacyPayload": {
+        "id": "time_timelines",
+        "name": "Reverse Timeline",
+        "genre": "Regression / Returner & Time Travel",
+        "description": "Sent back with foreknowledge, anchor points, and timeline gifts to change a doomed future.",
+        "defaultRules": "Foreknowledge is a fading resource; every intervention diverges the timeline and creates new threats.",
+        "narrationDirective": "Narrate with time-travel tension: contrast foreknowledge against butterfly effects, show anchor points and divergence, and make every choice feel like rewriting history.",
+        "lore": {
+          "premise": "The end has already come — ash, silence, and the final enemy standing victorious. But a Timeline Anchor activated at the last moment, hurling consciousness back to a critical pivot point. Now the timeline is fluid: every choice ripples forward, anchor points stabilize key events, and the old future fights to reassert itself.",
+          "canon": [
+            "The Return: consciousness arrives in a past body at a chosen anchor point with intact memories.",
+            "Foreknowledge decays: the more the timeline diverges, the less reliable memories of the old future become.",
+            "Anchor Points: fixed events that resist change; moving them requires immense effort or sacrifice.",
+            "Timeline Gifts: unique abilities granted by the return — retained skills, intuition, paradox resistance.",
+            "Paradox Entities: the timeline has antibodies; excessive divergence attracts correction.",
+            "Other Returnees: some timelines have multiple returners with conflicting goals."
+          ],
+          "rules": [
+            "Foreknowledge is an advantage, not a script; acting on it changes the outcome.",
+            "Anchor points can be shifted but the timeline pushes back — expect resistance.",
+            "Retained skills fade without practice; the body must relearn what the mind remembers.",
+            "Revealing the return to the wrong person invites manipulation or elimination.",
+            "Each death in a loop variant resets to the last anchor; memory persists, body does not."
+          ],
+          "tone": "Urgent, calculative, haunting with hope",
+          "tropes": [
+            "Waking up years earlier",
+            "Saving the lost loved one",
+            "Butterfly divergence",
+            "Anchor point battle",
+            "Paradox correction"
+          ]
+        },
+        "calendar": {
+          "minutesPerDay": 1440,
+          "daysPerYear": 365,
+          "startYear": 2020
+        },
+        "progression": {
+          "name": "Timeline Mastery",
+          "baseNeed": 110,
+          "stages": [
+            {
+              "name": "First Return"
+            },
+            {
+              "name": "Anchor Stabilizer"
+            },
+            {
+              "name": "Divergence Architect"
+            },
+            {
+              "name": "Paradox Weaver"
+            },
+            {
+              "name": "Timeline Sovereign"
+            }
+          ]
+        },
+        "traits": {
+          "labelA": "Return Gift",
+          "labelB": "Anchor Focus",
+          "optionsA": [
+            {
+              "id": "foresight",
+              "name": "Battle Foreknowledge",
+              "mult": 1.3,
+              "weight": 12
+            },
+            {
+              "id": "resource_mem",
+              "name": "Hidden Resource Memory",
+              "mult": 1.2,
+              "weight": 10
+            },
+            {
+              "id": "political_hindsight",
+              "name": "Political Hindsight",
+              "mult": 1.2,
+              "weight": 10
+            },
+            {
+              "id": "tech_recall",
+              "name": "Technique Recall",
+              "mult": 1.15,
+              "weight": 12
+            },
+            {
+              "id": "anchor_sense",
+              "name": "Timeline Anchor Sense",
+              "mult": 1.25,
+              "weight": 8
+            }
+          ],
+          "optionsB": [
+            {
+              "id": "life",
+              "name": "Save a Specific Life",
+              "mult": 1,
+              "weight": 30
+            },
+            {
+              "id": "prevent",
+              "name": "Prevent a Catastrophe",
+              "mult": 1.1,
+              "weight": 25
+            },
+            {
+              "id": "build",
+              "name": "Build a Better Future",
+              "mult": 1.15,
+              "weight": 20
+            },
+            {
+              "id": "truth",
+              "name": "Uncover the True Cause",
+              "mult": 1.2,
+              "weight": 15
+            }
+          ]
+        },
+        "attributes": [
+          {
+            "id": "memory",
+            "name": "Memory & Recall",
+            "base": 12
+          },
+          {
+            "id": "instinct",
+            "name": "Instinct & Timing",
+            "base": 10
+          },
+          {
+            "id": "influence",
+            "name": "Social Leverage",
+            "base": 10
+          },
+          {
+            "id": "paradox",
+            "name": "Paradox Resistance",
+            "base": 8
+          }
+        ],
+        "resources": [
+          {
+            "id": "anchor_points",
+            "name": "Anchor Points",
+            "start": 3
+          },
+          {
+            "id": "divergence",
+            "name": "Divergence Meter",
+            "start": 0
+          },
+          {
+            "id": "gold",
+            "name": "Currency",
+            "start": 100
+          }
+        ],
+        "factionRanks": [
+          "Returned",
+          "Anchor Keeper",
+          "Divergence Agent",
+          "Timeline Architect"
+        ],
+        "origins": [
+          {
+            "name": "Final Battle Survivor",
+            "stage": 0,
+            "resources": {
+              "anchor_points": 2,
+              "gold": 50
+            }
+          },
+          {
+            "name": "Prepared Returnee",
+            "stage": 1,
+            "resources": {
+              "anchor_points": 4,
+              "divergence": 10,
+              "gold": 300
+            }
+          },
+          {
+            "name": "Reluctant Loop Walker",
+            "stage": 0,
+            "resources": {
+              "anchor_points": 1,
+              "gold": 20
+            }
+          }
+        ]
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "time_timelines",
+      "kind": "legacy-bundle",
+      "payload": {
+        "id": "time_timelines",
+        "name": "Reverse Timeline",
+        "genre": "Regression / Returner & Time Travel",
+        "description": "Sent back with foreknowledge, anchor points, and timeline gifts to change a doomed future.",
+        "defaultRules": "Foreknowledge is a fading resource; every intervention diverges the timeline and creates new threats.",
+        "narrationDirective": "Narrate with time-travel tension: contrast foreknowledge against butterfly effects, show anchor points and divergence, and make every choice feel like rewriting history.",
+        "lore": {
+          "premise": "The end has already come — ash, silence, and the final enemy standing victorious. But a Timeline Anchor activated at the last moment, hurling consciousness back to a critical pivot point. Now the timeline is fluid: every choice ripples forward, anchor points stabilize key events, and the old future fights to reassert itself.",
+          "canon": [
+            "The Return: consciousness arrives in a past body at a chosen anchor point with intact memories.",
+            "Foreknowledge decays: the more the timeline diverges, the less reliable memories of the old future become.",
+            "Anchor Points: fixed events that resist change; moving them requires immense effort or sacrifice.",
+            "Timeline Gifts: unique abilities granted by the return — retained skills, intuition, paradox resistance.",
+            "Paradox Entities: the timeline has antibodies; excessive divergence attracts correction.",
+            "Other Returnees: some timelines have multiple returners with conflicting goals."
+          ],
+          "rules": [
+            "Foreknowledge is an advantage, not a script; acting on it changes the outcome.",
+            "Anchor points can be shifted but the timeline pushes back — expect resistance.",
+            "Retained skills fade without practice; the body must relearn what the mind remembers.",
+            "Revealing the return to the wrong person invites manipulation or elimination.",
+            "Each death in a loop variant resets to the last anchor; memory persists, body does not."
+          ],
+          "tone": "Urgent, calculative, haunting with hope",
+          "tropes": [
+            "Waking up years earlier",
+            "Saving the lost loved one",
+            "Butterfly divergence",
+            "Anchor point battle",
+            "Paradox correction"
+          ]
+        },
+        "calendar": {
+          "minutesPerDay": 1440,
+          "daysPerYear": 365,
+          "startYear": 2020
+        },
+        "progression": {
+          "name": "Timeline Mastery",
+          "baseNeed": 110,
+          "stages": [
+            {
+              "name": "First Return"
+            },
+            {
+              "name": "Anchor Stabilizer"
+            },
+            {
+              "name": "Divergence Architect"
+            },
+            {
+              "name": "Paradox Weaver"
+            },
+            {
+              "name": "Timeline Sovereign"
+            }
+          ]
+        },
+        "traits": {
+          "labelA": "Return Gift",
+          "labelB": "Anchor Focus",
+          "optionsA": [
+            {
+              "id": "foresight",
+              "name": "Battle Foreknowledge",
+              "mult": 1.3,
+              "weight": 12
+            },
+            {
+              "id": "resource_mem",
+              "name": "Hidden Resource Memory",
+              "mult": 1.2,
+              "weight": 10
+            },
+            {
+              "id": "political_hindsight",
+              "name": "Political Hindsight",
+              "mult": 1.2,
+              "weight": 10
+            },
+            {
+              "id": "tech_recall",
+              "name": "Technique Recall",
+              "mult": 1.15,
+              "weight": 12
+            },
+            {
+              "id": "anchor_sense",
+              "name": "Timeline Anchor Sense",
+              "mult": 1.25,
+              "weight": 8
+            }
+          ],
+          "optionsB": [
+            {
+              "id": "life",
+              "name": "Save a Specific Life",
+              "mult": 1,
+              "weight": 30
+            },
+            {
+              "id": "prevent",
+              "name": "Prevent a Catastrophe",
+              "mult": 1.1,
+              "weight": 25
+            },
+            {
+              "id": "build",
+              "name": "Build a Better Future",
+              "mult": 1.15,
+              "weight": 20
+            },
+            {
+              "id": "truth",
+              "name": "Uncover the True Cause",
+              "mult": 1.2,
+              "weight": 15
+            }
+          ]
+        },
+        "attributes": [
+          {
+            "id": "memory",
+            "name": "Memory & Recall",
+            "base": 12
+          },
+          {
+            "id": "instinct",
+            "name": "Instinct & Timing",
+            "base": 10
+          },
+          {
+            "id": "influence",
+            "name": "Social Leverage",
+            "base": 10
+          },
+          {
+            "id": "paradox",
+            "name": "Paradox Resistance",
+            "base": 8
+          }
+        ],
+        "resources": [
+          {
+            "id": "anchor_points",
+            "name": "Anchor Points",
+            "start": 3
+          },
+          {
+            "id": "divergence",
+            "name": "Divergence Meter",
+            "start": 0
+          },
+          {
+            "id": "gold",
+            "name": "Currency",
+            "start": 100
+          }
+        ],
+        "factionRanks": [
+          "Returned",
+          "Anchor Keeper",
+          "Divergence Agent",
+          "Timeline Architect"
+        ],
+        "origins": [
+          {
+            "name": "Final Battle Survivor",
+            "stage": 0,
+            "resources": {
+              "anchor_points": 2,
+              "gold": 50
+            }
+          },
+          {
+            "name": "Prepared Returnee",
+            "stage": 1,
+            "resources": {
+              "anchor_points": 4,
+              "divergence": 10,
+              "gold": 300
+            }
+          },
+          {
+            "name": "Reluctant Loop Walker",
+            "stage": 0,
+            "resources": {
+              "anchor_points": 1,
+              "gold": 20
+            }
+          }
+        ]
+      },
+      "provenance": {
+        "legacyId": "time_timelines",
+        "legacyCategory": "legacy-preset",
+        "sourceFile": "data/presets.js",
+        "snapshotFile": "legacy-presets/time_timelines.json",
+        "sourcePath": "",
+        "sourceHash": "fe33b819bbf1cd87c9a80581502abbae45edc22ec84518839db41f78c7187c82"
+      }
+    },
+    "sourceHash": "9d9b0ed96db4cadbbd0a6901205fe5b47828f65f7c4c25caad61f9ee55ec894d",
+    "sourcePayloadHash": "fe33b819bbf1cd87c9a80581502abbae45edc22ec84518839db41f78c7187c82",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "legacy-presets",
+      "sourceFile": "time_timelines.json",
+      "sourceFields": [
+        "attributes",
+        "calendar",
+        "defaultRules",
+        "description",
+        "factionRanks",
+        "genre",
+        "id",
+        "lore",
+        "name",
+        "narrationDirective",
+        "origins",
+        "progression",
+        "resources",
+        "traits"
+      ],
+      "fieldMappingCount": 152,
+      "fieldMappingClassification": {
+        "semantic": 129,
+        "preserved": 23
+      }
+    },
+    "rawLegacyAliases": [
+      "time_timelines"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "composition",
+      "subtype": null,
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "attributes",
+          "progression",
+          "resources"
+        ],
+        "keywordCandidates": {
+          "tags": [
+            "temporal"
+          ],
+          "candidateEffectFamilies": [
+            "temporal"
+          ],
+          "evidence": "name-description-and-preserved-payload-keyword-match"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-dependencies",
+        "validate-composition",
+        "compose-deterministically",
+        "emit-conflict-diagnostics"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "d4250a32414090015b9a23cb8c69b85c036cd9973742cfd78728a9d270781c28"
+  }
+}

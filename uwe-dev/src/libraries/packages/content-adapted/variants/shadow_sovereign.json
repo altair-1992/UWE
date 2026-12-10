@@ -1,0 +1,367 @@
+{
+  "id": "content.variants.shadow_sovereign",
+  "type": "variant",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Shadow Sovereign",
+  "description": "You command an army of shadows raised from the fallen.",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/variants/shadow_sovereign.json",
+    "legacyIds": [
+      "variants:shadow_sovereign"
+    ],
+    "legacyCategory": "variant-package-contribution",
+    "transformation": "h5.5b-variant-multi-registry-adapter-v1",
+    "notes": [
+      "Legacy mainId was resolved by exact match to one foundation legacyPresetId.",
+      "Legacy append/replace modes were translated to explicit merge policies where present; unspecified merge behavior defaults to conflict.",
+      "Skin data is retained as presentation; original record remains in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [
+    {
+      "id": "content.foundations.system_gates",
+      "optional": false,
+      "reason": "Resolved legacy mainId parent foundation."
+    }
+  ],
+  "compatibility": {
+    "foundations": [
+      "content.foundations.system_gates"
+    ],
+    "notes": [
+      "Resolved from legacy mainId 'system_gates'."
+    ]
+  },
+  "contributions": {
+    "parentFoundations": [
+      "content.foundations.system_gates"
+    ],
+    "mergePolicy": {
+      "content/lore/tropes": "replace",
+      "content/canon": "add",
+      "content/worldRules": "add",
+      "content/traits/optionsA": "add",
+      "content/traits/optionsB": "add",
+      "content/origins": "add",
+      "content/characterPools": "extend"
+    },
+    "content": {
+      "lore": {
+        "premise": "You awoke the power to extract shadows from the dead and command them as soldiers. Gate hunters fear your silent army, and the guilds want to control it.",
+        "tone": "Dark necromantic hunter power, silent army, guild politics.",
+        "tropes": {
+          "mode": "replace",
+          "items": [
+            "Shadow extraction",
+            "Shadow army",
+            "Sovereign title",
+            "Guild bounty"
+          ]
+        }
+      },
+      "canon": {
+        "mode": "append",
+        "items": [
+          "Shadow extraction lets you raise fallen foes as loyal shadow soldiers.",
+          "Each shadow retains a fraction of its former strength and skill.",
+          "The Shadow Sovereign title draws both worship and assassination attempts."
+        ]
+      },
+      "worldRules": {
+        "mode": "append",
+        "items": [
+          "Extracted shadows dissipate if you run out of mana.",
+          "Powerful foes resist extraction and may break free mid-battle."
+        ]
+      },
+      "traits": {
+        "labelA": "Shadow Rank",
+        "labelB": "Soldier Type",
+        "optionsA": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "knight",
+              "name": "Shadow Knight",
+              "mult": 1.25,
+              "weight": 6
+            },
+            {
+              "id": "berserker",
+              "name": "Shadow Berserker",
+              "mult": 1.35,
+              "weight": 4
+            }
+          ]
+        },
+        "optionsB": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "extractor",
+              "name": "Master Extractor",
+              "mult": 1.2,
+              "weight": 8
+            },
+            {
+              "id": "commander",
+              "name": "Army Commander",
+              "mult": 1.15,
+              "weight": 9
+            }
+          ]
+        }
+      },
+      "origins": {
+        "mode": "append",
+        "items": [
+          {
+            "name": "Weakest Hunter Awakened",
+            "stage": 0,
+            "resources": {}
+          },
+          {
+            "name": "Disgraced Guild Raider",
+            "stage": 1,
+            "resources": {}
+          }
+        ]
+      },
+      "characterPools": {
+        "bodies": [
+          "Shadow-Touched Frame",
+          "Silent Sovereign Build"
+        ],
+        "aptitudes": [
+          "Shadow Extraction",
+          "Undead Command"
+        ],
+        "techniques": [
+          "Shadow Bind",
+          "Army March"
+        ],
+        "professions": [
+          "Shadow Sovereign",
+          "Shadow General"
+        ],
+        "regions": [
+          "Gate Dungeon",
+          "Guild Headquarters"
+        ],
+        "places": [
+          "Shadow Vault",
+          "Sovereign Throne"
+        ]
+      },
+      "scenarioContext": {
+        "tagline": "You command an army of shadows raised from the fallen.",
+        "worldName": "Gate Frontier — Shadow Sovereign"
+      }
+    }
+  },
+  "presentation": {
+    "skin": {
+      "badge": "👥",
+      "titles": {
+        "start": "Shadow Sovereign"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "shadow_sovereign",
+      "kind": "variant-package-contribution",
+      "payload": {
+        "id": "shadow_sovereign",
+        "name": "Shadow Sovereign",
+        "tagline": "You command an army of shadows raised from the fallen.",
+        "worldName": "Gate Frontier — Shadow Sovereign",
+        "lore": {
+          "premise": "You awoke the power to extract shadows from the dead and command them as soldiers. Gate hunters fear your silent army, and the guilds want to control it.",
+          "canon": {
+            "mode": "append",
+            "items": [
+              "Shadow extraction lets you raise fallen foes as loyal shadow soldiers.",
+              "Each shadow retains a fraction of its former strength and skill.",
+              "The Shadow Sovereign title draws both worship and assassination attempts."
+            ]
+          },
+          "rules": {
+            "mode": "append",
+            "items": [
+              "Extracted shadows dissipate if you run out of mana.",
+              "Powerful foes resist extraction and may break free mid-battle."
+            ]
+          },
+          "tone": "Dark necromantic hunter power, silent army, guild politics.",
+          "tropes": {
+            "mode": "replace",
+            "items": [
+              "Shadow extraction",
+              "Shadow army",
+              "Sovereign title",
+              "Guild bounty"
+            ]
+          }
+        },
+        "traits": {
+          "labelA": "Shadow Rank",
+          "labelB": "Soldier Type",
+          "optionsA": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "knight",
+                "name": "Shadow Knight",
+                "mult": 1.25,
+                "weight": 6
+              },
+              {
+                "id": "berserker",
+                "name": "Shadow Berserker",
+                "mult": 1.35,
+                "weight": 4
+              }
+            ]
+          },
+          "optionsB": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "extractor",
+                "name": "Master Extractor",
+                "mult": 1.2,
+                "weight": 8
+              },
+              {
+                "id": "commander",
+                "name": "Army Commander",
+                "mult": 1.15,
+                "weight": 9
+              }
+            ]
+          }
+        },
+        "origins": {
+          "mode": "append",
+          "items": [
+            {
+              "name": "Weakest Hunter Awakened",
+              "stage": 0,
+              "resources": {}
+            },
+            {
+              "name": "Disgraced Guild Raider",
+              "stage": 1,
+              "resources": {}
+            }
+          ]
+        },
+        "pool": {
+          "bodies": [
+            "Shadow-Touched Frame",
+            "Silent Sovereign Build"
+          ],
+          "aptitudes": [
+            "Shadow Extraction",
+            "Undead Command"
+          ],
+          "techniques": [
+            "Shadow Bind",
+            "Army March"
+          ],
+          "professions": [
+            "Shadow Sovereign",
+            "Shadow General"
+          ],
+          "regions": [
+            "Gate Dungeon",
+            "Guild Headquarters"
+          ],
+          "places": [
+            "Shadow Vault",
+            "Sovereign Throne"
+          ]
+        },
+        "skin": {
+          "badge": "👥",
+          "titles": {
+            "start": "Shadow Sovereign"
+          }
+        },
+        "mainId": "system_gates"
+      },
+      "provenance": {
+        "legacyId": "shadow_sovereign",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/shadow_sovereign.json",
+        "sourcePath": "",
+        "sourceHash": "a3eca951dc9941151d37285b6801f43ace4ea7dc8d2a4c034d7c8148809af11d"
+      }
+    },
+    "sourceHash": "eac8b4923fdd5cf83f2f3a32b31b36ce97c4187efd42595acc05161b019c9c9a",
+    "sourcePayloadHash": "a3eca951dc9941151d37285b6801f43ace4ea7dc8d2a4c034d7c8148809af11d",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "variants",
+      "legacyParent": "system_gates",
+      "classification": "multi-registry-contribution",
+      "mappedKeys": [
+        "lore",
+        "canon",
+        "worldRules",
+        "traits",
+        "origins",
+        "characterPools",
+        "scenarioContext"
+      ],
+      "mergePolicyCoverage": [
+        "content/lore/tropes",
+        "content/canon",
+        "content/worldRules",
+        "content/traits/optionsA",
+        "content/traits/optionsB",
+        "content/origins",
+        "content/characterPools"
+      ]
+    },
+    "rawLegacyAliases": [
+      "shadow_sovereign"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "world-variant",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-parent-and-compatibility",
+        "compose-variant-contributions",
+        "resolve-merge-policy"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "8e6816b9687e21e4a5d478d6f2c478f49e5eae64e7fb5135eb448c1a242dc342"
+  }
+}

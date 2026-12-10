@@ -1,0 +1,220 @@
+{
+  "id": "content.modifiers.leyline_network",
+  "type": "world-modifier",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Leyline Network",
+  "description": "Invisible or visible currents connect important places and sources of power.",
+  "tags": [
+    "energy",
+    "geography"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/modifiers/leyline_network.json",
+    "legacyIds": [
+      "modifiers:leyline_network"
+    ],
+    "legacyCategory": "world-modifier",
+    "transformation": "h5.4a-safe-modifier-envelope-v1",
+    "notes": [
+      "Original record is preserved byte-semantically in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "foundations": [],
+    "notes": [
+      "Compatibility values retained as source values; identifier resolution is deferred to H5.4b."
+    ]
+  },
+  "contributions": {
+    "modifier": {
+      "scope": "mixed",
+      "contributions": {
+        "legacyPayload": {
+          "id": "leyline_network",
+          "name": "Leyline Network",
+          "description": "Invisible or visible currents connect important places and sources of power.",
+          "category": "metaphysical",
+          "compatibleWorlds": "*",
+          "addsMechanics": [
+            "leyline_routes",
+            "power_nodes"
+          ],
+          "ruleDirectives": [
+            "Powerful currents connect locations; settlements, sacred sites and conflicts may form around nodes and routes."
+          ],
+          "tags": [
+            "energy",
+            "geography"
+          ],
+          "type": "creation_option",
+          "conflictsWith": [],
+          "requires": [],
+          "overrides": [],
+          "creationFields": [],
+          "categoryGroup": "metaphysical",
+          "compatibilityMode": "warning",
+          "parameters": {
+            "intensity": "moderate",
+            "scope": "global"
+          }
+        }
+      },
+      "compatibility": {
+        "mode": "warning",
+        "foundations": []
+      },
+      "conflicts": [],
+      "requirements": [],
+      "mergePolicy": {
+        "legacy": "add"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "leyline_network",
+      "kind": "world-modifier",
+      "payload": {
+        "id": "leyline_network",
+        "name": "Leyline Network",
+        "description": "Invisible or visible currents connect important places and sources of power.",
+        "category": "metaphysical",
+        "compatibleWorlds": "*",
+        "addsMechanics": [
+          "leyline_routes",
+          "power_nodes"
+        ],
+        "ruleDirectives": [
+          "Powerful currents connect locations; settlements, sacred sites and conflicts may form around nodes and routes."
+        ],
+        "tags": [
+          "energy",
+          "geography"
+        ],
+        "type": "creation_option",
+        "conflictsWith": [],
+        "requires": [],
+        "overrides": [],
+        "creationFields": [],
+        "categoryGroup": "metaphysical",
+        "compatibilityMode": "warning",
+        "parameters": {
+          "intensity": "moderate",
+          "scope": "global"
+        }
+      },
+      "provenance": {
+        "legacyId": "leyline_network",
+        "legacyCategory": "world-modifier",
+        "sourceFile": "engine/world-composition.js",
+        "snapshotFile": "modifiers/leyline_network.json",
+        "sourcePath": "",
+        "sourceHash": "dc62a4cbf42d956daf232f398fdcfdc0d62c37825625debbe8646436a2ea9b2f"
+      }
+    },
+    "sourceHash": "f380c70eee860ab07cc4cfd1e8b8a1d47d333bbd7544d31d945846c795b1d1e9",
+    "sourcePayloadHash": "dc62a4cbf42d956daf232f398fdcfdc0d62c37825625debbe8646436a2ea9b2f",
+    "rawLegacyAliases": [
+      "leyline_network"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "world-system",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-compatibility",
+        "apply-modifier-policy",
+        "recompute-derived-world-capabilities",
+        "record-world-system-change"
+      ],
+      "executionReadiness": "mechanically_complete_assumption_bounded",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true,
+      "resolvedDesignDecisions": [
+        "runtime-transition-values",
+        "priority-or-conflict-policy"
+      ]
+    },
+    "mechanizationSourceHash": "a5173818a2abfd8d8fe15b0627aebd8c49c2983e460da96e91b97b76e5f555b8",
+    "mechanicalCompletion": {
+      "completionVersion": "1.0.0",
+      "completionPhase": "H5.6k.1",
+      "completionMethod": "bounded_designed_completion",
+      "sourceFactsChanged": false,
+      "originalPayloadRetained": true,
+      "resolvedDecisions": [
+        {
+          "decision": "runtime-transition-values",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        },
+        {
+          "decision": "priority-or-conflict-policy",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        }
+      ],
+      "assumptions": [
+        "Generated behavior is a proposed standardized baseline, not recovered authorial intent.",
+        "No absent source fact, numerical resource pool, prerequisite, location coordinate, population or ownership is represented as source-defined.",
+        "Campaign-specific overrides may specialize this definition without changing the preserved legacy payload."
+      ],
+      "reviewStatus": "mechanically_complete_balance_or_context_review_required",
+      "requiresReview": true,
+      "transitionDefinition": {
+        "id": "content.modifiers.leyline_network",
+        "domain": "world-system",
+        "stateModel": "campaign-scoped-authoritative-state",
+        "transactional": true,
+        "aiPolicy": "may_propose_and_narrate_but_engine_validates_and_commits",
+        "idempotency": "same_event_id_applied_once",
+        "activation": {
+          "mode": "campaign_configuration_toggle",
+          "default": "inactive_unless_selected_or_explicitly_enabled",
+          "stateField": "worldSystems.leyline_network.active"
+        },
+        "transitions": [
+          {
+            "event": "enable",
+            "from": [
+              false
+            ],
+            "to": true
+          },
+          {
+            "event": "disable",
+            "from": [
+              true
+            ],
+            "to": false
+          }
+        ],
+        "effects": "only declared feature contributions; no implied numeric effects",
+        "conflictPolicy": "merge_non_conflicting; same-key conflict resolved by campaign override > modifier > variant > foundation > global; equal-priority conflict blocks commit and emits diagnostic"
+      },
+      "runtimeContract": "campaign-transition-v1"
+    }
+  }
+}

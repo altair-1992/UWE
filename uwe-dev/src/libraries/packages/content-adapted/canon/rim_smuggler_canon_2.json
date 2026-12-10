@@ -1,0 +1,103 @@
+{
+  "id": "content.canon.rim_smuggler_canon_2",
+  "type": "canon-entry",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "rim_smuggler_canon_2",
+  "description": "",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/canon/rim_smuggler_canon_2.json",
+    "legacyIds": [
+      "canon:rim_smuggler_canon_2"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5a-direct-text-semantic-adapter-v1",
+    "notes": [
+      "Original source record retained without field loss in extensions.migrationRecord.",
+      "Authority/domain/category defaults are explicitly marked as migration classifications, not asserted source facts."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Legacy compatibility was not inferred where no explicit structured references existed."
+    ]
+  },
+  "contributions": {
+    "entry": {
+      "key": "rim_smuggler_canon_2",
+      "statement": "Hidden compartments and cold-running drives are the difference between profit and prison.",
+      "authority": "provisional",
+      "scope": "variant",
+      "source": {
+        "type": "legacy-migration",
+        "id": "rim_smuggler"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "rim_smuggler_canon_2",
+      "kind": "definition",
+      "payload": {
+        "text": "Hidden compartments and cold-running drives are the difference between profit and prison.",
+        "scope": "variant"
+      },
+      "provenance": {
+        "legacyId": "rim_smuggler",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/rim_smuggler.json",
+        "sourcePath": "lore.canon.items[1]",
+        "sourceHash": "75a6c194fd09a7eceb55ef1ac56c36e48258f63df5f1685855f0c8327ce25a95"
+      }
+    },
+    "sourceHash": "0533a729bcde6e59e6e29af2280337e597f9ed835d026a2edfefa64966665a4c",
+    "sourcePayloadHash": "470c877565490937fb6021c1a090b95bdd3b453756dc6022b6135308af7fe2df",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "canon",
+      "contributionKey": "entry",
+      "classification": "direct-text-field"
+    },
+    "rawLegacyAliases": [
+      "rim_smuggler_canon_2"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "knowledge",
+      "subtype": null,
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "scope"
+        ],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-authority-and-scope",
+        "retrieve-context",
+        "apply-canon-or-lore-constraint",
+        "record-knowledge-reference"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "78d6f576eb7aa30005d508e232dbe24906be7a43002f07fd3645239279987a16"
+  }
+}

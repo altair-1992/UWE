@@ -1,0 +1,235 @@
+{
+  "id": "content.progression-frameworks.urban_fantasy",
+  "type": "progression-framework",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Veil Initiation",
+  "description": "",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/progression-frameworks/progression_urban_fantasy.json",
+    "legacyIds": [
+      "progression-framework:urban_fantasy"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5c-progression-framework-adapter-v1",
+    "notes": [
+      "Advancement model is classified as custom because the source does not explicitly declare a canonical model type.",
+      "Legacy baseNeed is preserved as an uninterpreted advancement rule; its runtime formula semantics are not inferred.",
+      "Original source record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation dependency is inferred from matching preset names; references are reconciled through a separate explicit map."
+    ]
+  },
+  "contributions": {
+    "framework": {
+      "advancementModel": "custom",
+      "tracks": [
+        {
+          "id": "urban_fantasy.primary",
+          "name": "Veil Initiation",
+          "kind": "primary",
+          "stages": [
+            {
+              "id": "urban_fantasy.primary.stage-01",
+              "name": "Veil Initiate",
+              "order": 0
+            },
+            {
+              "id": "urban_fantasy.primary.stage-02",
+              "name": "Ward Adept",
+              "order": 1
+            },
+            {
+              "id": "urban_fantasy.primary.stage-03",
+              "name": "Court Arbiter",
+              "order": 2
+            },
+            {
+              "id": "urban_fantasy.primary.stage-04",
+              "name": "Arch-Mage / Night Regent",
+              "order": 3
+            }
+          ]
+        }
+      ],
+      "advancementRules": [
+        {
+          "kind": "legacy-base-need",
+          "value": 100,
+          "interpretation": "preserved-uninterpreted"
+        }
+      ],
+      "customization": {
+        "legacyPresetName": "urban_fantasy"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "progression_urban_fantasy",
+      "kind": "definition",
+      "payload": {
+        "name": "Veil Initiation",
+        "baseNeed": 100,
+        "stages": [
+          {
+            "name": "Veil Initiate"
+          },
+          {
+            "name": "Ward Adept"
+          },
+          {
+            "name": "Court Arbiter"
+          },
+          {
+            "name": "Arch-Mage / Night Regent"
+          }
+        ]
+      },
+      "provenance": {
+        "legacyId": "urban_fantasy",
+        "legacyCategory": "legacy-preset",
+        "sourceFile": "data/presets.js",
+        "snapshotFile": "legacy-presets/urban_fantasy.json",
+        "sourcePath": "progression",
+        "sourceHash": "d39b0a478d76381498bfc71306b58aabb29648448cdce794a66f3f14669fd157",
+        "alternateSources": [
+          {
+            "legacyId": "urban_fantasy",
+            "legacyCategory": "legacy-progression-framework",
+            "sourceFile": "data/progression-frameworks.js",
+            "snapshotFile": "progression/urban_fantasy.json",
+            "sourcePath": "progression",
+            "sourceHash": "c9997022781d3b41ace9922f758404f3e41b45159701aacd0f2871210ec1668e"
+          }
+        ]
+      }
+    },
+    "sourceHash": "bf101327a07cd8d285c8d25a966d0ec06413dc88916464073fc36d4f9612d82b",
+    "sourcePayloadHash": "b0116c0395e5d5e313d6afba897f499c8dfbd4f8636beeae3e89bde392269d05",
+    "legacyAliases": [
+      "urban_fantasy"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "progression-frameworks",
+      "stageCount": 4,
+      "baseNeedClassification": "preserved-uninterpreted",
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "progression",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-stage-transition",
+        "check-prerequisites",
+        "resolve-advancement",
+        "record-progression-event"
+      ],
+      "executionReadiness": "mechanically_complete_assumption_bounded",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true,
+      "resolvedDesignDecisions": [
+        "runtime-transition-values",
+        "priority-or-conflict-policy"
+      ]
+    },
+    "mechanizationSourceHash": "0d45426e59c91e86eb514ba1869dde50168833a4b99b12a19be37cb8edb760e6",
+    "mechanicalCompletion": {
+      "completionVersion": "1.0.0",
+      "completionPhase": "H5.6k.1",
+      "completionMethod": "bounded_designed_completion",
+      "sourceFactsChanged": false,
+      "originalPayloadRetained": true,
+      "resolvedDecisions": [
+        {
+          "decision": "runtime-transition-values",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        },
+        {
+          "decision": "priority-or-conflict-policy",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        }
+      ],
+      "assumptions": [
+        "Generated behavior is a proposed standardized baseline, not recovered authorial intent.",
+        "No absent source fact, numerical resource pool, prerequisite, location coordinate, population or ownership is represented as source-defined.",
+        "Campaign-specific overrides may specialize this definition without changing the preserved legacy payload."
+      ],
+      "reviewStatus": "mechanically_complete_balance_or_context_review_required",
+      "requiresReview": true,
+      "transitionDefinition": {
+        "id": "content.progression-frameworks.urban_fantasy",
+        "domain": "progression",
+        "stateModel": "campaign-scoped-authoritative-state",
+        "transactional": true,
+        "aiPolicy": "may_propose_and_narrate_but_engine_validates_and_commits",
+        "idempotency": "same_event_id_applied_once",
+        "stageTransitions": [
+          {
+            "stageId": "urban_fantasy.primary.stage-01",
+            "nextStageId": "urban_fantasy.primary.stage-02",
+            "order": 0,
+            "gate": "explicit_advancement_rule_or_authorized_manual_approval"
+          },
+          {
+            "stageId": "urban_fantasy.primary.stage-02",
+            "nextStageId": "urban_fantasy.primary.stage-03",
+            "order": 1,
+            "gate": "explicit_advancement_rule_or_authorized_manual_approval"
+          },
+          {
+            "stageId": "urban_fantasy.primary.stage-03",
+            "nextStageId": "urban_fantasy.primary.stage-04",
+            "order": 2,
+            "gate": "explicit_advancement_rule_or_authorized_manual_approval"
+          },
+          {
+            "stageId": "urban_fantasy.primary.stage-04",
+            "nextStageId": null,
+            "order": 3,
+            "gate": "explicit_advancement_rule_or_authorized_manual_approval"
+          }
+        ],
+        "advancePolicy": {
+          "onlyNextOrderedStage": true,
+          "requirements": "evaluate_explicit_advancement_rules",
+          "uninterpretedLegacyRules": "preserve_as_data_and_do_not_execute_as_formula",
+          "missingRequirements": "authorized_manual_approval",
+          "skipStages": false,
+          "rollback": "explicit_campaign_event_only"
+        },
+        "conflictPolicy": "one progression transition per track per transaction; duplicate or competing transitions rejected"
+      },
+      "runtimeContract": "campaign-transition-v1"
+    }
+  }
+}

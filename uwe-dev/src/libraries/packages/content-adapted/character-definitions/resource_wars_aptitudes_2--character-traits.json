@@ -1,0 +1,123 @@
+{
+  "id": "content.character-traits.resource_wars_aptitudes_2",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Water Rights Negotiation",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "character-traits"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/character-traits/resource_wars_aptitudes_2.json",
+    "legacyIds": [
+      "character-traits:resource_wars_aptitudes_2"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "aptitude",
+      "name": "Water Rights Negotiation",
+      "customFields": {
+        "legacyPayload": {
+          "name": "Water Rights Negotiation",
+          "sourceField": "aptitudes"
+        },
+        "sourceCollection": "character-traits",
+        "sourceField": "aptitudes"
+      },
+      "mechanicalProfile": {
+        "domain": "aptitude",
+        "operationalLifecycle": [
+          "validate-content-contract",
+          "resolve-context",
+          "expose-content-to-caller",
+          "record-use"
+        ],
+        "candidateEffectFamilies": [],
+        "completionStatus": "definition_ready_handler_required",
+        "assumptionsRequireReview": true
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "resource_wars_aptitudes_2",
+      "kind": "definition",
+      "payload": {
+        "name": "Water Rights Negotiation",
+        "sourceField": "aptitudes"
+      },
+      "provenance": {
+        "legacyId": "resource_wars",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/resource_wars.json",
+        "sourcePath": "pool.aptitudes[1]",
+        "sourceHash": "3ae2274709e4b1cf249da589591e4560ae8af85f2c5df57ce8a26713f8de58d7"
+      }
+    },
+    "sourceHash": "c73a793cf00fa14aaf54f57bc5179d6024f8ee50d1c169f56d1e5ac9f20e2e91",
+    "sourcePayloadHash": "91cacb84a4c458277d0e267112b5df33192398acfad22bd9036593b7e3201eac",
+    "legacyAliases": [
+      "resource_wars_aptitudes_2"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "character-traits",
+      "sourceFile": "resource_wars_aptitudes_2.json",
+      "sourceFields": [
+        "name",
+        "sourceField"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "aptitude",
+      "subtype": "aptitude",
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-content-contract",
+        "resolve-context",
+        "expose-content-to-caller",
+        "record-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "91cacb84a4c458277d0e267112b5df33192398acfad22bd9036593b7e3201eac"
+  }
+}

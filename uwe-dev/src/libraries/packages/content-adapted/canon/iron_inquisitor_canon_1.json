@@ -1,0 +1,103 @@
+{
+  "id": "content.canon.iron_inquisitor_canon_1",
+  "type": "canon-entry",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "iron_inquisitor_canon_1",
+  "description": "",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/canon/iron_inquisitor_canon_1.json",
+    "legacyIds": [
+      "canon:iron_inquisitor_canon_1"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5a-direct-text-semantic-adapter-v1",
+    "notes": [
+      "Original source record retained without field loss in extensions.migrationRecord.",
+      "Authority/domain/category defaults are explicitly marked as migration classifications, not asserted source facts."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Legacy compatibility was not inferred where no explicit structured references existed."
+    ]
+  },
+  "contributions": {
+    "entry": {
+      "key": "iron_inquisitor_canon_1",
+      "statement": "Iron Inquisitors wear sealed plate that filters blight and dampens corruption.",
+      "authority": "provisional",
+      "scope": "variant",
+      "source": {
+        "type": "legacy-migration",
+        "id": "iron_inquisitor"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "iron_inquisitor_canon_1",
+      "kind": "definition",
+      "payload": {
+        "text": "Iron Inquisitors wear sealed plate that filters blight and dampens corruption.",
+        "scope": "variant"
+      },
+      "provenance": {
+        "legacyId": "iron_inquisitor",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/iron_inquisitor.json",
+        "sourcePath": "lore.canon.items[0]",
+        "sourceHash": "31cac8ef1324e1e2aeb83a0d4bed5adbb235d5215713f5b5ad9eb3d27e6dd95e"
+      }
+    },
+    "sourceHash": "f84eafa36c49941658a7bc6b36b881e8e46df9e3331d1c96779ffc625d134458",
+    "sourcePayloadHash": "38aeab2038975d1728ce7d93d349e5b31a392037545f2fb696784d76d98f04d2",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "canon",
+      "contributionKey": "entry",
+      "classification": "direct-text-field"
+    },
+    "rawLegacyAliases": [
+      "iron_inquisitor_canon_1"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "knowledge",
+      "subtype": null,
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "scope"
+        ],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-authority-and-scope",
+        "retrieve-context",
+        "apply-canon-or-lore-constraint",
+        "record-knowledge-reference"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "ca5141f962a21029137ca430ffd4babafb628c64845d688660dca6efd9e2669b"
+  }
+}

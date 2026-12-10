@@ -1,0 +1,365 @@
+{
+  "id": "content.variants.cryo_revival",
+  "type": "variant",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Cryo Sleeper Revival",
+  "description": "You woke up centuries late. The world moved on without you.",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/variants/cryo_revival.json",
+    "legacyIds": [
+      "variants:cryo_revival"
+    ],
+    "legacyCategory": "variant-package-contribution",
+    "transformation": "h5.5b-variant-multi-registry-adapter-v1",
+    "notes": [
+      "Legacy mainId was resolved by exact match to one foundation legacyPresetId.",
+      "Legacy append/replace modes were translated to explicit merge policies where present; unspecified merge behavior defaults to conflict.",
+      "Skin data is retained as presentation; original record remains in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [
+    {
+      "id": "content.foundations.post_apocalyptic",
+      "optional": false,
+      "reason": "Resolved legacy mainId parent foundation."
+    }
+  ],
+  "compatibility": {
+    "foundations": [
+      "content.foundations.post_apocalyptic"
+    ],
+    "notes": [
+      "Resolved from legacy mainId 'post_apocalyptic'."
+    ]
+  },
+  "contributions": {
+    "parentFoundations": [
+      "content.foundations.post_apocalyptic"
+    ],
+    "mergePolicy": {
+      "content/lore/tropes": "replace",
+      "content/canon": "add",
+      "content/worldRules": "add",
+      "content/traits/optionsA": "add",
+      "content/traits/optionsB": "add",
+      "content/origins": "add",
+      "content/characterPools": "extend"
+    },
+    "content": {
+      "lore": {
+        "premise": "You were placed in cryogenic stasis before the fall and revived into a world that forgot you existed. Facilities are decaying and wake-up pods are failing.",
+        "tone": "Lonely, displaced awakening.",
+        "tropes": {
+          "mode": "replace",
+          "items": [
+            "Cryo pod",
+            "Decaying facility",
+            "Pre-fall archive",
+            "Lost sleeper"
+          ]
+        }
+      },
+      "canon": {
+        "mode": "append",
+        "items": [
+          "Cryo facilities are failing and power is fading.",
+          "Most sleepers never woke; you are among the few."
+        ]
+      },
+      "worldRules": {
+        "mode": "append",
+        "items": [
+          "Cryo sickness fades over days of activity.",
+          "Pre-fall knowledge is valuable but often outdated."
+        ]
+      },
+      "traits": {
+        "labelA": "Cryo Sickness",
+        "labelB": "Facility Role",
+        "optionsA": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "fading",
+              "name": "Fading Cryo Sickness",
+              "mult": 0.9,
+              "weight": 1
+            },
+            {
+              "id": "clear",
+              "name": "Cleared Mind",
+              "mult": 1,
+              "weight": 1
+            }
+          ]
+        },
+        "optionsB": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "technician",
+              "name": "Facility Technician",
+              "mult": 1,
+              "weight": 1
+            },
+            {
+              "id": "civilian",
+              "name": "Pre-Fall Civilian",
+              "mult": 1,
+              "weight": 1
+            }
+          ]
+        }
+      },
+      "origins": {
+        "mode": "append",
+        "items": [
+          {
+            "name": "Revived Sleeper",
+            "stage": 0,
+            "resources": {}
+          },
+          {
+            "name": "Facility Technician",
+            "stage": 1,
+            "resources": {}
+          }
+        ]
+      },
+      "characterPools": {
+        "bodies": [
+          "Cryo-Weakened Frame",
+          "Technician Build"
+        ],
+        "aptitudes": [
+          "Facility Maintenance",
+          "Pre-Fall Knowledge"
+        ],
+        "techniques": [
+          "Pod Repair",
+          "Power Cell Swap"
+        ],
+        "professions": [
+          "Technician",
+          "Archivist"
+        ],
+        "regions": [
+          "Cryo Facility",
+          "Stasis Wing"
+        ],
+        "places": [
+          "Control Room",
+          "Pod Bay"
+        ]
+      },
+      "scenarioContext": {
+        "tagline": "You woke up centuries late. The world moved on without you.",
+        "worldName": "Ruinborn Wasteland — Cryo Sleeper Revival"
+      }
+    }
+  },
+  "presentation": {
+    "skin": {
+      "badge": "❄️",
+      "titles": {
+        "start": "Sleeper"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "cryo_revival",
+      "kind": "variant-package-contribution",
+      "payload": {
+        "id": "cryo_revival",
+        "name": "Cryo Sleeper Revival",
+        "tagline": "You woke up centuries late. The world moved on without you.",
+        "worldName": "Ruinborn Wasteland — Cryo Sleeper Revival",
+        "lore": {
+          "premise": "You were placed in cryogenic stasis before the fall and revived into a world that forgot you existed. Facilities are decaying and wake-up pods are failing.",
+          "canon": {
+            "mode": "append",
+            "items": [
+              "Cryo facilities are failing and power is fading.",
+              "Most sleepers never woke; you are among the few."
+            ]
+          },
+          "rules": {
+            "mode": "append",
+            "items": [
+              "Cryo sickness fades over days of activity.",
+              "Pre-fall knowledge is valuable but often outdated."
+            ]
+          },
+          "tone": "Lonely, displaced awakening.",
+          "tropes": {
+            "mode": "replace",
+            "items": [
+              "Cryo pod",
+              "Decaying facility",
+              "Pre-fall archive",
+              "Lost sleeper"
+            ]
+          }
+        },
+        "traits": {
+          "labelA": "Cryo Sickness",
+          "labelB": "Facility Role",
+          "optionsA": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "fading",
+                "name": "Fading Cryo Sickness",
+                "mult": 0.9,
+                "weight": 1
+              },
+              {
+                "id": "clear",
+                "name": "Cleared Mind",
+                "mult": 1,
+                "weight": 1
+              }
+            ]
+          },
+          "optionsB": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "technician",
+                "name": "Facility Technician",
+                "mult": 1,
+                "weight": 1
+              },
+              {
+                "id": "civilian",
+                "name": "Pre-Fall Civilian",
+                "mult": 1,
+                "weight": 1
+              }
+            ]
+          }
+        },
+        "origins": {
+          "mode": "append",
+          "items": [
+            {
+              "name": "Revived Sleeper",
+              "stage": 0,
+              "resources": {}
+            },
+            {
+              "name": "Facility Technician",
+              "stage": 1,
+              "resources": {}
+            }
+          ]
+        },
+        "pool": {
+          "bodies": [
+            "Cryo-Weakened Frame",
+            "Technician Build"
+          ],
+          "aptitudes": [
+            "Facility Maintenance",
+            "Pre-Fall Knowledge"
+          ],
+          "techniques": [
+            "Pod Repair",
+            "Power Cell Swap"
+          ],
+          "professions": [
+            "Technician",
+            "Archivist"
+          ],
+          "regions": [
+            "Cryo Facility",
+            "Stasis Wing"
+          ],
+          "places": [
+            "Control Room",
+            "Pod Bay"
+          ]
+        },
+        "skin": {
+          "badge": "❄️",
+          "titles": {
+            "start": "Sleeper"
+          }
+        },
+        "mainId": "post_apocalyptic"
+      },
+      "provenance": {
+        "legacyId": "cryo_revival",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/cryo_revival.json",
+        "sourcePath": "",
+        "sourceHash": "c57adcf9fc5d0b95c66bf697ce766232ba084bdd6a45fae3445e6117cae18660"
+      }
+    },
+    "sourceHash": "0a3970fdbfb6b5b1d2b0b56f8335f8939c82a411a2776652a2a95c447ff1f703",
+    "sourcePayloadHash": "c57adcf9fc5d0b95c66bf697ce766232ba084bdd6a45fae3445e6117cae18660",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "variants",
+      "legacyParent": "post_apocalyptic",
+      "classification": "multi-registry-contribution",
+      "mappedKeys": [
+        "lore",
+        "canon",
+        "worldRules",
+        "traits",
+        "origins",
+        "characterPools",
+        "scenarioContext"
+      ],
+      "mergePolicyCoverage": [
+        "content/lore/tropes",
+        "content/canon",
+        "content/worldRules",
+        "content/traits/optionsA",
+        "content/traits/optionsB",
+        "content/origins",
+        "content/characterPools"
+      ]
+    },
+    "rawLegacyAliases": [
+      "cryo_revival"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "world-variant",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-parent-and-compatibility",
+        "compose-variant-contributions",
+        "resolve-merge-policy"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "827d7d049df61712f5575b33c34ca9b8b5f954daf0f3021391ed98760c9293cd"
+  }
+}

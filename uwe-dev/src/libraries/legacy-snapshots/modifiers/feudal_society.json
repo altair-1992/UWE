@@ -1,0 +1,42 @@
+{
+  "legacyId": "feudal_society",
+  "category": "world-modifier",
+  "sourceFile": "engine/world-composition.js",
+  "owners": [],
+  "payload": {
+    "id": "feudal_society",
+    "name": "Feudal Society",
+    "description": "Landholding, vassalage and inherited obligations structure political power.",
+    "type": "world_modifier",
+    "compatibleWorlds": [
+      "low_fantasy",
+      "high_fantasy",
+      "grimdark",
+      "custom"
+    ],
+    "conflictsWith": [
+      "modern_cultivation"
+    ],
+    "addsMechanics": [
+      "landed_titles",
+      "vassal_obligations"
+    ],
+    "ruleDirectives": [
+      "Land, titles and vassal obligations structure political authority and create reciprocal duties."
+    ],
+    "tags": [
+      "politics",
+      "feudal"
+    ],
+    "requires": [],
+    "overrides": [],
+    "creationFields": [],
+    "category": "politics",
+    "categoryGroup": "political_economic",
+    "compatibilityMode": "warning",
+    "parameters": {
+      "intensity": "moderate",
+      "scope": "global"
+    }
+  }
+}

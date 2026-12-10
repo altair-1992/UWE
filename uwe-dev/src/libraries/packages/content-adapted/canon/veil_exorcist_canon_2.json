@@ -1,0 +1,103 @@
+{
+  "id": "content.canon.veil_exorcist_canon_2",
+  "type": "canon-entry",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "veil_exorcist_canon_2",
+  "description": "",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/canon/veil_exorcist_canon_2.json",
+    "legacyIds": [
+      "canon:veil_exorcist_canon_2"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5a-direct-text-semantic-adapter-v1",
+    "notes": [
+      "Original source record retained without field loss in extensions.migrationRecord.",
+      "Authority/domain/category defaults are explicitly marked as migration classifications, not asserted source facts."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Legacy compatibility was not inferred where no explicit structured references existed."
+    ]
+  },
+  "contributions": {
+    "entry": {
+      "key": "veil_exorcist_canon_2",
+      "statement": "Banishing a spirit requires its true name, a prepared ward, and a binding ritual.",
+      "authority": "provisional",
+      "scope": "variant",
+      "source": {
+        "type": "legacy-migration",
+        "id": "veil_exorcist"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "veil_exorcist_canon_2",
+      "kind": "definition",
+      "payload": {
+        "text": "Banishing a spirit requires its true name, a prepared ward, and a binding ritual.",
+        "scope": "variant"
+      },
+      "provenance": {
+        "legacyId": "veil_exorcist",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/veil_exorcist.json",
+        "sourcePath": "lore.canon.items[1]",
+        "sourceHash": "4bfdfdea9f7ac09875b50344914ea08dd12e9a29c4126bca0c1b5149f88d458e"
+      }
+    },
+    "sourceHash": "4c5dbd8fb005385d0f02ae70f9a43aad8d5eca44928ba1eb1b8927d5936a8519",
+    "sourcePayloadHash": "356c63830b945edc5b4c9dd97a858a557a9cf6d23844827c932c2e409446c8fe",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "canon",
+      "contributionKey": "entry",
+      "classification": "direct-text-field"
+    },
+    "rawLegacyAliases": [
+      "veil_exorcist_canon_2"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "knowledge",
+      "subtype": null,
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "scope"
+        ],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-authority-and-scope",
+        "retrieve-context",
+        "apply-canon-or-lore-constraint",
+        "record-knowledge-reference"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "7ee0e784dfd6916fd070033af23cd003cab3e883f7cb4decba1deb856e479519"
+  }
+}

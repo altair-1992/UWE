@@ -1,0 +1,102 @@
+{
+  "id": "content.professions.scout",
+  "type": "profession",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Scout",
+  "description": "Mobile specialist focused on reconnaissance, navigation and detection.",
+  "tags": [
+    "h5.6-authored",
+    "starter-library",
+    "profession",
+    "career-template"
+  ],
+  "provenance": {
+    "origin": "uwe-authored-starter-library",
+    "sourceFile": "libraries/professions/scout.json",
+    "transformation": "h5.6b-c-curated-definition-v1",
+    "notes": [
+      "New authored baseline definition; not inferred from a legacy name-only record.",
+      "Mechanics are system-neutral defaults and may be extended or overridden by campaign content."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Cross-foundation by default unless explicit compatibility constraints are added."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "profession",
+      "name": "Scout",
+      "description": "Mobile specialist focused on reconnaissance, navigation and detection.",
+      "tags": [
+        "profession",
+        "career-template"
+      ],
+      "capabilities": [
+        {
+          "id": "cap_1",
+          "name": "fieldcraft",
+          "type": "trained-skill"
+        },
+        {
+          "id": "cap_2",
+          "name": "observation",
+          "type": "trained-skill"
+        }
+      ],
+      "requirements": [],
+      "mechanics": {
+        "role": "career-template",
+        "skillRefs": [],
+        "startingProficiencies": [
+          {
+            "skillName": "fieldcraft",
+            "level": "novice",
+            "note": "Suggested starting proficiency; creation rules may override."
+          },
+          {
+            "skillName": "observation",
+            "level": "novice",
+            "note": "Suggested starting proficiency; creation rules may override."
+          }
+        ],
+        "equipment": "scenario-or-campaign-defined",
+        "income": "organization-or-market-defined",
+        "advancement": "experience-reputation-training-or-appointment",
+        "branching": "supports-specializations"
+      },
+      "progression": {
+        "tracks": [
+          "professional-mastery"
+        ],
+        "milestones": [
+          "apprentice",
+          "practitioner",
+          "veteran",
+          "master"
+        ],
+        "rankNames": "customizable"
+      },
+      "effects": [],
+      "career": {
+        "role": "career-template",
+        "advancement": "experience-reputation-training-or-appointment",
+        "skillModel": "starting proficiencies are suggestions; skill packages remain independently owned",
+        "specializations": [
+          "customizable-specialization"
+        ],
+        "equipmentPolicy": "scenario-or-campaign-defined",
+        "incomePolicy": "organization-or-market-defined"
+      }
+    }
+  },
+  "status": "experimental",
+  "extensions": {
+    "completeness": "gameplay-ready-baseline",
+    "authorship": "curated-uwe-starter-content",
+    "runtimeActivation": "catalogued-experimental-h5.6l"
+  }
+}

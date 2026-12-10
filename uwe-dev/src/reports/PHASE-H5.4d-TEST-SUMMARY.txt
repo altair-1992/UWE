@@ -1,0 +1,30 @@
+UWE v2.0 Beta 2 — H5.4d QA Summary
+Date: 2026-12-10
+
+FIELD-LEVEL PARITY
+- H5.1 immutable snapshots: 396/396 present; byte counts and SHA-256 hashes match.
+- H5.1 field paths: 21,517.
+- H5.2 field mappings: 21,517/21,517 exact coverage.
+- Missing source field paths: 0.
+- Extra field mappings: 0.
+- Duplicate field mappings: 0.
+- H5.2 destination files missing: 0.
+- H5.3 presentation field-ledger entries: 6,376; missing destinations: 0.
+- H5.3 presentation packages: 224/224 canonical object hashes pass.
+- H5.4 package descriptors: 3,249; descriptor/data-file checks pass.
+- H5.3 reconciliation: one extra on-disk presentation artifact, libraries/presentation/packages/emblems/legacy-emblems.json, is not represented in the H5.3 manifest/ledger. Preserved and explicitly reported as unledgered.
+
+AUTOMATED QA
+- Test files: 62 passed, 0 failed.
+- H5.4d field-level parity assertions: 22,329 passed.
+- JavaScript/MJS syntax checks: 146 passed.
+- JSON parse checks: 16,869 passed, 0 failed.
+- UWE Beta 2 smoke checks: passed.
+- Standalone HTML build: passed.
+- Source archive ZIP integrity: checked after creation.
+
+LIMITATIONS
+- Browser and Android hands-on acceptance tests were not performed.
+- H5.4d verifies migration traceability and package integrity; it does not certify that all content records have canonical semantic adapters.
+- Active runtime package catalog and lock intentionally remain empty.
+- The unledgered presentation artifact remains an explicit reconciliation item.

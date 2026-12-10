@@ -1,0 +1,365 @@
+{
+  "id": "content.variants.beggar_gang",
+  "type": "variant",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Beggar Gang Disciple",
+  "description": "Lowest in the jianghu, but the dog-beat staff is no joke.",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/variants/beggar_gang.json",
+    "legacyIds": [
+      "variants:beggar_gang"
+    ],
+    "legacyCategory": "variant-package-contribution",
+    "transformation": "h5.5b-variant-multi-registry-adapter-v1",
+    "notes": [
+      "Legacy mainId was resolved by exact match to one foundation legacyPresetId.",
+      "Legacy append/replace modes were translated to explicit merge policies where present; unspecified merge behavior defaults to conflict.",
+      "Skin data is retained as presentation; original record remains in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [
+    {
+      "id": "content.foundations.wuxia",
+      "optional": false,
+      "reason": "Resolved legacy mainId parent foundation."
+    }
+  ],
+  "compatibility": {
+    "foundations": [
+      "content.foundations.wuxia"
+    ],
+    "notes": [
+      "Resolved from legacy mainId 'wuxia'."
+    ]
+  },
+  "contributions": {
+    "parentFoundations": [
+      "content.foundations.wuxia"
+    ],
+    "mergePolicy": {
+      "content/lore/tropes": "add",
+      "content/canon": "add",
+      "content/worldRules": "add",
+      "content/traits/optionsA": "add",
+      "content/traits/optionsB": "add",
+      "content/origins": "add",
+      "content/characterPools": "extend"
+    },
+    "content": {
+      "lore": {
+        "premise": "You joined the Beggar Gang — jianghu outcasts who know every secret the streets carry. Respect is earned with a staff, not a name.",
+        "tone": "Street-level jianghu, underdog rising, information economy.",
+        "tropes": {
+          "mode": "append",
+          "items": [
+            "Dog-Beat Staff style",
+            "Street informant network",
+            "Underdog tournament upset"
+          ]
+        }
+      },
+      "canon": {
+        "mode": "append",
+        "items": [
+          "Beggar Gang members are invisible to the powerful and everywhere at once.",
+          "The Dog-Beat Staff style is crude but devastating.",
+          "Information flows through beggar networks faster than imperial edicts."
+        ]
+      },
+      "worldRules": {
+        "mode": "append",
+        "items": [
+          "No sect backing means no easy allies; every favor costs.",
+          "High sects look down on you — until they need your information."
+        ]
+      },
+      "traits": {
+        "labelA": "Street Art",
+        "labelB": "Gang Role",
+        "optionsA": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "staff_style",
+              "name": "Dog-Beat Staff",
+              "mult": 1.15,
+              "weight": 10
+            },
+            {
+              "id": "beggar_qigong",
+              "name": "Beggar Qigong",
+              "mult": 1.1,
+              "weight": 12
+            }
+          ]
+        },
+        "optionsB": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "info_broker",
+              "name": "Information Runner",
+              "mult": 1,
+              "weight": 14
+            },
+            {
+              "id": "gang_elder",
+              "name": "Gang Elder's Disciple",
+              "mult": 1.1,
+              "weight": 8
+            }
+          ]
+        }
+      },
+      "origins": {
+        "mode": "append",
+        "items": [
+          {
+            "name": "Street Orphan",
+            "stage": 0,
+            "resources": {}
+          },
+          {
+            "name": "Disgraced Scholar Turned Beggar",
+            "stage": 1,
+            "resources": {}
+          }
+        ]
+      },
+      "characterPools": {
+        "bodies": [
+          "Hardened Street Frame",
+          "Lightfoot Beggar Build"
+        ],
+        "aptitudes": [
+          "Street Wisdom",
+          "Lightness & Concealment"
+        ],
+        "techniques": [
+          "Dog-Beat Staff Strike",
+          "Beggar Smoke Throw"
+        ],
+        "professions": [
+          "Beggar Gang Member",
+          "Street Informant"
+        ],
+        "regions": [
+          "Beggar Gang Territory",
+          "River Market Slums"
+        ],
+        "places": [
+          "Gang Safe House",
+          "River Ferry Dock"
+        ]
+      },
+      "scenarioContext": {
+        "tagline": "Lowest in the jianghu, but the dog-beat staff is no joke.",
+        "worldName": "Lanterns of River and Lake — Beggar Gang Disciple"
+      }
+    }
+  },
+  "presentation": {
+    "skin": {
+      "badge": "🥣",
+      "titles": {
+        "start": "Gang Disciple"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "beggar_gang",
+      "kind": "variant-package-contribution",
+      "payload": {
+        "id": "beggar_gang",
+        "name": "Beggar Gang Disciple",
+        "tagline": "Lowest in the jianghu, but the dog-beat staff is no joke.",
+        "worldName": "Lanterns of River and Lake — Beggar Gang Disciple",
+        "lore": {
+          "premise": "You joined the Beggar Gang — jianghu outcasts who know every secret the streets carry. Respect is earned with a staff, not a name.",
+          "canon": {
+            "mode": "append",
+            "items": [
+              "Beggar Gang members are invisible to the powerful and everywhere at once.",
+              "The Dog-Beat Staff style is crude but devastating.",
+              "Information flows through beggar networks faster than imperial edicts."
+            ]
+          },
+          "rules": {
+            "mode": "append",
+            "items": [
+              "No sect backing means no easy allies; every favor costs.",
+              "High sects look down on you — until they need your information."
+            ]
+          },
+          "tone": "Street-level jianghu, underdog rising, information economy.",
+          "tropes": {
+            "mode": "append",
+            "items": [
+              "Dog-Beat Staff style",
+              "Street informant network",
+              "Underdog tournament upset"
+            ]
+          }
+        },
+        "traits": {
+          "labelA": "Street Art",
+          "labelB": "Gang Role",
+          "optionsA": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "staff_style",
+                "name": "Dog-Beat Staff",
+                "mult": 1.15,
+                "weight": 10
+              },
+              {
+                "id": "beggar_qigong",
+                "name": "Beggar Qigong",
+                "mult": 1.1,
+                "weight": 12
+              }
+            ]
+          },
+          "optionsB": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "info_broker",
+                "name": "Information Runner",
+                "mult": 1,
+                "weight": 14
+              },
+              {
+                "id": "gang_elder",
+                "name": "Gang Elder's Disciple",
+                "mult": 1.1,
+                "weight": 8
+              }
+            ]
+          }
+        },
+        "origins": {
+          "mode": "append",
+          "items": [
+            {
+              "name": "Street Orphan",
+              "stage": 0,
+              "resources": {}
+            },
+            {
+              "name": "Disgraced Scholar Turned Beggar",
+              "stage": 1,
+              "resources": {}
+            }
+          ]
+        },
+        "pool": {
+          "bodies": [
+            "Hardened Street Frame",
+            "Lightfoot Beggar Build"
+          ],
+          "aptitudes": [
+            "Street Wisdom",
+            "Lightness & Concealment"
+          ],
+          "techniques": [
+            "Dog-Beat Staff Strike",
+            "Beggar Smoke Throw"
+          ],
+          "professions": [
+            "Beggar Gang Member",
+            "Street Informant"
+          ],
+          "regions": [
+            "Beggar Gang Territory",
+            "River Market Slums"
+          ],
+          "places": [
+            "Gang Safe House",
+            "River Ferry Dock"
+          ]
+        },
+        "skin": {
+          "badge": "🥣",
+          "titles": {
+            "start": "Gang Disciple"
+          }
+        },
+        "mainId": "wuxia"
+      },
+      "provenance": {
+        "legacyId": "beggar_gang",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/beggar_gang.json",
+        "sourcePath": "",
+        "sourceHash": "f17a3a8e559746dbc8b0bd706d1f7652618e9b434838a1a0e18555d1fcea99de"
+      }
+    },
+    "sourceHash": "5ac938e6926dd9c6e48582568d31a6d6ad876677e6d85ff86d9be6ca1275c1e6",
+    "sourcePayloadHash": "f17a3a8e559746dbc8b0bd706d1f7652618e9b434838a1a0e18555d1fcea99de",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "variants",
+      "legacyParent": "wuxia",
+      "classification": "multi-registry-contribution",
+      "mappedKeys": [
+        "lore",
+        "canon",
+        "worldRules",
+        "traits",
+        "origins",
+        "characterPools",
+        "scenarioContext"
+      ],
+      "mergePolicyCoverage": [
+        "content/lore/tropes",
+        "content/canon",
+        "content/worldRules",
+        "content/traits/optionsA",
+        "content/traits/optionsB",
+        "content/origins",
+        "content/characterPools"
+      ]
+    },
+    "rawLegacyAliases": [
+      "beggar_gang"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "world-variant",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-parent-and-compatibility",
+        "compose-variant-contributions",
+        "resolve-merge-policy"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "8f645ac5a6bebd3e088e74977b3fcbda440e15efa59a87fccba1609c13d87799"
+  }
+}

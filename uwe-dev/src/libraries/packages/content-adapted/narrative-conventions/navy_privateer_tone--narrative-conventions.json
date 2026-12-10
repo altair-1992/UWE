@@ -1,0 +1,108 @@
+{
+  "id": "content.narrative-conventions.navy_privateer_tone",
+  "type": "narrative-convention",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "State-sanctioned piracy, prize courts, shifting loyalties.",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "narrative-conventions"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/narrative-conventions/navy_privateer_tone.json",
+    "legacyIds": [
+      "narrative-conventions:navy_privateer_tone"
+    ],
+    "legacyCategory": "narrative-conventions",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Narrative convention is narration-only; no simulation or character mechanics are inferred.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "convention": {
+      "kind": "tone",
+      "value": "State-sanctioned piracy, prize courts, shifting loyalties.",
+      "text": "State-sanctioned piracy, prize courts, shifting loyalties.",
+      "application": "narrative-only",
+      "customFields": {
+        "type": "tone",
+        "text": "State-sanctioned piracy, prize courts, shifting loyalties."
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "navy_privateer_tone",
+      "kind": "definition",
+      "payload": {
+        "type": "tone",
+        "text": "State-sanctioned piracy, prize courts, shifting loyalties."
+      },
+      "provenance": {
+        "legacyId": "navy_privateer",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/navy_privateer.json",
+        "sourcePath": "lore.tone",
+        "sourceHash": "455a2d21c2af07d7195700925237f9465189e54620be31668fff854873805c8e"
+      }
+    },
+    "sourceHash": "60ef3e45f77e06708ccd9afcd8ec1da573a4f347a4bb7d22165143606dbab195",
+    "sourcePayloadHash": "3f52a1c0d68aaccfc8e11b79aae8a9db740ecb7d298b339af4084053d959cda8",
+    "legacyAliases": [
+      "navy_privateer"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "narrative-conventions",
+      "sourceFile": "navy_privateer_tone.json",
+      "sourceFields": [
+        "text",
+        "type"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "17cf0000503cf45ae25e4fbfc16680f569075111d65ef00e4ab7c679c579e0b2"
+  }
+}

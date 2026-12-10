@@ -1,0 +1,134 @@
+{
+  "id": "content.attributes.post_apocalyptic_grit",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Grit & Endurance",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "attributes"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/attributes/post_apocalyptic_grit.json",
+    "legacyIds": [
+      "attributes:post_apocalyptic_grit"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "attribute",
+      "name": "Grit & Endurance",
+      "customFields": {
+        "legacyPayload": {
+          "id": "grit",
+          "name": "Grit & Endurance",
+          "base": 10
+        },
+        "sourceCollection": "attributes"
+      },
+      "attributes": [
+        {
+          "id": "grit",
+          "name": "Grit & Endurance",
+          "base": 10
+        }
+      ],
+      "mechanicalProfile": {
+        "domain": "attribute",
+        "operationalLifecycle": [
+          "validate-content-contract",
+          "resolve-context",
+          "expose-content-to-caller",
+          "record-use"
+        ],
+        "candidateEffectFamilies": [],
+        "completionStatus": "definition_ready_handler_required",
+        "assumptionsRequireReview": false
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "post_apocalyptic_grit",
+      "kind": "definition",
+      "payload": {
+        "id": "grit",
+        "name": "Grit & Endurance",
+        "base": 10
+      },
+      "provenance": {
+        "legacyId": "post_apocalyptic",
+        "legacyCategory": "legacy-preset",
+        "sourceFile": "data/presets.js",
+        "snapshotFile": "legacy-presets/post_apocalyptic.json",
+        "sourcePath": "attributes[0]",
+        "sourceHash": "9971a4f3a6689de3aace9fa1c0f31e64e7f6ec9d3b686ddc6cdefa60834d5022"
+      }
+    },
+    "sourceHash": "5e2faffd3897788208d741eac8ae356f6b4707aef840e606c1b6a15dd668e308",
+    "sourcePayloadHash": "ff911ec36eb17cd9f92901935af23b9595302699464ca799c4d988592a33e6df",
+    "legacyAliases": [
+      "post_apocalyptic_grit"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "attributes",
+      "sourceFile": "post_apocalyptic_grit.json",
+      "sourceFields": [
+        "base",
+        "id",
+        "name"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "attribute",
+      "subtype": "attribute",
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "adapted.attributes"
+        ],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-content-contract",
+        "resolve-context",
+        "expose-content-to-caller",
+        "record-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "24bd2c683c8d82d9841ffe3e264adb941494006bd21ed843d2c5c721a44b5021"
+  }
+}

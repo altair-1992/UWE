@@ -1,0 +1,112 @@
+{
+  "id": "content.narrative-conventions.sect_war_tone",
+  "type": "narrative-convention",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Large-scale conflict, sect loyalty, battlefield cultivation.",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "narrative-conventions"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/narrative-conventions/sect_war_tone.json",
+    "legacyIds": [
+      "narrative-conventions:sect_war_tone"
+    ],
+    "legacyCategory": "narrative-conventions",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Narrative convention is narration-only; no simulation or character mechanics are inferred.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "convention": {
+      "kind": "tone",
+      "value": "Large-scale conflict, sect loyalty, battlefield cultivation.",
+      "text": "Large-scale conflict, sect loyalty, battlefield cultivation.",
+      "application": "narrative-only",
+      "customFields": {
+        "type": "tone",
+        "text": "Large-scale conflict, sect loyalty, battlefield cultivation."
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "sect_war_tone",
+      "kind": "definition",
+      "payload": {
+        "type": "tone",
+        "text": "Large-scale conflict, sect loyalty, battlefield cultivation."
+      },
+      "provenance": {
+        "legacyId": "sect_war",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/sect_war.json",
+        "sourcePath": "lore.tone",
+        "sourceHash": "7d689ccfb319a85c934fed3c5e0290dc98def1eb55d782c738bf782d2cee60ec"
+      }
+    },
+    "sourceHash": "50ecbae955690e1a0c0c3febf1bd70eba1964ae1e205356483c09703c1a7205c",
+    "sourcePayloadHash": "1306a2898dbe4830af503ce02e4ed6035fc4430d66d51348f1aeff77d9c84114",
+    "legacyAliases": [
+      "sect_war"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "narrative-conventions",
+      "sourceFile": "sect_war_tone.json",
+      "sourceFields": [
+        "text",
+        "type"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "context_inferred",
+      "confidence": "medium",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [
+            "cultivation"
+          ],
+          "candidateEffectFamilies": [
+            "cultivation"
+          ],
+          "evidence": "name-description-and-preserved-payload-keyword-match"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "771bd1936d3e72a423491449f5d07fcfe5ced48df241987b4f27be737f858b37"
+  }
+}

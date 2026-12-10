@@ -1,0 +1,128 @@
+{
+  "legacyId": "rising_star",
+  "category": "legacy-variant",
+  "sourceFile": "data/preset-variants.js",
+  "owners": [
+    "shounen"
+  ],
+  "payload": {
+    "id": "rising_star",
+    "name": "Rising Star",
+    "tagline": "New talent, big dreams, and a long road to the top.",
+    "worldName": "Rising Star Academy — Rising Star",
+    "lore": {
+      "premise": "You are a new student with raw potential and big dreams. The academy is competitive, the seniors are strong, and everyone is watching the rookie.",
+      "canon": {
+        "mode": "append",
+        "items": [
+          "Academy rankings shift with every tournament and exam.",
+          "Raw talent matters, but hard work and rivals push you further.",
+          "Teachers see potential — seniors see competition."
+        ]
+      },
+      "rules": {
+        "mode": "append",
+        "items": [
+          "Falling below rank risks demotion or expulsion.",
+          "Rival duels are encouraged and settle disputes."
+        ]
+      },
+      "tone": "Coming-of-age, academy competition, rival growth.",
+      "tropes": {
+        "mode": "replace",
+        "items": [
+          "Rookie protagonist",
+          "Academy tournament",
+          "Rival arc",
+          "Training montage"
+        ]
+      }
+    },
+    "traits": {
+      "labelA": "Talent Type",
+      "labelB": "Rival Role",
+      "optionsA": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "genius",
+            "name": "Natural Genius",
+            "mult": 1.25,
+            "weight": 6
+          },
+          {
+            "id": "hard_worker",
+            "name": "Hard Worker",
+            "mult": 1.15,
+            "weight": 10
+          }
+        ]
+      },
+      "optionsB": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "childhood_rival",
+            "name": "Childhood Rival",
+            "mult": 1.2,
+            "weight": 8
+          },
+          {
+            "id": "senior_rival",
+            "name": "Senior Rival",
+            "mult": 1.25,
+            "weight": 5
+          }
+        ]
+      }
+    },
+    "origins": {
+      "mode": "append",
+      "items": [
+        {
+          "name": "Transfer Student",
+          "stage": 0,
+          "resources": {}
+        },
+        {
+          "name": "Scholarship Rookie",
+          "stage": 1,
+          "resources": {}
+        }
+      ]
+    },
+    "pool": {
+      "bodies": [
+        "Student Frame",
+        "Athletic Build"
+      ],
+      "aptitudes": [
+        "Basic Combat",
+        "Academy Study"
+      ],
+      "techniques": [
+        "Basic Strike",
+        "Focus Training"
+      ],
+      "professions": [
+        "Student",
+        "Rival"
+      ],
+      "regions": [
+        "Academy Grounds",
+        "Dormitory"
+      ],
+      "places": [
+        "Training Ground",
+        "Ranking Board"
+      ]
+    },
+    "skin": {
+      "badge": "⭐",
+      "titles": {
+        "start": "Rising Star"
+      }
+    },
+    "mainId": "shounen"
+  }
+}

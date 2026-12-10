@@ -1,0 +1,131 @@
+{
+  "id": "resource_wars",
+  "kind": "variant-package-contribution",
+  "payload": {
+    "id": "resource_wars",
+    "name": "Resource Wars",
+    "tagline": "The last oil well, the last aquifer — worth killing for.",
+    "worldName": "Ruinborn Wasteland — Resource Wars",
+    "lore": {
+      "premise": "Society collapsed fighting over the last remaining resources. Warlords control aquifers and refineries while free settlements scrounge in between.",
+      "canon": {
+        "mode": "append",
+        "items": [
+          "Aquifers and refineries are the primary strategic assets.",
+          "Warlord armies patrol the resource corridors."
+        ]
+      },
+      "rules": {
+        "mode": "append",
+        "items": [
+          "Resource control determines who eats and who starves.",
+          "Neutral trading posts are the only safe ground."
+        ]
+      },
+      "tone": "Gritty, resource-scarce conflict.",
+      "tropes": {
+        "mode": "replace",
+        "items": [
+          "Warlord fortress",
+          "Aquifer well",
+          "Refinery convoy",
+          "Trading post"
+        ]
+      }
+    },
+    "traits": {
+      "labelA": "Resource Access",
+      "labelB": "Faction Role",
+      "optionsA": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "aquifer",
+            "name": "Aquifer Access",
+            "mult": 1,
+            "weight": 1
+          },
+          {
+            "id": "refinery",
+            "name": "Refinery Access",
+            "mult": 1,
+            "weight": 1
+          }
+        ]
+      },
+      "optionsB": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "warlord",
+            "name": "Warlord Lieutenant",
+            "mult": 1,
+            "weight": 1
+          },
+          {
+            "id": "free",
+            "name": "Free Settler",
+            "mult": 1,
+            "weight": 1
+          }
+        ]
+      }
+    },
+    "origins": {
+      "mode": "append",
+      "items": [
+        {
+          "name": "Free Settler",
+          "stage": 0,
+          "resources": {}
+        },
+        {
+          "name": "Warlord Lieutenant",
+          "stage": 1,
+          "resources": {}
+        }
+      ]
+    },
+    "pool": {
+      "bodies": [
+        "Militia Build",
+        "Settler Frame"
+      ],
+      "aptitudes": [
+        "Convoy Defense",
+        "Water Rights Negotiation"
+      ],
+      "techniques": [
+        "Convoy Guard",
+        "Well Repair"
+      ],
+      "professions": [
+        "Settler",
+        "Lieutenant"
+      ],
+      "regions": [
+        "Aquifer Valley",
+        "Refinery Corridor"
+      ],
+      "places": [
+        "Trading Post",
+        "Warlord Gate"
+      ]
+    },
+    "skin": {
+      "badge": "🛢️",
+      "titles": {
+        "start": "Settler"
+      }
+    },
+    "mainId": "post_apocalyptic"
+  },
+  "provenance": {
+    "legacyId": "resource_wars",
+    "legacyCategory": "legacy-variant",
+    "sourceFile": "data/preset-variants.js",
+    "snapshotFile": "variants/resource_wars.json",
+    "sourcePath": "",
+    "sourceHash": "3ae2274709e4b1cf249da589591e4560ae8af85f2c5df57ce8a26713f8de58d7"
+  }
+}

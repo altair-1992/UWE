@@ -1,0 +1,103 @@
+{
+  "id": "content.canon.nuclear_wasteland_canon_2",
+  "type": "canon-entry",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "nuclear_wasteland_canon_2",
+  "description": "",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/canon/nuclear_wasteland_canon_2.json",
+    "legacyIds": [
+      "canon:nuclear_wasteland_canon_2"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5a-direct-text-semantic-adapter-v1",
+    "notes": [
+      "Original source record retained without field loss in extensions.migrationRecord.",
+      "Authority/domain/category defaults are explicitly marked as migration classifications, not asserted source facts."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Legacy compatibility was not inferred where no explicit structured references existed."
+    ]
+  },
+  "contributions": {
+    "entry": {
+      "key": "nuclear_wasteland_canon_2",
+      "statement": "Pre-fall bunkers hold guarded stockpiles.",
+      "authority": "provisional",
+      "scope": "variant",
+      "source": {
+        "type": "legacy-migration",
+        "id": "nuclear_wasteland"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "nuclear_wasteland_canon_2",
+      "kind": "definition",
+      "payload": {
+        "text": "Pre-fall bunkers hold guarded stockpiles.",
+        "scope": "variant"
+      },
+      "provenance": {
+        "legacyId": "nuclear_wasteland",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/nuclear_wasteland.json",
+        "sourcePath": "lore.canon.items[1]",
+        "sourceHash": "ab0741d24d64a5bf501bc43e78d6b5f695820697aeb9982f26eca9df96b8deba"
+      }
+    },
+    "sourceHash": "7140b8a4248df5a3d805ffee3acd20f69044301e86d7ae14cfc4f4d87be4ea15",
+    "sourcePayloadHash": "ce2027ac6e20476e3430f16c21af383988f39f6580edeee163bac4c261fdc1b7",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "canon",
+      "contributionKey": "entry",
+      "classification": "direct-text-field"
+    },
+    "rawLegacyAliases": [
+      "nuclear_wasteland_canon_2"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "knowledge",
+      "subtype": null,
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "scope"
+        ],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-authority-and-scope",
+        "retrieve-context",
+        "apply-canon-or-lore-constraint",
+        "record-knowledge-reference"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "a732cf6e722916b463e610a30886c2819ec7b05c9bc463ceb5663fb2bff18d65"
+  }
+}

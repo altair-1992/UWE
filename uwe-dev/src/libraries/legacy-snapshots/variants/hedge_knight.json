@@ -1,0 +1,127 @@
+{
+  "legacyId": "hedge_knight",
+  "category": "legacy-variant",
+  "sourceFile": "data/preset-variants.js",
+  "owners": [
+    "medieval"
+  ],
+  "payload": {
+    "id": "hedge_knight",
+    "name": "Hedge Knight",
+    "tagline": "No liege, no keep — just a sword and the road.",
+    "worldName": "Thornmarch Kingdoms — Hedge Knight",
+    "lore": {
+      "premise": "You are a landless knight without a lord, selling your blade to whoever can pay. Honor is your only inheritance, and the road is your home.",
+      "canon": {
+        "mode": "append",
+        "items": [
+          "Hedge knights answer to no liege but are trusted by no one either.",
+          "Tournament purses and mercenary contracts are your only income.",
+          "A knight's word is their bond — break it and you are nothing."
+        ]
+      },
+      "rules": {
+        "mode": "append",
+        "items": [
+          "No keep means no levies; you fight alone or with hired retinue.",
+          "Tournament victory can win you a lord's notice — or a rival's enmity."
+        ]
+      },
+      "tone": "Landless knight errant, tourney circuit, honor on the road.",
+      "tropes": {
+        "mode": "append",
+        "items": [
+          "Landless knight errant",
+          "Tourney circuit",
+          "Oath-bound honor"
+        ]
+      }
+    },
+    "traits": {
+      "labelA": "Knightly Style",
+      "labelB": "Oath Focus",
+      "optionsA": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "lone_blade",
+            "name": "Lone Blade Way",
+            "mult": 1.25,
+            "weight": 6
+          },
+          {
+            "id": "shield_brother",
+            "name": "Shield-Brother Pact",
+            "mult": 1.15,
+            "weight": 8
+          }
+        ]
+      },
+      "optionsB": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "tourney_knight",
+            "name": "Tourney Champion",
+            "mult": 1.2,
+            "weight": 7
+          },
+          {
+            "id": "hedge_healer",
+            "name": "Field Medicine",
+            "mult": 1.05,
+            "weight": 12
+          }
+        ]
+      }
+    },
+    "origins": {
+      "mode": "append",
+      "items": [
+        {
+          "name": "Disgraced Squire",
+          "stage": 0,
+          "resources": {}
+        },
+        {
+          "name": "Freed Bondsman Knight",
+          "stage": 1,
+          "resources": {}
+        }
+      ]
+    },
+    "pool": {
+      "bodies": [
+        "Chainmail-Hardened Build",
+        "Squire & Rider Frame"
+      ],
+      "aptitudes": [
+        "Shield & Longsword Drill",
+        "Rhetoric & Oathcraft"
+      ],
+      "techniques": [
+        "Shield Wall & Thrust",
+        "Mounted Lance Charge"
+      ],
+      "professions": [
+        "Hedge Knight",
+        "Siege & Smith Artisan"
+      ],
+      "regions": [
+        "Borderland Earldom",
+        "King Highway"
+      ],
+      "places": [
+        "Keep Bailey",
+        "Wayfarer Arms Inn"
+      ]
+    },
+    "skin": {
+      "badge": "⚔️",
+      "titles": {
+        "start": "Hedge Knight"
+      }
+    },
+    "mainId": "medieval"
+  }
+}

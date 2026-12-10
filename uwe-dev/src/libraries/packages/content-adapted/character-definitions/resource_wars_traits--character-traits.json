@@ -1,0 +1,197 @@
+{
+  "id": "content.character-traits.resource_wars_traits",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "resource_wars_traits",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "character-traits"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/character-traits/resource_wars_traits.json",
+    "legacyIds": [
+      "character-traits:resource_wars_traits"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "trait",
+      "name": "resource_wars_traits",
+      "customFields": {
+        "legacyPayload": {
+          "labelA": "Resource Access",
+          "labelB": "Faction Role",
+          "optionsA": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "aquifer",
+                "name": "Aquifer Access",
+                "mult": 1,
+                "weight": 1
+              },
+              {
+                "id": "refinery",
+                "name": "Refinery Access",
+                "mult": 1,
+                "weight": 1
+              }
+            ]
+          },
+          "optionsB": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "warlord",
+                "name": "Warlord Lieutenant",
+                "mult": 1,
+                "weight": 1
+              },
+              {
+                "id": "free",
+                "name": "Free Settler",
+                "mult": 1,
+                "weight": 1
+              }
+            ]
+          }
+        },
+        "sourceCollection": "character-traits"
+      },
+      "mechanicalProfile": {
+        "domain": "trait",
+        "operationalLifecycle": [
+          "validate-content-contract",
+          "resolve-context",
+          "expose-content-to-caller",
+          "record-use"
+        ],
+        "candidateEffectFamilies": [],
+        "completionStatus": "definition_ready_handler_required",
+        "assumptionsRequireReview": true
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "resource_wars_traits",
+      "kind": "definition",
+      "payload": {
+        "labelA": "Resource Access",
+        "labelB": "Faction Role",
+        "optionsA": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "aquifer",
+              "name": "Aquifer Access",
+              "mult": 1,
+              "weight": 1
+            },
+            {
+              "id": "refinery",
+              "name": "Refinery Access",
+              "mult": 1,
+              "weight": 1
+            }
+          ]
+        },
+        "optionsB": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "warlord",
+              "name": "Warlord Lieutenant",
+              "mult": 1,
+              "weight": 1
+            },
+            {
+              "id": "free",
+              "name": "Free Settler",
+              "mult": 1,
+              "weight": 1
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "legacyId": "resource_wars",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/resource_wars.json",
+        "sourcePath": "traits",
+        "sourceHash": "3ae2274709e4b1cf249da589591e4560ae8af85f2c5df57ce8a26713f8de58d7"
+      }
+    },
+    "sourceHash": "5f301f5e84439f46ccdef96e3d8416aaebb048ef18bf5dcad1fb937039a412b3",
+    "sourcePayloadHash": "49da04aaf4b48249eb1c6fe896b2d321e2c0558e5e171b5dc2f48e1fb9857114",
+    "legacyAliases": [
+      "resource_wars_traits"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "character-traits",
+      "sourceFile": "resource_wars_traits.json",
+      "sourceFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ],
+      "unmappedPayloadFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ]
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "trait",
+      "subtype": "trait",
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-content-contract",
+        "resolve-context",
+        "expose-content-to-caller",
+        "record-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "0959d79c5034f89afd2e729d646091d97b1e06c8a8c0ec6e8ae8466a7ed9dcdf"
+  }
+}

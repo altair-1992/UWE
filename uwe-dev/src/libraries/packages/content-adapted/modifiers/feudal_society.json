@@ -1,0 +1,248 @@
+{
+  "id": "content.modifiers.feudal_society",
+  "type": "world-modifier",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Feudal Society",
+  "description": "Landholding, vassalage and inherited obligations structure political power.",
+  "tags": [
+    "politics",
+    "feudal"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/modifiers/feudal_society.json",
+    "legacyIds": [
+      "modifiers:feudal_society"
+    ],
+    "legacyCategory": "world-modifier",
+    "transformation": "h5.4a-safe-modifier-envelope-v1",
+    "notes": [
+      "Original record is preserved byte-semantically in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "foundations": [
+      "low_fantasy",
+      "high_fantasy",
+      "grimdark",
+      "custom"
+    ],
+    "notes": [
+      "Compatibility values retained as source values; identifier resolution is deferred to H5.4b."
+    ]
+  },
+  "contributions": {
+    "modifier": {
+      "scope": "mixed",
+      "contributions": {
+        "legacyPayload": {
+          "id": "feudal_society",
+          "name": "Feudal Society",
+          "description": "Landholding, vassalage and inherited obligations structure political power.",
+          "type": "world_modifier",
+          "compatibleWorlds": [
+            "low_fantasy",
+            "high_fantasy",
+            "grimdark",
+            "custom"
+          ],
+          "conflictsWith": [
+            "modern_cultivation"
+          ],
+          "addsMechanics": [
+            "landed_titles",
+            "vassal_obligations"
+          ],
+          "ruleDirectives": [
+            "Land, titles and vassal obligations structure political authority and create reciprocal duties."
+          ],
+          "tags": [
+            "politics",
+            "feudal"
+          ],
+          "requires": [],
+          "overrides": [],
+          "creationFields": [],
+          "category": "politics",
+          "categoryGroup": "political_economic",
+          "compatibilityMode": "warning",
+          "parameters": {
+            "intensity": "moderate",
+            "scope": "global"
+          }
+        }
+      },
+      "compatibility": {
+        "mode": "warning",
+        "foundations": [
+          "low_fantasy",
+          "high_fantasy",
+          "grimdark",
+          "custom"
+        ]
+      },
+      "conflicts": [
+        {
+          "id": "modern_cultivation"
+        }
+      ],
+      "requirements": [],
+      "mergePolicy": {
+        "legacy": "add"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "feudal_society",
+      "kind": "world-modifier",
+      "payload": {
+        "id": "feudal_society",
+        "name": "Feudal Society",
+        "description": "Landholding, vassalage and inherited obligations structure political power.",
+        "type": "world_modifier",
+        "compatibleWorlds": [
+          "low_fantasy",
+          "high_fantasy",
+          "grimdark",
+          "custom"
+        ],
+        "conflictsWith": [
+          "modern_cultivation"
+        ],
+        "addsMechanics": [
+          "landed_titles",
+          "vassal_obligations"
+        ],
+        "ruleDirectives": [
+          "Land, titles and vassal obligations structure political authority and create reciprocal duties."
+        ],
+        "tags": [
+          "politics",
+          "feudal"
+        ],
+        "requires": [],
+        "overrides": [],
+        "creationFields": [],
+        "category": "politics",
+        "categoryGroup": "political_economic",
+        "compatibilityMode": "warning",
+        "parameters": {
+          "intensity": "moderate",
+          "scope": "global"
+        }
+      },
+      "provenance": {
+        "legacyId": "feudal_society",
+        "legacyCategory": "world-modifier",
+        "sourceFile": "engine/world-composition.js",
+        "snapshotFile": "modifiers/feudal_society.json",
+        "sourcePath": "",
+        "sourceHash": "445cd3a91c68b39f4e5e2cd3bcb3bee268837dc050fcac24afafadeb45e493a6"
+      }
+    },
+    "sourceHash": "4c4fec0e31da0fcffc27a3ea012e5208065970eb073304adcc88f8dc63833708",
+    "sourcePayloadHash": "445cd3a91c68b39f4e5e2cd3bcb3bee268837dc050fcac24afafadeb45e493a6",
+    "rawLegacyAliases": [
+      "feudal_society"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "world-system",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-compatibility",
+        "apply-modifier-policy",
+        "recompute-derived-world-capabilities",
+        "record-world-system-change"
+      ],
+      "executionReadiness": "mechanically_complete_assumption_bounded",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true,
+      "resolvedDesignDecisions": [
+        "runtime-transition-values",
+        "priority-or-conflict-policy"
+      ]
+    },
+    "mechanizationSourceHash": "d24d5dde18cdea13570a2d21846dd23b40544dfa983cccb70e9cad22ad8e4ed1",
+    "mechanicalCompletion": {
+      "completionVersion": "1.0.0",
+      "completionPhase": "H5.6k.1",
+      "completionMethod": "bounded_designed_completion",
+      "sourceFactsChanged": false,
+      "originalPayloadRetained": true,
+      "resolvedDecisions": [
+        {
+          "decision": "runtime-transition-values",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        },
+        {
+          "decision": "priority-or-conflict-policy",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        }
+      ],
+      "assumptions": [
+        "Generated behavior is a proposed standardized baseline, not recovered authorial intent.",
+        "No absent source fact, numerical resource pool, prerequisite, location coordinate, population or ownership is represented as source-defined.",
+        "Campaign-specific overrides may specialize this definition without changing the preserved legacy payload."
+      ],
+      "reviewStatus": "mechanically_complete_balance_or_context_review_required",
+      "requiresReview": true,
+      "transitionDefinition": {
+        "id": "content.modifiers.feudal_society",
+        "domain": "world-system",
+        "stateModel": "campaign-scoped-authoritative-state",
+        "transactional": true,
+        "aiPolicy": "may_propose_and_narrate_but_engine_validates_and_commits",
+        "idempotency": "same_event_id_applied_once",
+        "activation": {
+          "mode": "campaign_configuration_toggle",
+          "default": "inactive_unless_selected_or_explicitly_enabled",
+          "stateField": "worldSystems.feudal_society.active"
+        },
+        "transitions": [
+          {
+            "event": "enable",
+            "from": [
+              false
+            ],
+            "to": true
+          },
+          {
+            "event": "disable",
+            "from": [
+              true
+            ],
+            "to": false
+          }
+        ],
+        "effects": "only declared feature contributions; no implied numeric effects",
+        "conflictPolicy": "merge_non_conflicting; same-key conflict resolved by campaign override > modifier > variant > foundation > global; equal-priority conflict blocks commit and emits diagnostic"
+      },
+      "runtimeContract": "campaign-transition-v1"
+    }
+  }
+}

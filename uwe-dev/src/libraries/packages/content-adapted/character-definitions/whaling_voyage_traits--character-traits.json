@@ -1,0 +1,197 @@
+{
+  "id": "content.character-traits.whaling_voyage_traits",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "whaling_voyage_traits",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "character-traits"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/character-traits/whaling_voyage_traits.json",
+    "legacyIds": [
+      "character-traits:whaling_voyage_traits"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "trait",
+      "name": "whaling_voyage_traits",
+      "customFields": {
+        "legacyPayload": {
+          "labelA": "Boat Role",
+          "labelB": "Voyage Stage",
+          "optionsA": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "harpooner",
+                "name": "Harpooner",
+                "mult": 1.25,
+                "weight": 7
+              },
+              {
+                "id": "line_coiler",
+                "name": "Line Coiler",
+                "mult": 1.1,
+                "weight": 12
+              }
+            ]
+          },
+          "optionsB": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "oil_render",
+                "name": "Oil Renderer",
+                "mult": 1.05,
+                "weight": 15
+              },
+              {
+                "id": "lookout",
+                "name": "Crow's Nest Lookout",
+                "mult": 1.15,
+                "weight": 9
+              }
+            ]
+          }
+        },
+        "sourceCollection": "character-traits"
+      },
+      "mechanicalProfile": {
+        "domain": "trait",
+        "operationalLifecycle": [
+          "validate-content-contract",
+          "resolve-context",
+          "expose-content-to-caller",
+          "record-use"
+        ],
+        "candidateEffectFamilies": [],
+        "completionStatus": "definition_ready_handler_required",
+        "assumptionsRequireReview": true
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "whaling_voyage_traits",
+      "kind": "definition",
+      "payload": {
+        "labelA": "Boat Role",
+        "labelB": "Voyage Stage",
+        "optionsA": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "harpooner",
+              "name": "Harpooner",
+              "mult": 1.25,
+              "weight": 7
+            },
+            {
+              "id": "line_coiler",
+              "name": "Line Coiler",
+              "mult": 1.1,
+              "weight": 12
+            }
+          ]
+        },
+        "optionsB": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "oil_render",
+              "name": "Oil Renderer",
+              "mult": 1.05,
+              "weight": 15
+            },
+            {
+              "id": "lookout",
+              "name": "Crow's Nest Lookout",
+              "mult": 1.15,
+              "weight": 9
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "legacyId": "whaling_voyage",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/whaling_voyage.json",
+        "sourcePath": "traits",
+        "sourceHash": "339c1b0b5bc12e134ff1a46a61deba9151ee78444f64392b6a1c1dfef6608563"
+      }
+    },
+    "sourceHash": "62b6f4e7e4b4acfd6cf9ee57aeb55f9bf5ac2ef9963f525d1979f0f3459c43d1",
+    "sourcePayloadHash": "e09264dbc242738af85dc0e043f0634e67401772b0d09408824eaf1229eb1628",
+    "legacyAliases": [
+      "whaling_voyage_traits"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "character-traits",
+      "sourceFile": "whaling_voyage_traits.json",
+      "sourceFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ],
+      "unmappedPayloadFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ]
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "trait",
+      "subtype": "trait",
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-content-contract",
+        "resolve-context",
+        "expose-content-to-caller",
+        "record-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "598088561796635c14c049802888eeca7a1f05a479a32bd81988af7998e3bd2f"
+  }
+}

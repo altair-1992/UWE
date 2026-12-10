@@ -1,0 +1,134 @@
+{
+  "id": "content.attributes.time_timelines_paradox",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Paradox Resistance",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "attributes"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/attributes/time_timelines_paradox.json",
+    "legacyIds": [
+      "attributes:time_timelines_paradox"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "attribute",
+      "name": "Paradox Resistance",
+      "customFields": {
+        "legacyPayload": {
+          "id": "paradox",
+          "name": "Paradox Resistance",
+          "base": 8
+        },
+        "sourceCollection": "attributes"
+      },
+      "attributes": [
+        {
+          "id": "paradox",
+          "name": "Paradox Resistance",
+          "base": 8
+        }
+      ],
+      "mechanicalProfile": {
+        "domain": "attribute",
+        "operationalLifecycle": [
+          "validate-content-contract",
+          "resolve-context",
+          "expose-content-to-caller",
+          "record-use"
+        ],
+        "candidateEffectFamilies": [],
+        "completionStatus": "definition_ready_handler_required",
+        "assumptionsRequireReview": false
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "time_timelines_paradox",
+      "kind": "definition",
+      "payload": {
+        "id": "paradox",
+        "name": "Paradox Resistance",
+        "base": 8
+      },
+      "provenance": {
+        "legacyId": "time_timelines",
+        "legacyCategory": "legacy-preset",
+        "sourceFile": "data/presets.js",
+        "snapshotFile": "legacy-presets/time_timelines.json",
+        "sourcePath": "attributes[3]",
+        "sourceHash": "fe33b819bbf1cd87c9a80581502abbae45edc22ec84518839db41f78c7187c82"
+      }
+    },
+    "sourceHash": "34f3c7b32c69ca4858f22564f7e41d3d3ec0c8824841f1b69317335480760ef9",
+    "sourcePayloadHash": "3d7cd3210f3c815840d5ce768c7c454856e28d5a11816c608a0cffd1262404a2",
+    "legacyAliases": [
+      "time_timelines_paradox"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "attributes",
+      "sourceFile": "time_timelines_paradox.json",
+      "sourceFields": [
+        "base",
+        "id",
+        "name"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "attribute",
+      "subtype": "attribute",
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "adapted.attributes"
+        ],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-content-contract",
+        "resolve-context",
+        "expose-content-to-caller",
+        "record-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "1f403286a3c1d6e9e55423a1f94b092cf396f084bf43549db4695aa35304e085"
+  }
+}

@@ -1,0 +1,197 @@
+{
+  "id": "content.character-traits.cryo_revival_traits",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "cryo_revival_traits",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "character-traits"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/character-traits/cryo_revival_traits.json",
+    "legacyIds": [
+      "character-traits:cryo_revival_traits"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "trait",
+      "name": "cryo_revival_traits",
+      "customFields": {
+        "legacyPayload": {
+          "labelA": "Cryo Sickness",
+          "labelB": "Facility Role",
+          "optionsA": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "fading",
+                "name": "Fading Cryo Sickness",
+                "mult": 0.9,
+                "weight": 1
+              },
+              {
+                "id": "clear",
+                "name": "Cleared Mind",
+                "mult": 1,
+                "weight": 1
+              }
+            ]
+          },
+          "optionsB": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "technician",
+                "name": "Facility Technician",
+                "mult": 1,
+                "weight": 1
+              },
+              {
+                "id": "civilian",
+                "name": "Pre-Fall Civilian",
+                "mult": 1,
+                "weight": 1
+              }
+            ]
+          }
+        },
+        "sourceCollection": "character-traits"
+      },
+      "mechanicalProfile": {
+        "domain": "trait",
+        "operationalLifecycle": [
+          "validate-content-contract",
+          "resolve-context",
+          "expose-content-to-caller",
+          "record-use"
+        ],
+        "candidateEffectFamilies": [],
+        "completionStatus": "definition_ready_handler_required",
+        "assumptionsRequireReview": true
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "cryo_revival_traits",
+      "kind": "definition",
+      "payload": {
+        "labelA": "Cryo Sickness",
+        "labelB": "Facility Role",
+        "optionsA": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "fading",
+              "name": "Fading Cryo Sickness",
+              "mult": 0.9,
+              "weight": 1
+            },
+            {
+              "id": "clear",
+              "name": "Cleared Mind",
+              "mult": 1,
+              "weight": 1
+            }
+          ]
+        },
+        "optionsB": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "technician",
+              "name": "Facility Technician",
+              "mult": 1,
+              "weight": 1
+            },
+            {
+              "id": "civilian",
+              "name": "Pre-Fall Civilian",
+              "mult": 1,
+              "weight": 1
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "legacyId": "cryo_revival",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/cryo_revival.json",
+        "sourcePath": "traits",
+        "sourceHash": "c57adcf9fc5d0b95c66bf697ce766232ba084bdd6a45fae3445e6117cae18660"
+      }
+    },
+    "sourceHash": "9214b9b2fc8a703843ffc799300a7db583296acc6e934a86f74ed2d7bf402c15",
+    "sourcePayloadHash": "7e3a89d9dfd1f26e3e3dd4f38d2dbb2536cdde9c073e15a934e9905603e9a815",
+    "legacyAliases": [
+      "cryo_revival_traits"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "character-traits",
+      "sourceFile": "cryo_revival_traits.json",
+      "sourceFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ],
+      "unmappedPayloadFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ]
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "trait",
+      "subtype": "trait",
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-content-contract",
+        "resolve-context",
+        "expose-content-to-caller",
+        "record-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "365a0bea3007f876d7836026ff614529caa07641975efa893a5d851d34b3f6bc"
+  }
+}

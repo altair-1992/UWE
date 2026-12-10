@@ -1,0 +1,197 @@
+{
+  "id": "content.character-traits.academy_tournament_traits",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "academy_tournament_traits",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "character-traits"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/character-traits/academy_tournament_traits.json",
+    "legacyIds": [
+      "character-traits:academy_tournament_traits"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "trait",
+      "name": "academy_tournament_traits",
+      "customFields": {
+        "legacyPayload": {
+          "labelA": "Fighting Style",
+          "labelB": "Tournament Role",
+          "optionsA": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "striker",
+                "name": "Striker",
+                "mult": 1.2,
+                "weight": 8
+              },
+              {
+                "id": "grappler",
+                "name": "Grappler",
+                "mult": 1.15,
+                "weight": 9
+              }
+            ]
+          },
+          "optionsB": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "dark_horse",
+                "name": "Dark Horse",
+                "mult": 1.1,
+                "weight": 12
+              },
+              {
+                "id": "favorite",
+                "name": "Tournament Favorite",
+                "mult": 1.25,
+                "weight": 5
+              }
+            ]
+          }
+        },
+        "sourceCollection": "character-traits"
+      },
+      "mechanicalProfile": {
+        "domain": "trait",
+        "operationalLifecycle": [
+          "validate-content-contract",
+          "resolve-context",
+          "expose-content-to-caller",
+          "record-use"
+        ],
+        "candidateEffectFamilies": [],
+        "completionStatus": "definition_ready_handler_required",
+        "assumptionsRequireReview": true
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "academy_tournament_traits",
+      "kind": "definition",
+      "payload": {
+        "labelA": "Fighting Style",
+        "labelB": "Tournament Role",
+        "optionsA": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "striker",
+              "name": "Striker",
+              "mult": 1.2,
+              "weight": 8
+            },
+            {
+              "id": "grappler",
+              "name": "Grappler",
+              "mult": 1.15,
+              "weight": 9
+            }
+          ]
+        },
+        "optionsB": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "dark_horse",
+              "name": "Dark Horse",
+              "mult": 1.1,
+              "weight": 12
+            },
+            {
+              "id": "favorite",
+              "name": "Tournament Favorite",
+              "mult": 1.25,
+              "weight": 5
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "legacyId": "academy_tournament",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/academy_tournament.json",
+        "sourcePath": "traits",
+        "sourceHash": "04601f2603b8929c542d61324fe841b8701d16a28604b19e2319f528db2f064f"
+      }
+    },
+    "sourceHash": "d31ddc940faf8291719d160a0d65e21bce2a7f301d155d8c139931574acc172e",
+    "sourcePayloadHash": "899b0a7cb0e72d1a83245995cd2e54d446376426cc6cab45d0bdd35ec5fc38fb",
+    "legacyAliases": [
+      "academy_tournament_traits"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "character-traits",
+      "sourceFile": "academy_tournament_traits.json",
+      "sourceFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ],
+      "unmappedPayloadFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ]
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "trait",
+      "subtype": "trait",
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-content-contract",
+        "resolve-context",
+        "expose-content-to-caller",
+        "record-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "351db12164906ee5233875f23728a7002441c3f4d512dda6699cc42f66649006"
+  }
+}

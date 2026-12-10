@@ -1,0 +1,2013 @@
+{
+  "generatedFrom": [
+    "data/presets.js",
+    "data/presets-extra.js",
+    "data/preset-variants.js",
+    "engine/world-composition.js",
+    "data/progression-frameworks.js",
+    "data/genre-ui-dictionary.js",
+    "data/cheat-library.js",
+    "engine/creation-extension-system.js",
+    "data/presentation-builtins.js"
+  ],
+  "counts": {
+    "activeFoundations": 12,
+    "legacyPresets": 14,
+    "variants": 88,
+    "variantOwnerRegistrations": 88,
+    "modifiers": 102,
+    "storyPremises": 58,
+    "progressionDefinitions": 14,
+    "narrativeProfiles": 17,
+    "specialAdvantages": 26,
+    "cheatTemplates": 26,
+    "genreUiProfiles": 26,
+    "themes": 13,
+    "extractedFiles": 396,
+    "extractedBytes": 769704,
+    "fieldLedgerRecords": 396,
+    "totalFieldPaths": 21517
+  },
+  "files": [
+    {
+      "path": "libraries/legacy-snapshots/foundations/cultivation.json",
+      "sha256": "ef4ecc294b88e48ebb697a2b71f1b5b2c187c98de3cb4d3a6c66a1d3a9167827",
+      "bytes": 483
+    },
+    {
+      "path": "libraries/legacy-snapshots/foundations/custom.json",
+      "sha256": "4aae82117147f8557c356a814b0ffa1ba95f30cb885e7d66fa2efedd35cf6dae",
+      "bytes": 389
+    },
+    {
+      "path": "libraries/legacy-snapshots/foundations/grimdark.json",
+      "sha256": "d4dddf759b2f51401015797ad8d36e0bbb9dee908b46384957d26c148cc585ad",
+      "bytes": 475
+    },
+    {
+      "path": "libraries/legacy-snapshots/foundations/high_fantasy.json",
+      "sha256": "672c37cdb193c2d88ec51221e6ddc300113e927391d2ccd0f886fccb4d0f2f63",
+      "bytes": 545
+    },
+    {
+      "path": "libraries/legacy-snapshots/foundations/low_fantasy.json",
+      "sha256": "b305d4f46d28ae6d06b7aebe1d185c4478ba6e203945d76b3aa48731c6036b5b",
+      "bytes": 506
+    },
+    {
+      "path": "libraries/legacy-snapshots/foundations/post_apocalyptic.json",
+      "sha256": "5fbc29fb83d07a5c77e429bcec1df57540ae7b1f65f3f3afb6e1d60e4ce954f9",
+      "bytes": 514
+    },
+    {
+      "path": "libraries/legacy-snapshots/foundations/scifi.json",
+      "sha256": "7e6e7e5d963220ec16ac2121c95d286aec747df09bc4a38daf3e42e8d9c6a125",
+      "bytes": 473
+    },
+    {
+      "path": "libraries/legacy-snapshots/foundations/seafaring.json",
+      "sha256": "9d80075c0d24f2dafc14e3a67472b41f7fca630d701422505c49a78fe90d4b2f",
+      "bytes": 489
+    },
+    {
+      "path": "libraries/legacy-snapshots/foundations/system_gates.json",
+      "sha256": "f4657993741778dea4e836cf01cf875564d017c0475fbde4218bdeca1742edd6",
+      "bytes": 471
+    },
+    {
+      "path": "libraries/legacy-snapshots/foundations/tower_trials.json",
+      "sha256": "e0002abc4c818e06ab90434be225e90314e680d2ebae277677bb31a597caee30",
+      "bytes": 465
+    },
+    {
+      "path": "libraries/legacy-snapshots/foundations/urban_fantasy.json",
+      "sha256": "519e94f6610253601245baeeec2b7458cb0f9683715603b4c1f4247853e5cb3a",
+      "bytes": 515
+    },
+    {
+      "path": "libraries/legacy-snapshots/foundations/wuxia.json",
+      "sha256": "457f4f9d481478632bd247b7b4132b733c02e04fc174e2221b7ad0d23c78e1a6",
+      "bytes": 445
+    },
+    {
+      "path": "libraries/legacy-snapshots/legacy-presets/blank.json",
+      "sha256": "d4cdfcc9a4186f9670bb984c40834d7567b1cf03e6ed0330fe0b50e63fbecb8c",
+      "bytes": 4695
+    },
+    {
+      "path": "libraries/legacy-snapshots/legacy-presets/cultivation.json",
+      "sha256": "1fc587ec5931b6d369a57bc5a93b0225d5e55d14653d94dcc703b3553c65b693",
+      "bytes": 7022
+    },
+    {
+      "path": "libraries/legacy-snapshots/legacy-presets/grimdark.json",
+      "sha256": "d97198ed515a1dd7f50bf17cf08c16c51f400d16c61508bc9ccdc5823cc48a5c",
+      "bytes": 4397
+    },
+    {
+      "path": "libraries/legacy-snapshots/legacy-presets/isekai.json",
+      "sha256": "bad964322dc72f92793bbfa97210380659471e1d71a779e5e708c2638329896d",
+      "bytes": 5620
+    },
+    {
+      "path": "libraries/legacy-snapshots/legacy-presets/medieval.json",
+      "sha256": "340dbc25e06892355ab8efc5c46d6628387f426256f34f58911591d2311d1ea6",
+      "bytes": 5206
+    },
+    {
+      "path": "libraries/legacy-snapshots/legacy-presets/post_apocalyptic.json",
+      "sha256": "b87bfb680131ee74231bc6096249b3825576dd61b9a5a0ba6b6a89891e6f5a7e",
+      "bytes": 4947
+    },
+    {
+      "path": "libraries/legacy-snapshots/legacy-presets/scifi.json",
+      "sha256": "594b5bffabe9d14cbbe92009a4defb299c5d14b36b17896bbc885e1e6a02ce52",
+      "bytes": 4756
+    },
+    {
+      "path": "libraries/legacy-snapshots/legacy-presets/seafaring.json",
+      "sha256": "c8e48813bc8c21f42f29577afeab1d53c21104a4e0481fa2943b1f25d8fd365d",
+      "bytes": 5462
+    },
+    {
+      "path": "libraries/legacy-snapshots/legacy-presets/shounen.json",
+      "sha256": "9dfe1ffaa0289f76951f240d8cf7b36e78ce4b4e36aa672aeda3bbff0f63df12",
+      "bytes": 5103
+    },
+    {
+      "path": "libraries/legacy-snapshots/legacy-presets/system_gates.json",
+      "sha256": "be8433980ee0f06b1da6f956f8e6709ad1c39001dfe4f3862d039d0aff04dc2b",
+      "bytes": 6047
+    },
+    {
+      "path": "libraries/legacy-snapshots/legacy-presets/time_timelines.json",
+      "sha256": "d09647b77d43a94b438662b561a7c1d7b2632036005ea6ba2345dc9159f7d86b",
+      "bytes": 5741
+    },
+    {
+      "path": "libraries/legacy-snapshots/legacy-presets/tower_trials.json",
+      "sha256": "b6f4bf6818061100c47c621c4bb2267487938a48bfd0012b3daec67e956314d0",
+      "bytes": 5420
+    },
+    {
+      "path": "libraries/legacy-snapshots/legacy-presets/urban_fantasy.json",
+      "sha256": "b7510023b15343fb0adc3de5c1affa43e42d58c9d635438fe504bfee4cf7632f",
+      "bytes": 4542
+    },
+    {
+      "path": "libraries/legacy-snapshots/legacy-presets/wuxia.json",
+      "sha256": "4950cb74467c995de7b7d36c91de779a988f560604b65bf92b09f1a2833b7339",
+      "bytes": 4953
+    },
+    {
+      "path": "libraries/legacy-snapshots/variants/academy_student.json",
+      "sha256": "f2456fac3ee0026f2a452591125711544f9b1df14d2a943b8cb632ea1ce663df",
+      "bytes": 2886
+    },
+    {
+      "path": "libraries/legacy-snapshots/variants/academy_tournament.json",
+      "sha256": "be777e56e890e2b826db559ca9a416df33b213c6a56ab99d6906cd9fbc3d9962",
+      "bytes": 3118
+    },
+    {
+      "path": "libraries/legacy-snapshots/variants/alchemy_focused.json",
+      "sha256": "951a6136ee6cb190b7bf5623eea08b959f5c80b22e03e8d95fd6e7aae2d531c0",
+      "bytes": 3076
+    },
+    {
+      "path": "libraries/legacy-snapshots/variants/alien.json",
+      "sha256": "2208c3b6e9895580d48fd631c208b2844ade3836abcba384003c77d83b05df98",
+      "bytes": 2847
+    },
+    {
+      "path": "libraries/legacy-snapshots/variants/android_witness.json",
+      "sha256": "3bd3e509ec0c3869d5a1f8e6a384769a6818701fc44acbfbcebe70ddd204d230",
+      "bytes": 3019
+    },
+    {
+      "path": "libraries/legacy-snapshots/variants/apex_entity.json",
+      "sha256": "8990a9309afff316525d8693c423e964c96dfd7272c05938b2d55ac804d03e48",
+      "bytes": 3061
+    },
+    {
+      "path": "libraries/legacy-snapshots/variants/array_formation.json",
+      "sha256": "e1d00aaf0ee2350d0d545d35ab4662b73a6232c1b1a05d3f6055cc5a5747c51b",
+      "bytes": 3158
+    },
+    {
+      "path": "libraries/legacy-snapshots/variants/ash_reaver.json",
+      "sha256": "433612dc06e55d8a60a70c77464e44f0c7985fdd1232cb9af64498639eff3151",
+      "bytes": 3117
+    },
+    {
+      "path": "libraries/legacy-snapshots/variants/awakening_prodigy.json",
+      "sha256": "ea868833670093b3c0f1ad44d0abdbfe3317dd6dc20c66f25db5a7181c19fb77",
+      "bytes": 3115
+    },
+    {
+      "path": "libraries/legacy-snapshots/variants/beast_tamer.json",
+      "sha256": "9dda7433a070eaaaf52b103d6aa079eac599478e9e78c043396773f48bd12f31",
+      "bytes": 2837
+    },
+    {
+      "path": "libraries/legacy-snapshots/variants/beast_taming.json",
+      "sha256": "a8c2d7c0557ea7e1dff82af44ca4688c41d7e6e4d4f28311c9900809ea54e98e",
+      "bytes": 3085
+    },
+    {
+      "path": "libraries/legacy-snapshots/variants/beggar_gang.json",
+      "sha256": "562f7886da7792fd53dcf7f3d1fc725e33817763f65a7fc5f82fc385294b4304",
+      "bytes": 3171
+    },
+    {
+      "path": "libraries/legacy-snapshots/variants/blacksmith_guildmaster.json",
+      "sha256": "74b62ded5b4f286890b9837d27bec9f40ab52bb43958786808edb02361bf2cf7",
+      "bytes": 3379
+    },
+    {
+      "path": "libraries/legacy-snapshots/variants/club_rival.json",
+      "sha256": "76513328ed8d071a089a2c9cdc5019b2aeb8666e356608298aad283e99575327",
+      "bytes": 3094
+    },
+    {
+      "path": "libraries/legacy-snapshots/variants/cold_case_detective.json",
+      "sha256": "0bfb30894dcae4919335d5bf46ac6711b5208e2308378bec79c9218909a93dda",
+      "bytes": 3424
+    },
+    {
+      "path": "libraries/legacy-snapshots/variants/corp_agent.json",
+      "sha256": "ecb76168482a933ae7eb590c9961ddfbba4e828fefafcee2960994a255edb4cf",
+      "bytes": 3202
+    },
+    {
+      "path": "libraries/legacy-snapshots/variants/court_spymaster.json",
+      "sha256": "0791fa287f78515bdd77a117c9f88ac901aa1a1bb33f450d3721bfbcd8764a4f",
+      "bytes": 3347
+    },
+    {
+      "path": "libraries/legacy-snapshots/variants/covens_war.json",
+      "sha256": "b539a068678e3bec92c22b2cf3f56c6ae64ac105efc933e074f17b3b5e1bee9b",
+      "bytes": 3006
+    },
+    {
+      "path": "libraries/legacy-snapshots/variants/crafting_focused.json",
+      "sha256": "f5796032b0c2b51604125b7c09b2b221a51144aa4e642ab092decdfd04d5801a",
+      "bytes": 2927
+    },
+    {
+      "path": "libraries/legacy-snapshots/variants/cryo_revival.json",
+      "sha256": "309585210589a737252defd91129d56d1fde27e6732b80bc21ff160141350616",
+      "bytes": 2949
+    },
+    {
+      "path": "libraries/legacy-snapshots/variants/deep_diver.json",
+      "sha256": "b8e89811539826ec844df68a2913a26c59975bbf6000cfc658057cf40f4789fc",
+      "bytes": 3133
+    },
+    {
+      "path": "libraries/legacy-snapshots/variants/demon_lord.json",
+      "sha256": "6f260d3030b325e280473798ba19afa13a615ae3dfb5df759fc80962e23541eb",
+      "bytes": 2895
+    },
+    {
+      "path": "libraries/legacy-snapshots/variants/demonic_path.json",
+      "sha256": "47e4b69f8fffcd85025c6ee712167b4b76541adb46a7657b89016c4fa52767a4",
+      "bytes": 3277
+    },
+    {
+      "path": "libraries/legacy-snapshots/variants/divine_chosen.json",
+      "sha256": "35b894560db7e68db1bf012235a7a4c5106629c00269c557fbbe3bedf32d39d6",
+      "bytes": 2815
+    },
+    {
+      "path": "libraries/legacy-snapshots/variants/double_gate.json",
+      "sha256": "2b74a91a26825d3f0d900af71cd1bcc4d6740c194677ee642001726e4cbbfd55",
+      "bytes": 3122
+    },
+    {
+      "path": "libraries/legacy-snapshots/variants/drift_colonist.json",
+      "sha256": "6ecd24a185d245995ffc521562584927fb2e02ff4ed4d5f52a72a90a47d78dcd",
+      "bytes": 3004
+    },
+    {
+      "path": "libraries/legacy-snapshots/variants/dungeon_diver.json",
+      "sha256": "a7389e245bbe8b6b4390df2c1b3c05a66d33a0cf599e332547723b6864dba4ed",
+      "bytes": 2888
+    },
+    {
+      "path": "libraries/legacy-snapshots/variants/eco_collapse.json",
+      "sha256": "119aca99396ded1be6a5ae3e1117009a059255dd881c4df2e415e95523e64915",
+      "bytes": 2898
+    },
+    {
+      "path": "libraries/legacy-snapshots/variants/floor_guardian.json",
+      "sha256": "b22090713f48473179712dab12c50d4db0bf822f4613fccc4dbabb2709e19d7b",
+      "bytes": 3097
+    },
+    {
+      "path": "libraries/legacy-snapshots/variants/forest_outlaw.json",
+      "sha256": "b1ada89457592c644ebd811f3b13ee86590b1ba20542296c2e8e1661f3def3be",
+      "bytes": 3297
+    },
+    {
+      "path": "libraries/legacy-snapshots/variants/frontier_settler.json",
+      "sha256": "8f4c5aaec0329dba5074bf77983e010ab9a3c39284c959563809f9d9bd281dfb",
+      "bytes": 2823
+    },
+    {
+      "path": "libraries/legacy-snapshots/variants/gate_breach.json",
+      "sha256": "74fdbd095a5b50a06502167a430004d772572e39a30432386974e0847e721945",
+      "bytes": 3067
+    },
+    {
+      "path": "libraries/legacy-snapshots/variants/grave_robber.json",
+      "sha256": "674059a08c8b83b99b0e11b03fed1290c9c7b905fba8a2a52ebd451089a674d0",
+      "bytes": 3365
+    },
+    {
+      "path": "libraries/legacy-snapshots/variants/guild_war.json",
+      "sha256": "581e1b9208ef4e3099db71115cae16adfd23613e3c23fd3797f42eb339251368",
+      "bytes": 3071
+    },
+    {
+      "path": "libraries/legacy-snapshots/variants/hedge_knight.json",
+      "sha256": "3ab6a7f019a87a7f7ebe90b7872bb4ff77810b6bb4748f7d7e9c2369058edef1",
+      "bytes": 3150
+    },
+    {
+      "path": "libraries/legacy-snapshots/variants/hidden_realm.json",
+      "sha256": "9ac5d86ba006841a42787b6c4940f56863dbecf3e46bf035475c18a4adec997e",
+      "bytes": 3337
+    },
+    {
+      "path": "libraries/legacy-snapshots/variants/high_fantasy.json",
+      "sha256": "62321e4a2984a5397298629d3dc1ab7950c2e96e789a8b4ab74f09a7a9b39c50",
+      "bytes": 3328
+    },
+    {
+      "path": "libraries/legacy-snapshots/variants/hunters_academy.json",
+      "sha256": "80093f9cc5bdb090b000e78e6dafd784461d5b392aa2599c1387896e0d901536",
+      "bytes": 3076
+    },
+    {
+      "path": "libraries/legacy-snapshots/variants/iron_inquisitor.json",
+      "sha256": "0ce89f05db62cadb8b3d3d6da65d2391a0024f5b82f510276f7f0d8e07390d09",
+      "bytes": 3215
+    },
+    {
+      "path": "libraries/legacy-snapshots/variants/irregular.json",
+      "sha256": "ac0ce2a8bf802817cbe6d755714656d62bc38b0be5c1b1fdbfb345459a17abb8",
+      "bytes": 3204
+    },
+    {
+      "path": "libraries/legacy-snapshots/variants/jianghu_dispatch.json",
+      "sha256": "a2506b411a7594f2f26deacb7e1261027e482d6a39be35933cdf59a1a5699188",
+      "bytes": 3052
+    },
+    {
+      "path": "libraries/legacy-snapshots/variants/loop_breaker.json",
+      "sha256": "0974970bd79bd7504d66cf3df40d88389c5377eef3bcee79ac7b1bf3dddb4ee9",
+      "bytes": 3014
+    },
+    {
+      "path": "libraries/legacy-snapshots/variants/merchant_prince.json",
+      "sha256": "65e84a0cb377b77f8fbe8de92eb91a5dd7847addb6db9ed8970cbc39c226c616",
+      "bytes": 3341
+    },
+    {
+      "path": "libraries/legacy-snapshots/variants/merchant_reincarnation.json",
+      "sha256": "f3e5827b50ca4fa4cf73e0b779646ba9397b2ef3832a04ebefb12f6bd485a141",
+      "bytes": 2908
+    },
+    {
+      "path": "libraries/legacy-snapshots/variants/midnight_detective.json",
+      "sha256": "66fb697ec7a49e67482f3e408ed38285227233957a2403fcd02e2f48d8337b3f",
+      "bytes": 3099
+    },
+    {
+      "path": "libraries/legacy-snapshots/variants/modern_cultivation.json",
+      "sha256": "72df6b3dd25326121ba2bcf46c69df662a0ee8370755a51a8b7cab12f1cf5cc7",
+      "bytes": 3255
+    },
+    {
+      "path": "libraries/legacy-snapshots/variants/monk_scribe.json",
+      "sha256": "c63524ede30018f0a7ed6ab171de1be8fba30e36412bda921357f178f83d1486",
+      "bytes": 3339
+    },
+    {
+      "path": "libraries/legacy-snapshots/variants/mountain_hermit.json",
+      "sha256": "0c78eca1180384fc63da882f3bfef07b358a9e473574e39ee3a38f2997a43c93",
+      "bytes": 3101
+    },
+    {
+      "path": "libraries/legacy-snapshots/variants/navy_privateer.json",
+      "sha256": "7c222c69727a7447917a910aa120f4bfe2f8625a48084395170a6cf70685ec49",
+      "bytes": 3136
+    },
+    {
+      "path": "libraries/legacy-snapshots/variants/night_court.json",
+      "sha256": "8f39f701bf8af4ea9b7cf0db556546ee1d67b1c6a7ee23efd9afb62067c9b14b",
+      "bytes": 3268
+    },
+    {
+      "path": "libraries/legacy-snapshots/variants/nuclear_wasteland.json",
+      "sha256": "d1514d4c358b5a8a424e8261210ad45e54bb44ee8b528b5477417744b4ea3a43",
+      "bytes": 2880
+    },
+    {
+      "path": "libraries/legacy-snapshots/variants/oath_blade.json",
+      "sha256": "303124e368dd5d09928df3173bd846f1ff57f021501cca428b21a0c597baebfd",
+      "bytes": 3111
+    },
+    {
+      "path": "libraries/legacy-snapshots/variants/paradox_self.json",
+      "sha256": "33263b660064bc7310b5dd7b9e5e18bfd3ef0d509413cabf60db0a84c6055471",
+      "bytes": 3065
+    },
+    {
+      "path": "libraries/legacy-snapshots/variants/patron_favored.json",
+      "sha256": "ac2d6cb463ff679ac2e07225ef60cd0293b9a01b82054a50aa1a6f3b14c8de13",
+      "bytes": 3150
+    },
+    {
+      "path": "libraries/legacy-snapshots/variants/pirate_code.json",
+      "sha256": "12d896cfa6adf4c725665d47d9568ca63fb7ba9595ea20c7e529e922847bfb7c",
+      "bytes": 3020
+    },
+    {
+      "path": "libraries/legacy-snapshots/variants/plague_doctor.json",
+      "sha256": "ce1497a7dd66b05220df2e150cec9b3a6f71fb0c41d2ba5262e35f9d6fa2a11d",
+      "bytes": 3107
+    },
+    {
+      "path": "libraries/legacy-snapshots/variants/power_of_friendship.json",
+      "sha256": "a123122caac4a32aa524daa30c339a34073e21fe6fdd589482da57219dbca3cb",
+      "bytes": 3100
+    },
+    {
+      "path": "libraries/legacy-snapshots/variants/qi_deviation.json",
+      "sha256": "08c81be5c65a49c15cf61b3a7ae9298486a8b4ccf8f9105f7d6cee608baadb1b",
+      "bytes": 3361
+    },
+    {
+      "path": "libraries/legacy-snapshots/variants/relic_inquisitor.json",
+      "sha256": "44a4e391c19735ac2c68fbe92493bbd5906e375202b49972db3ba8b8bebb873a",
+      "bytes": 3177
+    },
+    {
+      "path": "libraries/legacy-snapshots/variants/resource_wars.json",
+      "sha256": "990a4c82f2c4c18f8a9f6da7100604b522b63a714b88515717fa604dde03c6a4",
+      "bytes": 2931
+    },
+    {
+      "path": "libraries/legacy-snapshots/variants/rim_smuggler.json",
+      "sha256": "ce20fcced92538ba9fb2edbc78a7e5ff72797ef927efb39ec2e624641f81fcb4",
+      "bytes": 3180
+    },
+    {
+      "path": "libraries/legacy-snapshots/variants/rising_star.json",
+      "sha256": "36463588c4f63f033b5afc7941b6ae0873cad8c346976d46a9484503e07c0438",
+      "bytes": 2997
+    },
+    {
+      "path": "libraries/legacy-snapshots/variants/royal_inquisitor.json",
+      "sha256": "a6b38b5c7ffed3a032e72bcee3ddfbb4a6e917de077acaf2ff45669697d9e662",
+      "bytes": 3231
+    },
+    {
+      "path": "libraries/legacy-snapshots/variants/sea_witch.json",
+      "sha256": "2fbda524d477c421af98da8c555bec04ca89f8ef8a6e3be6fe4427ebab4462cc",
+      "bytes": 3043
+    },
+    {
+      "path": "libraries/legacy-snapshots/variants/sect_war.json",
+      "sha256": "ae50fc69dfbe788b6596d9f0eb8e9f3898a6eee39665291161817ca3141eaa54",
+      "bytes": 3049
+    },
+    {
+      "path": "libraries/legacy-snapshots/variants/shadow_sovereign.json",
+      "sha256": "41bed5ba6c69c38a0be3571dbee2c1191cc659a7365ee2a9ec3f7802e1e64d32",
+      "bytes": 3149
+    },
+    {
+      "path": "libraries/legacy-snapshots/variants/slowlife.json",
+      "sha256": "e5803865493a67c1fcaabc24cb03833ad8b49c5c23464b9d22cb0b55a80b403a",
+      "bytes": 2554
+    },
+    {
+      "path": "libraries/legacy-snapshots/variants/sponsor_backed.json",
+      "sha256": "23a0023067910b065d607c4952033bf24cf984eddc6e98889078236923b1fe2c",
+      "bytes": 3218
+    },
+    {
+      "path": "libraries/legacy-snapshots/variants/station_commander.json",
+      "sha256": "a362549f04cb2cffc1d883e28d8e7f8eb478ff20af2a674b6c3d9f2446859781",
+      "bytes": 3096
+    },
+    {
+      "path": "libraries/legacy-snapshots/variants/street_mage.json",
+      "sha256": "9259776c750ae2f46fb59163a92893ffa0cd0d1e1320bda72e94905597b2d741",
+      "bytes": 2987
+    },
+    {
+      "path": "libraries/legacy-snapshots/variants/summoned.json",
+      "sha256": "a6390015d23df3d3f276989129eccb41672c9220ede2077f1b008e3d1c8a828a",
+      "bytes": 2556
+    },
+    {
+      "path": "libraries/legacy-snapshots/variants/sword_immortal.json",
+      "sha256": "a112055a6b22811461652040a89cae5b758aeae633ec82a9d2a806977c0c3665",
+      "bytes": 3051
+    },
+    {
+      "path": "libraries/legacy-snapshots/variants/team_synergy.json",
+      "sha256": "363d8a05c345704cdced4c8b69dc3bc720e653a851a089f4062fd00e50e09ebf",
+      "bytes": 3127
+    },
+    {
+      "path": "libraries/legacy-snapshots/variants/templar_knight.json",
+      "sha256": "612980ce98a285ac63bc883ba1872de82a3a540dee2439b325ee5773b14bb8a1",
+      "bytes": 3389
+    },
+    {
+      "path": "libraries/legacy-snapshots/variants/time_drift.json",
+      "sha256": "4aa91b12e5dd06f085e46610cb7d986e8bdfed9dd6e7bb7802ee636caf6cf64c",
+      "bytes": 3041
+    },
+    {
+      "path": "libraries/legacy-snapshots/variants/timeline_split.json",
+      "sha256": "06deb46aa03b59d1744edd004488d8172d91e10baee5bc506bdc8ef1af2f27f5",
+      "bytes": 3005
+    },
+    {
+      "path": "libraries/legacy-snapshots/variants/trench_conscript.json",
+      "sha256": "88722d8869552e81151cefcb3458994b7d74568f243756808ba8efea1fe2ba35",
+      "bytes": 3181
+    },
+    {
+      "path": "libraries/legacy-snapshots/variants/tribulation_breakthrough.json",
+      "sha256": "c4668d195f718b1b88b06c2a59211ce7a7a71e832e6f51dc50e40de2ef3de103",
+      "bytes": 3437
+    },
+    {
+      "path": "libraries/legacy-snapshots/variants/twin_blades.json",
+      "sha256": "d0aa3d8d844b1a4167259e9cf5c5bbaf95892be85b0fb469045a5c372705ba24",
+      "bytes": 3039
+    },
+    {
+      "path": "libraries/legacy-snapshots/variants/veil_exorcist.json",
+      "sha256": "040708bcc9ee0c71933d1f15006c71bec6b13970a83b5ad94c13c181caf29577",
+      "bytes": 3340
+    },
+    {
+      "path": "libraries/legacy-snapshots/variants/veil_horror.json",
+      "sha256": "98ed97d63f1b121f07191eea406f807d7462783f5eb12591235f9e532e21d969",
+      "bytes": 3330
+    },
+    {
+      "path": "libraries/legacy-snapshots/variants/veil_hunter.json",
+      "sha256": "9dc55252ff672d151989cea54c4254075b5ef285073fb4a37bf94f69b1c59f55",
+      "bytes": 3165
+    },
+    {
+      "path": "libraries/legacy-snapshots/variants/village_healer.json",
+      "sha256": "2e3f078e73b24658ed4c862b2145ae04a206707212dc886c97f9a5e514d683fb",
+      "bytes": 3359
+    },
+    {
+      "path": "libraries/legacy-snapshots/variants/villain_reincarnation.json",
+      "sha256": "1bc0b39edc7d56f7bf4cfe1db678c910ea418a6650a43c5e84e7ed3f03643594",
+      "bytes": 2950
+    },
+    {
+      "path": "libraries/legacy-snapshots/variants/vmmorpg.json",
+      "sha256": "5ddde330188b9d8c78ce303f8a4cc19c43171649134c003c8be0267589a288a2",
+      "bytes": 4482
+    },
+    {
+      "path": "libraries/legacy-snapshots/variants/wandering_minstrel.json",
+      "sha256": "7651f531814dd67714ba9edfcf76fd535f5c8f114bcac7d92d46381ad6b23938",
+      "bytes": 3346
+    },
+    {
+      "path": "libraries/legacy-snapshots/variants/whaling_voyage.json",
+      "sha256": "509dea225cfbb625f79b1af5a86210f42d6d87be93b6747b9c2d5493eef51a2b",
+      "bytes": 3039
+    },
+    {
+      "path": "libraries/legacy-snapshots/variants/zombie.json",
+      "sha256": "0c6c3f64f9d783afb24887825cb8899fc8f52df6292ae8817b5e957fcd87cc4b",
+      "bytes": 2818
+    },
+    {
+      "path": "libraries/legacy-snapshots/modifiers/academy.json",
+      "sha256": "96415668569126a9345477c8486f607a1815b0248a008969deb6b321fd2e6a2c",
+      "bytes": 1146
+    },
+    {
+      "path": "libraries/legacy-snapshots/modifiers/academy_network.json",
+      "sha256": "002d3f86e68961638c8fee9a2bb095e328d775c6b34c1e879d86348980ba0390",
+      "bytes": 951
+    },
+    {
+      "path": "libraries/legacy-snapshots/modifiers/advanced_ai.json",
+      "sha256": "452e56c1bdcb2db3f150524a0406d1c0e69681ecd5475c076adc036ecf96c08a",
+      "bytes": 971
+    },
+    {
+      "path": "libraries/legacy-snapshots/modifiers/ancient_bloodlines.json",
+      "sha256": "4dc393d12695b0a646f2a366079edc8615fa73d95cfe59427982d43556316629",
+      "bytes": 946
+    },
+    {
+      "path": "libraries/legacy-snapshots/modifiers/ancient_races.json",
+      "sha256": "f8181908eb22a7b000bc2e0b2657a1766e827da9e5004c325cb677dcfe2c884d",
+      "bytes": 968
+    },
+    {
+      "path": "libraries/legacy-snapshots/modifiers/anti_magic_zones.json",
+      "sha256": "df5b99ce393d522d3258f56f72dda0b51903eb4507bb44f17b72f0444c76948f",
+      "bytes": 1035
+    },
+    {
+      "path": "libraries/legacy-snapshots/modifiers/apocalypse_cycle.json",
+      "sha256": "d7d14436b60d87bea67135c94d96a21640a7a34c3c492832bf36eca4b5c118b8",
+      "bytes": 1034
+    },
+    {
+      "path": "libraries/legacy-snapshots/modifiers/archipelago_network.json",
+      "sha256": "d0f98721cd39d60a76425b892dc76fee2a9c9b5fd598882f7eb2db003ebe194f",
+      "bytes": 994
+    },
+    {
+      "path": "libraries/legacy-snapshots/modifiers/artificial_life.json",
+      "sha256": "ed46941fad023f98dca7d8fa4ffd3eff1250d45148b572b6926697e7b905f09e",
+      "bytes": 1036
+    },
+    {
+      "path": "libraries/legacy-snapshots/modifiers/avatar_identity.json",
+      "sha256": "3f6d4cc88ae974b081e02e9942a0e3e348d23e2f074c93e789dbb7b6e620d2bb",
+      "bytes": 1031
+    },
+    {
+      "path": "libraries/legacy-snapshots/modifiers/beast_ecology.json",
+      "sha256": "5c75b9d20f1bdd07831e59112379503e9d130df907cdf2035a89b8566ebb4b51",
+      "bytes": 1064
+    },
+    {
+      "path": "libraries/legacy-snapshots/modifiers/biotechnology.json",
+      "sha256": "d5abf6a71ef3c62b5ce17857a6a895b70cb9e2c4e9cd8703ed1ddab8cf3b7aac",
+      "bytes": 995
+    },
+    {
+      "path": "libraries/legacy-snapshots/modifiers/caste_hierarchy.json",
+      "sha256": "6fd005dd2cfc93c0292d3dc65e4d0fcc3094dfcbe6b320bacc3fbb073e17a621",
+      "bytes": 939
+    },
+    {
+      "path": "libraries/legacy-snapshots/modifiers/city_state_network.json",
+      "sha256": "7aa3815141dcd974e081661b897e8c2fd5a48b11a3e1599d325a4903b692a85d",
+      "bytes": 946
+    },
+    {
+      "path": "libraries/legacy-snapshots/modifiers/civilization_collapse.json",
+      "sha256": "23b11e3fa87b6ab4c6d4531161660c3c2bcae664f9728aee01225e250dcec401",
+      "bytes": 1060
+    },
+    {
+      "path": "libraries/legacy-snapshots/modifiers/clan_society.json",
+      "sha256": "10287e42712f6c37234a0fe0c64443dc0378017ebdaedee3faff9f54053b4e31",
+      "bytes": 942
+    },
+    {
+      "path": "libraries/legacy-snapshots/modifiers/constant_warfare.json",
+      "sha256": "ced4a9a308063d54c046c782a6b4432f5144078dbe3f359aa1370bbefe132afc",
+      "bytes": 939
+    },
+    {
+      "path": "libraries/legacy-snapshots/modifiers/corporate_power.json",
+      "sha256": "456283258edad47bd9ebbb50f3170aa8ac83b22f9ce47874b852a476c653af4e",
+      "bytes": 1027
+    },
+    {
+      "path": "libraries/legacy-snapshots/modifiers/corrupted_regions.json",
+      "sha256": "26414adb7dd0597c70316cc8267c67b5e07f0c1e1e93df9d5c20ee900fa40aac",
+      "bytes": 957
+    },
+    {
+      "path": "libraries/legacy-snapshots/modifiers/cybernetics.json",
+      "sha256": "de38dddc5fedcad00e14454315e3e4d47ed84c665c19c084dcac4b6e32396e1d",
+      "bytes": 970
+    },
+    {
+      "path": "libraries/legacy-snapshots/modifiers/cyberpunk_megacorps.json",
+      "sha256": "484f20d00d4507bed3eefe8e681e31204250623bb4dc72cdf9231d8dd35df75b",
+      "bytes": 1029
+    },
+    {
+      "path": "libraries/legacy-snapshots/modifiers/dao_insight.json",
+      "sha256": "4866d898da1fe054f11e1c54de960bfd33018f7a9b0a7aeb991e42cf1caed600",
+      "bytes": 1019
+    },
+    {
+      "path": "libraries/legacy-snapshots/modifiers/demon_domains.json",
+      "sha256": "4715e15cbc81efa81de95d9c8ea03085350d1b5f00f55c05f5796f685ee0b200",
+      "bytes": 1018
+    },
+    {
+      "path": "libraries/legacy-snapshots/modifiers/dieselpunk_industry.json",
+      "sha256": "104d0f1667ee27147f1478bfc2338a4026eb4ce85e6767b14728b1ed2cde08ec",
+      "bytes": 1046
+    },
+    {
+      "path": "libraries/legacy-snapshots/modifiers/dimensional_invasion.json",
+      "sha256": "702f0f6e5b64beeab634ac910c0b844e3db0b45e00863a7f662b4886541fae33",
+      "bytes": 959
+    },
+    {
+      "path": "libraries/legacy-snapshots/modifiers/divine_beings.json",
+      "sha256": "228df7aa12053c44507454e9df8739911ed9b31e1c6e23f6861c74ed1615c0e9",
+      "bytes": 1010
+    },
+    {
+      "path": "libraries/legacy-snapshots/modifiers/divine_intervention.json",
+      "sha256": "c9e137eb5d867b016d31cb1155567f329e97fe8e35b1ba0997f699daf02673b4",
+      "bytes": 937
+    },
+    {
+      "path": "libraries/legacy-snapshots/modifiers/dragon_dominance.json",
+      "sha256": "4f7881480741cc5f03d10bb01f8c689ba64d4687851f20bb0fece929a46aac3d",
+      "bytes": 990
+    },
+    {
+      "path": "libraries/legacy-snapshots/modifiers/dungeon_network.json",
+      "sha256": "63a82e57d6a518c0e53700ad2209c1a2c267797d666f26c9927814548ad2b37d",
+      "bytes": 1050
+    },
+    {
+      "path": "libraries/legacy-snapshots/modifiers/elemental_convergence.json",
+      "sha256": "4a106b5ae9720569b432ad3ab53b5fd1d4cadb84e307cb6792b38fc3bf401a15",
+      "bytes": 956
+    },
+    {
+      "path": "libraries/legacy-snapshots/modifiers/elemental_world.json",
+      "sha256": "5dabafead087fec592ff3f76f083bebd181627cf0935e980837f21a49085c1c4",
+      "bytes": 938
+    },
+    {
+      "path": "libraries/legacy-snapshots/modifiers/empire_dominance.json",
+      "sha256": "5349261d701231d66b1712a41acb96fa274d2ae03950bef66f94185fd1b087c8",
+      "bytes": 934
+    },
+    {
+      "path": "libraries/legacy-snapshots/modifiers/evolving_species.json",
+      "sha256": "447e47aa619c6650fad0452fe34750df74898421c94b45cd4f70df353fa9f29a",
+      "bytes": 963
+    },
+    {
+      "path": "libraries/legacy-snapshots/modifiers/expanding_wilderness.json",
+      "sha256": "7caa06a0cbe1a1462b8511272d1a8519506f6d1cd01b2ffde4253296038cca84",
+      "bytes": 1045
+    },
+    {
+      "path": "libraries/legacy-snapshots/modifiers/extreme_climates.json",
+      "sha256": "1382db1c84e19a15083e9e7e1e610f2eeff2d3df5cbec4ca9fc78411b9ba009a",
+      "bytes": 937
+    },
+    {
+      "path": "libraries/legacy-snapshots/modifiers/faction_cold_war.json",
+      "sha256": "87de60c68319732e6538277e9c06c94064ab2f17bde33a8aa5a0f6c5ee47ba09",
+      "bytes": 934
+    },
+    {
+      "path": "libraries/legacy-snapshots/modifiers/fate_destiny.json",
+      "sha256": "949ab0e6100d095763eba925241c7aba8788def2f640f10fab93a2eddf232ba9",
+      "bytes": 926
+    },
+    {
+      "path": "libraries/legacy-snapshots/modifiers/feudal_society.json",
+      "sha256": "e1377caca0a6186f5292894495bed9c843ec01aea9124e0323bc0bd93245a4b6",
+      "bytes": 1026
+    },
+    {
+      "path": "libraries/legacy-snapshots/modifiers/floating_continents.json",
+      "sha256": "085b96eee08a6530de90eff080a5cda165efc1da81023abdc7d8650cc166b179",
+      "bytes": 999
+    },
+    {
+      "path": "libraries/legacy-snapshots/modifiers/fragmented_authority.json",
+      "sha256": "03ac5d7eb91b70807193b980e1f20d3c87035e06f470ca2b20538e365bc6ce01",
+      "bytes": 973
+    },
+    {
+      "path": "libraries/legacy-snapshots/modifiers/frontier_settlements.json",
+      "sha256": "0e380a9ba482696962d2358395c33dd122535ba6acb7763ebcb34554cda48946",
+      "bytes": 936
+    },
+    {
+      "path": "libraries/legacy-snapshots/modifiers/genetic_engineering.json",
+      "sha256": "b3319a9795ebb7389856762a4414132bfb2c1563c6b2dac9f0eadcda86aab312",
+      "bytes": 1034
+    },
+    {
+      "path": "libraries/legacy-snapshots/modifiers/global_ranking.json",
+      "sha256": "e49a4a0a30f51a52af86db4c3a17279cfaa7de7475dbe0c69bec757e55679cd9",
+      "bytes": 1033
+    },
+    {
+      "path": "libraries/legacy-snapshots/modifiers/guild_charters.json",
+      "sha256": "aa8e44723580c6e51122184c75c49b2f6db5c68c4f9c5edfb526a9338487bf7d",
+      "bytes": 950
+    },
+    {
+      "path": "libraries/legacy-snapshots/modifiers/guild_society.json",
+      "sha256": "b7dd0167a3e609d2680d4db865b59f8ceddc2046c2ae48f462e7db7fff4ac8ae",
+      "bytes": 906
+    },
+    {
+      "path": "libraries/legacy-snapshots/modifiers/hazardous_atmosphere.json",
+      "sha256": "c107efe0d671bebc33d88d3ff4e193ddeead47e6257fc6d9d5216d1fcbe42627",
+      "bytes": 1032
+    },
+    {
+      "path": "libraries/legacy-snapshots/modifiers/heavenly_tribulations.json",
+      "sha256": "c91edbc985837d0eb65c37f57ae4b6da85ddfefba302c8c3bfe6d13f5aab46b0",
+      "bytes": 1026
+    },
+    {
+      "path": "libraries/legacy-snapshots/modifiers/hidden_academy.json",
+      "sha256": "1a0f38043ece16c29fbbd8a760ed02f0c78858db8989c679ccbfc99601a8c1c2",
+      "bytes": 994
+    },
+    {
+      "path": "libraries/legacy-snapshots/modifiers/hidden_supernatural.json",
+      "sha256": "7ab0af7305a8e0ccd067c9f0e220380dfcd26aa2ee9ac9a5c9a1c607903a0977",
+      "bytes": 971
+    },
+    {
+      "path": "libraries/legacy-snapshots/modifiers/hidden_underground_societies.json",
+      "sha256": "d04abdeedce67002df1b9eb653bcf1d68032f8e9e1458c5349d58768373bf62c",
+      "bytes": 984
+    },
+    {
+      "path": "libraries/legacy-snapshots/modifiers/high_magic.json",
+      "sha256": "af8d3e57f2be4342d7a833db75818658b3edbee815dadd7a6e6f7017e9b808b3",
+      "bytes": 1027
+    },
+    {
+      "path": "libraries/legacy-snapshots/modifiers/immortal_pressure.json",
+      "sha256": "ddfb20447f22e536c6235ac7b5b15fb8fb1b9c1abd64d82044d4fbb2d8b3d714",
+      "bytes": 1022
+    },
+    {
+      "path": "libraries/legacy-snapshots/modifiers/international_council.json",
+      "sha256": "2777c96dff7b13714f78284c692a4040d824079dfd7e486e784386e1bca2eab0",
+      "bytes": 974
+    },
+    {
+      "path": "libraries/legacy-snapshots/modifiers/karmic_balance.json",
+      "sha256": "86f5dc6677348bbf7e5394459828ccd499eab39456671622aa2417f3397775ce",
+      "bytes": 1036
+    },
+    {
+      "path": "libraries/legacy-snapshots/modifiers/leyline_network.json",
+      "sha256": "565af3c54b259bc4d29b2d1c6aad8e37246d30b85db6dd3ea5ed32e516fd1bce",
+      "bytes": 927
+    },
+    {
+      "path": "libraries/legacy-snapshots/modifiers/living_world.json",
+      "sha256": "e39e70ba89b26522e147df81a65d86a224e5b29dd59997874aea2deca270bd64",
+      "bytes": 1023
+    },
+    {
+      "path": "libraries/legacy-snapshots/modifiers/lost_technology.json",
+      "sha256": "c3ff1ed9f3bcfcff4ed326ccec2bfa770839b7e296785f13b96c6e75ed8abb54",
+      "bytes": 956
+    },
+    {
+      "path": "libraries/legacy-snapshots/modifiers/low_magic.json",
+      "sha256": "e7e44943f72176f5aca2c0e7405a2186ec1099af624809c1a8042382bebeff42",
+      "bytes": 967
+    },
+    {
+      "path": "libraries/legacy-snapshots/modifiers/magic_absent.json",
+      "sha256": "1504141df6e2453e1affb2877dbad49a3308c3b1142d3d28dd994f6e78cb7e52",
+      "bytes": 1043
+    },
+    {
+      "path": "libraries/legacy-snapshots/modifiers/magitech.json",
+      "sha256": "ca615342f13173de7da4c5b0ac5d13f35984b88e459840fb67719f5dc2a1ed2b",
+      "bytes": 1010
+    },
+    {
+      "path": "libraries/legacy-snapshots/modifiers/mana_wells.json",
+      "sha256": "d5d92fb04f2e9eafcd321aecc3afb55b3996e5547e89658c6afac79eea7be6d5",
+      "bytes": 999
+    },
+    {
+      "path": "libraries/legacy-snapshots/modifiers/martial_clans.json",
+      "sha256": "15981a15c16e41d070bc404f954fac90d30bbdfbe6cdefb47af884b3329ce905",
+      "bytes": 1014
+    },
+    {
+      "path": "libraries/legacy-snapshots/modifiers/mercenary_economy.json",
+      "sha256": "0b34ea149201708fe16f59b93e593ad3a260256c2bc4a21da818629ee6189e72",
+      "bytes": 957
+    },
+    {
+      "path": "libraries/legacy-snapshots/modifiers/merchant_hegemony.json",
+      "sha256": "5cb1a8b078053f9b2ce60980ddd6071efd6e288141f85a8628bbf0031e12ab91",
+      "bytes": 954
+    },
+    {
+      "path": "libraries/legacy-snapshots/modifiers/meritocracy.json",
+      "sha256": "8c53891a2092682ee651e97b6f8177269ec1fdacf2ed1e710e193384814c1ee5",
+      "bytes": 959
+    },
+    {
+      "path": "libraries/legacy-snapshots/modifiers/modern_cultivation.json",
+      "sha256": "c79036a313904f62d09f9b73411b9e17cd23b48412b61617516f80253d45b676",
+      "bytes": 1048
+    },
+    {
+      "path": "libraries/legacy-snapshots/modifiers/monster_ecology.json",
+      "sha256": "d9d3c68636096eafa75006ade10f93905f11d2550ee6dd3e41e155825f608176",
+      "bytes": 1072
+    },
+    {
+      "path": "libraries/legacy-snapshots/modifiers/monster_waves.json",
+      "sha256": "f73001a95b5fa80e86e8e1794b183138f236c4669b9502f5e350e1721bd59568",
+      "bytes": 1050
+    },
+    {
+      "path": "libraries/legacy-snapshots/modifiers/multiple_dimensions.json",
+      "sha256": "0338cf737a94756cf3114fe115ebbb612feb74c2c5ebacf65ee93a7748962628",
+      "bytes": 943
+    },
+    {
+      "path": "libraries/legacy-snapshots/modifiers/multiple_intelligent_species.json",
+      "sha256": "f29a7a2ce55b6ef5499fdecb0078072d37458497dd7bb8b9f03acba78c42b9b3",
+      "bytes": 999
+    },
+    {
+      "path": "libraries/legacy-snapshots/modifiers/nanotechnology.json",
+      "sha256": "eeead9222293854a0ae17c2735739271ce32c17859f69261f9cde3d8340e8233",
+      "bytes": 999
+    },
+    {
+      "path": "libraries/legacy-snapshots/modifiers/noble_houses.json",
+      "sha256": "a3d4b60da19616835faf408981dd8c83e53dd48f22b8576eb12e570342a15811",
+      "bytes": 1030
+    },
+    {
+      "path": "libraries/legacy-snapshots/modifiers/nomadic_civilizations.json",
+      "sha256": "7e0ecaa6a17827abb487a8db5318f984229ca7fefb3b7832e7241dfcc0234ee0",
+      "bytes": 962
+    },
+    {
+      "path": "libraries/legacy-snapshots/modifiers/oceanic_world.json",
+      "sha256": "178c1a11464d04bb0f37a86c37364dad18ccec2ec74669d13a51522f54d3781c",
+      "bytes": 998
+    },
+    {
+      "path": "libraries/legacy-snapshots/modifiers/pocket_dimensions.json",
+      "sha256": "34a192fcc807ab417fdf0e766b3648664c63c5e4a076dfd32469f39bbdc6d3f6",
+      "bytes": 962
+    },
+    {
+      "path": "libraries/legacy-snapshots/modifiers/post_collapse.json",
+      "sha256": "d99cc0f6e86c19ea3bc6f98185f5c5fff2ba3bb003528651936510214814cb4b",
+      "bytes": 1031
+    },
+    {
+      "path": "libraries/legacy-snapshots/modifiers/realm_hierarchy.json",
+      "sha256": "9ed7841f491bec802c108f99f8f1f46d49e1413f8f859d4c34c4f3e2a96a01c4",
+      "bytes": 1069
+    },
+    {
+      "path": "libraries/legacy-snapshots/modifiers/religious_institutions.json",
+      "sha256": "6664b0b1a25eacc0a5b8fcd7243db919bb8233914dec4aaf5eaee8a947dfaa3a",
+      "bytes": 990
+    },
+    {
+      "path": "libraries/legacy-snapshots/modifiers/resource_monopoly.json",
+      "sha256": "323a88de619fc4115ef5f8bd68870b4e56b904db46d2e1aa425a0a111dcedad9",
+      "bytes": 948
+    },
+    {
+      "path": "libraries/legacy-snapshots/modifiers/resource_wars.json",
+      "sha256": "a347f5e8972dbbc788c397c5de64bf9167aa1a822a9eab7b7f4b75bf6e90e636",
+      "bytes": 898
+    },
+    {
+      "path": "libraries/legacy-snapshots/modifiers/robotic_workforce.json",
+      "sha256": "bddc65f9e4cd6917544451cd02a5533b68972f31c4954635731affc0210a8609",
+      "bytes": 992
+    },
+    {
+      "path": "libraries/legacy-snapshots/modifiers/sealed_ancient_threat.json",
+      "sha256": "1db2eae1abed4800c4c0b2c11c13cd5526f0c2b5f2ff089181c2685ec046dfeb",
+      "bytes": 948
+    },
+    {
+      "path": "libraries/legacy-snapshots/modifiers/sect_society.json",
+      "sha256": "6fd0e626c7483f75cc31895fbe1af7b80e000c581313eb2ca261ae05c926be04",
+      "bytes": 1003
+    },
+    {
+      "path": "libraries/legacy-snapshots/modifiers/shattered_geography.json",
+      "sha256": "76cfefd949d3c63d10bed899ecd9b86dea79b9cc52e8bde4f79a38e6d737c0cf",
+      "bytes": 1029
+    },
+    {
+      "path": "libraries/legacy-snapshots/modifiers/soul_cycle.json",
+      "sha256": "47ea7f0ecde724f64c07cf700521b22ec464459956e83d1e8e4c1b650f930e14",
+      "bytes": 920
+    },
+    {
+      "path": "libraries/legacy-snapshots/modifiers/spacefaring.json",
+      "sha256": "2bc81496cb4d9bcf2cf2afb2c9519e993cdda3558cfdeab304e5446b9ead261e",
+      "bytes": 927
+    },
+    {
+      "path": "libraries/legacy-snapshots/modifiers/spirit_entities.json",
+      "sha256": "9851868c4a9d1c39237e4568d1e35577563b3e6d040ea9b22541335b8b526091",
+      "bytes": 1040
+    },
+    {
+      "path": "libraries/legacy-snapshots/modifiers/spiritual_energy_rich.json",
+      "sha256": "6adcfb4bb97d6c6bd5d9dd207300c959dac9cf9b366cf3267508185909fbcedd",
+      "bytes": 1056
+    },
+    {
+      "path": "libraries/legacy-snapshots/modifiers/spiritual_energy_scarce.json",
+      "sha256": "d399863ed566974ed542a6221fe89e53ad472ac96884a7316608b960c8fec668",
+      "bytes": 1074
+    },
+    {
+      "path": "libraries/legacy-snapshots/modifiers/steampunk_industry.json",
+      "sha256": "65e7f467967e5e4fc82bb75dd905b161c8547be5f0a391d4ef30b5b9c6a42cca",
+      "bytes": 1023
+    },
+    {
+      "path": "libraries/legacy-snapshots/modifiers/survival_pressure.json",
+      "sha256": "0e897ba29be30e9031520c4daab24a1906fa29f12bd73c7e6bf21695948baec6",
+      "bytes": 952
+    },
+    {
+      "path": "libraries/legacy-snapshots/modifiers/system_interface.json",
+      "sha256": "384609e8ea496290a6d654a65017ef6811b3fd1192fe139c3daec0c500e1d068",
+      "bytes": 1045
+    },
+    {
+      "path": "libraries/legacy-snapshots/modifiers/temporal_anomalies.json",
+      "sha256": "0219780921e2fa83187d626de6add56c1f95dec5db01cba5a4d92dcde2409f6e",
+      "bytes": 946
+    },
+    {
+      "path": "libraries/legacy-snapshots/modifiers/theocracy.json",
+      "sha256": "eeaab3a79eb55f407d73c25e8576a0ef5178a9df98918da0ad3b5ab139217740",
+      "bytes": 938
+    },
+    {
+      "path": "libraries/legacy-snapshots/modifiers/time_dilation_zones.json",
+      "sha256": "946e6c12c437afae0d144fbbecdbd63bf5b2f83f3acbc87805b917266928932d",
+      "bytes": 923
+    },
+    {
+      "path": "libraries/legacy-snapshots/modifiers/tower_trial_network.json",
+      "sha256": "56c84737e0664ef8b59d74064d19cead3c1387a495b1e172f64e3cf33a9d6158",
+      "bytes": 1051
+    },
+    {
+      "path": "libraries/legacy-snapshots/modifiers/undead_societies.json",
+      "sha256": "0aedb89fbd1ab57233525004054bed5087995c0e164cf6059596896ee4d72bec",
+      "bytes": 989
+    },
+    {
+      "path": "libraries/legacy-snapshots/modifiers/underground_world.json",
+      "sha256": "bcfb6091c2c5e36ea5b7422d80cc39e89b841bcc4d59f27865ec9e241fb0b82e",
+      "bytes": 954
+    },
+    {
+      "path": "libraries/legacy-snapshots/modifiers/unstable_borders.json",
+      "sha256": "bb3230e681e56f807de56ada7ff52b588d028ba5e4dcc38dd4c5e3edbea8b048",
+      "bytes": 954
+    },
+    {
+      "path": "libraries/legacy-snapshots/modifiers/virtual_world.json",
+      "sha256": "878ebaf8da86550e221fd9b9bcd6fb712108897fc084e2c673be1a84f2cfc406",
+      "bytes": 1005
+    },
+    {
+      "path": "libraries/legacy-snapshots/modifiers/world_corruption.json",
+      "sha256": "9bb8bc8de9c9c81c9c250545a3f583073e08e7c552f2dccba0dc6553e56b9bc6",
+      "bytes": 962
+    },
+    {
+      "path": "libraries/legacy-snapshots/modifiers/world_quests.json",
+      "sha256": "be35baf1816435bb7d074c4f7461ead53b2818fd75e306dabb7f331f4e96b685",
+      "bytes": 1017
+    },
+    {
+      "path": "libraries/legacy-snapshots/story-premises/academy_life.json",
+      "sha256": "2f0ab033542d0abefe470383b8feae36842292314eb134ea37a7b783246bf5dd",
+      "bytes": 996
+    },
+    {
+      "path": "libraries/legacy-snapshots/story-premises/alternate_timeline.json",
+      "sha256": "7a3be7f196b076d705fef0a7221eb87db6200f2f8478d43e422ea6b9a3fe5375",
+      "bytes": 790
+    },
+    {
+      "path": "libraries/legacy-snapshots/story-premises/ancient_mystery.json",
+      "sha256": "0dc8a415cbd435483bce192a28f9d6215b67ae75d007c0000d043f54a84deb93",
+      "bytes": 780
+    },
+    {
+      "path": "libraries/legacy-snapshots/story-premises/apocalypse_survival.json",
+      "sha256": "b3c857cb68bd6fedaf7db222502c2022d913b3651a9e14d9903512b568b1f38f",
+      "bytes": 783
+    },
+    {
+      "path": "libraries/legacy-snapshots/story-premises/body_possession.json",
+      "sha256": "60d969d3f2cf721ca358bff0deece85cbeb05c3737ce21296e50ff292a000ac1",
+      "bytes": 806
+    },
+    {
+      "path": "libraries/legacy-snapshots/story-premises/body_swap.json",
+      "sha256": "a8709e16b022e712b2b39cb11f4620783b6cae0cf4acd9d0843ef8a8ca4f0abb",
+      "bytes": 741
+    },
+    {
+      "path": "libraries/legacy-snapshots/story-premises/civilization_restoration.json",
+      "sha256": "ccdd73304d7046d55c87aa6b44260dc302071b08400c27b20f29ac4bfc4ab6bf",
+      "bytes": 820
+    },
+    {
+      "path": "libraries/legacy-snapshots/story-premises/companionship.json",
+      "sha256": "1721193c2e753a09e719e97cd22ee27b999c4c8c3076f6ceb895e2c5ef50e9fd",
+      "bytes": 765
+    },
+    {
+      "path": "libraries/legacy-snapshots/story-premises/cosmic_discovery.json",
+      "sha256": "3398202d3935a61496c54530ce8306ceeafb3a329e7cd6d36ec7c31c00b58207",
+      "bytes": 794
+    },
+    {
+      "path": "libraries/legacy-snapshots/story-premises/diplomacy.json",
+      "sha256": "d39ded37831112d0f9160b7c1ff113ade627162041d6796d49212b22dccc9b67",
+      "bytes": 749
+    },
+    {
+      "path": "libraries/legacy-snapshots/story-premises/disaster_response.json",
+      "sha256": "2aef88a9a3dfa873e8b09165f1d287c5d645a054f5f9a8c9ecd2b086954d4a18",
+      "bytes": 799
+    },
+    {
+      "path": "libraries/legacy-snapshots/story-premises/dungeon_survival.json",
+      "sha256": "faeb51329ceb85a459ffe2542c247570e8224f4fd67e42e9481061a827c02bf7",
+      "bytes": 787
+    },
+    {
+      "path": "libraries/legacy-snapshots/story-premises/escape_pursuit.json",
+      "sha256": "869c3e898e42ca73c226cbe826b904c82197ff798cad8bc2b47dd6cf67047ab1",
+      "bytes": 788
+    },
+    {
+      "path": "libraries/legacy-snapshots/story-premises/exploration.json",
+      "sha256": "a1c5a1eef555898f66472e3b2ab4ce60da10d465486e942971068b203a2faeae",
+      "bytes": 762
+    },
+    {
+      "path": "libraries/legacy-snapshots/story-premises/faction_conflict.json",
+      "sha256": "d665d18338edd9a7fc0731d53972356f8b065940919d76b5fa2dccdba7c45777",
+      "bytes": 784
+    },
+    {
+      "path": "libraries/legacy-snapshots/story-premises/family_restoration.json",
+      "sha256": "b0ac0fe687d705631bba86f42cf3de05a04937f3e218a268fdff5b2f6894f51c",
+      "bytes": 791
+    },
+    {
+      "path": "libraries/legacy-snapshots/story-premises/forbidden_knowledge.json",
+      "sha256": "f271b21a8ea99ded639e2313b8b57cf2c166a9c720a0b21f6cd882b2c56a91b7",
+      "bytes": 799
+    },
+    {
+      "path": "libraries/legacy-snapshots/story-premises/found_family.json",
+      "sha256": "bd37832bbc13202b03058fd2ac58620e0df97347363ee34854d80004aa753027",
+      "bytes": 769
+    },
+    {
+      "path": "libraries/legacy-snapshots/story-premises/freedom_independence.json",
+      "sha256": "1cba63fd8b6220d5cd2c76f29bf72f762c18fe7883988685cbfa24e5bfeeea7c",
+      "bytes": 797
+    },
+    {
+      "path": "libraries/legacy-snapshots/story-premises/future_knowledge.json",
+      "sha256": "1e04a3b8bac33c76f2c11b292c9a1c42e9c22b4dc6bfe8b6095574f1dd69993c",
+      "bytes": 779
+    },
+    {
+      "path": "libraries/legacy-snapshots/story-premises/identity_replacement.json",
+      "sha256": "35c948bf89d744864e91d792ece2b86fc3512d694433fe2e66f48ba24b24d816",
+      "bytes": 819
+    },
+    {
+      "path": "libraries/legacy-snapshots/story-premises/invasion.json",
+      "sha256": "6970feeb207cee25bd44c59415060f4411925142e8575b0b4580b7bf54cc6e00",
+      "bytes": 732
+    },
+    {
+      "path": "libraries/legacy-snapshots/story-premises/isekai_summoning.json",
+      "sha256": "ab4f2463787a9eb0628627b6e808455c320e125a8bafafbce4ea5cc46de9d92e",
+      "bytes": 926
+    },
+    {
+      "path": "libraries/legacy-snapshots/story-premises/kingdom_building.json",
+      "sha256": "0f5235b0e95f8d2b09c16f6fb3d95727c1a03e8c1133b4cf8ea4f7e65e696549",
+      "bytes": 782
+    },
+    {
+      "path": "libraries/legacy-snapshots/story-premises/legacy_building.json",
+      "sha256": "b82d7e3fb6bf2445a0292c2c2ce99d4d2295e6d0bdd10f9f9a1801bad55a4fb2",
+      "bytes": 781
+    },
+    {
+      "path": "libraries/legacy-snapshots/story-premises/lost_civilization.json",
+      "sha256": "2cb14ee5a65e9a24660270d5e8926b2c81c361aeb87a4abd01d173a9d64353ff",
+      "bytes": 798
+    },
+    {
+      "path": "libraries/legacy-snapshots/story-premises/mentorship.json",
+      "sha256": "0f447516ab244dc65c7598de9fff7be3c9afb3fbe4a1b56a28d1c4e7364a138f",
+      "bytes": 755
+    },
+    {
+      "path": "libraries/legacy-snapshots/story-premises/mystery.json",
+      "sha256": "f839fb0500e153d2b3fc041c658b221168d7c76391f82f62f704439e54eaa4ae",
+      "bytes": 780
+    },
+    {
+      "path": "libraries/legacy-snapshots/story-premises/nonhuman_rebirth.json",
+      "sha256": "33f7dc5a7ecd29566e15b71a3fb1e88e0c495f44e05b722a8f036915f9b6c242",
+      "bytes": 783
+    },
+    {
+      "path": "libraries/legacy-snapshots/story-premises/otherworld_transport.json",
+      "sha256": "8a0d8c906e253e4418f57eba73087d3082bbbe9bc70db3a798389a427f2891fd",
+      "bytes": 820
+    },
+    {
+      "path": "libraries/legacy-snapshots/story-premises/personal_discovery.json",
+      "sha256": "c58e6e9c3c51c116d242d507c68e485bfce8cb9d71c05527852d62ea2b0de58b",
+      "bytes": 792
+    },
+    {
+      "path": "libraries/legacy-snapshots/story-premises/political_intrigue.json",
+      "sha256": "7f91b65717a96fe5f1693f89661c6b358edb472c94f978c0ee89d203f629e2de",
+      "bytes": 778
+    },
+    {
+      "path": "libraries/legacy-snapshots/story-premises/quest_for_immortality.json",
+      "sha256": "a214ffaa3fe21ea24596acec1f009583d77bb8b0dc281aaf3ee6d7bbb7941fe3",
+      "bytes": 805
+    },
+    {
+      "path": "libraries/legacy-snapshots/story-premises/rebellion.json",
+      "sha256": "c495e59df1cb6c7a51d5d78f5aab9caa58fc6961ea91e21e319d4f9a409db8dc",
+      "bytes": 760
+    },
+    {
+      "path": "libraries/legacy-snapshots/story-premises/redemption.json",
+      "sha256": "aeebc43409cee2efb505994b19ceafa2a6720665c1af6f1f55e1c4d831f12eae",
+      "bytes": 756
+    },
+    {
+      "path": "libraries/legacy-snapshots/story-premises/regression.json",
+      "sha256": "b1e7c080ae1c237a5cfb7bbbe9cc0964f1698cd7097b62774e36ad4bc7f23e8f",
+      "bytes": 772
+    },
+    {
+      "path": "libraries/legacy-snapshots/story-premises/reincarnation.json",
+      "sha256": "089e4247923b6952d394f178a064157d52a83041bc3d056e8cda9cbeaa6dff11",
+      "bytes": 794
+    },
+    {
+      "path": "libraries/legacy-snapshots/story-premises/resistance.json",
+      "sha256": "b006d21b7121c04051d76db7ef19a2d143fedf0efa28fc2112f4f7a77c02c96f",
+      "bytes": 764
+    },
+    {
+      "path": "libraries/legacy-snapshots/story-premises/resource_scarcity.json",
+      "sha256": "35b2d4b827cfe9405c095b47651a2126aab9ec61048048e58ad4005f59251ee6",
+      "bytes": 779
+    },
+    {
+      "path": "libraries/legacy-snapshots/story-premises/revenge.json",
+      "sha256": "5335c1451807f81746d2c8def6457351a92d8760c0b64ebe61430babb62c187e",
+      "bytes": 749
+    },
+    {
+      "path": "libraries/legacy-snapshots/story-premises/revolution.json",
+      "sha256": "dbf28f17569af1b39f5a0a2a14b7a75793fc95a7246e5fa0d7364ea13faca09d",
+      "bytes": 771
+    },
+    {
+      "path": "libraries/legacy-snapshots/story-premises/rise_to_power.json",
+      "sha256": "3b08dc3b3a62f2858c61fed25e5233ff6910a3aa80e636407f548f86d4d648b5",
+      "bytes": 757
+    },
+    {
+      "path": "libraries/legacy-snapshots/story-premises/rivalry.json",
+      "sha256": "5826bb3012e8f5d5525d431c89589b4ef7f79daa0125d7433879d2737e9cf5e2",
+      "bytes": 753
+    },
+    {
+      "path": "libraries/legacy-snapshots/story-premises/romance.json",
+      "sha256": "645fe6b0d1f0e52e9d112aa11491c962c80780042cc42ffb1bb37eb28d4ded3f",
+      "bytes": 740
+    },
+    {
+      "path": "libraries/legacy-snapshots/story-premises/settlement.json",
+      "sha256": "c65db878cdd4c364a049c63686be0b7db2fc155fb44b9abc81287992d4252ca8",
+      "bytes": 917
+    },
+    {
+      "path": "libraries/legacy-snapshots/story-premises/social_climbing.json",
+      "sha256": "92db827006afe291d5275d6047d3e4f4acdede4c9fff18b70fcce659c05a3661",
+      "bytes": 783
+    },
+    {
+      "path": "libraries/legacy-snapshots/story-premises/succession_crisis.json",
+      "sha256": "da621b393ec2022d0d247f68d32221c547730529742777338c0d04004d35dfa0",
+      "bytes": 785
+    },
+    {
+      "path": "libraries/legacy-snapshots/story-premises/survival.json",
+      "sha256": "6281cefe8196160b42b044fc508b35ad315f51824569c44e048fc1280d6cf2b7",
+      "bytes": 738
+    },
+    {
+      "path": "libraries/legacy-snapshots/story-premises/time_loop.json",
+      "sha256": "5ef558238a9db8509aaac1e9b16e1b3222d0554452a092e17d03def190c4fa8c",
+      "bytes": 774
+    },
+    {
+      "path": "libraries/legacy-snapshots/story-premises/time_travel.json",
+      "sha256": "1ff6b4a88781c6cf5231f5c3018cda1a100a8d033eaedab28c20014d33b244ee",
+      "bytes": 759
+    },
+    {
+      "path": "libraries/legacy-snapshots/story-premises/timeline_correction.json",
+      "sha256": "4be1eb707372169fec870ea376434f68fa351732baf15564eabf74bc9bde398f",
+      "bytes": 796
+    },
+    {
+      "path": "libraries/legacy-snapshots/story-premises/transmigration.json",
+      "sha256": "1afc43e7e7f7365589d7149b9a4fe670f7f58d07e808774b29ba898a0b57f9d5",
+      "bytes": 780
+    },
+    {
+      "path": "libraries/legacy-snapshots/story-premises/treasure_hunting.json",
+      "sha256": "01d597cbde5d74186155abd4e890c06eb3f9182e5149d8145d2390ccbc3ec321",
+      "bytes": 786
+    },
+    {
+      "path": "libraries/legacy-snapshots/story-premises/uncharted_territory.json",
+      "sha256": "db812bfee65442302a2d55a1735a33d2d5053408287ba0581d15381d23dd22b4",
+      "bytes": 801
+    },
+    {
+      "path": "libraries/legacy-snapshots/story-premises/war.json",
+      "sha256": "ff63679de9bada57b6ce9e78b9b11e2d378040f5b1603b4ae11b095bab36bbae",
+      "bytes": 747
+    },
+    {
+      "path": "libraries/legacy-snapshots/story-premises/wealth_fortune.json",
+      "sha256": "581f22db1ce52fb69e560332ded86ef36b10c89b5f04cb3ee60665eea400b9b9",
+      "bytes": 769
+    },
+    {
+      "path": "libraries/legacy-snapshots/story-premises/wilderness_survival.json",
+      "sha256": "a230752e7bf19ee39ea1b34388f63ab833852ad0b1da9183028cf874f421fe8c",
+      "bytes": 786
+    },
+    {
+      "path": "libraries/legacy-snapshots/story-premises/world_defense.json",
+      "sha256": "e6de95097fb8cf5067e8f1d1c45b13fb175e2db9bb552ca78874e73ffaeec167",
+      "bytes": 768
+    },
+    {
+      "path": "libraries/legacy-snapshots/progression/blank.json",
+      "sha256": "d99677361c55370d59c85373434ffcb25172121fd12d2dd2a56c9276492db592",
+      "bytes": 1268
+    },
+    {
+      "path": "libraries/legacy-snapshots/progression/cultivation.json",
+      "sha256": "09988a4b6df6306d154361a0b17be15b998207ba7ffb8dcf71549e38b322c856",
+      "bytes": 1567
+    },
+    {
+      "path": "libraries/legacy-snapshots/progression/grimdark.json",
+      "sha256": "0e00b101c3c38fa50b3acc4ee070aeeadd5268566ab45db39fde058384b6faf6",
+      "bytes": 993
+    },
+    {
+      "path": "libraries/legacy-snapshots/progression/isekai.json",
+      "sha256": "ddac806babe275ef23d1d13e03134476c88296527d2ad9760364f601605bb35f",
+      "bytes": 1505
+    },
+    {
+      "path": "libraries/legacy-snapshots/progression/medieval.json",
+      "sha256": "f9f2bea9f94ee39dd44a5ad08be103a7af2c955a765209181a0a414568da3016",
+      "bytes": 1365
+    },
+    {
+      "path": "libraries/legacy-snapshots/progression/post_apocalyptic.json",
+      "sha256": "f2c367e539dfebcdfbb50291b7af5c0bf41aef55a42d976aecd47998da4cb29f",
+      "bytes": 1244
+    },
+    {
+      "path": "libraries/legacy-snapshots/progression/scifi.json",
+      "sha256": "f49df3cfef403d1e7c9d5e9cd4711b1f4778f8c7efa20bda0d99f0c0081ddfa4",
+      "bytes": 1178
+    },
+    {
+      "path": "libraries/legacy-snapshots/progression/seafaring.json",
+      "sha256": "6a38856e6a550d510e3acc6fe81a61d383050a531cb288a2e77ba82f679862c8",
+      "bytes": 1215
+    },
+    {
+      "path": "libraries/legacy-snapshots/progression/shounen.json",
+      "sha256": "8742b5970c2af7d5b98d99019919b0109c772ebb06856003e4d179b7d9e7564a",
+      "bytes": 1309
+    },
+    {
+      "path": "libraries/legacy-snapshots/progression/system_gates.json",
+      "sha256": "b57dd7d46c8a7c45fc67980f307a79baee0da4cc1c9362e1912b7ff5526db29d",
+      "bytes": 1539
+    },
+    {
+      "path": "libraries/legacy-snapshots/progression/time_timelines.json",
+      "sha256": "91446d46cc52e2b4fcec3c3adc9b1fa37c88c38357b02c5fed96df61ebf14421",
+      "bytes": 1262
+    },
+    {
+      "path": "libraries/legacy-snapshots/progression/tower_trials.json",
+      "sha256": "adc7eb5d636c9ddffc2320b3f8c46fd69d5111ffc39cabdb5aead94134f690c5",
+      "bytes": 1283
+    },
+    {
+      "path": "libraries/legacy-snapshots/progression/urban_fantasy.json",
+      "sha256": "b20b1c77dfa0e70f1a83b049436ec1fdd565fadfcdb2d595b05f4d7d042a24a9",
+      "bytes": 971
+    },
+    {
+      "path": "libraries/legacy-snapshots/progression/wuxia.json",
+      "sha256": "a1ef2e46abbeb81af9163ce18ed2a7e25b91ed81cd95f5b904ca0a65efaeb744",
+      "bytes": 1231
+    },
+    {
+      "path": "libraries/legacy-snapshots/narrative/character_driven.json",
+      "sha256": "d946b10f55117c2b26e337d6ef1f736b1a21219e0dd6986002cf356358762d58",
+      "bytes": 519
+    },
+    {
+      "path": "libraries/legacy-snapshots/narrative/cinematic.json",
+      "sha256": "b636a6765a741e2e1b7aca32f98c5664e980eac05ec9a12c0dbab02084cfa2d7",
+      "bytes": 449
+    },
+    {
+      "path": "libraries/legacy-snapshots/narrative/concise.json",
+      "sha256": "0251508b29690132fba1bf2930c236723d10d956c7af75c1626350779adeffcd",
+      "bytes": 433
+    },
+    {
+      "path": "libraries/legacy-snapshots/narrative/epic_adventure.json",
+      "sha256": "108893d7bf16ea103f936b0b6959bfb3f488f54ec8bf017ded1b19fc3ab60d16",
+      "bytes": 840
+    },
+    {
+      "path": "libraries/legacy-snapshots/narrative/exploratory.json",
+      "sha256": "7205bbf9193585accd659f26d3ee4feb025a57bbab1e79e53b1aff824d0ce3bd",
+      "bytes": 476
+    },
+    {
+      "path": "libraries/legacy-snapshots/narrative/grimdark.json",
+      "sha256": "32a456282e65c02cae4a2279bc6c23497ae966db84fcddc761e9d03d5fe2a233",
+      "bytes": 837
+    },
+    {
+      "path": "libraries/legacy-snapshots/narrative/horror.json",
+      "sha256": "d7d73f32cb7dfa7b3576f8b4da3ba29a7b8adf9e2ed8227c9135e122ea580d89",
+      "bytes": 804
+    },
+    {
+      "path": "libraries/legacy-snapshots/narrative/literary.json",
+      "sha256": "5eb6681e5da3a93b1750cf7dedad6d3416b6a238ee745b91c31e120aa5980533",
+      "bytes": 446
+    },
+    {
+      "path": "libraries/legacy-snapshots/narrative/mystery.json",
+      "sha256": "32108a1cb822b3bfabbda02b928a4483b60a7f29bf328abe9334dcb688c4335b",
+      "bytes": 806
+    },
+    {
+      "path": "libraries/legacy-snapshots/narrative/political_drama.json",
+      "sha256": "06c73dde33678bd44b3a7ce41f972c1bcdb80913f63097b3cd8039efde422c5e",
+      "bytes": 847
+    },
+    {
+      "path": "libraries/legacy-snapshots/narrative/political_intrigue.json",
+      "sha256": "fae5fd406680845c10e36a0ebcd94b3478ec3cae0419fb84d9734b67a6d9eb66",
+      "bytes": 497
+    },
+    {
+      "path": "libraries/legacy-snapshots/narrative/progression_fantasy.json",
+      "sha256": "e4ab89ec4b29be3a999acfe3de13a1108f78751b2171a74786bef3c8aab70e19",
+      "bytes": 872
+    },
+    {
+      "path": "libraries/legacy-snapshots/narrative/romance.json",
+      "sha256": "48487def9266e465083815189938119d69db4912c18251276a056920d5065f8d",
+      "bytes": 817
+    },
+    {
+      "path": "libraries/legacy-snapshots/narrative/shounen.json",
+      "sha256": "4cb3b55e5fca808b5e0eacf508e55486983b9a61439e1b66836511fcecd88b2c",
+      "bytes": 822
+    },
+    {
+      "path": "libraries/legacy-snapshots/narrative/slice_of_life.json",
+      "sha256": "537c1d1bb3bb85b6b07234576f2da10cb157281d5752adbd0a49d469f40dd7fd",
+      "bytes": 489
+    },
+    {
+      "path": "libraries/legacy-snapshots/narrative/slow_life.json",
+      "sha256": "112f7666efde2054e3a4814eebaed72e7141c672be440713613e1ef54871fb28",
+      "bytes": 825
+    },
+    {
+      "path": "libraries/legacy-snapshots/narrative/tactical.json",
+      "sha256": "36c16c28b77fafb0ede41b40e402a85a8661a21a56403417e8413baefffa72d2",
+      "bytes": 462
+    },
+    {
+      "path": "libraries/legacy-snapshots/advantages/legacy_cheat_cl0.json",
+      "sha256": "9ff1c8da3237b8faf7d1d2fda897d320eab5dc33a6a50ed3489d4f033d2d7de1",
+      "bytes": 1931
+    },
+    {
+      "path": "libraries/legacy-snapshots/advantages/legacy_cheat_cl1.json",
+      "sha256": "226c8ea5f716f4bed7ea32dfd681da56563f442f9a0eed9dd6e0ecfd2526815c",
+      "bytes": 1740
+    },
+    {
+      "path": "libraries/legacy-snapshots/advantages/legacy_cheat_cl10.json",
+      "sha256": "cad4c7e1a29641677e647b0de684576175081bacd44b972404ae92608db2b5c9",
+      "bytes": 1657
+    },
+    {
+      "path": "libraries/legacy-snapshots/advantages/legacy_cheat_cl11.json",
+      "sha256": "e4d59376b14956a8b34ea0969931a12ea8c66b614c8660a8f17aceb10dd382d9",
+      "bytes": 1599
+    },
+    {
+      "path": "libraries/legacy-snapshots/advantages/legacy_cheat_cl12.json",
+      "sha256": "0c80d7a101ed098cfc94544d0d6233314e7a8fe582e0858c8e848795c3d0aae6",
+      "bytes": 1751
+    },
+    {
+      "path": "libraries/legacy-snapshots/advantages/legacy_cheat_cl13.json",
+      "sha256": "c5ae023821bb6a4ef21be3a64051fe7de6dfeb81e358dae08108b2f607f1f9b2",
+      "bytes": 1717
+    },
+    {
+      "path": "libraries/legacy-snapshots/advantages/legacy_cheat_cl14.json",
+      "sha256": "c5571393f60bf00602e750cc85e8dae0f4c431935a9060f57217b17b45c9ba53",
+      "bytes": 1549
+    },
+    {
+      "path": "libraries/legacy-snapshots/advantages/legacy_cheat_cl15.json",
+      "sha256": "018ff19b954079ade1d4e1dd70c96fcbaf4986005a68a73a3e13b23f01863586",
+      "bytes": 1662
+    },
+    {
+      "path": "libraries/legacy-snapshots/advantages/legacy_cheat_cl16.json",
+      "sha256": "db627ce1175abc4481574c1cf15c3abbe6ff56cc2fc94305d31b4f1afd285f15",
+      "bytes": 1670
+    },
+    {
+      "path": "libraries/legacy-snapshots/advantages/legacy_cheat_cl17.json",
+      "sha256": "23d3e0fa2da29408836f90fe2fc36e5a2ce3485136f4532a307065800cb678f3",
+      "bytes": 1600
+    },
+    {
+      "path": "libraries/legacy-snapshots/advantages/legacy_cheat_cl18.json",
+      "sha256": "455c1f4ca5299cdaf274b39343736d68e207ae648b6e7aa31d44ff48c8f277b8",
+      "bytes": 1565
+    },
+    {
+      "path": "libraries/legacy-snapshots/advantages/legacy_cheat_cl19.json",
+      "sha256": "54c852c9826e1bf485c58bcd112b4d38028fc954deab62402d2d29b331d509f7",
+      "bytes": 1568
+    },
+    {
+      "path": "libraries/legacy-snapshots/advantages/legacy_cheat_cl2.json",
+      "sha256": "48b8c1b9cec57f609f55f7bdf39e71014e841c1204556ada7cf0f79e4b7c45c4",
+      "bytes": 1813
+    },
+    {
+      "path": "libraries/legacy-snapshots/advantages/legacy_cheat_cl20.json",
+      "sha256": "788d0c0bbb2b3cb33d3a1bcffc8c75a22a96ad80675d7667bbe173df53d6210f",
+      "bytes": 1565
+    },
+    {
+      "path": "libraries/legacy-snapshots/advantages/legacy_cheat_cl21.json",
+      "sha256": "e53534787f41a11453a890a311344f42d240e1e59b51456ee505e60742879b1f",
+      "bytes": 1658
+    },
+    {
+      "path": "libraries/legacy-snapshots/advantages/legacy_cheat_cl22.json",
+      "sha256": "b579853909748ccad55550ef7663cdc2ca22ce3f90391b4fb2ac5f72aca42d20",
+      "bytes": 1586
+    },
+    {
+      "path": "libraries/legacy-snapshots/advantages/legacy_cheat_cl23.json",
+      "sha256": "6982d6ccf55b1dc1ff943d121abce0350c6fdc3cc21c616e36c39f869990d042",
+      "bytes": 1575
+    },
+    {
+      "path": "libraries/legacy-snapshots/advantages/legacy_cheat_cl24.json",
+      "sha256": "d357201385e3794dd0a20158d029027688ea9dfbe6be33f7f92a7d7135ebd0db",
+      "bytes": 1691
+    },
+    {
+      "path": "libraries/legacy-snapshots/advantages/legacy_cheat_cl25.json",
+      "sha256": "33312f1b258e0e772122a4173ea66f23a9e798070247dfba280829608f73d1a6",
+      "bytes": 1722
+    },
+    {
+      "path": "libraries/legacy-snapshots/advantages/legacy_cheat_cl3.json",
+      "sha256": "c9de4fddda7105810b0b5ec5c9ae510e864d2b5dfdec8b3e73f618e4a65ef421",
+      "bytes": 1753
+    },
+    {
+      "path": "libraries/legacy-snapshots/advantages/legacy_cheat_cl4.json",
+      "sha256": "67c6f95a4f8877c24f02cee11ead94344bcdd605b5e4b5edc3ae904d8f271860",
+      "bytes": 1676
+    },
+    {
+      "path": "libraries/legacy-snapshots/advantages/legacy_cheat_cl5.json",
+      "sha256": "5ea50947934c9db3fd7da2dc8e237b8abafafde382f7427398264f8d6be8e3de",
+      "bytes": 1708
+    },
+    {
+      "path": "libraries/legacy-snapshots/advantages/legacy_cheat_cl6.json",
+      "sha256": "a396ce4c1f3c20041862759a49e291fa7fc09a6787d3b5a1415e3784d8e48f47",
+      "bytes": 1628
+    },
+    {
+      "path": "libraries/legacy-snapshots/advantages/legacy_cheat_cl7.json",
+      "sha256": "b28df06748c9b53831ff07300bf81a60e471bd2ecabc2e2c74401fa3459c8962",
+      "bytes": 1633
+    },
+    {
+      "path": "libraries/legacy-snapshots/advantages/legacy_cheat_cl8.json",
+      "sha256": "1e377a1f3d1b90bb8397ae157f9a247246127e6bd12ed690163061453a45f35c",
+      "bytes": 1637
+    },
+    {
+      "path": "libraries/legacy-snapshots/advantages/legacy_cheat_cl9.json",
+      "sha256": "5a193284bddbf7e6fd6dcc4c4c2245d0b72eefba70919f4df2a2782f7d366d56",
+      "bytes": 1653
+    },
+    {
+      "path": "libraries/legacy-snapshots/cheats/0.json",
+      "sha256": "f33fc40e33842f9549add38b5279b44acd9dbe304846bf7fcb14f163c0fcfdb0",
+      "bytes": 1526
+    },
+    {
+      "path": "libraries/legacy-snapshots/cheats/1.json",
+      "sha256": "7aa5c977ec9d2da0b9f2d9ca2554a6c21db381268ed39a41562484342036b781",
+      "bytes": 1376
+    },
+    {
+      "path": "libraries/legacy-snapshots/cheats/10.json",
+      "sha256": "200fa8f2bcd9e7579b07d96e72d40897e92f4c1a1b5ffb89425bb1b52df41f16",
+      "bytes": 1271
+    },
+    {
+      "path": "libraries/legacy-snapshots/cheats/11.json",
+      "sha256": "7b1ad5cb97a37794e5a5b468d211dd168b4ac3ed51fd24ed05037f483e9042cc",
+      "bytes": 1232
+    },
+    {
+      "path": "libraries/legacy-snapshots/cheats/12.json",
+      "sha256": "05406d12635332f37a630ce2dad287a71f19ddc9b81c95be708780d06429b250",
+      "bytes": 1365
+    },
+    {
+      "path": "libraries/legacy-snapshots/cheats/13.json",
+      "sha256": "958677befd33675a51c49242bb3b9bd1e787baf9d262aba026ef060e0da55e92",
+      "bytes": 1297
+    },
+    {
+      "path": "libraries/legacy-snapshots/cheats/14.json",
+      "sha256": "f89569945a320dfb427ad75ae45e9f4473deac074c4ad0c271503dedb96e4f1e",
+      "bytes": 1172
+    },
+    {
+      "path": "libraries/legacy-snapshots/cheats/15.json",
+      "sha256": "25a4dd74b0a4ab306ad86718e13e07eeb60fdb874151d229ddcaddf384d6824f",
+      "bytes": 1279
+    },
+    {
+      "path": "libraries/legacy-snapshots/cheats/16.json",
+      "sha256": "eaa7eab450c226d48479b74b4131b5c9acdd5c72d2c48c3e074ce2755196b136",
+      "bytes": 1283
+    },
+    {
+      "path": "libraries/legacy-snapshots/cheats/17.json",
+      "sha256": "1996c3bcb6e40d2035b35d4a829de5ac36c37bcebda3ba9ccdf816f909ae6f5c",
+      "bytes": 1218
+    },
+    {
+      "path": "libraries/legacy-snapshots/cheats/18.json",
+      "sha256": "c7dab15a1528bebf983ba080de46b9012857c4a09b2eaec6ecbabeb61ac944d8",
+      "bytes": 1185
+    },
+    {
+      "path": "libraries/legacy-snapshots/cheats/19.json",
+      "sha256": "8740657e4d8a37da289631f2e18885ff53488fb181ed6d45c9207a87cf10fa64",
+      "bytes": 1208
+    },
+    {
+      "path": "libraries/legacy-snapshots/cheats/2.json",
+      "sha256": "259e7fa6ffdd0f68c90995bf52fabe6ace8db36c855b554d311b55e5463053b7",
+      "bytes": 1416
+    },
+    {
+      "path": "libraries/legacy-snapshots/cheats/20.json",
+      "sha256": "129f57aab10353fc2dd379ddd35a3d292d22224f2868403e13f748ad7e0e6052",
+      "bytes": 1187
+    },
+    {
+      "path": "libraries/legacy-snapshots/cheats/21.json",
+      "sha256": "fdd8d83d239e68bb8992021f91108a8af57f40120637f2e471df5f8d769217e3",
+      "bytes": 1270
+    },
+    {
+      "path": "libraries/legacy-snapshots/cheats/22.json",
+      "sha256": "1e452774b3fc738072b0aa03d1170d1da31d5a1db4bcc951a3976bc3d0ba1a94",
+      "bytes": 1182
+    },
+    {
+      "path": "libraries/legacy-snapshots/cheats/23.json",
+      "sha256": "76824d9f7d0e3a6de1ddabb0d7aba5f3bd1cf00aca7bb1f315f076a09f99af63",
+      "bytes": 1180
+    },
+    {
+      "path": "libraries/legacy-snapshots/cheats/24.json",
+      "sha256": "bfafdba63b1c252a76f253adff35fb46271d3a31f7161efb9b19862ecc09dfd1",
+      "bytes": 1305
+    },
+    {
+      "path": "libraries/legacy-snapshots/cheats/25.json",
+      "sha256": "6a4c48bdc863438bf6ac1ac39514c35a73223603b01c2d22175d6b40be38643e",
+      "bytes": 1307
+    },
+    {
+      "path": "libraries/legacy-snapshots/cheats/3.json",
+      "sha256": "b82646702a30834a89320869958799da57aee8985a890dfd5e697e305239040a",
+      "bytes": 1369
+    },
+    {
+      "path": "libraries/legacy-snapshots/cheats/4.json",
+      "sha256": "06caa4e2b147e9a77ffc55de0d869596eb0be832291ce5833f296e4a226384b8",
+      "bytes": 1302
+    },
+    {
+      "path": "libraries/legacy-snapshots/cheats/5.json",
+      "sha256": "45c39de4efd1d398ff11ec2bdc849a3a0eb74f109beafe9afa3e94ed6aaee869",
+      "bytes": 1333
+    },
+    {
+      "path": "libraries/legacy-snapshots/cheats/6.json",
+      "sha256": "42fd00c0a23d569a7ace1ab1469b15b990a3ed871f6e036edcca587c7a2022ac",
+      "bytes": 1253
+    },
+    {
+      "path": "libraries/legacy-snapshots/cheats/7.json",
+      "sha256": "748ed0b0dca5b912d3bd96c3ace76e2a44bbe063afce6bbf3ee43841febe718b",
+      "bytes": 1266
+    },
+    {
+      "path": "libraries/legacy-snapshots/cheats/8.json",
+      "sha256": "d7865434ab2b6a6928ac65872ff1a6053a2a14dc8fbf8ca23a5161d2ff49c060",
+      "bytes": 1273
+    },
+    {
+      "path": "libraries/legacy-snapshots/cheats/9.json",
+      "sha256": "54c14eecd4680d9a0232d703e1996afb7153ab380f981d2c1b09f24a117652d4",
+      "bytes": 1279
+    },
+    {
+      "path": "libraries/legacy-snapshots/presentation/genre-ui/cultivation.json",
+      "sha256": "0de6ae498cc24472e68f3b30bbe0de43d4bcf9ce4dbaa809ae3e226026545e4e",
+      "bytes": 5898
+    },
+    {
+      "path": "libraries/legacy-snapshots/presentation/genre-ui/curse_sorcery.json",
+      "sha256": "135b6b961c086a7b9e68addcea669eefae696e9592ae171f423dc4c447247884",
+      "bytes": 5497
+    },
+    {
+      "path": "libraries/legacy-snapshots/presentation/genre-ui/dungeon_core.json",
+      "sha256": "b1a708f3310440151aa2e7a0924cbbf1c8c30af235b5851667b1568418e9560d",
+      "bytes": 5679
+    },
+    {
+      "path": "libraries/legacy-snapshots/presentation/genre-ui/game_system.json",
+      "sha256": "6dbf8eaf76bad9180f83d8695aa1706c675946fe258c45e61136cb7efcf86172",
+      "bytes": 5570
+    },
+    {
+      "path": "libraries/legacy-snapshots/presentation/genre-ui/generic.json",
+      "sha256": "28848598a29afd952f7dc05702383528a7d9a51004b483f2bdccc2469753dea2",
+      "bytes": 5669
+    },
+    {
+      "path": "libraries/legacy-snapshots/presentation/genre-ui/grimdark.json",
+      "sha256": "48cd258c5f274479b5ffc693fa354e17b74afa1c4f3d788438699697cf4ebf31",
+      "bytes": 5638
+    },
+    {
+      "path": "libraries/legacy-snapshots/presentation/genre-ui/hunter_gate.json",
+      "sha256": "f7debc0ed52b4a3df7b8627e2c73c149b0f0d4a19323d455891d6acd999ee1b2",
+      "bytes": 5781
+    },
+    {
+      "path": "libraries/legacy-snapshots/presentation/genre-ui/isekai.json",
+      "sha256": "156d644b8e8172e5fd2e223d40babd0cecc7e9692555c2c2cf83d85ea6471d00",
+      "bytes": 5791
+    },
+    {
+      "path": "libraries/legacy-snapshots/presentation/genre-ui/magic_academy.json",
+      "sha256": "e80b5c9cf9535a6a9a092506e977d3cc35f2e3d42dea30533a253abd070bc770",
+      "bytes": 5617
+    },
+    {
+      "path": "libraries/legacy-snapshots/presentation/genre-ui/medieval.json",
+      "sha256": "97c92dfc2b5e55d1593f82a9569498145ad1b79f57c467ef99ef2679f8b86afd",
+      "bytes": 5776
+    },
+    {
+      "path": "libraries/legacy-snapshots/presentation/genre-ui/murim.json",
+      "sha256": "fc9691ec095cc26c6ce0727139319b8f2829bf30eb3f68246b91e9164cd25ed8",
+      "bytes": 5660
+    },
+    {
+      "path": "libraries/legacy-snapshots/presentation/genre-ui/post_apocalyptic.json",
+      "sha256": "462ce2964ed63873b863ae43a190dda184ac21d751cb6021efb8092f101005dd",
+      "bytes": 5676
+    },
+    {
+      "path": "libraries/legacy-snapshots/presentation/genre-ui/regression.json",
+      "sha256": "618d92c0914befe64d1466133c1fd1ee8cbaeac766b9590f50afe2ae11923583",
+      "bytes": 5651
+    },
+    {
+      "path": "libraries/legacy-snapshots/presentation/genre-ui/scifi.json",
+      "sha256": "a780fb494f2948d88928f6182cbcccae729d0ecad1da4b5a6f972cec400911d6",
+      "bytes": 5768
+    },
+    {
+      "path": "libraries/legacy-snapshots/presentation/genre-ui/seafaring.json",
+      "sha256": "0a4afa55f220dc76692d3d9a44b35ea702a7dd9a2d4a9a6fde4378df3f0e24a3",
+      "bytes": 5686
+    },
+    {
+      "path": "libraries/legacy-snapshots/presentation/genre-ui/shonen.json",
+      "sha256": "f7ec2d990cb8101095fb142370930095327b9bc146d4a88405e6a9b7cf9825cd",
+      "bytes": 5451
+    },
+    {
+      "path": "libraries/legacy-snapshots/presentation/genre-ui/shounen.json",
+      "sha256": "4f78da1f94dddd9cfc3fe62b112e9004269ef9816255935d78c5f8103714e5cd",
+      "bytes": 5616
+    },
+    {
+      "path": "libraries/legacy-snapshots/presentation/genre-ui/steampunk_mystery.json",
+      "sha256": "12b4ffe16ee9470f68581a5874d236d5256ebf8c66a657a6bdd3d055a46c289b",
+      "bytes": 5557
+    },
+    {
+      "path": "libraries/legacy-snapshots/presentation/genre-ui/system_gates.json",
+      "sha256": "5fa68a786617781e67805fd9495572bdf267b7956efa7008f578545549ee51e5",
+      "bytes": 5697
+    },
+    {
+      "path": "libraries/legacy-snapshots/presentation/genre-ui/time_timelines.json",
+      "sha256": "d23ce29af734f6f6f9db4ba55b5e6fc6cb8d354d2cc566b6db381659620ab009",
+      "bytes": 5756
+    },
+    {
+      "path": "libraries/legacy-snapshots/presentation/genre-ui/tower_climbing.json",
+      "sha256": "0448beb46380b78afddc5575f5355ef2e29d31048e4a4395e04fd5fe88a355ac",
+      "bytes": 5749
+    },
+    {
+      "path": "libraries/legacy-snapshots/presentation/genre-ui/tower_trials.json",
+      "sha256": "5289f1b5e233c4571c151ff3ce841ad2f923a5aacf4e595b0c61e9ed0f02a7c9",
+      "bytes": 5670
+    },
+    {
+      "path": "libraries/legacy-snapshots/presentation/genre-ui/urban_fantasy.json",
+      "sha256": "fc9ad8ace644f94d0b9d3a31bc39351fee3f6478db5b6b6df4347ae1ec2a656f",
+      "bytes": 5636
+    },
+    {
+      "path": "libraries/legacy-snapshots/presentation/genre-ui/villainess.json",
+      "sha256": "f2df3e10f7c0761a5a8c0d73e5859f5b5a81418a5d3d45a29489201f1db99201",
+      "bytes": 5737
+    },
+    {
+      "path": "libraries/legacy-snapshots/presentation/genre-ui/wuxia.json",
+      "sha256": "8de282433e3204a1d53db6c97223f44dd712a0b695c51490d25af330d0f1bd3a",
+      "bytes": 5614
+    },
+    {
+      "path": "libraries/legacy-snapshots/presentation/genre-ui/xuanhuan.json",
+      "sha256": "0ae3fe2059d99a909de0fab1b13b05af84881afb7b82fa99f620fe38dd86bcce",
+      "bytes": 5835
+    },
+    {
+      "path": "libraries/legacy-snapshots/presentation/themes/amoled-black.json",
+      "sha256": "043458a7cc5e2a96ff4fe912bd229b577aa31c7e7dba562accf84d9f83f7cfa0",
+      "bytes": 1183
+    },
+    {
+      "path": "libraries/legacy-snapshots/presentation/themes/crimson-dark.json",
+      "sha256": "aa192426f982382f93ddf0f2c42be355428abeeaae04eb5b4a21f27b2c1db27b",
+      "bytes": 1183
+    },
+    {
+      "path": "libraries/legacy-snapshots/presentation/themes/cyber-neon.json",
+      "sha256": "aece14245dc643f91d3afa1e355d9398f0e8e112f648bbdbe759c759ed3bb013",
+      "bytes": 1171
+    },
+    {
+      "path": "libraries/legacy-snapshots/presentation/themes/dark.json",
+      "sha256": "e2846690790c5c982c520f9ac158d44bb705def50e2b278b4323a9ad6e8621d4",
+      "bytes": 1171
+    },
+    {
+      "path": "libraries/legacy-snapshots/presentation/themes/forest-moss.json",
+      "sha256": "1b21d6657b1c9c160b93178f0115110e70b5c993ee4d6c75081211843935b112",
+      "bytes": 1177
+    },
+    {
+      "path": "libraries/legacy-snapshots/presentation/themes/light.json",
+      "sha256": "83fa0300594417fae62887d91a63df4a82dcad05b26917c87bc3789c3fc9c492",
+      "bytes": 1163
+    },
+    {
+      "path": "libraries/legacy-snapshots/presentation/themes/midnight-blue.json",
+      "sha256": "1a3a9ec1cfac72aa8528ae3eae540dbad6735f207c35b20e88398561d4b1d44a",
+      "bytes": 1189
+    },
+    {
+      "path": "libraries/legacy-snapshots/presentation/themes/nord-frost.json",
+      "sha256": "5c14048773f7f31edafb3744f0efef9bfd95446211d91ef079e65dbb82d85bcc",
+      "bytes": 1171
+    },
+    {
+      "path": "libraries/legacy-snapshots/presentation/themes/obsidian-slate.json",
+      "sha256": "1ec4f475bfff8511bc5b328585b71ac9be4cf9e300313da406695c0f17d1459e",
+      "bytes": 1195
+    },
+    {
+      "path": "libraries/legacy-snapshots/presentation/themes/ocean-teal.json",
+      "sha256": "1271463d804882c37d6d6b53844f81034d88c1a3b8d66a0c6aea2eede7f2d94c",
+      "bytes": 1171
+    },
+    {
+      "path": "libraries/legacy-snapshots/presentation/themes/rose-quartz.json",
+      "sha256": "dca6dcca2ea9eab0b2aeb7589802357a977c1ba1943f30b6752303aeca6b2884",
+      "bytes": 1195
+    },
+    {
+      "path": "libraries/legacy-snapshots/presentation/themes/royal-purple.json",
+      "sha256": "0a16a059d1ad272248b5da70fc32f21e998c01e6b2ba4cce1cb513d7056de2e3",
+      "bytes": 1183
+    },
+    {
+      "path": "libraries/legacy-snapshots/presentation/themes/sepia-paper.json",
+      "sha256": "cb8f1d08824338f8bca287c28db1f8b0da4e8c232bb2a01861b255b8a45c9e9a",
+      "bytes": 1195
+    }
+  ]
+}

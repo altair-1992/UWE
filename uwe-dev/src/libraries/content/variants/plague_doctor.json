@@ -1,0 +1,131 @@
+{
+  "id": "plague_doctor",
+  "kind": "variant-package-contribution",
+  "payload": {
+    "id": "plague_doctor",
+    "name": "Plague Doctor",
+    "tagline": "You treat the blighted — and hope the mask holds.",
+    "worldName": "Gravefire Crusade — Plague Doctor",
+    "lore": {
+      "premise": "You tend the sick in blight-stricken settlements, wearing a beaked mask and herb-stuffed robes. The blight is incurable, but your poultices buy time.",
+      "canon": {
+        "mode": "append",
+        "items": [
+          "Plague doctors treat blight victims with poultices, lancing, and prayer.",
+          "The beaked mask filters ash and blight spores — but not forever.",
+          "Settlements both revere and fear the doctor's presence."
+        ]
+      },
+      "rules": {
+        "mode": "append",
+        "items": [
+          "Treating late-stage blight risks the doctor catching it.",
+          "Quarantine burning is the last resort for an infected block."
+        ]
+      },
+      "tone": "Blight medicine, herb poultices, quarantine dread.",
+      "tropes": {
+        "mode": "append",
+        "items": [
+          "Beaked plague mask",
+          "Herb poultice ward",
+          "Quarantine pyre"
+        ]
+      }
+    },
+    "traits": {
+      "labelA": "Healing Method",
+      "labelB": "Blight Stance",
+      "optionsA": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "herb_lore",
+            "name": "Herb Lore & Poultice",
+            "mult": 1.15,
+            "weight": 9
+          },
+          {
+            "id": "lancing",
+            "name": "Blight Lancing",
+            "mult": 1.2,
+            "weight": 7
+          }
+        ]
+      },
+      "optionsB": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "mask_seal",
+            "name": "Mask-Seal Discipline",
+            "mult": 1.1,
+            "weight": 10
+          },
+          {
+            "id": "quarantine_burn",
+            "name": "Quarantine Burn Order",
+            "mult": 1.15,
+            "weight": 8
+          }
+        ]
+      }
+    },
+    "origins": {
+      "mode": "append",
+      "items": [
+        {
+          "name": "Apprentice Doctor",
+          "stage": 0,
+          "resources": {}
+        },
+        {
+          "name": "Quarantine Survivor",
+          "stage": 1,
+          "resources": {}
+        }
+      ]
+    },
+    "pool": {
+      "bodies": [
+        "Mask-Sealed Frame",
+        "Herb-Stained Build"
+      ],
+      "aptitudes": [
+        "Blight Triage",
+        "Quarantine Protocol"
+      ],
+      "techniques": [
+        "Poultice Fever Draw",
+        "Lance & Drain"
+      ],
+      "professions": [
+        "Plague Doctor",
+        "Quarantine Warden"
+      ],
+      "regions": [
+        "Blight Village",
+        "Quarantine Block"
+      ],
+      "places": [
+        "Doctor's Surgery",
+        "Burning Pyre"
+      ]
+    },
+    "skin": {
+      "badge": "🩺",
+      "titles": {
+        "start": "Plague Doctor"
+      }
+    },
+    "mainId": "grimdark"
+  },
+  "provenance": {
+    "legacyId": "plague_doctor",
+    "legacyCategory": "legacy-variant",
+    "sourceFile": "data/preset-variants.js",
+    "snapshotFile": "variants/plague_doctor.json",
+    "sourcePath": "",
+    "sourceHash": "eee76cb99675f1a6a66b837c014e103b8a0b5b27a7fc1c38adbc2b856701ed35"
+  }
+}

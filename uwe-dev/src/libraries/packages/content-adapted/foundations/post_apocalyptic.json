@@ -1,0 +1,146 @@
+{
+  "id": "content.foundations.post_apocalyptic",
+  "type": "foundation",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Post-Apocalyptic",
+  "description": "Civilization collapse, scarcity, hazards and rebuilding.",
+  "tags": [
+    "survival",
+    "collapse",
+    "scarcity"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/foundations/post_apocalyptic.json",
+    "legacyIds": [
+      "foundations:post_apocalyptic"
+    ],
+    "legacyCategory": "foundation",
+    "transformation": "h5.5b-foundation-adapter-v1",
+    "notes": [
+      "Legacy source does not define an explicit world-model classification; model=custom is a conservative schema-required migration classification.",
+      "Legacy source does not define a structured capability list; capabilities is intentionally empty rather than inferred.",
+      "Original record is retained in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No compatibility constraints were inferred from descriptive tags."
+    ]
+  },
+  "contributions": {
+    "worldModel": {
+      "model": "custom",
+      "description": "Civilization collapse, scarcity, hazards and rebuilding.",
+      "assumptions": []
+    },
+    "capabilities": [],
+    "defaultProgression": [
+      {
+        "id": "content.progression-frameworks.post_apocalyptic",
+        "role": "foundation-default-framework",
+        "notes": "Legacy reference 'survival_skills' retained as an alias; bound to this foundation's extracted framework. This is a framework-level binding, not semantic equivalence of track labels."
+      },
+      {
+        "id": "content.progression-frameworks.post_apocalyptic",
+        "role": "foundation-default-framework",
+        "notes": "Legacy reference 'social_reputation' retained as an alias; bound to this foundation's extracted framework. This is a framework-level binding, not semantic equivalence of track labels."
+      }
+    ]
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "post_apocalyptic",
+      "kind": "foundation",
+      "payload": {
+        "id": "post_apocalyptic",
+        "name": "Post-Apocalyptic",
+        "description": "Civilization collapse, scarcity, hazards and rebuilding.",
+        "legacyPresetId": "post_apocalyptic",
+        "tags": [
+          "survival",
+          "collapse",
+          "scarcity"
+        ],
+        "progression": [
+          "survival_skills",
+          "social_reputation"
+        ],
+        "status": "active"
+      },
+      "provenance": {
+        "legacyId": "post_apocalyptic",
+        "legacyCategory": "active-foundation",
+        "sourceFile": "engine/world-composition.js",
+        "snapshotFile": "foundations/post_apocalyptic.json",
+        "sourcePath": "",
+        "sourceHash": "054c9b57e87351370592cec92ea73b3ac0af51e80039629bac743ac5e4ea5040"
+      }
+    },
+    "sourceHash": "c5aa5819db3edc0a0672415e2d9a44d32e3031709649946ef6a97bf5ccd49821",
+    "sourcePayloadHash": "054c9b57e87351370592cec92ea73b3ac0af51e80039629bac743ac5e4ea5040",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "foundations",
+      "classification": "conservative-foundation-envelope",
+      "unclassifiedFields": [
+        "worldModel.model",
+        "worldModel.assumptions",
+        "capabilities"
+      ]
+    },
+    "legacyStatus": "active",
+    "rawLegacyAliases": [
+      "post_apocalyptic"
+    ],
+    "h5_6a": {
+      "progressionReferenceBindings": [
+        {
+          "legacyReference": "survival_skills",
+          "canonicalFramework": "content.progression-frameworks.post_apocalyptic",
+          "semanticEquivalence": false
+        },
+        {
+          "legacyReference": "social_reputation",
+          "canonicalFramework": "content.progression-frameworks.post_apocalyptic",
+          "semanticEquivalence": false
+        }
+      ]
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "world-foundation",
+      "subtype": null,
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "progression"
+        ],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-foundation-capabilities",
+        "compose-world-model",
+        "expose-foundation-rules"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "9a7469e3fac60aa86f0980bc6d436427fa960a32fe364ccde303f8ead5615203"
+  }
+}

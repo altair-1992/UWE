@@ -1,0 +1,103 @@
+{
+  "id": "content.canon.array_formation_canon_1",
+  "type": "canon-entry",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "array_formation_canon_1",
+  "description": "",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/canon/array_formation_canon_1.json",
+    "legacyIds": [
+      "canon:array_formation_canon_1"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5a-direct-text-semantic-adapter-v1",
+    "notes": [
+      "Original source record retained without field loss in extensions.migrationRecord.",
+      "Authority/domain/category defaults are explicitly marked as migration classifications, not asserted source facts."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Legacy compatibility was not inferred where no explicit structured references existed."
+    ]
+  },
+  "contributions": {
+    "entry": {
+      "key": "array_formation_canon_1",
+      "statement": "Array formations can trap, protect, empower, or destroy based on design.",
+      "authority": "provisional",
+      "scope": "variant",
+      "source": {
+        "type": "legacy-migration",
+        "id": "array_formation"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "array_formation_canon_1",
+      "kind": "definition",
+      "payload": {
+        "text": "Array formations can trap, protect, empower, or destroy based on design.",
+        "scope": "variant"
+      },
+      "provenance": {
+        "legacyId": "array_formation",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/array_formation.json",
+        "sourcePath": "lore.canon.items[0]",
+        "sourceHash": "aaa9c4391b755e8a3c63bd6df5b49b5207986a6cfbbd29e3a2dd627cd52346f9"
+      }
+    },
+    "sourceHash": "a2f38831725182658ab6cb2f86f6bb71f631d07e5e65e296daafddb51873b8eb",
+    "sourcePayloadHash": "463183b9e77ecd696c6c299907fcd1d323571656e9d25a1c421cb9634a4f7f49",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "canon",
+      "contributionKey": "entry",
+      "classification": "direct-text-field"
+    },
+    "rawLegacyAliases": [
+      "array_formation_canon_1"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "knowledge",
+      "subtype": null,
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "scope"
+        ],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-authority-and-scope",
+        "retrieve-context",
+        "apply-canon-or-lore-constraint",
+        "record-knowledge-reference"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "b429482da4493ee0d843a2966500053ac7c038fc3d5e4c2cb38803a2fed87572"
+  }
+}

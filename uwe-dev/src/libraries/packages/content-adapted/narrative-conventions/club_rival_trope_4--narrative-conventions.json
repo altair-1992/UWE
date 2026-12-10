@@ -1,0 +1,108 @@
+{
+  "id": "content.narrative-conventions.club_rival_trope_4",
+  "type": "narrative-convention",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Faculty advisor",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "narrative-conventions"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/narrative-conventions/club_rival_trope_4.json",
+    "legacyIds": [
+      "narrative-conventions:club_rival_trope_4"
+    ],
+    "legacyCategory": "narrative-conventions",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Narrative convention is narration-only; no simulation or character mechanics are inferred.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "convention": {
+      "kind": "trope",
+      "value": "Faculty advisor",
+      "label": "Faculty advisor",
+      "application": "narrative-only",
+      "customFields": {
+        "type": "trope",
+        "value": "Faculty advisor"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "club_rival_trope_4",
+      "kind": "definition",
+      "payload": {
+        "type": "trope",
+        "value": "Faculty advisor"
+      },
+      "provenance": {
+        "legacyId": "club_rival",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/club_rival.json",
+        "sourcePath": "lore.tropes.items[3]",
+        "sourceHash": "f0b108c1276995fc327b981a9829cf7f697d19fc5c26af61d474b71c58c62336"
+      }
+    },
+    "sourceHash": "7b67775b9c2a5c2f2b02094e806b7c09c6d6d023510c0e5bba0bf0eb40eae03d",
+    "sourcePayloadHash": "58a022138820e3ef448e739640de1e22ac0c39634098df8196e59cd5af6c94fc",
+    "legacyAliases": [
+      "club_rival"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "narrative-conventions",
+      "sourceFile": "club_rival_trope_4.json",
+      "sourceFields": [
+        "type",
+        "value"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "58a022138820e3ef448e739640de1e22ac0c39634098df8196e59cd5af6c94fc"
+  }
+}

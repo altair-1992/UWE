@@ -1,0 +1,149 @@
+{
+  "id": "content.narrative-profiles.horror",
+  "type": "narrative-profile",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Horror",
+  "description": "Legacy narrative style: Horror.",
+  "tags": [
+    "dread",
+    "vulnerability"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/narrative-profiles/horror.json",
+    "legacyIds": [
+      "narrative-profile:horror"
+    ],
+    "legacyCategory": "narrative-profile",
+    "transformation": "h5.5d-narrative-profile-adapter-v1",
+    "notes": [
+      "Narrative profile is presentation-only; it does not modify world mechanics or simulation outcomes.",
+      "Required voice value \"unspecified\" is an adapter placeholder because no legacy voice field exists.",
+      "Legacy controls are preserved without reinterpreting their scale or semantics beyond their original keys."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Legacy compatibleWorlds=\"*\" indicates no foundation restriction."
+    ]
+  },
+  "contributions": {
+    "profile": {
+      "name": "Horror",
+      "voice": "unspecified",
+      "tone": [],
+      "constraints": [],
+      "styleRefs": [],
+      "controls": {},
+      "legacyMetadata": {
+        "type": "narrative_style",
+        "category": "general",
+        "categoryGroup": "special_conditions",
+        "compatibilityMode": "warning",
+        "parameters": {
+          "intensity": "moderate",
+          "scope": "global"
+        },
+        "compatibleWorlds": "*"
+      },
+      "adapterMetadata": {
+        "voiceStatus": "not-specified-in-legacy",
+        "voiceValueIsPlaceholder": true,
+        "toneStatus": "not-inferred-from-tags",
+        "controlsStatus": "no-legacy-controls",
+        "presentationOnly": true
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "horror",
+      "kind": "narrative-profile",
+      "payload": {
+        "id": "horror",
+        "name": "Horror",
+        "type": "narrative_style",
+        "compatibleWorlds": "*",
+        "tags": [
+          "dread",
+          "vulnerability"
+        ],
+        "conflictsWith": [],
+        "requires": [],
+        "overrides": [],
+        "addsMechanics": [],
+        "ruleDirectives": [],
+        "creationFields": [],
+        "category": "general",
+        "categoryGroup": "special_conditions",
+        "compatibilityMode": "warning",
+        "parameters": {
+          "intensity": "moderate",
+          "scope": "global"
+        },
+        "description": "Legacy narrative style: Horror.",
+        "controls": {},
+        "source": {
+          "type": "legacy_narrative_registry",
+          "id": "horror"
+        }
+      },
+      "provenance": {
+        "legacyId": "horror",
+        "legacyCategory": "narrative-profile",
+        "sourceFile": "engine/creation-extension-system.js",
+        "snapshotFile": "narrative/horror.json",
+        "sourcePath": "",
+        "sourceHash": "43c71bc2a1f08fa95e18a3365859ac37886cdcc8cf8448d42f12eb68fa3df907"
+      }
+    },
+    "sourceHash": "67ef30693ac2e14a6ab58af05dafcc81806f8e83af8bac425f8f68652614a562",
+    "sourcePayloadHash": "43c71bc2a1f08fa95e18a3365859ac37886cdcc8cf8448d42f12eb68fa3df907",
+    "legacyAliases": [
+      "horror"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "narrative-profiles",
+      "snapshotFile": "libraries/legacy-snapshots/narrative/horror.json",
+      "snapshotPayloadHash": "43c71bc2a1f08fa95e18a3365859ac37886cdcc8cf8448d42f12eb68fa3df907",
+      "controlKeys": [],
+      "controlMetricCount": 0,
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "984a95b60d18339f4af4a755dbcb0d420e9bf9ee70492d6e10130533fd3a3e26"
+  }
+}

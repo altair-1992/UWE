@@ -1,0 +1,149 @@
+{
+  "id": "content.narrative-profiles.romance",
+  "type": "narrative-profile",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Romance",
+  "description": "Legacy narrative style: Romance.",
+  "tags": [
+    "relationships",
+    "emotional_arc"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/narrative-profiles/romance.json",
+    "legacyIds": [
+      "narrative-profile:romance"
+    ],
+    "legacyCategory": "narrative-profile",
+    "transformation": "h5.5d-narrative-profile-adapter-v1",
+    "notes": [
+      "Narrative profile is presentation-only; it does not modify world mechanics or simulation outcomes.",
+      "Required voice value \"unspecified\" is an adapter placeholder because no legacy voice field exists.",
+      "Legacy controls are preserved without reinterpreting their scale or semantics beyond their original keys."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Legacy compatibleWorlds=\"*\" indicates no foundation restriction."
+    ]
+  },
+  "contributions": {
+    "profile": {
+      "name": "Romance",
+      "voice": "unspecified",
+      "tone": [],
+      "constraints": [],
+      "styleRefs": [],
+      "controls": {},
+      "legacyMetadata": {
+        "type": "narrative_style",
+        "category": "general",
+        "categoryGroup": "special_conditions",
+        "compatibilityMode": "warning",
+        "parameters": {
+          "intensity": "moderate",
+          "scope": "global"
+        },
+        "compatibleWorlds": "*"
+      },
+      "adapterMetadata": {
+        "voiceStatus": "not-specified-in-legacy",
+        "voiceValueIsPlaceholder": true,
+        "toneStatus": "not-inferred-from-tags",
+        "controlsStatus": "no-legacy-controls",
+        "presentationOnly": true
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "romance",
+      "kind": "narrative-profile",
+      "payload": {
+        "id": "romance",
+        "name": "Romance",
+        "type": "narrative_style",
+        "compatibleWorlds": "*",
+        "tags": [
+          "relationships",
+          "emotional_arc"
+        ],
+        "conflictsWith": [],
+        "requires": [],
+        "overrides": [],
+        "addsMechanics": [],
+        "ruleDirectives": [],
+        "creationFields": [],
+        "category": "general",
+        "categoryGroup": "special_conditions",
+        "compatibilityMode": "warning",
+        "parameters": {
+          "intensity": "moderate",
+          "scope": "global"
+        },
+        "description": "Legacy narrative style: Romance.",
+        "controls": {},
+        "source": {
+          "type": "legacy_narrative_registry",
+          "id": "romance"
+        }
+      },
+      "provenance": {
+        "legacyId": "romance",
+        "legacyCategory": "narrative-profile",
+        "sourceFile": "engine/creation-extension-system.js",
+        "snapshotFile": "narrative/romance.json",
+        "sourcePath": "",
+        "sourceHash": "5d0ce06409f3987c0ad28036363866d042baf8496014e6f12a089c0cf7cb3aa9"
+      }
+    },
+    "sourceHash": "0823443bcaebe3ee45751eaa4c77bbcfe2f8ec6c461a565a9eb96696c8576ece",
+    "sourcePayloadHash": "5d0ce06409f3987c0ad28036363866d042baf8496014e6f12a089c0cf7cb3aa9",
+    "legacyAliases": [
+      "romance"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "narrative-profiles",
+      "snapshotFile": "libraries/legacy-snapshots/narrative/romance.json",
+      "snapshotPayloadHash": "5d0ce06409f3987c0ad28036363866d042baf8496014e6f12a089c0cf7cb3aa9",
+      "controlKeys": [],
+      "controlMetricCount": 0,
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "0b5343542a1316b6f158d6cbe1c822eb18a5a3500a15140c71e4561057de5ec5"
+  }
+}

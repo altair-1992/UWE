@@ -1,0 +1,203 @@
+{
+  "id": "content.character-traits.sword_immortal_traits",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "sword_immortal_traits",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "character-traits"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/character-traits/sword_immortal_traits.json",
+    "legacyIds": [
+      "character-traits:sword_immortal_traits"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "trait",
+      "name": "sword_immortal_traits",
+      "customFields": {
+        "legacyPayload": {
+          "labelA": "Sword Style",
+          "labelB": "Blade Path",
+          "optionsA": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "heavy",
+                "name": "Heavy Sword",
+                "mult": 1.25,
+                "weight": 7
+              },
+              {
+                "id": "light",
+                "name": "Light Sword",
+                "mult": 1.15,
+                "weight": 10
+              }
+            ]
+          },
+          "optionsB": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "sword_immortal",
+                "name": "Sword Immortal Heart",
+                "mult": 1.3,
+                "weight": 5
+              },
+              {
+                "id": "duelist",
+                "name": "Blade Duelist",
+                "mult": 1.2,
+                "weight": 9
+              }
+            ]
+          }
+        },
+        "sourceCollection": "character-traits"
+      },
+      "mechanicalProfile": {
+        "domain": "trait",
+        "operationalLifecycle": [
+          "validate-content-contract",
+          "resolve-context",
+          "expose-content-to-caller",
+          "record-use"
+        ],
+        "candidateEffectFamilies": [
+          "weapon-technique"
+        ],
+        "completionStatus": "definition_ready_handler_required",
+        "assumptionsRequireReview": false
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "sword_immortal_traits",
+      "kind": "definition",
+      "payload": {
+        "labelA": "Sword Style",
+        "labelB": "Blade Path",
+        "optionsA": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "heavy",
+              "name": "Heavy Sword",
+              "mult": 1.25,
+              "weight": 7
+            },
+            {
+              "id": "light",
+              "name": "Light Sword",
+              "mult": 1.15,
+              "weight": 10
+            }
+          ]
+        },
+        "optionsB": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "sword_immortal",
+              "name": "Sword Immortal Heart",
+              "mult": 1.3,
+              "weight": 5
+            },
+            {
+              "id": "duelist",
+              "name": "Blade Duelist",
+              "mult": 1.2,
+              "weight": 9
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "legacyId": "sword_immortal",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/sword_immortal.json",
+        "sourcePath": "traits",
+        "sourceHash": "5ab2ea973fa4c3610053293889327bceff1dc9231d600d51aeb2ed410661a580"
+      }
+    },
+    "sourceHash": "82cd0062cd9192f2e7b66ece0384cef1528aba71975e81ee93e77c757191d207",
+    "sourcePayloadHash": "8d6f537995b7d3a412b5941f6b89db3ff48ebb5135781b0fc6336ba9bea17c33",
+    "legacyAliases": [
+      "sword_immortal_traits"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "character-traits",
+      "sourceFile": "sword_immortal_traits.json",
+      "sourceFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ],
+      "unmappedPayloadFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ]
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "trait",
+      "subtype": "trait",
+      "method": "context_inferred",
+      "confidence": "medium",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [
+            "weapon-technique"
+          ],
+          "candidateEffectFamilies": [
+            "weapon-technique"
+          ],
+          "evidence": "name-description-and-preserved-payload-keyword-match"
+        }
+      },
+      "executionLifecycle": [
+        "validate-content-contract",
+        "resolve-context",
+        "expose-content-to-caller",
+        "record-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "5bcbbe61365a8deec015b29bfe3343e74e80bb3c53c4a16bd5f8844ee036e902"
+  }
+}

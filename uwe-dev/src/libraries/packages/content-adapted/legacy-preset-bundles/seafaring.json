@@ -1,0 +1,1404 @@
+{
+  "id": "content.legacy-preset-bundles.seafaring",
+  "type": "legacy-preset-bundle",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Tideborn Seas",
+  "description": "Oceanic empires, pirate fleets, ancient sea-gods, cursed waters, and the hunt for the Drowned Crown.",
+  "tags": [
+    "legacy-migrated",
+    "archival-bundle",
+    "non-activating"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/legacy-presets/seafaring.json",
+    "legacyIds": [
+      "legacy-presets:seafaring"
+    ],
+    "legacyCategory": "legacy-bundle",
+    "transformation": "h5.5g-legacy-preset-bundle-bridge-v1",
+    "notes": [
+      "This is an archival compatibility bundle, not a canonical foundation and not eligible for automatic runtime activation.",
+      "Its original fields are preserved and each field path is linked to the H5.2 extraction destination map.",
+      "Foundation mapping is explicit and may be ambiguous or intentionally absent."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Legacy bundle must not be silently substituted for a current foundation."
+    ]
+  },
+  "contributions": {
+    "bundle": {
+      "legacyPresetId": "seafaring",
+      "genre": "Seafaring Adventure / Pirate Age",
+      "foundationResolution": {
+        "status": "mapped",
+        "candidates": [
+          "content.foundations.seafaring"
+        ],
+        "note": "Exact legacy ID match to a current foundation package."
+      },
+      "calendarRef": "content.calendars.seafaring",
+      "sourceFields": [
+        "attributes",
+        "calendar",
+        "defaultRules",
+        "description",
+        "factionRanks",
+        "genre",
+        "id",
+        "lore",
+        "name",
+        "narrationDirective",
+        "origins",
+        "progression",
+        "resources",
+        "traits"
+      ],
+      "fieldDestinations": [
+        {
+          "sourcePath": "",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_seafaring",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "attributes[0].base",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "seafaring_seamanship",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[0].id",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "seafaring_seamanship",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[0].name",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "seafaring_seamanship",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[0]",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "seafaring_seamanship",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[1].base",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "seafaring_gunnery",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[1].id",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "seafaring_gunnery",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[1].name",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "seafaring_gunnery",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[1]",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "seafaring_gunnery",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[2].base",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "seafaring_survival",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[2].id",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "seafaring_survival",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[2].name",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "seafaring_survival",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[2]",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "seafaring_survival",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[3].base",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "seafaring_tide_sense",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[3].id",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "seafaring_tide_sense",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[3].name",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "seafaring_tide_sense",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[3]",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "seafaring_tide_sense",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_seafaring",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "calendar.daysPerYear",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "seafaring_calendar",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "calendar.minutesPerDay",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "seafaring_calendar",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "calendar.startYear",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "seafaring_calendar",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "calendar",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "seafaring_calendar",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "defaultRules",
+          "destinationCollection": "world-rules",
+          "destinationRecordId": "seafaring_default_rules",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "description",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_seafaring",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "factionRanks[0]",
+          "destinationCollection": "faction-ranks",
+          "destinationRecordId": "progression_seafaring_rank_1",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "factionRanks[1]",
+          "destinationCollection": "faction-ranks",
+          "destinationRecordId": "progression_seafaring_rank_2",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "factionRanks[2]",
+          "destinationCollection": "faction-ranks",
+          "destinationRecordId": "progression_seafaring_rank_3",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "factionRanks[3]",
+          "destinationCollection": "faction-ranks",
+          "destinationRecordId": "progression_seafaring_rank_4",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "factionRanks[4]",
+          "destinationCollection": "faction-ranks",
+          "destinationRecordId": "progression_seafaring_rank_5",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "factionRanks",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_seafaring",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "genre",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_seafaring",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "id",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_seafaring",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "lore.canon[0]",
+          "destinationCollection": "canon",
+          "destinationRecordId": "seafaring_canon_1",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "lore.canon[1]",
+          "destinationCollection": "canon",
+          "destinationRecordId": "seafaring_canon_2",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "lore.canon[2]",
+          "destinationCollection": "canon",
+          "destinationRecordId": "seafaring_canon_3",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "lore.canon[3]",
+          "destinationCollection": "canon",
+          "destinationRecordId": "seafaring_canon_4",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "lore.canon[4]",
+          "destinationCollection": "canon",
+          "destinationRecordId": "seafaring_canon_5",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "lore.canon[5]",
+          "destinationCollection": "canon",
+          "destinationRecordId": "seafaring_canon_6",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "lore.canon",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_seafaring",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "lore.premise",
+          "destinationCollection": "lore",
+          "destinationRecordId": "seafaring_premise",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "lore.rules[0]",
+          "destinationCollection": "world-rules",
+          "destinationRecordId": "seafaring_rule_1",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "lore.rules[1]",
+          "destinationCollection": "world-rules",
+          "destinationRecordId": "seafaring_rule_2",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "lore.rules[2]",
+          "destinationCollection": "world-rules",
+          "destinationRecordId": "seafaring_rule_3",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "lore.rules[3]",
+          "destinationCollection": "world-rules",
+          "destinationRecordId": "seafaring_rule_4",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "lore.rules[4]",
+          "destinationCollection": "world-rules",
+          "destinationRecordId": "seafaring_rule_5",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "lore.rules",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_seafaring",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "lore.tone",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_seafaring",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "lore.tropes[0]",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_seafaring",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "lore.tropes[1]",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_seafaring",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "lore.tropes[2]",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_seafaring",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "lore.tropes[3]",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_seafaring",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "lore.tropes[4]",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_seafaring",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "lore.tropes",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_seafaring",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "lore",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_seafaring",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "name",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_seafaring",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "narrationDirective",
+          "destinationCollection": "narrative-conventions",
+          "destinationRecordId": "seafaring_narration",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[0].name",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_seafaring_origin_1",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[0].resources.coin",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_seafaring_origin_1",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[0].resources.supplies",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_seafaring_origin_1",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[0].resources",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_seafaring_origin_1",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[0].stage",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_seafaring_origin_1",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[0]",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_seafaring_origin_1",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[1].name",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_seafaring_origin_2",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[1].resources.coin",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_seafaring_origin_2",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[1].resources.crew_loyalty",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_seafaring_origin_2",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[1].resources",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_seafaring_origin_2",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[1].stage",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_seafaring_origin_2",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[1]",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_seafaring_origin_2",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[2].name",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_seafaring_origin_3",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[2].resources.coin",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_seafaring_origin_3",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[2].resources.crew_loyalty",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_seafaring_origin_3",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[2].resources",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_seafaring_origin_3",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[2].stage",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_seafaring_origin_3",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[2]",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_seafaring_origin_3",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_seafaring",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "progression.baseNeed",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_seafaring",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.name",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_seafaring",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages[0].name",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_seafaring",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages[0]",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_seafaring",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages[1].name",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_seafaring",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages[1]",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_seafaring",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages[2].name",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_seafaring",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages[2]",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_seafaring",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages[3].name",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_seafaring",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages[3]",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_seafaring",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages[4].name",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_seafaring",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages[4]",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_seafaring",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_seafaring",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_seafaring",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "resources[0].id",
+          "destinationCollection": "resources",
+          "destinationRecordId": "seafaring_coin",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "resources[0].name",
+          "destinationCollection": "resources",
+          "destinationRecordId": "seafaring_coin",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "resources[0].start",
+          "destinationCollection": "resources",
+          "destinationRecordId": "seafaring_coin",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "resources[0]",
+          "destinationCollection": "resources",
+          "destinationRecordId": "seafaring_coin",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "resources[1].id",
+          "destinationCollection": "resources",
+          "destinationRecordId": "seafaring_supplies",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "resources[1].name",
+          "destinationCollection": "resources",
+          "destinationRecordId": "seafaring_supplies",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "resources[1].start",
+          "destinationCollection": "resources",
+          "destinationRecordId": "seafaring_supplies",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "resources[1]",
+          "destinationCollection": "resources",
+          "destinationRecordId": "seafaring_supplies",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "resources[2].id",
+          "destinationCollection": "resources",
+          "destinationRecordId": "seafaring_crew_loyalty",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "resources[2].name",
+          "destinationCollection": "resources",
+          "destinationRecordId": "seafaring_crew_loyalty",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "resources[2].start",
+          "destinationCollection": "resources",
+          "destinationRecordId": "seafaring_crew_loyalty",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "resources[2]",
+          "destinationCollection": "resources",
+          "destinationRecordId": "seafaring_crew_loyalty",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "resources",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_seafaring",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "traits.labelA",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "seafaring_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.labelB",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "seafaring_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[0].id",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "seafaring_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[0].mult",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "seafaring_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[0].name",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "seafaring_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[0].weight",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "seafaring_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[0]",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "seafaring_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[1].id",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "seafaring_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[1].mult",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "seafaring_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[1].name",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "seafaring_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[1].weight",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "seafaring_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[1]",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "seafaring_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[2].id",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "seafaring_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[2].mult",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "seafaring_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[2].name",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "seafaring_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[2].weight",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "seafaring_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[2]",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "seafaring_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[3].id",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "seafaring_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[3].mult",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "seafaring_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[3].name",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "seafaring_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[3].weight",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "seafaring_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[3]",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "seafaring_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "seafaring_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[0].id",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "seafaring_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[0].mult",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "seafaring_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[0].name",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "seafaring_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[0].weight",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "seafaring_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[0]",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "seafaring_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[1].id",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "seafaring_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[1].mult",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "seafaring_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[1].name",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "seafaring_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[1].weight",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "seafaring_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[1]",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "seafaring_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[2].id",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "seafaring_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[2].mult",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "seafaring_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[2].name",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "seafaring_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[2].weight",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "seafaring_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[2]",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "seafaring_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[3].id",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "seafaring_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[3].mult",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "seafaring_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[3].name",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "seafaring_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[3].weight",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "seafaring_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[3]",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "seafaring_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "seafaring_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "seafaring_traits",
+          "classification": "semantic"
+        }
+      ],
+      "legacyPayload": {
+        "id": "seafaring",
+        "name": "Tideborn Seas",
+        "genre": "Seafaring Adventure / Pirate Age",
+        "description": "Oceanic empires, pirate fleets, ancient sea-gods, cursed waters, and the hunt for the Drowned Crown.",
+        "defaultRules": "Wind, current, hull integrity, and crew loyalty decide every voyage; the sea keeps no secrets forever.",
+        "narrationDirective": "Narrate with salt-spray seafaring adventure: emphasize shipboard life, weather and navigation, naval combat, port intrigue, and the mystery of the deep.",
+        "lore": {
+          "premise": "The Endless Ocean holds a thousand isles, dead empires beneath the waves, and the Drowned Crown said to command the tides themselves. Merchant companies, naval powers, pirate armadas and sea-god cults all hunt for it. Storms are alive, the deep remembers, and every voyage is a wager.",
+          "canon": [
+            "Ships are rated by hull class, gun deck count, and enchantment tier; crews are bound by articles and shares.",
+            "The Great Currents connect major ports; off-current waters hide ruins, monsters and pirate havens.",
+            "Sea-gods and tide spirits bargain for worship, sacrifice or service; their marks appear on the chosen.",
+            "The Admiralty, the Free Companies, the Corsair Courts and the Deep Cults are the four great powers.",
+            "Navigation uses star charts, current maps, and tide-caller intuition; losing the way means death.",
+            "Salvage, spice, rare timber and ancient relics drive the economy; the Crown would rewrite it all."
+          ],
+          "rules": [
+            "Ship condition, supplies and crew morale are tracked; neglect sinks you faster than cannon.",
+            "Storms, beasts and rival sails are daily threats; running is often wiser than fighting.",
+            "Tide Marks grant power but bind the bearer to a sea-god's agenda; marks can be read by others.",
+            "Port law, admiralty warrants and corsair codes create overlapping jurisdictions.",
+            "The deep holds pressure, darkness and things that do not forgive."
+          ],
+          "tone": "Salty, daring, mysterious with ancient dread",
+          "tropes": [
+            "Storm chase",
+            "Port intrigue",
+            "Sunken ruin dive",
+            "Cursed treasure",
+            "Sea-god bargain"
+          ]
+        },
+        "calendar": {
+          "minutesPerDay": 1440,
+          "daysPerYear": 365,
+          "startYear": 1620
+        },
+        "progression": {
+          "name": "Sea Rank",
+          "baseNeed": 100,
+          "stages": [
+            {
+              "name": "Deckhand"
+            },
+            {
+              "name": "Able Sailor"
+            },
+            {
+              "name": "Quartermaster / Gunner"
+            },
+            {
+              "name": "Captain / Fleet Officer"
+            },
+            {
+              "name": "Admiral / Corsair Lord"
+            }
+          ]
+        },
+        "traits": {
+          "labelA": "Seafarer's Calling",
+          "labelB": "Sea-God Mark",
+          "optionsA": [
+            {
+              "id": "navigator",
+              "name": "Navigator's Instinct",
+              "mult": 1.15,
+              "weight": 10
+            },
+            {
+              "id": "gunner",
+              "name": "Gunner's Eye",
+              "mult": 1.15,
+              "weight": 10
+            },
+            {
+              "id": "cutlass",
+              "name": "Cutlass Footwork",
+              "mult": 1.1,
+              "weight": 10
+            },
+            {
+              "id": "shipwright",
+              "name": "Shipwright's Hands",
+              "mult": 1.1,
+              "weight": 8
+            }
+          ],
+          "optionsB": [
+            {
+              "id": "none",
+              "name": "Unmarked",
+              "mult": 0.95,
+              "weight": 50
+            },
+            {
+              "id": "storm_touched",
+              "name": "Storm-Touched",
+              "mult": 1.25,
+              "weight": 12
+            },
+            {
+              "id": "tide_caller",
+              "name": "Tide-Caller Mark",
+              "mult": 1.3,
+              "weight": 10
+            },
+            {
+              "id": "deep_sight",
+              "name": "Deep-Sight",
+              "mult": 1.2,
+              "weight": 10
+            }
+          ]
+        },
+        "attributes": [
+          {
+            "id": "seamanship",
+            "name": "Seamanship & Command",
+            "base": 10
+          },
+          {
+            "id": "gunnery",
+            "name": "Gunnery & Tactics",
+            "base": 10
+          },
+          {
+            "id": "survival",
+            "name": "Survival & Swim",
+            "base": 10
+          },
+          {
+            "id": "tide_sense",
+            "name": "Tide Sense",
+            "base": 10
+          }
+        ],
+        "resources": [
+          {
+            "id": "coin",
+            "name": "Trade Coin",
+            "start": 200
+          },
+          {
+            "id": "supplies",
+            "name": "Ship Stores",
+            "start": 50
+          },
+          {
+            "id": "crew_loyalty",
+            "name": "Crew Loyalty",
+            "start": 10
+          }
+        ],
+        "factionRanks": [
+          "Sailor",
+          "Bosun",
+          "Quartermaster",
+          "Captain",
+          "Fleet Commander"
+        ],
+        "origins": [
+          {
+            "name": "Press-Ganged Landsman",
+            "stage": 0,
+            "resources": {
+              "coin": 20,
+              "supplies": 10
+            }
+          },
+          {
+            "name": "Merchant Apprentice",
+            "stage": 1,
+            "resources": {
+              "coin": 500,
+              "crew_loyalty": 10
+            }
+          },
+          {
+            "name": "Corsair Rigger",
+            "stage": 0,
+            "resources": {
+              "coin": 150,
+              "crew_loyalty": 5
+            }
+          }
+        ]
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "seafaring",
+      "kind": "legacy-bundle",
+      "payload": {
+        "id": "seafaring",
+        "name": "Tideborn Seas",
+        "genre": "Seafaring Adventure / Pirate Age",
+        "description": "Oceanic empires, pirate fleets, ancient sea-gods, cursed waters, and the hunt for the Drowned Crown.",
+        "defaultRules": "Wind, current, hull integrity, and crew loyalty decide every voyage; the sea keeps no secrets forever.",
+        "narrationDirective": "Narrate with salt-spray seafaring adventure: emphasize shipboard life, weather and navigation, naval combat, port intrigue, and the mystery of the deep.",
+        "lore": {
+          "premise": "The Endless Ocean holds a thousand isles, dead empires beneath the waves, and the Drowned Crown said to command the tides themselves. Merchant companies, naval powers, pirate armadas and sea-god cults all hunt for it. Storms are alive, the deep remembers, and every voyage is a wager.",
+          "canon": [
+            "Ships are rated by hull class, gun deck count, and enchantment tier; crews are bound by articles and shares.",
+            "The Great Currents connect major ports; off-current waters hide ruins, monsters and pirate havens.",
+            "Sea-gods and tide spirits bargain for worship, sacrifice or service; their marks appear on the chosen.",
+            "The Admiralty, the Free Companies, the Corsair Courts and the Deep Cults are the four great powers.",
+            "Navigation uses star charts, current maps, and tide-caller intuition; losing the way means death.",
+            "Salvage, spice, rare timber and ancient relics drive the economy; the Crown would rewrite it all."
+          ],
+          "rules": [
+            "Ship condition, supplies and crew morale are tracked; neglect sinks you faster than cannon.",
+            "Storms, beasts and rival sails are daily threats; running is often wiser than fighting.",
+            "Tide Marks grant power but bind the bearer to a sea-god's agenda; marks can be read by others.",
+            "Port law, admiralty warrants and corsair codes create overlapping jurisdictions.",
+            "The deep holds pressure, darkness and things that do not forgive."
+          ],
+          "tone": "Salty, daring, mysterious with ancient dread",
+          "tropes": [
+            "Storm chase",
+            "Port intrigue",
+            "Sunken ruin dive",
+            "Cursed treasure",
+            "Sea-god bargain"
+          ]
+        },
+        "calendar": {
+          "minutesPerDay": 1440,
+          "daysPerYear": 365,
+          "startYear": 1620
+        },
+        "progression": {
+          "name": "Sea Rank",
+          "baseNeed": 100,
+          "stages": [
+            {
+              "name": "Deckhand"
+            },
+            {
+              "name": "Able Sailor"
+            },
+            {
+              "name": "Quartermaster / Gunner"
+            },
+            {
+              "name": "Captain / Fleet Officer"
+            },
+            {
+              "name": "Admiral / Corsair Lord"
+            }
+          ]
+        },
+        "traits": {
+          "labelA": "Seafarer's Calling",
+          "labelB": "Sea-God Mark",
+          "optionsA": [
+            {
+              "id": "navigator",
+              "name": "Navigator's Instinct",
+              "mult": 1.15,
+              "weight": 10
+            },
+            {
+              "id": "gunner",
+              "name": "Gunner's Eye",
+              "mult": 1.15,
+              "weight": 10
+            },
+            {
+              "id": "cutlass",
+              "name": "Cutlass Footwork",
+              "mult": 1.1,
+              "weight": 10
+            },
+            {
+              "id": "shipwright",
+              "name": "Shipwright's Hands",
+              "mult": 1.1,
+              "weight": 8
+            }
+          ],
+          "optionsB": [
+            {
+              "id": "none",
+              "name": "Unmarked",
+              "mult": 0.95,
+              "weight": 50
+            },
+            {
+              "id": "storm_touched",
+              "name": "Storm-Touched",
+              "mult": 1.25,
+              "weight": 12
+            },
+            {
+              "id": "tide_caller",
+              "name": "Tide-Caller Mark",
+              "mult": 1.3,
+              "weight": 10
+            },
+            {
+              "id": "deep_sight",
+              "name": "Deep-Sight",
+              "mult": 1.2,
+              "weight": 10
+            }
+          ]
+        },
+        "attributes": [
+          {
+            "id": "seamanship",
+            "name": "Seamanship & Command",
+            "base": 10
+          },
+          {
+            "id": "gunnery",
+            "name": "Gunnery & Tactics",
+            "base": 10
+          },
+          {
+            "id": "survival",
+            "name": "Survival & Swim",
+            "base": 10
+          },
+          {
+            "id": "tide_sense",
+            "name": "Tide Sense",
+            "base": 10
+          }
+        ],
+        "resources": [
+          {
+            "id": "coin",
+            "name": "Trade Coin",
+            "start": 200
+          },
+          {
+            "id": "supplies",
+            "name": "Ship Stores",
+            "start": 50
+          },
+          {
+            "id": "crew_loyalty",
+            "name": "Crew Loyalty",
+            "start": 10
+          }
+        ],
+        "factionRanks": [
+          "Sailor",
+          "Bosun",
+          "Quartermaster",
+          "Captain",
+          "Fleet Commander"
+        ],
+        "origins": [
+          {
+            "name": "Press-Ganged Landsman",
+            "stage": 0,
+            "resources": {
+              "coin": 20,
+              "supplies": 10
+            }
+          },
+          {
+            "name": "Merchant Apprentice",
+            "stage": 1,
+            "resources": {
+              "coin": 500,
+              "crew_loyalty": 10
+            }
+          },
+          {
+            "name": "Corsair Rigger",
+            "stage": 0,
+            "resources": {
+              "coin": 150,
+              "crew_loyalty": 5
+            }
+          }
+        ]
+      },
+      "provenance": {
+        "legacyId": "seafaring",
+        "legacyCategory": "legacy-preset",
+        "sourceFile": "data/presets.js",
+        "snapshotFile": "legacy-presets/seafaring.json",
+        "sourcePath": "",
+        "sourceHash": "f870111a45a269ce3688b6fa66f2bf01ffa1030646c8e92e7fa99eb91dfce688"
+      }
+    },
+    "sourceHash": "f58878d641c91b1786ecc2c145795b85fe26c042d87df18a9bd5d75d74765e03",
+    "sourcePayloadHash": "f870111a45a269ce3688b6fa66f2bf01ffa1030646c8e92e7fa99eb91dfce688",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "legacy-presets",
+      "sourceFile": "seafaring.json",
+      "sourceFields": [
+        "attributes",
+        "calendar",
+        "defaultRules",
+        "description",
+        "factionRanks",
+        "genre",
+        "id",
+        "lore",
+        "name",
+        "narrationDirective",
+        "origins",
+        "progression",
+        "resources",
+        "traits"
+      ],
+      "fieldMappingCount": 147,
+      "fieldMappingClassification": {
+        "semantic": 124,
+        "preserved": 23
+      }
+    },
+    "rawLegacyAliases": [
+      "seafaring"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "composition",
+      "subtype": null,
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "attributes",
+          "progression",
+          "resources"
+        ],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-dependencies",
+        "validate-composition",
+        "compose-deterministically",
+        "emit-conflict-diagnostics"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "521041ab4b09b5c1d0821715a75cee32007034cd8d4d0306a8fb298ee499f208"
+  }
+}

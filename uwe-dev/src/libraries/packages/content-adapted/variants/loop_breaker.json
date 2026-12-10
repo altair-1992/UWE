@@ -1,0 +1,390 @@
+{
+  "id": "content.variants.loop_breaker",
+  "type": "variant",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Loop Breaker",
+  "description": "You relive the same day — until you break the cycle.",
+  "tags": [
+    "h5.6a-reconciled",
+    "temporal-mechanics-overlay",
+    "legacy-parent:time_timelines"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/variants/loop_breaker.json",
+    "legacyIds": [
+      "variants:loop_breaker",
+      "loop_breaker"
+    ],
+    "legacyCategory": "variant-package-contribution",
+    "transformation": "h5.6a-cross-foundation-taxonomy-adapter-v1",
+    "notes": [
+      "Time Timelines is a temporal-mechanics layer, not a world foundation. It composes with a selected world foundation.",
+      "Full original source record retained in extensions.migrationRecord.",
+      "Cross-foundation compatibility is permissive; campaign composition must validate conflicts before activation."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "foundations": [
+      "content.foundations.cultivation",
+      "content.foundations.custom",
+      "content.foundations.grimdark",
+      "content.foundations.high_fantasy",
+      "content.foundations.low_fantasy",
+      "content.foundations.post_apocalyptic",
+      "content.foundations.scifi",
+      "content.foundations.seafaring",
+      "content.foundations.system_gates",
+      "content.foundations.tower_trials",
+      "content.foundations.urban_fantasy",
+      "content.foundations.wuxia"
+    ],
+    "notes": [
+      "Time Timelines is a temporal-mechanics layer, not a world foundation. It composes with a selected world foundation.",
+      "No foundation is silently selected as the sole parent."
+    ]
+  },
+  "contributions": {
+    "parentFoundations": [
+      "content.foundations.cultivation",
+      "content.foundations.custom",
+      "content.foundations.grimdark",
+      "content.foundations.high_fantasy",
+      "content.foundations.low_fantasy",
+      "content.foundations.post_apocalyptic",
+      "content.foundations.scifi",
+      "content.foundations.seafaring",
+      "content.foundations.system_gates",
+      "content.foundations.tower_trials",
+      "content.foundations.urban_fantasy",
+      "content.foundations.wuxia"
+    ],
+    "mergePolicy": {
+      "content/lore/tropes": "replace",
+      "content/canon": "add",
+      "content/worldRules": "add",
+      "content/traits/optionsA": "add",
+      "content/traits/optionsB": "add",
+      "content/origins": "add",
+      "content/characterPools": "extend"
+    },
+    "content": {
+      "lore": {
+        "premise": "You are trapped in a time loop, reliving the same period over and over. Each loop teaches you more, but escaping requires finding the trigger.",
+        "tone": "Groundhog repetition, iterative learning, escape urgency.",
+        "tropes": {
+          "mode": "replace",
+          "items": [
+            "Time loop",
+            "Death reset",
+            "Perfect knowledge loop",
+            "Trigger discovery"
+          ]
+        }
+      },
+      "canon": {
+        "mode": "append",
+        "items": [
+          "The loop resets on death or a fixed time.",
+          "Memories persist across loops; physical items do not.",
+          "Each iteration reveals new details and choices."
+        ]
+      },
+      "worldRules": {
+        "mode": "append",
+        "items": [
+          "Loop length is fixed and cannot be extended.",
+          "Breaking the loop requires a specific action or revelation."
+        ]
+      },
+      "traits": {
+        "labelA": "Loop Role",
+        "labelB": "Iteration Count",
+        "optionsA": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "first_loop",
+              "name": "First Loop",
+              "mult": 1,
+              "weight": 20
+            },
+            {
+              "id": "hundredth_loop",
+              "name": "Hundredth Loop",
+              "mult": 1.3,
+              "weight": 4
+            }
+          ]
+        },
+        "optionsB": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "loop_aware",
+              "name": "Loop Aware",
+              "mult": 1.15,
+              "weight": 10
+            },
+            {
+              "id": "trigger_seeker",
+              "name": "Trigger Seeker",
+              "mult": 1.2,
+              "weight": 8
+            }
+          ]
+        }
+      },
+      "origins": {
+        "mode": "append",
+        "items": [
+          {
+            "name": "Loop Victim",
+            "stage": 0,
+            "resources": {}
+          },
+          {
+            "name": "Veteran Looper",
+            "stage": 1,
+            "resources": {}
+          }
+        ]
+      },
+      "characterPools": {
+        "bodies": [
+          "Loop-Weathered Frame",
+          "Cycle-Broken Build"
+        ],
+        "aptitudes": [
+          "Pattern Recognition",
+          "Loop Timing"
+        ],
+        "techniques": [
+          "Reset Memory",
+          "Loop Break"
+        ],
+        "professions": [
+          "Loop Breaker",
+          "Cycle Scholar"
+        ],
+        "regions": [
+          "Loop Anchor",
+          "Reset Point"
+        ],
+        "places": [
+          "Loop Start",
+          "Break Threshold"
+        ]
+      },
+      "scenarioContext": {
+        "tagline": "You relive the same day — until you break the cycle.",
+        "worldName": "Chronos Fracture — Loop Breaker"
+      }
+    },
+    "presentation": {
+      "skin": {
+        "badge": "🔄",
+        "titles": {
+          "start": "Loop Breaker"
+        }
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "loop_breaker",
+      "kind": "variant-package-contribution",
+      "payload": {
+        "id": "loop_breaker",
+        "name": "Loop Breaker",
+        "tagline": "You relive the same day — until you break the cycle.",
+        "worldName": "Chronos Fracture — Loop Breaker",
+        "lore": {
+          "premise": "You are trapped in a time loop, reliving the same period over and over. Each loop teaches you more, but escaping requires finding the trigger.",
+          "canon": {
+            "mode": "append",
+            "items": [
+              "The loop resets on death or a fixed time.",
+              "Memories persist across loops; physical items do not.",
+              "Each iteration reveals new details and choices."
+            ]
+          },
+          "rules": {
+            "mode": "append",
+            "items": [
+              "Loop length is fixed and cannot be extended.",
+              "Breaking the loop requires a specific action or revelation."
+            ]
+          },
+          "tone": "Groundhog repetition, iterative learning, escape urgency.",
+          "tropes": {
+            "mode": "replace",
+            "items": [
+              "Time loop",
+              "Death reset",
+              "Perfect knowledge loop",
+              "Trigger discovery"
+            ]
+          }
+        },
+        "traits": {
+          "labelA": "Loop Role",
+          "labelB": "Iteration Count",
+          "optionsA": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "first_loop",
+                "name": "First Loop",
+                "mult": 1,
+                "weight": 20
+              },
+              {
+                "id": "hundredth_loop",
+                "name": "Hundredth Loop",
+                "mult": 1.3,
+                "weight": 4
+              }
+            ]
+          },
+          "optionsB": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "loop_aware",
+                "name": "Loop Aware",
+                "mult": 1.15,
+                "weight": 10
+              },
+              {
+                "id": "trigger_seeker",
+                "name": "Trigger Seeker",
+                "mult": 1.2,
+                "weight": 8
+              }
+            ]
+          }
+        },
+        "origins": {
+          "mode": "append",
+          "items": [
+            {
+              "name": "Loop Victim",
+              "stage": 0,
+              "resources": {}
+            },
+            {
+              "name": "Veteran Looper",
+              "stage": 1,
+              "resources": {}
+            }
+          ]
+        },
+        "pool": {
+          "bodies": [
+            "Loop-Weathered Frame",
+            "Cycle-Broken Build"
+          ],
+          "aptitudes": [
+            "Pattern Recognition",
+            "Loop Timing"
+          ],
+          "techniques": [
+            "Reset Memory",
+            "Loop Break"
+          ],
+          "professions": [
+            "Loop Breaker",
+            "Cycle Scholar"
+          ],
+          "regions": [
+            "Loop Anchor",
+            "Reset Point"
+          ],
+          "places": [
+            "Loop Start",
+            "Break Threshold"
+          ]
+        },
+        "skin": {
+          "badge": "🔄",
+          "titles": {
+            "start": "Loop Breaker"
+          }
+        },
+        "mainId": "time_timelines"
+      },
+      "provenance": {
+        "legacyId": "loop_breaker",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/loop_breaker.json",
+        "sourcePath": "",
+        "sourceHash": "a1d0a3255f5c50889bf4e4a90a7cd2abd2988fa7b8d48de056946759f85ef5bf"
+      }
+    },
+    "sourceHash": "c4adc94fd38874769e19018583f00aa322d63eb457b6a8dcf88e74fe0ede22a8",
+    "sourcePayloadHash": "a1d0a3255f5c50889bf4e4a90a7cd2abd2988fa7b8d48de056946759f85ef5bf",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "variants",
+      "legacyParent": "time_timelines",
+      "classification": "temporal-mechanics-overlay",
+      "mappedKeys": [
+        "lore",
+        "canon",
+        "worldRules",
+        "traits",
+        "origins",
+        "characterPools",
+        "scenarioContext"
+      ],
+      "mergePolicyCoverage": [
+        "content/lore/tropes",
+        "content/canon",
+        "content/worldRules",
+        "content/traits/optionsA",
+        "content/traits/optionsB",
+        "content/origins",
+        "content/characterPools"
+      ],
+      "h5_6a": {
+        "taxonomyReason": "Time Timelines is a temporal-mechanics layer, not a world foundation. It composes with a selected world foundation.",
+        "runtimeActivation": "deferred-to-H5.6h"
+      }
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "world-variant",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-parent-and-compatibility",
+        "compose-variant-contributions",
+        "resolve-merge-policy"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "0ef2d9e762b0062695eb484b6053a596bb7ee5f3fd6a4b97c0ce7590173ab75a"
+  }
+}

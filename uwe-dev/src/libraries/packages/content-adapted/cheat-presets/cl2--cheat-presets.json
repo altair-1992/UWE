@@ -1,0 +1,166 @@
+{
+  "id": "content.cheat-presets.cl2",
+  "type": "cheat-preset",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Gacha / Summon Shop",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "cheat-presets"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/cheat-presets/cl2.json",
+    "legacyIds": [
+      "cheat-presets:cl2"
+    ],
+    "legacyCategory": "cheat-presets",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "No geographic structure or spatial mechanics are inferred beyond source fields.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "cheatPreset": {
+      "name": "Gacha / Summon Shop",
+      "category": "Systems",
+      "limits": "Currency is rare; results are random; bad pulls cost dearly",
+      "stages": [
+        "Common Pulls",
+        "Rare Pulls",
+        "Epic Pulls",
+        "Legendary Pulls",
+        "Pity Mastery"
+      ],
+      "details": {
+        "overview": "A summon or gacha interface that exchanges a defined currency or offering for random or selected outcomes.",
+        "capabilities": "Summon beings, items, skills, blueprints or temporary support; rarity tiers and pity mechanics can be configured.",
+        "activation": "Requires a valid banner, pool, offering and summoning condition. Define whether summons are immediate, delayed or require a location.",
+        "progression": "Unlock banners, higher rarity pools, targeted selection, fusion or guaranteed outcomes through milestones.",
+        "resources": "Specify currency sources, costs, pity counters, duplicate conversion and whether resources can be earned outside the system.",
+        "risks": "Randomness, unwanted summons, contractual obligations, duplicate outcomes, summoning signatures or entities resisting control.",
+        "hooks": "Are summoned beings autonomous people, constructs, echoes or objects? What rights and agency do they retain?"
+      },
+      "customFields": {
+        "id": "cl2",
+        "cat": "Systems",
+        "name": "Gacha / Summon Shop",
+        "limits": "Currency is rare; results are random; bad pulls cost dearly",
+        "stages": [
+          "Common Pulls",
+          "Rare Pulls",
+          "Epic Pulls",
+          "Legendary Pulls",
+          "Pity Mastery"
+        ],
+        "details": {
+          "overview": "A summon or gacha interface that exchanges a defined currency or offering for random or selected outcomes.",
+          "capabilities": "Summon beings, items, skills, blueprints or temporary support; rarity tiers and pity mechanics can be configured.",
+          "activation": "Requires a valid banner, pool, offering and summoning condition. Define whether summons are immediate, delayed or require a location.",
+          "progression": "Unlock banners, higher rarity pools, targeted selection, fusion or guaranteed outcomes through milestones.",
+          "resources": "Specify currency sources, costs, pity counters, duplicate conversion and whether resources can be earned outside the system.",
+          "risks": "Randomness, unwanted summons, contractual obligations, duplicate outcomes, summoning signatures or entities resisting control.",
+          "hooks": "Are summoned beings autonomous people, constructs, echoes or objects? What rights and agency do they retain?"
+        }
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "cl2",
+      "kind": "cheat-template",
+      "payload": {
+        "id": "cl2",
+        "cat": "Systems",
+        "name": "Gacha / Summon Shop",
+        "limits": "Currency is rare; results are random; bad pulls cost dearly",
+        "stages": [
+          "Common Pulls",
+          "Rare Pulls",
+          "Epic Pulls",
+          "Legendary Pulls",
+          "Pity Mastery"
+        ],
+        "details": {
+          "overview": "A summon or gacha interface that exchanges a defined currency or offering for random or selected outcomes.",
+          "capabilities": "Summon beings, items, skills, blueprints or temporary support; rarity tiers and pity mechanics can be configured.",
+          "activation": "Requires a valid banner, pool, offering and summoning condition. Define whether summons are immediate, delayed or require a location.",
+          "progression": "Unlock banners, higher rarity pools, targeted selection, fusion or guaranteed outcomes through milestones.",
+          "resources": "Specify currency sources, costs, pity counters, duplicate conversion and whether resources can be earned outside the system.",
+          "risks": "Randomness, unwanted summons, contractual obligations, duplicate outcomes, summoning signatures or entities resisting control.",
+          "hooks": "Are summoned beings autonomous people, constructs, echoes or objects? What rights and agency do they retain?"
+        }
+      },
+      "provenance": {
+        "legacyId": "2",
+        "legacyCategory": "legacy-cheat-template",
+        "sourceFile": "data/cheat-library.js",
+        "snapshotFile": "cheats/2.json",
+        "sourcePath": "",
+        "sourceHash": "54c290129f88c7ae5821ec8fe6f9b2418775da3d53aebd84a7f5f4cf98ce6e66"
+      }
+    },
+    "sourceHash": "7a60a6feebd90c9cbcc548b3e0c4626b991aa25c1dc784db4f434aa6d0eec751",
+    "sourcePayloadHash": "54c290129f88c7ae5821ec8fe6f9b2418775da3d53aebd84a7f5f4cf98ce6e66",
+    "legacyAliases": [
+      "2"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "cheat-presets",
+      "sourceFile": "cl2.json",
+      "sourceFields": [
+        "cat",
+        "details",
+        "id",
+        "limits",
+        "name",
+        "stages"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "player-modifier",
+      "subtype": null,
+      "method": "context_inferred",
+      "confidence": "medium",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [
+            "summoning"
+          ],
+          "candidateEffectFamilies": [
+            "summoning"
+          ],
+          "evidence": "name-description-and-preserved-payload-keyword-match"
+        }
+      },
+      "executionLifecycle": [
+        "validate-permission-and-scope",
+        "apply-bounded-modifier",
+        "record-modifier-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "8fb057dd03e3ec5da63e1cb362eb8fe237703c7d4cc2f977ab8f5838f76a9c4c"
+  }
+}

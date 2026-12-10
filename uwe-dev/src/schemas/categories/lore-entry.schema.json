@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "uwe://schemas/categories/lore-entry.schema.json",
+  "title": "UWE Lore Entry Package",
+  "description": "Individually addressable lore entry optimized for selective retrieval.",
+  "allOf": [
+    {
+      "$ref": "uwe://schemas/content-package.schema.json"
+    }
+  ],
+  "properties": {
+    "type": {
+      "const": "lore-entry"
+    },
+    "contributions": {
+      "type": "object",
+      "required": [
+        "entry"
+      ],
+      "properties": {
+        "entry": {
+          "type": "object",
+          "required": [
+            "key",
+            "title",
+            "body"
+          ],
+          "properties": {
+            "key": {
+              "$ref": "uwe://schemas/common-definitions.schema.json#/$defs/id"
+            },
+            "title": {
+              "type": "string"
+            },
+            "body": {
+              "type": "string"
+            },
+            "summary": {
+              "type": "string"
+            },
+            "category": {
+              "type": "string"
+            },
+            "tags": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "relatedRefs": {
+              "$ref": "uwe://schemas/common-definitions.schema.json#/$defs/referenceList"
+            },
+            "retrievalHints": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "visibility": {
+              "enum": [
+                "public",
+                "known",
+                "hidden",
+                "restricted",
+                "author-only"
+              ]
+            },
+            "source": {
+              "$ref": "uwe://schemas/common-definitions.schema.json#/$defs/source"
+            }
+          },
+          "additionalProperties": true
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "required": [
+    "type",
+    "contributions"
+  ],
+  "unevaluatedProperties": false
+}

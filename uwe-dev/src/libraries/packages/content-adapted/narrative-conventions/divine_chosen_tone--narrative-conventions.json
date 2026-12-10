@@ -1,0 +1,108 @@
+{
+  "id": "content.narrative-conventions.divine_chosen_tone",
+  "type": "narrative-convention",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Divine, awed, politically charged.",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "narrative-conventions"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/narrative-conventions/divine_chosen_tone.json",
+    "legacyIds": [
+      "narrative-conventions:divine_chosen_tone"
+    ],
+    "legacyCategory": "narrative-conventions",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Narrative convention is narration-only; no simulation or character mechanics are inferred.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "convention": {
+      "kind": "tone",
+      "value": "Divine, awed, politically charged.",
+      "text": "Divine, awed, politically charged.",
+      "application": "narrative-only",
+      "customFields": {
+        "type": "tone",
+        "text": "Divine, awed, politically charged."
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "divine_chosen_tone",
+      "kind": "definition",
+      "payload": {
+        "type": "tone",
+        "text": "Divine, awed, politically charged."
+      },
+      "provenance": {
+        "legacyId": "divine_chosen",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/divine_chosen.json",
+        "sourcePath": "lore.tone",
+        "sourceHash": "3717bf2740f6b30d10179bd14427aadfe5025f90ff7639f64d06aa82ead44b72"
+      }
+    },
+    "sourceHash": "0ca31d947c3169501d33e0833c5b2953e32baeafe50a486514415f59e5961ed4",
+    "sourcePayloadHash": "820b5e5e641a719f700c984f0e45eb74cb47adb65a71a58ce932232ad5a10af6",
+    "legacyAliases": [
+      "divine_chosen"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "narrative-conventions",
+      "sourceFile": "divine_chosen_tone.json",
+      "sourceFields": [
+        "text",
+        "type"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "2c8df6f752f61779fa18a7d0e7696cf66d465bd2717037e855e7a41bdc45208b"
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "id": "street_mage",
+  "kind": "variant-package-contribution",
+  "payload": {
+    "id": "street_mage",
+    "name": "Street Mage",
+    "tagline": "Magic on the sidewalk — cheap, fast, and dangerous.",
+    "worldName": "Midnight Veil City — Street Mage",
+    "lore": {
+      "premise": "You cast spells for cash on street corners — luck charms, curses, and quick fixes. The Veil keeps mundanes blind, but your clients know.",
+      "canon": {
+        "mode": "append",
+        "items": [
+          "Street mages sell minor magic for cash and favors.",
+          "Veil enforcement ignores small-time casters — mostly.",
+          "Every spell leaves a trace that sensitive eyes can see."
+        ]
+      },
+      "rules": {
+        "mode": "append",
+        "items": [
+          "Casting in plain sight risks Veil attention.",
+          "Unpaid clients sometimes curse back."
+        ]
+      },
+      "tone": "Street-level magic, occult hustle, Veil-adjacent life.",
+      "tropes": {
+        "mode": "append",
+        "items": [
+          "Street corner spell",
+          "Veil-adjacent hustle",
+          "Minor curse trade"
+        ]
+      }
+    },
+    "traits": {
+      "labelA": "Magic Street",
+      "labelB": "Client Type",
+      "optionsA": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "luck_charms",
+            "name": "Luck Charm Caster",
+            "mult": 1.1,
+            "weight": 11
+          },
+          {
+            "id": "curse_work",
+            "name": "Curse Worker",
+            "mult": 1.25,
+            "weight": 6
+          }
+        ]
+      },
+      "optionsB": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "quick_fix",
+            "name": "Quick-Fix Mage",
+            "mult": 1.15,
+            "weight": 9
+          },
+          {
+            "id": "occult_hustler",
+            "name": "Occult Hustler",
+            "mult": 1.1,
+            "weight": 13
+          }
+        ]
+      }
+    },
+    "origins": {
+      "mode": "append",
+      "items": [
+        {
+          "name": "Street Corner Caster",
+          "stage": 0,
+          "resources": {}
+        },
+        {
+          "name": "Ex-Court Mage",
+          "stage": 1,
+          "resources": {}
+        }
+      ]
+    },
+    "pool": {
+      "bodies": [
+        "Street-Smart Frame",
+        "Veil-Touched Build"
+      ],
+      "aptitudes": [
+        "Street Magic",
+        "Veil Evasion"
+      ],
+      "techniques": [
+        "Luck Charm",
+        "Quick Curse"
+      ],
+      "professions": [
+        "Street Mage",
+        "Occult Dealer"
+      ],
+      "regions": [
+        "Downtown Alley",
+        "Night Market"
+      ],
+      "places": [
+        "Spell Corner",
+        "Occult Booth"
+      ]
+    },
+    "skin": {
+      "badge": "🔮",
+      "titles": {
+        "start": "Street Mage"
+      }
+    },
+    "mainId": "urban_fantasy"
+  },
+  "provenance": {
+    "legacyId": "street_mage",
+    "legacyCategory": "legacy-variant",
+    "sourceFile": "data/preset-variants.js",
+    "snapshotFile": "variants/street_mage.json",
+    "sourcePath": "",
+    "sourceHash": "ef697fb199c0ab1fc817ff17ac8d4c78a63e1d91cfe5dadde8debd18353894a8"
+  }
+}

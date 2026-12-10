@@ -1,0 +1,220 @@
+{
+  "legacyId": "system_gates",
+  "category": "legacy-preset",
+  "sourceFile": "data/presets.js",
+  "owners": [],
+  "payload": {
+    "id": "system_gates",
+    "name": "Gate Raid Chronicles",
+    "genre": "System Gates / Hunter & Dungeon Gates",
+    "description": "Modern Earth transformed by dimensional Gates, mana-awakened Hunters, Guild politics, and Apex Entity threats.",
+    "defaultRules": "Gates open unpredictably in cities and must be cleared before a Dungeon Breach occurs; Guilds compete for mining and raid rights.",
+    "narrationDirective": "Narrate with modern urban-action immediacy: blend city streets, mana density, Hunter ranks, raid parties, Guild politics, and looming Dungeon Breach danger.",
+    "lore": {
+      "premise": "Two decades ago the first Gate tore open over a major city. Some people awakened mana and became Hunters, and the Hunter Association now rates Gates and Hunters, licenses guilds and regulates loot. Unclosed Gates break and release monsters, so Hunters, governments and guilds live under the same ticking clock.",
+      "canon": [
+        "Gates are rated E through S by danger and must be cleared before a Breach occurs.",
+        "Awakened Hunters are rated E to S by measured mana and are licensed by the Association.",
+        "Mana cores and monster materials power technology, medicine and weapons; guilds compete for raid rights.",
+        "Most awakened are one class (fighter, mage, assassin, healer, tank, ranger or summoner); rare anomalies exist.",
+        "Dungeons have bosses, instance rules and sometimes hidden objectives or twin-gate traps.",
+        "Governments regulate Hunters as strategic assets; foreign powers poach them."
+      ],
+      "rules": [
+        "Rank and class matter; raiding above one's rank is lethal without strategy, gear, numbers or luck.",
+        "Raids need roles, supplies and exit plans; solo hunts are possible but risky.",
+        "Loot, cores and fame are limited; guilds and the Association take cuts.",
+        "Unreported anomalies, hidden abilities and illegal Gate access carry legal and criminal risk.",
+        "A Gate Breach threatens the surrounding city and triggers emergency response."
+      ],
+      "tone": "Modern action with tense urban realism",
+      "tropes": [
+        "Low-rank to top",
+        "Twin gate",
+        "Hidden quest system",
+        "Guild recruitment",
+        "Gate Breach emergency"
+      ]
+    },
+    "calendar": {
+      "minutesPerDay": 1440,
+      "daysPerYear": 365,
+      "startYear": 2026
+    },
+    "progression": {
+      "name": "Hunter Rank",
+      "baseNeed": 100,
+      "stages": [
+        {
+          "name": "E-Rank Awakened"
+        },
+        {
+          "name": "D-Rank Hunter"
+        },
+        {
+          "name": "C-Rank Hunter"
+        },
+        {
+          "name": "B-Rank Elite"
+        },
+        {
+          "name": "A-Rank Strike Leader"
+        },
+        {
+          "name": "S-Rank National Asset"
+        },
+        {
+          "name": "Transcendent Sovereign"
+        }
+      ]
+    },
+    "traits": {
+      "labelA": "Awakening Class",
+      "labelB": "System Blessing",
+      "optionsA": [
+        {
+          "id": "Fighter",
+          "name": "Vanguard Fighter",
+          "mult": 1,
+          "weight": 30
+        },
+        {
+          "id": "Assassin",
+          "name": "Shadow Assassin",
+          "mult": 1.1,
+          "weight": 22
+        },
+        {
+          "id": "Mage",
+          "name": "Elemental Mage",
+          "mult": 1.1,
+          "weight": 22
+        },
+        {
+          "id": "Healer",
+          "name": "Support / Healer",
+          "mult": 1,
+          "weight": 16
+        },
+        {
+          "id": "Summoner",
+          "name": "Sovereign Summoner",
+          "mult": 1.4,
+          "weight": 10
+        },
+        {
+          "id": "Ranger",
+          "name": "Longshot Ranger",
+          "mult": 1.12,
+          "weight": 14
+        }
+      ],
+      "optionsB": [
+        {
+          "id": "Standard",
+          "name": "Fixed Awakening",
+          "mult": 0.9,
+          "weight": 60
+        },
+        {
+          "id": "Player",
+          "name": "System Player",
+          "mult": 1.5,
+          "weight": 20
+        },
+        {
+          "id": "Regressor",
+          "name": "Timeline Regressor",
+          "mult": 1.6,
+          "weight": 12
+        },
+        {
+          "id": "SovereignVessel",
+          "name": "Sovereign Vessel",
+          "mult": 1.8,
+          "weight": 8
+        }
+      ]
+    },
+    "attributes": [
+      {
+        "id": "strength",
+        "name": "Strength",
+        "base": 10
+      },
+      {
+        "id": "agility",
+        "name": "Agility",
+        "base": 10
+      },
+      {
+        "id": "sense",
+        "name": "Perception",
+        "base": 10
+      },
+      {
+        "id": "mana",
+        "name": "Mana Capacity",
+        "base": 10
+      }
+    ],
+    "resources": [
+      {
+        "id": "credits",
+        "name": "Guild Credits ($)",
+        "start": 500
+      },
+      {
+        "id": "mana_cores",
+        "name": "Mana Cores",
+        "start": 0
+      },
+      {
+        "id": "reputation",
+        "name": "Association Fame",
+        "start": 5
+      }
+    ],
+    "factionRanks": [
+      "Porter",
+      "Strike Member",
+      "Vice-Master",
+      "Guild Master",
+      "National Authority"
+    ],
+    "origins": [
+      {
+        "name": "Bottom-rung E-Rank porter",
+        "stage": 0,
+        "resources": {
+          "credits": 200
+        }
+      },
+      {
+        "name": "Twin-Gate Survivor",
+        "stage": 0,
+        "resources": {
+          "credits": 300,
+          "mana_cores": 1
+        }
+      },
+      {
+        "name": "Major Guild Trainee",
+        "stage": 1,
+        "resources": {
+          "credits": 1500,
+          "reputation": 15
+        }
+      },
+      {
+        "name": "Solo Blood-Gate Survivor",
+        "stage": 1,
+        "resources": {
+          "credits": 900,
+          "mana_cores": 2,
+          "reputation": 12
+        }
+      }
+    ]
+  }
+}

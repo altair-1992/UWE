@@ -1,0 +1,105 @@
+{
+  "id": "content.lore.academy_tournament_premise",
+  "type": "lore-entry",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Academy Tournament",
+  "description": "",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/lore/academy_tournament_premise.json",
+    "legacyIds": [
+      "lore:academy_tournament_premise"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5a-direct-text-semantic-adapter-v1",
+    "notes": [
+      "Original source record retained without field loss in extensions.migrationRecord.",
+      "Authority/domain/category defaults are explicitly marked as migration classifications, not asserted source facts."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Legacy compatibility was not inferred where no explicit structured references existed."
+    ]
+  },
+  "contributions": {
+    "entry": {
+      "key": "academy_tournament_premise",
+      "title": "Academy Tournament",
+      "body": "You are competing in the inter-academy tournament where schools battle for prestige, scholarships, and bragging rights. Every match is televised.",
+      "category": "variant",
+      "tags": [],
+      "visibility": "known",
+      "retrievalHints": [
+        "variant"
+      ]
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "academy_tournament_premise",
+      "kind": "definition",
+      "payload": {
+        "title": "Academy Tournament",
+        "text": "You are competing in the inter-academy tournament where schools battle for prestige, scholarships, and bragging rights. Every match is televised.",
+        "scope": "variant"
+      },
+      "provenance": {
+        "legacyId": "academy_tournament",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/academy_tournament.json",
+        "sourcePath": "lore.premise",
+        "sourceHash": "04601f2603b8929c542d61324fe841b8701d16a28604b19e2319f528db2f064f"
+      }
+    },
+    "sourceHash": "8f99a7115402e7583dfa3e50a3969369ffab90f00ee5894385b6b92a3711744f",
+    "sourcePayloadHash": "2e8a147c6935c3549a13e2972e5ac4c8eb31870e0d8ca40f07905506c7bbcf94",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "lore",
+      "contributionKey": "entry",
+      "classification": "direct-text-field"
+    },
+    "rawLegacyAliases": [
+      "academy_tournament_premise"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "knowledge",
+      "subtype": null,
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "scope"
+        ],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-authority-and-scope",
+        "retrieve-context",
+        "apply-canon-or-lore-constraint",
+        "record-knowledge-reference"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "8e1ab0136080b4e0a136adf8458c3a0d79f83f686a8ab39015bfe5cb2d2f76e8"
+  }
+}

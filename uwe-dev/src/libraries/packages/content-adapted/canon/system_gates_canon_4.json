@@ -1,0 +1,109 @@
+{
+  "id": "content.canon.system_gates_canon_4",
+  "type": "canon-entry",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "system_gates_canon_4",
+  "description": "",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/canon/system_gates_canon_4.json",
+    "legacyIds": [
+      "canon:system_gates_canon_4"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5a-direct-text-semantic-adapter-v1",
+    "notes": [
+      "Original source record retained without field loss in extensions.migrationRecord.",
+      "Authority/domain/category defaults are explicitly marked as migration classifications, not asserted source facts."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Legacy compatibility was not inferred where no explicit structured references existed."
+    ]
+  },
+  "contributions": {
+    "entry": {
+      "key": "system_gates_canon_4",
+      "statement": "Most awakened are one class (fighter, mage, assassin, healer, tank, ranger or summoner); rare anomalies exist.",
+      "authority": "provisional",
+      "scope": "legacy-preset",
+      "source": {
+        "type": "legacy-migration",
+        "id": "system_gates"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "system_gates_canon_4",
+      "kind": "definition",
+      "payload": {
+        "text": "Most awakened are one class (fighter, mage, assassin, healer, tank, ranger or summoner); rare anomalies exist.",
+        "scope": "legacy-preset"
+      },
+      "provenance": {
+        "legacyId": "system_gates",
+        "legacyCategory": "legacy-preset",
+        "sourceFile": "data/presets.js",
+        "snapshotFile": "legacy-presets/system_gates.json",
+        "sourcePath": "lore.canon[3]",
+        "sourceHash": "7dd86c2924363c89c82c938bddadf5604aa9cce990283b4334674a516f584062"
+      }
+    },
+    "sourceHash": "65cb12ddfef4585e77e1f0bc6411a9a0918961d79a6ee7a6b069a4351016b70d",
+    "sourcePayloadHash": "121c5268e6e7518eceab185470ccb3c669708b7ddf3c5616ba0fa98467d679e7",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "canon",
+      "contributionKey": "entry",
+      "classification": "direct-text-field"
+    },
+    "rawLegacyAliases": [
+      "system_gates_canon_4"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "knowledge",
+      "subtype": null,
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "scope"
+        ],
+        "keywordCandidates": {
+          "tags": [
+            "healing",
+            "summoning"
+          ],
+          "candidateEffectFamilies": [
+            "healing",
+            "summoning"
+          ],
+          "evidence": "name-description-and-preserved-payload-keyword-match"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-authority-and-scope",
+        "retrieve-context",
+        "apply-canon-or-lore-constraint",
+        "record-knowledge-reference"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "b77b0069e12cfd12806e9c859a7b1e733e6005b33a9f2562d216e60e4d220cc3"
+  }
+}

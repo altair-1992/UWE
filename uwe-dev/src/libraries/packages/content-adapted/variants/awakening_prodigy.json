@@ -1,0 +1,390 @@
+{
+  "id": "content.variants.awakening_prodigy",
+  "type": "variant",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Awakening Prodigy",
+  "description": "Your power just awakened — and it is stronger than anyone expected.",
+  "tags": [
+    "h5.6a-reconciled",
+    "narrative-style-overlay",
+    "legacy-parent:shounen"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/variants/awakening_prodigy.json",
+    "legacyIds": [
+      "variants:awakening_prodigy",
+      "awakening_prodigy"
+    ],
+    "legacyCategory": "variant-package-contribution",
+    "transformation": "h5.6a-cross-foundation-taxonomy-adapter-v1",
+    "notes": [
+      "Shounen is a narrative-style/story-structure layer, not a world foundation. The full original contribution—including lore, rules, traits, origins and character pools—is retained rather than reduced to narrative text.",
+      "Full original source record retained in extensions.migrationRecord.",
+      "Cross-foundation compatibility is permissive; campaign composition must validate conflicts before activation."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "foundations": [
+      "content.foundations.cultivation",
+      "content.foundations.custom",
+      "content.foundations.grimdark",
+      "content.foundations.high_fantasy",
+      "content.foundations.low_fantasy",
+      "content.foundations.post_apocalyptic",
+      "content.foundations.scifi",
+      "content.foundations.seafaring",
+      "content.foundations.system_gates",
+      "content.foundations.tower_trials",
+      "content.foundations.urban_fantasy",
+      "content.foundations.wuxia"
+    ],
+    "notes": [
+      "Shounen is a narrative-style/story-structure layer, not a world foundation. The full original contribution—including lore, rules, traits, origins and character pools—is retained rather than reduced to narrative text.",
+      "No foundation is silently selected as the sole parent."
+    ]
+  },
+  "contributions": {
+    "parentFoundations": [
+      "content.foundations.cultivation",
+      "content.foundations.custom",
+      "content.foundations.grimdark",
+      "content.foundations.high_fantasy",
+      "content.foundations.low_fantasy",
+      "content.foundations.post_apocalyptic",
+      "content.foundations.scifi",
+      "content.foundations.seafaring",
+      "content.foundations.system_gates",
+      "content.foundations.tower_trials",
+      "content.foundations.urban_fantasy",
+      "content.foundations.wuxia"
+    ],
+    "mergePolicy": {
+      "content/lore/tropes": "replace",
+      "content/canon": "add",
+      "content/worldRules": "add",
+      "content/traits/optionsA": "add",
+      "content/traits/optionsB": "add",
+      "content/origins": "add",
+      "content/characterPools": "extend"
+    },
+    "content": {
+      "lore": {
+        "premise": "Your latent power recently awakened, and it is far stronger than normal. The academy wants to study you, rivals want to challenge you, and enemies want to control you.",
+        "tone": "Power discovery, sudden strength, unwanted attention.",
+        "tropes": {
+          "mode": "replace",
+          "items": [
+            "Power awakening",
+            "Prodigy status",
+            "Research interest",
+            "Power rampage"
+          ]
+        }
+      },
+      "canon": {
+        "mode": "append",
+        "items": [
+          "Awakened prodigies have power that exceeds normal students.",
+          "Power control is difficult and can cause collateral damage.",
+          "Researchers and organizations want to observe or exploit you."
+        ]
+      },
+      "worldRules": {
+        "mode": "append",
+        "items": [
+          "Uncontrolled awakening can injure allies and destroy property.",
+          "Power dampeners may be required in populated areas."
+        ]
+      },
+      "traits": {
+        "labelA": "Awakened Power",
+        "labelB": "Control Level",
+        "optionsA": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "raw_power",
+              "name": "Raw Power",
+              "mult": 1.35,
+              "weight": 5
+            },
+            {
+              "id": "refined_power",
+              "name": "Refined Power",
+              "mult": 1.2,
+              "weight": 8
+            }
+          ]
+        },
+        "optionsB": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "poor_control",
+              "name": "Poor Control",
+              "mult": 0.9,
+              "weight": 14
+            },
+            {
+              "id": "power_limit",
+              "name": "Power Limiter",
+              "mult": 1.1,
+              "weight": 11
+            }
+          ]
+        }
+      },
+      "origins": {
+        "mode": "append",
+        "items": [
+          {
+            "name": "Recent Awakener",
+            "stage": 0,
+            "resources": {}
+          },
+          {
+            "name": "Power Study Subject",
+            "stage": 1,
+            "resources": {}
+          }
+        ]
+      },
+      "characterPools": {
+        "bodies": [
+          "Prodigy Frame",
+          "Awakened Build"
+        ],
+        "aptitudes": [
+          "Power Control",
+          "Latent Ability"
+        ],
+        "techniques": [
+          "Awakened Strike",
+          "Power Surge"
+        ],
+        "professions": [
+          "Prodigy Student",
+          "Power Subject"
+        ],
+        "regions": [
+          "Power Lab",
+          "Academy Infirmary"
+        ],
+        "places": [
+          "Containment Room",
+          "Observation Deck"
+        ]
+      },
+      "scenarioContext": {
+        "tagline": "Your power just awakened — and it is stronger than anyone expected.",
+        "worldName": "Rising Star Academy — Awakening Prodigy"
+      }
+    },
+    "presentation": {
+      "skin": {
+        "badge": "⚡",
+        "titles": {
+          "start": "Prodigy"
+        }
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "awakening_prodigy",
+      "kind": "variant-package-contribution",
+      "payload": {
+        "id": "awakening_prodigy",
+        "name": "Awakening Prodigy",
+        "tagline": "Your power just awakened — and it is stronger than anyone expected.",
+        "worldName": "Rising Star Academy — Awakening Prodigy",
+        "lore": {
+          "premise": "Your latent power recently awakened, and it is far stronger than normal. The academy wants to study you, rivals want to challenge you, and enemies want to control you.",
+          "canon": {
+            "mode": "append",
+            "items": [
+              "Awakened prodigies have power that exceeds normal students.",
+              "Power control is difficult and can cause collateral damage.",
+              "Researchers and organizations want to observe or exploit you."
+            ]
+          },
+          "rules": {
+            "mode": "append",
+            "items": [
+              "Uncontrolled awakening can injure allies and destroy property.",
+              "Power dampeners may be required in populated areas."
+            ]
+          },
+          "tone": "Power discovery, sudden strength, unwanted attention.",
+          "tropes": {
+            "mode": "replace",
+            "items": [
+              "Power awakening",
+              "Prodigy status",
+              "Research interest",
+              "Power rampage"
+            ]
+          }
+        },
+        "traits": {
+          "labelA": "Awakened Power",
+          "labelB": "Control Level",
+          "optionsA": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "raw_power",
+                "name": "Raw Power",
+                "mult": 1.35,
+                "weight": 5
+              },
+              {
+                "id": "refined_power",
+                "name": "Refined Power",
+                "mult": 1.2,
+                "weight": 8
+              }
+            ]
+          },
+          "optionsB": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "poor_control",
+                "name": "Poor Control",
+                "mult": 0.9,
+                "weight": 14
+              },
+              {
+                "id": "power_limit",
+                "name": "Power Limiter",
+                "mult": 1.1,
+                "weight": 11
+              }
+            ]
+          }
+        },
+        "origins": {
+          "mode": "append",
+          "items": [
+            {
+              "name": "Recent Awakener",
+              "stage": 0,
+              "resources": {}
+            },
+            {
+              "name": "Power Study Subject",
+              "stage": 1,
+              "resources": {}
+            }
+          ]
+        },
+        "pool": {
+          "bodies": [
+            "Prodigy Frame",
+            "Awakened Build"
+          ],
+          "aptitudes": [
+            "Power Control",
+            "Latent Ability"
+          ],
+          "techniques": [
+            "Awakened Strike",
+            "Power Surge"
+          ],
+          "professions": [
+            "Prodigy Student",
+            "Power Subject"
+          ],
+          "regions": [
+            "Power Lab",
+            "Academy Infirmary"
+          ],
+          "places": [
+            "Containment Room",
+            "Observation Deck"
+          ]
+        },
+        "skin": {
+          "badge": "⚡",
+          "titles": {
+            "start": "Prodigy"
+          }
+        },
+        "mainId": "shounen"
+      },
+      "provenance": {
+        "legacyId": "awakening_prodigy",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/awakening_prodigy.json",
+        "sourcePath": "",
+        "sourceHash": "b7be8be75ca5fcc9e452c6b66e102a065e4bd22d1ca73083dfc86fd6ae19db0f"
+      }
+    },
+    "sourceHash": "4b60485a7f69ba011fd01ae0ee3dc93c3abb228ea64fcb8fe96dbfb719d43f4f",
+    "sourcePayloadHash": "b7be8be75ca5fcc9e452c6b66e102a065e4bd22d1ca73083dfc86fd6ae19db0f",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "variants",
+      "legacyParent": "shounen",
+      "classification": "narrative-style-overlay",
+      "mappedKeys": [
+        "lore",
+        "canon",
+        "worldRules",
+        "traits",
+        "origins",
+        "characterPools",
+        "scenarioContext"
+      ],
+      "mergePolicyCoverage": [
+        "content/lore/tropes",
+        "content/canon",
+        "content/worldRules",
+        "content/traits/optionsA",
+        "content/traits/optionsB",
+        "content/origins",
+        "content/characterPools"
+      ],
+      "h5_6a": {
+        "taxonomyReason": "Shounen is a narrative-style/story-structure layer, not a world foundation. The full original contribution—including lore, rules, traits, origins and character pools—is retained rather than reduced to narrative text.",
+        "runtimeActivation": "deferred-to-H5.6h"
+      }
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "world-variant",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-parent-and-compatibility",
+        "compose-variant-contributions",
+        "resolve-merge-policy"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "1b3864cda271a0fc9ac3615b88289abf1b054510d889347c00d8d7538dd7d669"
+  }
+}

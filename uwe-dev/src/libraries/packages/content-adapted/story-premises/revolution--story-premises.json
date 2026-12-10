@@ -1,0 +1,183 @@
+{
+  "id": "content.story-premises.revolution",
+  "type": "story-premise",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Revolution",
+  "description": "The protagonist becomes involved in the overthrow or transformation of an established order.",
+  "tags": [
+    "political",
+    "legacy-migrated",
+    "story-premises"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/story-premises/revolution.json",
+    "legacyIds": [
+      "story-premises:revolution"
+    ],
+    "legacyCategory": "story-premises",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Story premise remains distinct from a starting scenario; source composition directives are preserved.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "premise": {
+      "name": "Revolution",
+      "description": "The protagonist becomes involved in the overthrow or transformation of an established order.",
+      "category": "political",
+      "categoryGroup": "special_conditions",
+      "compatibleWorlds": "*",
+      "requires": [],
+      "addsMechanics": [
+        "premise_revolution"
+      ],
+      "conflictsWith": [],
+      "overrides": [],
+      "ruleDirectives": [],
+      "creationFields": [],
+      "compatibilityMode": "warning",
+      "parameters": {
+        "intensity": "moderate",
+        "scope": "global"
+      },
+      "legacyPayload": {
+        "id": "revolution",
+        "name": "Revolution",
+        "description": "The protagonist becomes involved in the overthrow or transformation of an established order.",
+        "type": "story_premise",
+        "category": "political",
+        "compatibleWorlds": "*",
+        "addsMechanics": [
+          "premise_revolution"
+        ],
+        "tags": [
+          "political"
+        ],
+        "conflictsWith": [],
+        "requires": [],
+        "overrides": [],
+        "ruleDirectives": [],
+        "creationFields": [],
+        "categoryGroup": "special_conditions",
+        "compatibilityMode": "warning",
+        "parameters": {
+          "intensity": "moderate",
+          "scope": "global"
+        }
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "revolution",
+      "kind": "story-premise",
+      "payload": {
+        "id": "revolution",
+        "name": "Revolution",
+        "description": "The protagonist becomes involved in the overthrow or transformation of an established order.",
+        "type": "story_premise",
+        "category": "political",
+        "compatibleWorlds": "*",
+        "addsMechanics": [
+          "premise_revolution"
+        ],
+        "tags": [
+          "political"
+        ],
+        "conflictsWith": [],
+        "requires": [],
+        "overrides": [],
+        "ruleDirectives": [],
+        "creationFields": [],
+        "categoryGroup": "special_conditions",
+        "compatibilityMode": "warning",
+        "parameters": {
+          "intensity": "moderate",
+          "scope": "global"
+        }
+      },
+      "provenance": {
+        "legacyId": "revolution",
+        "legacyCategory": "story-premise",
+        "sourceFile": "engine/world-composition.js",
+        "snapshotFile": "story-premises/revolution.json",
+        "sourcePath": "",
+        "sourceHash": "77f6ea3b4ce9567161bf2040821a966d5973043b2f87123377632ce62b566816"
+      }
+    },
+    "sourceHash": "1e4be0259015ad5bc803b4becdfd44ec4fb140ff58a132f947c87c6a1d87f610",
+    "sourcePayloadHash": "77f6ea3b4ce9567161bf2040821a966d5973043b2f87123377632ce62b566816",
+    "legacyAliases": [
+      "revolution"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "story-premises",
+      "sourceFile": "revolution.json",
+      "sourceFields": [
+        "addsMechanics",
+        "category",
+        "categoryGroup",
+        "compatibilityMode",
+        "compatibleWorlds",
+        "conflictsWith",
+        "creationFields",
+        "description",
+        "id",
+        "name",
+        "overrides",
+        "parameters",
+        "requires",
+        "ruleDirectives",
+        "tags",
+        "type"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "context_inferred",
+      "confidence": "medium",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [
+            "transformation"
+          ],
+          "candidateEffectFamilies": [
+            "transformation"
+          ],
+          "evidence": "name-description-and-preserved-payload-keyword-match"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "5d7d4f117bc285b5d5a4576d8f9942f861b2997bdd9be5cab291355a15e3c268"
+  }
+}

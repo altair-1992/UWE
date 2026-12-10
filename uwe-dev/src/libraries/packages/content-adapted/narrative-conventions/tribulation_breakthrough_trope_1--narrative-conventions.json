@@ -1,0 +1,108 @@
+{
+  "id": "content.narrative-conventions.tribulation_breakthrough_trope_1",
+  "type": "narrative-convention",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Heavenly tribulation lightning",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "narrative-conventions"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/narrative-conventions/tribulation_breakthrough_trope_1.json",
+    "legacyIds": [
+      "narrative-conventions:tribulation_breakthrough_trope_1"
+    ],
+    "legacyCategory": "narrative-conventions",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Narrative convention is narration-only; no simulation or character mechanics are inferred.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "convention": {
+      "kind": "trope",
+      "value": "Heavenly tribulation lightning",
+      "label": "Heavenly tribulation lightning",
+      "application": "narrative-only",
+      "customFields": {
+        "type": "trope",
+        "value": "Heavenly tribulation lightning"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "tribulation_breakthrough_trope_1",
+      "kind": "definition",
+      "payload": {
+        "type": "trope",
+        "value": "Heavenly tribulation lightning"
+      },
+      "provenance": {
+        "legacyId": "tribulation_breakthrough",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/tribulation_breakthrough.json",
+        "sourcePath": "lore.tropes.items[0]",
+        "sourceHash": "eb13772a451e704eb45333aaf8e01d020c53259eb003a60882a570f4cf495891"
+      }
+    },
+    "sourceHash": "25104c97499b02c1fc8ae6a28d7d49ecb8eb76251a7ee6462e35e28031078ba9",
+    "sourcePayloadHash": "ae38273ae2486fca5e5f7e37bb9f4a54c861a75d9431077b31453a182799b9b2",
+    "legacyAliases": [
+      "tribulation_breakthrough"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "narrative-conventions",
+      "sourceFile": "tribulation_breakthrough_trope_1.json",
+      "sourceFields": [
+        "type",
+        "value"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "ae38273ae2486fca5e5f7e37bb9f4a54c861a75d9431077b31453a182799b9b2"
+  }
+}

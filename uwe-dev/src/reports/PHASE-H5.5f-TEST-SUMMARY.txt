@@ -1,0 +1,25 @@
+UWE v2.0 Beta 2 — H5.5f QA Summary
+
+Semantic migration:
+- 865/865 packages generated and strict-schema validated in isolated registry.
+- 58 story premises; 178 locations; 178 regions; 425 narrative conventions (323 tropes, 88 tones, 14 narration directives); 26 cheat presets.
+- 2,646 source payload fields accounted for.
+- Source wrappers, source hashes and payload hashes verified.
+- Duplicate raw IDs handled by deterministic filename-derived canonical IDs and unique collection-scoped registry aliases.
+- Missing standalone organization/faction/event/encounter collections explicitly reported; no records fabricated.
+- Active runtime package catalog and lock remain empty.
+
+Automated QA:
+- 69 JavaScript/MJS test files passed, 0 failed.
+- 159 JavaScript/MJS syntax checks passed, 0 failed.
+- 19,705 JSON files parsed successfully, 0 invalid.
+- 23 schemas structurally valid; 19 category schemas passed positive/negative validation.
+- 32 registry mappings resolve to declared category schemas.
+- Beta 2 smoke checks passed.
+- Standalone HTML build passed.
+- ZIP integrity checked after archive creation.
+
+Not performed:
+- Browser hands-on testing.
+- Physical Android device testing.
+- Runtime activation of migrated packages (intentionally deferred).

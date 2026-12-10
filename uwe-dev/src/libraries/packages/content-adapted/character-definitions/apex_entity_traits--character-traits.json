@@ -1,0 +1,197 @@
+{
+  "id": "content.character-traits.apex_entity_traits",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "apex_entity_traits",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "character-traits"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/character-traits/apex_entity_traits.json",
+    "legacyIds": [
+      "character-traits:apex_entity_traits"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "trait",
+      "name": "apex_entity_traits",
+      "customFields": {
+        "legacyPayload": {
+          "labelA": "Apex Touch",
+          "labelB": "Entity Pact",
+          "optionsA": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "marked",
+                "name": "Apex-Marked",
+                "mult": 1.35,
+                "weight": 4
+              },
+              {
+                "id": "whispered",
+                "name": "Entity-Whispered",
+                "mult": 1.25,
+                "weight": 6
+              }
+            ]
+          },
+          "optionsB": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "pact_bound",
+                "name": "Pact-Bound",
+                "mult": 1.3,
+                "weight": 5
+              },
+              {
+                "id": "entity_touched",
+                "name": "Entity-Touched",
+                "mult": 1.2,
+                "weight": 8
+              }
+            ]
+          }
+        },
+        "sourceCollection": "character-traits"
+      },
+      "mechanicalProfile": {
+        "domain": "trait",
+        "operationalLifecycle": [
+          "validate-content-contract",
+          "resolve-context",
+          "expose-content-to-caller",
+          "record-use"
+        ],
+        "candidateEffectFamilies": [],
+        "completionStatus": "definition_ready_handler_required",
+        "assumptionsRequireReview": true
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "apex_entity_traits",
+      "kind": "definition",
+      "payload": {
+        "labelA": "Apex Touch",
+        "labelB": "Entity Pact",
+        "optionsA": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "marked",
+              "name": "Apex-Marked",
+              "mult": 1.35,
+              "weight": 4
+            },
+            {
+              "id": "whispered",
+              "name": "Entity-Whispered",
+              "mult": 1.25,
+              "weight": 6
+            }
+          ]
+        },
+        "optionsB": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "pact_bound",
+              "name": "Pact-Bound",
+              "mult": 1.3,
+              "weight": 5
+            },
+            {
+              "id": "entity_touched",
+              "name": "Entity-Touched",
+              "mult": 1.2,
+              "weight": 8
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "legacyId": "apex_entity",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/apex_entity.json",
+        "sourcePath": "traits",
+        "sourceHash": "e8b2175f03001ec3f1de9009c1d0ba3f45cc92990b76ee5d44becef5b152d2bf"
+      }
+    },
+    "sourceHash": "0e427e1fffc0f57ca298b3bbd7bfd26395036471afbbc2ad81b07da26e94c8d7",
+    "sourcePayloadHash": "b528d859d4936008eba0496b61c65a74ef62012c43950a1ebed4bbf64db1cbb9",
+    "legacyAliases": [
+      "apex_entity_traits"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "character-traits",
+      "sourceFile": "apex_entity_traits.json",
+      "sourceFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ],
+      "unmappedPayloadFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ]
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "trait",
+      "subtype": "trait",
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-content-contract",
+        "resolve-context",
+        "expose-content-to-caller",
+        "record-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "d5a10c9f3c9c3181091ee30e2b7d9b3c3ddea033b1da96106cc758e58f6694b8"
+  }
+}

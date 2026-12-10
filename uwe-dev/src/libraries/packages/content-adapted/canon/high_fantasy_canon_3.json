@@ -1,0 +1,103 @@
+{
+  "id": "content.canon.high_fantasy_canon_3",
+  "type": "canon-entry",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "high_fantasy_canon_3",
+  "description": "",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/canon/high_fantasy_canon_3.json",
+    "legacyIds": [
+      "canon:high_fantasy_canon_3"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5a-direct-text-semantic-adapter-v1",
+    "notes": [
+      "Original source record retained without field loss in extensions.migrationRecord.",
+      "Authority/domain/category defaults are explicitly marked as migration classifications, not asserted source facts."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Legacy compatibility was not inferred where no explicit structured references existed."
+    ]
+  },
+  "contributions": {
+    "entry": {
+      "key": "high_fantasy_canon_3",
+      "statement": "Ancient ruins pulse with wild magic that can uplift or consume the unwary.",
+      "authority": "provisional",
+      "scope": "variant",
+      "source": {
+        "type": "legacy-migration",
+        "id": "high_fantasy"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "high_fantasy_canon_3",
+      "kind": "definition",
+      "payload": {
+        "text": "Ancient ruins pulse with wild magic that can uplift or consume the unwary.",
+        "scope": "variant"
+      },
+      "provenance": {
+        "legacyId": "high_fantasy",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/high_fantasy.json",
+        "sourcePath": "lore.canon.items[2]",
+        "sourceHash": "e2269b7cf2253406c961e56e55a2c71ae2914610e025e2596e4fadf16534de21"
+      }
+    },
+    "sourceHash": "51fdb0329cb5470388d6b084670d7976a7b1fd2503291d59ce31d7e17f5a0bd5",
+    "sourcePayloadHash": "3a7a2a231feec75579c8eb4159fe5afd876f9db6c62bc66c5ad79cf0ed1c239b",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "canon",
+      "contributionKey": "entry",
+      "classification": "direct-text-field"
+    },
+    "rawLegacyAliases": [
+      "high_fantasy_canon_3"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "knowledge",
+      "subtype": null,
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "scope"
+        ],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-authority-and-scope",
+        "retrieve-context",
+        "apply-canon-or-lore-constraint",
+        "record-knowledge-reference"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "a43ed0bbdd7613bd10be1eb11ee1c7b5ab9621f122b4dc127d7f9c8e1e8cec89"
+  }
+}

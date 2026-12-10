@@ -1,0 +1,186 @@
+{
+  "id": "content.locations.dungeon_diver_places_1",
+  "type": "world-location",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Dungeon Entrance",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "locations"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/locations/dungeon_diver_places_1.json",
+    "legacyIds": [
+      "locations:dungeon_diver_places_1"
+    ],
+    "legacyCategory": "locations",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "No geographic structure or spatial mechanics are inferred beyond source fields.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "location": {
+      "name": "Dungeon Entrance",
+      "sourceCollection": "locations",
+      "sourceField": "places",
+      "customFields": {
+        "name": "Dungeon Entrance",
+        "sourceField": "places"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "dungeon_diver_places_1",
+      "kind": "definition",
+      "payload": {
+        "name": "Dungeon Entrance",
+        "sourceField": "places"
+      },
+      "provenance": {
+        "legacyId": "dungeon_diver",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/dungeon_diver.json",
+        "sourcePath": "pool.places[0]",
+        "sourceHash": "2eba6ac4477548d3637e1857b05c65127f798c90e01bc1f3fc332b4b2c7e34ef"
+      }
+    },
+    "sourceHash": "5636a28b4eca4f1a8e46456b01000074abc72dc58f9e6c03fce06be6776b341d",
+    "sourcePayloadHash": "16b6bc3aa9504d25a28d9c226a5a8f7e83808d8e23832b26a8e69d7b3e73ffd8",
+    "legacyAliases": [
+      "dungeon_diver"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "locations",
+      "sourceFile": "dungeon_diver_places_1.json",
+      "sourceFields": [
+        "name",
+        "sourceField"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "geography",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-spatial-identity",
+        "resolve-connections-and-access",
+        "read-campaign-control-state",
+        "emit-location-context"
+      ],
+      "executionReadiness": "mechanically_complete_assumption_bounded",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true,
+      "resolvedDesignDecisions": [
+        "runtime-transition-values",
+        "priority-or-conflict-policy"
+      ]
+    },
+    "mechanizationSourceHash": "16b6bc3aa9504d25a28d9c226a5a8f7e83808d8e23832b26a8e69d7b3e73ffd8",
+    "mechanicalCompletion": {
+      "completionVersion": "1.0.0",
+      "completionPhase": "H5.6k.1",
+      "completionMethod": "bounded_designed_completion",
+      "sourceFactsChanged": false,
+      "originalPayloadRetained": true,
+      "resolvedDecisions": [
+        {
+          "decision": "runtime-transition-values",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        },
+        {
+          "decision": "priority-or-conflict-policy",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        }
+      ],
+      "assumptions": [
+        "Generated behavior is a proposed standardized baseline, not recovered authorial intent.",
+        "No absent source fact, numerical resource pool, prerequisite, location coordinate, population or ownership is represented as source-defined.",
+        "Campaign-specific overrides may specialize this definition without changing the preserved legacy payload."
+      ],
+      "reviewStatus": "mechanically_complete_balance_or_context_review_required",
+      "requiresReview": true,
+      "transitionDefinition": {
+        "id": "content.locations.dungeon_diver_places_1",
+        "domain": "geography",
+        "stateModel": "campaign-scoped-authoritative-state",
+        "transactional": true,
+        "aiPolicy": "may_propose_and_narrate_but_engine_validates_and_commits",
+        "idempotency": "same_event_id_applied_once",
+        "stateFields": [
+          "discovered",
+          "visited",
+          "currentOccupants",
+          "controllerId",
+          "condition",
+          "connectedLocationIds"
+        ],
+        "transitions": [
+          {
+            "event": "discover",
+            "guard": "location_exists",
+            "mutation": {
+              "discovered": true
+            }
+          },
+          {
+            "event": "enter",
+            "guard": "access_rules_pass_and_route_exists",
+            "mutation": "add_actor_to_currentOccupants"
+          },
+          {
+            "event": "leave",
+            "guard": "actor_present",
+            "mutation": "remove_actor_from_currentOccupants"
+          },
+          {
+            "event": "change_control",
+            "guard": "authorized_event_and_valid_controller",
+            "mutation": "set_controllerId"
+          },
+          {
+            "event": "change_condition",
+            "guard": "validated_world_event",
+            "mutation": "set_condition"
+          }
+        ],
+        "geographyPolicy": "coordinates_population_and_resources_are_source_defined_or_campaign_generated; never fabricate during transition"
+      },
+      "runtimeContract": "campaign-transition-v1"
+    }
+  }
+}

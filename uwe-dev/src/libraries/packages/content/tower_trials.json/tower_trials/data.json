@@ -1,0 +1,196 @@
+{
+  "id": "tower_trials",
+  "kind": "legacy-bundle",
+  "payload": {
+    "id": "tower_trials",
+    "name": "Ascent of the Spire",
+    "genre": "Tower Trials / Floor Ascension",
+    "description": "Ascend a colossal spire of floors with unique trial rules, Floor Guardians, and Ascendant Patron sponsors.",
+    "defaultRules": "Every floor is governed by a test that rewards strategy, role synergy, and adaptability alongside raw strength.",
+    "narrationDirective": "Narrate with high-stakes trial drama: frame scenes around floor test rules, team roles, guardian mechanics, Ascendant Patron reactions, and climbing momentum.",
+    "lore": {
+      "premise": "The Spire rises beyond the clouds, floor upon floor, each with its own trial rules, enemies and rewards. Climbers enter to chase wishes, power or answers; Floor Guardians guard each floor and patron powers watch from above. Those who reach the summit are said to command anything.",
+      "canon": [
+        "Each floor has a trial type (survival, hunt, team test, puzzle, duel, siege) with posted rules.",
+        "Climbers channel Aetheric Current; techniques and roles are shaped by how it is used.",
+        "A Floor Guardian guards every tenth floor and the final floor of each band; defeating one opens the next band.",
+        "Ascendant Patrons grant gifts to chosen climbers in exchange for entertainment or loyalty.",
+        "Ascendants have cleared high floors and wield great influence; Called are everyone else.",
+        "Uncalled enter outside the normal rules and are watched, hunted or courted."
+      ],
+      "rules": [
+        "Floor rules are binding; breaking them risks elimination, so rule-reading is a core skill.",
+        "Team roles (vanguard, controller, tactician, scout, ranged) matter; solo climbers are rare and fragile.",
+        "Patron gifts carry strings; accepting power creates obligations.",
+        "Death in a trial is final unless a floor reward or relic says otherwise.",
+        "Betrayal, bargaining and alliances are normal between climbers."
+      ],
+      "tone": "Tense, strategic, serialized trial-by-trial",
+      "tropes": [
+        "Rule-bending trial",
+        "Betrayal on a floor",
+        "Guardian boss fight",
+        "Patron bargain",
+        "Uncalled hunted by the Spire"
+      ]
+    },
+    "calendar": {
+      "minutesPerDay": 1440,
+      "daysPerYear": 365,
+      "startYear": 1
+    },
+    "progression": {
+      "name": "Spire Tier",
+      "baseNeed": 110,
+      "stages": [
+        {
+          "name": "Tutorial Climber (F1–F10)"
+        },
+        {
+          "name": "Called Climber (F11–F30)"
+        },
+        {
+          "name": "Elite Called (F31–F60)"
+        },
+        {
+          "name": "Upper Contender (F61–F99)"
+        },
+        {
+          "name": "Summit Ascendant"
+        },
+        {
+          "name": "High Ascendant"
+        }
+      ]
+    },
+    "traits": {
+      "labelA": "Climber Position",
+      "labelB": "Patron / Sigil",
+      "optionsA": [
+        {
+          "id": "Vanguard",
+          "name": "Frontline Vanguard",
+          "mult": 1.1,
+          "weight": 28
+        },
+        {
+          "id": "FlowWeaver",
+          "name": "Current Shaper",
+          "mult": 1.2,
+          "weight": 24
+        },
+        {
+          "id": "LumenWarden",
+          "name": "Tactician / Lumen Warden",
+          "mult": 1.1,
+          "weight": 22
+        },
+        {
+          "id": "PikeAdept",
+          "name": "Long-Range Pike Adept",
+          "mult": 1.15,
+          "weight": 18
+        },
+        {
+          "id": "Uncalled",
+          "name": "Uncalled Anomaly",
+          "mult": 1.6,
+          "weight": 8
+        }
+      ],
+      "optionsB": [
+        {
+          "id": "None",
+          "name": "Unsponsored Climber",
+          "mult": 0.95,
+          "weight": 45
+        },
+        {
+          "id": "SwordSaint",
+          "name": "Sword Saint Sponsor",
+          "mult": 1.35,
+          "weight": 25
+        },
+        {
+          "id": "Trickster",
+          "name": "Chronicle Trickster Sponsor",
+          "mult": 1.4,
+          "weight": 20
+        }
+      ]
+    },
+    "attributes": [
+      {
+        "id": "combat",
+        "name": "Combat Arts",
+        "base": 10
+      },
+      {
+        "id": "aether",
+        "name": "Aetheric Current",
+        "base": 10
+      },
+      {
+        "id": "wits",
+        "name": "Trial Strategy",
+        "base": 10
+      },
+      {
+        "id": "divinity",
+        "name": "Patron Favor",
+        "base": 10
+      }
+    ],
+    "resources": [
+      {
+        "id": "spire_points",
+        "name": "Spire Points",
+        "start": 100
+      },
+      {
+        "id": "karma",
+        "name": "Spire Karma",
+        "start": 10
+      }
+    ],
+    "factionRanks": [
+      "Challenger",
+      "Called",
+      "Team Leader",
+      "Ascendant",
+      "High Ascendant"
+    ],
+    "origins": [
+      {
+        "name": "Tutorial Survivor",
+        "stage": 0,
+        "resources": {
+          "spire_points": 150
+        }
+      },
+      {
+        "name": "Spire-born Scion",
+        "stage": 1,
+        "resources": {
+          "spire_points": 600,
+          "karma": 20
+        }
+      },
+      {
+        "name": "Gate-Breaker Uncalled",
+        "stage": 0,
+        "resources": {
+          "spire_points": 100
+        }
+      }
+    ]
+  },
+  "provenance": {
+    "legacyId": "tower_trials",
+    "legacyCategory": "legacy-preset",
+    "sourceFile": "data/presets.js",
+    "snapshotFile": "legacy-presets/tower_trials.json",
+    "sourcePath": "",
+    "sourceHash": "ef61bb362c3fa8aac2b1a004febda72435ffb9ecd159edad1d0f62d14cde629e"
+  }
+}

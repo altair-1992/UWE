@@ -1,0 +1,206 @@
+{
+  "id": "content.origins.station_commander_origin_1",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Station Officer",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "origins"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/origins/station_commander_origin_1.json",
+    "legacyIds": [
+      "origins:station_commander_origin_1"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "origin",
+      "name": "Station Officer",
+      "customFields": {
+        "legacyPayload": {
+          "name": "Station Officer",
+          "stage": 0,
+          "resources": {}
+        },
+        "sourceCollection": "origins",
+        "legacyStage": 0,
+        "startingResources": {}
+      },
+      "mechanicalProfile": {
+        "domain": "origin",
+        "operationalLifecycle": [
+          "validate-selection-constraints",
+          "apply-starting-background",
+          "apply-starting-resources",
+          "record-origin"
+        ],
+        "candidateEffectFamilies": [
+          "elemental-ice"
+        ],
+        "completionStatus": "proposal_complete_semantics_pending",
+        "assumptionsRequireReview": true
+      },
+      "mechanicalCompletionRef": "extensions.mechanicalCompletion"
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "station_commander_origin_1",
+      "kind": "definition",
+      "payload": {
+        "name": "Station Officer",
+        "stage": 0,
+        "resources": {}
+      },
+      "provenance": {
+        "legacyId": "station_commander",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/station_commander.json",
+        "sourcePath": "origins.items[0]",
+        "sourceHash": "a166fa8d4d40f65f8ff63a876fc7461e73a50a9bcdac5d2e85ca5056b7913373"
+      }
+    },
+    "sourceHash": "c4cd9545abc6e4b747a117335f1cfb4409cd03379603939a71330c37bdb7c8da",
+    "sourcePayloadHash": "52fd73104d31a95423e78d8f4750d518e89233ff1048a3b5de9162bcade8039c",
+    "legacyAliases": [
+      "station_commander_origin_1"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "origins",
+      "sourceFile": "station_commander_origin_1.json",
+      "sourceFields": [
+        "name",
+        "resources",
+        "stage"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "origin",
+      "subtype": "origin",
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "resources"
+        ],
+        "keywordCandidates": {
+          "tags": [
+            "elemental-ice"
+          ],
+          "candidateEffectFamilies": [
+            "elemental-ice"
+          ],
+          "evidence": "name-description-and-preserved-payload-keyword-match"
+        }
+      },
+      "executionLifecycle": [
+        "validate-selection-constraints",
+        "apply-starting-background",
+        "apply-starting-resources",
+        "record-origin"
+      ],
+      "executionReadiness": "mechanically_complete_assumption_bounded",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true,
+      "resolvedDesignDecisions": [
+        "selection-constraints",
+        "state-effects",
+        "progression-or-lifecycle-rules"
+      ]
+    },
+    "mechanizationSourceHash": "375cdcb497591d7a69ad656b5bd7d1a3f5b2b0b21fddadf3d5558484a0dd7323",
+    "mechanicalCompletion": {
+      "completionVersion": "1.0.0",
+      "completionPhase": "H5.6k.1",
+      "completionMethod": "bounded_designed_completion",
+      "sourceFactsChanged": false,
+      "originalPayloadRetained": true,
+      "resolvedDecisions": [
+        {
+          "decision": "selection-constraints",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        },
+        {
+          "decision": "state-effects",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        },
+        {
+          "decision": "progression-or-lifecycle-rules",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        }
+      ],
+      "assumptions": [
+        "Generated behavior is a proposed standardized baseline, not recovered authorial intent.",
+        "No absent source fact, numerical resource pool, prerequisite, location coordinate, population or ownership is represented as source-defined.",
+        "Campaign-specific overrides may specialize this definition without changing the preserved legacy payload."
+      ],
+      "reviewStatus": "mechanically_complete_balance_or_context_review_required",
+      "requiresReview": true,
+      "originDefinition": {
+        "id": "content.origins.station_commander_origin_1",
+        "selection": {
+          "slot": "primary_origin",
+          "maxPerCharacter": 1,
+          "requirements": [
+            "character_creation_in_progress",
+            "origin_compatible_with_campaign"
+          ],
+          "speciesAndLineage": "compatible_unless_explicit_constraint_exists",
+          "allowOverrideByCampaign": true
+        },
+        "stateEffects": {
+          "identityTags": [
+            "origin:station_officer"
+          ],
+          "startingResources": {},
+          "startingAttributes": {},
+          "startingItems": [],
+          "relationships": [],
+          "applyOnlyAtCampaignInitialization": true,
+          "noUnspecifiedStatsOrItemsGranted": true
+        },
+        "lifecycle": {
+          "persistence": "permanent_background_record",
+          "progression": "no_automatic_power_or_career_advancement",
+          "mayChangeThrough": "explicit_campaign_event_or_player_approved_rewrite",
+          "narrativeHooks": "available_to_narrative_context_not_authoritative_state_changes"
+        }
+      },
+      "runtimeContract": "character-origin-v1"
+    }
+  }
+}

@@ -1,0 +1,379 @@
+{
+  "id": "content.variants.qi_deviation",
+  "type": "variant",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Qi Deviation Survivor",
+  "description": "A breakthrough went wrong — your meridians are scarred but your power is volatile.",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/variants/qi_deviation.json",
+    "legacyIds": [
+      "variants:qi_deviation"
+    ],
+    "legacyCategory": "variant-package-contribution",
+    "transformation": "h5.5b-variant-multi-registry-adapter-v1",
+    "notes": [
+      "Legacy mainId was resolved by exact match to one foundation legacyPresetId.",
+      "Legacy append/replace modes were translated to explicit merge policies where present; unspecified merge behavior defaults to conflict.",
+      "Skin data is retained as presentation; original record remains in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [
+    {
+      "id": "content.foundations.cultivation",
+      "optional": false,
+      "reason": "Resolved legacy mainId parent foundation."
+    }
+  ],
+  "compatibility": {
+    "foundations": [
+      "content.foundations.cultivation"
+    ],
+    "notes": [
+      "Resolved from legacy mainId 'cultivation'."
+    ]
+  },
+  "contributions": {
+    "parentFoundations": [
+      "content.foundations.cultivation"
+    ],
+    "mergePolicy": {
+      "content/lore/tropes": "add",
+      "content/canon": "add",
+      "content/worldRules": "add",
+      "content/traits/optionsA": "add",
+      "content/traits/optionsB": "add",
+      "content/origins": "add",
+      "content/characterPools": "extend"
+    },
+    "content": {
+      "lore": {
+        "premise": "You forced a breakthrough and suffered qi deviation. Your meridians are damaged, your cultivation is unstable, but the deviation has left you with strange, unpredictable power.",
+        "tone": "Dangerous, unstable, volatile power at a cost.",
+        "tropes": {
+          "mode": "append",
+          "items": [
+            "Scarred meridians",
+            "Volatile qi burst",
+            "Deviation madness"
+          ]
+        }
+      },
+      "canon": {
+        "mode": "append",
+        "items": [
+          "Qi deviation scars the meridians and destabilizes spirit qi flow.",
+          "Deviated cultivators can unleash volatile, uncontrolled bursts of power.",
+          "Sect healers fear deviation; most deviates are shunned or hunted."
+        ]
+      },
+      "worldRules": {
+        "mode": "append",
+        "items": [
+          "Using deviated power risks further meridian damage and qi deviation madness.",
+          "Breakthroughs are harder and more dangerous for a deviated cultivator."
+        ]
+      },
+      "traits": {
+        "labelA": "Deviation Type",
+        "labelB": "Meridian State",
+        "optionsA": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "volatile_qi",
+              "name": "Volatile Qi Core",
+              "mult": 1.35,
+              "weight": 5
+            },
+            {
+              "id": "blocked_meridian",
+              "name": "Blocked Meridian Path",
+              "mult": 0.9,
+              "weight": 15
+            }
+          ]
+        },
+        "optionsB": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "wild_surge",
+              "name": "Wild Power Surge",
+              "mult": 1.25,
+              "weight": 10
+            },
+            {
+              "id": "fragile_core",
+              "name": "Fragile Core",
+              "mult": 0.95,
+              "weight": 12
+            }
+          ]
+        }
+      },
+      "origins": {
+        "mode": "append",
+        "items": [
+          {
+            "name": "Failed Breakthrough Disciple",
+            "stage": 0,
+            "resources": {
+              "spirit_stones": 20
+            }
+          },
+          {
+            "name": "Exiled Deviate",
+            "stage": 1,
+            "resources": {
+              "spirit_stones": 100,
+              "pills": 2
+            }
+          }
+        ]
+      },
+      "characterPools": {
+        "bodies": [
+          "Scarred-Meridian Frame",
+          "Volatile Qi Vessel"
+        ],
+        "aptitudes": [
+          "Volatile Power Control",
+          "Meridian Repair"
+        ],
+        "techniques": [
+          "Deviation Surge",
+          "Meridian Stabilize"
+        ],
+        "professions": [
+          "Deviate Cultivator",
+          "Outcast Disciple"
+        ],
+        "regions": [
+          "Deviation Zone",
+          "Hidden Grotto"
+        ],
+        "places": [
+          "Broken Meridian Shrine",
+          "Volatile Spring"
+        ]
+      },
+      "scenarioContext": {
+        "tagline": "A breakthrough went wrong — your meridians are scarred but your power is volatile.",
+        "worldName": "Nine Firmaments Ascent — Qi Deviation Survivor"
+      }
+    }
+  },
+  "presentation": {
+    "skin": {
+      "badge": "⚡",
+      "titles": {
+        "start": "Deviate"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "qi_deviation",
+      "kind": "variant-package-contribution",
+      "payload": {
+        "id": "qi_deviation",
+        "name": "Qi Deviation Survivor",
+        "tagline": "A breakthrough went wrong — your meridians are scarred but your power is volatile.",
+        "worldName": "Nine Firmaments Ascent — Qi Deviation Survivor",
+        "lore": {
+          "premise": "You forced a breakthrough and suffered qi deviation. Your meridians are damaged, your cultivation is unstable, but the deviation has left you with strange, unpredictable power.",
+          "canon": {
+            "mode": "append",
+            "items": [
+              "Qi deviation scars the meridians and destabilizes spirit qi flow.",
+              "Deviated cultivators can unleash volatile, uncontrolled bursts of power.",
+              "Sect healers fear deviation; most deviates are shunned or hunted."
+            ]
+          },
+          "rules": {
+            "mode": "append",
+            "items": [
+              "Using deviated power risks further meridian damage and qi deviation madness.",
+              "Breakthroughs are harder and more dangerous for a deviated cultivator."
+            ]
+          },
+          "tone": "Dangerous, unstable, volatile power at a cost.",
+          "tropes": {
+            "mode": "append",
+            "items": [
+              "Scarred meridians",
+              "Volatile qi burst",
+              "Deviation madness"
+            ]
+          }
+        },
+        "traits": {
+          "labelA": "Deviation Type",
+          "labelB": "Meridian State",
+          "optionsA": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "volatile_qi",
+                "name": "Volatile Qi Core",
+                "mult": 1.35,
+                "weight": 5
+              },
+              {
+                "id": "blocked_meridian",
+                "name": "Blocked Meridian Path",
+                "mult": 0.9,
+                "weight": 15
+              }
+            ]
+          },
+          "optionsB": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "wild_surge",
+                "name": "Wild Power Surge",
+                "mult": 1.25,
+                "weight": 10
+              },
+              {
+                "id": "fragile_core",
+                "name": "Fragile Core",
+                "mult": 0.95,
+                "weight": 12
+              }
+            ]
+          }
+        },
+        "origins": {
+          "mode": "append",
+          "items": [
+            {
+              "name": "Failed Breakthrough Disciple",
+              "stage": 0,
+              "resources": {
+                "spirit_stones": 20
+              }
+            },
+            {
+              "name": "Exiled Deviate",
+              "stage": 1,
+              "resources": {
+                "spirit_stones": 100,
+                "pills": 2
+              }
+            }
+          ]
+        },
+        "pool": {
+          "bodies": [
+            "Scarred-Meridian Frame",
+            "Volatile Qi Vessel"
+          ],
+          "aptitudes": [
+            "Volatile Power Control",
+            "Meridian Repair"
+          ],
+          "techniques": [
+            "Deviation Surge",
+            "Meridian Stabilize"
+          ],
+          "professions": [
+            "Deviate Cultivator",
+            "Outcast Disciple"
+          ],
+          "regions": [
+            "Deviation Zone",
+            "Hidden Grotto"
+          ],
+          "places": [
+            "Broken Meridian Shrine",
+            "Volatile Spring"
+          ]
+        },
+        "skin": {
+          "badge": "⚡",
+          "titles": {
+            "start": "Deviate"
+          }
+        },
+        "mainId": "cultivation"
+      },
+      "provenance": {
+        "legacyId": "qi_deviation",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/qi_deviation.json",
+        "sourcePath": "",
+        "sourceHash": "4f25a248e91a7ccbb2edf048e4275e5b166eedc6352eba784ccfb2fd13da059a"
+      }
+    },
+    "sourceHash": "e31e51d30b299fbad534a0ddf699a0b5a98e080296ffd9aef2b50f6c6be990eb",
+    "sourcePayloadHash": "4f25a248e91a7ccbb2edf048e4275e5b166eedc6352eba784ccfb2fd13da059a",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "variants",
+      "legacyParent": "cultivation",
+      "classification": "multi-registry-contribution",
+      "mappedKeys": [
+        "lore",
+        "canon",
+        "worldRules",
+        "traits",
+        "origins",
+        "characterPools",
+        "scenarioContext"
+      ],
+      "mergePolicyCoverage": [
+        "content/lore/tropes",
+        "content/canon",
+        "content/worldRules",
+        "content/traits/optionsA",
+        "content/traits/optionsB",
+        "content/origins",
+        "content/characterPools"
+      ]
+    },
+    "rawLegacyAliases": [
+      "qi_deviation"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "world-variant",
+      "subtype": null,
+      "method": "context_inferred",
+      "confidence": "medium",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [
+            "resource-cultivation"
+          ],
+          "candidateEffectFamilies": [
+            "resource-cultivation"
+          ],
+          "evidence": "name-description-and-preserved-payload-keyword-match"
+        }
+      },
+      "executionLifecycle": [
+        "validate-parent-and-compatibility",
+        "compose-variant-contributions",
+        "resolve-merge-policy"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "b7e057270869305c54a4078ffb53fb7c48aac0b1abc4ae032f5eb3b9407a8416"
+  }
+}

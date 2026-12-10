@@ -1,0 +1,103 @@
+{
+  "id": "content.canon.frontier_settler_canon_2",
+  "type": "canon-entry",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "frontier_settler_canon_2",
+  "description": "",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/canon/frontier_settler_canon_2.json",
+    "legacyIds": [
+      "canon:frontier_settler_canon_2"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5a-direct-text-semantic-adapter-v1",
+    "notes": [
+      "Original source record retained without field loss in extensions.migrationRecord.",
+      "Authority/domain/category defaults are explicitly marked as migration classifications, not asserted source facts."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Legacy compatibility was not inferred where no explicit structured references existed."
+    ]
+  },
+  "contributions": {
+    "entry": {
+      "key": "frontier_settler_canon_2",
+      "statement": "Monster raids scale with settlement prosperity.",
+      "authority": "provisional",
+      "scope": "variant",
+      "source": {
+        "type": "legacy-migration",
+        "id": "frontier_settler"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "frontier_settler_canon_2",
+      "kind": "definition",
+      "payload": {
+        "text": "Monster raids scale with settlement prosperity.",
+        "scope": "variant"
+      },
+      "provenance": {
+        "legacyId": "frontier_settler",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/frontier_settler.json",
+        "sourcePath": "lore.canon.items[1]",
+        "sourceHash": "56c96ec75105fcbf7461a255600800052afdd59e10251d5eb43d97f6c0f7dcb5"
+      }
+    },
+    "sourceHash": "6bd0c33ae7586b9872e782433e547256e4eeb3ea198be92f4a4f295c894a1388",
+    "sourcePayloadHash": "432601d1e47ae31f38840db1304b24c3269ba518331c9919181709b42fdb0c89",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "canon",
+      "contributionKey": "entry",
+      "classification": "direct-text-field"
+    },
+    "rawLegacyAliases": [
+      "frontier_settler_canon_2"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "knowledge",
+      "subtype": null,
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "scope"
+        ],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-authority-and-scope",
+        "retrieve-context",
+        "apply-canon-or-lore-constraint",
+        "record-knowledge-reference"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "ee32b06ba70ad2d927517bc0dd9b1ee44fa3748b2bf9d4ea2fcbdb7e1ff1f484"
+  }
+}

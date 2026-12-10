@@ -1,0 +1,367 @@
+{
+  "id": "content.variants.apex_entity",
+  "type": "variant",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Apex Entity",
+  "description": "Something beyond S-rank watches from beyond the Gate.",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/variants/apex_entity.json",
+    "legacyIds": [
+      "variants:apex_entity"
+    ],
+    "legacyCategory": "variant-package-contribution",
+    "transformation": "h5.5b-variant-multi-registry-adapter-v1",
+    "notes": [
+      "Legacy mainId was resolved by exact match to one foundation legacyPresetId.",
+      "Legacy append/replace modes were translated to explicit merge policies where present; unspecified merge behavior defaults to conflict.",
+      "Skin data is retained as presentation; original record remains in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [
+    {
+      "id": "content.foundations.system_gates",
+      "optional": false,
+      "reason": "Resolved legacy mainId parent foundation."
+    }
+  ],
+  "compatibility": {
+    "foundations": [
+      "content.foundations.system_gates"
+    ],
+    "notes": [
+      "Resolved from legacy mainId 'system_gates'."
+    ]
+  },
+  "contributions": {
+    "parentFoundations": [
+      "content.foundations.system_gates"
+    ],
+    "mergePolicy": {
+      "content/lore/tropes": "replace",
+      "content/canon": "add",
+      "content/worldRules": "add",
+      "content/traits/optionsA": "add",
+      "content/traits/optionsB": "add",
+      "content/origins": "add",
+      "content/characterPools": "extend"
+    },
+    "content": {
+      "lore": {
+        "premise": "An Apex Entity — a being beyond S-rank — has taken interest in you. Gates react to your presence, and hunters either revere or fear you.",
+        "tone": "Cosmic horror, beyond-rank power, Association surveillance.",
+        "tropes": {
+          "mode": "replace",
+          "items": [
+            "Apex Entity",
+            "Beyond S-rank power",
+            "Association watchlist",
+            "Entity mark"
+          ]
+        }
+      },
+      "canon": {
+        "mode": "append",
+        "items": [
+          "Apex Entities are the source of Gate energy and dungeon cores.",
+          "Awakened touched by an Apex gain power beyond normal ranks.",
+          "The Association monitors all Apex contact closely."
+        ]
+      },
+      "worldRules": {
+        "mode": "append",
+        "items": [
+          "Apex power draws monster attention and Association scrutiny.",
+          "Using Apex abilities risks attracting Entity hunters."
+        ]
+      },
+      "traits": {
+        "labelA": "Apex Touch",
+        "labelB": "Entity Pact",
+        "optionsA": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "marked",
+              "name": "Apex-Marked",
+              "mult": 1.35,
+              "weight": 4
+            },
+            {
+              "id": "whispered",
+              "name": "Entity-Whispered",
+              "mult": 1.25,
+              "weight": 6
+            }
+          ]
+        },
+        "optionsB": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "pact_bound",
+              "name": "Pact-Bound",
+              "mult": 1.3,
+              "weight": 5
+            },
+            {
+              "id": "entity_touched",
+              "name": "Entity-Touched",
+              "mult": 1.2,
+              "weight": 8
+            }
+          ]
+        }
+      },
+      "origins": {
+        "mode": "append",
+        "items": [
+          {
+            "name": "Gate Contact Survivor",
+            "stage": 0,
+            "resources": {}
+          },
+          {
+            "name": "Awakened Anomaly",
+            "stage": 1,
+            "resources": {}
+          }
+        ]
+      },
+      "characterPools": {
+        "bodies": [
+          "Apex-Touched Frame",
+          "Anomaly Build"
+        ],
+        "aptitudes": [
+          "Apex Channeling",
+          "Entity Resistance"
+        ],
+        "techniques": [
+          "Apex Strike",
+          "Entity Step"
+        ],
+        "professions": [
+          "Apex Hunter",
+          "Anomaly Asset"
+        ],
+        "regions": [
+          "Apex Gate Zone",
+          "Association Holding"
+        ],
+        "places": [
+          "Entity Altar",
+          "Containment Vault"
+        ]
+      },
+      "scenarioContext": {
+        "tagline": "Something beyond S-rank watches from beyond the Gate.",
+        "worldName": "Gate Frontier — Apex Entity"
+      }
+    }
+  },
+  "presentation": {
+    "skin": {
+      "badge": "👁️",
+      "titles": {
+        "start": "Apex-Touched"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "apex_entity",
+      "kind": "variant-package-contribution",
+      "payload": {
+        "id": "apex_entity",
+        "name": "Apex Entity",
+        "tagline": "Something beyond S-rank watches from beyond the Gate.",
+        "worldName": "Gate Frontier — Apex Entity",
+        "lore": {
+          "premise": "An Apex Entity — a being beyond S-rank — has taken interest in you. Gates react to your presence, and hunters either revere or fear you.",
+          "canon": {
+            "mode": "append",
+            "items": [
+              "Apex Entities are the source of Gate energy and dungeon cores.",
+              "Awakened touched by an Apex gain power beyond normal ranks.",
+              "The Association monitors all Apex contact closely."
+            ]
+          },
+          "rules": {
+            "mode": "append",
+            "items": [
+              "Apex power draws monster attention and Association scrutiny.",
+              "Using Apex abilities risks attracting Entity hunters."
+            ]
+          },
+          "tone": "Cosmic horror, beyond-rank power, Association surveillance.",
+          "tropes": {
+            "mode": "replace",
+            "items": [
+              "Apex Entity",
+              "Beyond S-rank power",
+              "Association watchlist",
+              "Entity mark"
+            ]
+          }
+        },
+        "traits": {
+          "labelA": "Apex Touch",
+          "labelB": "Entity Pact",
+          "optionsA": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "marked",
+                "name": "Apex-Marked",
+                "mult": 1.35,
+                "weight": 4
+              },
+              {
+                "id": "whispered",
+                "name": "Entity-Whispered",
+                "mult": 1.25,
+                "weight": 6
+              }
+            ]
+          },
+          "optionsB": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "pact_bound",
+                "name": "Pact-Bound",
+                "mult": 1.3,
+                "weight": 5
+              },
+              {
+                "id": "entity_touched",
+                "name": "Entity-Touched",
+                "mult": 1.2,
+                "weight": 8
+              }
+            ]
+          }
+        },
+        "origins": {
+          "mode": "append",
+          "items": [
+            {
+              "name": "Gate Contact Survivor",
+              "stage": 0,
+              "resources": {}
+            },
+            {
+              "name": "Awakened Anomaly",
+              "stage": 1,
+              "resources": {}
+            }
+          ]
+        },
+        "pool": {
+          "bodies": [
+            "Apex-Touched Frame",
+            "Anomaly Build"
+          ],
+          "aptitudes": [
+            "Apex Channeling",
+            "Entity Resistance"
+          ],
+          "techniques": [
+            "Apex Strike",
+            "Entity Step"
+          ],
+          "professions": [
+            "Apex Hunter",
+            "Anomaly Asset"
+          ],
+          "regions": [
+            "Apex Gate Zone",
+            "Association Holding"
+          ],
+          "places": [
+            "Entity Altar",
+            "Containment Vault"
+          ]
+        },
+        "skin": {
+          "badge": "👁️",
+          "titles": {
+            "start": "Apex-Touched"
+          }
+        },
+        "mainId": "system_gates"
+      },
+      "provenance": {
+        "legacyId": "apex_entity",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/apex_entity.json",
+        "sourcePath": "",
+        "sourceHash": "e8b2175f03001ec3f1de9009c1d0ba3f45cc92990b76ee5d44becef5b152d2bf"
+      }
+    },
+    "sourceHash": "52362dc7a7fb674bb2d14458a8501596190fcbfa4419cd45f2a53e0a56769db9",
+    "sourcePayloadHash": "e8b2175f03001ec3f1de9009c1d0ba3f45cc92990b76ee5d44becef5b152d2bf",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "variants",
+      "legacyParent": "system_gates",
+      "classification": "multi-registry-contribution",
+      "mappedKeys": [
+        "lore",
+        "canon",
+        "worldRules",
+        "traits",
+        "origins",
+        "characterPools",
+        "scenarioContext"
+      ],
+      "mergePolicyCoverage": [
+        "content/lore/tropes",
+        "content/canon",
+        "content/worldRules",
+        "content/traits/optionsA",
+        "content/traits/optionsB",
+        "content/origins",
+        "content/characterPools"
+      ]
+    },
+    "rawLegacyAliases": [
+      "apex_entity"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "world-variant",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-parent-and-compatibility",
+        "compose-variant-contributions",
+        "resolve-merge-policy"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "54051773a947563af6abdd317fc065b5477e37d93e868b80fde27d023f9715ff"
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "id": "content.lore.village_healer_premise",
+  "type": "lore-entry",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Village Healer",
+  "description": "",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/lore/village_healer_premise.json",
+    "legacyIds": [
+      "lore:village_healer_premise"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5a-direct-text-semantic-adapter-v1",
+    "notes": [
+      "Original source record retained without field loss in extensions.migrationRecord.",
+      "Authority/domain/category defaults are explicitly marked as migration classifications, not asserted source facts."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Legacy compatibility was not inferred where no explicit structured references existed."
+    ]
+  },
+  "contributions": {
+    "entry": {
+      "key": "village_healer_premise",
+      "title": "Village Healer",
+      "body": "You tend the sick in a smallfolk village with poultices, charms, and half-remembered leechcraft. Doctors are for nobles; you are what the peasants have.",
+      "category": "variant",
+      "tags": [],
+      "visibility": "known",
+      "retrievalHints": [
+        "variant"
+      ]
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "village_healer_premise",
+      "kind": "definition",
+      "payload": {
+        "title": "Village Healer",
+        "text": "You tend the sick in a smallfolk village with poultices, charms, and half-remembered leechcraft. Doctors are for nobles; you are what the peasants have.",
+        "scope": "variant"
+      },
+      "provenance": {
+        "legacyId": "village_healer",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/village_healer.json",
+        "sourcePath": "lore.premise",
+        "sourceHash": "5ef8f2a3ae09062fa8f0a9f2c92a4d3ea78dd006f6ee6d8c0518a98ef697ad27"
+      }
+    },
+    "sourceHash": "55a33fff6fcd7b80faa896c54016e402775f5e118bf093202cad873bb3048c81",
+    "sourcePayloadHash": "093f2debe727e17c7c58cc2340026597536c1e36103b2ec74341b6d588b93203",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "lore",
+      "contributionKey": "entry",
+      "classification": "direct-text-field"
+    },
+    "rawLegacyAliases": [
+      "village_healer_premise"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "knowledge",
+      "subtype": null,
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "scope"
+        ],
+        "keywordCandidates": {
+          "tags": [
+            "healing",
+            "elemental-ice",
+            "crafting"
+          ],
+          "candidateEffectFamilies": [
+            "healing",
+            "elemental-ice",
+            "crafting"
+          ],
+          "evidence": "name-description-and-preserved-payload-keyword-match"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-authority-and-scope",
+        "retrieve-context",
+        "apply-canon-or-lore-constraint",
+        "record-knowledge-reference"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "b2447412fae611bd9180985e86c0045433faf4ad4b6ef8037393ea2f67601b4d"
+  }
+}

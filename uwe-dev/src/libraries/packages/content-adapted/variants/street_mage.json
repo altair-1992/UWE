@@ -1,0 +1,365 @@
+{
+  "id": "content.variants.street_mage",
+  "type": "variant",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Street Mage",
+  "description": "Magic on the sidewalk — cheap, fast, and dangerous.",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/variants/street_mage.json",
+    "legacyIds": [
+      "variants:street_mage"
+    ],
+    "legacyCategory": "variant-package-contribution",
+    "transformation": "h5.5b-variant-multi-registry-adapter-v1",
+    "notes": [
+      "Legacy mainId was resolved by exact match to one foundation legacyPresetId.",
+      "Legacy append/replace modes were translated to explicit merge policies where present; unspecified merge behavior defaults to conflict.",
+      "Skin data is retained as presentation; original record remains in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [
+    {
+      "id": "content.foundations.urban_fantasy",
+      "optional": false,
+      "reason": "Resolved legacy mainId parent foundation."
+    }
+  ],
+  "compatibility": {
+    "foundations": [
+      "content.foundations.urban_fantasy"
+    ],
+    "notes": [
+      "Resolved from legacy mainId 'urban_fantasy'."
+    ]
+  },
+  "contributions": {
+    "parentFoundations": [
+      "content.foundations.urban_fantasy"
+    ],
+    "mergePolicy": {
+      "content/lore/tropes": "add",
+      "content/canon": "add",
+      "content/worldRules": "add",
+      "content/traits/optionsA": "add",
+      "content/traits/optionsB": "add",
+      "content/origins": "add",
+      "content/characterPools": "extend"
+    },
+    "content": {
+      "lore": {
+        "premise": "You cast spells for cash on street corners — luck charms, curses, and quick fixes. The Veil keeps mundanes blind, but your clients know.",
+        "tone": "Street-level magic, occult hustle, Veil-adjacent life.",
+        "tropes": {
+          "mode": "append",
+          "items": [
+            "Street corner spell",
+            "Veil-adjacent hustle",
+            "Minor curse trade"
+          ]
+        }
+      },
+      "canon": {
+        "mode": "append",
+        "items": [
+          "Street mages sell minor magic for cash and favors.",
+          "Veil enforcement ignores small-time casters — mostly.",
+          "Every spell leaves a trace that sensitive eyes can see."
+        ]
+      },
+      "worldRules": {
+        "mode": "append",
+        "items": [
+          "Casting in plain sight risks Veil attention.",
+          "Unpaid clients sometimes curse back."
+        ]
+      },
+      "traits": {
+        "labelA": "Magic Street",
+        "labelB": "Client Type",
+        "optionsA": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "luck_charms",
+              "name": "Luck Charm Caster",
+              "mult": 1.1,
+              "weight": 11
+            },
+            {
+              "id": "curse_work",
+              "name": "Curse Worker",
+              "mult": 1.25,
+              "weight": 6
+            }
+          ]
+        },
+        "optionsB": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "quick_fix",
+              "name": "Quick-Fix Mage",
+              "mult": 1.15,
+              "weight": 9
+            },
+            {
+              "id": "occult_hustler",
+              "name": "Occult Hustler",
+              "mult": 1.1,
+              "weight": 13
+            }
+          ]
+        }
+      },
+      "origins": {
+        "mode": "append",
+        "items": [
+          {
+            "name": "Street Corner Caster",
+            "stage": 0,
+            "resources": {}
+          },
+          {
+            "name": "Ex-Court Mage",
+            "stage": 1,
+            "resources": {}
+          }
+        ]
+      },
+      "characterPools": {
+        "bodies": [
+          "Street-Smart Frame",
+          "Veil-Touched Build"
+        ],
+        "aptitudes": [
+          "Street Magic",
+          "Veil Evasion"
+        ],
+        "techniques": [
+          "Luck Charm",
+          "Quick Curse"
+        ],
+        "professions": [
+          "Street Mage",
+          "Occult Dealer"
+        ],
+        "regions": [
+          "Downtown Alley",
+          "Night Market"
+        ],
+        "places": [
+          "Spell Corner",
+          "Occult Booth"
+        ]
+      },
+      "scenarioContext": {
+        "tagline": "Magic on the sidewalk — cheap, fast, and dangerous.",
+        "worldName": "Midnight Veil City — Street Mage"
+      }
+    }
+  },
+  "presentation": {
+    "skin": {
+      "badge": "🔮",
+      "titles": {
+        "start": "Street Mage"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "street_mage",
+      "kind": "variant-package-contribution",
+      "payload": {
+        "id": "street_mage",
+        "name": "Street Mage",
+        "tagline": "Magic on the sidewalk — cheap, fast, and dangerous.",
+        "worldName": "Midnight Veil City — Street Mage",
+        "lore": {
+          "premise": "You cast spells for cash on street corners — luck charms, curses, and quick fixes. The Veil keeps mundanes blind, but your clients know.",
+          "canon": {
+            "mode": "append",
+            "items": [
+              "Street mages sell minor magic for cash and favors.",
+              "Veil enforcement ignores small-time casters — mostly.",
+              "Every spell leaves a trace that sensitive eyes can see."
+            ]
+          },
+          "rules": {
+            "mode": "append",
+            "items": [
+              "Casting in plain sight risks Veil attention.",
+              "Unpaid clients sometimes curse back."
+            ]
+          },
+          "tone": "Street-level magic, occult hustle, Veil-adjacent life.",
+          "tropes": {
+            "mode": "append",
+            "items": [
+              "Street corner spell",
+              "Veil-adjacent hustle",
+              "Minor curse trade"
+            ]
+          }
+        },
+        "traits": {
+          "labelA": "Magic Street",
+          "labelB": "Client Type",
+          "optionsA": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "luck_charms",
+                "name": "Luck Charm Caster",
+                "mult": 1.1,
+                "weight": 11
+              },
+              {
+                "id": "curse_work",
+                "name": "Curse Worker",
+                "mult": 1.25,
+                "weight": 6
+              }
+            ]
+          },
+          "optionsB": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "quick_fix",
+                "name": "Quick-Fix Mage",
+                "mult": 1.15,
+                "weight": 9
+              },
+              {
+                "id": "occult_hustler",
+                "name": "Occult Hustler",
+                "mult": 1.1,
+                "weight": 13
+              }
+            ]
+          }
+        },
+        "origins": {
+          "mode": "append",
+          "items": [
+            {
+              "name": "Street Corner Caster",
+              "stage": 0,
+              "resources": {}
+            },
+            {
+              "name": "Ex-Court Mage",
+              "stage": 1,
+              "resources": {}
+            }
+          ]
+        },
+        "pool": {
+          "bodies": [
+            "Street-Smart Frame",
+            "Veil-Touched Build"
+          ],
+          "aptitudes": [
+            "Street Magic",
+            "Veil Evasion"
+          ],
+          "techniques": [
+            "Luck Charm",
+            "Quick Curse"
+          ],
+          "professions": [
+            "Street Mage",
+            "Occult Dealer"
+          ],
+          "regions": [
+            "Downtown Alley",
+            "Night Market"
+          ],
+          "places": [
+            "Spell Corner",
+            "Occult Booth"
+          ]
+        },
+        "skin": {
+          "badge": "🔮",
+          "titles": {
+            "start": "Street Mage"
+          }
+        },
+        "mainId": "urban_fantasy"
+      },
+      "provenance": {
+        "legacyId": "street_mage",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/street_mage.json",
+        "sourcePath": "",
+        "sourceHash": "ef697fb199c0ab1fc817ff17ac8d4c78a63e1d91cfe5dadde8debd18353894a8"
+      }
+    },
+    "sourceHash": "c30b41749006d1ebef419ea15145214f80646d22ba3bafc7bd5f7c52e2cbeace",
+    "sourcePayloadHash": "ef697fb199c0ab1fc817ff17ac8d4c78a63e1d91cfe5dadde8debd18353894a8",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "variants",
+      "legacyParent": "urban_fantasy",
+      "classification": "multi-registry-contribution",
+      "mappedKeys": [
+        "lore",
+        "canon",
+        "worldRules",
+        "traits",
+        "origins",
+        "characterPools",
+        "scenarioContext"
+      ],
+      "mergePolicyCoverage": [
+        "content/lore/tropes",
+        "content/canon",
+        "content/worldRules",
+        "content/traits/optionsA",
+        "content/traits/optionsB",
+        "content/origins",
+        "content/characterPools"
+      ]
+    },
+    "rawLegacyAliases": [
+      "street_mage"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "world-variant",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-parent-and-compatibility",
+        "compose-variant-contributions",
+        "resolve-merge-policy"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "c62adab736c1a98fe655222f5b158e3252e0d7f50bf8cbb296acfe22c3144848"
+  }
+}

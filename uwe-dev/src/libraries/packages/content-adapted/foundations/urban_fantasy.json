@@ -1,0 +1,146 @@
+{
+  "id": "content.foundations.urban_fantasy",
+  "type": "foundation",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Urban Fantasy",
+  "description": "Modern society with hidden supernatural forces and institutions.",
+  "tags": [
+    "modern",
+    "supernatural",
+    "hidden_world"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/foundations/urban_fantasy.json",
+    "legacyIds": [
+      "foundations:urban_fantasy"
+    ],
+    "legacyCategory": "foundation",
+    "transformation": "h5.5b-foundation-adapter-v1",
+    "notes": [
+      "Legacy source does not define an explicit world-model classification; model=custom is a conservative schema-required migration classification.",
+      "Legacy source does not define a structured capability list; capabilities is intentionally empty rather than inferred.",
+      "Original record is retained in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No compatibility constraints were inferred from descriptive tags."
+    ]
+  },
+  "contributions": {
+    "worldModel": {
+      "model": "custom",
+      "description": "Modern society with hidden supernatural forces and institutions.",
+      "assumptions": []
+    },
+    "capabilities": [],
+    "defaultProgression": [
+      {
+        "id": "content.progression-frameworks.urban_fantasy",
+        "role": "foundation-default-framework",
+        "notes": "Legacy reference 'arcane_mastery' retained as an alias; bound to this foundation's extracted framework. This is a framework-level binding, not semantic equivalence of track labels."
+      },
+      {
+        "id": "content.progression-frameworks.urban_fantasy",
+        "role": "foundation-default-framework",
+        "notes": "Legacy reference 'social_reputation' retained as an alias; bound to this foundation's extracted framework. This is a framework-level binding, not semantic equivalence of track labels."
+      }
+    ]
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "urban_fantasy",
+      "kind": "foundation",
+      "payload": {
+        "id": "urban_fantasy",
+        "name": "Urban Fantasy",
+        "description": "Modern society with hidden supernatural forces and institutions.",
+        "legacyPresetId": "urban_fantasy",
+        "tags": [
+          "modern",
+          "supernatural",
+          "hidden_world"
+        ],
+        "progression": [
+          "arcane_mastery",
+          "social_reputation"
+        ],
+        "status": "active"
+      },
+      "provenance": {
+        "legacyId": "urban_fantasy",
+        "legacyCategory": "active-foundation",
+        "sourceFile": "engine/world-composition.js",
+        "snapshotFile": "foundations/urban_fantasy.json",
+        "sourcePath": "",
+        "sourceHash": "1f3803ea9d5072fb54c722355696973e4ca8c9eed257bedd379db2b1cf494767"
+      }
+    },
+    "sourceHash": "0935c7443d75de7a9a657dadfa6ad49d9cf8d1e78dc2790baf9bcbf4321aea0d",
+    "sourcePayloadHash": "1f3803ea9d5072fb54c722355696973e4ca8c9eed257bedd379db2b1cf494767",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "foundations",
+      "classification": "conservative-foundation-envelope",
+      "unclassifiedFields": [
+        "worldModel.model",
+        "worldModel.assumptions",
+        "capabilities"
+      ]
+    },
+    "legacyStatus": "active",
+    "rawLegacyAliases": [
+      "urban_fantasy"
+    ],
+    "h5_6a": {
+      "progressionReferenceBindings": [
+        {
+          "legacyReference": "arcane_mastery",
+          "canonicalFramework": "content.progression-frameworks.urban_fantasy",
+          "semanticEquivalence": false
+        },
+        {
+          "legacyReference": "social_reputation",
+          "canonicalFramework": "content.progression-frameworks.urban_fantasy",
+          "semanticEquivalence": false
+        }
+      ]
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "world-foundation",
+      "subtype": null,
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "progression"
+        ],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-foundation-capabilities",
+        "compose-world-model",
+        "expose-foundation-rules"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "2647dabf41aeabc6753ff43858bdccac98b383116a97b3589ec3382044a64553"
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "id": "content.lore.mountain_hermit_premise",
+  "type": "lore-entry",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Mountain Hermit",
+  "description": "",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/lore/mountain_hermit_premise.json",
+    "legacyIds": [
+      "lore:mountain_hermit_premise"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5a-direct-text-semantic-adapter-v1",
+    "notes": [
+      "Original source record retained without field loss in extensions.migrationRecord.",
+      "Authority/domain/category defaults are explicitly marked as migration classifications, not asserted source facts."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Legacy compatibility was not inferred where no explicit structured references existed."
+    ]
+  },
+  "contributions": {
+    "entry": {
+      "key": "mountain_hermit_premise",
+      "title": "Mountain Hermit",
+      "body": "You retreated to a remote mountain sect to cultivate in peace. But hermits are not safe from jianghu politics, and mountain demons are real.",
+      "category": "variant",
+      "tags": [],
+      "visibility": "known",
+      "retrievalHints": [
+        "variant"
+      ]
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "mountain_hermit_premise",
+      "kind": "definition",
+      "payload": {
+        "title": "Mountain Hermit",
+        "text": "You retreated to a remote mountain sect to cultivate in peace. But hermits are not safe from jianghu politics, and mountain demons are real.",
+        "scope": "variant"
+      },
+      "provenance": {
+        "legacyId": "mountain_hermit",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/mountain_hermit.json",
+        "sourcePath": "lore.premise",
+        "sourceHash": "c1a83fee0974c2030cda19f9189c5392047560d34588e8efc1bed542587e7e74"
+      }
+    },
+    "sourceHash": "68538e82abf0adc556e3a0af5cda7328ed7d775c97218aa4b5d3cc4ae90f0379",
+    "sourcePayloadHash": "ce015b4cc24f7e4da1b959fab5ab7c280e96faa74ffc2c97683e141a9b42dad6",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "lore",
+      "contributionKey": "entry",
+      "classification": "direct-text-field"
+    },
+    "rawLegacyAliases": [
+      "mountain_hermit_premise"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "knowledge",
+      "subtype": null,
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "scope"
+        ],
+        "keywordCandidates": {
+          "tags": [
+            "cultivation"
+          ],
+          "candidateEffectFamilies": [
+            "cultivation"
+          ],
+          "evidence": "name-description-and-preserved-payload-keyword-match"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-authority-and-scope",
+        "retrieve-context",
+        "apply-canon-or-lore-constraint",
+        "record-knowledge-reference"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "6a8e4c44638f169a31ea934fcffc3738417b88443592792d44cf67a03bef3bbd"
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "id": "source_legacy_variant_alien",
+  "kind": "source-record-preservation",
+  "payload": {
+    "id": "alien",
+    "name": "Alien Occupation",
+    "tagline": "They came from the sky. Now they rule.",
+    "worldName": "Ruinborn Wasteland — Alien Occupation",
+    "lore": {
+      "premise": "Alien overlords now govern Earth from floating citadels. Human collaborators and resistance cells fight in the shadows.",
+      "canon": {
+        "mode": "append",
+        "items": [
+          "Alien citadels hover over every major city.",
+          "Collaborators enjoy privileges; resistors live underground."
+        ]
+      },
+      "rules": {
+        "mode": "append",
+        "items": [
+          "Alien tech is forbidden to humans.",
+          "Resistance cells operate in secret."
+        ]
+      },
+      "tone": "Occupation resistance with alien mystery.",
+      "tropes": {
+        "mode": "replace",
+        "items": [
+          "Alien citadel",
+          "Human collaborator",
+          "Underground resistance",
+          "Xenotech artifact"
+        ]
+      }
+    },
+    "traits": {
+      "labelA": "Status",
+      "labelB": "Faction",
+      "optionsA": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "collaborator",
+            "name": "Collaborator",
+            "mult": 1,
+            "weight": 1
+          },
+          {
+            "id": "resistor",
+            "name": "Resistance Fighter",
+            "mult": 1,
+            "weight": 1
+          }
+        ]
+      },
+      "optionsB": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "cell",
+            "name": "Resistance Cell",
+            "mult": 1,
+            "weight": 1
+          },
+          {
+            "id": "scavenger",
+            "name": "Xenotech Scavenger",
+            "mult": 1,
+            "weight": 1
+          }
+        ]
+      }
+    },
+    "origins": {
+      "mode": "append",
+      "items": [
+        {
+          "name": "Resistance Operative",
+          "stage": 0,
+          "resources": {}
+        },
+        {
+          "name": "Collaborator Aide",
+          "stage": 0,
+          "resources": {}
+        }
+      ]
+    },
+    "pool": {
+      "bodies": [
+        "Resistance Fighter",
+        "Lab Technician"
+      ],
+      "aptitudes": [
+        "Stealth",
+        "Alien Tech"
+      ],
+      "techniques": [
+        "Sabotage",
+        "Signal Jam"
+      ],
+      "professions": [
+        "Resistance",
+        "Scavenger"
+      ],
+      "regions": [
+        "Occupied City",
+        "Alien Citadel"
+      ],
+      "places": [
+        "Safe House",
+        "Resistance Base"
+      ]
+    },
+    "skin": {
+      "badge": "👽",
+      "titles": {
+        "start": "Operative"
+      }
+    },
+    "mainId": "post_apocalyptic"
+  },
+  "provenance": {
+    "legacyId": "alien",
+    "legacyCategory": "legacy-variant",
+    "sourceFile": "data/preset-variants.js",
+    "snapshotFile": "variants/alien.json",
+    "sourcePath": "",
+    "sourceHash": "7b950713b9b815d4035d2473d425755e243475cd99360d4ca1835c49f9521d26"
+  }
+}

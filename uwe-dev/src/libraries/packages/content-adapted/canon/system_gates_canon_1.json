@@ -1,0 +1,103 @@
+{
+  "id": "content.canon.system_gates_canon_1",
+  "type": "canon-entry",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "system_gates_canon_1",
+  "description": "",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/canon/system_gates_canon_1.json",
+    "legacyIds": [
+      "canon:system_gates_canon_1"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5a-direct-text-semantic-adapter-v1",
+    "notes": [
+      "Original source record retained without field loss in extensions.migrationRecord.",
+      "Authority/domain/category defaults are explicitly marked as migration classifications, not asserted source facts."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Legacy compatibility was not inferred where no explicit structured references existed."
+    ]
+  },
+  "contributions": {
+    "entry": {
+      "key": "system_gates_canon_1",
+      "statement": "Gates are rated E through S by danger and must be cleared before a Breach occurs.",
+      "authority": "provisional",
+      "scope": "legacy-preset",
+      "source": {
+        "type": "legacy-migration",
+        "id": "system_gates"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "system_gates_canon_1",
+      "kind": "definition",
+      "payload": {
+        "text": "Gates are rated E through S by danger and must be cleared before a Breach occurs.",
+        "scope": "legacy-preset"
+      },
+      "provenance": {
+        "legacyId": "system_gates",
+        "legacyCategory": "legacy-preset",
+        "sourceFile": "data/presets.js",
+        "snapshotFile": "legacy-presets/system_gates.json",
+        "sourcePath": "lore.canon[0]",
+        "sourceHash": "7dd86c2924363c89c82c938bddadf5604aa9cce990283b4334674a516f584062"
+      }
+    },
+    "sourceHash": "34ec3032471be3210750e6b12a3a72d7ee960c260e9e8fdeceb7a481d19e586d",
+    "sourcePayloadHash": "548814ad30509161c9680e62ed767e478dfbf23b8d9657c9406ef5d7b8047fa1",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "canon",
+      "contributionKey": "entry",
+      "classification": "direct-text-field"
+    },
+    "rawLegacyAliases": [
+      "system_gates_canon_1"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "knowledge",
+      "subtype": null,
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "scope"
+        ],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-authority-and-scope",
+        "retrieve-context",
+        "apply-canon-or-lore-constraint",
+        "record-knowledge-reference"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "054bb2921e9861486af2f37016e4250c8cbb2ed5396925b3461e41764ce79497"
+  }
+}

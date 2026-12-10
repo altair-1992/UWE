@@ -1,0 +1,131 @@
+{
+  "id": "relic_inquisitor",
+  "kind": "variant-package-contribution",
+  "payload": {
+    "id": "relic_inquisitor",
+    "name": "Relic Inquisitor",
+    "tagline": "You hunt cursed relics — and sometimes they hunt you back.",
+    "worldName": "Gravefire Crusade — Relic Inquisitor",
+    "lore": {
+      "premise": "You are an Inquisitor tasked with recovering, containing, or destroying cursed relics from the ashlands. Some relics whisper; most corrupt.",
+      "canon": {
+        "mode": "append",
+        "items": [
+          "Cursed relics grant power at a steady cost to the wielder.",
+          "The Inquisition seals relics in iron and ash whenever possible.",
+          "Relic hunters who keep what they find rarely survive long."
+        ]
+      },
+      "rules": {
+        "mode": "append",
+        "items": [
+          "Handling an unc sealed relic inflicts blight or dread on contact.",
+          "Destroying a major relic requires a ritual and a willing sacrifice."
+        ]
+      },
+      "tone": "Relic containment horror, cursed artifacts, grim duty.",
+      "tropes": {
+        "mode": "append",
+        "items": [
+          "Cursed relic whisper",
+          "Inquisition seal ritual",
+          "Relic corruption cost"
+        ]
+      }
+    },
+    "traits": {
+      "labelA": "Relic Lore",
+      "labelB": "Containment Method",
+      "optionsA": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "forbidden_lore",
+            "name": "Forbidden Relic Lore",
+            "mult": 1.3,
+            "weight": 5
+          },
+          {
+            "id": "ash_ward",
+            "name": "Ash Ward Specialist",
+            "mult": 1.2,
+            "weight": 7
+          }
+        ]
+      },
+      "optionsB": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "iron_seal",
+            "name": "Iron Seal Technique",
+            "mult": 1.15,
+            "weight": 9
+          },
+          {
+            "id": "sacrifice_ready",
+            "name": "Willing to Sacrifice",
+            "mult": 1.1,
+            "weight": 11
+          }
+        ]
+      }
+    },
+    "origins": {
+      "mode": "append",
+      "items": [
+        {
+          "name": "Relic Recovery Agent",
+          "stage": 0,
+          "resources": {}
+        },
+        {
+          "name": "Cursed Relic Survivor",
+          "stage": 1,
+          "resources": {}
+        }
+      ]
+    },
+    "pool": {
+      "bodies": [
+        "Hollow-Eyed Survivor Frame",
+        "Relic-Tainted Vessel"
+      ],
+      "aptitudes": [
+        "Forbidden Relic Lore",
+        "Merciless Bladework"
+      ],
+      "techniques": [
+        "Cursed Edge Surge",
+        "Last-Stand Grit"
+      ],
+      "professions": [
+        "Relic Inquisitor",
+        "Ash-Healer"
+      ],
+      "regions": [
+        "Shattered Shrine",
+        "Bleak Supply Road"
+      ],
+      "places": [
+        "Ossuary Chapel",
+        "Iron Bastion Gate"
+      ]
+    },
+    "skin": {
+      "badge": "🕯️",
+      "titles": {
+        "start": "Relic Inquisitor"
+      }
+    },
+    "mainId": "grimdark"
+  },
+  "provenance": {
+    "legacyId": "relic_inquisitor",
+    "legacyCategory": "legacy-variant",
+    "sourceFile": "data/preset-variants.js",
+    "snapshotFile": "variants/relic_inquisitor.json",
+    "sourcePath": "",
+    "sourceHash": "c3977f8249742384109f434249ac5d437e4f2e031cee3e651ddd8dfdab438c60"
+  }
+}

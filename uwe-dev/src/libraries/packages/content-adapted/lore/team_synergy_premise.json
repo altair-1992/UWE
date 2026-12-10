@@ -1,0 +1,105 @@
+{
+  "id": "content.lore.team_synergy_premise",
+  "type": "lore-entry",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Team Synergy",
+  "description": "",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/lore/team_synergy_premise.json",
+    "legacyIds": [
+      "lore:team_synergy_premise"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5a-direct-text-semantic-adapter-v1",
+    "notes": [
+      "Original source record retained without field loss in extensions.migrationRecord.",
+      "Authority/domain/category defaults are explicitly marked as migration classifications, not asserted source facts."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Legacy compatibility was not inferred where no explicit structured references existed."
+    ]
+  },
+  "contributions": {
+    "entry": {
+      "key": "team_synergy_premise",
+      "title": "Team Synergy",
+      "body": "You climb as part of a fixed team with complementary roles. Your strength comes from coordination, not individual power.",
+      "category": "variant",
+      "tags": [],
+      "visibility": "known",
+      "retrievalHints": [
+        "variant"
+      ]
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "team_synergy_premise",
+      "kind": "definition",
+      "payload": {
+        "title": "Team Synergy",
+        "text": "You climb as part of a fixed team with complementary roles. Your strength comes from coordination, not individual power.",
+        "scope": "variant"
+      },
+      "provenance": {
+        "legacyId": "team_synergy",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/team_synergy.json",
+        "sourcePath": "lore.premise",
+        "sourceHash": "69b8aa662fbbaef0a5c486885b37df8aa7ffb5253b6e374f8d14ec31524e6ecc"
+      }
+    },
+    "sourceHash": "1bfe2e860bf8a8943eea051e5591a73dd3d5b78ad5a299a9c5ad5d2f4e799837",
+    "sourcePayloadHash": "ea0587b685c0b50912597081e82aa37437ed5d4bbd7d7aba8fc636fa754950b7",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "lore",
+      "contributionKey": "entry",
+      "classification": "direct-text-field"
+    },
+    "rawLegacyAliases": [
+      "team_synergy_premise"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "knowledge",
+      "subtype": null,
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "scope"
+        ],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-authority-and-scope",
+        "retrieve-context",
+        "apply-canon-or-lore-constraint",
+        "record-knowledge-reference"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "15d42a233105219b594af483b9599fb82e0174f0e143fcf3d8b212d55e52d1cd"
+  }
+}

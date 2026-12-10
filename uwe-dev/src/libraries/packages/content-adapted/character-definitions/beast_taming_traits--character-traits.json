@@ -1,0 +1,197 @@
+{
+  "id": "content.character-traits.beast_taming_traits",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "beast_taming_traits",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "character-traits"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/character-traits/beast_taming_traits.json",
+    "legacyIds": [
+      "character-traits:beast_taming_traits"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "trait",
+      "name": "beast_taming_traits",
+      "customFields": {
+        "legacyPayload": {
+          "labelA": "Beast Type",
+          "labelB": "Tamer Role",
+          "optionsA": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "dragon",
+                "name": "Spirit Dragon",
+                "mult": 1.35,
+                "weight": 4
+              },
+              {
+                "id": "phoenix",
+                "name": "Spirit Phoenix",
+                "mult": 1.3,
+                "weight": 5
+              }
+            ]
+          },
+          "optionsB": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "beast_lord",
+                "name": "Beast Lord",
+                "mult": 1.25,
+                "weight": 7
+              },
+              {
+                "id": "companion",
+                "name": "Loyal Companion",
+                "mult": 1.15,
+                "weight": 10
+              }
+            ]
+          }
+        },
+        "sourceCollection": "character-traits"
+      },
+      "mechanicalProfile": {
+        "domain": "trait",
+        "operationalLifecycle": [
+          "validate-content-contract",
+          "resolve-context",
+          "expose-content-to-caller",
+          "record-use"
+        ],
+        "candidateEffectFamilies": [],
+        "completionStatus": "definition_ready_handler_required",
+        "assumptionsRequireReview": true
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "beast_taming_traits",
+      "kind": "definition",
+      "payload": {
+        "labelA": "Beast Type",
+        "labelB": "Tamer Role",
+        "optionsA": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "dragon",
+              "name": "Spirit Dragon",
+              "mult": 1.35,
+              "weight": 4
+            },
+            {
+              "id": "phoenix",
+              "name": "Spirit Phoenix",
+              "mult": 1.3,
+              "weight": 5
+            }
+          ]
+        },
+        "optionsB": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "beast_lord",
+              "name": "Beast Lord",
+              "mult": 1.25,
+              "weight": 7
+            },
+            {
+              "id": "companion",
+              "name": "Loyal Companion",
+              "mult": 1.15,
+              "weight": 10
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "legacyId": "beast_taming",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/beast_taming.json",
+        "sourcePath": "traits",
+        "sourceHash": "13440237c309f7bbd51575a2496fadff60d015980a36bdcaf054d0cb0fd56f3c"
+      }
+    },
+    "sourceHash": "cfd10f3ce9d4822d7c06da6508f0782e25c2471892865605538036371ee906c9",
+    "sourcePayloadHash": "f5f1a39d35392b788718dc7222019f15345bc33d73490343b9014aac151cecda",
+    "legacyAliases": [
+      "beast_taming_traits"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "character-traits",
+      "sourceFile": "beast_taming_traits.json",
+      "sourceFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ],
+      "unmappedPayloadFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ]
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "trait",
+      "subtype": "trait",
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-content-contract",
+        "resolve-context",
+        "expose-content-to-caller",
+        "record-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "ca083d4e8d22fb1421d3a9bfff2d2d2f5e79309a2c0d5be56960cda4331e1bc2"
+  }
+}

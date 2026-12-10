@@ -1,0 +1,108 @@
+{
+  "id": "content.narrative-conventions.time_drift_trope_3",
+  "type": "narrative-convention",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Ripple effect",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "narrative-conventions"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/narrative-conventions/time_drift_trope_3.json",
+    "legacyIds": [
+      "narrative-conventions:time_drift_trope_3"
+    ],
+    "legacyCategory": "narrative-conventions",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Narrative convention is narration-only; no simulation or character mechanics are inferred.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "convention": {
+      "kind": "trope",
+      "value": "Ripple effect",
+      "label": "Ripple effect",
+      "application": "narrative-only",
+      "customFields": {
+        "type": "trope",
+        "value": "Ripple effect"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "time_drift_trope_3",
+      "kind": "definition",
+      "payload": {
+        "type": "trope",
+        "value": "Ripple effect"
+      },
+      "provenance": {
+        "legacyId": "time_drift",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/time_drift.json",
+        "sourcePath": "lore.tropes.items[2]",
+        "sourceHash": "506beab55cd0b0d3d1c07b57f5874ca3990997896e6247e2dae48dbc5a88c082"
+      }
+    },
+    "sourceHash": "ded08eb854a515d281c334be6a6dabf7c1727c5f6392c677347b09dc3026cb93",
+    "sourcePayloadHash": "6d795277ed0ac2429e16d6d2779d43fb4ba3bf148069b87ab82ac531d66945fd",
+    "legacyAliases": [
+      "time_drift"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "narrative-conventions",
+      "sourceFile": "time_drift_trope_3.json",
+      "sourceFields": [
+        "type",
+        "value"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "6d795277ed0ac2429e16d6d2779d43fb4ba3bf148069b87ab82ac531d66945fd"
+  }
+}

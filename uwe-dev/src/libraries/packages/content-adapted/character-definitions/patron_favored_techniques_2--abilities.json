@@ -1,0 +1,231 @@
+{
+  "id": "content.abilities.patron_favored_techniques_2",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Ascendant Step",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "abilities"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/abilities/patron_favored_techniques_2.json",
+    "legacyIds": [
+      "abilities:patron_favored_techniques_2"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "ability",
+      "name": "Ascendant Step",
+      "customFields": {
+        "legacyPayload": {
+          "name": "Ascendant Step",
+          "sourceField": "techniques"
+        },
+        "sourceCollection": "abilities",
+        "sourceField": "techniques"
+      },
+      "mechanicalProfile": {
+        "domain": "ability",
+        "operationalLifecycle": [
+          "validate-activation",
+          "check-requirements",
+          "resolve-cost-policy",
+          "dispatch-effects",
+          "record-use-and-cooldown"
+        ],
+        "candidateEffectFamilies": [],
+        "completionStatus": "proposal_complete_semantics_pending",
+        "assumptionsRequireReview": true
+      },
+      "mechanicalCompletionRef": "extensions.mechanicalCompletion"
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "patron_favored_techniques_2",
+      "kind": "definition",
+      "payload": {
+        "name": "Ascendant Step",
+        "sourceField": "techniques"
+      },
+      "provenance": {
+        "legacyId": "patron_favored",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/patron_favored.json",
+        "sourcePath": "pool.techniques[1]",
+        "sourceHash": "bdfb4eff76c81afc8c33b11423c1e98686583fee0afd0189562ccf181a16e5ff"
+      }
+    },
+    "sourceHash": "5e280ef342d7f8df6f9bcd280cb569b65196cc292f840d9876a36cde44c925d0",
+    "sourcePayloadHash": "7d9b8b7f102cfd2a0155c08acb9e79a6763af336758829ac6d0e818b0da4a9b2",
+    "legacyAliases": [
+      "patron_favored_techniques_2"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "abilities",
+      "sourceFile": "patron_favored_techniques_2.json",
+      "sourceFields": [
+        "name",
+        "sourceField"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "ability",
+      "subtype": "ability",
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-activation",
+        "check-requirements",
+        "resolve-cost-policy",
+        "dispatch-effects",
+        "record-use-and-cooldown"
+      ],
+      "executionReadiness": "mechanically_complete_assumption_bounded",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true,
+      "resolvedDesignDecisions": [
+        "activation-mode",
+        "targeting",
+        "resource-cost",
+        "effect-magnitude",
+        "range-duration-cooldown",
+        "scaling-curve"
+      ]
+    },
+    "mechanizationSourceHash": "7d9b8b7f102cfd2a0155c08acb9e79a6763af336758829ac6d0e818b0da4a9b2",
+    "mechanicalCompletion": {
+      "completionVersion": "1.0.0",
+      "completionPhase": "H5.6k.1",
+      "completionMethod": "bounded_designed_completion",
+      "sourceFactsChanged": false,
+      "originalPayloadRetained": true,
+      "resolvedDecisions": [
+        {
+          "decision": "activation-mode",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        },
+        {
+          "decision": "targeting",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        },
+        {
+          "decision": "resource-cost",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        },
+        {
+          "decision": "effect-magnitude",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        },
+        {
+          "decision": "range-duration-cooldown",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        },
+        {
+          "decision": "scaling-curve",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        }
+      ],
+      "assumptions": [
+        "Generated behavior is a proposed standardized baseline, not recovered authorial intent.",
+        "No absent source fact, numerical resource pool, prerequisite, location coordinate, population or ownership is represented as source-defined.",
+        "Campaign-specific overrides may specialize this definition without changing the preserved legacy payload."
+      ],
+      "reviewStatus": "mechanically_complete_balance_or_context_review_required",
+      "requiresReview": true,
+      "mechanicalDefinition": {
+        "id": "content.abilities.patron_favored_techniques_2",
+        "activation": {
+          "mode": "active",
+          "trigger": null
+        },
+        "targeting": {
+          "mode": "self",
+          "range": 10,
+          "area": null,
+          "lineOfSight": "required_for_hostile_targets"
+        },
+        "requirements": [],
+        "costs": [
+          {
+            "resource": "stamina",
+            "amount": 2
+          }
+        ],
+        "effects": [
+          {
+            "type": "movement",
+            "delta": {
+              "x": 1,
+              "y": 0,
+              "z": 0
+            }
+          }
+        ],
+        "duration": null,
+        "cooldown": {
+          "ticks": 1
+        },
+        "restrictions": [
+          "Resolve through the deterministic effect transaction engine.",
+          "Reject unsupported targets and missing recipe/entity references."
+        ],
+        "balanceProfile": {
+          "tier": "baseline",
+          "magnitudePolicy": "standardized_baseline_10",
+          "requiresTuning": true
+        }
+      },
+      "runtimeContract": "effect-system-v1",
+      "balanceStatus": "baseline_values_require_campaign_tuning"
+    }
+  }
+}

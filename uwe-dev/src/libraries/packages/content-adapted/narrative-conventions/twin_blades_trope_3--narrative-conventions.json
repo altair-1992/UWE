@@ -1,0 +1,112 @@
+{
+  "id": "content.narrative-conventions.twin_blades_trope_3",
+  "type": "narrative-convention",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Synchronized strike",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "narrative-conventions"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/narrative-conventions/twin_blades_trope_3.json",
+    "legacyIds": [
+      "narrative-conventions:twin_blades_trope_3"
+    ],
+    "legacyCategory": "narrative-conventions",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Narrative convention is narration-only; no simulation or character mechanics are inferred.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "convention": {
+      "kind": "trope",
+      "value": "Synchronized strike",
+      "label": "Synchronized strike",
+      "application": "narrative-only",
+      "customFields": {
+        "type": "trope",
+        "value": "Synchronized strike"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "twin_blades_trope_3",
+      "kind": "definition",
+      "payload": {
+        "type": "trope",
+        "value": "Synchronized strike"
+      },
+      "provenance": {
+        "legacyId": "twin_blades",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/twin_blades.json",
+        "sourcePath": "lore.tropes.items[2]",
+        "sourceHash": "2978bdc28bbd1d67b3ff992c623c71b86e9edf0a422cb58b67800e3852dcfe69"
+      }
+    },
+    "sourceHash": "795ad39e54dfb24d8ba4a46ed7e18c84da836afc9ed439f0a042f70b917ee8f1",
+    "sourcePayloadHash": "0e29a0c6f832746085d7785f2e7c5f0c5a502af932ab5ad3e15db5e156fd3276",
+    "legacyAliases": [
+      "twin_blades"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "narrative-conventions",
+      "sourceFile": "twin_blades_trope_3.json",
+      "sourceFields": [
+        "type",
+        "value"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "context_inferred",
+      "confidence": "medium",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [
+            "attack"
+          ],
+          "candidateEffectFamilies": [
+            "attack"
+          ],
+          "evidence": "name-description-and-preserved-payload-keyword-match"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "0e29a0c6f832746085d7785f2e7c5f0c5a502af932ab5ad3e15db5e156fd3276"
+  }
+}

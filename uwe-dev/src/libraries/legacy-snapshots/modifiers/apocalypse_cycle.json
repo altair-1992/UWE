@@ -1,0 +1,40 @@
+{
+  "legacyId": "apocalypse_cycle",
+  "category": "world-modifier",
+  "sourceFile": "engine/world-composition.js",
+  "owners": [],
+  "payload": {
+    "id": "apocalypse_cycle",
+    "name": "Recurring Apocalypse Cycle",
+    "description": "Civilization periodically faces large-scale collapse events or resets.",
+    "category": "conflict",
+    "compatibleWorlds": [
+      "post_apocalyptic",
+      "scifi",
+      "high_fantasy",
+      "custom"
+    ],
+    "addsMechanics": [
+      "apocalypse_phases",
+      "recovery_cycles"
+    ],
+    "ruleDirectives": [
+      "Apocalyptic cycles have causes and phases; societies retain or lose knowledge according to established continuity rules."
+    ],
+    "tags": [
+      "apocalypse",
+      "cycles"
+    ],
+    "type": "creation_option",
+    "conflictsWith": [],
+    "requires": [],
+    "overrides": [],
+    "creationFields": [],
+    "categoryGroup": "conflict_threats",
+    "compatibilityMode": "warning",
+    "parameters": {
+      "intensity": "moderate",
+      "scope": "global"
+    }
+  }
+}

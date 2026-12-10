@@ -1,0 +1,240 @@
+{
+  "id": "content.modifiers.corporate_power",
+  "type": "world-modifier",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Corporate Power",
+  "description": "Large commercial organizations wield political and social influence.",
+  "tags": [
+    "corporate",
+    "economy"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/modifiers/corporate_power.json",
+    "legacyIds": [
+      "modifiers:corporate_power"
+    ],
+    "legacyCategory": "world-modifier",
+    "transformation": "h5.4a-safe-modifier-envelope-v1",
+    "notes": [
+      "Original record is preserved byte-semantically in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "foundations": [
+      "scifi",
+      "urban_fantasy",
+      "post_apocalyptic",
+      "custom"
+    ],
+    "notes": [
+      "Compatibility values retained as source values; identifier resolution is deferred to H5.4b."
+    ]
+  },
+  "contributions": {
+    "modifier": {
+      "scope": "mixed",
+      "contributions": {
+        "legacyPayload": {
+          "id": "corporate_power",
+          "name": "Corporate Power",
+          "description": "Large commercial organizations wield political and social influence.",
+          "category": "politics",
+          "compatibleWorlds": [
+            "scifi",
+            "urban_fantasy",
+            "post_apocalyptic",
+            "custom"
+          ],
+          "addsMechanics": [
+            "corporate_influence",
+            "private_security"
+          ],
+          "ruleDirectives": [
+            "Corporations may control infrastructure, employment, services or security, but their authority has limits and competitors."
+          ],
+          "tags": [
+            "corporate",
+            "economy"
+          ],
+          "type": "creation_option",
+          "conflictsWith": [],
+          "requires": [],
+          "overrides": [],
+          "creationFields": [],
+          "categoryGroup": "political_economic",
+          "compatibilityMode": "warning",
+          "parameters": {
+            "intensity": "moderate",
+            "scope": "global"
+          }
+        }
+      },
+      "compatibility": {
+        "mode": "warning",
+        "foundations": [
+          "scifi",
+          "urban_fantasy",
+          "post_apocalyptic",
+          "custom"
+        ]
+      },
+      "conflicts": [],
+      "requirements": [],
+      "mergePolicy": {
+        "legacy": "add"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "corporate_power",
+      "kind": "world-modifier",
+      "payload": {
+        "id": "corporate_power",
+        "name": "Corporate Power",
+        "description": "Large commercial organizations wield political and social influence.",
+        "category": "politics",
+        "compatibleWorlds": [
+          "scifi",
+          "urban_fantasy",
+          "post_apocalyptic",
+          "custom"
+        ],
+        "addsMechanics": [
+          "corporate_influence",
+          "private_security"
+        ],
+        "ruleDirectives": [
+          "Corporations may control infrastructure, employment, services or security, but their authority has limits and competitors."
+        ],
+        "tags": [
+          "corporate",
+          "economy"
+        ],
+        "type": "creation_option",
+        "conflictsWith": [],
+        "requires": [],
+        "overrides": [],
+        "creationFields": [],
+        "categoryGroup": "political_economic",
+        "compatibilityMode": "warning",
+        "parameters": {
+          "intensity": "moderate",
+          "scope": "global"
+        }
+      },
+      "provenance": {
+        "legacyId": "corporate_power",
+        "legacyCategory": "world-modifier",
+        "sourceFile": "engine/world-composition.js",
+        "snapshotFile": "modifiers/corporate_power.json",
+        "sourcePath": "",
+        "sourceHash": "f409b48509795c3629ab6653a679662c7890525af1f5ca73c8f0ac5401f8af59"
+      }
+    },
+    "sourceHash": "bd9237dcfe4e311aaf2e66fe1070845a2783dda2751b2090121d2f518e42ce7c",
+    "sourcePayloadHash": "f409b48509795c3629ab6653a679662c7890525af1f5ca73c8f0ac5401f8af59",
+    "rawLegacyAliases": [
+      "corporate_power"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "world-system",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-compatibility",
+        "apply-modifier-policy",
+        "recompute-derived-world-capabilities",
+        "record-world-system-change"
+      ],
+      "executionReadiness": "mechanically_complete_assumption_bounded",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true,
+      "resolvedDesignDecisions": [
+        "runtime-transition-values",
+        "priority-or-conflict-policy"
+      ]
+    },
+    "mechanizationSourceHash": "fa135bd0e4155e545f901e8497e75bcc54d1b1bc5b9738df43a19ebedcf42624",
+    "mechanicalCompletion": {
+      "completionVersion": "1.0.0",
+      "completionPhase": "H5.6k.1",
+      "completionMethod": "bounded_designed_completion",
+      "sourceFactsChanged": false,
+      "originalPayloadRetained": true,
+      "resolvedDecisions": [
+        {
+          "decision": "runtime-transition-values",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        },
+        {
+          "decision": "priority-or-conflict-policy",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        }
+      ],
+      "assumptions": [
+        "Generated behavior is a proposed standardized baseline, not recovered authorial intent.",
+        "No absent source fact, numerical resource pool, prerequisite, location coordinate, population or ownership is represented as source-defined.",
+        "Campaign-specific overrides may specialize this definition without changing the preserved legacy payload."
+      ],
+      "reviewStatus": "mechanically_complete_balance_or_context_review_required",
+      "requiresReview": true,
+      "transitionDefinition": {
+        "id": "content.modifiers.corporate_power",
+        "domain": "world-system",
+        "stateModel": "campaign-scoped-authoritative-state",
+        "transactional": true,
+        "aiPolicy": "may_propose_and_narrate_but_engine_validates_and_commits",
+        "idempotency": "same_event_id_applied_once",
+        "activation": {
+          "mode": "campaign_configuration_toggle",
+          "default": "inactive_unless_selected_or_explicitly_enabled",
+          "stateField": "worldSystems.corporate_power.active"
+        },
+        "transitions": [
+          {
+            "event": "enable",
+            "from": [
+              false
+            ],
+            "to": true
+          },
+          {
+            "event": "disable",
+            "from": [
+              true
+            ],
+            "to": false
+          }
+        ],
+        "effects": "only declared feature contributions; no implied numeric effects",
+        "conflictPolicy": "merge_non_conflicting; same-key conflict resolved by campaign override > modifier > variant > foundation > global; equal-priority conflict blocks commit and emits diagnostic"
+      },
+      "runtimeContract": "campaign-transition-v1"
+    }
+  }
+}

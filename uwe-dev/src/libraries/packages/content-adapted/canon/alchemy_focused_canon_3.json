@@ -1,0 +1,111 @@
+{
+  "id": "content.canon.alchemy_focused_canon_3",
+  "type": "canon-entry",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "alchemy_focused_canon_3",
+  "description": "",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/canon/alchemy_focused_canon_3.json",
+    "legacyIds": [
+      "canon:alchemy_focused_canon_3"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5a-direct-text-semantic-adapter-v1",
+    "notes": [
+      "Original source record retained without field loss in extensions.migrationRecord.",
+      "Authority/domain/category defaults are explicitly marked as migration classifications, not asserted source facts."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Legacy compatibility was not inferred where no explicit structured references existed."
+    ]
+  },
+  "contributions": {
+    "entry": {
+      "key": "alchemy_focused_canon_3",
+      "statement": "Alchemist guilds control the pill trade and set prices.",
+      "authority": "provisional",
+      "scope": "variant",
+      "source": {
+        "type": "legacy-migration",
+        "id": "alchemy_focused"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "alchemy_focused_canon_3",
+      "kind": "definition",
+      "payload": {
+        "text": "Alchemist guilds control the pill trade and set prices.",
+        "scope": "variant"
+      },
+      "provenance": {
+        "legacyId": "alchemy_focused",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/alchemy_focused.json",
+        "sourcePath": "lore.canon.items[2]",
+        "sourceHash": "a5c7043fb24467d488dabb909e228810113c310a0f9c2709b66fd4fd55c6fd56"
+      }
+    },
+    "sourceHash": "b2a3b155f275099484a23417bfffa939df12fde07e23c0859b8682a7bd0267e2",
+    "sourcePayloadHash": "5f95769813f14841308bdbc3bab6db0e18303bde7134bde3b82fae3b510b0d93",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "canon",
+      "contributionKey": "entry",
+      "classification": "direct-text-field"
+    },
+    "rawLegacyAliases": [
+      "alchemy_focused_canon_3"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "knowledge",
+      "subtype": null,
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "scope"
+        ],
+        "keywordCandidates": {
+          "tags": [
+            "elemental-ice",
+            "crafting-alchemy",
+            "commerce"
+          ],
+          "candidateEffectFamilies": [
+            "elemental-ice",
+            "crafting-alchemy",
+            "commerce"
+          ],
+          "evidence": "name-description-and-preserved-payload-keyword-match"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-authority-and-scope",
+        "retrieve-context",
+        "apply-canon-or-lore-constraint",
+        "record-knowledge-reference"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "59377b9a4052d7bff06329623f768dd9d009a25a86858123d473b91e5d94ff8a"
+  }
+}

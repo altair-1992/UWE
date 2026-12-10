@@ -1,0 +1,200 @@
+{
+  "id": "content.origins.navy_privateer_origin_1",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Midshipman",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "origins"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/origins/navy_privateer_origin_1.json",
+    "legacyIds": [
+      "origins:navy_privateer_origin_1"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "origin",
+      "name": "Midshipman",
+      "customFields": {
+        "legacyPayload": {
+          "name": "Midshipman",
+          "stage": 0,
+          "resources": {}
+        },
+        "sourceCollection": "origins",
+        "legacyStage": 0,
+        "startingResources": {}
+      },
+      "mechanicalProfile": {
+        "domain": "origin",
+        "operationalLifecycle": [
+          "validate-selection-constraints",
+          "apply-starting-background",
+          "apply-starting-resources",
+          "record-origin"
+        ],
+        "candidateEffectFamilies": [],
+        "completionStatus": "proposal_complete_semantics_pending",
+        "assumptionsRequireReview": true
+      },
+      "mechanicalCompletionRef": "extensions.mechanicalCompletion"
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "navy_privateer_origin_1",
+      "kind": "definition",
+      "payload": {
+        "name": "Midshipman",
+        "stage": 0,
+        "resources": {}
+      },
+      "provenance": {
+        "legacyId": "navy_privateer",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/navy_privateer.json",
+        "sourcePath": "origins.items[0]",
+        "sourceHash": "455a2d21c2af07d7195700925237f9465189e54620be31668fff854873805c8e"
+      }
+    },
+    "sourceHash": "90e96e40e45a96d0ba6328c57ba51a87c4d9aa2d0f73c92f31cdc1a32c043017",
+    "sourcePayloadHash": "577b3c41c877571e7c95fe3b4cf50ac411963b99a468d42a7739301fbaa26bb6",
+    "legacyAliases": [
+      "navy_privateer_origin_1"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "origins",
+      "sourceFile": "navy_privateer_origin_1.json",
+      "sourceFields": [
+        "name",
+        "resources",
+        "stage"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "origin",
+      "subtype": "origin",
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "resources"
+        ],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-selection-constraints",
+        "apply-starting-background",
+        "apply-starting-resources",
+        "record-origin"
+      ],
+      "executionReadiness": "mechanically_complete_assumption_bounded",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true,
+      "resolvedDesignDecisions": [
+        "selection-constraints",
+        "state-effects",
+        "progression-or-lifecycle-rules"
+      ]
+    },
+    "mechanizationSourceHash": "13aeece457587570b927565cfd7caa0e80f10f4bf9cbc61222ff09f74a09dbc7",
+    "mechanicalCompletion": {
+      "completionVersion": "1.0.0",
+      "completionPhase": "H5.6k.1",
+      "completionMethod": "bounded_designed_completion",
+      "sourceFactsChanged": false,
+      "originalPayloadRetained": true,
+      "resolvedDecisions": [
+        {
+          "decision": "selection-constraints",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        },
+        {
+          "decision": "state-effects",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        },
+        {
+          "decision": "progression-or-lifecycle-rules",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        }
+      ],
+      "assumptions": [
+        "Generated behavior is a proposed standardized baseline, not recovered authorial intent.",
+        "No absent source fact, numerical resource pool, prerequisite, location coordinate, population or ownership is represented as source-defined.",
+        "Campaign-specific overrides may specialize this definition without changing the preserved legacy payload."
+      ],
+      "reviewStatus": "mechanically_complete_balance_or_context_review_required",
+      "requiresReview": true,
+      "originDefinition": {
+        "id": "content.origins.navy_privateer_origin_1",
+        "selection": {
+          "slot": "primary_origin",
+          "maxPerCharacter": 1,
+          "requirements": [
+            "character_creation_in_progress",
+            "origin_compatible_with_campaign"
+          ],
+          "speciesAndLineage": "compatible_unless_explicit_constraint_exists",
+          "allowOverrideByCampaign": true
+        },
+        "stateEffects": {
+          "identityTags": [
+            "origin:midshipman"
+          ],
+          "startingResources": {},
+          "startingAttributes": {},
+          "startingItems": [],
+          "relationships": [],
+          "applyOnlyAtCampaignInitialization": true,
+          "noUnspecifiedStatsOrItemsGranted": true
+        },
+        "lifecycle": {
+          "persistence": "permanent_background_record",
+          "progression": "no_automatic_power_or_career_advancement",
+          "mayChangeThrough": "explicit_campaign_event_or_player_approved_rewrite",
+          "narrativeHooks": "available_to_narrative_context_not_authoritative_state_changes"
+        }
+      },
+      "runtimeContract": "character-origin-v1"
+    }
+  }
+}

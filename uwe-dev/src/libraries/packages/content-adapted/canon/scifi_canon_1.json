@@ -1,0 +1,103 @@
+{
+  "id": "content.canon.scifi_canon_1",
+  "type": "canon-entry",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "scifi_canon_1",
+  "description": "",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/canon/scifi_canon_1.json",
+    "legacyIds": [
+      "canon:scifi_canon_1"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5a-direct-text-semantic-adapter-v1",
+    "notes": [
+      "Original source record retained without field loss in extensions.migrationRecord.",
+      "Authority/domain/category defaults are explicitly marked as migration classifications, not asserted source facts."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Legacy compatibility was not inferred where no explicit structured references existed."
+    ]
+  },
+  "contributions": {
+    "entry": {
+      "key": "scifi_canon_1",
+      "statement": "Jump gates link systems; each gate is owned or leased by a corporation or fleet.",
+      "authority": "provisional",
+      "scope": "legacy-preset",
+      "source": {
+        "type": "legacy-migration",
+        "id": "scifi"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "scifi_canon_1",
+      "kind": "definition",
+      "payload": {
+        "text": "Jump gates link systems; each gate is owned or leased by a corporation or fleet.",
+        "scope": "legacy-preset"
+      },
+      "provenance": {
+        "legacyId": "scifi",
+        "legacyCategory": "legacy-preset",
+        "sourceFile": "data/presets.js",
+        "snapshotFile": "legacy-presets/scifi.json",
+        "sourcePath": "lore.canon[0]",
+        "sourceHash": "c137a1d61ba25d8078050a25891e05aaf14abb500096a823ff7cf22640676207"
+      }
+    },
+    "sourceHash": "733e8c0915b1daf11f02d8894cac336ec1ebdbafb39b55130d051bbddc9920f2",
+    "sourcePayloadHash": "40f3ffffec4a7c4222460fe2e3cb2e82f09972817ef50af98af554577d1251ef",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "canon",
+      "contributionKey": "entry",
+      "classification": "direct-text-field"
+    },
+    "rawLegacyAliases": [
+      "scifi_canon_1"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "knowledge",
+      "subtype": null,
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "scope"
+        ],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-authority-and-scope",
+        "retrieve-context",
+        "apply-canon-or-lore-constraint",
+        "record-knowledge-reference"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "e5b154c6753a94a72e13ffe72bb9a89e0fe9a97e1399b8109f3802e355548bb4"
+  }
+}

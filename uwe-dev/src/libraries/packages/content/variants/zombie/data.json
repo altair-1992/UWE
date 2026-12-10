@@ -1,0 +1,131 @@
+{
+  "id": "zombie",
+  "kind": "variant-package-contribution",
+  "payload": {
+    "id": "zombie",
+    "name": "Zombie Outbreak",
+    "tagline": "The dead rose. Civilization fell. Survive the horde.",
+    "worldName": "Ruinborn Wasteland — Zombie Outbreak",
+    "lore": {
+      "premise": "A fast-spreading plague turned most of humanity into aggressive undead. You are a survivor in a quarantined wasteland.",
+      "canon": {
+        "mode": "append",
+        "items": [
+          "Zombies are attracted to sound and heat.",
+          "Firearms are loud and draw crowds."
+        ]
+      },
+      "rules": {
+        "mode": "append",
+        "items": [
+          "Ammunition is scarce; melee is often safer.",
+          "Safe zones are rare and heavily guarded."
+        ]
+      },
+      "tone": "Desperate survival horror with flickers of hope.",
+      "tropes": {
+        "mode": "replace",
+        "items": [
+          "Undead horde",
+          "Quarantine zone",
+          "Scavenger economy",
+          "Last safe bastion"
+        ]
+      }
+    },
+    "traits": {
+      "labelA": "Strain",
+      "labelB": "Role",
+      "optionsA": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "immune",
+            "name": "Immune Carrier",
+            "mult": 1,
+            "weight": 1
+          },
+          {
+            "id": "bitten",
+            "name": "Bitten (Time is short)",
+            "mult": 0.8,
+            "weight": 1
+          }
+        ]
+      },
+      "optionsB": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "scavenger",
+            "name": "Scavenger",
+            "mult": 1,
+            "weight": 1
+          },
+          {
+            "id": "guard",
+            "name": "Safe-Zone Guard",
+            "mult": 1,
+            "weight": 1
+          }
+        ]
+      }
+    },
+    "origins": {
+      "mode": "append",
+      "items": [
+        {
+          "name": "Safe-Zone Refugee",
+          "stage": 0,
+          "resources": {}
+        },
+        {
+          "name": "Lone Scavenger",
+          "stage": 0,
+          "resources": {}
+        }
+      ]
+    },
+    "pool": {
+      "bodies": [
+        "Hardened Survivor",
+        "Former Athlete"
+      ],
+      "aptitudes": [
+        "Scavenging",
+        "Close Combat"
+      ],
+      "techniques": [
+        "Bash",
+        "Quiet Takedown"
+      ],
+      "professions": [
+        "Scavenger",
+        "Guard"
+      ],
+      "regions": [
+        "Quarantine Zone",
+        "Dead City"
+      ],
+      "places": [
+        "Safe-House",
+        "Scrap Yard"
+      ]
+    },
+    "skin": {
+      "badge": "🧟",
+      "titles": {
+        "start": "Survivor"
+      }
+    },
+    "mainId": "post_apocalyptic"
+  },
+  "provenance": {
+    "legacyId": "zombie",
+    "legacyCategory": "legacy-variant",
+    "sourceFile": "data/preset-variants.js",
+    "snapshotFile": "variants/zombie.json",
+    "sourcePath": "",
+    "sourceHash": "478217e597b35ff285d856c49d668c8c9b3e33137cfbda7fd64eb36ed1e0ad0a"
+  }
+}

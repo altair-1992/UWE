@@ -1,0 +1,369 @@
+{
+  "id": "content.variants.cold_case_detective",
+  "type": "variant",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Cold Case Detective",
+  "description": "You solve the supernatural cases everyone else gave up on.",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/variants/cold_case_detective.json",
+    "legacyIds": [
+      "variants:cold_case_detective"
+    ],
+    "legacyCategory": "variant-package-contribution",
+    "transformation": "h5.5b-variant-multi-registry-adapter-v1",
+    "notes": [
+      "Legacy mainId was resolved by exact match to one foundation legacyPresetId.",
+      "Legacy append/replace modes were translated to explicit merge policies where present; unspecified merge behavior defaults to conflict.",
+      "Skin data is retained as presentation; original record remains in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [
+    {
+      "id": "content.foundations.urban_fantasy",
+      "optional": false,
+      "reason": "Resolved legacy mainId parent foundation."
+    }
+  ],
+  "compatibility": {
+    "foundations": [
+      "content.foundations.urban_fantasy"
+    ],
+    "notes": [
+      "Resolved from legacy mainId 'urban_fantasy'."
+    ]
+  },
+  "contributions": {
+    "parentFoundations": [
+      "content.foundations.urban_fantasy"
+    ],
+    "mergePolicy": {
+      "content/lore/tropes": "add",
+      "content/canon": "add",
+      "content/worldRules": "add",
+      "content/traits/optionsA": "add",
+      "content/traits/optionsB": "add",
+      "content/origins": "add",
+      "content/characterPools": "extend"
+    },
+    "content": {
+      "lore": {
+        "premise": "You investigate cold cases with supernatural connections — missing persons taken by the Veil, murders with no mundane cause, and occult crimes that went cold years ago. The files are dusty, the leads are dead, and the truth is still out there.",
+        "tone": "Noir mystery, supernatural cold cases, Veil-adjacent investigation, dusty archives.",
+        "tropes": {
+          "mode": "append",
+          "items": [
+            "Cold case file",
+            "Supernatural connection",
+            "Veil-adjacent mystery",
+            "Old grudge",
+            "Hidden witness"
+          ]
+        }
+      },
+      "canon": {
+        "mode": "append",
+        "items": [
+          "Cold case files often hide supernatural truths beneath mundane explanations.",
+          "The mundane police archive these cases and forget them, leaving the Veil intact.",
+          "Every cold case has a Veil connection waiting to be uncovered by someone who knows where to look."
+        ]
+      },
+      "worldRules": {
+        "mode": "append",
+        "items": [
+          "Revealing magic to mundane clients risks Veil enforcement.",
+          "Supernatural evidence is inadmissible in mundane court — proof must be gathered carefully."
+        ]
+      },
+      "traits": {
+        "labelA": "Investigation Method",
+        "labelB": "Case Type",
+        "optionsA": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "veil_clues",
+              "name": "Veil Clue Seeker",
+              "mult": 1.15,
+              "weight": 9
+            },
+            {
+              "id": "witness_talk",
+              "name": "Spirit Witness Talk",
+              "mult": 1.1,
+              "weight": 11
+            }
+          ]
+        },
+        "optionsB": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "cursed_object",
+              "name": "Cursed Object Expert",
+              "mult": 1.2,
+              "weight": 7
+            },
+            {
+              "id": "missing_person",
+              "name": "Missing Person Specialist",
+              "mult": 1.15,
+              "weight": 8
+            }
+          ]
+        }
+      },
+      "origins": {
+        "mode": "append",
+        "items": [
+          {
+            "name": "Ex-Police Detective",
+            "stage": 0,
+            "resources": {}
+          },
+          {
+            "name": "Veil Witness",
+            "stage": 1,
+            "resources": {}
+          }
+        ]
+      },
+      "characterPools": {
+        "bodies": [
+          "Noir Frame",
+          "Detective Build"
+        ],
+        "aptitudes": [
+          "Supernatural Investigation",
+          "Veil Lore"
+        ],
+        "techniques": [
+          "Veil Sight",
+          "Curse Trace"
+        ],
+        "professions": [
+          "Cold Case Detective",
+          "Supernatural PI"
+        ],
+        "regions": [
+          "Downtown",
+          "Old Quarter"
+        ],
+        "places": [
+          "Detective Office",
+          "Veil Crossing"
+        ]
+      },
+      "scenarioContext": {
+        "tagline": "You solve the supernatural cases everyone else gave up on.",
+        "worldName": "Midnight Veil City — Cold Case Detective"
+      }
+    }
+  },
+  "presentation": {
+    "skin": {
+      "badge": "📓",
+      "titles": {
+        "start": "Cold Case Detective"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "cold_case_detective",
+      "kind": "variant-package-contribution",
+      "payload": {
+        "id": "cold_case_detective",
+        "name": "Cold Case Detective",
+        "tagline": "You solve the supernatural cases everyone else gave up on.",
+        "worldName": "Midnight Veil City — Cold Case Detective",
+        "lore": {
+          "premise": "You investigate cold cases with supernatural connections — missing persons taken by the Veil, murders with no mundane cause, and occult crimes that went cold years ago. The files are dusty, the leads are dead, and the truth is still out there.",
+          "canon": {
+            "mode": "append",
+            "items": [
+              "Cold case files often hide supernatural truths beneath mundane explanations.",
+              "The mundane police archive these cases and forget them, leaving the Veil intact.",
+              "Every cold case has a Veil connection waiting to be uncovered by someone who knows where to look."
+            ]
+          },
+          "rules": {
+            "mode": "append",
+            "items": [
+              "Revealing magic to mundane clients risks Veil enforcement.",
+              "Supernatural evidence is inadmissible in mundane court — proof must be gathered carefully."
+            ]
+          },
+          "tone": "Noir mystery, supernatural cold cases, Veil-adjacent investigation, dusty archives.",
+          "tropes": {
+            "mode": "append",
+            "items": [
+              "Cold case file",
+              "Supernatural connection",
+              "Veil-adjacent mystery",
+              "Old grudge",
+              "Hidden witness"
+            ]
+          }
+        },
+        "traits": {
+          "labelA": "Investigation Method",
+          "labelB": "Case Type",
+          "optionsA": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "veil_clues",
+                "name": "Veil Clue Seeker",
+                "mult": 1.15,
+                "weight": 9
+              },
+              {
+                "id": "witness_talk",
+                "name": "Spirit Witness Talk",
+                "mult": 1.1,
+                "weight": 11
+              }
+            ]
+          },
+          "optionsB": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "cursed_object",
+                "name": "Cursed Object Expert",
+                "mult": 1.2,
+                "weight": 7
+              },
+              {
+                "id": "missing_person",
+                "name": "Missing Person Specialist",
+                "mult": 1.15,
+                "weight": 8
+              }
+            ]
+          }
+        },
+        "origins": {
+          "mode": "append",
+          "items": [
+            {
+              "name": "Ex-Police Detective",
+              "stage": 0,
+              "resources": {}
+            },
+            {
+              "name": "Veil Witness",
+              "stage": 1,
+              "resources": {}
+            }
+          ]
+        },
+        "pool": {
+          "bodies": [
+            "Noir Frame",
+            "Detective Build"
+          ],
+          "aptitudes": [
+            "Supernatural Investigation",
+            "Veil Lore"
+          ],
+          "techniques": [
+            "Veil Sight",
+            "Curse Trace"
+          ],
+          "professions": [
+            "Cold Case Detective",
+            "Supernatural PI"
+          ],
+          "regions": [
+            "Downtown",
+            "Old Quarter"
+          ],
+          "places": [
+            "Detective Office",
+            "Veil Crossing"
+          ]
+        },
+        "skin": {
+          "badge": "📓",
+          "titles": {
+            "start": "Cold Case Detective"
+          }
+        },
+        "mainId": "urban_fantasy"
+      },
+      "provenance": {
+        "legacyId": "cold_case_detective",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/cold_case_detective.json",
+        "sourcePath": "",
+        "sourceHash": "ba9892e04187ad93ba717c81c806a4c17d51ec54cfe433bc6c412a550e4d062f"
+      }
+    },
+    "sourceHash": "6bc29d1a19f022779627ff3ac11cda07a787029b70c8d35d919c61d3789cce0c",
+    "sourcePayloadHash": "ba9892e04187ad93ba717c81c806a4c17d51ec54cfe433bc6c412a550e4d062f",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "variants",
+      "legacyParent": "urban_fantasy",
+      "classification": "multi-registry-contribution",
+      "mappedKeys": [
+        "lore",
+        "canon",
+        "worldRules",
+        "traits",
+        "origins",
+        "characterPools",
+        "scenarioContext"
+      ],
+      "mergePolicyCoverage": [
+        "content/lore/tropes",
+        "content/canon",
+        "content/worldRules",
+        "content/traits/optionsA",
+        "content/traits/optionsB",
+        "content/origins",
+        "content/characterPools"
+      ]
+    },
+    "rawLegacyAliases": [
+      "cold_case_detective"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "world-variant",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-parent-and-compatibility",
+        "compose-variant-contributions",
+        "resolve-merge-policy"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "0451b8d4babbbdd8f0f4a9321c3c249c920e987049e3816a849818af59b3ec73"
+  }
+}

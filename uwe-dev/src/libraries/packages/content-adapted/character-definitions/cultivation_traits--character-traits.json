@@ -1,0 +1,239 @@
+{
+  "id": "content.character-traits.cultivation_traits",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "cultivation_traits",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "character-traits"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/character-traits/cultivation_traits.json",
+    "legacyIds": [
+      "character-traits:cultivation_traits"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "trait",
+      "name": "cultivation_traits",
+      "customFields": {
+        "legacyPayload": {
+          "labelA": "Spiritual Root",
+          "labelB": "Physique / Constitution",
+          "optionsA": [
+            {
+              "id": "heaven_root",
+              "name": "Heavenly Sword Root",
+              "mult": 1.35,
+              "weight": 5
+            },
+            {
+              "id": "five_element",
+              "name": "Five-Element Root",
+              "mult": 1.05,
+              "weight": 12
+            },
+            {
+              "id": "frost_pulse",
+              "name": "Frost Spirit Root",
+              "mult": 1.2,
+              "weight": 8
+            },
+            {
+              "id": "thunder_vein",
+              "name": "Nine-Thunder Vein",
+              "mult": 1.3,
+              "weight": 6
+            },
+            {
+              "id": "lotus_heart",
+              "name": "Pure Lotus Spirit Root",
+              "mult": 1.22,
+              "weight": 8
+            }
+          ],
+          "optionsB": [
+            {
+              "id": "vajra_body",
+              "name": "Vajra Meridian Body",
+              "mult": 1.25,
+              "weight": 6
+            },
+            {
+              "id": "mortal_vessel",
+              "name": "Mortal Vessel",
+              "mult": 1,
+              "weight": 14
+            },
+            {
+              "id": "alchemy_sense",
+              "name": "Heavenly Pill Nose",
+              "mult": 1.2,
+              "weight": 8
+            }
+          ]
+        },
+        "sourceCollection": "character-traits"
+      },
+      "mechanicalProfile": {
+        "domain": "trait",
+        "operationalLifecycle": [
+          "validate-content-contract",
+          "resolve-context",
+          "expose-content-to-caller",
+          "record-use"
+        ],
+        "candidateEffectFamilies": [
+          "cultivation"
+        ],
+        "completionStatus": "definition_ready_handler_required",
+        "assumptionsRequireReview": false
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "cultivation_traits",
+      "kind": "definition",
+      "payload": {
+        "labelA": "Spiritual Root",
+        "labelB": "Physique / Constitution",
+        "optionsA": [
+          {
+            "id": "heaven_root",
+            "name": "Heavenly Sword Root",
+            "mult": 1.35,
+            "weight": 5
+          },
+          {
+            "id": "five_element",
+            "name": "Five-Element Root",
+            "mult": 1.05,
+            "weight": 12
+          },
+          {
+            "id": "frost_pulse",
+            "name": "Frost Spirit Root",
+            "mult": 1.2,
+            "weight": 8
+          },
+          {
+            "id": "thunder_vein",
+            "name": "Nine-Thunder Vein",
+            "mult": 1.3,
+            "weight": 6
+          },
+          {
+            "id": "lotus_heart",
+            "name": "Pure Lotus Spirit Root",
+            "mult": 1.22,
+            "weight": 8
+          }
+        ],
+        "optionsB": [
+          {
+            "id": "vajra_body",
+            "name": "Vajra Meridian Body",
+            "mult": 1.25,
+            "weight": 6
+          },
+          {
+            "id": "mortal_vessel",
+            "name": "Mortal Vessel",
+            "mult": 1,
+            "weight": 14
+          },
+          {
+            "id": "alchemy_sense",
+            "name": "Heavenly Pill Nose",
+            "mult": 1.2,
+            "weight": 8
+          }
+        ]
+      },
+      "provenance": {
+        "legacyId": "cultivation",
+        "legacyCategory": "legacy-preset",
+        "sourceFile": "data/presets.js",
+        "snapshotFile": "legacy-presets/cultivation.json",
+        "sourcePath": "traits",
+        "sourceHash": "5c1341a5acc5f29cdeb623581da3bfb91bc6024bbb0e0be9f490c265f1d0c9da"
+      }
+    },
+    "sourceHash": "c0cc34e5c63f2b166bc68f47803fd085b4bdbbfe52f2e189e7e02e0d98e65d75",
+    "sourcePayloadHash": "41a51280d279e835fc9162d74bbfd3c44fafa2e7c56d1630ce1ccf6e23d5b339",
+    "legacyAliases": [
+      "cultivation_traits"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "character-traits",
+      "sourceFile": "cultivation_traits.json",
+      "sourceFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ],
+      "unmappedPayloadFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ]
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "trait",
+      "subtype": "trait",
+      "method": "context_inferred",
+      "confidence": "medium",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [
+            "cultivation"
+          ],
+          "candidateEffectFamilies": [
+            "cultivation"
+          ],
+          "evidence": "name-description-and-preserved-payload-keyword-match"
+        }
+      },
+      "executionLifecycle": [
+        "validate-content-contract",
+        "resolve-context",
+        "expose-content-to-caller",
+        "record-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "ed2d64c0bc3bec271a39b22e321896de6712384dc18eda27f8e4b1f671f8de71"
+  }
+}

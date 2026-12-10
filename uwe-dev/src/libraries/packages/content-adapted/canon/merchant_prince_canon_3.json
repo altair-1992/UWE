@@ -1,0 +1,107 @@
+{
+  "id": "content.canon.merchant_prince_canon_3",
+  "type": "canon-entry",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "merchant_prince_canon_3",
+  "description": "",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/canon/merchant_prince_canon_3.json",
+    "legacyIds": [
+      "canon:merchant_prince_canon_3"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5a-direct-text-semantic-adapter-v1",
+    "notes": [
+      "Original source record retained without field loss in extensions.migrationRecord.",
+      "Authority/domain/category defaults are explicitly marked as migration classifications, not asserted source facts."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Legacy compatibility was not inferred where no explicit structured references existed."
+    ]
+  },
+  "contributions": {
+    "entry": {
+      "key": "merchant_prince_canon_3",
+      "statement": "Credit letters and trade fairs move more gold than any royal treasury.",
+      "authority": "provisional",
+      "scope": "variant",
+      "source": {
+        "type": "legacy-migration",
+        "id": "merchant_prince"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "merchant_prince_canon_3",
+      "kind": "definition",
+      "payload": {
+        "text": "Credit letters and trade fairs move more gold than any royal treasury.",
+        "scope": "variant"
+      },
+      "provenance": {
+        "legacyId": "merchant_prince",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/merchant_prince.json",
+        "sourcePath": "lore.canon.items[2]",
+        "sourceHash": "2f3b01e2681f62ad666d4498aa38775d6420eb3b1ccca2bbb5d6e6cb68cc4be9"
+      }
+    },
+    "sourceHash": "5b92669f429d6830e4365b563797266505c137aa43207d99692a1d44c5090911",
+    "sourcePayloadHash": "1a7c98eed6d72d108a3b81548fefc2ce7621412d4d760ee3d5537face0f3bec3",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "canon",
+      "contributionKey": "entry",
+      "classification": "direct-text-field"
+    },
+    "rawLegacyAliases": [
+      "merchant_prince_canon_3"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "knowledge",
+      "subtype": null,
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "scope"
+        ],
+        "keywordCandidates": {
+          "tags": [
+            "commerce"
+          ],
+          "candidateEffectFamilies": [
+            "commerce"
+          ],
+          "evidence": "name-description-and-preserved-payload-keyword-match"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-authority-and-scope",
+        "retrieve-context",
+        "apply-canon-or-lore-constraint",
+        "record-knowledge-reference"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "b3e038120b5e1d9497e3a37e51ac742d44c030b326294de1a811755fa7c6d7e3"
+  }
+}

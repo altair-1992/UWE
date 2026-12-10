@@ -1,0 +1,112 @@
+{
+  "id": "content.narrative-conventions.slowlife_tone",
+  "type": "narrative-convention",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Cozy slice-of-life fantasy.",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "narrative-conventions"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/narrative-conventions/slowlife_tone.json",
+    "legacyIds": [
+      "narrative-conventions:slowlife_tone"
+    ],
+    "legacyCategory": "narrative-conventions",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Narrative convention is narration-only; no simulation or character mechanics are inferred.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "convention": {
+      "kind": "tone",
+      "value": "Cozy slice-of-life fantasy.",
+      "text": "Cozy slice-of-life fantasy.",
+      "application": "narrative-only",
+      "customFields": {
+        "type": "tone",
+        "text": "Cozy slice-of-life fantasy."
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "slowlife_tone",
+      "kind": "definition",
+      "payload": {
+        "type": "tone",
+        "text": "Cozy slice-of-life fantasy."
+      },
+      "provenance": {
+        "legacyId": "slowlife",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/slowlife.json",
+        "sourcePath": "lore.tone",
+        "sourceHash": "82376ecee34d3b020858ef4ff297c1d8c1afa846d310ddfdf12176690f136263"
+      }
+    },
+    "sourceHash": "32197bc9b4a5444a400663fb262dc0343c22aaeacab6c0c5d2706cb601f5a9b4",
+    "sourcePayloadHash": "cb7f608018dacbf5d83e44326d8ad6015b93c259cd2c8bf03c782af5492fefda",
+    "legacyAliases": [
+      "slowlife"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "narrative-conventions",
+      "sourceFile": "slowlife_tone.json",
+      "sourceFields": [
+        "text",
+        "type"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "context_inferred",
+      "confidence": "medium",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [
+            "elemental-ice"
+          ],
+          "candidateEffectFamilies": [
+            "elemental-ice"
+          ],
+          "evidence": "name-description-and-preserved-payload-keyword-match"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "9ac520007474d2df12b808853b56aae28e9f78a0e1761c7175962f535b56ddda"
+  }
+}

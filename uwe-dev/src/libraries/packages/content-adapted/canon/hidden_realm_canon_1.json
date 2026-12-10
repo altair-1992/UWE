@@ -1,0 +1,103 @@
+{
+  "id": "content.canon.hidden_realm_canon_1",
+  "type": "canon-entry",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "hidden_realm_canon_1",
+  "description": "",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/canon/hidden_realm_canon_1.json",
+    "legacyIds": [
+      "canon:hidden_realm_canon_1"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5a-direct-text-semantic-adapter-v1",
+    "notes": [
+      "Original source record retained without field loss in extensions.migrationRecord.",
+      "Authority/domain/category defaults are explicitly marked as migration classifications, not asserted source facts."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Legacy compatibility was not inferred where no explicit structured references existed."
+    ]
+  },
+  "contributions": {
+    "entry": {
+      "key": "hidden_realm_canon_1",
+      "statement": "The secret realm opens once per century and closes without warning.",
+      "authority": "provisional",
+      "scope": "variant",
+      "source": {
+        "type": "legacy-migration",
+        "id": "hidden_realm"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "hidden_realm_canon_1",
+      "kind": "definition",
+      "payload": {
+        "text": "The secret realm opens once per century and closes without warning.",
+        "scope": "variant"
+      },
+      "provenance": {
+        "legacyId": "hidden_realm",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/hidden_realm.json",
+        "sourcePath": "lore.canon.items[0]",
+        "sourceHash": "40651ab93fb86e5d0d4a0d414001809ceac4d538c52ce595cc83ed358ce08b2d"
+      }
+    },
+    "sourceHash": "04e40b58b286cea3aff59984cf51932f35dba67b64781aa55aa4c7e6f9cf109b",
+    "sourcePayloadHash": "b45caf643c3551371b5172537a5de0901bd480bce48c36ef99e3cb83f4ce1d72",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "canon",
+      "contributionKey": "entry",
+      "classification": "direct-text-field"
+    },
+    "rawLegacyAliases": [
+      "hidden_realm_canon_1"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "knowledge",
+      "subtype": null,
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "scope"
+        ],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-authority-and-scope",
+        "retrieve-context",
+        "apply-canon-or-lore-constraint",
+        "record-knowledge-reference"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "84b5a1693ddb4f5e00a7e617e19ad2baa6852eeafbaf4fff6ab4da81e574e2c1"
+  }
+}

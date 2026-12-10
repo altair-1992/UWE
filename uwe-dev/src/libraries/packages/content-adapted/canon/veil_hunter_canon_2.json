@@ -1,0 +1,107 @@
+{
+  "id": "content.canon.veil_hunter_canon_2",
+  "type": "canon-entry",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "veil_hunter_canon_2",
+  "description": "",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/canon/veil_hunter_canon_2.json",
+    "legacyIds": [
+      "canon:veil_hunter_canon_2"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5a-direct-text-semantic-adapter-v1",
+    "notes": [
+      "Original source record retained without field loss in extensions.migrationRecord.",
+      "Authority/domain/category defaults are explicitly marked as migration classifications, not asserted source facts."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Legacy compatibility was not inferred where no explicit structured references existed."
+    ]
+  },
+  "contributions": {
+    "entry": {
+      "key": "veil_hunter_canon_2",
+      "statement": "Every banished spirit leaves a trace that can be tracked back.",
+      "authority": "provisional",
+      "scope": "variant",
+      "source": {
+        "type": "legacy-migration",
+        "id": "veil_hunter"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "veil_hunter_canon_2",
+      "kind": "definition",
+      "payload": {
+        "text": "Every banished spirit leaves a trace that can be tracked back.",
+        "scope": "variant"
+      },
+      "provenance": {
+        "legacyId": "veil_hunter",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/veil_hunter.json",
+        "sourcePath": "lore.canon.items[1]",
+        "sourceHash": "ee220a117fece7d5cb5b81cdd121bd3502870f85ca589e55c6e73e841d175c60"
+      }
+    },
+    "sourceHash": "225f8e233b29e69df87a4da4be8382ac2b9a6498a4d773391aed7f9316b5d27b",
+    "sourcePayloadHash": "b0bd450f93e169453ee862561e631940c40c7a241b2ae953f3a8681ebf6d88e2",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "canon",
+      "contributionKey": "entry",
+      "classification": "direct-text-field"
+    },
+    "rawLegacyAliases": [
+      "veil_hunter_canon_2"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "knowledge",
+      "subtype": null,
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "scope"
+        ],
+        "keywordCandidates": {
+          "tags": [
+            "tracking"
+          ],
+          "candidateEffectFamilies": [
+            "tracking"
+          ],
+          "evidence": "name-description-and-preserved-payload-keyword-match"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-authority-and-scope",
+        "retrieve-context",
+        "apply-canon-or-lore-constraint",
+        "record-knowledge-reference"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "c0a7cabbe69acfcbdae126266b03036229afc709269f119b4009505321863a43"
+  }
+}

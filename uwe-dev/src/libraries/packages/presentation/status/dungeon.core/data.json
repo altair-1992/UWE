@@ -1,0 +1,102 @@
+{
+  "id": "status.dungeon.core",
+  "type": "status-display",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "dungeon_core status display",
+  "description": "Migrated Beta 2 presentation package: dungeon_core status display.",
+  "provenance": {
+    "origin": "UWE Beta 2 legacy presentation",
+    "sourceFile": "data/genre-ui-dictionary.js",
+    "legacyIds": [
+      "genre-ui:dungeon_core:status"
+    ],
+    "notes": "H5.3 semantic presentation migration. Original source snapshots remain immutable; CSS/runtime authority is not switched in this phase."
+  },
+  "dependencies": [],
+  "compatibility": {},
+  "status": "legacy-preserved",
+  "tags": [
+    "presentation",
+    "legacy-migrated",
+    "status-display"
+  ],
+  "definition": {
+    "indicators": {
+      "identityheading": {
+        "labelKey": "status.identityheading",
+        "display": "text",
+        "visibility": "when-relevant"
+      },
+      "vitalsheading": {
+        "labelKey": "status.vitalsheading",
+        "display": "text",
+        "visibility": "when-relevant"
+      },
+      "detailsheading": {
+        "labelKey": "status.detailsheading",
+        "display": "text",
+        "visibility": "when-relevant"
+      },
+      "xplabel": {
+        "labelKey": "status.xplabel",
+        "display": "text",
+        "visibility": "when-relevant"
+      },
+      "loclabel": {
+        "labelKey": "status.loclabel",
+        "display": "text",
+        "visibility": "when-relevant"
+      }
+    },
+    "layouts": {
+      "legacyStatusTabs": [
+        {
+          "id": "OVERVIEW",
+          "icon": "💎",
+          "label": "Heart Status"
+        },
+        {
+          "id": "DETAILS",
+          "icon": "📕",
+          "label": "Skills & Relics"
+        },
+        {
+          "id": "RELATIONSHIPS",
+          "icon": "💞",
+          "label": "Monsters & Allies"
+        },
+        {
+          "id": "HOUSE",
+          "icon": "🏚️",
+          "label": "Lair & Resources"
+        },
+        {
+          "id": "TRIBULATION",
+          "icon": "⚠️",
+          "label": "Intruders & Strain"
+        },
+        {
+          "id": "CHRONICLE",
+          "icon": "🌱",
+          "label": "Growth Log"
+        },
+        {
+          "id": "SYSTEM_WINDOW",
+          "icon": "💎",
+          "label": "Core Interface"
+        },
+        {
+          "id": "RAID_GEAR",
+          "icon": "🪤",
+          "label": "Traps & Loadout"
+        }
+      ],
+      "headings": {
+        "identity": "🕳️ ASPECT, ORIGIN & AIM",
+        "vitals": "🕳️ STATS, MANA & DUNGEON POINTS",
+        "details": "🕳️ SKILLS, MONSTERS & TREASURE"
+      }
+    }
+  }
+}

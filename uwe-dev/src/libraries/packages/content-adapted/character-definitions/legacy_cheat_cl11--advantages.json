@@ -1,0 +1,205 @@
+{
+  "id": "content.advantages.legacy_cheat_cl11",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Prophecy Book / Fate Ledger",
+  "description": "A book, ledger or record reveals fragments of fate, prophecy or possible outcomes.",
+  "tags": [
+    "legacy-migrated",
+    "advantages"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/advantages/legacy_cheat_cl11.json",
+    "legacyIds": [
+      "advantages:legacy_cheat_cl11"
+    ],
+    "legacyCategory": "special-advantage",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "advantage",
+      "name": "Prophecy Book / Fate Ledger",
+      "description": "A book, ledger or record reveals fragments of fate, prophecy or possible outcomes.",
+      "customFields": {
+        "legacyPayload": {
+          "id": "legacy_cheat_cl11",
+          "name": "Prophecy Book / Fate Ledger",
+          "category": "knowledge",
+          "description": "A book, ledger or record reveals fragments of fate, prophecy or possible outcomes.",
+          "details": {
+            "overview": "A book, ledger or record reveals fragments of fate, prophecy or possible outcomes.",
+            "capabilities": "Reveal omens, names, possible futures, causal links, debts or records that update after major events.",
+            "activation": "Define how entries appear, who can read them and what questions can be asked.",
+            "progression": "Unlock pages, interpret symbols, annotate outcomes or influence which possibilities remain open.",
+            "resources": "Reading may cost time, luck, lifespan, materials or a limited number of entries.",
+            "risks": "Ambiguous predictions, self-fulfilling prophecy, deceptive entries or entities noticing interference.",
+            "hooks": "Separate prediction, warning, historical record and deliberate manipulation."
+          },
+          "suggestedLimits": "Entries are cryptic and easy to misread; reading costs lifespan or luck",
+          "growthStages": [
+            "Blank Pages",
+            "Glimpses",
+            "Chapters",
+            "Margin Notes",
+            "Author"
+          ],
+          "compatibleWorlds": "*",
+          "conflictsWith": [],
+          "requires": [],
+          "effects": [],
+          "source": {
+            "type": "legacy_cheat_library",
+            "id": "cl11",
+            "index": 11
+          },
+          "custom": false
+        },
+        "sourceCollection": "advantages"
+      },
+      "mechanicalProfile": {
+        "domain": "advantage",
+        "operationalLifecycle": [
+          "validate-content-contract",
+          "resolve-context",
+          "expose-content-to-caller",
+          "record-use"
+        ],
+        "candidateEffectFamilies": [],
+        "completionStatus": "definition_ready_handler_required",
+        "assumptionsRequireReview": false
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "legacy_cheat_cl11",
+      "kind": "special-advantage",
+      "payload": {
+        "id": "legacy_cheat_cl11",
+        "name": "Prophecy Book / Fate Ledger",
+        "category": "knowledge",
+        "description": "A book, ledger or record reveals fragments of fate, prophecy or possible outcomes.",
+        "details": {
+          "overview": "A book, ledger or record reveals fragments of fate, prophecy or possible outcomes.",
+          "capabilities": "Reveal omens, names, possible futures, causal links, debts or records that update after major events.",
+          "activation": "Define how entries appear, who can read them and what questions can be asked.",
+          "progression": "Unlock pages, interpret symbols, annotate outcomes or influence which possibilities remain open.",
+          "resources": "Reading may cost time, luck, lifespan, materials or a limited number of entries.",
+          "risks": "Ambiguous predictions, self-fulfilling prophecy, deceptive entries or entities noticing interference.",
+          "hooks": "Separate prediction, warning, historical record and deliberate manipulation."
+        },
+        "suggestedLimits": "Entries are cryptic and easy to misread; reading costs lifespan or luck",
+        "growthStages": [
+          "Blank Pages",
+          "Glimpses",
+          "Chapters",
+          "Margin Notes",
+          "Author"
+        ],
+        "compatibleWorlds": "*",
+        "conflictsWith": [],
+        "requires": [],
+        "effects": [],
+        "source": {
+          "type": "legacy_cheat_library",
+          "id": "cl11",
+          "index": 11
+        },
+        "custom": false
+      },
+      "provenance": {
+        "legacyId": "legacy_cheat_cl11",
+        "legacyCategory": "special-advantage",
+        "sourceFile": "engine/creation-extension-system.js",
+        "snapshotFile": "advantages/legacy_cheat_cl11.json",
+        "sourcePath": "",
+        "sourceHash": "c5d47dd3c1bd74538268288aea0955db6495ad2eb008164bce3da7e8fdf45399"
+      }
+    },
+    "sourceHash": "0290b16190f3a602ee6d701cfe628bcdc39e1870cffdf3ad071ff92def113136",
+    "sourcePayloadHash": "c5d47dd3c1bd74538268288aea0955db6495ad2eb008164bce3da7e8fdf45399",
+    "legacyAliases": [
+      "legacy_cheat_cl11"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "advantages",
+      "sourceFile": "legacy_cheat_cl11.json",
+      "sourceFields": [
+        "category",
+        "compatibleWorlds",
+        "conflictsWith",
+        "custom",
+        "description",
+        "details",
+        "effects",
+        "growthStages",
+        "id",
+        "name",
+        "requires",
+        "source",
+        "suggestedLimits"
+      ],
+      "unmappedPayloadFields": [
+        "category",
+        "compatibleWorlds",
+        "conflictsWith",
+        "custom",
+        "details",
+        "effects",
+        "growthStages",
+        "requires",
+        "source",
+        "suggestedLimits"
+      ]
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "advantage",
+      "subtype": "advantage",
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "effects"
+        ],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-content-contract",
+        "resolve-context",
+        "expose-content-to-caller",
+        "record-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "513f8e6c1fc9995ce8ce74ecb4d8281790239e6af899d72aeb097360845364ac"
+  }
+}

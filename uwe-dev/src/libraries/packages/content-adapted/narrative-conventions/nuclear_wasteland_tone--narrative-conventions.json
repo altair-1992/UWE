@@ -1,0 +1,108 @@
+{
+  "id": "content.narrative-conventions.nuclear_wasteland_tone",
+  "type": "narrative-convention",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Grim radioactive survival.",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "narrative-conventions"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/narrative-conventions/nuclear_wasteland_tone.json",
+    "legacyIds": [
+      "narrative-conventions:nuclear_wasteland_tone"
+    ],
+    "legacyCategory": "narrative-conventions",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Narrative convention is narration-only; no simulation or character mechanics are inferred.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "convention": {
+      "kind": "tone",
+      "value": "Grim radioactive survival.",
+      "text": "Grim radioactive survival.",
+      "application": "narrative-only",
+      "customFields": {
+        "type": "tone",
+        "text": "Grim radioactive survival."
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "nuclear_wasteland_tone",
+      "kind": "definition",
+      "payload": {
+        "type": "tone",
+        "text": "Grim radioactive survival."
+      },
+      "provenance": {
+        "legacyId": "nuclear_wasteland",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/nuclear_wasteland.json",
+        "sourcePath": "lore.tone",
+        "sourceHash": "ab0741d24d64a5bf501bc43e78d6b5f695820697aeb9982f26eca9df96b8deba"
+      }
+    },
+    "sourceHash": "a1adbfa37f535a968d9e9081ba163b71044a24009746859091e41dd04d519ed8",
+    "sourcePayloadHash": "26eca6a4ba317b20849136dc272524dc4cddd4a2933f84db73b15d2e4073d917",
+    "legacyAliases": [
+      "nuclear_wasteland"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "narrative-conventions",
+      "sourceFile": "nuclear_wasteland_tone.json",
+      "sourceFields": [
+        "text",
+        "type"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "d8dcf66b4bc796f67d832d5c9f8179533e80dcb83bce23774334e76b1df6653f"
+  }
+}

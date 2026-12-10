@@ -1,0 +1,108 @@
+{
+  "id": "content.narrative-conventions.cold_case_detective_trope_1",
+  "type": "narrative-convention",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Cold case file",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "narrative-conventions"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/narrative-conventions/cold_case_detective_trope_1.json",
+    "legacyIds": [
+      "narrative-conventions:cold_case_detective_trope_1"
+    ],
+    "legacyCategory": "narrative-conventions",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Narrative convention is narration-only; no simulation or character mechanics are inferred.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "convention": {
+      "kind": "trope",
+      "value": "Cold case file",
+      "label": "Cold case file",
+      "application": "narrative-only",
+      "customFields": {
+        "type": "trope",
+        "value": "Cold case file"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "cold_case_detective_trope_1",
+      "kind": "definition",
+      "payload": {
+        "type": "trope",
+        "value": "Cold case file"
+      },
+      "provenance": {
+        "legacyId": "cold_case_detective",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/cold_case_detective.json",
+        "sourcePath": "lore.tropes.items[0]",
+        "sourceHash": "ba9892e04187ad93ba717c81c806a4c17d51ec54cfe433bc6c412a550e4d062f"
+      }
+    },
+    "sourceHash": "a601bb3369930c50731adb8a03853a1223bf66a13a8b24875811e38f12a7fcc4",
+    "sourcePayloadHash": "0c26b26c63ef92527b28b1829a4e755f6d8b175ec50c4966e9e1f63833940a89",
+    "legacyAliases": [
+      "cold_case_detective"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "narrative-conventions",
+      "sourceFile": "cold_case_detective_trope_1.json",
+      "sourceFields": [
+        "type",
+        "value"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "0c26b26c63ef92527b28b1829a4e755f6d8b175ec50c4966e9e1f63833940a89"
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "id": "content.narrative-conventions.templar_knight_tone",
+  "type": "narrative-convention",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Holy order duty, crusade vows, shrine defense.",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "narrative-conventions"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/narrative-conventions/templar_knight_tone.json",
+    "legacyIds": [
+      "narrative-conventions:templar_knight_tone"
+    ],
+    "legacyCategory": "narrative-conventions",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Narrative convention is narration-only; no simulation or character mechanics are inferred.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "convention": {
+      "kind": "tone",
+      "value": "Holy order duty, crusade vows, shrine defense.",
+      "text": "Holy order duty, crusade vows, shrine defense.",
+      "application": "narrative-only",
+      "customFields": {
+        "type": "tone",
+        "text": "Holy order duty, crusade vows, shrine defense."
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "templar_knight_tone",
+      "kind": "definition",
+      "payload": {
+        "type": "tone",
+        "text": "Holy order duty, crusade vows, shrine defense."
+      },
+      "provenance": {
+        "legacyId": "templar_knight",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/templar_knight.json",
+        "sourcePath": "lore.tone",
+        "sourceHash": "cf7ab829a04a37b703e27675ce63f6a59d705b026c24368769b9a8a563a5fab2"
+      }
+    },
+    "sourceHash": "b44e2bfcaecdfd83bc4b5e8514a68d16c067c17e39f16ec59a12683d61e5fcb7",
+    "sourcePayloadHash": "1f22ea4f4bc849f16121d20e89b138d45793dd9142039810b46205dcd4cd227a",
+    "legacyAliases": [
+      "templar_knight"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "narrative-conventions",
+      "sourceFile": "templar_knight_tone.json",
+      "sourceFields": [
+        "text",
+        "type"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "9437b224d6a4a674a12d50dc41f04f1c1b376b14e4135a8c9b3ad0e2a7488191"
+  }
+}

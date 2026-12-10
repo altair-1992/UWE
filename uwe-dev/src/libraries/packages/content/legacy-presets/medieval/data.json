@@ -1,0 +1,198 @@
+{
+  "id": "medieval",
+  "kind": "legacy-bundle",
+  "payload": {
+    "id": "medieval",
+    "name": "Thornmarch Kingdoms",
+    "genre": "Historical / Low-Fantasy Medieval",
+    "description": "Gritty feudal kingdoms, knightly orders, mercenary companies, succession wars, and trade guilds.",
+    "defaultRules": "Steel, winter logistics, oaths, marriage alliances, and reputation along trade roads decide the fate of houses.",
+    "narrationDirective": "Narrate with grounded medieval realism: emphasize weather and road logistics, steel and shield craft, feudal oaths, heraldry, and political leverage.",
+    "lore": {
+      "premise": "The old king has died without a clear heir, and the shires, great houses and Church maneuver for the crown. Magic has faded to folk charms and half-remembered relics. Plague, banditry and a rising rival realm test every oath.",
+      "canon": [
+        "Society is feudal: king, great houses, knights, burghers, clergy and peasants.",
+        "The Church holds land, courts and moral authority; heretic hunts are real.",
+        "Magic is rare and feared: omens, charms and cursed relics, rarely seen in the open.",
+        "Cities are chartered; guilds control crafts and trade.",
+        "Warfare uses levies, men-at-arms, archers, sieges and mercenary companies.",
+        "Disease, famine and winter are constant pressures."
+      ],
+      "rules": [
+        "Social station decides what you can do; breaking it needs a patron, deed or scandal.",
+        "Combat is dangerous; wounds, infection and equipment matter.",
+        "Oaths and debts bind; reputations travel by rumor.",
+        "Magic appears only as omens, charms, relics or unexplainable events.",
+        "Supply, pay and morale decide wars as much as swords."
+      ],
+      "tone": "Grounded, political, human-scale",
+      "tropes": [
+        "Succession crisis",
+        "Squire to knight",
+        "Merchant guild intrigue",
+        "Plague village",
+        "Mercenary company"
+      ]
+    },
+    "calendar": {
+      "minutesPerDay": 1440,
+      "daysPerYear": 365,
+      "startYear": 1347
+    },
+    "progression": {
+      "name": "Social & Martial Standing",
+      "baseNeed": 100,
+      "stages": [
+        {
+          "name": "Freeman / Squire"
+        },
+        {
+          "name": "Sworn Knight / Guild Master"
+        },
+        {
+          "name": "Landed Baron / Captain"
+        },
+        {
+          "name": "Earl / Count"
+        },
+        {
+          "name": "Duke / Warden"
+        },
+        {
+          "name": "Sovereign Monarch"
+        }
+      ]
+    },
+    "traits": {
+      "labelA": "Birthright & Vocation",
+      "labelB": "Temperament",
+      "optionsA": [
+        {
+          "id": "HedgeKnight",
+          "name": "Landless Hedge Knight",
+          "mult": 1.1,
+          "weight": 30
+        },
+        {
+          "id": "MerchantGuild",
+          "name": "Guild Factor / Merchant",
+          "mult": 1.1,
+          "weight": 25
+        },
+        {
+          "id": "BastardNoble",
+          "name": "Noble Bastard",
+          "mult": 1.2,
+          "weight": 20
+        },
+        {
+          "id": "SiegeEngineer",
+          "name": "Master Siege & Bolt Smith",
+          "mult": 1.15,
+          "weight": 15
+        }
+      ],
+      "optionsB": [
+        {
+          "id": "Pragmatic",
+          "name": "Pragmatic & Shrewd",
+          "mult": 1.1,
+          "weight": 40
+        },
+        {
+          "id": "Chivalrous",
+          "name": "Chivalrous & Inspiring",
+          "mult": 1.1,
+          "weight": 30
+        },
+        {
+          "id": "Ruthless",
+          "name": "Ruthless & Feared",
+          "mult": 1.2,
+          "weight": 20
+        }
+      ]
+    },
+    "attributes": [
+      {
+        "id": "martial",
+        "name": "Martial Prowess",
+        "base": 10
+      },
+      {
+        "id": "stewardship",
+        "name": "Stewardship & Trade",
+        "base": 10
+      },
+      {
+        "id": "diplomacy",
+        "name": "Diplomacy & Rhetoric",
+        "base": 10
+      },
+      {
+        "id": "intrigue",
+        "name": "Spycraft & Intrigue",
+        "base": 10
+      }
+    ],
+    "resources": [
+      {
+        "id": "silver",
+        "name": "Silver Pennies",
+        "start": 120
+      },
+      {
+        "id": "gold_florins",
+        "name": "Gold Florins",
+        "start": 5
+      },
+      {
+        "id": "levies",
+        "name": "Men-at-Arms",
+        "start": 4
+      }
+    ],
+    "factionRanks": [
+      "Squire / Apprentice",
+      "Sworn Knight",
+      "Captain / Factor",
+      "Lord / Master",
+      "High Lord"
+    ],
+    "origins": [
+      {
+        "name": "Squire after a border skirmish",
+        "stage": 0,
+        "resources": {
+          "silver": 60,
+          "levies": 1
+        }
+      },
+      {
+        "name": "Youngest son of a Baron",
+        "stage": 1,
+        "resources": {
+          "silver": 250,
+          "gold_florins": 8,
+          "levies": 6
+        }
+      },
+      {
+        "name": "Free Company Lieutenant",
+        "stage": 1,
+        "resources": {
+          "silver": 180,
+          "levies": 12
+        }
+      }
+    ]
+  },
+  "provenance": {
+    "legacyId": "medieval",
+    "legacyCategory": "legacy-preset",
+    "sourceFile": "data/presets.js",
+    "snapshotFile": "legacy-presets/medieval.json",
+    "sourcePath": "",
+    "sourceHash": "1b43726595ca61e2f479464df0a24c220992e9709b17a33e00945ff71ecfee93"
+  }
+}

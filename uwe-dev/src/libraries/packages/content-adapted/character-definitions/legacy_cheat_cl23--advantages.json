@@ -1,0 +1,205 @@
+{
+  "id": "content.advantages.legacy_cheat_cl23",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Shadow Double / Clone",
+  "description": "Creates a duplicate, shadow, clone or remote double that can act separately under defined constraints.",
+  "tags": [
+    "legacy-migrated",
+    "advantages"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/advantages/legacy_cheat_cl23.json",
+    "legacyIds": [
+      "advantages:legacy_cheat_cl23"
+    ],
+    "legacyCategory": "special-advantage",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "advantage",
+      "name": "Shadow Double / Clone",
+      "description": "Creates a duplicate, shadow, clone or remote double that can act separately under defined constraints.",
+      "customFields": {
+        "legacyPayload": {
+          "id": "legacy_cheat_cl23",
+          "name": "Shadow Double / Clone",
+          "category": "companion",
+          "description": "Creates a duplicate, shadow, clone or remote double that can act separately under defined constraints.",
+          "details": {
+            "overview": "Creates a duplicate, shadow, clone or remote double that can act separately under defined constraints.",
+            "capabilities": "Scout, perform tasks, fight, share senses, store memories or operate at a distance.",
+            "activation": "Define creation method, range, autonomy, duration and whether a physical body is produced.",
+            "progression": "Improve duration, autonomy, number, fidelity or independent skill development.",
+            "resources": "May divide energy, lifespan, attention or material resources among copies.",
+            "risks": "Shared damage, memory divergence, hijacking, identity conflict or rogue behaviour.",
+            "hooks": "Specify whether the double is conscious and what happens to its experiences when it ends."
+          },
+          "suggestedLimits": "The double can be killed, hijacked or go rogue; pain is shared",
+          "growthStages": [
+            "Echo",
+            "Puppet",
+            "Partner",
+            "Twin",
+            "Autonomous"
+          ],
+          "compatibleWorlds": "*",
+          "conflictsWith": [],
+          "requires": [],
+          "effects": [],
+          "source": {
+            "type": "legacy_cheat_library",
+            "id": "cl23",
+            "index": 23
+          },
+          "custom": false
+        },
+        "sourceCollection": "advantages"
+      },
+      "mechanicalProfile": {
+        "domain": "advantage",
+        "operationalLifecycle": [
+          "validate-content-contract",
+          "resolve-context",
+          "expose-content-to-caller",
+          "record-use"
+        ],
+        "candidateEffectFamilies": [],
+        "completionStatus": "definition_ready_handler_required",
+        "assumptionsRequireReview": false
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "legacy_cheat_cl23",
+      "kind": "special-advantage",
+      "payload": {
+        "id": "legacy_cheat_cl23",
+        "name": "Shadow Double / Clone",
+        "category": "companion",
+        "description": "Creates a duplicate, shadow, clone or remote double that can act separately under defined constraints.",
+        "details": {
+          "overview": "Creates a duplicate, shadow, clone or remote double that can act separately under defined constraints.",
+          "capabilities": "Scout, perform tasks, fight, share senses, store memories or operate at a distance.",
+          "activation": "Define creation method, range, autonomy, duration and whether a physical body is produced.",
+          "progression": "Improve duration, autonomy, number, fidelity or independent skill development.",
+          "resources": "May divide energy, lifespan, attention or material resources among copies.",
+          "risks": "Shared damage, memory divergence, hijacking, identity conflict or rogue behaviour.",
+          "hooks": "Specify whether the double is conscious and what happens to its experiences when it ends."
+        },
+        "suggestedLimits": "The double can be killed, hijacked or go rogue; pain is shared",
+        "growthStages": [
+          "Echo",
+          "Puppet",
+          "Partner",
+          "Twin",
+          "Autonomous"
+        ],
+        "compatibleWorlds": "*",
+        "conflictsWith": [],
+        "requires": [],
+        "effects": [],
+        "source": {
+          "type": "legacy_cheat_library",
+          "id": "cl23",
+          "index": 23
+        },
+        "custom": false
+      },
+      "provenance": {
+        "legacyId": "legacy_cheat_cl23",
+        "legacyCategory": "special-advantage",
+        "sourceFile": "engine/creation-extension-system.js",
+        "snapshotFile": "advantages/legacy_cheat_cl23.json",
+        "sourcePath": "",
+        "sourceHash": "a9974835fe45bb492ad62e9a95fa793c1aa4cede05ddcb19916637b20b6f4cc8"
+      }
+    },
+    "sourceHash": "66fe1f44b30c3cef302413c71a1af63fa3ea041010a04c84140629a40931510f",
+    "sourcePayloadHash": "a9974835fe45bb492ad62e9a95fa793c1aa4cede05ddcb19916637b20b6f4cc8",
+    "legacyAliases": [
+      "legacy_cheat_cl23"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "advantages",
+      "sourceFile": "legacy_cheat_cl23.json",
+      "sourceFields": [
+        "category",
+        "compatibleWorlds",
+        "conflictsWith",
+        "custom",
+        "description",
+        "details",
+        "effects",
+        "growthStages",
+        "id",
+        "name",
+        "requires",
+        "source",
+        "suggestedLimits"
+      ],
+      "unmappedPayloadFields": [
+        "category",
+        "compatibleWorlds",
+        "conflictsWith",
+        "custom",
+        "details",
+        "effects",
+        "growthStages",
+        "requires",
+        "source",
+        "suggestedLimits"
+      ]
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "advantage",
+      "subtype": "advantage",
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "effects"
+        ],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-content-contract",
+        "resolve-context",
+        "expose-content-to-caller",
+        "record-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "0f2a90daebdcf61416e848113d85cae58543b1f16d4d44958edba704350570c5"
+  }
+}

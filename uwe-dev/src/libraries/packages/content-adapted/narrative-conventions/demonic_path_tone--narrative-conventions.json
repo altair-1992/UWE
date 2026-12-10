@@ -1,0 +1,108 @@
+{
+  "id": "content.narrative-conventions.demonic_path_tone",
+  "type": "narrative-convention",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Dark, fast-rising, hunted by the righteous.",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "narrative-conventions"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/narrative-conventions/demonic_path_tone.json",
+    "legacyIds": [
+      "narrative-conventions:demonic_path_tone"
+    ],
+    "legacyCategory": "narrative-conventions",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Narrative convention is narration-only; no simulation or character mechanics are inferred.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "convention": {
+      "kind": "tone",
+      "value": "Dark, fast-rising, hunted by the righteous.",
+      "text": "Dark, fast-rising, hunted by the righteous.",
+      "application": "narrative-only",
+      "customFields": {
+        "type": "tone",
+        "text": "Dark, fast-rising, hunted by the righteous."
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "demonic_path_tone",
+      "kind": "definition",
+      "payload": {
+        "type": "tone",
+        "text": "Dark, fast-rising, hunted by the righteous."
+      },
+      "provenance": {
+        "legacyId": "demonic_path",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/demonic_path.json",
+        "sourcePath": "lore.tone",
+        "sourceHash": "17d68498338ffecb57f53904eda6c016f46a046e6ac4f36e3e7ab8269ce675ce"
+      }
+    },
+    "sourceHash": "fc3227e5840dd633d8bf0d429d5753bb8fc0164adf1e1f83dad8d96f40f2f136",
+    "sourcePayloadHash": "2f4520e648ab9e4f2f8db54594c0f7e4c417f4d37052ac4781819cf43036f6f4",
+    "legacyAliases": [
+      "demonic_path"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "narrative-conventions",
+      "sourceFile": "demonic_path_tone.json",
+      "sourceFields": [
+        "text",
+        "type"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "1ec795a8ab22e7af58d1e2a606a686ede2fd8e9d79cf2f1dd71359345416e817"
+  }
+}

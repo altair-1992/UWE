@@ -1,0 +1,108 @@
+{
+  "id": "content.narrative-conventions.blacksmith_guildmaster_trope_2",
+  "type": "narrative-convention",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Guild warrant",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "narrative-conventions"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/narrative-conventions/blacksmith_guildmaster_trope_2.json",
+    "legacyIds": [
+      "narrative-conventions:blacksmith_guildmaster_trope_2"
+    ],
+    "legacyCategory": "narrative-conventions",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Narrative convention is narration-only; no simulation or character mechanics are inferred.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "convention": {
+      "kind": "trope",
+      "value": "Guild warrant",
+      "label": "Guild warrant",
+      "application": "narrative-only",
+      "customFields": {
+        "type": "trope",
+        "value": "Guild warrant"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "blacksmith_guildmaster_trope_2",
+      "kind": "definition",
+      "payload": {
+        "type": "trope",
+        "value": "Guild warrant"
+      },
+      "provenance": {
+        "legacyId": "blacksmith_guildmaster",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/blacksmith_guildmaster.json",
+        "sourcePath": "lore.tropes.items[1]",
+        "sourceHash": "4b8cac99bb0fe1fc7a14f06a4f3dd703d2bda829f02f7ebc12acd7732305d2f6"
+      }
+    },
+    "sourceHash": "ed744a952cb93cc52f1cc75ec874b86a8fd6cd9118a4f6f7670e39ae05abc78d",
+    "sourcePayloadHash": "febbacbec68a1961100642576421a305a4d7f54ffd0469923e750b1aa61216ba",
+    "legacyAliases": [
+      "blacksmith_guildmaster"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "narrative-conventions",
+      "sourceFile": "blacksmith_guildmaster_trope_2.json",
+      "sourceFields": [
+        "type",
+        "value"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "febbacbec68a1961100642576421a305a4d7f54ffd0469923e750b1aa61216ba"
+  }
+}

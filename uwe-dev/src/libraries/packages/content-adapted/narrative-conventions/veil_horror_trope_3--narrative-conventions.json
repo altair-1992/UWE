@@ -1,0 +1,108 @@
+{
+  "id": "content.narrative-conventions.veil_horror_trope_3",
+  "type": "narrative-convention",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Unseen stalker",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "narrative-conventions"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/narrative-conventions/veil_horror_trope_3.json",
+    "legacyIds": [
+      "narrative-conventions:veil_horror_trope_3"
+    ],
+    "legacyCategory": "narrative-conventions",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Narrative convention is narration-only; no simulation or character mechanics are inferred.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "convention": {
+      "kind": "trope",
+      "value": "Unseen stalker",
+      "label": "Unseen stalker",
+      "application": "narrative-only",
+      "customFields": {
+        "type": "trope",
+        "value": "Unseen stalker"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "veil_horror_trope_3",
+      "kind": "definition",
+      "payload": {
+        "type": "trope",
+        "value": "Unseen stalker"
+      },
+      "provenance": {
+        "legacyId": "veil_horror",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/veil_horror.json",
+        "sourcePath": "lore.tropes.items[2]",
+        "sourceHash": "05bd624f25da345dd57514415678f5c1435e1bfca8c01076d09d027038c171d8"
+      }
+    },
+    "sourceHash": "fbafd3e942f4c159d6479ddef3087bae6f48ce3667e899505b519cb5c845ec1b",
+    "sourcePayloadHash": "352b8ce07e2ff9dcf28d9033200f8e6aca4a57ec334c48c16975788eccdeaf36",
+    "legacyAliases": [
+      "veil_horror"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "narrative-conventions",
+      "sourceFile": "veil_horror_trope_3.json",
+      "sourceFields": [
+        "type",
+        "value"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "352b8ce07e2ff9dcf28d9033200f8e6aca4a57ec334c48c16975788eccdeaf36"
+  }
+}

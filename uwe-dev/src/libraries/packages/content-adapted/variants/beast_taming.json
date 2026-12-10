@@ -1,0 +1,371 @@
+{
+  "id": "content.variants.beast_taming",
+  "type": "variant",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Beast Tamer Cultivator",
+  "description": "Spirit beasts are your companions, not your prey.",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/variants/beast_taming.json",
+    "legacyIds": [
+      "variants:beast_taming"
+    ],
+    "legacyCategory": "variant-package-contribution",
+    "transformation": "h5.5b-variant-multi-registry-adapter-v1",
+    "notes": [
+      "Legacy mainId was resolved by exact match to one foundation legacyPresetId.",
+      "Legacy append/replace modes were translated to explicit merge policies where present; unspecified merge behavior defaults to conflict.",
+      "Skin data is retained as presentation; original record remains in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [
+    {
+      "id": "content.foundations.cultivation",
+      "optional": false,
+      "reason": "Resolved legacy mainId parent foundation."
+    }
+  ],
+  "compatibility": {
+    "foundations": [
+      "content.foundations.cultivation"
+    ],
+    "notes": [
+      "Resolved from legacy mainId 'cultivation'."
+    ]
+  },
+  "contributions": {
+    "parentFoundations": [
+      "content.foundations.cultivation"
+    ],
+    "mergePolicy": {
+      "content/lore/tropes": "replace",
+      "content/canon": "add",
+      "content/worldRules": "add",
+      "content/traits/optionsA": "add",
+      "content/traits/optionsB": "add",
+      "content/origins": "add",
+      "content/characterPools": "extend"
+    },
+    "content": {
+      "lore": {
+        "premise": "You cultivate alongside spirit beasts, forming bonds that let you fight as one. Taming sects raise loyal companions while others see beasts as mere resources.",
+        "tone": "Companion-focused, beast partnership, taming sect politics.",
+        "tropes": {
+          "mode": "replace",
+          "items": [
+            "Spirit beast companion",
+            "Beast pact",
+            "Nesting ground",
+            "Taming exam"
+          ]
+        }
+      },
+      "canon": {
+        "mode": "append",
+        "items": [
+          "Spirit beasts cultivate alongside their tamers and share breakthroughs.",
+          "Taming sects maintain vast bestiaries and nesting grounds.",
+          "Wild beasts react to bonded companions with fear or challenge."
+        ]
+      },
+      "worldRules": {
+        "mode": "append",
+        "items": [
+          "Each bonded beast shares your qi and advancement.",
+          "Beast bonds can break through betrayal or mistreatment."
+        ]
+      },
+      "traits": {
+        "labelA": "Beast Type",
+        "labelB": "Tamer Role",
+        "optionsA": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "dragon",
+              "name": "Spirit Dragon",
+              "mult": 1.35,
+              "weight": 4
+            },
+            {
+              "id": "phoenix",
+              "name": "Spirit Phoenix",
+              "mult": 1.3,
+              "weight": 5
+            }
+          ]
+        },
+        "optionsB": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "beast_lord",
+              "name": "Beast Lord",
+              "mult": 1.25,
+              "weight": 7
+            },
+            {
+              "id": "companion",
+              "name": "Loyal Companion",
+              "mult": 1.15,
+              "weight": 10
+            }
+          ]
+        }
+      },
+      "origins": {
+        "mode": "append",
+        "items": [
+          {
+            "name": "Beast Tamer Apprentice",
+            "stage": 0,
+            "resources": {}
+          },
+          {
+            "name": "Wild Beast Whisperer",
+            "stage": 1,
+            "resources": {}
+          }
+        ]
+      },
+      "characterPools": {
+        "bodies": [
+          "Tamer Frame",
+          "Rider Build"
+        ],
+        "aptitudes": [
+          "Beast Speech",
+          "Spirit Bond"
+        ],
+        "techniques": [
+          "Beast Call",
+          "Pack Command"
+        ],
+        "professions": [
+          "Beast Tamer",
+          "Spirit Knight"
+        ],
+        "regions": [
+          "Spirit Beast Forest",
+          "Taming Sect"
+        ],
+        "places": [
+          "Nesting Grounds",
+          "Taming Arena"
+        ]
+      },
+      "scenarioContext": {
+        "tagline": "Spirit beasts are your companions, not your prey.",
+        "worldName": "Nine Firmaments Ascent — Beast Tamer Cultivator"
+      }
+    }
+  },
+  "presentation": {
+    "skin": {
+      "badge": "🐉",
+      "titles": {
+        "start": "Beast Tamer"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "beast_taming",
+      "kind": "variant-package-contribution",
+      "payload": {
+        "id": "beast_taming",
+        "name": "Beast Tamer Cultivator",
+        "tagline": "Spirit beasts are your companions, not your prey.",
+        "worldName": "Nine Firmaments Ascent — Beast Tamer Cultivator",
+        "lore": {
+          "premise": "You cultivate alongside spirit beasts, forming bonds that let you fight as one. Taming sects raise loyal companions while others see beasts as mere resources.",
+          "canon": {
+            "mode": "append",
+            "items": [
+              "Spirit beasts cultivate alongside their tamers and share breakthroughs.",
+              "Taming sects maintain vast bestiaries and nesting grounds.",
+              "Wild beasts react to bonded companions with fear or challenge."
+            ]
+          },
+          "rules": {
+            "mode": "append",
+            "items": [
+              "Each bonded beast shares your qi and advancement.",
+              "Beast bonds can break through betrayal or mistreatment."
+            ]
+          },
+          "tone": "Companion-focused, beast partnership, taming sect politics.",
+          "tropes": {
+            "mode": "replace",
+            "items": [
+              "Spirit beast companion",
+              "Beast pact",
+              "Nesting ground",
+              "Taming exam"
+            ]
+          }
+        },
+        "traits": {
+          "labelA": "Beast Type",
+          "labelB": "Tamer Role",
+          "optionsA": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "dragon",
+                "name": "Spirit Dragon",
+                "mult": 1.35,
+                "weight": 4
+              },
+              {
+                "id": "phoenix",
+                "name": "Spirit Phoenix",
+                "mult": 1.3,
+                "weight": 5
+              }
+            ]
+          },
+          "optionsB": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "beast_lord",
+                "name": "Beast Lord",
+                "mult": 1.25,
+                "weight": 7
+              },
+              {
+                "id": "companion",
+                "name": "Loyal Companion",
+                "mult": 1.15,
+                "weight": 10
+              }
+            ]
+          }
+        },
+        "origins": {
+          "mode": "append",
+          "items": [
+            {
+              "name": "Beast Tamer Apprentice",
+              "stage": 0,
+              "resources": {}
+            },
+            {
+              "name": "Wild Beast Whisperer",
+              "stage": 1,
+              "resources": {}
+            }
+          ]
+        },
+        "pool": {
+          "bodies": [
+            "Tamer Frame",
+            "Rider Build"
+          ],
+          "aptitudes": [
+            "Beast Speech",
+            "Spirit Bond"
+          ],
+          "techniques": [
+            "Beast Call",
+            "Pack Command"
+          ],
+          "professions": [
+            "Beast Tamer",
+            "Spirit Knight"
+          ],
+          "regions": [
+            "Spirit Beast Forest",
+            "Taming Sect"
+          ],
+          "places": [
+            "Nesting Grounds",
+            "Taming Arena"
+          ]
+        },
+        "skin": {
+          "badge": "🐉",
+          "titles": {
+            "start": "Beast Tamer"
+          }
+        },
+        "mainId": "cultivation"
+      },
+      "provenance": {
+        "legacyId": "beast_taming",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/beast_taming.json",
+        "sourcePath": "",
+        "sourceHash": "13440237c309f7bbd51575a2496fadff60d015980a36bdcaf054d0cb0fd56f3c"
+      }
+    },
+    "sourceHash": "898766e70cbd0a68b3915c65cc73f968e31d7d5fd62a3b634bff010999c91543",
+    "sourcePayloadHash": "13440237c309f7bbd51575a2496fadff60d015980a36bdcaf054d0cb0fd56f3c",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "variants",
+      "legacyParent": "cultivation",
+      "classification": "multi-registry-contribution",
+      "mappedKeys": [
+        "lore",
+        "canon",
+        "worldRules",
+        "traits",
+        "origins",
+        "characterPools",
+        "scenarioContext"
+      ],
+      "mergePolicyCoverage": [
+        "content/lore/tropes",
+        "content/canon",
+        "content/worldRules",
+        "content/traits/optionsA",
+        "content/traits/optionsB",
+        "content/origins",
+        "content/characterPools"
+      ]
+    },
+    "rawLegacyAliases": [
+      "beast_taming"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "world-variant",
+      "subtype": null,
+      "method": "context_inferred",
+      "confidence": "medium",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [
+            "cultivation"
+          ],
+          "candidateEffectFamilies": [
+            "cultivation"
+          ],
+          "evidence": "name-description-and-preserved-payload-keyword-match"
+        }
+      },
+      "executionLifecycle": [
+        "validate-parent-and-compatibility",
+        "compose-variant-contributions",
+        "resolve-merge-policy"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "e2b06a56677235ce991985e647f1178d680c225cd6650e4235249a1400a2c263"
+  }
+}

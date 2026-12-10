@@ -1,0 +1,103 @@
+{
+  "id": "content.canon.paradox_self_canon_1",
+  "type": "canon-entry",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "paradox_self_canon_1",
+  "description": "",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/canon/paradox_self_canon_1.json",
+    "legacyIds": [
+      "canon:paradox_self_canon_1"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5a-direct-text-semantic-adapter-v1",
+    "notes": [
+      "Original source record retained without field loss in extensions.migrationRecord.",
+      "Authority/domain/category defaults are explicitly marked as migration classifications, not asserted source facts."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Legacy compatibility was not inferred where no explicit structured references existed."
+    ]
+  },
+  "contributions": {
+    "entry": {
+      "key": "paradox_self_canon_1",
+      "statement": "Two versions of the same person cannot coexist without instability.",
+      "authority": "provisional",
+      "scope": "variant",
+      "source": {
+        "type": "legacy-migration",
+        "id": "paradox_self"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "paradox_self_canon_1",
+      "kind": "definition",
+      "payload": {
+        "text": "Two versions of the same person cannot coexist without instability.",
+        "scope": "variant"
+      },
+      "provenance": {
+        "legacyId": "paradox_self",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/paradox_self.json",
+        "sourcePath": "lore.canon.items[0]",
+        "sourceHash": "fad804ba78581140f35fb3fbe1bc4d92c2031d1917bf35679a88cb02c860deeb"
+      }
+    },
+    "sourceHash": "882d2519775af9449a6085d720fb658e2cfa0790f0034774aa062585a0c2cbe3",
+    "sourcePayloadHash": "791ceb16b01c955f2468a88563610f5b94c877d298768da581909637af61e8af",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "canon",
+      "contributionKey": "entry",
+      "classification": "direct-text-field"
+    },
+    "rawLegacyAliases": [
+      "paradox_self_canon_1"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "knowledge",
+      "subtype": null,
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "scope"
+        ],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-authority-and-scope",
+        "retrieve-context",
+        "apply-canon-or-lore-constraint",
+        "record-knowledge-reference"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "4927375c2380b922e46ad26a6ddbaffec366e57b06c24c10a56b539bc5f575ee"
+  }
+}

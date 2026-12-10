@@ -1,0 +1,108 @@
+{
+  "id": "content.narrative-conventions.twin_blades_trope_2",
+  "type": "narrative-convention",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Dual-wielding mastery",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "narrative-conventions"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/narrative-conventions/twin_blades_trope_2.json",
+    "legacyIds": [
+      "narrative-conventions:twin_blades_trope_2"
+    ],
+    "legacyCategory": "narrative-conventions",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Narrative convention is narration-only; no simulation or character mechanics are inferred.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "convention": {
+      "kind": "trope",
+      "value": "Dual-wielding mastery",
+      "label": "Dual-wielding mastery",
+      "application": "narrative-only",
+      "customFields": {
+        "type": "trope",
+        "value": "Dual-wielding mastery"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "twin_blades_trope_2",
+      "kind": "definition",
+      "payload": {
+        "type": "trope",
+        "value": "Dual-wielding mastery"
+      },
+      "provenance": {
+        "legacyId": "twin_blades",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/twin_blades.json",
+        "sourcePath": "lore.tropes.items[1]",
+        "sourceHash": "2978bdc28bbd1d67b3ff992c623c71b86e9edf0a422cb58b67800e3852dcfe69"
+      }
+    },
+    "sourceHash": "1eea9019a7b4fc5622fccb248ea0edf2c6ad7f2e61d90c4bff912a2551628e7e",
+    "sourcePayloadHash": "65d7f3d71be7a2f1762e7209f53d426da3c03a950a46db7a5f49d02dcc4f3bc1",
+    "legacyAliases": [
+      "twin_blades"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "narrative-conventions",
+      "sourceFile": "twin_blades_trope_2.json",
+      "sourceFields": [
+        "type",
+        "value"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "65d7f3d71be7a2f1762e7209f53d426da3c03a950a46db7a5f49d02dcc4f3bc1"
+  }
+}

@@ -1,0 +1,179 @@
+{
+  "id": "content.story-premises.kingdom_building",
+  "type": "story-premise",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Kingdom Building",
+  "description": "The campaign follows the creation and administration of a new political entity.",
+  "tags": [
+    "political",
+    "legacy-migrated",
+    "story-premises"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/story-premises/kingdom_building.json",
+    "legacyIds": [
+      "story-premises:kingdom_building"
+    ],
+    "legacyCategory": "story-premises",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Story premise remains distinct from a starting scenario; source composition directives are preserved.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "premise": {
+      "name": "Kingdom Building",
+      "description": "The campaign follows the creation and administration of a new political entity.",
+      "category": "political",
+      "categoryGroup": "special_conditions",
+      "compatibleWorlds": "*",
+      "requires": [],
+      "addsMechanics": [
+        "premise_kingdom_building"
+      ],
+      "conflictsWith": [],
+      "overrides": [],
+      "ruleDirectives": [],
+      "creationFields": [],
+      "compatibilityMode": "warning",
+      "parameters": {
+        "intensity": "moderate",
+        "scope": "global"
+      },
+      "legacyPayload": {
+        "id": "kingdom_building",
+        "name": "Kingdom Building",
+        "description": "The campaign follows the creation and administration of a new political entity.",
+        "type": "story_premise",
+        "category": "political",
+        "compatibleWorlds": "*",
+        "addsMechanics": [
+          "premise_kingdom_building"
+        ],
+        "tags": [
+          "political"
+        ],
+        "conflictsWith": [],
+        "requires": [],
+        "overrides": [],
+        "ruleDirectives": [],
+        "creationFields": [],
+        "categoryGroup": "special_conditions",
+        "compatibilityMode": "warning",
+        "parameters": {
+          "intensity": "moderate",
+          "scope": "global"
+        }
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "kingdom_building",
+      "kind": "story-premise",
+      "payload": {
+        "id": "kingdom_building",
+        "name": "Kingdom Building",
+        "description": "The campaign follows the creation and administration of a new political entity.",
+        "type": "story_premise",
+        "category": "political",
+        "compatibleWorlds": "*",
+        "addsMechanics": [
+          "premise_kingdom_building"
+        ],
+        "tags": [
+          "political"
+        ],
+        "conflictsWith": [],
+        "requires": [],
+        "overrides": [],
+        "ruleDirectives": [],
+        "creationFields": [],
+        "categoryGroup": "special_conditions",
+        "compatibilityMode": "warning",
+        "parameters": {
+          "intensity": "moderate",
+          "scope": "global"
+        }
+      },
+      "provenance": {
+        "legacyId": "kingdom_building",
+        "legacyCategory": "story-premise",
+        "sourceFile": "engine/world-composition.js",
+        "snapshotFile": "story-premises/kingdom_building.json",
+        "sourcePath": "",
+        "sourceHash": "e32cb94bbe4217024dc1a35a551c7265b0b8b8f74d30d25b631488fc30164508"
+      }
+    },
+    "sourceHash": "8b2f3b92e7e3493cb924443ca576cfc12262e5bef9d5ea8506d11fceac98a007",
+    "sourcePayloadHash": "e32cb94bbe4217024dc1a35a551c7265b0b8b8f74d30d25b631488fc30164508",
+    "legacyAliases": [
+      "kingdom_building"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "story-premises",
+      "sourceFile": "kingdom_building.json",
+      "sourceFields": [
+        "addsMechanics",
+        "category",
+        "categoryGroup",
+        "compatibilityMode",
+        "compatibleWorlds",
+        "conflictsWith",
+        "creationFields",
+        "description",
+        "id",
+        "name",
+        "overrides",
+        "parameters",
+        "requires",
+        "ruleDirectives",
+        "tags",
+        "type"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "806bd85ce41a2d9cf9478d3c08c5a8dcdf75d117389add086265ae369a23e1a4"
+  }
+}

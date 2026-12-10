@@ -1,0 +1,105 @@
+{
+  "id": "content.lore.villain_reincarnation_premise",
+  "type": "lore-entry",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Villainess Reincarnation",
+  "description": "",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/lore/villain_reincarnation_premise.json",
+    "legacyIds": [
+      "lore:villain_reincarnation_premise"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5a-direct-text-semantic-adapter-v1",
+    "notes": [
+      "Original source record retained without field loss in extensions.migrationRecord.",
+      "Authority/domain/category defaults are explicitly marked as migration classifications, not asserted source facts."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Legacy compatibility was not inferred where no explicit structured references existed."
+    ]
+  },
+  "contributions": {
+    "entry": {
+      "key": "villain_reincarnation_premise",
+      "title": "Villainess Reincarnation",
+      "body": "You reincarnated as the noble villainess doomed to exile or death. Armed with foreknowledge, you must break every flag.",
+      "category": "variant",
+      "tags": [],
+      "visibility": "known",
+      "retrievalHints": [
+        "variant"
+      ]
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "villain_reincarnation_premise",
+      "kind": "definition",
+      "payload": {
+        "title": "Villainess Reincarnation",
+        "text": "You reincarnated as the noble villainess doomed to exile or death. Armed with foreknowledge, you must break every flag.",
+        "scope": "variant"
+      },
+      "provenance": {
+        "legacyId": "villain_reincarnation",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/villain_reincarnation.json",
+        "sourcePath": "lore.premise",
+        "sourceHash": "17332db19112368eb2a609b069fc4c3f1149c5a1c296d19b7bc7a03f22d2f895"
+      }
+    },
+    "sourceHash": "0a640efce5114b8da7364f77afb8a57bdc92823107dd6ea8d1235ef41562de98",
+    "sourcePayloadHash": "cacf706c286768e844588020404111be46cf78ba2bf3f83d876b6f3b7125d9b9",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "lore",
+      "contributionKey": "entry",
+      "classification": "direct-text-field"
+    },
+    "rawLegacyAliases": [
+      "villain_reincarnation_premise"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "knowledge",
+      "subtype": null,
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "scope"
+        ],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-authority-and-scope",
+        "retrieve-context",
+        "apply-canon-or-lore-constraint",
+        "record-knowledge-reference"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "4f083b73501c8ae29939a52431c7da10f13710531dfc4d4df74eb4d8b0a569a9"
+  }
+}

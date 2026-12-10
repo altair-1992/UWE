@@ -1,0 +1,179 @@
+{
+  "id": "content.story-premises.rebellion",
+  "type": "story-premise",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Rebellion",
+  "description": "A revolt challenges existing authority, with uncertain political and social consequences.",
+  "tags": [
+    "conflict",
+    "legacy-migrated",
+    "story-premises"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/story-premises/rebellion.json",
+    "legacyIds": [
+      "story-premises:rebellion"
+    ],
+    "legacyCategory": "story-premises",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Story premise remains distinct from a starting scenario; source composition directives are preserved.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "premise": {
+      "name": "Rebellion",
+      "description": "A revolt challenges existing authority, with uncertain political and social consequences.",
+      "category": "conflict",
+      "categoryGroup": "conflict_threats",
+      "compatibleWorlds": "*",
+      "requires": [],
+      "addsMechanics": [
+        "premise_rebellion"
+      ],
+      "conflictsWith": [],
+      "overrides": [],
+      "ruleDirectives": [],
+      "creationFields": [],
+      "compatibilityMode": "warning",
+      "parameters": {
+        "intensity": "moderate",
+        "scope": "global"
+      },
+      "legacyPayload": {
+        "id": "rebellion",
+        "name": "Rebellion",
+        "description": "A revolt challenges existing authority, with uncertain political and social consequences.",
+        "type": "story_premise",
+        "category": "conflict",
+        "compatibleWorlds": "*",
+        "addsMechanics": [
+          "premise_rebellion"
+        ],
+        "tags": [
+          "conflict"
+        ],
+        "conflictsWith": [],
+        "requires": [],
+        "overrides": [],
+        "ruleDirectives": [],
+        "creationFields": [],
+        "categoryGroup": "conflict_threats",
+        "compatibilityMode": "warning",
+        "parameters": {
+          "intensity": "moderate",
+          "scope": "global"
+        }
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "rebellion",
+      "kind": "story-premise",
+      "payload": {
+        "id": "rebellion",
+        "name": "Rebellion",
+        "description": "A revolt challenges existing authority, with uncertain political and social consequences.",
+        "type": "story_premise",
+        "category": "conflict",
+        "compatibleWorlds": "*",
+        "addsMechanics": [
+          "premise_rebellion"
+        ],
+        "tags": [
+          "conflict"
+        ],
+        "conflictsWith": [],
+        "requires": [],
+        "overrides": [],
+        "ruleDirectives": [],
+        "creationFields": [],
+        "categoryGroup": "conflict_threats",
+        "compatibilityMode": "warning",
+        "parameters": {
+          "intensity": "moderate",
+          "scope": "global"
+        }
+      },
+      "provenance": {
+        "legacyId": "rebellion",
+        "legacyCategory": "story-premise",
+        "sourceFile": "engine/world-composition.js",
+        "snapshotFile": "story-premises/rebellion.json",
+        "sourcePath": "",
+        "sourceHash": "de92ba27a9e3d55ec1cfd148918649d81382edd6c89482d3765763e85c1255b6"
+      }
+    },
+    "sourceHash": "4303efecef617daaaafde45a5578d7eab76fd897f2df02ac0ff0295476c06e1e",
+    "sourcePayloadHash": "de92ba27a9e3d55ec1cfd148918649d81382edd6c89482d3765763e85c1255b6",
+    "legacyAliases": [
+      "rebellion"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "story-premises",
+      "sourceFile": "rebellion.json",
+      "sourceFields": [
+        "addsMechanics",
+        "category",
+        "categoryGroup",
+        "compatibilityMode",
+        "compatibleWorlds",
+        "conflictsWith",
+        "creationFields",
+        "description",
+        "id",
+        "name",
+        "overrides",
+        "parameters",
+        "requires",
+        "ruleDirectives",
+        "tags",
+        "type"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "5a7e84a936ef53d147db3cadbe1d294db8d43e168ad34f81ba855d91945e1292"
+  }
+}

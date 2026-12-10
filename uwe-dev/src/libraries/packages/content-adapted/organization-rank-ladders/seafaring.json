@@ -1,0 +1,340 @@
+{
+  "id": "content.organization-rank-ladders.seafaring",
+  "type": "organization-rank-ladder",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "seafaring institutional ranks",
+  "description": "Legacy faction/organization rank sequence.",
+  "tags": [
+    "institutional-ranks",
+    "legacy-migrated"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/faction-ranks/",
+    "legacyIds": [
+      "organization-rank-ladder:seafaring"
+    ],
+    "legacyCategory": "legacy-faction-ranks",
+    "transformation": "h5.5c-institutional-rank-ladder-adapter-v1",
+    "notes": [
+      "Institutional ranks are kept separate from character power progression.",
+      "Rank order follows the explicit legacy factionRanks[index] source path.",
+      "Original individual rank records are preserved in extensions.migrationRecords."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No organization ownership is inferred; source records identify the legacy preset but not a specific organization instance."
+    ]
+  },
+  "contributions": {
+    "rankLadder": {
+      "name": "seafaring ranks",
+      "kind": "institutional",
+      "ranks": [
+        {
+          "id": "seafaring.institutional-rank-01",
+          "name": "Sailor",
+          "order": 0,
+          "legacyRecordId": "progression_seafaring_rank_1",
+          "sourceHash": "bb0a220fd0b4e409841de30e6dc3d7c31ccae8782ba2a5a1338ea2a2a46e2a05"
+        },
+        {
+          "id": "seafaring.institutional-rank-02",
+          "name": "Bosun",
+          "order": 1,
+          "legacyRecordId": "progression_seafaring_rank_2",
+          "sourceHash": "4d7c3d42e0a5d152f228fc9c833f70b9d75d3d1be6bc7cbed7aa95a06c6e2309"
+        },
+        {
+          "id": "seafaring.institutional-rank-03",
+          "name": "Quartermaster",
+          "order": 2,
+          "legacyRecordId": "progression_seafaring_rank_3",
+          "sourceHash": "5d14f324f104e758b76ded33557636c9f093a53d82f780413c433864a4ef12dc"
+        },
+        {
+          "id": "seafaring.institutional-rank-04",
+          "name": "Captain",
+          "order": 3,
+          "legacyRecordId": "progression_seafaring_rank_4",
+          "sourceHash": "99226ce205bb81d121cb78221321192c3026dbc020d38ddd3cd03625e3a13426"
+        },
+        {
+          "id": "seafaring.institutional-rank-05",
+          "name": "Fleet Commander",
+          "order": 4,
+          "legacyRecordId": "progression_seafaring_rank_5",
+          "sourceHash": "c7ed6b33cf1dc178535294cd0e7e6cf0b4867a034c807eed1fe79b62a6785a54"
+        }
+      ]
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecords": [
+      {
+        "id": "progression_seafaring_rank_1",
+        "kind": "definition",
+        "payload": {
+          "rank": "Sailor"
+        },
+        "provenance": {
+          "legacyId": "seafaring",
+          "legacyCategory": "legacy-preset",
+          "sourceFile": "data/presets.js",
+          "snapshotFile": "legacy-presets/seafaring.json",
+          "sourcePath": "factionRanks[0]",
+          "sourceHash": "f870111a45a269ce3688b6fa66f2bf01ffa1030646c8e92e7fa99eb91dfce688",
+          "alternateSources": [
+            {
+              "legacyId": "seafaring",
+              "legacyCategory": "legacy-progression-framework",
+              "sourceFile": "data/progression-frameworks.js",
+              "snapshotFile": "progression/seafaring.json",
+              "sourcePath": "factionRanks[0]",
+              "sourceHash": "26136c6994f745e9352352ca4974501b5bc61ea990c216b978018e20e1d8f55d"
+            }
+          ]
+        }
+      },
+      {
+        "id": "progression_seafaring_rank_2",
+        "kind": "definition",
+        "payload": {
+          "rank": "Bosun"
+        },
+        "provenance": {
+          "legacyId": "seafaring",
+          "legacyCategory": "legacy-preset",
+          "sourceFile": "data/presets.js",
+          "snapshotFile": "legacy-presets/seafaring.json",
+          "sourcePath": "factionRanks[1]",
+          "sourceHash": "f870111a45a269ce3688b6fa66f2bf01ffa1030646c8e92e7fa99eb91dfce688",
+          "alternateSources": [
+            {
+              "legacyId": "seafaring",
+              "legacyCategory": "legacy-progression-framework",
+              "sourceFile": "data/progression-frameworks.js",
+              "snapshotFile": "progression/seafaring.json",
+              "sourcePath": "factionRanks[1]",
+              "sourceHash": "26136c6994f745e9352352ca4974501b5bc61ea990c216b978018e20e1d8f55d"
+            }
+          ]
+        }
+      },
+      {
+        "id": "progression_seafaring_rank_3",
+        "kind": "definition",
+        "payload": {
+          "rank": "Quartermaster"
+        },
+        "provenance": {
+          "legacyId": "seafaring",
+          "legacyCategory": "legacy-preset",
+          "sourceFile": "data/presets.js",
+          "snapshotFile": "legacy-presets/seafaring.json",
+          "sourcePath": "factionRanks[2]",
+          "sourceHash": "f870111a45a269ce3688b6fa66f2bf01ffa1030646c8e92e7fa99eb91dfce688",
+          "alternateSources": [
+            {
+              "legacyId": "seafaring",
+              "legacyCategory": "legacy-progression-framework",
+              "sourceFile": "data/progression-frameworks.js",
+              "snapshotFile": "progression/seafaring.json",
+              "sourcePath": "factionRanks[2]",
+              "sourceHash": "26136c6994f745e9352352ca4974501b5bc61ea990c216b978018e20e1d8f55d"
+            }
+          ]
+        }
+      },
+      {
+        "id": "progression_seafaring_rank_4",
+        "kind": "definition",
+        "payload": {
+          "rank": "Captain"
+        },
+        "provenance": {
+          "legacyId": "seafaring",
+          "legacyCategory": "legacy-preset",
+          "sourceFile": "data/presets.js",
+          "snapshotFile": "legacy-presets/seafaring.json",
+          "sourcePath": "factionRanks[3]",
+          "sourceHash": "f870111a45a269ce3688b6fa66f2bf01ffa1030646c8e92e7fa99eb91dfce688",
+          "alternateSources": [
+            {
+              "legacyId": "seafaring",
+              "legacyCategory": "legacy-progression-framework",
+              "sourceFile": "data/progression-frameworks.js",
+              "snapshotFile": "progression/seafaring.json",
+              "sourcePath": "factionRanks[3]",
+              "sourceHash": "26136c6994f745e9352352ca4974501b5bc61ea990c216b978018e20e1d8f55d"
+            }
+          ]
+        }
+      },
+      {
+        "id": "progression_seafaring_rank_5",
+        "kind": "definition",
+        "payload": {
+          "rank": "Fleet Commander"
+        },
+        "provenance": {
+          "legacyId": "seafaring",
+          "legacyCategory": "legacy-preset",
+          "sourceFile": "data/presets.js",
+          "snapshotFile": "legacy-presets/seafaring.json",
+          "sourcePath": "factionRanks[4]",
+          "sourceHash": "f870111a45a269ce3688b6fa66f2bf01ffa1030646c8e92e7fa99eb91dfce688",
+          "alternateSources": [
+            {
+              "legacyId": "seafaring",
+              "legacyCategory": "legacy-progression-framework",
+              "sourceFile": "data/progression-frameworks.js",
+              "snapshotFile": "progression/seafaring.json",
+              "sourcePath": "factionRanks[4]",
+              "sourceHash": "26136c6994f745e9352352ca4974501b5bc61ea990c216b978018e20e1d8f55d"
+            }
+          ]
+        }
+      }
+    ],
+    "sourceHashes": [
+      "bb0a220fd0b4e409841de30e6dc3d7c31ccae8782ba2a5a1338ea2a2a46e2a05",
+      "4d7c3d42e0a5d152f228fc9c833f70b9d75d3d1be6bc7cbed7aa95a06c6e2309",
+      "5d14f324f104e758b76ded33557636c9f093a53d82f780413c433864a4ef12dc",
+      "99226ce205bb81d121cb78221321192c3026dbc020d38ddd3cd03625e3a13426",
+      "c7ed6b33cf1dc178535294cd0e7e6cf0b4867a034c807eed1fe79b62a6785a54"
+    ],
+    "legacyAliases": [
+      "seafaring"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "faction-ranks",
+      "legacyPresetId": "seafaring",
+      "rankCount": 5,
+      "orderSource": "provenance.sourcePath factionRanks[index]"
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "organization",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-rank-and-authority",
+        "validate-membership-or-succession",
+        "apply-organizational-transition",
+        "record-organization-event"
+      ],
+      "executionReadiness": "mechanically_complete_assumption_bounded",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true,
+      "resolvedDesignDecisions": [
+        "runtime-transition-values",
+        "priority-or-conflict-policy"
+      ]
+    },
+    "mechanizationSourceHash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "mechanicalCompletion": {
+      "completionVersion": "1.0.0",
+      "completionPhase": "H5.6k.1",
+      "completionMethod": "bounded_designed_completion",
+      "sourceFactsChanged": false,
+      "originalPayloadRetained": true,
+      "resolvedDecisions": [
+        {
+          "decision": "runtime-transition-values",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        },
+        {
+          "decision": "priority-or-conflict-policy",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        }
+      ],
+      "assumptions": [
+        "Generated behavior is a proposed standardized baseline, not recovered authorial intent.",
+        "No absent source fact, numerical resource pool, prerequisite, location coordinate, population or ownership is represented as source-defined.",
+        "Campaign-specific overrides may specialize this definition without changing the preserved legacy payload."
+      ],
+      "reviewStatus": "mechanically_complete_balance_or_context_review_required",
+      "requiresReview": true,
+      "transitionDefinition": {
+        "id": "content.organization-rank-ladders.seafaring",
+        "domain": "organization",
+        "stateModel": "campaign-scoped-authoritative-state",
+        "transactional": true,
+        "aiPolicy": "may_propose_and_narrate_but_engine_validates_and_commits",
+        "idempotency": "same_event_id_applied_once",
+        "rankTransitions": [
+          {
+            "rankId": "seafaring.institutional-rank-01",
+            "order": 0,
+            "nextRankId": "seafaring.institutional-rank-02",
+            "previousRankId": null
+          },
+          {
+            "rankId": "seafaring.institutional-rank-02",
+            "order": 1,
+            "nextRankId": "seafaring.institutional-rank-03",
+            "previousRankId": "seafaring.institutional-rank-01"
+          },
+          {
+            "rankId": "seafaring.institutional-rank-03",
+            "order": 2,
+            "nextRankId": "seafaring.institutional-rank-04",
+            "previousRankId": "seafaring.institutional-rank-02"
+          },
+          {
+            "rankId": "seafaring.institutional-rank-04",
+            "order": 3,
+            "nextRankId": "seafaring.institutional-rank-05",
+            "previousRankId": "seafaring.institutional-rank-03"
+          },
+          {
+            "rankId": "seafaring.institutional-rank-05",
+            "order": 4,
+            "nextRankId": null,
+            "previousRankId": "seafaring.institutional-rank-04"
+          }
+        ],
+        "membershipTransitions": [
+          "apply",
+          "accept",
+          "reject",
+          "suspend",
+          "reinstate",
+          "leave",
+          "expel"
+        ],
+        "promotionPolicy": "requires_authorized_leader_or_delegated_authority_and_recorded_reason",
+        "demotionPolicy": "requires_authorized_review_and_recorded_reason",
+        "rankOrder": "preserve_explicit_legacy_order",
+        "characterPowerProgression": "independent_from_institutional_rank",
+        "conflictPolicy": "rank changes are serialized per organization; explicit authority and recorded reason required; competing changes reject with diagnostic"
+      },
+      "runtimeContract": "campaign-transition-v1"
+    }
+  }
+}

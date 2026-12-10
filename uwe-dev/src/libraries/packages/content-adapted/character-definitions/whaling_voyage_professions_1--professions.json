@@ -1,0 +1,225 @@
+{
+  "id": "content.professions.whaling_voyage_professions_1",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Whaler",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "professions"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/professions/whaling_voyage_professions_1.json",
+    "legacyIds": [
+      "professions:whaling_voyage_professions_1"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "profession",
+      "name": "Whaler",
+      "customFields": {
+        "legacyPayload": {
+          "name": "Whaler",
+          "sourceField": "professions"
+        },
+        "sourceCollection": "professions",
+        "sourceField": "professions"
+      },
+      "mechanicalProfile": {
+        "domain": "profession",
+        "operationalLifecycle": [
+          "validate-career-entry",
+          "grant-starting-proficiencies",
+          "expose-career-capabilities",
+          "advance-career-state"
+        ],
+        "candidateEffectFamilies": [],
+        "completionStatus": "proposal_complete_semantics_pending",
+        "assumptionsRequireReview": true
+      },
+      "mechanicalCompletionRef": "extensions.mechanicalCompletion"
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "whaling_voyage_professions_1",
+      "kind": "definition",
+      "payload": {
+        "name": "Whaler",
+        "sourceField": "professions"
+      },
+      "provenance": {
+        "legacyId": "whaling_voyage",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/whaling_voyage.json",
+        "sourcePath": "pool.professions[0]",
+        "sourceHash": "339c1b0b5bc12e134ff1a46a61deba9151ee78444f64392b6a1c1dfef6608563"
+      }
+    },
+    "sourceHash": "5745dff919ea0bf96ef9b486dd151bd6b3634e9ba3195b48d5141483804f5c49",
+    "sourcePayloadHash": "162fc6856fb96efbe2bbefb22e9162372a49cd2ad7f220662f4b159724466a96",
+    "legacyAliases": [
+      "whaling_voyage_professions_1"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "professions",
+      "sourceFile": "whaling_voyage_professions_1.json",
+      "sourceFields": [
+        "name",
+        "sourceField"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "profession",
+      "subtype": "profession",
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-career-entry",
+        "grant-starting-proficiencies",
+        "expose-career-capabilities",
+        "advance-career-state"
+      ],
+      "executionReadiness": "mechanically_complete_assumption_bounded",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true,
+      "resolvedDesignDecisions": [
+        "career-progression",
+        "granted-capabilities",
+        "starting-proficiencies"
+      ]
+    },
+    "mechanizationSourceHash": "162fc6856fb96efbe2bbefb22e9162372a49cd2ad7f220662f4b159724466a96",
+    "mechanicalCompletion": {
+      "completionVersion": "1.0.0",
+      "completionPhase": "H5.6k.1",
+      "completionMethod": "bounded_designed_completion",
+      "sourceFactsChanged": false,
+      "originalPayloadRetained": true,
+      "resolvedDecisions": [
+        {
+          "decision": "career-progression",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        },
+        {
+          "decision": "granted-capabilities",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        },
+        {
+          "decision": "starting-proficiencies",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        }
+      ],
+      "assumptions": [
+        "Generated behavior is a proposed standardized baseline, not recovered authorial intent.",
+        "No absent source fact, numerical resource pool, prerequisite, location coordinate, population or ownership is represented as source-defined.",
+        "Campaign-specific overrides may specialize this definition without changing the preserved legacy payload."
+      ],
+      "reviewStatus": "mechanically_complete_balance_or_context_review_required",
+      "requiresReview": true,
+      "professionDefinition": {
+        "id": "content.professions.whaling_voyage_professions_1",
+        "entry": {
+          "selection": "one-primary-profession-per-career-track",
+          "requirements": {
+            "characterCreated": true,
+            "compatibleWithCampaign": true
+          }
+        },
+        "startingProficiencies": [
+          {
+            "skillId": "content.skills.research",
+            "rank": 1,
+            "source": "profession-starting-proficiency"
+          },
+          {
+            "skillId": "content.skills.survival",
+            "rank": 1,
+            "source": "profession-starting-proficiency"
+          }
+        ],
+        "grantedCapabilities": [
+          {
+            "capabilityId": "career.whaler.research",
+            "actionDomain": "research",
+            "permission": "attempt_with_normal_checks"
+          },
+          {
+            "capabilityId": "career.whaler.survival",
+            "actionDomain": "survival",
+            "permission": "attempt_with_normal_checks"
+          }
+        ],
+        "careerProgression": {
+          "trackId": "career.whaler",
+          "stages": [
+            {
+              "id": "apprentice",
+              "order": 0,
+              "unlock": "profession_selected"
+            },
+            {
+              "id": "practitioner",
+              "order": 1,
+              "unlock": "documented_milestone_and_authorized_review"
+            },
+            {
+              "id": "expert",
+              "order": 2,
+              "unlock": "advanced_milestone_and_authorized_review"
+            }
+          ],
+          "advancementPolicy": "milestone_gated",
+          "automaticPromotion": false,
+          "stageReset": "never_without_explicit_campaign_event"
+        },
+        "capabilityPolicy": {
+          "doesNotGrantFreeItemsOrUnlistedAbilities": true,
+          "skillsRemainSharedIndependentRecords": true
+        }
+      },
+      "runtimeContract": "career-track-v1"
+    }
+  }
+}

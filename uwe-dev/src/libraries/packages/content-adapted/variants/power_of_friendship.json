@@ -1,0 +1,390 @@
+{
+  "id": "content.variants.power_of_friendship",
+  "type": "variant",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Power of Friendship",
+  "description": "Your friends are your strength — and your resolve never breaks.",
+  "tags": [
+    "h5.6a-reconciled",
+    "narrative-style-overlay",
+    "legacy-parent:shounen"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/variants/power_of_friendship.json",
+    "legacyIds": [
+      "variants:power_of_friendship",
+      "power_of_friendship"
+    ],
+    "legacyCategory": "variant-package-contribution",
+    "transformation": "h5.6a-cross-foundation-taxonomy-adapter-v1",
+    "notes": [
+      "Shounen is a narrative-style/story-structure layer, not a world foundation. The full original contribution—including lore, rules, traits, origins and character pools—is retained rather than reduced to narrative text.",
+      "Full original source record retained in extensions.migrationRecord.",
+      "Cross-foundation compatibility is permissive; campaign composition must validate conflicts before activation."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "foundations": [
+      "content.foundations.cultivation",
+      "content.foundations.custom",
+      "content.foundations.grimdark",
+      "content.foundations.high_fantasy",
+      "content.foundations.low_fantasy",
+      "content.foundations.post_apocalyptic",
+      "content.foundations.scifi",
+      "content.foundations.seafaring",
+      "content.foundations.system_gates",
+      "content.foundations.tower_trials",
+      "content.foundations.urban_fantasy",
+      "content.foundations.wuxia"
+    ],
+    "notes": [
+      "Shounen is a narrative-style/story-structure layer, not a world foundation. The full original contribution—including lore, rules, traits, origins and character pools—is retained rather than reduced to narrative text.",
+      "No foundation is silently selected as the sole parent."
+    ]
+  },
+  "contributions": {
+    "parentFoundations": [
+      "content.foundations.cultivation",
+      "content.foundations.custom",
+      "content.foundations.grimdark",
+      "content.foundations.high_fantasy",
+      "content.foundations.low_fantasy",
+      "content.foundations.post_apocalyptic",
+      "content.foundations.scifi",
+      "content.foundations.seafaring",
+      "content.foundations.system_gates",
+      "content.foundations.tower_trials",
+      "content.foundations.urban_fantasy",
+      "content.foundations.wuxia"
+    ],
+    "mergePolicy": {
+      "content/lore/tropes": "replace",
+      "content/canon": "add",
+      "content/worldRules": "add",
+      "content/traits/optionsA": "add",
+      "content/traits/optionsB": "add",
+      "content/origins": "add",
+      "content/characterPools": "extend"
+    },
+    "content": {
+      "lore": {
+        "premise": "You draw strength from your bonds with friends. When they are in danger, you rise beyond your limits. Alone you are good; together you are unstoppable.",
+        "tone": "Bond-based power, nakama spirit, emotional breakthrough.",
+        "tropes": {
+          "mode": "replace",
+          "items": [
+            "Friendship power-up",
+            "Nakama bond",
+            "Emotional breakthrough",
+            "Group resolve"
+          ]
+        }
+      },
+      "canon": {
+        "mode": "append",
+        "items": [
+          "Friendship bonds grant power boosts in critical moments.",
+          "Resolving a friend's personal crisis strengthens the whole group.",
+          "Betrayal breaks bonds and weakens everyone."
+        ]
+      },
+      "worldRules": {
+        "mode": "append",
+        "items": [
+          "Power of friendship activates only when allies are in peril.",
+          "Broken friendships cannot be easily restored."
+        ]
+      },
+      "traits": {
+        "labelA": "Bond Type",
+        "labelB": "Resolve Form",
+        "optionsA": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "childhood_friend",
+              "name": "Childhood Friend",
+              "mult": 1.2,
+              "weight": 8
+            },
+            {
+              "id": "rivals_friends",
+              "name": "Rivals Turned Friends",
+              "mult": 1.25,
+              "weight": 6
+            }
+          ]
+        },
+        "optionsB": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "unbreakable",
+              "name": "Unbreakable Resolve",
+              "mult": 1.15,
+              "weight": 10
+            },
+            {
+              "id": "shared_pain",
+              "name": "Shared Pain",
+              "mult": 1.2,
+              "weight": 7
+            }
+          ]
+        }
+      },
+      "origins": {
+        "mode": "append",
+        "items": [
+          {
+            "name": "Loner Finding Friends",
+            "stage": 0,
+            "resources": {}
+          },
+          {
+            "name": "Bonded Group Leader",
+            "stage": 1,
+            "resources": {}
+          }
+        ]
+      },
+      "characterPools": {
+        "bodies": [
+          "School Frame",
+          "Bonded Build"
+        ],
+        "aptitudes": [
+          "Team Coordination",
+          "Emotional Resolve"
+        ],
+        "techniques": [
+          "Friendship Strike",
+          "Group Guard"
+        ],
+        "professions": [
+          "Student",
+          "Friend Group Leader"
+        ],
+        "regions": [
+          "School",
+          "Hangout Spot"
+        ],
+        "places": [
+          "Rooftop",
+          "Group Hangout"
+        ]
+      },
+      "scenarioContext": {
+        "tagline": "Your friends are your strength — and your resolve never breaks.",
+        "worldName": "Rising Star Academy — Power of Friendship"
+      }
+    },
+    "presentation": {
+      "skin": {
+        "badge": "🤝",
+        "titles": {
+          "start": "Friend"
+        }
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "power_of_friendship",
+      "kind": "variant-package-contribution",
+      "payload": {
+        "id": "power_of_friendship",
+        "name": "Power of Friendship",
+        "tagline": "Your friends are your strength — and your resolve never breaks.",
+        "worldName": "Rising Star Academy — Power of Friendship",
+        "lore": {
+          "premise": "You draw strength from your bonds with friends. When they are in danger, you rise beyond your limits. Alone you are good; together you are unstoppable.",
+          "canon": {
+            "mode": "append",
+            "items": [
+              "Friendship bonds grant power boosts in critical moments.",
+              "Resolving a friend's personal crisis strengthens the whole group.",
+              "Betrayal breaks bonds and weakens everyone."
+            ]
+          },
+          "rules": {
+            "mode": "append",
+            "items": [
+              "Power of friendship activates only when allies are in peril.",
+              "Broken friendships cannot be easily restored."
+            ]
+          },
+          "tone": "Bond-based power, nakama spirit, emotional breakthrough.",
+          "tropes": {
+            "mode": "replace",
+            "items": [
+              "Friendship power-up",
+              "Nakama bond",
+              "Emotional breakthrough",
+              "Group resolve"
+            ]
+          }
+        },
+        "traits": {
+          "labelA": "Bond Type",
+          "labelB": "Resolve Form",
+          "optionsA": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "childhood_friend",
+                "name": "Childhood Friend",
+                "mult": 1.2,
+                "weight": 8
+              },
+              {
+                "id": "rivals_friends",
+                "name": "Rivals Turned Friends",
+                "mult": 1.25,
+                "weight": 6
+              }
+            ]
+          },
+          "optionsB": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "unbreakable",
+                "name": "Unbreakable Resolve",
+                "mult": 1.15,
+                "weight": 10
+              },
+              {
+                "id": "shared_pain",
+                "name": "Shared Pain",
+                "mult": 1.2,
+                "weight": 7
+              }
+            ]
+          }
+        },
+        "origins": {
+          "mode": "append",
+          "items": [
+            {
+              "name": "Loner Finding Friends",
+              "stage": 0,
+              "resources": {}
+            },
+            {
+              "name": "Bonded Group Leader",
+              "stage": 1,
+              "resources": {}
+            }
+          ]
+        },
+        "pool": {
+          "bodies": [
+            "School Frame",
+            "Bonded Build"
+          ],
+          "aptitudes": [
+            "Team Coordination",
+            "Emotional Resolve"
+          ],
+          "techniques": [
+            "Friendship Strike",
+            "Group Guard"
+          ],
+          "professions": [
+            "Student",
+            "Friend Group Leader"
+          ],
+          "regions": [
+            "School",
+            "Hangout Spot"
+          ],
+          "places": [
+            "Rooftop",
+            "Group Hangout"
+          ]
+        },
+        "skin": {
+          "badge": "🤝",
+          "titles": {
+            "start": "Friend"
+          }
+        },
+        "mainId": "shounen"
+      },
+      "provenance": {
+        "legacyId": "power_of_friendship",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/power_of_friendship.json",
+        "sourcePath": "",
+        "sourceHash": "05da03f71ce1759b88c5a33271370bad7612cb04113a59f7e714f3bba04cfb37"
+      }
+    },
+    "sourceHash": "7f65dfb223b902d7665d4396c8c03b557fcbff44e42b053f86cb2d82464ac842",
+    "sourcePayloadHash": "05da03f71ce1759b88c5a33271370bad7612cb04113a59f7e714f3bba04cfb37",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "variants",
+      "legacyParent": "shounen",
+      "classification": "narrative-style-overlay",
+      "mappedKeys": [
+        "lore",
+        "canon",
+        "worldRules",
+        "traits",
+        "origins",
+        "characterPools",
+        "scenarioContext"
+      ],
+      "mergePolicyCoverage": [
+        "content/lore/tropes",
+        "content/canon",
+        "content/worldRules",
+        "content/traits/optionsA",
+        "content/traits/optionsB",
+        "content/origins",
+        "content/characterPools"
+      ],
+      "h5_6a": {
+        "taxonomyReason": "Shounen is a narrative-style/story-structure layer, not a world foundation. The full original contribution—including lore, rules, traits, origins and character pools—is retained rather than reduced to narrative text.",
+        "runtimeActivation": "deferred-to-H5.6h"
+      }
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "world-variant",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-parent-and-compatibility",
+        "compose-variant-contributions",
+        "resolve-merge-policy"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "1a75beefb1d358b0c33a8924d795d16fad6e4bfa141926e3bb807e7656414c94"
+  }
+}

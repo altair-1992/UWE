@@ -1,0 +1,36 @@
+UWE v2.0 Beta 2 — H5.5g Final Reconciliation QA
+
+H5.5 source inventory: 23 collections / 3,434 records
+Previously adapted packages: 2,920
+New calendar-model packages: 14
+New archival legacy-preset bundle packages: 14
+Total content-adapted packages: 2,948
+
+Strict category-schema validation: 2,948/2,948 PASS
+Isolated full-registry registration: 2,948/2,948 PASS
+Unique canonical package IDs: PASS
+Collection-scoped legacy aliases: 2,948/2,948 PASS
+Single-record source hashes: 2,934 PASS
+Rank-ladder source hashes: 71/71 PASS
+Legacy preset field destination maps: 14/14 PASS
+Source record disposition coverage: 3,434/3,434
+Calendar model mapping: 14/14 PASS
+Active runtime catalog/lock isolation: PASS (both remain empty)
+
+Outstanding and explicitly preserved:
+- 33 variants without safe foundation-parent resolution
+- 18 unresolved foundation progression references
+- No standalone source collections for species, lineages, skills, organizations, factions, events, encounters or starting scenarios
+- H5.3 presentation manifest discrepancy: one unledgered emblems/legacy-emblems.json file
+
+Project JavaScript/MJS test scripts: 70 passed, 0 failed
+JavaScript/MJS syntax checks: 161 passed, 0 failed
+JSON parse validation: 19,736 passed, 0 failed
+Category schema positive/negative checks: 21 passed
+Registry mappings: 34 verified
+Beta 2 smoke tests: PASS
+Standalone HTML build: PASS
+ZIP integrity: PASS
+
+Browser and physical Android acceptance testing: NOT PERFORMED
+Runtime activation: NOT PERFORMED

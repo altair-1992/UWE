@@ -1,0 +1,209 @@
+{
+  "id": "content.character-traits.shounen_traits",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "shounen_traits",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "character-traits"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/character-traits/shounen_traits.json",
+    "legacyIds": [
+      "character-traits:shounen_traits"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "trait",
+      "name": "shounen_traits",
+      "customFields": {
+        "legacyPayload": {
+          "labelA": "Awakened Gift",
+          "labelB": "Fighter Spirit",
+          "optionsA": [
+            {
+              "id": "combat_instinct",
+              "name": "Combat Instinct",
+              "mult": 1.2,
+              "weight": 10
+            },
+            {
+              "id": "spirit_sense",
+              "name": "Spirit Sensing",
+              "mult": 1.15,
+              "weight": 9
+            },
+            {
+              "id": "rapid_growth",
+              "name": "Rapid Growth Potential",
+              "mult": 1.25,
+              "weight": 8
+            }
+          ],
+          "optionsB": [
+            {
+              "id": "teamwork",
+              "name": "Team Coordination",
+              "mult": 1.15,
+              "weight": 10
+            },
+            {
+              "id": "willpower",
+              "name": "Unbreakable Will",
+              "mult": 1.2,
+              "weight": 9
+            },
+            {
+              "id": "rival_drive",
+              "name": "Rivalry Spark",
+              "mult": 1.1,
+              "weight": 10
+            }
+          ]
+        },
+        "sourceCollection": "character-traits"
+      },
+      "mechanicalProfile": {
+        "domain": "trait",
+        "operationalLifecycle": [
+          "validate-content-contract",
+          "resolve-context",
+          "expose-content-to-caller",
+          "record-use"
+        ],
+        "candidateEffectFamilies": [],
+        "completionStatus": "definition_ready_handler_required",
+        "assumptionsRequireReview": true
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "shounen_traits",
+      "kind": "definition",
+      "payload": {
+        "labelA": "Awakened Gift",
+        "labelB": "Fighter Spirit",
+        "optionsA": [
+          {
+            "id": "combat_instinct",
+            "name": "Combat Instinct",
+            "mult": 1.2,
+            "weight": 10
+          },
+          {
+            "id": "spirit_sense",
+            "name": "Spirit Sensing",
+            "mult": 1.15,
+            "weight": 9
+          },
+          {
+            "id": "rapid_growth",
+            "name": "Rapid Growth Potential",
+            "mult": 1.25,
+            "weight": 8
+          }
+        ],
+        "optionsB": [
+          {
+            "id": "teamwork",
+            "name": "Team Coordination",
+            "mult": 1.15,
+            "weight": 10
+          },
+          {
+            "id": "willpower",
+            "name": "Unbreakable Will",
+            "mult": 1.2,
+            "weight": 9
+          },
+          {
+            "id": "rival_drive",
+            "name": "Rivalry Spark",
+            "mult": 1.1,
+            "weight": 10
+          }
+        ]
+      },
+      "provenance": {
+        "legacyId": "shounen",
+        "legacyCategory": "legacy-preset",
+        "sourceFile": "data/presets.js",
+        "snapshotFile": "legacy-presets/shounen.json",
+        "sourcePath": "traits",
+        "sourceHash": "d44e3b789f94d0eb635d92c73863f894213525bcbd52b54547f1acc99e7b906e"
+      }
+    },
+    "sourceHash": "81ffcc4288ae391a8969070ddadf0bebca9131cf64645ed6d78a86b2410057c3",
+    "sourcePayloadHash": "6b3f5c988d0f835f597418343adc392a033ec2effc68f6047763ab3ddace9f17",
+    "legacyAliases": [
+      "shounen_traits"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "character-traits",
+      "sourceFile": "shounen_traits.json",
+      "sourceFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ],
+      "unmappedPayloadFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ]
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "trait",
+      "subtype": "trait",
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-content-contract",
+        "resolve-context",
+        "expose-content-to-caller",
+        "record-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "8863c111be2c64c57ac5c34b359801accdbf913c804f867bcfc8a3cf9970f7a9"
+  }
+}

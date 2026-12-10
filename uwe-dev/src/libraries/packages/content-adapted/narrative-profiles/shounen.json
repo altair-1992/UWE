@@ -1,0 +1,151 @@
+{
+  "id": "content.narrative-profiles.shounen",
+  "type": "narrative-profile",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Shounen",
+  "description": "Legacy narrative style: Shounen.",
+  "tags": [
+    "rivalry",
+    "growth",
+    "teamwork"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/narrative-profiles/shounen.json",
+    "legacyIds": [
+      "narrative-profile:shounen"
+    ],
+    "legacyCategory": "narrative-profile",
+    "transformation": "h5.5d-narrative-profile-adapter-v1",
+    "notes": [
+      "Narrative profile is presentation-only; it does not modify world mechanics or simulation outcomes.",
+      "Required voice value \"unspecified\" is an adapter placeholder because no legacy voice field exists.",
+      "Legacy controls are preserved without reinterpreting their scale or semantics beyond their original keys."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Legacy compatibleWorlds=\"*\" indicates no foundation restriction."
+    ]
+  },
+  "contributions": {
+    "profile": {
+      "name": "Shounen",
+      "voice": "unspecified",
+      "tone": [],
+      "constraints": [],
+      "styleRefs": [],
+      "controls": {},
+      "legacyMetadata": {
+        "type": "narrative_style",
+        "category": "general",
+        "categoryGroup": "special_conditions",
+        "compatibilityMode": "warning",
+        "parameters": {
+          "intensity": "moderate",
+          "scope": "global"
+        },
+        "compatibleWorlds": "*"
+      },
+      "adapterMetadata": {
+        "voiceStatus": "not-specified-in-legacy",
+        "voiceValueIsPlaceholder": true,
+        "toneStatus": "not-inferred-from-tags",
+        "controlsStatus": "no-legacy-controls",
+        "presentationOnly": true
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "shounen",
+      "kind": "narrative-profile",
+      "payload": {
+        "id": "shounen",
+        "name": "Shounen",
+        "type": "narrative_style",
+        "compatibleWorlds": "*",
+        "tags": [
+          "rivalry",
+          "growth",
+          "teamwork"
+        ],
+        "conflictsWith": [],
+        "requires": [],
+        "overrides": [],
+        "addsMechanics": [],
+        "ruleDirectives": [],
+        "creationFields": [],
+        "category": "general",
+        "categoryGroup": "special_conditions",
+        "compatibilityMode": "warning",
+        "parameters": {
+          "intensity": "moderate",
+          "scope": "global"
+        },
+        "description": "Legacy narrative style: Shounen.",
+        "controls": {},
+        "source": {
+          "type": "legacy_narrative_registry",
+          "id": "shounen"
+        }
+      },
+      "provenance": {
+        "legacyId": "shounen",
+        "legacyCategory": "narrative-profile",
+        "sourceFile": "engine/creation-extension-system.js",
+        "snapshotFile": "narrative/shounen.json",
+        "sourcePath": "",
+        "sourceHash": "f19edaaef2d8406a8ffe295021b4a3629bebb87305a8817994dfed5653bd887b"
+      }
+    },
+    "sourceHash": "57b1795a9050a8e3a3740fae37ecf406f3fdf365d0048b0c10a7f870b28fdbe5",
+    "sourcePayloadHash": "f19edaaef2d8406a8ffe295021b4a3629bebb87305a8817994dfed5653bd887b",
+    "legacyAliases": [
+      "shounen"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "narrative-profiles",
+      "snapshotFile": "libraries/legacy-snapshots/narrative/shounen.json",
+      "snapshotPayloadHash": "f19edaaef2d8406a8ffe295021b4a3629bebb87305a8817994dfed5653bd887b",
+      "controlKeys": [],
+      "controlMetricCount": 0,
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "7290155a57f3c90e0bcaa121db8200ecd06e202cbffa6b0d28215df6d237f292"
+  }
+}

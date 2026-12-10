@@ -1,0 +1,205 @@
+{
+  "id": "content.advantages.legacy_cheat_cl0",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Game-Style System Interface",
+  "description": "A structured interface that observes the protagonist and presents information, tasks or progression opportunities.",
+  "tags": [
+    "legacy-migrated",
+    "advantages"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/advantages/legacy_cheat_cl0.json",
+    "legacyIds": [
+      "advantages:legacy_cheat_cl0"
+    ],
+    "legacyCategory": "special-advantage",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "advantage",
+      "name": "Game-Style System Interface",
+      "description": "A structured interface that observes the protagonist and presents information, tasks or progression opportunities.",
+      "customFields": {
+        "legacyPayload": {
+          "id": "legacy_cheat_cl0",
+          "name": "Game-Style System Interface",
+          "category": "system",
+          "description": "A structured interface that observes the protagonist and presents information, tasks or progression opportunities.",
+          "details": {
+            "overview": "A structured interface that observes the protagonist and presents information, tasks or progression opportunities.",
+            "capabilities": "Status inspection; quests and objectives; notifications; configurable menus; optional inventory, skills or shop modules.",
+            "activation": "Usually appears through a private interface, thought command or deliberate focus. Define whether it can be hidden, interrupted or accessed while unconscious.",
+            "progression": "Unlock new modules, permissions and interface functions through milestones, achievements, administrator privileges or system-specific conditions.",
+            "resources": "May use points, currency, energy, reputation or task credits. Define whether rewards are generated, transferred or earned from the world.",
+            "risks": "Misinformation, exploitative quests, surveillance, system enforcement, corrupted data or attracting attention from other system users.",
+            "hooks": "Who built it? Is it neutral, sentient, limited, compromised or pursuing a hidden objective?"
+          },
+          "suggestedLimits": "Only shows what it has analysed; quests can be harsh or deceptive; points are finite",
+          "growthStages": [
+            "Tutorial",
+            "Shop Unlocked",
+            "Quest Chains",
+            "Admin Access",
+            "Sovereign"
+          ],
+          "compatibleWorlds": "*",
+          "conflictsWith": [],
+          "requires": [],
+          "effects": [],
+          "source": {
+            "type": "legacy_cheat_library",
+            "id": "cl0",
+            "index": 0
+          },
+          "custom": false
+        },
+        "sourceCollection": "advantages"
+      },
+      "mechanicalProfile": {
+        "domain": "advantage",
+        "operationalLifecycle": [
+          "validate-content-contract",
+          "resolve-context",
+          "expose-content-to-caller",
+          "record-use"
+        ],
+        "candidateEffectFamilies": [],
+        "completionStatus": "definition_ready_handler_required",
+        "assumptionsRequireReview": false
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "legacy_cheat_cl0",
+      "kind": "special-advantage",
+      "payload": {
+        "id": "legacy_cheat_cl0",
+        "name": "Game-Style System Interface",
+        "category": "system",
+        "description": "A structured interface that observes the protagonist and presents information, tasks or progression opportunities.",
+        "details": {
+          "overview": "A structured interface that observes the protagonist and presents information, tasks or progression opportunities.",
+          "capabilities": "Status inspection; quests and objectives; notifications; configurable menus; optional inventory, skills or shop modules.",
+          "activation": "Usually appears through a private interface, thought command or deliberate focus. Define whether it can be hidden, interrupted or accessed while unconscious.",
+          "progression": "Unlock new modules, permissions and interface functions through milestones, achievements, administrator privileges or system-specific conditions.",
+          "resources": "May use points, currency, energy, reputation or task credits. Define whether rewards are generated, transferred or earned from the world.",
+          "risks": "Misinformation, exploitative quests, surveillance, system enforcement, corrupted data or attracting attention from other system users.",
+          "hooks": "Who built it? Is it neutral, sentient, limited, compromised or pursuing a hidden objective?"
+        },
+        "suggestedLimits": "Only shows what it has analysed; quests can be harsh or deceptive; points are finite",
+        "growthStages": [
+          "Tutorial",
+          "Shop Unlocked",
+          "Quest Chains",
+          "Admin Access",
+          "Sovereign"
+        ],
+        "compatibleWorlds": "*",
+        "conflictsWith": [],
+        "requires": [],
+        "effects": [],
+        "source": {
+          "type": "legacy_cheat_library",
+          "id": "cl0",
+          "index": 0
+        },
+        "custom": false
+      },
+      "provenance": {
+        "legacyId": "legacy_cheat_cl0",
+        "legacyCategory": "special-advantage",
+        "sourceFile": "engine/creation-extension-system.js",
+        "snapshotFile": "advantages/legacy_cheat_cl0.json",
+        "sourcePath": "",
+        "sourceHash": "b2ab3bb3cd4727319f8b22846b69146ddd4fabb7b3d83f2b5f80f02b05ca50d3"
+      }
+    },
+    "sourceHash": "9b09b6e315abe8406037e9a7eb61b2c3a04d5a131df1851f96783e7b9fda6acf",
+    "sourcePayloadHash": "b2ab3bb3cd4727319f8b22846b69146ddd4fabb7b3d83f2b5f80f02b05ca50d3",
+    "legacyAliases": [
+      "legacy_cheat_cl0"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "advantages",
+      "sourceFile": "legacy_cheat_cl0.json",
+      "sourceFields": [
+        "category",
+        "compatibleWorlds",
+        "conflictsWith",
+        "custom",
+        "description",
+        "details",
+        "effects",
+        "growthStages",
+        "id",
+        "name",
+        "requires",
+        "source",
+        "suggestedLimits"
+      ],
+      "unmappedPayloadFields": [
+        "category",
+        "compatibleWorlds",
+        "conflictsWith",
+        "custom",
+        "details",
+        "effects",
+        "growthStages",
+        "requires",
+        "source",
+        "suggestedLimits"
+      ]
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "advantage",
+      "subtype": "advantage",
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "effects"
+        ],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-content-contract",
+        "resolve-context",
+        "expose-content-to-caller",
+        "record-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "b03f0d2cdbdcb643825fd450d07b50fca3cdc48794a9651cb8731b99581e792f"
+  }
+}

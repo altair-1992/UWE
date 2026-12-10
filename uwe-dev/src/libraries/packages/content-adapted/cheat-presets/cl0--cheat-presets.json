@@ -1,0 +1,162 @@
+{
+  "id": "content.cheat-presets.cl0",
+  "type": "cheat-preset",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Game-Style System Interface",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "cheat-presets"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/cheat-presets/cl0.json",
+    "legacyIds": [
+      "cheat-presets:cl0"
+    ],
+    "legacyCategory": "cheat-presets",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "No geographic structure or spatial mechanics are inferred beyond source fields.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "cheatPreset": {
+      "name": "Game-Style System Interface",
+      "category": "Systems",
+      "limits": "Only shows what it has analysed; quests can be harsh or deceptive; points are finite",
+      "stages": [
+        "Tutorial",
+        "Shop Unlocked",
+        "Quest Chains",
+        "Admin Access",
+        "Sovereign"
+      ],
+      "details": {
+        "overview": "A structured interface that observes the protagonist and presents information, tasks or progression opportunities.",
+        "capabilities": "Status inspection; quests and objectives; notifications; configurable menus; optional inventory, skills or shop modules.",
+        "activation": "Usually appears through a private interface, thought command or deliberate focus. Define whether it can be hidden, interrupted or accessed while unconscious.",
+        "progression": "Unlock new modules, permissions and interface functions through milestones, achievements, administrator privileges or system-specific conditions.",
+        "resources": "May use points, currency, energy, reputation or task credits. Define whether rewards are generated, transferred or earned from the world.",
+        "risks": "Misinformation, exploitative quests, surveillance, system enforcement, corrupted data or attracting attention from other system users.",
+        "hooks": "Who built it? Is it neutral, sentient, limited, compromised or pursuing a hidden objective?"
+      },
+      "customFields": {
+        "id": "cl0",
+        "cat": "Systems",
+        "name": "Game-Style System Interface",
+        "limits": "Only shows what it has analysed; quests can be harsh or deceptive; points are finite",
+        "stages": [
+          "Tutorial",
+          "Shop Unlocked",
+          "Quest Chains",
+          "Admin Access",
+          "Sovereign"
+        ],
+        "details": {
+          "overview": "A structured interface that observes the protagonist and presents information, tasks or progression opportunities.",
+          "capabilities": "Status inspection; quests and objectives; notifications; configurable menus; optional inventory, skills or shop modules.",
+          "activation": "Usually appears through a private interface, thought command or deliberate focus. Define whether it can be hidden, interrupted or accessed while unconscious.",
+          "progression": "Unlock new modules, permissions and interface functions through milestones, achievements, administrator privileges or system-specific conditions.",
+          "resources": "May use points, currency, energy, reputation or task credits. Define whether rewards are generated, transferred or earned from the world.",
+          "risks": "Misinformation, exploitative quests, surveillance, system enforcement, corrupted data or attracting attention from other system users.",
+          "hooks": "Who built it? Is it neutral, sentient, limited, compromised or pursuing a hidden objective?"
+        }
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "cl0",
+      "kind": "cheat-template",
+      "payload": {
+        "id": "cl0",
+        "cat": "Systems",
+        "name": "Game-Style System Interface",
+        "limits": "Only shows what it has analysed; quests can be harsh or deceptive; points are finite",
+        "stages": [
+          "Tutorial",
+          "Shop Unlocked",
+          "Quest Chains",
+          "Admin Access",
+          "Sovereign"
+        ],
+        "details": {
+          "overview": "A structured interface that observes the protagonist and presents information, tasks or progression opportunities.",
+          "capabilities": "Status inspection; quests and objectives; notifications; configurable menus; optional inventory, skills or shop modules.",
+          "activation": "Usually appears through a private interface, thought command or deliberate focus. Define whether it can be hidden, interrupted or accessed while unconscious.",
+          "progression": "Unlock new modules, permissions and interface functions through milestones, achievements, administrator privileges or system-specific conditions.",
+          "resources": "May use points, currency, energy, reputation or task credits. Define whether rewards are generated, transferred or earned from the world.",
+          "risks": "Misinformation, exploitative quests, surveillance, system enforcement, corrupted data or attracting attention from other system users.",
+          "hooks": "Who built it? Is it neutral, sentient, limited, compromised or pursuing a hidden objective?"
+        }
+      },
+      "provenance": {
+        "legacyId": "0",
+        "legacyCategory": "legacy-cheat-template",
+        "sourceFile": "data/cheat-library.js",
+        "snapshotFile": "cheats/0.json",
+        "sourcePath": "",
+        "sourceHash": "56a7b3f0cd271e3864e5239a461cbc9c5c1a44b1852ca1d2760298a0a65c862a"
+      }
+    },
+    "sourceHash": "b5bd43cd44a924c9c06a95d30fbcebc9a9b50a0cd9ef2e6f38a01833d4999a43",
+    "sourcePayloadHash": "56a7b3f0cd271e3864e5239a461cbc9c5c1a44b1852ca1d2760298a0a65c862a",
+    "legacyAliases": [
+      "0"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "cheat-presets",
+      "sourceFile": "cl0.json",
+      "sourceFields": [
+        "cat",
+        "details",
+        "id",
+        "limits",
+        "name",
+        "stages"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "player-modifier",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-permission-and-scope",
+        "apply-bounded-modifier",
+        "record-modifier-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "2c12bb09b4f694df18c1185ab5f3b6f03059437a7d226cb81ccc96e2b8cce33e"
+  }
+}

@@ -1,0 +1,245 @@
+{
+  "id": "content.character-traits.blank_traits",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "blank_traits",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "character-traits"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/character-traits/blank_traits.json",
+    "legacyIds": [
+      "character-traits:blank_traits"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "trait",
+      "name": "blank_traits",
+      "customFields": {
+        "legacyPayload": {
+          "labelA": "Innate Aptitude",
+          "labelB": "Edge / Flaw",
+          "optionsA": [
+            {
+              "id": "keen_mind",
+              "name": "Keen Mind",
+              "mult": 1.15,
+              "weight": 10
+            },
+            {
+              "id": "iron_body",
+              "name": "Iron Body",
+              "mult": 1.15,
+              "weight": 10
+            },
+            {
+              "id": "silver_tongue",
+              "name": "Silver Tongue",
+              "mult": 1.1,
+              "weight": 10
+            },
+            {
+              "id": "shadow_foot",
+              "name": "Shadow Foot",
+              "mult": 1.12,
+              "weight": 9
+            },
+            {
+              "id": "relic_sense",
+              "name": "Relic Sense",
+              "mult": 1.15,
+              "weight": 8
+            }
+          ],
+          "optionsB": [
+            {
+              "id": "relentless",
+              "name": "Relentless Drive",
+              "mult": 1.1,
+              "weight": 10
+            },
+            {
+              "id": "cautious",
+              "name": "Cautious Planner",
+              "mult": 1.05,
+              "weight": 10
+            },
+            {
+              "id": "reckless_spark",
+              "name": "Reckless Spark",
+              "mult": 1.08,
+              "weight": 8
+            },
+            {
+              "id": "oathbound",
+              "name": "Oathbound Heart",
+              "mult": 1.1,
+              "weight": 9
+            }
+          ]
+        },
+        "sourceCollection": "character-traits"
+      },
+      "mechanicalProfile": {
+        "domain": "trait",
+        "operationalLifecycle": [
+          "validate-content-contract",
+          "resolve-context",
+          "expose-content-to-caller",
+          "record-use"
+        ],
+        "candidateEffectFamilies": [],
+        "completionStatus": "definition_ready_handler_required",
+        "assumptionsRequireReview": true
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "blank_traits",
+      "kind": "definition",
+      "payload": {
+        "labelA": "Innate Aptitude",
+        "labelB": "Edge / Flaw",
+        "optionsA": [
+          {
+            "id": "keen_mind",
+            "name": "Keen Mind",
+            "mult": 1.15,
+            "weight": 10
+          },
+          {
+            "id": "iron_body",
+            "name": "Iron Body",
+            "mult": 1.15,
+            "weight": 10
+          },
+          {
+            "id": "silver_tongue",
+            "name": "Silver Tongue",
+            "mult": 1.1,
+            "weight": 10
+          },
+          {
+            "id": "shadow_foot",
+            "name": "Shadow Foot",
+            "mult": 1.12,
+            "weight": 9
+          },
+          {
+            "id": "relic_sense",
+            "name": "Relic Sense",
+            "mult": 1.15,
+            "weight": 8
+          }
+        ],
+        "optionsB": [
+          {
+            "id": "relentless",
+            "name": "Relentless Drive",
+            "mult": 1.1,
+            "weight": 10
+          },
+          {
+            "id": "cautious",
+            "name": "Cautious Planner",
+            "mult": 1.05,
+            "weight": 10
+          },
+          {
+            "id": "reckless_spark",
+            "name": "Reckless Spark",
+            "mult": 1.08,
+            "weight": 8
+          },
+          {
+            "id": "oathbound",
+            "name": "Oathbound Heart",
+            "mult": 1.1,
+            "weight": 9
+          }
+        ]
+      },
+      "provenance": {
+        "legacyId": "blank",
+        "legacyCategory": "legacy-preset",
+        "sourceFile": "data/presets.js",
+        "snapshotFile": "legacy-presets/blank.json",
+        "sourcePath": "traits",
+        "sourceHash": "797f58a03521cca6955d91934a4704da14ceb0b441dde458b948b3511aa6fff8"
+      }
+    },
+    "sourceHash": "1f37aec0ef82ace292b40a316b846b02a048f6ddcf23e97540c73d54869fa316",
+    "sourcePayloadHash": "cad677462e190379688953578822e254592739311af89b1fdc73ad558d131b76",
+    "legacyAliases": [
+      "blank_traits"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "character-traits",
+      "sourceFile": "blank_traits.json",
+      "sourceFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ],
+      "unmappedPayloadFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ]
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "trait",
+      "subtype": "trait",
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-content-contract",
+        "resolve-context",
+        "expose-content-to-caller",
+        "record-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "0383355441db8d036a4d21864d7d839f9330d070e712b0f9a1bda2d0c8854d2b"
+  }
+}

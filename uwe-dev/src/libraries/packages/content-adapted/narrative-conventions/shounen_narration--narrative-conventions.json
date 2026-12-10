@@ -1,0 +1,108 @@
+{
+  "id": "content.narrative-conventions.shounen_narration",
+  "type": "narrative-convention",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Write with shounen energy: highlight training arcs, team camaraderie, determination-fueled comebacks, tournament hype, and rivals who become friends. Keep the tone earnest, hot-blooded, and forward-moving.",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "narrative-conventions"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/narrative-conventions/shounen_narration.json",
+    "legacyIds": [
+      "narrative-conventions:shounen_narration"
+    ],
+    "legacyCategory": "narrative-conventions",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Narrative convention is narration-only; no simulation or character mechanics are inferred.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "convention": {
+      "kind": "narration-directive",
+      "value": "Write with shounen energy: highlight training arcs, team camaraderie, determination-fueled comebacks, tournament hype, and rivals who become friends. Keep the tone earnest, hot-blooded, and forward-moving.",
+      "text": "Write with shounen energy: highlight training arcs, team camaraderie, determination-fueled comebacks, tournament hype, and rivals who become friends. Keep the tone earnest, hot-blooded, and forward-moving.",
+      "application": "narrative-only",
+      "customFields": {
+        "type": "narration-directive",
+        "text": "Write with shounen energy: highlight training arcs, team camaraderie, determination-fueled comebacks, tournament hype, and rivals who become friends. Keep the tone earnest, hot-blooded, and forward-moving."
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "shounen_narration",
+      "kind": "definition",
+      "payload": {
+        "type": "narration-directive",
+        "text": "Write with shounen energy: highlight training arcs, team camaraderie, determination-fueled comebacks, tournament hype, and rivals who become friends. Keep the tone earnest, hot-blooded, and forward-moving."
+      },
+      "provenance": {
+        "legacyId": "shounen",
+        "legacyCategory": "legacy-preset",
+        "sourceFile": "data/presets.js",
+        "snapshotFile": "legacy-presets/shounen.json",
+        "sourcePath": "narrationDirective",
+        "sourceHash": "d44e3b789f94d0eb635d92c73863f894213525bcbd52b54547f1acc99e7b906e"
+      }
+    },
+    "sourceHash": "8590217f3a4915470658abc50a842aee0575ca414cd3f558ffac239c89b6fc15",
+    "sourcePayloadHash": "db220f363cbe082f15d5533b1ccd266115d9bc923d31539049d91525225b3e7d",
+    "legacyAliases": [
+      "shounen"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "narrative-conventions",
+      "sourceFile": "shounen_narration.json",
+      "sourceFields": [
+        "text",
+        "type"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "fdb68784a049dd387c3bd85c1942acd8248c82edff9418a3e555f53cc48e306e"
+  }
+}

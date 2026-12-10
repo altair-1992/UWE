@@ -1,0 +1,132 @@
+{
+  "id": "paradox_self",
+  "kind": "variant-package-contribution",
+  "payload": {
+    "id": "paradox_self",
+    "name": "Paradox Self",
+    "tagline": "You met yourself — and one of you shouldn't exist.",
+    "worldName": "Chronos Fracture — Paradox Self",
+    "lore": {
+      "premise": "You encountered your own past or future self. Now two versions of you occupy the same timeline, and reality is trying to correct the error.",
+      "canon": {
+        "mode": "append",
+        "items": [
+          "Two versions of the same person cannot coexist without instability.",
+          "Paradox events erase nearby objects and memories.",
+          "One self must eventually yield — or both collapse."
+        ]
+      },
+      "rules": {
+        "mode": "append",
+        "items": [
+          "Direct contact between selves accelerates paradox decay.",
+          "Erasing your other self may erase you too."
+        ]
+      },
+      "tone": "Identity crisis, duplicate existence, reality correction.",
+      "tropes": {
+        "mode": "replace",
+        "items": [
+          "Future self meeting",
+          "Paradox decay",
+          "Self erasure",
+          "Timeline correction"
+        ]
+      }
+    },
+    "traits": {
+      "labelA": "Self Variant",
+      "labelB": "Paradox Stage",
+      "optionsA": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "past_self",
+            "name": "Past Self",
+            "mult": 1.1,
+            "weight": 10
+          },
+          {
+            "id": "future_self",
+            "name": "Future Self",
+            "mult": 1.25,
+            "weight": 6
+          }
+        ]
+      },
+      "optionsB": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "merged_memory",
+            "name": "Merged Memory",
+            "mult": 1.15,
+            "weight": 9
+          },
+          {
+            "id": "fading_self",
+            "name": "Fading Self",
+            "mult": 0.9,
+            "weight": 15
+          }
+        ]
+      }
+    },
+    "origins": {
+      "mode": "append",
+      "items": [
+        {
+          "name": "Time Traveler",
+          "stage": 0,
+          "resources": {}
+        },
+        {
+          "name": "Paradox Survivor",
+          "stage": 1,
+          "resources": {}
+        }
+      ]
+    },
+    "pool": {
+      "bodies": [
+        "Dual-Existence Frame",
+        "Paradox-Scarred Build"
+      ],
+      "aptitudes": [
+        "Self Coordination",
+        "Paradox Resistance"
+      ],
+      "techniques": [
+        "Self Echo Strike",
+        "Timeline Overlap"
+      ],
+      "professions": [
+        "Paradox Self",
+        "Temporal Duplicate"
+      ],
+      "regions": [
+        "Paradox Zone",
+        "Self Overlap"
+      ],
+      "places": [
+        "Meeting Point",
+        "Erasure Threshold"
+      ]
+    },
+    "skin": {
+      "badge": "🪞",
+      "titles": {
+        "start": "Paradox Self"
+      }
+    },
+    "mainId": "time_timelines"
+  },
+  "provenance": {
+    "legacyId": "paradox_self",
+    "legacyCategory": "legacy-variant",
+    "sourceFile": "data/preset-variants.js",
+    "snapshotFile": "variants/paradox_self.json",
+    "sourcePath": "",
+    "sourceHash": "fad804ba78581140f35fb3fbe1bc4d92c2031d1917bf35679a88cb02c860deeb"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "legacyId": "hazardous_atmosphere",
+  "category": "world-modifier",
+  "sourceFile": "engine/world-composition.js",
+  "owners": [],
+  "payload": {
+    "id": "hazardous_atmosphere",
+    "name": "Hazardous Atmosphere",
+    "description": "Air quality, pressure or atmospheric chemistry creates persistent survival constraints.",
+    "category": "geography",
+    "compatibleWorlds": [
+      "scifi",
+      "post_apocalyptic",
+      "custom"
+    ],
+    "addsMechanics": [
+      "atmosphere_hazards",
+      "life_support_needs"
+    ],
+    "ruleDirectives": [
+      "Atmospheric hazards have geographic distribution, exposure thresholds and appropriate protective requirements."
+    ],
+    "tags": [
+      "atmosphere",
+      "hazards"
+    ],
+    "type": "creation_option",
+    "conflictsWith": [],
+    "requires": [],
+    "overrides": [],
+    "creationFields": [],
+    "categoryGroup": "geography_environment",
+    "compatibilityMode": "warning",
+    "parameters": {
+      "intensity": "moderate",
+      "scope": "global"
+    }
+  }
+}

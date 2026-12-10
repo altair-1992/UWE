@@ -1,0 +1,183 @@
+{
+  "id": "content.story-premises.future_knowledge",
+  "type": "story-premise",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Future Knowledge",
+  "description": "Foreknowledge of likely events shapes choices without guaranteeing the future.",
+  "tags": [
+    "temporal",
+    "legacy-migrated",
+    "story-premises"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/story-premises/future_knowledge.json",
+    "legacyIds": [
+      "story-premises:future_knowledge"
+    ],
+    "legacyCategory": "story-premises",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Story premise remains distinct from a starting scenario; source composition directives are preserved.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "premise": {
+      "name": "Future Knowledge",
+      "description": "Foreknowledge of likely events shapes choices without guaranteeing the future.",
+      "category": "temporal",
+      "categoryGroup": "special_conditions",
+      "compatibleWorlds": "*",
+      "requires": [],
+      "addsMechanics": [
+        "premise_future_knowledge"
+      ],
+      "conflictsWith": [],
+      "overrides": [],
+      "ruleDirectives": [],
+      "creationFields": [],
+      "compatibilityMode": "warning",
+      "parameters": {
+        "intensity": "moderate",
+        "scope": "global"
+      },
+      "legacyPayload": {
+        "id": "future_knowledge",
+        "name": "Future Knowledge",
+        "description": "Foreknowledge of likely events shapes choices without guaranteeing the future.",
+        "type": "story_premise",
+        "category": "temporal",
+        "compatibleWorlds": "*",
+        "addsMechanics": [
+          "premise_future_knowledge"
+        ],
+        "tags": [
+          "temporal"
+        ],
+        "conflictsWith": [],
+        "requires": [],
+        "overrides": [],
+        "ruleDirectives": [],
+        "creationFields": [],
+        "categoryGroup": "special_conditions",
+        "compatibilityMode": "warning",
+        "parameters": {
+          "intensity": "moderate",
+          "scope": "global"
+        }
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "future_knowledge",
+      "kind": "story-premise",
+      "payload": {
+        "id": "future_knowledge",
+        "name": "Future Knowledge",
+        "description": "Foreknowledge of likely events shapes choices without guaranteeing the future.",
+        "type": "story_premise",
+        "category": "temporal",
+        "compatibleWorlds": "*",
+        "addsMechanics": [
+          "premise_future_knowledge"
+        ],
+        "tags": [
+          "temporal"
+        ],
+        "conflictsWith": [],
+        "requires": [],
+        "overrides": [],
+        "ruleDirectives": [],
+        "creationFields": [],
+        "categoryGroup": "special_conditions",
+        "compatibilityMode": "warning",
+        "parameters": {
+          "intensity": "moderate",
+          "scope": "global"
+        }
+      },
+      "provenance": {
+        "legacyId": "future_knowledge",
+        "legacyCategory": "story-premise",
+        "sourceFile": "engine/world-composition.js",
+        "snapshotFile": "story-premises/future_knowledge.json",
+        "sourcePath": "",
+        "sourceHash": "2eabbbc2a96e8aa154f14d5d9fd17cd69547e12c46ec5bf7d01d596d0757865c"
+      }
+    },
+    "sourceHash": "15536bcc0c439bab32ea8d10c1073f45e10d52210ef0e9cc196b89376363ce3a",
+    "sourcePayloadHash": "2eabbbc2a96e8aa154f14d5d9fd17cd69547e12c46ec5bf7d01d596d0757865c",
+    "legacyAliases": [
+      "future_knowledge"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "story-premises",
+      "sourceFile": "future_knowledge.json",
+      "sourceFields": [
+        "addsMechanics",
+        "category",
+        "categoryGroup",
+        "compatibilityMode",
+        "compatibleWorlds",
+        "conflictsWith",
+        "creationFields",
+        "description",
+        "id",
+        "name",
+        "overrides",
+        "parameters",
+        "requires",
+        "ruleDirectives",
+        "tags",
+        "type"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "context_inferred",
+      "confidence": "medium",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [
+            "elemental-ice"
+          ],
+          "candidateEffectFamilies": [
+            "elemental-ice"
+          ],
+          "evidence": "name-description-and-preserved-payload-keyword-match"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "d1a392149f20e2eeeb555bbbbf0b8883c1024ce8e9e9adc0ecd6bea4734065ad"
+  }
+}

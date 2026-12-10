@@ -1,0 +1,108 @@
+{
+  "id": "content.narrative-conventions.irregular_tone",
+  "type": "narrative-convention",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Forbidden ascent, defying the Tower, Guardian opposition.",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "narrative-conventions"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/narrative-conventions/irregular_tone.json",
+    "legacyIds": [
+      "narrative-conventions:irregular_tone"
+    ],
+    "legacyCategory": "narrative-conventions",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Narrative convention is narration-only; no simulation or character mechanics are inferred.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "convention": {
+      "kind": "tone",
+      "value": "Forbidden ascent, defying the Tower, Guardian opposition.",
+      "text": "Forbidden ascent, defying the Tower, Guardian opposition.",
+      "application": "narrative-only",
+      "customFields": {
+        "type": "tone",
+        "text": "Forbidden ascent, defying the Tower, Guardian opposition."
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "irregular_tone",
+      "kind": "definition",
+      "payload": {
+        "type": "tone",
+        "text": "Forbidden ascent, defying the Tower, Guardian opposition."
+      },
+      "provenance": {
+        "legacyId": "irregular",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/irregular.json",
+        "sourcePath": "lore.tone",
+        "sourceHash": "f051f15cfc172fdeb9c9267649ff16ba7e1507e04515c674aa567e90d8efccb7"
+      }
+    },
+    "sourceHash": "e62c715d9a5e109ee9d0cf51f6a54d7d3a82e4c54199e6416e5a86e5e96f5b08",
+    "sourcePayloadHash": "fe78bffe52808c337ee25f0bbbfb06d2ca7df28891b75822a54128e0a7d41b55",
+    "legacyAliases": [
+      "irregular"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "narrative-conventions",
+      "sourceFile": "irregular_tone.json",
+      "sourceFields": [
+        "text",
+        "type"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "2a5feede521d3b66c255c36f7a1ae84d94e639f2f6010fde76a53e4b07f3d59a"
+  }
+}

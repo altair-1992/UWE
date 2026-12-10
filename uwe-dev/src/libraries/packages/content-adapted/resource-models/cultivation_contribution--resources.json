@@ -1,0 +1,179 @@
+{
+  "id": "content.resources.cultivation_contribution",
+  "type": "resource-model",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Sect Contribution",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "resource"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/resources/cultivation_contribution.json",
+    "legacyIds": [
+      "resources:cultivation_contribution"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Resource kind is numeric only when the source start value is numeric; otherwise custom.",
+      "Legacy start is retained as storage.initialValue without inferring regeneration, caps or consumption semantics.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No character, foundation or progression dependency is inferred from the source record."
+    ]
+  },
+  "contributions": {
+    "resourceModel": {
+      "resourceKind": "numeric",
+      "name": "Sect Contribution",
+      "storage": {
+        "initialValue": 10,
+        "initialValueInterpretation": "legacy-start-value-preserved"
+      },
+      "customFields": {
+        "legacyPayload": {
+          "id": "contribution",
+          "name": "Sect Contribution",
+          "start": 10
+        }
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "cultivation_contribution",
+      "kind": "definition",
+      "payload": {
+        "id": "contribution",
+        "name": "Sect Contribution",
+        "start": 10
+      },
+      "provenance": {
+        "legacyId": "cultivation",
+        "legacyCategory": "legacy-preset",
+        "sourceFile": "data/presets.js",
+        "snapshotFile": "legacy-presets/cultivation.json",
+        "sourcePath": "resources[2]",
+        "sourceHash": "5c1341a5acc5f29cdeb623581da3bfb91bc6024bbb0e0be9f490c265f1d0c9da"
+      }
+    },
+    "sourceHash": "c4b28987ee1d35a07b12ec69231ac2b66382aa296f77dcada6c13222f62db343",
+    "sourcePayloadHash": "a0c38ffa7238b64061f23d42722090dfca6d7afc256be7c032876abb0d2eb13e",
+    "legacyAliases": [
+      "cultivation_contribution"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "resources",
+      "sourceFile": "cultivation_contribution.json",
+      "sourceFields": [
+        "id",
+        "name",
+        "start"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "resources",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-resource-definition",
+        "resolve-generation-and-consumption",
+        "enforce-capacity-and-recovery",
+        "record-resource-transaction"
+      ],
+      "executionReadiness": "mechanically_complete_assumption_bounded",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true,
+      "resolvedDesignDecisions": [
+        "runtime-transition-values",
+        "priority-or-conflict-policy"
+      ]
+    },
+    "mechanizationSourceHash": "a0c38ffa7238b64061f23d42722090dfca6d7afc256be7c032876abb0d2eb13e",
+    "mechanicalCompletion": {
+      "completionVersion": "1.0.0",
+      "completionPhase": "H5.6k.1",
+      "completionMethod": "bounded_designed_completion",
+      "sourceFactsChanged": false,
+      "originalPayloadRetained": true,
+      "resolvedDecisions": [
+        {
+          "decision": "runtime-transition-values",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        },
+        {
+          "decision": "priority-or-conflict-policy",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        }
+      ],
+      "assumptions": [
+        "Generated behavior is a proposed standardized baseline, not recovered authorial intent.",
+        "No absent source fact, numerical resource pool, prerequisite, location coordinate, population or ownership is represented as source-defined.",
+        "Campaign-specific overrides may specialize this definition without changing the preserved legacy payload."
+      ],
+      "reviewStatus": "mechanically_complete_balance_or_context_review_required",
+      "requiresReview": true,
+      "transitionDefinition": {
+        "id": "content.resources.cultivation_contribution",
+        "domain": "resources",
+        "stateModel": "campaign-scoped-authoritative-state",
+        "transactional": true,
+        "aiPolicy": "may_propose_and_narrate_but_engine_validates_and_commits",
+        "idempotency": "same_event_id_applied_once",
+        "resourceValue": {
+          "numeric": "finite_non_negative_decimal",
+          "minimum": 0,
+          "maximum": "source_defined_or_unbounded",
+          "defaultInitialValue": 0,
+          "defaultMaximum": null
+        },
+        "operations": [
+          "grant",
+          "consume",
+          "transfer",
+          "reserve",
+          "release",
+          "set_with_authorized_override"
+        ],
+        "guards": [
+          "sufficient_balance_for_consume_or_transfer",
+          "valid_recipient",
+          "finite_amount_greater_than_or_equal_to_zero"
+        ],
+        "atomicity": "all-or-nothing",
+        "generation": "only explicit effect, event, production rule or scenario may grant resources"
+      },
+      "runtimeContract": "campaign-transition-v1"
+    }
+  }
+}

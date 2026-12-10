@@ -1,0 +1,127 @@
+{
+  "legacyId": "trench_conscript",
+  "category": "legacy-variant",
+  "sourceFile": "data/preset-variants.js",
+  "owners": [
+    "grimdark"
+  ],
+  "payload": {
+    "id": "trench_conscript",
+    "name": "Trench Conscript",
+    "tagline": "The ash front eats recruits — you are still breathing.",
+    "worldName": "Gravefire Crusade — Trench Conscript",
+    "lore": {
+      "premise": "You were drafted into the endless trench war on the ash front. Blight, dread, and iron rations are your daily fare, and survival is the only victory.",
+      "canon": {
+        "mode": "append",
+        "items": [
+          "Trench life is blight, mud, and constant dread with no end in sight.",
+          "Conscripts are expendable; officers care little for individual lives.",
+          "Relics from the ash are dangerous but can turn the tide of a battle."
+        ]
+      },
+      "rules": {
+        "mode": "append",
+        "items": [
+          "Blight exposure accumulates and eventually corrupts the unwarded.",
+          "Going over the top without hardened nerves breaks morale."
+        ]
+      },
+      "tone": "Bleak trench war, grim survival, dread and iron.",
+      "tropes": {
+        "mode": "append",
+        "items": [
+          "Trench warfare stalemate",
+          "Blight corruption",
+          "Dread commissar"
+        ]
+      }
+    },
+    "traits": {
+      "labelA": "Trench Role",
+      "labelB": "Blight Tolerance",
+      "optionsA": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "flag_bearer",
+            "name": "Flag-Bearer",
+            "mult": 1.15,
+            "weight": 9
+          },
+          {
+            "id": "trench_raider",
+            "name": "Trench Raider",
+            "mult": 1.25,
+            "weight": 6
+          }
+        ]
+      },
+      "optionsB": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "blight_scarred",
+            "name": "Blight-Scarred",
+            "mult": 1.05,
+            "weight": 14
+          },
+          {
+            "id": "hardened_nerves",
+            "name": "Hardened Nerves",
+            "mult": 1.1,
+            "weight": 10
+          }
+        ]
+      }
+    },
+    "origins": {
+      "mode": "append",
+      "items": [
+        {
+          "name": "Fresh Conscript",
+          "stage": 0,
+          "resources": {}
+        },
+        {
+          "name": "Veteran of Two Fronts",
+          "stage": 1,
+          "resources": {}
+        }
+      ]
+    },
+    "pool": {
+      "bodies": [
+        "Ash-Scarred Conscript Build",
+        "Iron-Clad Dread Frame"
+      ],
+      "aptitudes": [
+        "Blight & Dread Resistance",
+        "Ruthless Command"
+      ],
+      "techniques": [
+        "Trench Grapple & Strike",
+        "Ash-Ward Prayer"
+      ],
+      "professions": [
+        "Trench Conscript",
+        "Mercenary Cutthroat"
+      ],
+      "regions": [
+        "Blighted Trench Front",
+        "Ashen Citadel Wastes"
+      ],
+      "places": [
+        "Mud & Ash Redoubt",
+        "Siege Campfire"
+      ]
+    },
+    "skin": {
+      "badge": "🩸",
+      "titles": {
+        "start": "Conscript"
+      }
+    },
+    "mainId": "grimdark"
+  }
+}

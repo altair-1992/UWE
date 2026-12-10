@@ -1,0 +1,107 @@
+{
+  "id": "content.canon.midnight_detective_canon_2",
+  "type": "canon-entry",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "midnight_detective_canon_2",
+  "description": "",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/canon/midnight_detective_canon_2.json",
+    "legacyIds": [
+      "canon:midnight_detective_canon_2"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5a-direct-text-semantic-adapter-v1",
+    "notes": [
+      "Original source record retained without field loss in extensions.migrationRecord.",
+      "Authority/domain/category defaults are explicitly marked as migration classifications, not asserted source facts."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Legacy compatibility was not inferred where no explicit structured references existed."
+    ]
+  },
+  "contributions": {
+    "entry": {
+      "key": "midnight_detective_canon_2",
+      "statement": "The mundane police dismiss supernatural evidence.",
+      "authority": "provisional",
+      "scope": "variant",
+      "source": {
+        "type": "legacy-migration",
+        "id": "midnight_detective"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "midnight_detective_canon_2",
+      "kind": "definition",
+      "payload": {
+        "text": "The mundane police dismiss supernatural evidence.",
+        "scope": "variant"
+      },
+      "provenance": {
+        "legacyId": "midnight_detective",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/midnight_detective.json",
+        "sourcePath": "lore.canon.items[1]",
+        "sourceHash": "baa83243186203f98d949bcd4de9f4f2a2ffe02762fb72b5c43f4cc6c172e006"
+      }
+    },
+    "sourceHash": "e4c9f552a1016c73b2bb260389cd494f0c0fb6d1bc3f30c0a52c37cb90bf8fbe",
+    "sourcePayloadHash": "92aafb3b06d61e3b927d956a4c9d5b2fd32926ece9fee471915ce42573e5b028",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "canon",
+      "contributionKey": "entry",
+      "classification": "direct-text-field"
+    },
+    "rawLegacyAliases": [
+      "midnight_detective_canon_2"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "knowledge",
+      "subtype": null,
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "scope"
+        ],
+        "keywordCandidates": {
+          "tags": [
+            "elemental-ice"
+          ],
+          "candidateEffectFamilies": [
+            "elemental-ice"
+          ],
+          "evidence": "name-description-and-preserved-payload-keyword-match"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-authority-and-scope",
+        "retrieve-context",
+        "apply-canon-or-lore-constraint",
+        "record-knowledge-reference"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "6ee1566ea4320b7fcb89ce2e6db46437dc47499225c1acbcd9e0e1e247172360"
+  }
+}

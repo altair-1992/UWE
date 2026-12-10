@@ -1,0 +1,105 @@
+{
+  "id": "content.lore.twin_blades_premise",
+  "type": "lore-entry",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Twin Blades",
+  "description": "",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/lore/twin_blades_premise.json",
+    "legacyIds": [
+      "lore:twin_blades_premise"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5a-direct-text-semantic-adapter-v1",
+    "notes": [
+      "Original source record retained without field loss in extensions.migrationRecord.",
+      "Authority/domain/category defaults are explicitly marked as migration classifications, not asserted source facts."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Legacy compatibility was not inferred where no explicit structured references existed."
+    ]
+  },
+  "contributions": {
+    "entry": {
+      "key": "twin_blades_premise",
+      "title": "Twin Blades",
+      "body": "You wield twin blades in a synchronized style that few can match. Your left and right hands move as one, and your bladework is a dance.",
+      "category": "variant",
+      "tags": [],
+      "visibility": "known",
+      "retrievalHints": [
+        "variant"
+      ]
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "twin_blades_premise",
+      "kind": "definition",
+      "payload": {
+        "title": "Twin Blades",
+        "text": "You wield twin blades in a synchronized style that few can match. Your left and right hands move as one, and your bladework is a dance.",
+        "scope": "variant"
+      },
+      "provenance": {
+        "legacyId": "twin_blades",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/twin_blades.json",
+        "sourcePath": "lore.premise",
+        "sourceHash": "2978bdc28bbd1d67b3ff992c623c71b86e9edf0a422cb58b67800e3852dcfe69"
+      }
+    },
+    "sourceHash": "e5cbc37b17122d903dedc05a2689c19dc06d3f70b3b7aec7dbc3e270f7f3aef1",
+    "sourcePayloadHash": "1304aaf5a4db25ccfbe0b06afa6cd434c7263a4251fbc6e2b5f92b858831cfea",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "lore",
+      "contributionKey": "entry",
+      "classification": "direct-text-field"
+    },
+    "rawLegacyAliases": [
+      "twin_blades_premise"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "knowledge",
+      "subtype": null,
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "scope"
+        ],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-authority-and-scope",
+        "retrieve-context",
+        "apply-canon-or-lore-constraint",
+        "record-knowledge-reference"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "c46b10f861fb467c0c9c4f4c11ff5768bc015742e1a3d3721f2925c432cdf66a"
+  }
+}

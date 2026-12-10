@@ -1,0 +1,128 @@
+{
+  "legacyId": "guild_war",
+  "category": "legacy-variant",
+  "sourceFile": "data/preset-variants.js",
+  "owners": [
+    "system_gates"
+  ],
+  "payload": {
+    "id": "guild_war",
+    "name": "Guild War",
+    "tagline": "Gulds fight for Gate mining rights — and you are caught in the middle.",
+    "worldName": "Gate Frontier — Guild War",
+    "lore": {
+      "premise": "Major guilds wage war over Gate territories and mining rights. Hunters are mercenaries, pawns, or soldiers in a conflict where Gates are the prize.",
+      "canon": {
+        "mode": "append",
+        "items": [
+          "Guilds control Gate access and charge raid fees.",
+          "Territory wars between guilds spill into city streets.",
+          "Neutral hunters are pressured to pick a side."
+        ]
+      },
+      "rules": {
+        "mode": "append",
+        "items": [
+          "Raiding a guild-controlled Gate without permission brings bounty hunters.",
+          "Guild war zones have no Association protection."
+        ]
+      },
+      "tone": "Guild politics, mercenary hunters, territory conflict.",
+      "tropes": {
+        "mode": "replace",
+        "items": [
+          "Guild warzone",
+          "Mercenary hunter",
+          "Gate territory claim",
+          "Bounty hunter"
+        ]
+      }
+    },
+    "traits": {
+      "labelA": "Guild Stance",
+      "labelB": "Mercenary Role",
+      "optionsA": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "guild_loyal",
+            "name": "Guild Loyalist",
+            "mult": 1.15,
+            "weight": 10
+          },
+          {
+            "id": "neutral",
+            "name": "Neutral Freelancer",
+            "mult": 1.1,
+            "weight": 12
+          }
+        ]
+      },
+      "optionsB": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "raid_merc",
+            "name": "Raid Mercenary",
+            "mult": 1.2,
+            "weight": 9
+          },
+          {
+            "id": "territory_fighter",
+            "name": "Territory Fighter",
+            "mult": 1.25,
+            "weight": 6
+          }
+        ]
+      }
+    },
+    "origins": {
+      "mode": "append",
+      "items": [
+        {
+          "name": "Unaffiliated Hunter",
+          "stage": 0,
+          "resources": {}
+        },
+        {
+          "name": "Guild Soldier",
+          "stage": 1,
+          "resources": {}
+        }
+      ]
+    },
+    "pool": {
+      "bodies": [
+        "Mercenary Frame",
+        "Guild Enforcer Build"
+      ],
+      "aptitudes": [
+        "Tactical Combat",
+        "Gate Breach"
+      ],
+      "techniques": [
+        "Guild Strike",
+        "Territory Hold"
+      ],
+      "professions": [
+        "Mercenary Hunter",
+        "Guild Enforcer"
+      ],
+      "regions": [
+        "Guild Territory",
+        "Contested Gate Zone"
+      ],
+      "places": [
+        "Guild Hall",
+        "War Room"
+      ]
+    },
+    "skin": {
+      "badge": "🛡️",
+      "titles": {
+        "start": "Mercenary"
+      }
+    },
+    "mainId": "system_gates"
+  }
+}

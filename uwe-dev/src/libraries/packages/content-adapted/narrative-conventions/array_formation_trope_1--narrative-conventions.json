@@ -1,0 +1,108 @@
+{
+  "id": "content.narrative-conventions.array_formation_trope_1",
+  "type": "narrative-convention",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Array formation",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "narrative-conventions"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/narrative-conventions/array_formation_trope_1.json",
+    "legacyIds": [
+      "narrative-conventions:array_formation_trope_1"
+    ],
+    "legacyCategory": "narrative-conventions",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Narrative convention is narration-only; no simulation or character mechanics are inferred.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "convention": {
+      "kind": "trope",
+      "value": "Array formation",
+      "label": "Array formation",
+      "application": "narrative-only",
+      "customFields": {
+        "type": "trope",
+        "value": "Array formation"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "array_formation_trope_1",
+      "kind": "definition",
+      "payload": {
+        "type": "trope",
+        "value": "Array formation"
+      },
+      "provenance": {
+        "legacyId": "array_formation",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/array_formation.json",
+        "sourcePath": "lore.tropes.items[0]",
+        "sourceHash": "aaa9c4391b755e8a3c63bd6df5b49b5207986a6cfbbd29e3a2dd627cd52346f9"
+      }
+    },
+    "sourceHash": "c613ae63f09e1c2a1bed8ecf7a4e6f12ac9d507b251d7d2bf10fdccf8c118701",
+    "sourcePayloadHash": "5f3158b7731e3ececd9006cdd397934f3ed9b72041da7258df9cc9e7a67182e4",
+    "legacyAliases": [
+      "array_formation"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "narrative-conventions",
+      "sourceFile": "array_formation_trope_1.json",
+      "sourceFields": [
+        "type",
+        "value"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "5f3158b7731e3ececd9006cdd397934f3ed9b72041da7258df9cc9e7a67182e4"
+  }
+}

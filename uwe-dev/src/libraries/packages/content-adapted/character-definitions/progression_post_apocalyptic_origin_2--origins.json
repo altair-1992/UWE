@@ -1,0 +1,226 @@
+{
+  "id": "content.origins.progression_post_apocalyptic_origin_2",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Convoy Mechanic",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "origins"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/origins/progression_post_apocalyptic_origin_2.json",
+    "legacyIds": [
+      "origins:progression_post_apocalyptic_origin_2"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "origin",
+      "name": "Convoy Mechanic",
+      "customFields": {
+        "legacyPayload": {
+          "name": "Convoy Mechanic",
+          "stage": 1,
+          "resources": {
+            "scrap": 150,
+            "rations": 10,
+            "fuel": 8
+          }
+        },
+        "sourceCollection": "origins",
+        "legacyStage": 1,
+        "startingResources": {
+          "scrap": 150,
+          "rations": 10,
+          "fuel": 8
+        }
+      },
+      "mechanicalProfile": {
+        "domain": "origin",
+        "operationalLifecycle": [
+          "validate-selection-constraints",
+          "apply-starting-background",
+          "apply-starting-resources",
+          "record-origin"
+        ],
+        "candidateEffectFamilies": [],
+        "completionStatus": "proposal_complete_semantics_pending",
+        "assumptionsRequireReview": true
+      },
+      "mechanicalCompletionRef": "extensions.mechanicalCompletion"
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "progression_post_apocalyptic_origin_2",
+      "kind": "definition",
+      "payload": {
+        "name": "Convoy Mechanic",
+        "stage": 1,
+        "resources": {
+          "scrap": 150,
+          "rations": 10,
+          "fuel": 8
+        }
+      },
+      "provenance": {
+        "legacyId": "post_apocalyptic",
+        "legacyCategory": "legacy-preset",
+        "sourceFile": "data/presets.js",
+        "snapshotFile": "legacy-presets/post_apocalyptic.json",
+        "sourcePath": "origins[1]",
+        "sourceHash": "9971a4f3a6689de3aace9fa1c0f31e64e7f6ec9d3b686ddc6cdefa60834d5022",
+        "alternateSources": [
+          {
+            "legacyId": "post_apocalyptic",
+            "legacyCategory": "legacy-progression-framework",
+            "sourceFile": "data/progression-frameworks.js",
+            "snapshotFile": "progression/post_apocalyptic.json",
+            "sourcePath": "origins[1]",
+            "sourceHash": "0a266f2f248d3c37b84f7f8a1fc9901d01caa6eed2381a80813c84e384966e74"
+          }
+        ]
+      }
+    },
+    "sourceHash": "dd8152e0d8d1c6a73e036eabf48b802b050d50e12a65035b8ad372ff27e05e60",
+    "sourcePayloadHash": "6bf00163ee7a4e956e485d445de017928593d6853582cec6b5157ce9bfaf47c8",
+    "legacyAliases": [
+      "progression_post_apocalyptic_origin_2"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "origins",
+      "sourceFile": "progression_post_apocalyptic_origin_2.json",
+      "sourceFields": [
+        "name",
+        "resources",
+        "stage"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "origin",
+      "subtype": "origin",
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "resources"
+        ],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-selection-constraints",
+        "apply-starting-background",
+        "apply-starting-resources",
+        "record-origin"
+      ],
+      "executionReadiness": "mechanically_complete_assumption_bounded",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true,
+      "resolvedDesignDecisions": [
+        "selection-constraints",
+        "state-effects",
+        "progression-or-lifecycle-rules"
+      ]
+    },
+    "mechanizationSourceHash": "f95acd995a8dbbfbc1f5640841a830c7dfe1f3ab647df6be2033439ccd444084",
+    "mechanicalCompletion": {
+      "completionVersion": "1.0.0",
+      "completionPhase": "H5.6k.1",
+      "completionMethod": "bounded_designed_completion",
+      "sourceFactsChanged": false,
+      "originalPayloadRetained": true,
+      "resolvedDecisions": [
+        {
+          "decision": "selection-constraints",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        },
+        {
+          "decision": "state-effects",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        },
+        {
+          "decision": "progression-or-lifecycle-rules",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        }
+      ],
+      "assumptions": [
+        "Generated behavior is a proposed standardized baseline, not recovered authorial intent.",
+        "No absent source fact, numerical resource pool, prerequisite, location coordinate, population or ownership is represented as source-defined.",
+        "Campaign-specific overrides may specialize this definition without changing the preserved legacy payload."
+      ],
+      "reviewStatus": "mechanically_complete_balance_or_context_review_required",
+      "requiresReview": true,
+      "originDefinition": {
+        "id": "content.origins.progression_post_apocalyptic_origin_2",
+        "selection": {
+          "slot": "primary_origin",
+          "maxPerCharacter": 1,
+          "requirements": [
+            "character_creation_in_progress",
+            "origin_compatible_with_campaign"
+          ],
+          "speciesAndLineage": "compatible_unless_explicit_constraint_exists",
+          "allowOverrideByCampaign": true
+        },
+        "stateEffects": {
+          "identityTags": [
+            "origin:convoy_mechanic"
+          ],
+          "startingResources": {
+            "scrap": 150,
+            "rations": 10,
+            "fuel": 8
+          },
+          "startingAttributes": {},
+          "startingItems": [],
+          "relationships": [],
+          "applyOnlyAtCampaignInitialization": true,
+          "noUnspecifiedStatsOrItemsGranted": true
+        },
+        "lifecycle": {
+          "persistence": "permanent_background_record",
+          "progression": "no_automatic_power_or_career_advancement",
+          "mayChangeThrough": "explicit_campaign_event_or_player_approved_rewrite",
+          "narrativeHooks": "available_to_narrative_context_not_authoritative_state_changes"
+        }
+      },
+      "runtimeContract": "character-origin-v1"
+    }
+  }
+}

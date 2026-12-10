@@ -1,0 +1,50 @@
+{
+  "id": "patron_favored_traits",
+  "kind": "definition",
+  "payload": {
+    "labelA": "Patron Type",
+    "labelB": "Owed Debt",
+    "optionsA": {
+      "mode": "append",
+      "items": [
+        {
+          "id": "retired_ranker",
+          "name": "Retired Ranker",
+          "mult": 1.2,
+          "weight": 8
+        },
+        {
+          "id": "hidden_ascendant",
+          "name": "Hidden Ascendant",
+          "mult": 1.3,
+          "weight": 5
+        }
+      ]
+    },
+    "optionsB": {
+      "mode": "append",
+      "items": [
+        {
+          "id": "technique_debt",
+          "name": "Technique Debt",
+          "mult": 1.15,
+          "weight": 9
+        },
+        {
+          "id": "favor_debt",
+          "name": "Favor Debt",
+          "mult": 1.2,
+          "weight": 7
+        }
+      ]
+    }
+  },
+  "provenance": {
+    "legacyId": "patron_favored",
+    "legacyCategory": "legacy-variant",
+    "sourceFile": "data/preset-variants.js",
+    "snapshotFile": "variants/patron_favored.json",
+    "sourcePath": "traits",
+    "sourceHash": "bdfb4eff76c81afc8c33b11423c1e98686583fee0afd0189562ccf181a16e5ff"
+  }
+}

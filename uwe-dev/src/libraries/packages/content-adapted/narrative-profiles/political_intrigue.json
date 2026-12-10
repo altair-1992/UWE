@@ -1,0 +1,132 @@
+{
+  "id": "content.narrative-profiles.political_intrigue",
+  "type": "narrative-profile",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Political Intrigue",
+  "description": "Highlights competing interests, leverage, secrets, institutions and shifting alliances.",
+  "tags": [
+    "politics",
+    "secrets"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/narrative-profiles/political_intrigue.json",
+    "legacyIds": [
+      "narrative-profile:political_intrigue"
+    ],
+    "legacyCategory": "narrative-profile",
+    "transformation": "h5.5d-narrative-profile-adapter-v1",
+    "notes": [
+      "Narrative profile is presentation-only; it does not modify world mechanics or simulation outcomes.",
+      "Required voice value \"unspecified\" is an adapter placeholder because no legacy voice field exists.",
+      "Legacy controls are preserved without reinterpreting their scale or semantics beyond their original keys."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation compatibility restriction is inferred from this source."
+    ]
+  },
+  "contributions": {
+    "profile": {
+      "name": "Political Intrigue",
+      "voice": "unspecified",
+      "tone": [],
+      "constraints": [],
+      "styleRefs": [],
+      "controls": {
+        "factionFocus": 95,
+        "subtext": 85,
+        "relationshipFocus": 70
+      },
+      "legacyMetadata": {},
+      "adapterMetadata": {
+        "voiceStatus": "not-specified-in-legacy",
+        "voiceValueIsPlaceholder": true,
+        "toneStatus": "not-inferred-from-tags",
+        "controlsStatus": "preserved-exactly",
+        "presentationOnly": true
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "political_intrigue",
+      "kind": "narrative-profile",
+      "payload": {
+        "id": "political_intrigue",
+        "name": "Political Intrigue",
+        "description": "Highlights competing interests, leverage, secrets, institutions and shifting alliances.",
+        "tags": [
+          "politics",
+          "secrets"
+        ],
+        "controls": {
+          "factionFocus": 95,
+          "subtext": 85,
+          "relationshipFocus": 70
+        }
+      },
+      "provenance": {
+        "legacyId": "political_intrigue",
+        "legacyCategory": "narrative-profile",
+        "sourceFile": "engine/creation-extension-system.js",
+        "snapshotFile": "narrative/political_intrigue.json",
+        "sourcePath": "",
+        "sourceHash": "b9d3211e5c6fc5fc16e35b27bcaf3f435491bf77772df89be198bbbed75c6834"
+      }
+    },
+    "sourceHash": "a698c069985f568797279cdc521585a47daf015f05fe2b324132b12f64a11be0",
+    "sourcePayloadHash": "b9d3211e5c6fc5fc16e35b27bcaf3f435491bf77772df89be198bbbed75c6834",
+    "legacyAliases": [
+      "political_intrigue"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "narrative-profiles",
+      "snapshotFile": "libraries/legacy-snapshots/narrative/political_intrigue.json",
+      "snapshotPayloadHash": "b9d3211e5c6fc5fc16e35b27bcaf3f435491bf77772df89be198bbbed75c6834",
+      "controlKeys": [
+        "factionFocus",
+        "relationshipFocus",
+        "subtext"
+      ],
+      "controlMetricCount": 3,
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "5750d928caab1eb650d2407f6c6f7fe5900b1ef7893d4453e53fada518c1f6b9"
+  }
+}

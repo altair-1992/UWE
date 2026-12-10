@@ -1,0 +1,132 @@
+{
+  "id": "content.narrative-profiles.literary",
+  "type": "narrative-profile",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Literary",
+  "description": "Uses layered prose, thematic imagery and nuanced interiority.",
+  "tags": [
+    "prose",
+    "interiority"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/narrative-profiles/literary.json",
+    "legacyIds": [
+      "narrative-profile:literary"
+    ],
+    "legacyCategory": "narrative-profile",
+    "transformation": "h5.5d-narrative-profile-adapter-v1",
+    "notes": [
+      "Narrative profile is presentation-only; it does not modify world mechanics or simulation outcomes.",
+      "Required voice value \"unspecified\" is an adapter placeholder because no legacy voice field exists.",
+      "Legacy controls are preserved without reinterpreting their scale or semantics beyond their original keys."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation compatibility restriction is inferred from this source."
+    ]
+  },
+  "contributions": {
+    "profile": {
+      "name": "Literary",
+      "voice": "unspecified",
+      "tone": [],
+      "constraints": [],
+      "styleRefs": [],
+      "controls": {
+        "proseDensity": 85,
+        "internalMonologue": 80,
+        "sceneDetail": 80
+      },
+      "legacyMetadata": {},
+      "adapterMetadata": {
+        "voiceStatus": "not-specified-in-legacy",
+        "voiceValueIsPlaceholder": true,
+        "toneStatus": "not-inferred-from-tags",
+        "controlsStatus": "preserved-exactly",
+        "presentationOnly": true
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "literary",
+      "kind": "narrative-profile",
+      "payload": {
+        "id": "literary",
+        "name": "Literary",
+        "description": "Uses layered prose, thematic imagery and nuanced interiority.",
+        "tags": [
+          "prose",
+          "interiority"
+        ],
+        "controls": {
+          "proseDensity": 85,
+          "internalMonologue": 80,
+          "sceneDetail": 80
+        }
+      },
+      "provenance": {
+        "legacyId": "literary",
+        "legacyCategory": "narrative-profile",
+        "sourceFile": "engine/creation-extension-system.js",
+        "snapshotFile": "narrative/literary.json",
+        "sourcePath": "",
+        "sourceHash": "a47c3da460e6ac8148d22fc7d974b026cfbff23ff9c27e2775149a52d187f8e8"
+      }
+    },
+    "sourceHash": "643afd7c2f0c5de4220de943ad765ba8f4319ab1d9adcccc466ef8276c9e5af8",
+    "sourcePayloadHash": "a47c3da460e6ac8148d22fc7d974b026cfbff23ff9c27e2775149a52d187f8e8",
+    "legacyAliases": [
+      "literary"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "narrative-profiles",
+      "snapshotFile": "libraries/legacy-snapshots/narrative/literary.json",
+      "snapshotPayloadHash": "a47c3da460e6ac8148d22fc7d974b026cfbff23ff9c27e2775149a52d187f8e8",
+      "controlKeys": [
+        "internalMonologue",
+        "proseDensity",
+        "sceneDetail"
+      ],
+      "controlMetricCount": 3,
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "16a4e69bf9ad7663cd6a66f074ef8b549f402df87df3c995bbb1c79efe279d4a"
+  }
+}

@@ -1,0 +1,225 @@
+{
+  "id": "content.professions.drift_colonist_professions_1",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Drift Colonist",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "professions"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/professions/drift_colonist_professions_1.json",
+    "legacyIds": [
+      "professions:drift_colonist_professions_1"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "profession",
+      "name": "Drift Colonist",
+      "customFields": {
+        "legacyPayload": {
+          "name": "Drift Colonist",
+          "sourceField": "professions"
+        },
+        "sourceCollection": "professions",
+        "sourceField": "professions"
+      },
+      "mechanicalProfile": {
+        "domain": "profession",
+        "operationalLifecycle": [
+          "validate-career-entry",
+          "grant-starting-proficiencies",
+          "expose-career-capabilities",
+          "advance-career-state"
+        ],
+        "candidateEffectFamilies": [],
+        "completionStatus": "proposal_complete_semantics_pending",
+        "assumptionsRequireReview": true
+      },
+      "mechanicalCompletionRef": "extensions.mechanicalCompletion"
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "drift_colonist_professions_1",
+      "kind": "definition",
+      "payload": {
+        "name": "Drift Colonist",
+        "sourceField": "professions"
+      },
+      "provenance": {
+        "legacyId": "drift_colonist",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/drift_colonist.json",
+        "sourcePath": "pool.professions[0]",
+        "sourceHash": "52f7acbda4478aec10c93bb47475b9918b713cab6cafba9ddddba969b3c35bbf"
+      }
+    },
+    "sourceHash": "c1d4fd4b013cf39142c784537f341fc8ca152279b4ed52ca9e9c29abaa13dc82",
+    "sourcePayloadHash": "ade2b8ded3ca3009a12a0ee1fff0a2860351a244057b516bdaf026f192e75b35",
+    "legacyAliases": [
+      "drift_colonist_professions_1"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "professions",
+      "sourceFile": "drift_colonist_professions_1.json",
+      "sourceFields": [
+        "name",
+        "sourceField"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "profession",
+      "subtype": "profession",
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-career-entry",
+        "grant-starting-proficiencies",
+        "expose-career-capabilities",
+        "advance-career-state"
+      ],
+      "executionReadiness": "mechanically_complete_assumption_bounded",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true,
+      "resolvedDesignDecisions": [
+        "career-progression",
+        "granted-capabilities",
+        "starting-proficiencies"
+      ]
+    },
+    "mechanizationSourceHash": "ade2b8ded3ca3009a12a0ee1fff0a2860351a244057b516bdaf026f192e75b35",
+    "mechanicalCompletion": {
+      "completionVersion": "1.0.0",
+      "completionPhase": "H5.6k.1",
+      "completionMethod": "bounded_designed_completion",
+      "sourceFactsChanged": false,
+      "originalPayloadRetained": true,
+      "resolvedDecisions": [
+        {
+          "decision": "career-progression",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        },
+        {
+          "decision": "granted-capabilities",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        },
+        {
+          "decision": "starting-proficiencies",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        }
+      ],
+      "assumptions": [
+        "Generated behavior is a proposed standardized baseline, not recovered authorial intent.",
+        "No absent source fact, numerical resource pool, prerequisite, location coordinate, population or ownership is represented as source-defined.",
+        "Campaign-specific overrides may specialize this definition without changing the preserved legacy payload."
+      ],
+      "reviewStatus": "mechanically_complete_balance_or_context_review_required",
+      "requiresReview": true,
+      "professionDefinition": {
+        "id": "content.professions.drift_colonist_professions_1",
+        "entry": {
+          "selection": "one-primary-profession-per-career-track",
+          "requirements": {
+            "characterCreated": true,
+            "compatibleWithCampaign": true
+          }
+        },
+        "startingProficiencies": [
+          {
+            "skillId": "content.skills.research",
+            "rank": 1,
+            "source": "profession-starting-proficiency"
+          },
+          {
+            "skillId": "content.skills.survival",
+            "rank": 1,
+            "source": "profession-starting-proficiency"
+          }
+        ],
+        "grantedCapabilities": [
+          {
+            "capabilityId": "career.drift_colonist.research",
+            "actionDomain": "research",
+            "permission": "attempt_with_normal_checks"
+          },
+          {
+            "capabilityId": "career.drift_colonist.survival",
+            "actionDomain": "survival",
+            "permission": "attempt_with_normal_checks"
+          }
+        ],
+        "careerProgression": {
+          "trackId": "career.drift_colonist",
+          "stages": [
+            {
+              "id": "apprentice",
+              "order": 0,
+              "unlock": "profession_selected"
+            },
+            {
+              "id": "practitioner",
+              "order": 1,
+              "unlock": "documented_milestone_and_authorized_review"
+            },
+            {
+              "id": "expert",
+              "order": 2,
+              "unlock": "advanced_milestone_and_authorized_review"
+            }
+          ],
+          "advancementPolicy": "milestone_gated",
+          "automaticPromotion": false,
+          "stageReset": "never_without_explicit_campaign_event"
+        },
+        "capabilityPolicy": {
+          "doesNotGrantFreeItemsOrUnlistedAbilities": true,
+          "skillsRemainSharedIndependentRecords": true
+        }
+      },
+      "runtimeContract": "career-track-v1"
+    }
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "id": "content.narrative-conventions.dungeon_diver_trope_1",
+  "type": "narrative-convention",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Living Dungeon",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "narrative-conventions"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/narrative-conventions/dungeon_diver_trope_1.json",
+    "legacyIds": [
+      "narrative-conventions:dungeon_diver_trope_1"
+    ],
+    "legacyCategory": "narrative-conventions",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Narrative convention is narration-only; no simulation or character mechanics are inferred.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "convention": {
+      "kind": "trope",
+      "value": "Living Dungeon",
+      "label": "Living Dungeon",
+      "application": "narrative-only",
+      "customFields": {
+        "type": "trope",
+        "value": "Living Dungeon"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "dungeon_diver_trope_1",
+      "kind": "definition",
+      "payload": {
+        "type": "trope",
+        "value": "Living Dungeon"
+      },
+      "provenance": {
+        "legacyId": "dungeon_diver",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/dungeon_diver.json",
+        "sourcePath": "lore.tropes.items[0]",
+        "sourceHash": "2eba6ac4477548d3637e1857b05c65127f798c90e01bc1f3fc332b4b2c7e34ef"
+      }
+    },
+    "sourceHash": "bedc6dd7e3f38382cdb33541e13e166f418d7154e129f87a5e4aec20c8dd66ac",
+    "sourcePayloadHash": "5f25bde56cbe5d30231c3175bf5b380ac41f7daa3f0ae73694a38763ddc9c801",
+    "legacyAliases": [
+      "dungeon_diver"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "narrative-conventions",
+      "sourceFile": "dungeon_diver_trope_1.json",
+      "sourceFields": [
+        "type",
+        "value"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "5f25bde56cbe5d30231c3175bf5b380ac41f7daa3f0ae73694a38763ddc9c801"
+  }
+}

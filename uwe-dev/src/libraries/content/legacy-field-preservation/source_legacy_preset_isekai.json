@@ -1,0 +1,199 @@
+{
+  "id": "source_legacy_preset_isekai",
+  "kind": "source-record-preservation",
+  "payload": {
+    "id": "isekai",
+    "name": "Another Life in Aethelgard",
+    "genre": "Isekai / Reincarnation & Noble Fantasy",
+    "description": "Reborn into another world of mana circles, royal academies, frontier domains, and noble house politics.",
+    "defaultRules": "Noble factions, succession crises, and resource stewardship shape long-term power as much as sword and spell.",
+    "narrationDirective": "Narrate with lively otherworld fantasy and court intrigue: weave together mana circles and aura arts, noble etiquette, faction politics, and clever adaptation.",
+    "lore": {
+      "premise": "Aethelgard is a continent of kingdoms, adventurer guilds, magic academies and old dungeons. Souls from other worlds are occasionally reborn or summoned here, often carrying gifts the locals cannot explain. A threatening Calamity gathers beyond the borders.",
+      "canon": [
+        "Magic uses mana and is grouped into schools; skills and levels are visible through Appraisal or a status window.",
+        "The Adventurers' Guild ranks members by tier (Bronze, Silver, Gold, Platinum, Mythril, Orichalcum) and posts quests.",
+        "Magic Academies, noble houses and the Church hold political weight; commoners can rise but face resistance.",
+        "Monsters, dungeons and demon-aligned factions threaten the borders; heroes are summoned during crises.",
+        "Races include humans, elves, dwarves, beastfolk and rarer peoples, each with distinct culture.",
+        "Reincarnators and summoned heroes are known but not common; most people treat them as rare talents."
+      ],
+      "rules": [
+        "Every gift has limits, a cost or a trigger; the story is not a power trip without consequence.",
+        "Levels and skills grow through effort, fights and learning; leaps need time, teachers or events.",
+        "Society reacts to rank, noble birth and reputation; ignoring them has costs.",
+        "Information advantage from a past life helps but does not guarantee success.",
+        "Dangerous dungeons and Calamity events scale above the protagonist until prepared."
+      ],
+      "tone": "Warm adventure with growth, humor and building stakes",
+      "tropes": [
+        "Guild registration",
+        "Academy arc",
+        "Hidden talent",
+        "Found-family party",
+        "Calamity looming"
+      ]
+    },
+    "calendar": {
+      "minutesPerDay": 1440,
+      "daysPerYear": 365,
+      "startYear": 842
+    },
+    "progression": {
+      "name": "Circle / Aura Tier",
+      "baseNeed": 100,
+      "stages": [
+        {
+          "name": "Apprentice / 1st Circle"
+        },
+        {
+          "name": "2nd–3rd Circle / Aura User"
+        },
+        {
+          "name": "4th–5th Circle / Sword Expert"
+        },
+        {
+          "name": "6th–7th Circle / Sword Master"
+        },
+        {
+          "name": "8th Circle Archmage"
+        },
+        {
+          "name": "9th Circle / Demigod"
+        }
+      ]
+    },
+    "traits": {
+      "labelA": "Otherworld Gift",
+      "labelB": "Elemental Affinity",
+      "optionsA": [
+        {
+          "id": "PastMemories",
+          "name": "Past-Life Memories",
+          "mult": 1.05,
+          "weight": 35
+        },
+        {
+          "id": "Appraisal",
+          "name": "All-Seeing Appraisal",
+          "mult": 1.35,
+          "weight": 25
+        },
+        {
+          "id": "NovelKnowledge",
+          "name": "Original Foreknowledge",
+          "mult": 1.3,
+          "weight": 20
+        },
+        {
+          "id": "SummonPact",
+          "name": "Spirit Summoner Pact",
+          "mult": 1.28,
+          "weight": 16
+        }
+      ],
+      "optionsB": [
+        {
+          "id": "Single",
+          "name": "Single Element",
+          "mult": 1,
+          "weight": 50
+        },
+        {
+          "id": "Dual",
+          "name": "Dual Element",
+          "mult": 1.25,
+          "weight": 30
+        },
+        {
+          "id": "AllElement",
+          "name": "Omni-Elemental",
+          "mult": 1.5,
+          "weight": 12
+        }
+      ]
+    },
+    "attributes": [
+      {
+        "id": "swordsmanship",
+        "name": "Aura & Swordplay",
+        "base": 10
+      },
+      {
+        "id": "magic",
+        "name": "Mana Circle Mastery",
+        "base": 10
+      },
+      {
+        "id": "intrigue",
+        "name": "Noble Etiquette & Intrigue",
+        "base": 10
+      },
+      {
+        "id": "craft",
+        "name": "Crafting & Foreknowledge",
+        "base": 12
+      }
+    ],
+    "resources": [
+      {
+        "id": "gold",
+        "name": "Imperial Gold Crowns",
+        "start": 100
+      },
+      {
+        "id": "renown",
+        "name": "House Prestige",
+        "start": 10
+      }
+    ],
+    "factionRanks": [
+      "Retainer",
+      "Academy Scholar",
+      "Knight / Baron",
+      "Duke / Archmage",
+      "Grand Chancellor"
+    ],
+    "origins": [
+      {
+        "name": "Disgraced Frontier Baron Heir",
+        "stage": 0,
+        "resources": {
+          "gold": 80,
+          "renown": 5
+        }
+      },
+      {
+        "name": "Doomed Academy Scion",
+        "stage": 1,
+        "resources": {
+          "gold": 400,
+          "renown": 25
+        }
+      },
+      {
+        "name": "Reborn Commoner Prodigy",
+        "stage": 0,
+        "resources": {
+          "gold": 40
+        }
+      },
+      {
+        "name": "Villain / Villainess Heir",
+        "stage": 1,
+        "resources": {
+          "gold": 320,
+          "renown": 20
+        }
+      }
+    ]
+  },
+  "provenance": {
+    "legacyId": "isekai",
+    "legacyCategory": "legacy-preset",
+    "sourceFile": "data/presets.js",
+    "snapshotFile": "legacy-presets/isekai.json",
+    "sourcePath": "",
+    "sourceHash": "d07779b29f351523ffcf7093e96e86934f672602dfc72f78dfe7782dc88d9e62"
+  }
+}

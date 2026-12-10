@@ -1,0 +1,105 @@
+{
+  "id": "content.lore.sponsor_backed_premise",
+  "type": "lore-entry",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Sponsor-Backed Climber",
+  "description": "",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/lore/sponsor_backed_premise.json",
+    "legacyIds": [
+      "lore:sponsor_backed_premise"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5a-direct-text-semantic-adapter-v1",
+    "notes": [
+      "Original source record retained without field loss in extensions.migrationRecord.",
+      "Authority/domain/category defaults are explicitly marked as migration classifications, not asserted source facts."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Legacy compatibility was not inferred where no explicit structured references existed."
+    ]
+  },
+  "contributions": {
+    "entry": {
+      "key": "sponsor_backed_premise",
+      "title": "Sponsor-Backed Climber",
+      "body": "A powerful constellation sponsors your climb, granting items and insight. In return, you owe them favors, influence, and a share of every reward.",
+      "category": "variant",
+      "tags": [],
+      "visibility": "known",
+      "retrievalHints": [
+        "variant"
+      ]
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "sponsor_backed_premise",
+      "kind": "definition",
+      "payload": {
+        "title": "Sponsor-Backed Climber",
+        "text": "A powerful constellation sponsors your climb, granting items and insight. In return, you owe them favors, influence, and a share of every reward.",
+        "scope": "variant"
+      },
+      "provenance": {
+        "legacyId": "sponsor_backed",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/sponsor_backed.json",
+        "sourcePath": "lore.premise",
+        "sourceHash": "233bcebbe354a6edb1f6ea8af8654bb90912b0ca6c1b02c7f6ffbbbf48c55305"
+      }
+    },
+    "sourceHash": "ac386136819456edea62d4f2edf04a635811f32186e7c16036f2efbedb623201",
+    "sourcePayloadHash": "5c3a8184e79d9a19a9be5330f65b6e9b39dab65b2f03420ad63bb3897536c5b1",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "lore",
+      "contributionKey": "entry",
+      "classification": "direct-text-field"
+    },
+    "rawLegacyAliases": [
+      "sponsor_backed_premise"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "knowledge",
+      "subtype": null,
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "scope"
+        ],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-authority-and-scope",
+        "retrieve-context",
+        "apply-canon-or-lore-constraint",
+        "record-knowledge-reference"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "40b17fcb58c58f8175cd76c4db742a1531cbc786ea004d7d678559332268c7ec"
+  }
+}

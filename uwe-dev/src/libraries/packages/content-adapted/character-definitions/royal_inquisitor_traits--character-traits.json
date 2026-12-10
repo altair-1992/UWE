@@ -1,0 +1,197 @@
+{
+  "id": "content.character-traits.royal_inquisitor_traits",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "royal_inquisitor_traits",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "character-traits"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/character-traits/royal_inquisitor_traits.json",
+    "legacyIds": [
+      "character-traits:royal_inquisitor_traits"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "trait",
+      "name": "royal_inquisitor_traits",
+      "customFields": {
+        "legacyPayload": {
+          "labelA": "Inquisitorial Method",
+          "labelB": "Authority Level",
+          "optionsA": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "fire_brand",
+                "name": "Purifying Flame",
+                "mult": 1.3,
+                "weight": 6
+              },
+              {
+                "id": "silent_judge",
+                "name": "Silent Inquisition",
+                "mult": 1.2,
+                "weight": 8
+              }
+            ]
+          },
+          "optionsB": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "high_inquisitor",
+                "name": "High Inquisitor Warrant",
+                "mult": 1.15,
+                "weight": 9
+              },
+              {
+                "id": "field_executor",
+                "name": "Field Execution Authority",
+                "mult": 1.1,
+                "weight": 11
+              }
+            ]
+          }
+        },
+        "sourceCollection": "character-traits"
+      },
+      "mechanicalProfile": {
+        "domain": "trait",
+        "operationalLifecycle": [
+          "validate-content-contract",
+          "resolve-context",
+          "expose-content-to-caller",
+          "record-use"
+        ],
+        "candidateEffectFamilies": [],
+        "completionStatus": "definition_ready_handler_required",
+        "assumptionsRequireReview": true
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "royal_inquisitor_traits",
+      "kind": "definition",
+      "payload": {
+        "labelA": "Inquisitorial Method",
+        "labelB": "Authority Level",
+        "optionsA": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "fire_brand",
+              "name": "Purifying Flame",
+              "mult": 1.3,
+              "weight": 6
+            },
+            {
+              "id": "silent_judge",
+              "name": "Silent Inquisition",
+              "mult": 1.2,
+              "weight": 8
+            }
+          ]
+        },
+        "optionsB": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "high_inquisitor",
+              "name": "High Inquisitor Warrant",
+              "mult": 1.15,
+              "weight": 9
+            },
+            {
+              "id": "field_executor",
+              "name": "Field Execution Authority",
+              "mult": 1.1,
+              "weight": 11
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "legacyId": "royal_inquisitor",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/royal_inquisitor.json",
+        "sourcePath": "traits",
+        "sourceHash": "0973ecb7cd39a52cea8ee290312ab69a52b4d3e0fff0cf7d4c95fae28b749114"
+      }
+    },
+    "sourceHash": "5a3923bff92886b742e2f11208f00d900cbef55d064752e086ddf1ba52cb8676",
+    "sourcePayloadHash": "5f7cf54a88c98ea2eac0cf5cbea71d67a8f7e1b9e7476aef04ca608ca7ac98ca",
+    "legacyAliases": [
+      "royal_inquisitor_traits"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "character-traits",
+      "sourceFile": "royal_inquisitor_traits.json",
+      "sourceFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ],
+      "unmappedPayloadFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ]
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "trait",
+      "subtype": "trait",
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-content-contract",
+        "resolve-context",
+        "expose-content-to-caller",
+        "record-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "bfd171cc013ccfeca2165d51df7afdd46d017ba463aa4426ce8f38d1eb1ffeba"
+  }
+}

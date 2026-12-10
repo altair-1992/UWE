@@ -1,0 +1,132 @@
+{
+  "id": "sponsor_backed",
+  "kind": "variant-package-contribution",
+  "payload": {
+    "id": "sponsor_backed",
+    "name": "Sponsor-Backed Climber",
+    "tagline": "A constellation paid your way up — and they expect returns.",
+    "worldName": "The Infinite Tower — Sponsor-Backed Climber",
+    "lore": {
+      "premise": "A powerful constellation sponsors your climb, granting items and insight. In return, you owe them favors, influence, and a share of every reward.",
+      "canon": {
+        "mode": "append",
+        "items": [
+          "Constellations are powerful entities that watch and sponsor climbers from above.",
+          "Sponsor-backed climbers receive rare items and floor information.",
+          "Sponsor demands are non-negotiable and often dangerous."
+        ]
+      },
+      "rules": {
+        "mode": "append",
+        "items": [
+          "Sponsor contracts bind you until the debt is repaid.",
+          "Refusing a sponsor task breaks the contract and loses all benefits."
+        ]
+      },
+      "tone": "Patron-climber deal, celestial debt, Tower politics.",
+      "tropes": {
+        "mode": "replace",
+        "items": [
+          "Constellation sponsor",
+          "Sponsor contract debt",
+          "Celestial item grant",
+          "Floor info leak"
+        ]
+      }
+    },
+    "traits": {
+      "labelA": "Sponsor Type",
+      "labelB": "Debt Form",
+      "optionsA": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "greater_constellation",
+            "name": "Greater Constellation",
+            "mult": 1.3,
+            "weight": 5
+          },
+          {
+            "id": "lesser_constellation",
+            "name": "Lesser Constellation",
+            "mult": 1.15,
+            "weight": 9
+          }
+        ]
+      },
+      "optionsB": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "item_debt",
+            "name": "Item Debt",
+            "mult": 1.1,
+            "weight": 11
+          },
+          {
+            "id": "favor_debt",
+            "name": "Favor Debt",
+            "mult": 1.2,
+            "weight": 7
+          }
+        ]
+      }
+    },
+    "origins": {
+      "mode": "append",
+      "items": [
+        {
+          "name": "Sponsored Novice",
+          "stage": 0,
+          "resources": {}
+        },
+        {
+          "name": "Contracted Ranker",
+          "stage": 1,
+          "resources": {}
+        }
+      ]
+    },
+    "pool": {
+      "bodies": [
+        "Sponsor-Marked Frame",
+        "Constellation-Touched Build"
+      ],
+      "aptitudes": [
+        "Celestial Insight",
+        "Contract Negotiation"
+      ],
+      "techniques": [
+        "Sponsor Boon Call",
+        "Debt Settlement"
+      ],
+      "professions": [
+        "Sponsor-Backed Climber",
+        "Constellation Agent"
+      ],
+      "regions": [
+        "Sponsor Plaza",
+        "Constellation Altar"
+      ],
+      "places": [
+        "Contract Hall",
+        "Altar Chamber"
+      ]
+    },
+    "skin": {
+      "badge": "✨",
+      "titles": {
+        "start": "Sponsor-Backed"
+      }
+    },
+    "mainId": "tower_trials"
+  },
+  "provenance": {
+    "legacyId": "sponsor_backed",
+    "legacyCategory": "legacy-variant",
+    "sourceFile": "data/preset-variants.js",
+    "snapshotFile": "variants/sponsor_backed.json",
+    "sourcePath": "",
+    "sourceHash": "233bcebbe354a6edb1f6ea8af8654bb90912b0ca6c1b02c7f6ffbbbf48c55305"
+  }
+}

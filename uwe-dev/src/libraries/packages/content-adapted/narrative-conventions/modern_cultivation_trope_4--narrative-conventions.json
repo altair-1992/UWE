@@ -1,0 +1,108 @@
+{
+  "id": "content.narrative-conventions.modern_cultivation_trope_4",
+  "type": "narrative-convention",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Urban node",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "narrative-conventions"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/narrative-conventions/modern_cultivation_trope_4.json",
+    "legacyIds": [
+      "narrative-conventions:modern_cultivation_trope_4"
+    ],
+    "legacyCategory": "narrative-conventions",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Narrative convention is narration-only; no simulation or character mechanics are inferred.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "convention": {
+      "kind": "trope",
+      "value": "Urban node",
+      "label": "Urban node",
+      "application": "narrative-only",
+      "customFields": {
+        "type": "trope",
+        "value": "Urban node"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "modern_cultivation_trope_4",
+      "kind": "definition",
+      "payload": {
+        "type": "trope",
+        "value": "Urban node"
+      },
+      "provenance": {
+        "legacyId": "modern_cultivation",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/modern_cultivation.json",
+        "sourcePath": "lore.tropes.items[3]",
+        "sourceHash": "6a1cf9278f30ebc5b3414a8a4edaf566094ff1d5a8caea4b92ade48ffc3ac30b"
+      }
+    },
+    "sourceHash": "4de816bc838713931f88dcf8f0d63872e59c9908b7d3db7f8987c6caf10b2faf",
+    "sourcePayloadHash": "bc1ac9147a2019d1b146993f31629aa14885777c4b61808fe98080fdf2fe2e25",
+    "legacyAliases": [
+      "modern_cultivation"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "narrative-conventions",
+      "sourceFile": "modern_cultivation_trope_4.json",
+      "sourceFields": [
+        "type",
+        "value"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "bc1ac9147a2019d1b146993f31629aa14885777c4b61808fe98080fdf2fe2e25"
+  }
+}

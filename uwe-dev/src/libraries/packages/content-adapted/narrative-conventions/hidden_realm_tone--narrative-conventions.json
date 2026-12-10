@@ -1,0 +1,108 @@
+{
+  "id": "content.narrative-conventions.hidden_realm_tone",
+  "type": "narrative-convention",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Exploration-heavy, high-risk treasure hunt.",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "narrative-conventions"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/narrative-conventions/hidden_realm_tone.json",
+    "legacyIds": [
+      "narrative-conventions:hidden_realm_tone"
+    ],
+    "legacyCategory": "narrative-conventions",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Narrative convention is narration-only; no simulation or character mechanics are inferred.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "convention": {
+      "kind": "tone",
+      "value": "Exploration-heavy, high-risk treasure hunt.",
+      "text": "Exploration-heavy, high-risk treasure hunt.",
+      "application": "narrative-only",
+      "customFields": {
+        "type": "tone",
+        "text": "Exploration-heavy, high-risk treasure hunt."
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "hidden_realm_tone",
+      "kind": "definition",
+      "payload": {
+        "type": "tone",
+        "text": "Exploration-heavy, high-risk treasure hunt."
+      },
+      "provenance": {
+        "legacyId": "hidden_realm",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/hidden_realm.json",
+        "sourcePath": "lore.tone",
+        "sourceHash": "40651ab93fb86e5d0d4a0d414001809ceac4d538c52ce595cc83ed358ce08b2d"
+      }
+    },
+    "sourceHash": "ddb9e969576a3e6fe55071b3a9adda57d860ab8be7d2f7c58099805811fac75e",
+    "sourcePayloadHash": "bfd6b3773f6e4a9c0ee779aa8a33b514bcf2934a8c2afc7c61d51b9273d5b9e9",
+    "legacyAliases": [
+      "hidden_realm"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "narrative-conventions",
+      "sourceFile": "hidden_realm_tone.json",
+      "sourceFields": [
+        "text",
+        "type"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "de3e31930fa7f7a43bf1625d625f1d2850d720f570ee17044c17eb0e40736a37"
+  }
+}

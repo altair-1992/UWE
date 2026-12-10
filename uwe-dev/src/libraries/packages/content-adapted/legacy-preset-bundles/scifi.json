@@ -1,0 +1,1236 @@
+{
+  "id": "content.legacy-preset-bundles.scifi",
+  "type": "legacy-preset-bundle",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Outer Rim Frontier",
+  "description": "High-tech sectors, corporate syndicates, neural implants, starships, and tactical operations.",
+  "tags": [
+    "legacy-migrated",
+    "archival-bundle",
+    "non-activating"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/legacy-presets/scifi.json",
+    "legacyIds": [
+      "legacy-presets:scifi"
+    ],
+    "legacyCategory": "legacy-bundle",
+    "transformation": "h5.5g-legacy-preset-bundle-bridge-v1",
+    "notes": [
+      "This is an archival compatibility bundle, not a canonical foundation and not eligible for automatic runtime activation.",
+      "Its original fields are preserved and each field path is linked to the H5.2 extraction destination map.",
+      "Foundation mapping is explicit and may be ambiguous or intentionally absent."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Legacy bundle must not be silently substituted for a current foundation."
+    ]
+  },
+  "contributions": {
+    "bundle": {
+      "legacyPresetId": "scifi",
+      "genre": "Sci-Fi / Cybernetic Frontier",
+      "foundationResolution": {
+        "status": "mapped",
+        "candidates": [
+          "content.foundations.scifi"
+        ],
+        "note": "Exact legacy ID match to a current foundation package."
+      },
+      "calendarRef": "content.calendars.scifi",
+      "sourceFields": [
+        "attributes",
+        "calendar",
+        "defaultRules",
+        "description",
+        "factionRanks",
+        "genre",
+        "id",
+        "lore",
+        "name",
+        "narrationDirective",
+        "origins",
+        "progression",
+        "resources",
+        "traits"
+      ],
+      "fieldDestinations": [
+        {
+          "sourcePath": "",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_scifi",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "attributes[0].base",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "scifi_reflex",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[0].id",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "scifi_reflex",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[0].name",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "scifi_reflex",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[0]",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "scifi_reflex",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[1].base",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "scifi_tech",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[1].id",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "scifi_tech",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[1].name",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "scifi_tech",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[1]",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "scifi_tech",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[2].base",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "scifi_cool",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[2].id",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "scifi_cool",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[2].name",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "scifi_cool",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[2]",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "scifi_cool",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_scifi",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "calendar.daysPerYear",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "scifi_calendar",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "calendar.minutesPerDay",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "scifi_calendar",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "calendar.startYear",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "scifi_calendar",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "calendar",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "scifi_calendar",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "defaultRules",
+          "destinationCollection": "world-rules",
+          "destinationRecordId": "scifi_default_rules",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "description",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_scifi",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "factionRanks[0]",
+          "destinationCollection": "faction-ranks",
+          "destinationRecordId": "progression_scifi_rank_1",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "factionRanks[1]",
+          "destinationCollection": "faction-ranks",
+          "destinationRecordId": "progression_scifi_rank_2",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "factionRanks[2]",
+          "destinationCollection": "faction-ranks",
+          "destinationRecordId": "progression_scifi_rank_3",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "factionRanks[3]",
+          "destinationCollection": "faction-ranks",
+          "destinationRecordId": "progression_scifi_rank_4",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "factionRanks[4]",
+          "destinationCollection": "faction-ranks",
+          "destinationRecordId": "progression_scifi_rank_5",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "factionRanks",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_scifi",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "genre",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_scifi",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "id",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_scifi",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "lore.canon[0]",
+          "destinationCollection": "canon",
+          "destinationRecordId": "scifi_canon_1",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "lore.canon[1]",
+          "destinationCollection": "canon",
+          "destinationRecordId": "scifi_canon_2",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "lore.canon[2]",
+          "destinationCollection": "canon",
+          "destinationRecordId": "scifi_canon_3",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "lore.canon[3]",
+          "destinationCollection": "canon",
+          "destinationRecordId": "scifi_canon_4",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "lore.canon[4]",
+          "destinationCollection": "canon",
+          "destinationRecordId": "scifi_canon_5",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "lore.canon[5]",
+          "destinationCollection": "canon",
+          "destinationRecordId": "scifi_canon_6",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "lore.canon",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_scifi",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "lore.premise",
+          "destinationCollection": "lore",
+          "destinationRecordId": "scifi_premise",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "lore.rules[0]",
+          "destinationCollection": "world-rules",
+          "destinationRecordId": "scifi_rule_1",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "lore.rules[1]",
+          "destinationCollection": "world-rules",
+          "destinationRecordId": "scifi_rule_2",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "lore.rules[2]",
+          "destinationCollection": "world-rules",
+          "destinationRecordId": "scifi_rule_3",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "lore.rules[3]",
+          "destinationCollection": "world-rules",
+          "destinationRecordId": "scifi_rule_4",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "lore.rules[4]",
+          "destinationCollection": "world-rules",
+          "destinationRecordId": "scifi_rule_5",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "lore.rules",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_scifi",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "lore.tone",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_scifi",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "lore.tropes[0]",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_scifi",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "lore.tropes[1]",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_scifi",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "lore.tropes[2]",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_scifi",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "lore.tropes[3]",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_scifi",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "lore.tropes[4]",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_scifi",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "lore.tropes",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_scifi",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "lore",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_scifi",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "name",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_scifi",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "narrationDirective",
+          "destinationCollection": "narrative-conventions",
+          "destinationRecordId": "scifi_narration",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[0].name",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_scifi_origin_1",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[0].resources.credits",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_scifi_origin_1",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[0].resources",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_scifi_origin_1",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[0].stage",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_scifi_origin_1",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[0]",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_scifi_origin_1",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[1].name",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_scifi_origin_2",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[1].resources.credits",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_scifi_origin_2",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[1].resources",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_scifi_origin_2",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[1].stage",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_scifi_origin_2",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[1]",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_scifi_origin_2",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[2].name",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_scifi_origin_3",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[2].resources.cells",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_scifi_origin_3",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[2].resources.credits",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_scifi_origin_3",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[2].resources",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_scifi_origin_3",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[2].stage",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_scifi_origin_3",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[2]",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_scifi_origin_3",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_scifi",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "progression.baseNeed",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_scifi",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.name",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_scifi",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages[0].name",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_scifi",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages[0]",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_scifi",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages[1].name",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_scifi",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages[1]",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_scifi",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages[2].name",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_scifi",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages[2]",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_scifi",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages[3].name",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_scifi",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages[3]",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_scifi",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages[4].name",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_scifi",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages[4]",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_scifi",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_scifi",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_scifi",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "resources[0].id",
+          "destinationCollection": "resources",
+          "destinationRecordId": "scifi_credits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "resources[0].name",
+          "destinationCollection": "resources",
+          "destinationRecordId": "scifi_credits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "resources[0].start",
+          "destinationCollection": "resources",
+          "destinationRecordId": "scifi_credits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "resources[0]",
+          "destinationCollection": "resources",
+          "destinationRecordId": "scifi_credits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "resources[1].id",
+          "destinationCollection": "resources",
+          "destinationRecordId": "scifi_cells",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "resources[1].name",
+          "destinationCollection": "resources",
+          "destinationRecordId": "scifi_cells",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "resources[1].start",
+          "destinationCollection": "resources",
+          "destinationRecordId": "scifi_cells",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "resources[1]",
+          "destinationCollection": "resources",
+          "destinationRecordId": "scifi_cells",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "resources",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_scifi",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "traits.labelA",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "scifi_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.labelB",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "scifi_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[0].id",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "scifi_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[0].mult",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "scifi_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[0].name",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "scifi_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[0].weight",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "scifi_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[0]",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "scifi_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[1].id",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "scifi_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[1].mult",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "scifi_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[1].name",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "scifi_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[1].weight",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "scifi_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[1]",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "scifi_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[2].id",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "scifi_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[2].mult",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "scifi_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[2].name",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "scifi_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[2].weight",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "scifi_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[2]",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "scifi_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "scifi_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[0].id",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "scifi_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[0].mult",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "scifi_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[0].name",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "scifi_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[0].weight",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "scifi_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[0]",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "scifi_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[1].id",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "scifi_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[1].mult",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "scifi_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[1].name",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "scifi_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[1].weight",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "scifi_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[1]",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "scifi_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[2].id",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "scifi_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[2].mult",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "scifi_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[2].name",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "scifi_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[2].weight",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "scifi_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[2]",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "scifi_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "scifi_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "scifi_traits",
+          "classification": "semantic"
+        }
+      ],
+      "legacyPayload": {
+        "id": "scifi",
+        "name": "Outer Rim Frontier",
+        "genre": "Sci-Fi / Cybernetic Frontier",
+        "description": "High-tech sectors, corporate syndicates, neural implants, starships, and tactical operations.",
+        "defaultRules": "Cyberware heat, credit burn, and faction surveillance matter; tactical preparation outperforms reckless rushes.",
+        "narrationDirective": "Narrate with crisp sci-fi & cybernetic precision: highlight telemetry, neural/implant feedback, syndicate leverage, sector hazards, and tactical trade-offs.",
+        "lore": {
+          "premise": "Humanity spreads along a chain of jump gates controlled by megacorporations and colonial fleets. The Outer Rim is lawless: salvagers, smugglers, netrunners and syndicates scrape a living between hostile powers. An unexplained signal has begun to appear in the gate network.",
+          "canon": [
+            "Jump gates link systems; each gate is owned or leased by a corporation or fleet.",
+            "Megacorps dominate trade, security and data; colonial fleets enforce their own law.",
+            "Cybernetic implants are common, regulated and sometimes illegal; full conversions exist.",
+            "AI is restricted and feared; unregistered AIs are rare and hunted.",
+            "Stations, ships and habitats have their own laws and factions.",
+            "Alien artifacts and ancient ruins are rare and extremely valuable."
+          ],
+          "rules": [
+            "Credits, fuel, parts and clearance control what you can do; running out has consequences.",
+            "Hacking and ship systems require access, tools and risk; security fights back.",
+            "Implants and gear need maintenance; illegal tech attracts attention.",
+            "Corporate and fleet jurisdiction matter; crossing it has legal and violent costs.",
+            "Space is unforgiving; vacuum, radiation and mistakes kill."
+          ],
+          "tone": "Noir, tense, gritty with moments of wonder",
+          "tropes": [
+            "Smuggler with a secret cargo",
+            "Netrunner heist",
+            "Corp betrayal",
+            "Salvaged AI",
+            "Mysterious signal"
+          ]
+        },
+        "calendar": {
+          "minutesPerDay": 1440,
+          "daysPerYear": 365,
+          "startYear": 2384
+        },
+        "progression": {
+          "name": "Clearance & Augmentation Tier",
+          "baseNeed": 110,
+          "stages": [
+            {
+              "name": "Street / Cadet"
+            },
+            {
+              "name": "Field Operative"
+            },
+            {
+              "name": "Chrome Specialist"
+            },
+            {
+              "name": "Vanguard Commander"
+            },
+            {
+              "name": "Sector Apex"
+            }
+          ]
+        },
+        "traits": {
+          "labelA": "Neural / Bio Baseline",
+          "labelB": "Field Specialty",
+          "optionsA": [
+            {
+              "id": "synapse_link",
+              "name": "Low-Latency Synapse",
+              "mult": 1.2,
+              "weight": 9
+            },
+            {
+              "id": "subdermal_weave",
+              "name": "Subdermal Mesh",
+              "mult": 1.15,
+              "weight": 10
+            },
+            {
+              "id": "optic_suite",
+              "name": "Tactical Ballistic Optics",
+              "mult": 1.15,
+              "weight": 9
+            }
+          ],
+          "optionsB": [
+            {
+              "id": "netrunner",
+              "name": "Netrunner Instinct",
+              "mult": 1.15,
+              "weight": 9
+            },
+            {
+              "id": "marksman",
+              "name": "Ballistic Precision",
+              "mult": 1.1,
+              "weight": 10
+            },
+            {
+              "id": "smuggler",
+              "name": "Smuggler & Pilot",
+              "mult": 1.15,
+              "weight": 8
+            }
+          ]
+        },
+        "attributes": [
+          {
+            "id": "reflex",
+            "name": "Reflex",
+            "base": 10
+          },
+          {
+            "id": "tech",
+            "name": "Tech",
+            "base": 10
+          },
+          {
+            "id": "cool",
+            "name": "Cool",
+            "base": 10
+          }
+        ],
+        "resources": [
+          {
+            "id": "credits",
+            "name": "Credits",
+            "start": 500
+          },
+          {
+            "id": "cells",
+            "name": "Power Cells",
+            "start": 10
+          }
+        ],
+        "factionRanks": [
+          "Contractor",
+          "Operative",
+          "Handler",
+          "Director",
+          "Syndicate Lead"
+        ],
+        "origins": [
+          {
+            "name": "Undercity Courier",
+            "stage": 0,
+            "resources": {
+              "credits": 450
+            }
+          },
+          {
+            "name": "Ex-Corporate Analyst",
+            "stage": 1,
+            "resources": {
+              "credits": 900
+            }
+          },
+          {
+            "name": "Deep-Space Salvager",
+            "stage": 1,
+            "resources": {
+              "credits": 650,
+              "cells": 15
+            }
+          }
+        ]
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "scifi",
+      "kind": "legacy-bundle",
+      "payload": {
+        "id": "scifi",
+        "name": "Outer Rim Frontier",
+        "genre": "Sci-Fi / Cybernetic Frontier",
+        "description": "High-tech sectors, corporate syndicates, neural implants, starships, and tactical operations.",
+        "defaultRules": "Cyberware heat, credit burn, and faction surveillance matter; tactical preparation outperforms reckless rushes.",
+        "narrationDirective": "Narrate with crisp sci-fi & cybernetic precision: highlight telemetry, neural/implant feedback, syndicate leverage, sector hazards, and tactical trade-offs.",
+        "lore": {
+          "premise": "Humanity spreads along a chain of jump gates controlled by megacorporations and colonial fleets. The Outer Rim is lawless: salvagers, smugglers, netrunners and syndicates scrape a living between hostile powers. An unexplained signal has begun to appear in the gate network.",
+          "canon": [
+            "Jump gates link systems; each gate is owned or leased by a corporation or fleet.",
+            "Megacorps dominate trade, security and data; colonial fleets enforce their own law.",
+            "Cybernetic implants are common, regulated and sometimes illegal; full conversions exist.",
+            "AI is restricted and feared; unregistered AIs are rare and hunted.",
+            "Stations, ships and habitats have their own laws and factions.",
+            "Alien artifacts and ancient ruins are rare and extremely valuable."
+          ],
+          "rules": [
+            "Credits, fuel, parts and clearance control what you can do; running out has consequences.",
+            "Hacking and ship systems require access, tools and risk; security fights back.",
+            "Implants and gear need maintenance; illegal tech attracts attention.",
+            "Corporate and fleet jurisdiction matter; crossing it has legal and violent costs.",
+            "Space is unforgiving; vacuum, radiation and mistakes kill."
+          ],
+          "tone": "Noir, tense, gritty with moments of wonder",
+          "tropes": [
+            "Smuggler with a secret cargo",
+            "Netrunner heist",
+            "Corp betrayal",
+            "Salvaged AI",
+            "Mysterious signal"
+          ]
+        },
+        "calendar": {
+          "minutesPerDay": 1440,
+          "daysPerYear": 365,
+          "startYear": 2384
+        },
+        "progression": {
+          "name": "Clearance & Augmentation Tier",
+          "baseNeed": 110,
+          "stages": [
+            {
+              "name": "Street / Cadet"
+            },
+            {
+              "name": "Field Operative"
+            },
+            {
+              "name": "Chrome Specialist"
+            },
+            {
+              "name": "Vanguard Commander"
+            },
+            {
+              "name": "Sector Apex"
+            }
+          ]
+        },
+        "traits": {
+          "labelA": "Neural / Bio Baseline",
+          "labelB": "Field Specialty",
+          "optionsA": [
+            {
+              "id": "synapse_link",
+              "name": "Low-Latency Synapse",
+              "mult": 1.2,
+              "weight": 9
+            },
+            {
+              "id": "subdermal_weave",
+              "name": "Subdermal Mesh",
+              "mult": 1.15,
+              "weight": 10
+            },
+            {
+              "id": "optic_suite",
+              "name": "Tactical Ballistic Optics",
+              "mult": 1.15,
+              "weight": 9
+            }
+          ],
+          "optionsB": [
+            {
+              "id": "netrunner",
+              "name": "Netrunner Instinct",
+              "mult": 1.15,
+              "weight": 9
+            },
+            {
+              "id": "marksman",
+              "name": "Ballistic Precision",
+              "mult": 1.1,
+              "weight": 10
+            },
+            {
+              "id": "smuggler",
+              "name": "Smuggler & Pilot",
+              "mult": 1.15,
+              "weight": 8
+            }
+          ]
+        },
+        "attributes": [
+          {
+            "id": "reflex",
+            "name": "Reflex",
+            "base": 10
+          },
+          {
+            "id": "tech",
+            "name": "Tech",
+            "base": 10
+          },
+          {
+            "id": "cool",
+            "name": "Cool",
+            "base": 10
+          }
+        ],
+        "resources": [
+          {
+            "id": "credits",
+            "name": "Credits",
+            "start": 500
+          },
+          {
+            "id": "cells",
+            "name": "Power Cells",
+            "start": 10
+          }
+        ],
+        "factionRanks": [
+          "Contractor",
+          "Operative",
+          "Handler",
+          "Director",
+          "Syndicate Lead"
+        ],
+        "origins": [
+          {
+            "name": "Undercity Courier",
+            "stage": 0,
+            "resources": {
+              "credits": 450
+            }
+          },
+          {
+            "name": "Ex-Corporate Analyst",
+            "stage": 1,
+            "resources": {
+              "credits": 900
+            }
+          },
+          {
+            "name": "Deep-Space Salvager",
+            "stage": 1,
+            "resources": {
+              "credits": 650,
+              "cells": 15
+            }
+          }
+        ]
+      },
+      "provenance": {
+        "legacyId": "scifi",
+        "legacyCategory": "legacy-preset",
+        "sourceFile": "data/presets.js",
+        "snapshotFile": "legacy-presets/scifi.json",
+        "sourcePath": "",
+        "sourceHash": "c137a1d61ba25d8078050a25891e05aaf14abb500096a823ff7cf22640676207"
+      }
+    },
+    "sourceHash": "32b242c53cfc43aca19d328a425d4fc416da911110b549e736300d5111cd3da2",
+    "sourcePayloadHash": "c137a1d61ba25d8078050a25891e05aaf14abb500096a823ff7cf22640676207",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "legacy-presets",
+      "sourceFile": "scifi.json",
+      "sourceFields": [
+        "attributes",
+        "calendar",
+        "defaultRules",
+        "description",
+        "factionRanks",
+        "genre",
+        "id",
+        "lore",
+        "name",
+        "narrationDirective",
+        "origins",
+        "progression",
+        "resources",
+        "traits"
+      ],
+      "fieldMappingCount": 127,
+      "fieldMappingClassification": {
+        "semantic": 104,
+        "preserved": 23
+      }
+    },
+    "rawLegacyAliases": [
+      "scifi"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "composition",
+      "subtype": null,
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "attributes",
+          "progression",
+          "resources"
+        ],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-dependencies",
+        "validate-composition",
+        "compose-deterministically",
+        "emit-conflict-diagnostics"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "271617ab8ea556a7368f15d2378268ea449e336af1c1fe01f9cde780d7e2c9d2"
+  }
+}

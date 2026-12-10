@@ -1,0 +1,107 @@
+{
+  "id": "content.canon.blacksmith_guildmaster_canon_3",
+  "type": "canon-entry",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "blacksmith_guildmaster_canon_3",
+  "description": "",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/canon/blacksmith_guildmaster_canon_3.json",
+    "legacyIds": [
+      "canon:blacksmith_guildmaster_canon_3"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5a-direct-text-semantic-adapter-v1",
+    "notes": [
+      "Original source record retained without field loss in extensions.migrationRecord.",
+      "Authority/domain/category defaults are explicitly marked as migration classifications, not asserted source facts."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Legacy compatibility was not inferred where no explicit structured references existed."
+    ]
+  },
+  "contributions": {
+    "entry": {
+      "key": "blacksmith_guildmaster_canon_3",
+      "statement": "Forge fires, scale, and bellows are the rhythm of guild life.",
+      "authority": "provisional",
+      "scope": "variant",
+      "source": {
+        "type": "legacy-migration",
+        "id": "blacksmith_guildmaster"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "blacksmith_guildmaster_canon_3",
+      "kind": "definition",
+      "payload": {
+        "text": "Forge fires, scale, and bellows are the rhythm of guild life.",
+        "scope": "variant"
+      },
+      "provenance": {
+        "legacyId": "blacksmith_guildmaster",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/blacksmith_guildmaster.json",
+        "sourcePath": "lore.canon.items[2]",
+        "sourceHash": "4b8cac99bb0fe1fc7a14f06a4f3dd703d2bda829f02f7ebc12acd7732305d2f6"
+      }
+    },
+    "sourceHash": "6a71485072fcabe6e600f71178a996b2e8ff6f368ee04518d72c94900608dd94",
+    "sourcePayloadHash": "1a6b8235f606b629d1e8fa613ca5ce62b2ab9b3112468c777cc962fbb5366a0e",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "canon",
+      "contributionKey": "entry",
+      "classification": "direct-text-field"
+    },
+    "rawLegacyAliases": [
+      "blacksmith_guildmaster_canon_3"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "knowledge",
+      "subtype": null,
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "scope"
+        ],
+        "keywordCandidates": {
+          "tags": [
+            "elemental-fire"
+          ],
+          "candidateEffectFamilies": [
+            "elemental-fire"
+          ],
+          "evidence": "name-description-and-preserved-payload-keyword-match"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-authority-and-scope",
+        "retrieve-context",
+        "apply-canon-or-lore-constraint",
+        "record-knowledge-reference"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "3aa054c1cd4740d8d1e9f4b07c33f68c70959c13fca84757665aaa8d400796c6"
+  }
+}

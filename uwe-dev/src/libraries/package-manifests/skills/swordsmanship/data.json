@@ -1,0 +1,97 @@
+{
+  "id": "content.skills.swordsmanship",
+  "type": "skill",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Swordsmanship",
+  "description": "Using swords through trained technique and tactical judgment.",
+  "tags": [
+    "h5.6-authored",
+    "starter-library",
+    "skill",
+    "combat"
+  ],
+  "provenance": {
+    "origin": "uwe-authored-starter-library",
+    "sourceFile": "libraries/skills/swordsmanship.json",
+    "transformation": "h5.6b-c-curated-definition-v1",
+    "notes": [
+      "New authored baseline definition; not inferred from a legacy name-only record.",
+      "Mechanics are system-neutral defaults and may be extended or overridden by campaign content."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Cross-foundation by default unless explicit compatibility constraints are added."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "skill",
+      "name": "Swordsmanship",
+      "description": "Using swords through trained technique and tactical judgment.",
+      "tags": [
+        "combat"
+      ],
+      "attributes": {
+        "primary": "campaign-defined",
+        "secondary": []
+      },
+      "mechanics": {
+        "proficiencyScale": [
+          "untrained",
+          "novice",
+          "competent",
+          "expert",
+          "master"
+        ],
+        "resolution": "engine-defined-check",
+        "training": "practice-or-instruction",
+        "specializations": [],
+        "failure": "failure-with-contextual-consequence",
+        "improvement": "recorded-practice-and-milestones"
+      },
+      "requirements": [],
+      "effects": [],
+      "progression": {
+        "advancement": "earned-through-use-training-or-instruction",
+        "masteryMilestones": [
+          "competent",
+          "expert",
+          "master"
+        ]
+      },
+      "capabilities": [
+        {
+          "id": "skill_check",
+          "name": "Swordsmanship check",
+          "description": "Using swords through trained technique and tactical judgment."
+        }
+      ],
+      "proficiency": {
+        "scale": [
+          "untrained",
+          "novice",
+          "competent",
+          "expert",
+          "master"
+        ],
+        "advancement": "recorded-practice-and-milestones",
+        "resolution": "engine-defined-check",
+        "specializations": [],
+        "trainingMethods": [
+          "practice",
+          "instruction",
+          "research"
+        ]
+      }
+    }
+  },
+  "status": "experimental",
+  "extensions": {
+    "completeness": "gameplay-ready-baseline",
+    "authorship": "curated-uwe-starter-content",
+    "runtimeActivation": "catalogued-experimental-h5.6l"
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "id": "content.narrative-conventions.deep_diver_trope_2",
+  "type": "narrative-convention",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Brass diving suit",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "narrative-conventions"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/narrative-conventions/deep_diver_trope_2.json",
+    "legacyIds": [
+      "narrative-conventions:deep_diver_trope_2"
+    ],
+    "legacyCategory": "narrative-conventions",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Narrative convention is narration-only; no simulation or character mechanics are inferred.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "convention": {
+      "kind": "trope",
+      "value": "Brass diving suit",
+      "label": "Brass diving suit",
+      "application": "narrative-only",
+      "customFields": {
+        "type": "trope",
+        "value": "Brass diving suit"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "deep_diver_trope_2",
+      "kind": "definition",
+      "payload": {
+        "type": "trope",
+        "value": "Brass diving suit"
+      },
+      "provenance": {
+        "legacyId": "deep_diver",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/deep_diver.json",
+        "sourcePath": "lore.tropes.items[1]",
+        "sourceHash": "779535e1c06175ec8fd4363afe0ed3e135178ccd0d6dc246f88a25387d71a97e"
+      }
+    },
+    "sourceHash": "b0df1c856052251920593f000c63838764cd6f95a9e99775781beccd72e5d5f9",
+    "sourcePayloadHash": "a0fef3bc2f5a573f2e282bd4da9f6aded841f174e192bbb050e98d1d8fb81fb6",
+    "legacyAliases": [
+      "deep_diver"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "narrative-conventions",
+      "sourceFile": "deep_diver_trope_2.json",
+      "sourceFields": [
+        "type",
+        "value"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "a0fef3bc2f5a573f2e282bd4da9f6aded841f174e192bbb050e98d1d8fb81fb6"
+  }
+}

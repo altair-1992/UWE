@@ -1,0 +1,108 @@
+{
+  "id": "content.narrative-conventions.apex_entity_trope_1",
+  "type": "narrative-convention",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Apex Entity",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "narrative-conventions"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/narrative-conventions/apex_entity_trope_1.json",
+    "legacyIds": [
+      "narrative-conventions:apex_entity_trope_1"
+    ],
+    "legacyCategory": "narrative-conventions",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Narrative convention is narration-only; no simulation or character mechanics are inferred.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "convention": {
+      "kind": "trope",
+      "value": "Apex Entity",
+      "label": "Apex Entity",
+      "application": "narrative-only",
+      "customFields": {
+        "type": "trope",
+        "value": "Apex Entity"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "apex_entity_trope_1",
+      "kind": "definition",
+      "payload": {
+        "type": "trope",
+        "value": "Apex Entity"
+      },
+      "provenance": {
+        "legacyId": "apex_entity",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/apex_entity.json",
+        "sourcePath": "lore.tropes.items[0]",
+        "sourceHash": "e8b2175f03001ec3f1de9009c1d0ba3f45cc92990b76ee5d44becef5b152d2bf"
+      }
+    },
+    "sourceHash": "e2f4ce75c3426ce4cd879a67cad88d1cbeeae30a14f5b84a4d0cb626e8c29fa9",
+    "sourcePayloadHash": "5840a2126d187eb825bbe7b53503ff30fa0215a2d06673f05f078f2f261f608f",
+    "legacyAliases": [
+      "apex_entity"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "narrative-conventions",
+      "sourceFile": "apex_entity_trope_1.json",
+      "sourceFields": [
+        "type",
+        "value"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "5840a2126d187eb825bbe7b53503ff30fa0215a2d06673f05f078f2f261f608f"
+  }
+}

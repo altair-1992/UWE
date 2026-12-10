@@ -1,0 +1,182 @@
+{
+  "id": "content.story-premises.reincarnation",
+  "type": "story-premise",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Reincarnation",
+  "description": "A new life begins with memories, identity or consequences carried from a previous existence.",
+  "tags": [
+    "isekai",
+    "life_change",
+    "legacy-migrated",
+    "story-premises"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/story-premises/reincarnation.json",
+    "legacyIds": [
+      "story-premises:reincarnation"
+    ],
+    "legacyCategory": "story-premises",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Story premise remains distinct from a starting scenario; source composition directives are preserved.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "premise": {
+      "name": "Reincarnation",
+      "description": "A new life begins with memories, identity or consequences carried from a previous existence.",
+      "category": "arrival",
+      "categoryGroup": "special_conditions",
+      "compatibleWorlds": "*",
+      "requires": [],
+      "addsMechanics": [
+        "past_life_memory"
+      ],
+      "conflictsWith": [],
+      "overrides": [],
+      "ruleDirectives": [],
+      "creationFields": [],
+      "compatibilityMode": "warning",
+      "parameters": {
+        "intensity": "moderate",
+        "scope": "global"
+      },
+      "legacyPayload": {
+        "id": "reincarnation",
+        "name": "Reincarnation",
+        "description": "A new life begins with memories, identity or consequences carried from a previous existence.",
+        "type": "story_premise",
+        "compatibleWorlds": "*",
+        "addsMechanics": [
+          "past_life_memory"
+        ],
+        "tags": [
+          "isekai",
+          "life_change"
+        ],
+        "category": "arrival",
+        "conflictsWith": [],
+        "requires": [],
+        "overrides": [],
+        "ruleDirectives": [],
+        "creationFields": [],
+        "categoryGroup": "special_conditions",
+        "compatibilityMode": "warning",
+        "parameters": {
+          "intensity": "moderate",
+          "scope": "global"
+        }
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "reincarnation",
+      "kind": "story-premise",
+      "payload": {
+        "id": "reincarnation",
+        "name": "Reincarnation",
+        "description": "A new life begins with memories, identity or consequences carried from a previous existence.",
+        "type": "story_premise",
+        "compatibleWorlds": "*",
+        "addsMechanics": [
+          "past_life_memory"
+        ],
+        "tags": [
+          "isekai",
+          "life_change"
+        ],
+        "category": "arrival",
+        "conflictsWith": [],
+        "requires": [],
+        "overrides": [],
+        "ruleDirectives": [],
+        "creationFields": [],
+        "categoryGroup": "special_conditions",
+        "compatibilityMode": "warning",
+        "parameters": {
+          "intensity": "moderate",
+          "scope": "global"
+        }
+      },
+      "provenance": {
+        "legacyId": "reincarnation",
+        "legacyCategory": "story-premise",
+        "sourceFile": "engine/world-composition.js",
+        "snapshotFile": "story-premises/reincarnation.json",
+        "sourcePath": "",
+        "sourceHash": "7427174c5981e3bf362bbf6dc9dc878567d4bed832e03f526879cdf7812df37a"
+      }
+    },
+    "sourceHash": "c5ea827e73189b24def0552ddd6bc7b0ea09f3e40b08a5ddc2bf3dd4164ff01d",
+    "sourcePayloadHash": "7427174c5981e3bf362bbf6dc9dc878567d4bed832e03f526879cdf7812df37a",
+    "legacyAliases": [
+      "reincarnation"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "story-premises",
+      "sourceFile": "reincarnation.json",
+      "sourceFields": [
+        "addsMechanics",
+        "category",
+        "categoryGroup",
+        "compatibilityMode",
+        "compatibleWorlds",
+        "conflictsWith",
+        "creationFields",
+        "description",
+        "id",
+        "name",
+        "overrides",
+        "parameters",
+        "requires",
+        "ruleDirectives",
+        "tags",
+        "type"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "ef8ec36e4147a27ad0bc64e3df2980c6ed7b9c73e33c0532c93c2eacb5b98556"
+  }
+}

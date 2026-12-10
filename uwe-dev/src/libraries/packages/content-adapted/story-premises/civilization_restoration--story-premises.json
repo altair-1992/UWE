@@ -1,0 +1,179 @@
+{
+  "id": "content.story-premises.civilization_restoration",
+  "type": "story-premise",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Civilization Restoration",
+  "description": "The campaign focuses on rebuilding institutions and capabilities after systemic collapse.",
+  "tags": [
+    "conflict",
+    "legacy-migrated",
+    "story-premises"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/story-premises/civilization_restoration.json",
+    "legacyIds": [
+      "story-premises:civilization_restoration"
+    ],
+    "legacyCategory": "story-premises",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Story premise remains distinct from a starting scenario; source composition directives are preserved.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "premise": {
+      "name": "Civilization Restoration",
+      "description": "The campaign focuses on rebuilding institutions and capabilities after systemic collapse.",
+      "category": "conflict",
+      "categoryGroup": "conflict_threats",
+      "compatibleWorlds": "*",
+      "requires": [],
+      "addsMechanics": [
+        "premise_civilization_restoration"
+      ],
+      "conflictsWith": [],
+      "overrides": [],
+      "ruleDirectives": [],
+      "creationFields": [],
+      "compatibilityMode": "warning",
+      "parameters": {
+        "intensity": "moderate",
+        "scope": "global"
+      },
+      "legacyPayload": {
+        "id": "civilization_restoration",
+        "name": "Civilization Restoration",
+        "description": "The campaign focuses on rebuilding institutions and capabilities after systemic collapse.",
+        "type": "story_premise",
+        "category": "conflict",
+        "compatibleWorlds": "*",
+        "addsMechanics": [
+          "premise_civilization_restoration"
+        ],
+        "tags": [
+          "conflict"
+        ],
+        "conflictsWith": [],
+        "requires": [],
+        "overrides": [],
+        "ruleDirectives": [],
+        "creationFields": [],
+        "categoryGroup": "conflict_threats",
+        "compatibilityMode": "warning",
+        "parameters": {
+          "intensity": "moderate",
+          "scope": "global"
+        }
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "civilization_restoration",
+      "kind": "story-premise",
+      "payload": {
+        "id": "civilization_restoration",
+        "name": "Civilization Restoration",
+        "description": "The campaign focuses on rebuilding institutions and capabilities after systemic collapse.",
+        "type": "story_premise",
+        "category": "conflict",
+        "compatibleWorlds": "*",
+        "addsMechanics": [
+          "premise_civilization_restoration"
+        ],
+        "tags": [
+          "conflict"
+        ],
+        "conflictsWith": [],
+        "requires": [],
+        "overrides": [],
+        "ruleDirectives": [],
+        "creationFields": [],
+        "categoryGroup": "conflict_threats",
+        "compatibilityMode": "warning",
+        "parameters": {
+          "intensity": "moderate",
+          "scope": "global"
+        }
+      },
+      "provenance": {
+        "legacyId": "civilization_restoration",
+        "legacyCategory": "story-premise",
+        "sourceFile": "engine/world-composition.js",
+        "snapshotFile": "story-premises/civilization_restoration.json",
+        "sourcePath": "",
+        "sourceHash": "9eb913e8c7a9a44730e7087b3fe92b8cc866a35f427a9f5c536afd3834632cbe"
+      }
+    },
+    "sourceHash": "f259d56d0abaa986977ef04709d3f08cc91f524ac4315815697bb54add53dc85",
+    "sourcePayloadHash": "9eb913e8c7a9a44730e7087b3fe92b8cc866a35f427a9f5c536afd3834632cbe",
+    "legacyAliases": [
+      "civilization_restoration"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "story-premises",
+      "sourceFile": "civilization_restoration.json",
+      "sourceFields": [
+        "addsMechanics",
+        "category",
+        "categoryGroup",
+        "compatibilityMode",
+        "compatibleWorlds",
+        "conflictsWith",
+        "creationFields",
+        "description",
+        "id",
+        "name",
+        "overrides",
+        "parameters",
+        "requires",
+        "ruleDirectives",
+        "tags",
+        "type"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "b1cc1b0cf62d3d21b3f05f15b431a72fd268645482306c0c9f806ff54a691457"
+  }
+}

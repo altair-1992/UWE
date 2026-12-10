@@ -1,0 +1,96 @@
+PASS campaign imports normalize state before replacing records
+PASS campaign records reject duplicate or malformed IDs
+PASS campaign replacement snapshots state and all record stores
+PASS IndexedDB campaign replacement uses one multi-store transaction
+PASS campaign import restores state and records after later failure
+PASS boot recovery preserves raw state and blocks overwrite until backup
+PASS recovery backup export is available in Gameplay settings
+PASS profile slots validate before replacement
+PASS profile import validates all slots before creating profile
+PASS save imports block provider routing fields
+PASS profile imports retain safe API routing while excluding credentials
+PASS empty AI output is rejected
+PASS stream parser handles final unterminated event and idle timeout
+PASS stream parser rejects Anthropic refusal events
+PASS LocalStorage cfg mirror strips API key
+PASS new preset UI keys exist
+PASS variant tension uses base preset identity
+PASS export URL revocation is delayed
+PASS paint ignores stale asynchronous work
+PASS store read cache is short-lived and coalesces reads
+PASS store read cache invalidates on mutations and cross-tab mirror events
+PASS stale in-flight reads cannot repopulate invalidated cache
+PASS turn execution reads each pre-turn store once
+PASS undo and rollback share detached checkpoint arrays
+PASS post-turn derivation reuses the loaded turn list
+PASS genre UI dictionary fallback uses the declared identifier
+PASS responsive desktop shell and viewport-aware typography are present
+PASS coarse-pointer controls and reduced-motion preferences are supported
+PASS beta release metadata identifies v2.0 Beta 2
+PASS Creation Studio uses semantic stages and a dedicated renderer registry independent of legacy genre grid topics
+PASS Guided and Custom workflows expose the same complete stage catalogue
+PASS Live campaign blueprint summarizes world, protagonist, abilities, location and opening scene
+PASS Preset selector retains the base preset after a variant is applied
+PASS Variant selector repopulates from the base preset, retains selected ID and features High Fantasy
+PASS Variant selector and change summary are rendered only once
+PASS Genre Forge blend UI remains mounted in the Custom/blank world creation path
+PASS Static protagonist name chips are removed while random name control remains
+PASS Personality, temperament and ambition pools are expanded and merged with preset options
+PASS Optional wizard panel content uses null-safe append helper
+PASS Protagonist name randomizer uses the selected naming convention
+PASS Contextual randomizers are available for location, opening hook and starting relationships
+PASS embedded UWE brand icon is present in the document shell and gameplay HUD
+PASS browser SVG favicon and PNG touch/home-screen icons are embedded
+PASS in-app HUD displays embedded UWE brand icon
+PASS campaign launch requires an explicit review confirmation
+PASS AI world generation stages a proposal instead of mutating the shared draft
+PASS AI proposal fields require explicit per-field acceptance and preserve protagonist draft fields
+PASS campaign review preview uses an uncommitted candidate builder
+PASS all include markers expanded
+PASS branded single-file HTML output
+PASS assembled module syntax
+H4 deterministic package composer: 26 assertions passed.
+Custom modifier library checks passed: create, persistence, JSON/Markdown parsing, validation, collision rejection and deletion.
+World composition checks passed: 7 valid combinations, 6 invalid/conflict cases, guided compatibility warnings, plus premise and starting-scenario validation.
+PASS semantic stage catalogue exists independently of genre UI skins
+PASS eight semantic stages are present
+PASS eight dedicated stage renderers are registered
+PASS Guided no longer hides canon or relationship stages
+PASS unmapped preset schema extras are rendered rather than silently omitted
+PASS High Fantasy variant is explicitly featured in the medieval variant selector
+PASS legacy numeric setupStep identifiers are not used by the new wizard
+PASS all 14 base presets are explicitly assigned to picker categories
+PASS all 88 registered variants remain available and High Fantasy is registered under medieval
+PASS 14 main preset UI mappings (blank uses generic fallback)
+PASS 88 variant merges preserve base identity, creation schema and pool
+PASS 88 registry entries have valid identities and no duplicate IDs
+PASS variant style hooks resolve by base preset and run once
+PASS legacy merged variant saves retain genre UI and accent identity
+PASS campaign builder maps the draft and composed world mechanics into campaign state
+PASS spouse/bond duplicates are staged once and imported lore is merged without duplicate IDs
+PASS campaign builder leaves source draft and preset untouched
+PASS invalid drafts are rejected before candidate campaign construction
+PASS fallback replacement restores old turns, entities, codex and state after an injected write failure
+PASS incomplete rollback is surfaced as an actionable recovery error
+PASS malformed candidate records are rejected before storage mutation
+PASS LocalStorage-only read and delete failures are no longer silently treated as success
+PASS real LocalStorage-only get, delete and enumeration helpers propagate injected storage failures
+PASS IndexedDB replacement commits turns, entities, codex and state together
+PASS injected IndexedDB transaction failure leaves every original store unchanged
+PASS streaming final event without newline
+PASS Anthropic refusal event rejected
+PASS stalled stream times out
+PASS Phase G1 creation extension architecture: narrative profiles, legacy advantage migration, adaptive fields and custom registration.
+PASS Phase G3.1: independent custom cheat and secret inheritance, legacy migration, long-form persistence and separate campaign canon.
+PASS Phase G3.2: 26 cheat presets have rich details; dropdown selection shows details; extended cheat fields persist and enter narration context.
+PASS Phase G4 adaptive creation: foundation fields, extension contributions, draft persistence, UI rendering and campaign/narration integration.
+PASS Phase G3 advantage integration: canonical registry, preset dropdown, compatibility resolver, bounded draft persistence and campaign identity.
+PASS Phase G5: shared persistent collapsibles cover major creation sections; adaptive subgroups and independent cheat/inheritance sections remain distinct.
+PASS Phase F progression framework inventory: 14 base presets, 88 variants, 0 direct variant progression/rank overrides
+PASS primary progression, institutional rank templates, exact legacy stage names and XP formula
+PASS all 178 variant technique-pool entries preserved as secondary-skill catalogue records with provenance
+PASS shared character tracks, player/AI party normalization, technique mastery adapter and progression events
+PASS linear and branching next-stage resolution, custom framework validation and independent social tracks per institution
+PASS state persistence integration, campaign snapshot integration and source wiring
+PASS malformed framework validation and duplicate-stage detection
+All UWE v2.0 Beta 2 smoke checks passed.

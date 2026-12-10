@@ -1,0 +1,392 @@
+{
+  "id": "content.variants.merchant_reincarnation",
+  "type": "variant",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Merchant Reincarnation",
+  "description": "Profit is the true magic.",
+  "tags": [
+    "h5.6a-reconciled",
+    "arrival-transition-overlay",
+    "legacy-parent:isekai"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/variants/merchant_reincarnation.json",
+    "legacyIds": [
+      "variants:merchant_reincarnation",
+      "merchant_reincarnation"
+    ],
+    "legacyCategory": "variant-package-contribution",
+    "transformation": "h5.6a-cross-foundation-taxonomy-adapter-v1",
+    "notes": [
+      "Isekai is an arrival/transition premise, not a world foundation. It composes with a selected destination-world foundation; all current foundations are eligible subject to campaign review.",
+      "Full original source record retained in extensions.migrationRecord.",
+      "Cross-foundation compatibility is permissive; campaign composition must validate conflicts before activation."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "foundations": [
+      "content.foundations.cultivation",
+      "content.foundations.custom",
+      "content.foundations.grimdark",
+      "content.foundations.high_fantasy",
+      "content.foundations.low_fantasy",
+      "content.foundations.post_apocalyptic",
+      "content.foundations.scifi",
+      "content.foundations.seafaring",
+      "content.foundations.system_gates",
+      "content.foundations.tower_trials",
+      "content.foundations.urban_fantasy",
+      "content.foundations.wuxia"
+    ],
+    "notes": [
+      "Isekai is an arrival/transition premise, not a world foundation. It composes with a selected destination-world foundation; all current foundations are eligible subject to campaign review.",
+      "No foundation is silently selected as the sole parent."
+    ]
+  },
+  "contributions": {
+    "parentFoundations": [
+      "content.foundations.cultivation",
+      "content.foundations.custom",
+      "content.foundations.grimdark",
+      "content.foundations.high_fantasy",
+      "content.foundations.low_fantasy",
+      "content.foundations.post_apocalyptic",
+      "content.foundations.scifi",
+      "content.foundations.seafaring",
+      "content.foundations.system_gates",
+      "content.foundations.tower_trials",
+      "content.foundations.urban_fantasy",
+      "content.foundations.wuxia"
+    ],
+    "mergePolicy": {
+      "content/lore/tropes": "replace",
+      "content/canon": "add",
+      "content/worldRules": "add",
+      "content/traits/optionsA": "add",
+      "content/traits/optionsB": "add",
+      "content/origins": "add",
+      "content/characterPools": "extend"
+    },
+    "content": {
+      "lore": {
+        "premise": "You reincarnated as a merchant's child with modern business knowledge. Trade routes, guilds, and market manipulation are your weapons.",
+        "tone": "Economic fantasy with trading stakes.",
+        "tropes": {
+          "mode": "replace",
+          "items": [
+            "Trade Caravan",
+            "Market Corner",
+            "Guild Ledger",
+            "Smuggler Route"
+          ]
+        }
+      },
+      "canon": {
+        "mode": "append",
+        "items": [
+          "Trade guilds control regional markets and set prices.",
+          "Caravans carry goods between cities through dangerous wilds."
+        ]
+      },
+      "worldRules": {
+        "mode": "append",
+        "items": [
+          "Capital and connections decide your trade tier.",
+          "Market crashes and bandit raids are real risks."
+        ]
+      },
+      "traits": {
+        "labelA": "Trade Good",
+        "labelB": "Merchant Role",
+        "optionsA": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "spice",
+              "name": "Spice Trader",
+              "mult": 1,
+              "weight": 1
+            },
+            {
+              "id": "cloth",
+              "name": "Fine Cloth Merchant",
+              "mult": 1,
+              "weight": 1
+            }
+          ]
+        },
+        "optionsB": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "caravan",
+              "name": "Caravan Master",
+              "mult": 1,
+              "weight": 1
+            },
+            {
+              "id": "factor",
+              "name": "Trade Factor",
+              "mult": 1,
+              "weight": 1
+            }
+          ]
+        }
+      },
+      "origins": {
+        "mode": "append",
+        "items": [
+          {
+            "name": "Merchant's Child",
+            "stage": 0,
+            "resources": {}
+          },
+          {
+            "name": "Disgraced Factor",
+            "stage": 1,
+            "resources": {}
+          }
+        ]
+      },
+      "characterPools": {
+        "bodies": [
+          "Caravan Build",
+          "Ledger Frame"
+        ],
+        "aptitudes": [
+          "Haggling",
+          "Trade Route Lore"
+        ],
+        "techniques": [
+          "Appraise Goods",
+          "Caravan Guard Coordination"
+        ],
+        "professions": [
+          "Merchant",
+          "Caravan Master"
+        ],
+        "regions": [
+          "Trade City",
+          "Border Market"
+        ],
+        "places": [
+          "Guild Exchange",
+          "Caravan Yard"
+        ]
+      },
+      "scenarioContext": {
+        "tagline": "Profit is the true magic.",
+        "worldName": "Another Life in Aethelgard — Merchant Reincarnation"
+      }
+    },
+    "presentation": {
+      "skin": {
+        "badge": "💰",
+        "titles": {
+          "start": "Merchant"
+        }
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "merchant_reincarnation",
+      "kind": "variant-package-contribution",
+      "payload": {
+        "id": "merchant_reincarnation",
+        "name": "Merchant Reincarnation",
+        "tagline": "Profit is the true magic.",
+        "worldName": "Another Life in Aethelgard — Merchant Reincarnation",
+        "lore": {
+          "premise": "You reincarnated as a merchant's child with modern business knowledge. Trade routes, guilds, and market manipulation are your weapons.",
+          "canon": {
+            "mode": "append",
+            "items": [
+              "Trade guilds control regional markets and set prices.",
+              "Caravans carry goods between cities through dangerous wilds."
+            ]
+          },
+          "rules": {
+            "mode": "append",
+            "items": [
+              "Capital and connections decide your trade tier.",
+              "Market crashes and bandit raids are real risks."
+            ]
+          },
+          "tone": "Economic fantasy with trading stakes.",
+          "tropes": {
+            "mode": "replace",
+            "items": [
+              "Trade Caravan",
+              "Market Corner",
+              "Guild Ledger",
+              "Smuggler Route"
+            ]
+          }
+        },
+        "traits": {
+          "labelA": "Trade Good",
+          "labelB": "Merchant Role",
+          "optionsA": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "spice",
+                "name": "Spice Trader",
+                "mult": 1,
+                "weight": 1
+              },
+              {
+                "id": "cloth",
+                "name": "Fine Cloth Merchant",
+                "mult": 1,
+                "weight": 1
+              }
+            ]
+          },
+          "optionsB": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "caravan",
+                "name": "Caravan Master",
+                "mult": 1,
+                "weight": 1
+              },
+              {
+                "id": "factor",
+                "name": "Trade Factor",
+                "mult": 1,
+                "weight": 1
+              }
+            ]
+          }
+        },
+        "origins": {
+          "mode": "append",
+          "items": [
+            {
+              "name": "Merchant's Child",
+              "stage": 0,
+              "resources": {}
+            },
+            {
+              "name": "Disgraced Factor",
+              "stage": 1,
+              "resources": {}
+            }
+          ]
+        },
+        "pool": {
+          "bodies": [
+            "Caravan Build",
+            "Ledger Frame"
+          ],
+          "aptitudes": [
+            "Haggling",
+            "Trade Route Lore"
+          ],
+          "techniques": [
+            "Appraise Goods",
+            "Caravan Guard Coordination"
+          ],
+          "professions": [
+            "Merchant",
+            "Caravan Master"
+          ],
+          "regions": [
+            "Trade City",
+            "Border Market"
+          ],
+          "places": [
+            "Guild Exchange",
+            "Caravan Yard"
+          ]
+        },
+        "skin": {
+          "badge": "💰",
+          "titles": {
+            "start": "Merchant"
+          }
+        },
+        "mainId": "isekai"
+      },
+      "provenance": {
+        "legacyId": "merchant_reincarnation",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/merchant_reincarnation.json",
+        "sourcePath": "",
+        "sourceHash": "70cdabf0f9d6ec33317e371c42d0ee3c2de8e0c04c338987135d111758c10dad"
+      }
+    },
+    "sourceHash": "554aec96884a26968de0564b3f84247f3542c0bbbe2cd4dabe67b75013ec077f",
+    "sourcePayloadHash": "70cdabf0f9d6ec33317e371c42d0ee3c2de8e0c04c338987135d111758c10dad",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "variants",
+      "legacyParent": "isekai",
+      "classification": "arrival-transition-overlay",
+      "mappedKeys": [
+        "lore",
+        "canon",
+        "worldRules",
+        "traits",
+        "origins",
+        "characterPools",
+        "scenarioContext"
+      ],
+      "mergePolicyCoverage": [
+        "content/lore/tropes",
+        "content/canon",
+        "content/worldRules",
+        "content/traits/optionsA",
+        "content/traits/optionsB",
+        "content/origins",
+        "content/characterPools"
+      ],
+      "h5_6a": {
+        "taxonomyReason": "Isekai is an arrival/transition premise, not a world foundation. It composes with a selected destination-world foundation; all current foundations are eligible subject to campaign review.",
+        "runtimeActivation": "deferred-to-H5.6h"
+      }
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "world-variant",
+      "subtype": null,
+      "method": "context_inferred",
+      "confidence": "medium",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [
+            "commerce"
+          ],
+          "candidateEffectFamilies": [
+            "commerce"
+          ],
+          "evidence": "name-description-and-preserved-payload-keyword-match"
+        }
+      },
+      "executionLifecycle": [
+        "validate-parent-and-compatibility",
+        "compose-variant-contributions",
+        "resolve-merge-policy"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "66120a39ee4e53c2f32e3dcfda6e9e864a92943a741d7389b468a172863ed338"
+  }
+}

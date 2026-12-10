@@ -1,0 +1,197 @@
+{
+  "id": "content.character-traits.dungeon_diver_traits",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "dungeon_diver_traits",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "character-traits"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/character-traits/dungeon_diver_traits.json",
+    "legacyIds": [
+      "character-traits:dungeon_diver_traits"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "trait",
+      "name": "dungeon_diver_traits",
+      "customFields": {
+        "legacyPayload": {
+          "labelA": "Dive Role",
+          "labelB": "Dungeon Affinity",
+          "optionsA": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "vanguard",
+                "name": "Vanguard",
+                "mult": 1,
+                "weight": 1
+              },
+              {
+                "id": "scout",
+                "name": "Dungeon Scout",
+                "mult": 1,
+                "weight": 1
+              }
+            ]
+          },
+          "optionsB": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "core",
+                "name": "Core Attuned",
+                "mult": 1,
+                "weight": 1
+              },
+              {
+                "id": "relic",
+                "name": "Relic Hunter",
+                "mult": 1,
+                "weight": 1
+              }
+            ]
+          }
+        },
+        "sourceCollection": "character-traits"
+      },
+      "mechanicalProfile": {
+        "domain": "trait",
+        "operationalLifecycle": [
+          "validate-content-contract",
+          "resolve-context",
+          "expose-content-to-caller",
+          "record-use"
+        ],
+        "candidateEffectFamilies": [],
+        "completionStatus": "definition_ready_handler_required",
+        "assumptionsRequireReview": true
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "dungeon_diver_traits",
+      "kind": "definition",
+      "payload": {
+        "labelA": "Dive Role",
+        "labelB": "Dungeon Affinity",
+        "optionsA": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "vanguard",
+              "name": "Vanguard",
+              "mult": 1,
+              "weight": 1
+            },
+            {
+              "id": "scout",
+              "name": "Dungeon Scout",
+              "mult": 1,
+              "weight": 1
+            }
+          ]
+        },
+        "optionsB": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "core",
+              "name": "Core Attuned",
+              "mult": 1,
+              "weight": 1
+            },
+            {
+              "id": "relic",
+              "name": "Relic Hunter",
+              "mult": 1,
+              "weight": 1
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "legacyId": "dungeon_diver",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/dungeon_diver.json",
+        "sourcePath": "traits",
+        "sourceHash": "2eba6ac4477548d3637e1857b05c65127f798c90e01bc1f3fc332b4b2c7e34ef"
+      }
+    },
+    "sourceHash": "75490ddc2dc3eb299c49b98f11e4ed7e8c406c353645a9b7ed6e81d5f4d89f7d",
+    "sourcePayloadHash": "463acde92e8b08b56182dde3c874a44b513c7013ae3ebf206ff43aa52e840e72",
+    "legacyAliases": [
+      "dungeon_diver_traits"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "character-traits",
+      "sourceFile": "dungeon_diver_traits.json",
+      "sourceFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ],
+      "unmappedPayloadFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ]
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "trait",
+      "subtype": "trait",
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-content-contract",
+        "resolve-context",
+        "expose-content-to-caller",
+        "record-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "3b72209ba2c60dd52801555c4291089b18edc17a538a1e6bb06fe776f48d3fa6"
+  }
+}

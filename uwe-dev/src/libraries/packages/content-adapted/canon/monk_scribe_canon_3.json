@@ -1,0 +1,103 @@
+{
+  "id": "content.canon.monk_scribe_canon_3",
+  "type": "canon-entry",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "monk_scribe_canon_3",
+  "description": "",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/canon/monk_scribe_canon_3.json",
+    "legacyIds": [
+      "canon:monk_scribe_canon_3"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5a-direct-text-semantic-adapter-v1",
+    "notes": [
+      "Original source record retained without field loss in extensions.migrationRecord.",
+      "Authority/domain/category defaults are explicitly marked as migration classifications, not asserted source facts."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Legacy compatibility was not inferred where no explicit structured references existed."
+    ]
+  },
+  "contributions": {
+    "entry": {
+      "key": "monk_scribe_canon_3",
+      "statement": "Scriptorium work is slow, silent, and rarely rewarded beyond daily bread.",
+      "authority": "provisional",
+      "scope": "variant",
+      "source": {
+        "type": "legacy-migration",
+        "id": "monk_scribe"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "monk_scribe_canon_3",
+      "kind": "definition",
+      "payload": {
+        "text": "Scriptorium work is slow, silent, and rarely rewarded beyond daily bread.",
+        "scope": "variant"
+      },
+      "provenance": {
+        "legacyId": "monk_scribe",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/monk_scribe.json",
+        "sourcePath": "lore.canon.items[2]",
+        "sourceHash": "b9d8aa7a5ed62554275029965e451b7bd99024ed0a6fc77de99fd595bc2bec43"
+      }
+    },
+    "sourceHash": "af7a350d9b6832655d88d32e71120290fd004c158b3e91b0073c721bacda3305",
+    "sourcePayloadHash": "14489a7ffce6371b6a7cab5b8161dbe0277e42a07153bb775db10c2b206d5708",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "canon",
+      "contributionKey": "entry",
+      "classification": "direct-text-field"
+    },
+    "rawLegacyAliases": [
+      "monk_scribe_canon_3"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "knowledge",
+      "subtype": null,
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "scope"
+        ],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-authority-and-scope",
+        "retrieve-context",
+        "apply-canon-or-lore-constraint",
+        "record-knowledge-reference"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "a28184ae7156d7e5fdc417f484ebf7bc838605c71ce7363da5fae245631473cb"
+  }
+}

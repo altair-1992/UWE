@@ -1,0 +1,130 @@
+{
+  "id": "content.narrative-profiles.concise",
+  "type": "narrative-profile",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Concise",
+  "description": "Keeps narration economical while preserving important decisions and consequences.",
+  "tags": [
+    "compact"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/narrative-profiles/concise.json",
+    "legacyIds": [
+      "narrative-profile:concise"
+    ],
+    "legacyCategory": "narrative-profile",
+    "transformation": "h5.5d-narrative-profile-adapter-v1",
+    "notes": [
+      "Narrative profile is presentation-only; it does not modify world mechanics or simulation outcomes.",
+      "Required voice value \"unspecified\" is an adapter placeholder because no legacy voice field exists.",
+      "Legacy controls are preserved without reinterpreting their scale or semantics beyond their original keys."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation compatibility restriction is inferred from this source."
+    ]
+  },
+  "contributions": {
+    "profile": {
+      "name": "Concise",
+      "voice": "unspecified",
+      "tone": [],
+      "constraints": [],
+      "styleRefs": [],
+      "controls": {
+        "proseDensity": 25,
+        "sceneDetail": 35,
+        "pacing": 75
+      },
+      "legacyMetadata": {},
+      "adapterMetadata": {
+        "voiceStatus": "not-specified-in-legacy",
+        "voiceValueIsPlaceholder": true,
+        "toneStatus": "not-inferred-from-tags",
+        "controlsStatus": "preserved-exactly",
+        "presentationOnly": true
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "concise",
+      "kind": "narrative-profile",
+      "payload": {
+        "id": "concise",
+        "name": "Concise",
+        "description": "Keeps narration economical while preserving important decisions and consequences.",
+        "tags": [
+          "compact"
+        ],
+        "controls": {
+          "proseDensity": 25,
+          "sceneDetail": 35,
+          "pacing": 75
+        }
+      },
+      "provenance": {
+        "legacyId": "concise",
+        "legacyCategory": "narrative-profile",
+        "sourceFile": "engine/creation-extension-system.js",
+        "snapshotFile": "narrative/concise.json",
+        "sourcePath": "",
+        "sourceHash": "8a23ccfaa840ca61711d12d9f28526022fccd71b1ae92240f92943db8debc597"
+      }
+    },
+    "sourceHash": "9e8e02560887d4704429e6c692750b932f8cdd30f888a01733f2c976960709f9",
+    "sourcePayloadHash": "8a23ccfaa840ca61711d12d9f28526022fccd71b1ae92240f92943db8debc597",
+    "legacyAliases": [
+      "concise"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "narrative-profiles",
+      "snapshotFile": "libraries/legacy-snapshots/narrative/concise.json",
+      "snapshotPayloadHash": "8a23ccfaa840ca61711d12d9f28526022fccd71b1ae92240f92943db8debc597",
+      "controlKeys": [
+        "pacing",
+        "proseDensity",
+        "sceneDetail"
+      ],
+      "controlMetricCount": 3,
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "bd3fe5d95959c86d9ba7d65a334fa03e334884edba837360b3d6adc29dc2c1c6"
+  }
+}

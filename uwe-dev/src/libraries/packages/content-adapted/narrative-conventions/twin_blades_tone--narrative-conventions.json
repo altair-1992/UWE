@@ -1,0 +1,108 @@
+{
+  "id": "content.narrative-conventions.twin_blades_tone",
+  "type": "narrative-convention",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Dual-wielding flair, synchronized combat, blade dance.",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "narrative-conventions"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/narrative-conventions/twin_blades_tone.json",
+    "legacyIds": [
+      "narrative-conventions:twin_blades_tone"
+    ],
+    "legacyCategory": "narrative-conventions",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Narrative convention is narration-only; no simulation or character mechanics are inferred.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "convention": {
+      "kind": "tone",
+      "value": "Dual-wielding flair, synchronized combat, blade dance.",
+      "text": "Dual-wielding flair, synchronized combat, blade dance.",
+      "application": "narrative-only",
+      "customFields": {
+        "type": "tone",
+        "text": "Dual-wielding flair, synchronized combat, blade dance."
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "twin_blades_tone",
+      "kind": "definition",
+      "payload": {
+        "type": "tone",
+        "text": "Dual-wielding flair, synchronized combat, blade dance."
+      },
+      "provenance": {
+        "legacyId": "twin_blades",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/twin_blades.json",
+        "sourcePath": "lore.tone",
+        "sourceHash": "2978bdc28bbd1d67b3ff992c623c71b86e9edf0a422cb58b67800e3852dcfe69"
+      }
+    },
+    "sourceHash": "841a6685842f6e6bc304b70807cdca99ade41d7f21d862a5ef800dd1ed0e72f4",
+    "sourcePayloadHash": "a35e42d9919f1439eeda77c38060f43cdc681c6b4810d722669dcc5e3a2b5bec",
+    "legacyAliases": [
+      "twin_blades"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "narrative-conventions",
+      "sourceFile": "twin_blades_tone.json",
+      "sourceFields": [
+        "text",
+        "type"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "4053d12adca32bf5cb3029138f0722b5e8b656cba85b767e8f6f13cc25cab2a0"
+  }
+}

@@ -1,0 +1,174 @@
+{
+  "id": "source_legacy_variant_vmmorpg",
+  "kind": "source-record-preservation",
+  "payload": {
+    "id": "vmmorpg",
+    "name": "VMMO Player",
+    "tagline": "You are a player in a living virtual world — guilds, raids, respawns, and rank-ups are your reality.",
+    "worldName": "Aether Online — VMMO Player",
+    "lore": {
+      "premise": "You awoke inside Aether Online, a full-dive virtual world where guild politics, raid lockouts, respawn timers, and daily quests govern life. Patch notes drop as world events, and server resets reshuffle the landscape overnight. You start as a rookie and must grind, train, and bond with teammates to rise through the ranks.",
+      "canon": {
+        "mode": "append",
+        "items": [
+          "Players respawn at bind points after death, with a durability and XP penalty.",
+          "Guilds control territory, raid slots, and server-first achievements.",
+          "Daily quests and weekly raids are the main progression gates.",
+          "Server events and patch notes rewrite world rules without warning.",
+          "Rank is earned through effort and teamwork, not just gear or level."
+        ]
+      },
+      "rules": {
+        "mode": "append",
+        "items": [
+          "Death penalty: lose carried currency and XP on respawn.",
+          "Raid lockouts reset weekly — missing a raid week delays progression.",
+          "Party bonding multiplies XP and loot drops.",
+          "PvP duels between players are allowed in designated arenas."
+        ]
+      },
+      "tone": "Virtual MMO, guild drama, raid culture, respawn mechanics, shonen growth.",
+      "tropes": {
+        "mode": "append",
+        "items": [
+          "Player avatar",
+          "Guild system",
+          "Raid mechanics",
+          "Respawn / death penalty",
+          "Rank climb",
+          "Team bonding",
+          "Server event"
+        ]
+      }
+    },
+    "traits": {
+      "labelA": "Character Class",
+      "labelB": "Guild Role",
+      "optionsA": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "tank",
+            "name": "Tank / Guardian",
+            "mult": 1.15,
+            "weight": 9
+          },
+          {
+            "id": "dps",
+            "name": "Damage Dealer",
+            "mult": 1.25,
+            "weight": 6
+          },
+          {
+            "id": "healer",
+            "name": "Healer / Support",
+            "mult": 1.1,
+            "weight": 10
+          }
+        ]
+      },
+      "optionsB": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "guild_leader",
+            "name": "Guild Leader",
+            "mult": 1.1,
+            "weight": 8
+          },
+          {
+            "id": "raid_leader",
+            "name": "Raid Leader",
+            "mult": 1.15,
+            "weight": 7
+          },
+          {
+            "id": "rookie",
+            "name": "Rookie Player",
+            "mult": 1.05,
+            "weight": 12
+          }
+        ]
+      }
+    },
+    "origins": {
+      "mode": "append",
+      "items": [
+        {
+          "name": "Day-One Player",
+          "stage": 0,
+          "resources": {}
+        },
+        {
+          "name": "Beta Tester",
+          "stage": 1,
+          "resources": {}
+        },
+        {
+          "name": "Late Joiner",
+          "stage": 1,
+          "resources": {}
+        }
+      ]
+    },
+    "pool": {
+      "namingConvention": "Mixed",
+      "sampleNames": [
+        "John Wu",
+        "Peter Sato",
+        "Maria Chen",
+        "David Park"
+      ],
+      "bodies": [
+        "Avatar Frame",
+        "Player Character Build",
+        "NPC-Model Physique"
+      ],
+      "aptitudes": [
+        "Combo Rotation",
+        "Aggro Management",
+        "AoE Rotation",
+        "Healing Rotation"
+      ],
+      "techniques": [
+        "Auto-Attack Chain",
+        "Ultimate Ability",
+        "Crowd Control",
+        "Heal Over Time"
+      ],
+      "professions": [
+        "Raider",
+        "Crafter",
+        "Trader",
+        "PvP Player"
+      ],
+      "regions": [
+        "Starting Zone",
+        "Raid Instance",
+        "PvP Battleground",
+        "Capital City"
+      ],
+      "places": [
+        "Bind Point",
+        "Auction House",
+        "Guild Hall",
+        "Respawn Shrine"
+      ]
+    },
+    "skin": {
+      "badge": "🎮",
+      "titles": {
+        "start": "Player Avatar"
+      }
+    },
+    "mainId": "shounen"
+  },
+  "provenance": {
+    "legacyId": "vmmorpg",
+    "legacyCategory": "legacy-variant",
+    "sourceFile": "data/preset-variants.js",
+    "snapshotFile": "variants/vmmorpg.json",
+    "sourcePath": "",
+    "sourceHash": "8e316b4566cbff55d472cb3374d9ee713e57e2574a1014964e8f3990542d4f7c"
+  }
+}

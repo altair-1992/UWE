@@ -1,0 +1,257 @@
+{
+  "id": "content.character-traits.system_gates_traits",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "system_gates_traits",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "character-traits"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/character-traits/system_gates_traits.json",
+    "legacyIds": [
+      "character-traits:system_gates_traits"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "trait",
+      "name": "system_gates_traits",
+      "customFields": {
+        "legacyPayload": {
+          "labelA": "Awakening Class",
+          "labelB": "System Blessing",
+          "optionsA": [
+            {
+              "id": "Fighter",
+              "name": "Vanguard Fighter",
+              "mult": 1,
+              "weight": 30
+            },
+            {
+              "id": "Assassin",
+              "name": "Shadow Assassin",
+              "mult": 1.1,
+              "weight": 22
+            },
+            {
+              "id": "Mage",
+              "name": "Elemental Mage",
+              "mult": 1.1,
+              "weight": 22
+            },
+            {
+              "id": "Healer",
+              "name": "Support / Healer",
+              "mult": 1,
+              "weight": 16
+            },
+            {
+              "id": "Summoner",
+              "name": "Sovereign Summoner",
+              "mult": 1.4,
+              "weight": 10
+            },
+            {
+              "id": "Ranger",
+              "name": "Longshot Ranger",
+              "mult": 1.12,
+              "weight": 14
+            }
+          ],
+          "optionsB": [
+            {
+              "id": "Standard",
+              "name": "Fixed Awakening",
+              "mult": 0.9,
+              "weight": 60
+            },
+            {
+              "id": "Player",
+              "name": "System Player",
+              "mult": 1.5,
+              "weight": 20
+            },
+            {
+              "id": "Regressor",
+              "name": "Timeline Regressor",
+              "mult": 1.6,
+              "weight": 12
+            },
+            {
+              "id": "SovereignVessel",
+              "name": "Sovereign Vessel",
+              "mult": 1.8,
+              "weight": 8
+            }
+          ]
+        },
+        "sourceCollection": "character-traits"
+      },
+      "mechanicalProfile": {
+        "domain": "trait",
+        "operationalLifecycle": [
+          "validate-content-contract",
+          "resolve-context",
+          "expose-content-to-caller",
+          "record-use"
+        ],
+        "candidateEffectFamilies": [],
+        "completionStatus": "definition_ready_handler_required",
+        "assumptionsRequireReview": true
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "system_gates_traits",
+      "kind": "definition",
+      "payload": {
+        "labelA": "Awakening Class",
+        "labelB": "System Blessing",
+        "optionsA": [
+          {
+            "id": "Fighter",
+            "name": "Vanguard Fighter",
+            "mult": 1,
+            "weight": 30
+          },
+          {
+            "id": "Assassin",
+            "name": "Shadow Assassin",
+            "mult": 1.1,
+            "weight": 22
+          },
+          {
+            "id": "Mage",
+            "name": "Elemental Mage",
+            "mult": 1.1,
+            "weight": 22
+          },
+          {
+            "id": "Healer",
+            "name": "Support / Healer",
+            "mult": 1,
+            "weight": 16
+          },
+          {
+            "id": "Summoner",
+            "name": "Sovereign Summoner",
+            "mult": 1.4,
+            "weight": 10
+          },
+          {
+            "id": "Ranger",
+            "name": "Longshot Ranger",
+            "mult": 1.12,
+            "weight": 14
+          }
+        ],
+        "optionsB": [
+          {
+            "id": "Standard",
+            "name": "Fixed Awakening",
+            "mult": 0.9,
+            "weight": 60
+          },
+          {
+            "id": "Player",
+            "name": "System Player",
+            "mult": 1.5,
+            "weight": 20
+          },
+          {
+            "id": "Regressor",
+            "name": "Timeline Regressor",
+            "mult": 1.6,
+            "weight": 12
+          },
+          {
+            "id": "SovereignVessel",
+            "name": "Sovereign Vessel",
+            "mult": 1.8,
+            "weight": 8
+          }
+        ]
+      },
+      "provenance": {
+        "legacyId": "system_gates",
+        "legacyCategory": "legacy-preset",
+        "sourceFile": "data/presets.js",
+        "snapshotFile": "legacy-presets/system_gates.json",
+        "sourcePath": "traits",
+        "sourceHash": "7dd86c2924363c89c82c938bddadf5604aa9cce990283b4334674a516f584062"
+      }
+    },
+    "sourceHash": "116b506015c64725e26b2d842fa7c687eafdc31c5ffbfa6dc336e7429c9b469c",
+    "sourcePayloadHash": "ffacaccdc62d72967136f64e05b7fccc2c451e7930138e07b0dbb080d94bbf18",
+    "legacyAliases": [
+      "system_gates_traits"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "character-traits",
+      "sourceFile": "system_gates_traits.json",
+      "sourceFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ],
+      "unmappedPayloadFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ]
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "trait",
+      "subtype": "trait",
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-content-contract",
+        "resolve-context",
+        "expose-content-to-caller",
+        "record-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "6b218fa65763e9a2089d66b08ad5848de4c0a362f9f07e22972ea5a89e4d8389"
+  }
+}

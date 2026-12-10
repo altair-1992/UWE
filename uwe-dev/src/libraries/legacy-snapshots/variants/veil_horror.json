@@ -1,0 +1,129 @@
+{
+  "legacyId": "veil_horror",
+  "category": "legacy-variant",
+  "sourceFile": "data/preset-variants.js",
+  "owners": [
+    "urban_fantasy"
+  ],
+  "payload": {
+    "id": "veil_horror",
+    "name": "Veil Horror",
+    "tagline": "Something slipped through the Veil — and it is hunting the city.",
+    "worldName": "Midnight Veil City — Veil Horror",
+    "lore": {
+      "premise": "An entity that should not exist breached the Veil and now stalks the city's shadows. You are among the few who can see it, and you must survive while uncovering what it wants before the district falls.",
+      "canon": {
+        "mode": "append",
+        "items": [
+          "Eldritch breaches warp local reality — gravity, time, and sound behave wrongly near the horror.",
+          "The Veil is thinning in certain districts, letting horrors slip through unnoticed.",
+          "Sanity erodes with every encounter; some investigators never recover their minds."
+        ]
+      },
+      "rules": {
+        "mode": "append",
+        "items": [
+          "Direct eye contact with a horror inflicts mental trauma that lingers.",
+          "Ordinary weapons cannot harm Veil horrors — only warded, enchanted, or silver-iron items work."
+        ]
+      },
+      "tone": "Cosmic horror, urban dread, sanity loss, unseen threats, creeping unease.",
+      "tropes": {
+        "mode": "append",
+        "items": [
+          "Eldritch breach",
+          "Sanity erosion",
+          "Unseen stalker",
+          "Veil thinning",
+          "Reality warp"
+        ]
+      }
+    },
+    "traits": {
+      "labelA": "Exposure Level",
+      "labelB": "Protection Method",
+      "optionsA": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "touched",
+            "name": "Veil-Touched",
+            "mult": 1.15,
+            "weight": 8
+          },
+          {
+            "id": "marked",
+            "name": "Horror-Marked",
+            "mult": 1.25,
+            "weight": 5
+          }
+        ]
+      },
+      "optionsB": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "warded_gear",
+            "name": "Warded Gear",
+            "mult": 1.1,
+            "weight": 10
+          },
+          {
+            "id": "silver_iron",
+            "name": "Silver-Iron Arms",
+            "mult": 1.15,
+            "weight": 7
+          }
+        ]
+      }
+    },
+    "origins": {
+      "mode": "append",
+      "items": [
+        {
+          "name": "Eyewitness Survivor",
+          "stage": 0,
+          "resources": {}
+        },
+        {
+          "name": "Former Warden",
+          "stage": 1,
+          "resources": {}
+        }
+      ]
+    },
+    "pool": {
+      "bodies": [
+        "Hollow-Eyed Frame",
+        "Shaken Survivor Build"
+      ],
+      "aptitudes": [
+        "Veil Lore",
+        "Horror Etiology"
+      ],
+      "techniques": [
+        "Ward Snap",
+        "Silver Strike"
+      ],
+      "professions": [
+        "Occult Researcher",
+        "Street Preacher"
+      ],
+      "regions": [
+        "Old Cathedral Quarter",
+        "Abandoned Subway"
+      ],
+      "places": [
+        "Sanctum Bookshelf",
+        "Breach Site"
+      ]
+    },
+    "skin": {
+      "badge": "👁️",
+      "titles": {
+        "start": "Veil Witness"
+      }
+    },
+    "mainId": "urban_fantasy"
+  }
+}

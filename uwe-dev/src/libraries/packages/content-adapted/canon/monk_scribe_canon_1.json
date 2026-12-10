@@ -1,0 +1,103 @@
+{
+  "id": "content.canon.monk_scribe_canon_1",
+  "type": "canon-entry",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "monk_scribe_canon_1",
+  "description": "",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/canon/monk_scribe_canon_1.json",
+    "legacyIds": [
+      "canon:monk_scribe_canon_1"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5a-direct-text-semantic-adapter-v1",
+    "notes": [
+      "Original source record retained without field loss in extensions.migrationRecord.",
+      "Authority/domain/category defaults are explicitly marked as migration classifications, not asserted source facts."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Legacy compatibility was not inferred where no explicit structured references existed."
+    ]
+  },
+  "contributions": {
+    "entry": {
+      "key": "monk_scribe_canon_1",
+      "statement": "Monasteries hold land, courts, and the kingdom’s collective memory.",
+      "authority": "provisional",
+      "scope": "variant",
+      "source": {
+        "type": "legacy-migration",
+        "id": "monk_scribe"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "monk_scribe_canon_1",
+      "kind": "definition",
+      "payload": {
+        "text": "Monasteries hold land, courts, and the kingdom’s collective memory.",
+        "scope": "variant"
+      },
+      "provenance": {
+        "legacyId": "monk_scribe",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/monk_scribe.json",
+        "sourcePath": "lore.canon.items[0]",
+        "sourceHash": "b9d8aa7a5ed62554275029965e451b7bd99024ed0a6fc77de99fd595bc2bec43"
+      }
+    },
+    "sourceHash": "348d2022639288d02cb38e4ce36f6c61101dd3182c94180aa7894f044d2aaca6",
+    "sourcePayloadHash": "0e7a9920a2fedd6bfeb2e73f8a118c1b7967af1414176ad125908f95172f9601",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "canon",
+      "contributionKey": "entry",
+      "classification": "direct-text-field"
+    },
+    "rawLegacyAliases": [
+      "monk_scribe_canon_1"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "knowledge",
+      "subtype": null,
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "scope"
+        ],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-authority-and-scope",
+        "retrieve-context",
+        "apply-canon-or-lore-constraint",
+        "record-knowledge-reference"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "3a867e99b321e6faf1ae2e121020e61ec56c0fa632ee29ff29321f5edcfc7095"
+  }
+}

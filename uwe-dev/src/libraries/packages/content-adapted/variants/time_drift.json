@@ -1,0 +1,394 @@
+{
+  "id": "content.variants.time_drift",
+  "type": "variant",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Time Drifter",
+  "description": "You slipped between seconds — and now history wobbles around you.",
+  "tags": [
+    "h5.6a-reconciled",
+    "temporal-mechanics-overlay",
+    "legacy-parent:time_timelines"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/variants/time_drift.json",
+    "legacyIds": [
+      "variants:time_drift",
+      "time_drift"
+    ],
+    "legacyCategory": "variant-package-contribution",
+    "transformation": "h5.6a-cross-foundation-taxonomy-adapter-v1",
+    "notes": [
+      "Time Timelines is a temporal-mechanics layer, not a world foundation. It composes with a selected world foundation.",
+      "Full original source record retained in extensions.migrationRecord.",
+      "Cross-foundation compatibility is permissive; campaign composition must validate conflicts before activation."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "foundations": [
+      "content.foundations.cultivation",
+      "content.foundations.custom",
+      "content.foundations.grimdark",
+      "content.foundations.high_fantasy",
+      "content.foundations.low_fantasy",
+      "content.foundations.post_apocalyptic",
+      "content.foundations.scifi",
+      "content.foundations.seafaring",
+      "content.foundations.system_gates",
+      "content.foundations.tower_trials",
+      "content.foundations.urban_fantasy",
+      "content.foundations.wuxia"
+    ],
+    "notes": [
+      "Time Timelines is a temporal-mechanics layer, not a world foundation. It composes with a selected world foundation.",
+      "No foundation is silently selected as the sole parent."
+    ]
+  },
+  "contributions": {
+    "parentFoundations": [
+      "content.foundations.cultivation",
+      "content.foundations.custom",
+      "content.foundations.grimdark",
+      "content.foundations.high_fantasy",
+      "content.foundations.low_fantasy",
+      "content.foundations.post_apocalyptic",
+      "content.foundations.scifi",
+      "content.foundations.seafaring",
+      "content.foundations.system_gates",
+      "content.foundations.tower_trials",
+      "content.foundations.urban_fantasy",
+      "content.foundations.wuxia"
+    ],
+    "mergePolicy": {
+      "content/lore/tropes": "replace",
+      "content/canon": "add",
+      "content/worldRules": "add",
+      "content/traits/optionsA": "add",
+      "content/traits/optionsB": "add",
+      "content/origins": "add",
+      "content/characterPools": "extend"
+    },
+    "content": {
+      "lore": {
+        "premise": "You drifted out of your own time and now exist between moments. Events shift around you, and you can see timelines branching like rivers.",
+        "tone": "Temporal disorientation, branching histories, lost identity.",
+        "tropes": {
+          "mode": "replace",
+          "items": [
+            "Timeline branching",
+            "Past self encounter",
+            "Ripple effect",
+            "Time slip"
+          ]
+        }
+      },
+      "canon": {
+        "mode": "append",
+        "items": [
+          "Time drifters perceive multiple timelines at once.",
+          "Small changes ripple outward unpredictably.",
+          "Returning to your own time may be impossible."
+        ]
+      },
+      "worldRules": {
+        "mode": "append",
+        "items": [
+          "Touching your past self causes a paradox event.",
+          "Changing a major event spawns a new timeline branch."
+        ]
+      },
+      "traits": {
+        "labelA": "Drift Sense",
+        "labelB": "Temporal Anchor",
+        "optionsA": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "thread_seer",
+              "name": "Thread Seer",
+              "mult": 1.2,
+              "weight": 8
+            },
+            {
+              "id": "echo_listener",
+              "name": "Echo Listener",
+              "mult": 1.15,
+              "weight": 9
+            }
+          ]
+        },
+        "optionsB": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "anchor_object",
+              "name": "Anchor Object",
+              "mult": 1.1,
+              "weight": 12
+            },
+            {
+              "id": "moment_step",
+              "name": "Moment Step",
+              "mult": 1.25,
+              "weight": 6
+            }
+          ]
+        }
+      },
+      "origins": {
+        "mode": "append",
+        "items": [
+          {
+            "name": "Accidental Drifter",
+            "stage": 0,
+            "resources": {}
+          },
+          {
+            "name": "Experimental Subject",
+            "stage": 1,
+            "resources": {}
+          }
+        ]
+      },
+      "characterPools": {
+        "bodies": [
+          "Temporal-Fluid Frame",
+          "Drift-Touched Build"
+        ],
+        "aptitudes": [
+          "Timeline Reading",
+          "Paradox Avoidance"
+        ],
+        "techniques": [
+          "Moment Rewind",
+          "Echo Step"
+        ],
+        "professions": [
+          "Time Drifter",
+          "Chrononaut"
+        ],
+        "regions": [
+          "Between Moments",
+          "Fracture Point"
+        ],
+        "places": [
+          "Convergence Nexus",
+          "Still Point"
+        ]
+      },
+      "scenarioContext": {
+        "tagline": "You slipped between seconds — and now history wobbles around you.",
+        "worldName": "Chronos Fracture — Time Drifter"
+      }
+    },
+    "presentation": {
+      "skin": {
+        "badge": "⏳",
+        "titles": {
+          "start": "Time Drifter"
+        }
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "time_drift",
+      "kind": "variant-package-contribution",
+      "payload": {
+        "id": "time_drift",
+        "name": "Time Drifter",
+        "tagline": "You slipped between seconds — and now history wobbles around you.",
+        "worldName": "Chronos Fracture — Time Drifter",
+        "lore": {
+          "premise": "You drifted out of your own time and now exist between moments. Events shift around you, and you can see timelines branching like rivers.",
+          "canon": {
+            "mode": "append",
+            "items": [
+              "Time drifters perceive multiple timelines at once.",
+              "Small changes ripple outward unpredictably.",
+              "Returning to your own time may be impossible."
+            ]
+          },
+          "rules": {
+            "mode": "append",
+            "items": [
+              "Touching your past self causes a paradox event.",
+              "Changing a major event spawns a new timeline branch."
+            ]
+          },
+          "tone": "Temporal disorientation, branching histories, lost identity.",
+          "tropes": {
+            "mode": "replace",
+            "items": [
+              "Timeline branching",
+              "Past self encounter",
+              "Ripple effect",
+              "Time slip"
+            ]
+          }
+        },
+        "traits": {
+          "labelA": "Drift Sense",
+          "labelB": "Temporal Anchor",
+          "optionsA": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "thread_seer",
+                "name": "Thread Seer",
+                "mult": 1.2,
+                "weight": 8
+              },
+              {
+                "id": "echo_listener",
+                "name": "Echo Listener",
+                "mult": 1.15,
+                "weight": 9
+              }
+            ]
+          },
+          "optionsB": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "anchor_object",
+                "name": "Anchor Object",
+                "mult": 1.1,
+                "weight": 12
+              },
+              {
+                "id": "moment_step",
+                "name": "Moment Step",
+                "mult": 1.25,
+                "weight": 6
+              }
+            ]
+          }
+        },
+        "origins": {
+          "mode": "append",
+          "items": [
+            {
+              "name": "Accidental Drifter",
+              "stage": 0,
+              "resources": {}
+            },
+            {
+              "name": "Experimental Subject",
+              "stage": 1,
+              "resources": {}
+            }
+          ]
+        },
+        "pool": {
+          "bodies": [
+            "Temporal-Fluid Frame",
+            "Drift-Touched Build"
+          ],
+          "aptitudes": [
+            "Timeline Reading",
+            "Paradox Avoidance"
+          ],
+          "techniques": [
+            "Moment Rewind",
+            "Echo Step"
+          ],
+          "professions": [
+            "Time Drifter",
+            "Chrononaut"
+          ],
+          "regions": [
+            "Between Moments",
+            "Fracture Point"
+          ],
+          "places": [
+            "Convergence Nexus",
+            "Still Point"
+          ]
+        },
+        "skin": {
+          "badge": "⏳",
+          "titles": {
+            "start": "Time Drifter"
+          }
+        },
+        "mainId": "time_timelines"
+      },
+      "provenance": {
+        "legacyId": "time_drift",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/time_drift.json",
+        "sourcePath": "",
+        "sourceHash": "506beab55cd0b0d3d1c07b57f5874ca3990997896e6247e2dae48dbc5a88c082"
+      }
+    },
+    "sourceHash": "45e58756e19e570d401a6367f8e1806f6f26247e5d1903fcbd907d8517996135",
+    "sourcePayloadHash": "506beab55cd0b0d3d1c07b57f5874ca3990997896e6247e2dae48dbc5a88c082",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "variants",
+      "legacyParent": "time_timelines",
+      "classification": "temporal-mechanics-overlay",
+      "mappedKeys": [
+        "lore",
+        "canon",
+        "worldRules",
+        "traits",
+        "origins",
+        "characterPools",
+        "scenarioContext"
+      ],
+      "mergePolicyCoverage": [
+        "content/lore/tropes",
+        "content/canon",
+        "content/worldRules",
+        "content/traits/optionsA",
+        "content/traits/optionsB",
+        "content/origins",
+        "content/characterPools"
+      ],
+      "h5_6a": {
+        "taxonomyReason": "Time Timelines is a temporal-mechanics layer, not a world foundation. It composes with a selected world foundation.",
+        "runtimeActivation": "deferred-to-H5.6h"
+      }
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "world-variant",
+      "subtype": null,
+      "method": "context_inferred",
+      "confidence": "medium",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [
+            "temporal"
+          ],
+          "candidateEffectFamilies": [
+            "temporal"
+          ],
+          "evidence": "name-description-and-preserved-payload-keyword-match"
+        }
+      },
+      "executionLifecycle": [
+        "validate-parent-and-compatibility",
+        "compose-variant-contributions",
+        "resolve-merge-policy"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "901a5ace789907cfd3b0c0d4c58cfc6ba96a63a15516f181f9301010cb5e1629"
+  }
+}

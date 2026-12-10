@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "uwe://schemas/categories/canon-entry.schema.json",
+  "title": "UWE Canon Entry Package",
+  "description": "Canonical fact with explicit authority and scope.",
+  "allOf": [
+    {
+      "$ref": "uwe://schemas/content-package.schema.json"
+    }
+  ],
+  "properties": {
+    "type": {
+      "const": "canon-entry"
+    },
+    "contributions": {
+      "type": "object",
+      "required": [
+        "entry"
+      ],
+      "properties": {
+        "entry": {
+          "type": "object",
+          "required": [
+            "key",
+            "statement",
+            "authority"
+          ],
+          "properties": {
+            "key": {
+              "$ref": "uwe://schemas/common-definitions.schema.json#/$defs/id"
+            },
+            "statement": {
+              "type": "string"
+            },
+            "authority": {
+              "enum": [
+                "immutable",
+                "established",
+                "provisional",
+                "rumor",
+                "disputed"
+              ]
+            },
+            "scope": {
+              "type": "string"
+            },
+            "effectiveFrom": {
+              "type": "string"
+            },
+            "relatedRefs": {
+              "$ref": "uwe://schemas/common-definitions.schema.json#/$defs/referenceList"
+            },
+            "source": {
+              "$ref": "uwe://schemas/common-definitions.schema.json#/$defs/source"
+            }
+          },
+          "additionalProperties": true
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "required": [
+    "type",
+    "contributions"
+  ],
+  "unevaluatedProperties": false
+}

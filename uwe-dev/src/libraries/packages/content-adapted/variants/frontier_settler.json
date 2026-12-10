@@ -1,0 +1,388 @@
+{
+  "id": "content.variants.frontier_settler",
+  "type": "variant",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Frontier Settler",
+  "description": "Build a town where maps end.",
+  "tags": [
+    "h5.6a-reconciled",
+    "arrival-transition-overlay",
+    "legacy-parent:isekai"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/variants/frontier_settler.json",
+    "legacyIds": [
+      "variants:frontier_settler",
+      "frontier_settler"
+    ],
+    "legacyCategory": "variant-package-contribution",
+    "transformation": "h5.6a-cross-foundation-taxonomy-adapter-v1",
+    "notes": [
+      "Isekai is an arrival/transition premise, not a world foundation. It composes with a selected destination-world foundation; all current foundations are eligible subject to campaign review.",
+      "Full original source record retained in extensions.migrationRecord.",
+      "Cross-foundation compatibility is permissive; campaign composition must validate conflicts before activation."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "foundations": [
+      "content.foundations.cultivation",
+      "content.foundations.custom",
+      "content.foundations.grimdark",
+      "content.foundations.high_fantasy",
+      "content.foundations.low_fantasy",
+      "content.foundations.post_apocalyptic",
+      "content.foundations.scifi",
+      "content.foundations.seafaring",
+      "content.foundations.system_gates",
+      "content.foundations.tower_trials",
+      "content.foundations.urban_fantasy",
+      "content.foundations.wuxia"
+    ],
+    "notes": [
+      "Isekai is an arrival/transition premise, not a world foundation. It composes with a selected destination-world foundation; all current foundations are eligible subject to campaign review.",
+      "No foundation is silently selected as the sole parent."
+    ]
+  },
+  "contributions": {
+    "parentFoundations": [
+      "content.foundations.cultivation",
+      "content.foundations.custom",
+      "content.foundations.grimdark",
+      "content.foundations.high_fantasy",
+      "content.foundations.low_fantasy",
+      "content.foundations.post_apocalyptic",
+      "content.foundations.scifi",
+      "content.foundations.seafaring",
+      "content.foundations.system_gates",
+      "content.foundations.tower_trials",
+      "content.foundations.urban_fantasy",
+      "content.foundations.wuxia"
+    ],
+    "mergePolicy": {
+      "content/lore/tropes": "replace",
+      "content/canon": "add",
+      "content/worldRules": "add",
+      "content/traits/optionsA": "add",
+      "content/traits/optionsB": "add",
+      "content/origins": "add",
+      "content/characterPools": "extend"
+    },
+    "content": {
+      "lore": {
+        "premise": "You reincarnated on the kingdom's wild frontier. Settlers carve homesteads from monster lands while the crown sends too little aid.",
+        "tone": "Colony-building fantasy.",
+        "tropes": {
+          "mode": "replace",
+          "items": [
+            "Border Homestead",
+            "Monster Raid",
+            "Town Council",
+            "Supply Caravan"
+          ]
+        }
+      },
+      "canon": {
+        "mode": "append",
+        "items": [
+          "Frontier towns need walls, farms, and defenders to survive.",
+          "Monster raids scale with settlement prosperity."
+        ]
+      },
+      "worldRules": {
+        "mode": "append",
+        "items": [
+          "Settlement growth needs food, labor, and protection.",
+          "Neglected frontier draws monsters and raiders."
+        ]
+      },
+      "traits": {
+        "labelA": "Settler Skill",
+        "labelB": "Town Role",
+        "optionsA": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "farm",
+              "name": "Homesteader",
+              "mult": 1,
+              "weight": 1
+            },
+            {
+              "id": "build",
+              "name": "Town Builder",
+              "mult": 1,
+              "weight": 1
+            }
+          ]
+        },
+        "optionsB": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "militia",
+              "name": "Militia Captain",
+              "mult": 1,
+              "weight": 1
+            },
+            {
+              "id": "healer",
+              "name": "Frontier Healer",
+              "mult": 1,
+              "weight": 1
+            }
+          ]
+        }
+      },
+      "origins": {
+        "mode": "append",
+        "items": [
+          {
+            "name": "Homesteader",
+            "stage": 0,
+            "resources": {}
+          },
+          {
+            "name": "Frontier Guard",
+            "stage": 1,
+            "resources": {}
+          }
+        ]
+      },
+      "characterPools": {
+        "bodies": [
+          "Frontier Frame",
+          "Builder Build"
+        ],
+        "aptitudes": [
+          "Farming",
+          "Fortification"
+        ],
+        "techniques": [
+          "Crop Tend",
+          "Wall Raise"
+        ],
+        "professions": [
+          "Settler",
+          "Militia"
+        ],
+        "regions": [
+          "Border Homestead",
+          "Wild Marches"
+        ],
+        "places": [
+          "Town Hall",
+          "Watchtower"
+        ]
+      },
+      "scenarioContext": {
+        "tagline": "Build a town where maps end.",
+        "worldName": "Another Life in Aethelgard — Frontier Settler"
+      }
+    },
+    "presentation": {
+      "skin": {
+        "badge": "🏡",
+        "titles": {
+          "start": "Settler"
+        }
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "frontier_settler",
+      "kind": "variant-package-contribution",
+      "payload": {
+        "id": "frontier_settler",
+        "name": "Frontier Settler",
+        "tagline": "Build a town where maps end.",
+        "worldName": "Another Life in Aethelgard — Frontier Settler",
+        "lore": {
+          "premise": "You reincarnated on the kingdom's wild frontier. Settlers carve homesteads from monster lands while the crown sends too little aid.",
+          "canon": {
+            "mode": "append",
+            "items": [
+              "Frontier towns need walls, farms, and defenders to survive.",
+              "Monster raids scale with settlement prosperity."
+            ]
+          },
+          "rules": {
+            "mode": "append",
+            "items": [
+              "Settlement growth needs food, labor, and protection.",
+              "Neglected frontier draws monsters and raiders."
+            ]
+          },
+          "tone": "Colony-building fantasy.",
+          "tropes": {
+            "mode": "replace",
+            "items": [
+              "Border Homestead",
+              "Monster Raid",
+              "Town Council",
+              "Supply Caravan"
+            ]
+          }
+        },
+        "traits": {
+          "labelA": "Settler Skill",
+          "labelB": "Town Role",
+          "optionsA": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "farm",
+                "name": "Homesteader",
+                "mult": 1,
+                "weight": 1
+              },
+              {
+                "id": "build",
+                "name": "Town Builder",
+                "mult": 1,
+                "weight": 1
+              }
+            ]
+          },
+          "optionsB": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "militia",
+                "name": "Militia Captain",
+                "mult": 1,
+                "weight": 1
+              },
+              {
+                "id": "healer",
+                "name": "Frontier Healer",
+                "mult": 1,
+                "weight": 1
+              }
+            ]
+          }
+        },
+        "origins": {
+          "mode": "append",
+          "items": [
+            {
+              "name": "Homesteader",
+              "stage": 0,
+              "resources": {}
+            },
+            {
+              "name": "Frontier Guard",
+              "stage": 1,
+              "resources": {}
+            }
+          ]
+        },
+        "pool": {
+          "bodies": [
+            "Frontier Frame",
+            "Builder Build"
+          ],
+          "aptitudes": [
+            "Farming",
+            "Fortification"
+          ],
+          "techniques": [
+            "Crop Tend",
+            "Wall Raise"
+          ],
+          "professions": [
+            "Settler",
+            "Militia"
+          ],
+          "regions": [
+            "Border Homestead",
+            "Wild Marches"
+          ],
+          "places": [
+            "Town Hall",
+            "Watchtower"
+          ]
+        },
+        "skin": {
+          "badge": "🏡",
+          "titles": {
+            "start": "Settler"
+          }
+        },
+        "mainId": "isekai"
+      },
+      "provenance": {
+        "legacyId": "frontier_settler",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/frontier_settler.json",
+        "sourcePath": "",
+        "sourceHash": "56c96ec75105fcbf7461a255600800052afdd59e10251d5eb43d97f6c0f7dcb5"
+      }
+    },
+    "sourceHash": "5d6bd41a0ad9e113d65ad7bcf8319dd950b6d18e95a60bf160f66fb3f1e3721a",
+    "sourcePayloadHash": "56c96ec75105fcbf7461a255600800052afdd59e10251d5eb43d97f6c0f7dcb5",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "variants",
+      "legacyParent": "isekai",
+      "classification": "arrival-transition-overlay",
+      "mappedKeys": [
+        "lore",
+        "canon",
+        "worldRules",
+        "traits",
+        "origins",
+        "characterPools",
+        "scenarioContext"
+      ],
+      "mergePolicyCoverage": [
+        "content/lore/tropes",
+        "content/canon",
+        "content/worldRules",
+        "content/traits/optionsA",
+        "content/traits/optionsB",
+        "content/origins",
+        "content/characterPools"
+      ],
+      "h5_6a": {
+        "taxonomyReason": "Isekai is an arrival/transition premise, not a world foundation. It composes with a selected destination-world foundation; all current foundations are eligible subject to campaign review.",
+        "runtimeActivation": "deferred-to-H5.6h"
+      }
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "world-variant",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-parent-and-compatibility",
+        "compose-variant-contributions",
+        "resolve-merge-policy"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "6401a62a640f5a8a0a8bb829746181821ff53e36a105bc7f2271b18098d0a40a"
+  }
+}

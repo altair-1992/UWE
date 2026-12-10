@@ -1,0 +1,108 @@
+{
+  "id": "content.narrative-conventions.power_of_friendship_tone",
+  "type": "narrative-convention",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Bond-based power, nakama spirit, emotional breakthrough.",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "narrative-conventions"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/narrative-conventions/power_of_friendship_tone.json",
+    "legacyIds": [
+      "narrative-conventions:power_of_friendship_tone"
+    ],
+    "legacyCategory": "narrative-conventions",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Narrative convention is narration-only; no simulation or character mechanics are inferred.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "convention": {
+      "kind": "tone",
+      "value": "Bond-based power, nakama spirit, emotional breakthrough.",
+      "text": "Bond-based power, nakama spirit, emotional breakthrough.",
+      "application": "narrative-only",
+      "customFields": {
+        "type": "tone",
+        "text": "Bond-based power, nakama spirit, emotional breakthrough."
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "power_of_friendship_tone",
+      "kind": "definition",
+      "payload": {
+        "type": "tone",
+        "text": "Bond-based power, nakama spirit, emotional breakthrough."
+      },
+      "provenance": {
+        "legacyId": "power_of_friendship",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/power_of_friendship.json",
+        "sourcePath": "lore.tone",
+        "sourceHash": "05da03f71ce1759b88c5a33271370bad7612cb04113a59f7e714f3bba04cfb37"
+      }
+    },
+    "sourceHash": "a3cb13a2b1f2ab7ce24dad19fff0a48cdcab31c19d6cb3db109d0e1ea156cc68",
+    "sourcePayloadHash": "480a0c16c8bc3ad84f0df6db8a8a185238147c832a4da0455ea15c7d26745d03",
+    "legacyAliases": [
+      "power_of_friendship"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "narrative-conventions",
+      "sourceFile": "power_of_friendship_tone.json",
+      "sourceFields": [
+        "text",
+        "type"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "9b6b7f39856044402ec6afdf72d6c3fcdbd8f34ca35448f4412185fb114db3f1"
+  }
+}

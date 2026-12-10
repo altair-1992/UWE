@@ -1,0 +1,105 @@
+{
+  "id": "content.lore.irregular_premise",
+  "type": "lore-entry",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Tower Irregular",
+  "description": "",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/lore/irregular_premise.json",
+    "legacyIds": [
+      "lore:irregular_premise"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5a-direct-text-semantic-adapter-v1",
+    "notes": [
+      "Original source record retained without field loss in extensions.migrationRecord.",
+      "Authority/domain/category defaults are explicitly marked as migration classifications, not asserted source facts."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Legacy compatibility was not inferred where no explicit structured references existed."
+    ]
+  },
+  "contributions": {
+    "entry": {
+      "key": "irregular_premise",
+      "title": "Tower Irregular",
+      "body": "You climbed the Tower without being chosen by its Guardians. Irregulars are feared and hunted — the Tower itself resists your ascent, but you keep rising floor by floor.",
+      "category": "variant",
+      "tags": [],
+      "visibility": "known",
+      "retrievalHints": [
+        "variant"
+      ]
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "irregular_premise",
+      "kind": "definition",
+      "payload": {
+        "title": "Tower Irregular",
+        "text": "You climbed the Tower without being chosen by its Guardians. Irregulars are feared and hunted — the Tower itself resists your ascent, but you keep rising floor by floor.",
+        "scope": "variant"
+      },
+      "provenance": {
+        "legacyId": "irregular",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/irregular.json",
+        "sourcePath": "lore.premise",
+        "sourceHash": "f051f15cfc172fdeb9c9267649ff16ba7e1507e04515c674aa567e90d8efccb7"
+      }
+    },
+    "sourceHash": "3e865c3fdbfa4d9d7de56a5a6006dc45dc5889eaefcd71b0b7af449c858ec333",
+    "sourcePayloadHash": "c571478cfbef909dd7572631d5182601155c3f36e6780e2bb41d498e29da5fb1",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "lore",
+      "contributionKey": "entry",
+      "classification": "direct-text-field"
+    },
+    "rawLegacyAliases": [
+      "irregular_premise"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "knowledge",
+      "subtype": null,
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "scope"
+        ],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-authority-and-scope",
+        "retrieve-context",
+        "apply-canon-or-lore-constraint",
+        "record-knowledge-reference"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "6e959cf89751d3743954337c3a552f066f8fa7fb59d7223e2eaf2c7078c2456c"
+  }
+}

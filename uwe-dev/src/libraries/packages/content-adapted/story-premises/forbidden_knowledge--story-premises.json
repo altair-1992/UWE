@@ -1,0 +1,183 @@
+{
+  "id": "content.story-premises.forbidden_knowledge",
+  "type": "story-premise",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Forbidden Knowledge",
+  "description": "The pursuit of restricted knowledge creates risks, rivals and difficult choices.",
+  "tags": [
+    "exploration",
+    "legacy-migrated",
+    "story-premises"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/story-premises/forbidden_knowledge.json",
+    "legacyIds": [
+      "story-premises:forbidden_knowledge"
+    ],
+    "legacyCategory": "story-premises",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Story premise remains distinct from a starting scenario; source composition directives are preserved.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "premise": {
+      "name": "Forbidden Knowledge",
+      "description": "The pursuit of restricted knowledge creates risks, rivals and difficult choices.",
+      "category": "exploration",
+      "categoryGroup": "special_conditions",
+      "compatibleWorlds": "*",
+      "requires": [],
+      "addsMechanics": [
+        "premise_forbidden_knowledge"
+      ],
+      "conflictsWith": [],
+      "overrides": [],
+      "ruleDirectives": [],
+      "creationFields": [],
+      "compatibilityMode": "warning",
+      "parameters": {
+        "intensity": "moderate",
+        "scope": "global"
+      },
+      "legacyPayload": {
+        "id": "forbidden_knowledge",
+        "name": "Forbidden Knowledge",
+        "description": "The pursuit of restricted knowledge creates risks, rivals and difficult choices.",
+        "type": "story_premise",
+        "category": "exploration",
+        "compatibleWorlds": "*",
+        "addsMechanics": [
+          "premise_forbidden_knowledge"
+        ],
+        "tags": [
+          "exploration"
+        ],
+        "conflictsWith": [],
+        "requires": [],
+        "overrides": [],
+        "ruleDirectives": [],
+        "creationFields": [],
+        "categoryGroup": "special_conditions",
+        "compatibilityMode": "warning",
+        "parameters": {
+          "intensity": "moderate",
+          "scope": "global"
+        }
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "forbidden_knowledge",
+      "kind": "story-premise",
+      "payload": {
+        "id": "forbidden_knowledge",
+        "name": "Forbidden Knowledge",
+        "description": "The pursuit of restricted knowledge creates risks, rivals and difficult choices.",
+        "type": "story_premise",
+        "category": "exploration",
+        "compatibleWorlds": "*",
+        "addsMechanics": [
+          "premise_forbidden_knowledge"
+        ],
+        "tags": [
+          "exploration"
+        ],
+        "conflictsWith": [],
+        "requires": [],
+        "overrides": [],
+        "ruleDirectives": [],
+        "creationFields": [],
+        "categoryGroup": "special_conditions",
+        "compatibilityMode": "warning",
+        "parameters": {
+          "intensity": "moderate",
+          "scope": "global"
+        }
+      },
+      "provenance": {
+        "legacyId": "forbidden_knowledge",
+        "legacyCategory": "story-premise",
+        "sourceFile": "engine/world-composition.js",
+        "snapshotFile": "story-premises/forbidden_knowledge.json",
+        "sourcePath": "",
+        "sourceHash": "690ef559086af164f28934816fe5bb513aed219a67b8eab08f3abbdc0e4f6a7a"
+      }
+    },
+    "sourceHash": "eb2bf78f16e2e130a1a71f12adbd480fa8b5d4230f9abaa3e89cd6ad4d0c5a80",
+    "sourcePayloadHash": "690ef559086af164f28934816fe5bb513aed219a67b8eab08f3abbdc0e4f6a7a",
+    "legacyAliases": [
+      "forbidden_knowledge"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "story-premises",
+      "sourceFile": "forbidden_knowledge.json",
+      "sourceFields": [
+        "addsMechanics",
+        "category",
+        "categoryGroup",
+        "compatibilityMode",
+        "compatibleWorlds",
+        "conflictsWith",
+        "creationFields",
+        "description",
+        "id",
+        "name",
+        "overrides",
+        "parameters",
+        "requires",
+        "ruleDirectives",
+        "tags",
+        "type"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "context_inferred",
+      "confidence": "medium",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [
+            "elemental-ice"
+          ],
+          "candidateEffectFamilies": [
+            "elemental-ice"
+          ],
+          "evidence": "name-description-and-preserved-payload-keyword-match"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "0d2384caaa7d9321a7c34af8f25032d0c1d25b1d65a3194b6d44706b7555ca95"
+  }
+}

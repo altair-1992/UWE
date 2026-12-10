@@ -1,0 +1,131 @@
+{
+  "id": "merchant_reincarnation",
+  "kind": "variant-package-contribution",
+  "payload": {
+    "id": "merchant_reincarnation",
+    "name": "Merchant Reincarnation",
+    "tagline": "Profit is the true magic.",
+    "worldName": "Another Life in Aethelgard — Merchant Reincarnation",
+    "lore": {
+      "premise": "You reincarnated as a merchant's child with modern business knowledge. Trade routes, guilds, and market manipulation are your weapons.",
+      "canon": {
+        "mode": "append",
+        "items": [
+          "Trade guilds control regional markets and set prices.",
+          "Caravans carry goods between cities through dangerous wilds."
+        ]
+      },
+      "rules": {
+        "mode": "append",
+        "items": [
+          "Capital and connections decide your trade tier.",
+          "Market crashes and bandit raids are real risks."
+        ]
+      },
+      "tone": "Economic fantasy with trading stakes.",
+      "tropes": {
+        "mode": "replace",
+        "items": [
+          "Trade Caravan",
+          "Market Corner",
+          "Guild Ledger",
+          "Smuggler Route"
+        ]
+      }
+    },
+    "traits": {
+      "labelA": "Trade Good",
+      "labelB": "Merchant Role",
+      "optionsA": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "spice",
+            "name": "Spice Trader",
+            "mult": 1,
+            "weight": 1
+          },
+          {
+            "id": "cloth",
+            "name": "Fine Cloth Merchant",
+            "mult": 1,
+            "weight": 1
+          }
+        ]
+      },
+      "optionsB": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "caravan",
+            "name": "Caravan Master",
+            "mult": 1,
+            "weight": 1
+          },
+          {
+            "id": "factor",
+            "name": "Trade Factor",
+            "mult": 1,
+            "weight": 1
+          }
+        ]
+      }
+    },
+    "origins": {
+      "mode": "append",
+      "items": [
+        {
+          "name": "Merchant's Child",
+          "stage": 0,
+          "resources": {}
+        },
+        {
+          "name": "Disgraced Factor",
+          "stage": 1,
+          "resources": {}
+        }
+      ]
+    },
+    "pool": {
+      "bodies": [
+        "Caravan Build",
+        "Ledger Frame"
+      ],
+      "aptitudes": [
+        "Haggling",
+        "Trade Route Lore"
+      ],
+      "techniques": [
+        "Appraise Goods",
+        "Caravan Guard Coordination"
+      ],
+      "professions": [
+        "Merchant",
+        "Caravan Master"
+      ],
+      "regions": [
+        "Trade City",
+        "Border Market"
+      ],
+      "places": [
+        "Guild Exchange",
+        "Caravan Yard"
+      ]
+    },
+    "skin": {
+      "badge": "💰",
+      "titles": {
+        "start": "Merchant"
+      }
+    },
+    "mainId": "isekai"
+  },
+  "provenance": {
+    "legacyId": "merchant_reincarnation",
+    "legacyCategory": "legacy-variant",
+    "sourceFile": "data/preset-variants.js",
+    "snapshotFile": "variants/merchant_reincarnation.json",
+    "sourcePath": "",
+    "sourceHash": "70cdabf0f9d6ec33317e371c42d0ee3c2de8e0c04c338987135d111758c10dad"
+  }
+}

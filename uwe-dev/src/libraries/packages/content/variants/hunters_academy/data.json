@@ -1,0 +1,132 @@
+{
+  "id": "hunters_academy",
+  "kind": "variant-package-contribution",
+  "payload": {
+    "id": "hunters_academy",
+    "name": "Hunters Academy",
+    "tagline": "The academy trains hunters to raid Gates — and survive them.",
+    "worldName": "Gate Frontier — Hunters Academy",
+    "lore": {
+      "premise": "You are a cadet at the Hunters Academy, where awakened trainees learn to clear Gates before they Breach. Rankings, raid drills, and guild sponsorships define your future.",
+      "canon": {
+        "mode": "append",
+        "items": [
+          "Academy ranks determine which Gate teams you join.",
+          "Guilds scout top cadets for sponsorship and raid slots.",
+          "Uncleared Gates near the campus trigger emergency drills."
+        ]
+      },
+      "rules": {
+        "mode": "append",
+        "items": [
+          "Cadets cannot enter Gates above their rank without supervision.",
+          "Academy raid competitions decide ranking promotions."
+        ]
+      },
+      "tone": "Academy life, hunter training, Gate raid drills, guild recruitment.",
+      "tropes": {
+        "mode": "replace",
+        "items": [
+          "Hunter cadet",
+          "Academy ranking",
+          "Gate raid drill",
+          "Guild sponsorship"
+        ]
+      }
+    },
+    "traits": {
+      "labelA": "Hunter Class",
+      "labelB": "Academy Role",
+      "optionsA": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "fighter",
+            "name": "Fighter",
+            "mult": 1.15,
+            "weight": 10
+          },
+          {
+            "id": "mage",
+            "name": "Mage",
+            "mult": 1.2,
+            "weight": 8
+          }
+        ]
+      },
+      "optionsB": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "class_rep",
+            "name": "Class Representative",
+            "mult": 1.1,
+            "weight": 12
+          },
+          {
+            "id": "raid_lead",
+            "name": "Raid Team Lead",
+            "mult": 1.25,
+            "weight": 6
+          }
+        ]
+      }
+    },
+    "origins": {
+      "mode": "append",
+      "items": [
+        {
+          "name": "First-Year Cadet",
+          "stage": 0,
+          "resources": {}
+        },
+        {
+          "name": "Sponsored Trainee",
+          "stage": 1,
+          "resources": {}
+        }
+      ]
+    },
+    "pool": {
+      "bodies": [
+        "Cadet Frame",
+        "Athletic Build"
+      ],
+      "aptitudes": [
+        "Mana Sensing",
+        "Gate Tactics"
+      ],
+      "techniques": [
+        "Mana Strike",
+        "Gate Seal"
+      ],
+      "professions": [
+        "Hunter Cadet",
+        "Trainee Raider"
+      ],
+      "regions": [
+        "Academy Grounds",
+        "Training Gate Zone"
+      ],
+      "places": [
+        "Cadet Dorm",
+        "Ranking Board"
+      ]
+    },
+    "skin": {
+      "badge": "🏫",
+      "titles": {
+        "start": "Hunter Cadet"
+      }
+    },
+    "mainId": "system_gates"
+  },
+  "provenance": {
+    "legacyId": "hunters_academy",
+    "legacyCategory": "legacy-variant",
+    "sourceFile": "data/preset-variants.js",
+    "snapshotFile": "variants/hunters_academy.json",
+    "sourcePath": "",
+    "sourceHash": "1b2ebc95da0cc6e5f0d3a3d119708c636aab36525fb95d593e5e3ff91ff72305"
+  }
+}

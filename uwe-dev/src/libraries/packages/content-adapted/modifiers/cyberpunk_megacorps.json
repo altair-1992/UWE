@@ -1,0 +1,240 @@
+{
+  "id": "content.modifiers.cyberpunk_megacorps",
+  "type": "world-modifier",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Cyberpunk Megacorporations",
+  "description": "Powerful corporations dominate urban infrastructure and advanced technology.",
+  "tags": [
+    "cyberpunk",
+    "corporate"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/modifiers/cyberpunk_megacorps.json",
+    "legacyIds": [
+      "modifiers:cyberpunk_megacorps"
+    ],
+    "legacyCategory": "world-modifier",
+    "transformation": "h5.4a-safe-modifier-envelope-v1",
+    "notes": [
+      "Original record is preserved byte-semantically in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "foundations": [
+      "scifi",
+      "urban_fantasy",
+      "post_apocalyptic",
+      "custom"
+    ],
+    "notes": [
+      "Compatibility values retained as source values; identifier resolution is deferred to H5.4b."
+    ]
+  },
+  "contributions": {
+    "modifier": {
+      "scope": "mixed",
+      "contributions": {
+        "legacyPayload": {
+          "id": "cyberpunk_megacorps",
+          "name": "Cyberpunk Megacorporations",
+          "description": "Powerful corporations dominate urban infrastructure and advanced technology.",
+          "category": "technology",
+          "compatibleWorlds": [
+            "scifi",
+            "urban_fantasy",
+            "post_apocalyptic",
+            "custom"
+          ],
+          "addsMechanics": [
+            "megacorp_control",
+            "surveillance_economy"
+          ],
+          "ruleDirectives": [
+            "Megacorporations compete for infrastructure, data and labor; their power is extensive but contested."
+          ],
+          "tags": [
+            "cyberpunk",
+            "corporate"
+          ],
+          "type": "creation_option",
+          "conflictsWith": [],
+          "requires": [],
+          "overrides": [],
+          "creationFields": [],
+          "categoryGroup": "technology",
+          "compatibilityMode": "warning",
+          "parameters": {
+            "intensity": "moderate",
+            "scope": "global"
+          }
+        }
+      },
+      "compatibility": {
+        "mode": "warning",
+        "foundations": [
+          "scifi",
+          "urban_fantasy",
+          "post_apocalyptic",
+          "custom"
+        ]
+      },
+      "conflicts": [],
+      "requirements": [],
+      "mergePolicy": {
+        "legacy": "add"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "cyberpunk_megacorps",
+      "kind": "world-modifier",
+      "payload": {
+        "id": "cyberpunk_megacorps",
+        "name": "Cyberpunk Megacorporations",
+        "description": "Powerful corporations dominate urban infrastructure and advanced technology.",
+        "category": "technology",
+        "compatibleWorlds": [
+          "scifi",
+          "urban_fantasy",
+          "post_apocalyptic",
+          "custom"
+        ],
+        "addsMechanics": [
+          "megacorp_control",
+          "surveillance_economy"
+        ],
+        "ruleDirectives": [
+          "Megacorporations compete for infrastructure, data and labor; their power is extensive but contested."
+        ],
+        "tags": [
+          "cyberpunk",
+          "corporate"
+        ],
+        "type": "creation_option",
+        "conflictsWith": [],
+        "requires": [],
+        "overrides": [],
+        "creationFields": [],
+        "categoryGroup": "technology",
+        "compatibilityMode": "warning",
+        "parameters": {
+          "intensity": "moderate",
+          "scope": "global"
+        }
+      },
+      "provenance": {
+        "legacyId": "cyberpunk_megacorps",
+        "legacyCategory": "world-modifier",
+        "sourceFile": "engine/world-composition.js",
+        "snapshotFile": "modifiers/cyberpunk_megacorps.json",
+        "sourcePath": "",
+        "sourceHash": "d3f1a30a9069798d59c00608248dd00fbdec6cb240ddc9c0966f93ca8a77fd78"
+      }
+    },
+    "sourceHash": "60274fecd64637052b7079e53bed4925d25bf376d80f01c60416a293639c07c0",
+    "sourcePayloadHash": "d3f1a30a9069798d59c00608248dd00fbdec6cb240ddc9c0966f93ca8a77fd78",
+    "rawLegacyAliases": [
+      "cyberpunk_megacorps"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "world-system",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-compatibility",
+        "apply-modifier-policy",
+        "recompute-derived-world-capabilities",
+        "record-world-system-change"
+      ],
+      "executionReadiness": "mechanically_complete_assumption_bounded",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true,
+      "resolvedDesignDecisions": [
+        "runtime-transition-values",
+        "priority-or-conflict-policy"
+      ]
+    },
+    "mechanizationSourceHash": "d7d7a490658b5467a4304a8ef968c2a23220447ee7ecbb20f4a3c7c1af524d30",
+    "mechanicalCompletion": {
+      "completionVersion": "1.0.0",
+      "completionPhase": "H5.6k.1",
+      "completionMethod": "bounded_designed_completion",
+      "sourceFactsChanged": false,
+      "originalPayloadRetained": true,
+      "resolvedDecisions": [
+        {
+          "decision": "runtime-transition-values",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        },
+        {
+          "decision": "priority-or-conflict-policy",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        }
+      ],
+      "assumptions": [
+        "Generated behavior is a proposed standardized baseline, not recovered authorial intent.",
+        "No absent source fact, numerical resource pool, prerequisite, location coordinate, population or ownership is represented as source-defined.",
+        "Campaign-specific overrides may specialize this definition without changing the preserved legacy payload."
+      ],
+      "reviewStatus": "mechanically_complete_balance_or_context_review_required",
+      "requiresReview": true,
+      "transitionDefinition": {
+        "id": "content.modifiers.cyberpunk_megacorps",
+        "domain": "world-system",
+        "stateModel": "campaign-scoped-authoritative-state",
+        "transactional": true,
+        "aiPolicy": "may_propose_and_narrate_but_engine_validates_and_commits",
+        "idempotency": "same_event_id_applied_once",
+        "activation": {
+          "mode": "campaign_configuration_toggle",
+          "default": "inactive_unless_selected_or_explicitly_enabled",
+          "stateField": "worldSystems.cyberpunk_megacorporations.active"
+        },
+        "transitions": [
+          {
+            "event": "enable",
+            "from": [
+              false
+            ],
+            "to": true
+          },
+          {
+            "event": "disable",
+            "from": [
+              true
+            ],
+            "to": false
+          }
+        ],
+        "effects": "only declared feature contributions; no implied numeric effects",
+        "conflictPolicy": "merge_non_conflicting; same-key conflict resolved by campaign override > modifier > variant > foundation > global; equal-priority conflict blocks commit and emits diagnostic"
+      },
+      "runtimeContract": "campaign-transition-v1"
+    }
+  }
+}

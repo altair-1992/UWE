@@ -1,0 +1,108 @@
+{
+  "id": "content.narrative-conventions.guild_war_trope_3",
+  "type": "narrative-convention",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Gate territory claim",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "narrative-conventions"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/narrative-conventions/guild_war_trope_3.json",
+    "legacyIds": [
+      "narrative-conventions:guild_war_trope_3"
+    ],
+    "legacyCategory": "narrative-conventions",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Narrative convention is narration-only; no simulation or character mechanics are inferred.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "convention": {
+      "kind": "trope",
+      "value": "Gate territory claim",
+      "label": "Gate territory claim",
+      "application": "narrative-only",
+      "customFields": {
+        "type": "trope",
+        "value": "Gate territory claim"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "guild_war_trope_3",
+      "kind": "definition",
+      "payload": {
+        "type": "trope",
+        "value": "Gate territory claim"
+      },
+      "provenance": {
+        "legacyId": "guild_war",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/guild_war.json",
+        "sourcePath": "lore.tropes.items[2]",
+        "sourceHash": "cee5777f1d732ee2c65dc2d339102540ffba8eea155f9addd977e88ecf26249c"
+      }
+    },
+    "sourceHash": "f8b05c10c714759e95e2e587cfe5c9c7a7a08683e22d797759ebaed642e61965",
+    "sourcePayloadHash": "e214526814cd8a65b14e603ebdcda7e36a65ffff02435b4789ea72e774ae4b83",
+    "legacyAliases": [
+      "guild_war"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "narrative-conventions",
+      "sourceFile": "guild_war_trope_3.json",
+      "sourceFields": [
+        "type",
+        "value"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "e214526814cd8a65b14e603ebdcda7e36a65ffff02435b4789ea72e774ae4b83"
+  }
+}

@@ -1,0 +1,388 @@
+{
+  "id": "content.variants.academy_student",
+  "type": "variant",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Academy Student",
+  "description": "The magic academy is your battlefield now.",
+  "tags": [
+    "h5.6a-reconciled",
+    "arrival-transition-overlay",
+    "legacy-parent:isekai"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/variants/academy_student.json",
+    "legacyIds": [
+      "variants:academy_student",
+      "academy_student"
+    ],
+    "legacyCategory": "variant-package-contribution",
+    "transformation": "h5.6a-cross-foundation-taxonomy-adapter-v1",
+    "notes": [
+      "Isekai is an arrival/transition premise, not a world foundation. It composes with a selected destination-world foundation; all current foundations are eligible subject to campaign review.",
+      "Full original source record retained in extensions.migrationRecord.",
+      "Cross-foundation compatibility is permissive; campaign composition must validate conflicts before activation."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "foundations": [
+      "content.foundations.cultivation",
+      "content.foundations.custom",
+      "content.foundations.grimdark",
+      "content.foundations.high_fantasy",
+      "content.foundations.low_fantasy",
+      "content.foundations.post_apocalyptic",
+      "content.foundations.scifi",
+      "content.foundations.seafaring",
+      "content.foundations.system_gates",
+      "content.foundations.tower_trials",
+      "content.foundations.urban_fantasy",
+      "content.foundations.wuxia"
+    ],
+    "notes": [
+      "Isekai is an arrival/transition premise, not a world foundation. It composes with a selected destination-world foundation; all current foundations are eligible subject to campaign review.",
+      "No foundation is silently selected as the sole parent."
+    ]
+  },
+  "contributions": {
+    "parentFoundations": [
+      "content.foundations.cultivation",
+      "content.foundations.custom",
+      "content.foundations.grimdark",
+      "content.foundations.high_fantasy",
+      "content.foundations.low_fantasy",
+      "content.foundations.post_apocalyptic",
+      "content.foundations.scifi",
+      "content.foundations.seafaring",
+      "content.foundations.system_gates",
+      "content.foundations.tower_trials",
+      "content.foundations.urban_fantasy",
+      "content.foundations.wuxia"
+    ],
+    "mergePolicy": {
+      "content/lore/tropes": "replace",
+      "content/canon": "add",
+      "content/worldRules": "add",
+      "content/traits/optionsA": "add",
+      "content/traits/optionsB": "add",
+      "content/origins": "add",
+      "content/characterPools": "extend"
+    },
+    "content": {
+      "lore": {
+        "premise": "You reincarnated into the prestigious magic academy as a scholarship student. Class rankings, duels, and faculty politics shape your future.",
+        "tone": "School-life fantasy with rivalry.",
+        "tropes": {
+          "mode": "replace",
+          "items": [
+            "Magic Duel",
+            "Entrance Exam",
+            "Dorm Rivalry",
+            "Forbidden Library"
+          ]
+        }
+      },
+      "canon": {
+        "mode": "append",
+        "items": [
+          "Academy ranks students by circle and practical exam results.",
+          "Faculty factions vie for influence over promising students."
+        ]
+      },
+      "worldRules": {
+        "mode": "append",
+        "items": [
+          "Falling below rank risks expulsion.",
+          "Dueling is permitted and settles many disputes."
+        ]
+      },
+      "traits": {
+        "labelA": "Magic School",
+        "labelB": "Student Role",
+        "optionsA": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "elemental",
+              "name": "Elementalist",
+              "mult": 1,
+              "weight": 1
+            },
+            {
+              "id": "arcane",
+              "name": "Arcane Scholar",
+              "mult": 1,
+              "weight": 1
+            }
+          ]
+        },
+        "optionsB": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "scholar",
+              "name": "Top Scholar",
+              "mult": 1,
+              "weight": 1
+            },
+            {
+              "id": "delinquent",
+              "name": "Delinquent Mage",
+              "mult": 1,
+              "weight": 1
+            }
+          ]
+        }
+      },
+      "origins": {
+        "mode": "append",
+        "items": [
+          {
+            "name": "Scholarship Student",
+            "stage": 0,
+            "resources": {}
+          },
+          {
+            "name": "Noble Ward",
+            "stage": 1,
+            "resources": {}
+          }
+        ]
+      },
+      "characterPools": {
+        "bodies": [
+          "Student Frame",
+          "Scholar Build"
+        ],
+        "aptitudes": [
+          "Spell Theory",
+          "Dueling"
+        ],
+        "techniques": [
+          "Mana Bolt",
+          "Barrier Cantrip"
+        ],
+        "professions": [
+          "Student Mage",
+          "Research Assistant"
+        ],
+        "regions": [
+          "Magic Academy",
+          "Student Dorm"
+        ],
+        "places": [
+          "Practice Arena",
+          "Library Stacks"
+        ]
+      },
+      "scenarioContext": {
+        "tagline": "The magic academy is your battlefield now.",
+        "worldName": "Another Life in Aethelgard — Academy Student"
+      }
+    },
+    "presentation": {
+      "skin": {
+        "badge": "📚",
+        "titles": {
+          "start": "Student"
+        }
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "academy_student",
+      "kind": "variant-package-contribution",
+      "payload": {
+        "id": "academy_student",
+        "name": "Academy Student",
+        "tagline": "The magic academy is your battlefield now.",
+        "worldName": "Another Life in Aethelgard — Academy Student",
+        "lore": {
+          "premise": "You reincarnated into the prestigious magic academy as a scholarship student. Class rankings, duels, and faculty politics shape your future.",
+          "canon": {
+            "mode": "append",
+            "items": [
+              "Academy ranks students by circle and practical exam results.",
+              "Faculty factions vie for influence over promising students."
+            ]
+          },
+          "rules": {
+            "mode": "append",
+            "items": [
+              "Falling below rank risks expulsion.",
+              "Dueling is permitted and settles many disputes."
+            ]
+          },
+          "tone": "School-life fantasy with rivalry.",
+          "tropes": {
+            "mode": "replace",
+            "items": [
+              "Magic Duel",
+              "Entrance Exam",
+              "Dorm Rivalry",
+              "Forbidden Library"
+            ]
+          }
+        },
+        "traits": {
+          "labelA": "Magic School",
+          "labelB": "Student Role",
+          "optionsA": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "elemental",
+                "name": "Elementalist",
+                "mult": 1,
+                "weight": 1
+              },
+              {
+                "id": "arcane",
+                "name": "Arcane Scholar",
+                "mult": 1,
+                "weight": 1
+              }
+            ]
+          },
+          "optionsB": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "scholar",
+                "name": "Top Scholar",
+                "mult": 1,
+                "weight": 1
+              },
+              {
+                "id": "delinquent",
+                "name": "Delinquent Mage",
+                "mult": 1,
+                "weight": 1
+              }
+            ]
+          }
+        },
+        "origins": {
+          "mode": "append",
+          "items": [
+            {
+              "name": "Scholarship Student",
+              "stage": 0,
+              "resources": {}
+            },
+            {
+              "name": "Noble Ward",
+              "stage": 1,
+              "resources": {}
+            }
+          ]
+        },
+        "pool": {
+          "bodies": [
+            "Student Frame",
+            "Scholar Build"
+          ],
+          "aptitudes": [
+            "Spell Theory",
+            "Dueling"
+          ],
+          "techniques": [
+            "Mana Bolt",
+            "Barrier Cantrip"
+          ],
+          "professions": [
+            "Student Mage",
+            "Research Assistant"
+          ],
+          "regions": [
+            "Magic Academy",
+            "Student Dorm"
+          ],
+          "places": [
+            "Practice Arena",
+            "Library Stacks"
+          ]
+        },
+        "skin": {
+          "badge": "📚",
+          "titles": {
+            "start": "Student"
+          }
+        },
+        "mainId": "isekai"
+      },
+      "provenance": {
+        "legacyId": "academy_student",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/academy_student.json",
+        "sourcePath": "",
+        "sourceHash": "08379254498148316f2e2cf7d3da391526f7928abebde5c116ea77e97ede7da9"
+      }
+    },
+    "sourceHash": "e9696825e08b9cecc61c88faf4a859ea0224776faecd9b24dac430e820d31cd5",
+    "sourcePayloadHash": "08379254498148316f2e2cf7d3da391526f7928abebde5c116ea77e97ede7da9",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "variants",
+      "legacyParent": "isekai",
+      "classification": "arrival-transition-overlay",
+      "mappedKeys": [
+        "lore",
+        "canon",
+        "worldRules",
+        "traits",
+        "origins",
+        "characterPools",
+        "scenarioContext"
+      ],
+      "mergePolicyCoverage": [
+        "content/lore/tropes",
+        "content/canon",
+        "content/worldRules",
+        "content/traits/optionsA",
+        "content/traits/optionsB",
+        "content/origins",
+        "content/characterPools"
+      ],
+      "h5_6a": {
+        "taxonomyReason": "Isekai is an arrival/transition premise, not a world foundation. It composes with a selected destination-world foundation; all current foundations are eligible subject to campaign review.",
+        "runtimeActivation": "deferred-to-H5.6h"
+      }
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "world-variant",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-parent-and-compatibility",
+        "compose-variant-contributions",
+        "resolve-merge-policy"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "7ee53f781c35480b534c7a8e77d15f2190bdf68442cce4364b9570ca0ba45c46"
+  }
+}

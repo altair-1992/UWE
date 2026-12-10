@@ -1,0 +1,108 @@
+{
+  "id": "content.narrative-conventions.academy_student_trope_1",
+  "type": "narrative-convention",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Magic Duel",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "narrative-conventions"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/narrative-conventions/academy_student_trope_1.json",
+    "legacyIds": [
+      "narrative-conventions:academy_student_trope_1"
+    ],
+    "legacyCategory": "narrative-conventions",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Narrative convention is narration-only; no simulation or character mechanics are inferred.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "convention": {
+      "kind": "trope",
+      "value": "Magic Duel",
+      "label": "Magic Duel",
+      "application": "narrative-only",
+      "customFields": {
+        "type": "trope",
+        "value": "Magic Duel"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "academy_student_trope_1",
+      "kind": "definition",
+      "payload": {
+        "type": "trope",
+        "value": "Magic Duel"
+      },
+      "provenance": {
+        "legacyId": "academy_student",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/academy_student.json",
+        "sourcePath": "lore.tropes.items[0]",
+        "sourceHash": "08379254498148316f2e2cf7d3da391526f7928abebde5c116ea77e97ede7da9"
+      }
+    },
+    "sourceHash": "e10002fbd34e6379b485de152b69a5f813943c2c8323d339f89a25c222b653cf",
+    "sourcePayloadHash": "a3beeba2eea36c3a7bc4d3f976ccfa31cb93ca2342aba90a6841a5d44aee3cef",
+    "legacyAliases": [
+      "academy_student"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "narrative-conventions",
+      "sourceFile": "academy_student_trope_1.json",
+      "sourceFields": [
+        "type",
+        "value"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "a3beeba2eea36c3a7bc4d3f976ccfa31cb93ca2342aba90a6841a5d44aee3cef"
+  }
+}

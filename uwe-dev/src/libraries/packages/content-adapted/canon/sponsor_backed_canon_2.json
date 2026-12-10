@@ -1,0 +1,103 @@
+{
+  "id": "content.canon.sponsor_backed_canon_2",
+  "type": "canon-entry",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "sponsor_backed_canon_2",
+  "description": "",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/canon/sponsor_backed_canon_2.json",
+    "legacyIds": [
+      "canon:sponsor_backed_canon_2"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5a-direct-text-semantic-adapter-v1",
+    "notes": [
+      "Original source record retained without field loss in extensions.migrationRecord.",
+      "Authority/domain/category defaults are explicitly marked as migration classifications, not asserted source facts."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Legacy compatibility was not inferred where no explicit structured references existed."
+    ]
+  },
+  "contributions": {
+    "entry": {
+      "key": "sponsor_backed_canon_2",
+      "statement": "Sponsor-backed climbers receive rare items and floor information.",
+      "authority": "provisional",
+      "scope": "variant",
+      "source": {
+        "type": "legacy-migration",
+        "id": "sponsor_backed"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "sponsor_backed_canon_2",
+      "kind": "definition",
+      "payload": {
+        "text": "Sponsor-backed climbers receive rare items and floor information.",
+        "scope": "variant"
+      },
+      "provenance": {
+        "legacyId": "sponsor_backed",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/sponsor_backed.json",
+        "sourcePath": "lore.canon.items[1]",
+        "sourceHash": "233bcebbe354a6edb1f6ea8af8654bb90912b0ca6c1b02c7f6ffbbbf48c55305"
+      }
+    },
+    "sourceHash": "46d070bc7df3f9bab31bd52cf2e273bb56fb6f983b98df77815818c15b8e44d1",
+    "sourcePayloadHash": "1ae1663c5d949392bef755247b10a62a85c60fd4f41b5f6fc702bc51c037f5f0",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "canon",
+      "contributionKey": "entry",
+      "classification": "direct-text-field"
+    },
+    "rawLegacyAliases": [
+      "sponsor_backed_canon_2"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "knowledge",
+      "subtype": null,
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "scope"
+        ],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-authority-and-scope",
+        "retrieve-context",
+        "apply-canon-or-lore-constraint",
+        "record-knowledge-reference"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "c298ad4364528c0e3ff6340241620a28ef6ba8e0f08d5d61fb15059e4118eb01"
+  }
+}

@@ -1,0 +1,120 @@
+{
+  "id": "summoned",
+  "kind": "variant-package-contribution",
+  "payload": {
+    "id": "summoned",
+    "name": "Summoned Hero",
+    "tagline": "A kingdom called you from another world.",
+    "worldName": "Another Life in Aethelgard — Summoned Hero",
+    "lore": {
+      "premise": "You were summoned by a magic circle into a fantasy realm that needs a hero. Nobles and priests watch your every move.",
+      "canon": {
+        "mode": "append",
+        "items": [
+          "A summoning ritual brought you to Aethelgard.",
+          "The royal court expects you to fulfill a prophecy."
+        ]
+      },
+      "rules": {
+        "mode": "append",
+        "items": [
+          "Magic is common among natives; you carry a unique gift.",
+          "The kingdom’s fate is tied to the summoned hero."
+        ]
+      },
+      "tone": "Classic heroic fantasy summons.",
+      "tropes": {
+        "mode": "replace",
+        "items": [
+          "Summoning circle",
+          "Royal court",
+          "Unique cheat skill",
+          "Prophecy"
+        ]
+      }
+    },
+    "traits": {
+      "labelA": "Origin",
+      "labelB": "Class",
+      "optionsA": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "modern",
+            "name": "Modern Earthling",
+            "mult": 1,
+            "weight": 1
+          }
+        ]
+      },
+      "optionsB": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "swordsman",
+            "name": "Swordsman",
+            "mult": 1,
+            "weight": 1
+          },
+          {
+            "id": "mage",
+            "name": "Court Mage",
+            "mult": 1,
+            "weight": 1
+          }
+        ]
+      }
+    },
+    "origins": {
+      "mode": "append",
+      "items": [
+        {
+          "name": "Summoned Champion",
+          "stage": 0,
+          "resources": {}
+        }
+      ]
+    },
+    "pool": {
+      "bodies": [
+        "Summoned Body",
+        "Noble Vessel"
+      ],
+      "aptitudes": [
+        "Swordplay",
+        "Magic"
+      ],
+      "techniques": [
+        "Basic Slash",
+        "Minor Cantrip"
+      ],
+      "professions": [
+        "Hero",
+        "Adventurer"
+      ],
+      "regions": [
+        "Royal Capital",
+        "Academy Grounds"
+      ],
+      "places": [
+        "Summoning Hall",
+        "Throne Room"
+      ]
+    },
+    "skin": {
+      "badge": "📜",
+      "titles": {
+        "start": "Summoned"
+      }
+    },
+    "mainId": "isekai"
+  },
+  "provenance": {
+    "legacyId": "summoned",
+    "legacyCategory": "legacy-variant",
+    "sourceFile": "data/preset-variants.js",
+    "snapshotFile": "variants/summoned.json",
+    "sourcePath": "",
+    "sourceHash": "c46f8250b4bf04f1d2adcf231d85913102eecb3bcce389a646ce8eaa234df1c7"
+  }
+}

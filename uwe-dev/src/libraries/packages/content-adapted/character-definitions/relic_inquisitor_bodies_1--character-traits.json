@@ -1,0 +1,123 @@
+{
+  "id": "content.character-traits.relic_inquisitor_bodies_1",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Hollow-Eyed Survivor Frame",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "character-traits"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/character-traits/relic_inquisitor_bodies_1.json",
+    "legacyIds": [
+      "character-traits:relic_inquisitor_bodies_1"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "body-template",
+      "name": "Hollow-Eyed Survivor Frame",
+      "customFields": {
+        "legacyPayload": {
+          "name": "Hollow-Eyed Survivor Frame",
+          "sourceField": "bodies"
+        },
+        "sourceCollection": "character-traits",
+        "sourceField": "bodies"
+      },
+      "mechanicalProfile": {
+        "domain": "body-template",
+        "operationalLifecycle": [
+          "validate-content-contract",
+          "resolve-context",
+          "expose-content-to-caller",
+          "record-use"
+        ],
+        "candidateEffectFamilies": [],
+        "completionStatus": "definition_ready_handler_required",
+        "assumptionsRequireReview": true
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "relic_inquisitor_bodies_1",
+      "kind": "definition",
+      "payload": {
+        "name": "Hollow-Eyed Survivor Frame",
+        "sourceField": "bodies"
+      },
+      "provenance": {
+        "legacyId": "relic_inquisitor",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/relic_inquisitor.json",
+        "sourcePath": "pool.bodies[0]",
+        "sourceHash": "c3977f8249742384109f434249ac5d437e4f2e031cee3e651ddd8dfdab438c60"
+      }
+    },
+    "sourceHash": "1cf37aa8057ad747476e351f9e99f76ecb19c8cc23869025f73ca8a3d4cdfc07",
+    "sourcePayloadHash": "0bc31decccd7c5c5d2bfdeabce252e9a16594da960a49291e8f15cabb8a4385d",
+    "legacyAliases": [
+      "relic_inquisitor_bodies_1"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "character-traits",
+      "sourceFile": "relic_inquisitor_bodies_1.json",
+      "sourceFields": [
+        "name",
+        "sourceField"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "body-template",
+      "subtype": "body-template",
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-content-contract",
+        "resolve-context",
+        "expose-content-to-caller",
+        "record-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "0bc31decccd7c5c5d2bfdeabce252e9a16594da960a49291e8f15cabb8a4385d"
+  }
+}

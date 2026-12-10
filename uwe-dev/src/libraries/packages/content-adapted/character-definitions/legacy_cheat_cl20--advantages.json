@@ -1,0 +1,205 @@
+{
+  "id": "content.advantages.legacy_cheat_cl20",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Luck / Karma Manipulation",
+  "description": "Influence probability, fortune, karma or causal opportunity within explicit boundaries.",
+  "tags": [
+    "legacy-migrated",
+    "advantages"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/advantages/legacy_cheat_cl20.json",
+    "legacyIds": [
+      "advantages:legacy_cheat_cl20"
+    ],
+    "legacyCategory": "special-advantage",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "advantage",
+      "name": "Luck / Karma Manipulation",
+      "description": "Influence probability, fortune, karma or causal opportunity within explicit boundaries.",
+      "customFields": {
+        "legacyPayload": {
+          "id": "legacy_cheat_cl20",
+          "name": "Luck / Karma Manipulation",
+          "category": "temporal",
+          "description": "Influence probability, fortune, karma or causal opportunity within explicit boundaries.",
+          "details": {
+            "overview": "Influence probability, fortune, karma or causal opportunity within explicit boundaries.",
+            "capabilities": "Nudge small outcomes, perceive karmic links, transfer luck or accumulate and repay fortune debts.",
+            "activation": "Define conscious intent, passive effects, range, eligible events and resistance.",
+            "progression": "Improve precision, scale, duration or understanding of karmic consequences.",
+            "resources": "May accumulate luck debt, require offerings or draw from a finite fortune reserve.",
+            "risks": "Backlash, delayed misfortune, imbalance, detection by fate-sensitive beings or unintended collateral outcomes.",
+            "hooks": "Luck should alter probability, not guarantee any desired result."
+          },
+          "suggestedLimits": "Luck debts come due; high-luck targets resist",
+          "growthStages": [
+            "Coincidence",
+            "Fortune",
+            "Karmic Ledger",
+            "Fate Thread",
+            "Fate Weaver"
+          ],
+          "compatibleWorlds": "*",
+          "conflictsWith": [],
+          "requires": [],
+          "effects": [],
+          "source": {
+            "type": "legacy_cheat_library",
+            "id": "cl20",
+            "index": 20
+          },
+          "custom": false
+        },
+        "sourceCollection": "advantages"
+      },
+      "mechanicalProfile": {
+        "domain": "advantage",
+        "operationalLifecycle": [
+          "validate-content-contract",
+          "resolve-context",
+          "expose-content-to-caller",
+          "record-use"
+        ],
+        "candidateEffectFamilies": [],
+        "completionStatus": "definition_ready_handler_required",
+        "assumptionsRequireReview": false
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "legacy_cheat_cl20",
+      "kind": "special-advantage",
+      "payload": {
+        "id": "legacy_cheat_cl20",
+        "name": "Luck / Karma Manipulation",
+        "category": "temporal",
+        "description": "Influence probability, fortune, karma or causal opportunity within explicit boundaries.",
+        "details": {
+          "overview": "Influence probability, fortune, karma or causal opportunity within explicit boundaries.",
+          "capabilities": "Nudge small outcomes, perceive karmic links, transfer luck or accumulate and repay fortune debts.",
+          "activation": "Define conscious intent, passive effects, range, eligible events and resistance.",
+          "progression": "Improve precision, scale, duration or understanding of karmic consequences.",
+          "resources": "May accumulate luck debt, require offerings or draw from a finite fortune reserve.",
+          "risks": "Backlash, delayed misfortune, imbalance, detection by fate-sensitive beings or unintended collateral outcomes.",
+          "hooks": "Luck should alter probability, not guarantee any desired result."
+        },
+        "suggestedLimits": "Luck debts come due; high-luck targets resist",
+        "growthStages": [
+          "Coincidence",
+          "Fortune",
+          "Karmic Ledger",
+          "Fate Thread",
+          "Fate Weaver"
+        ],
+        "compatibleWorlds": "*",
+        "conflictsWith": [],
+        "requires": [],
+        "effects": [],
+        "source": {
+          "type": "legacy_cheat_library",
+          "id": "cl20",
+          "index": 20
+        },
+        "custom": false
+      },
+      "provenance": {
+        "legacyId": "legacy_cheat_cl20",
+        "legacyCategory": "special-advantage",
+        "sourceFile": "engine/creation-extension-system.js",
+        "snapshotFile": "advantages/legacy_cheat_cl20.json",
+        "sourcePath": "",
+        "sourceHash": "30c6e8e5e21cad854707d3fda46a991b617acdeef2e4eaec3dcf61a0d48f5cc3"
+      }
+    },
+    "sourceHash": "92244f6ca9eafbeeedc8206fd4f61923ed3752c82c54c8833b48a74ff17ef71f",
+    "sourcePayloadHash": "30c6e8e5e21cad854707d3fda46a991b617acdeef2e4eaec3dcf61a0d48f5cc3",
+    "legacyAliases": [
+      "legacy_cheat_cl20"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "advantages",
+      "sourceFile": "legacy_cheat_cl20.json",
+      "sourceFields": [
+        "category",
+        "compatibleWorlds",
+        "conflictsWith",
+        "custom",
+        "description",
+        "details",
+        "effects",
+        "growthStages",
+        "id",
+        "name",
+        "requires",
+        "source",
+        "suggestedLimits"
+      ],
+      "unmappedPayloadFields": [
+        "category",
+        "compatibleWorlds",
+        "conflictsWith",
+        "custom",
+        "details",
+        "effects",
+        "growthStages",
+        "requires",
+        "source",
+        "suggestedLimits"
+      ]
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "advantage",
+      "subtype": "advantage",
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "effects"
+        ],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-content-contract",
+        "resolve-context",
+        "expose-content-to-caller",
+        "record-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "db53d0f34b1dc7bfbc3e8b97abb3b3c30057b6028400d229dda41abb8c8b591d"
+  }
+}

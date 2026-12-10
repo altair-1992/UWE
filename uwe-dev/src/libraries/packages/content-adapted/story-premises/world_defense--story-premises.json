@@ -1,0 +1,179 @@
+{
+  "id": "content.story-premises.world_defense",
+  "type": "story-premise",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Defending the World",
+  "description": "The protagonist becomes involved in preventing a threat to the wider world.",
+  "tags": [
+    "conflict",
+    "legacy-migrated",
+    "story-premises"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/story-premises/world_defense.json",
+    "legacyIds": [
+      "story-premises:world_defense"
+    ],
+    "legacyCategory": "story-premises",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Story premise remains distinct from a starting scenario; source composition directives are preserved.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "premise": {
+      "name": "Defending the World",
+      "description": "The protagonist becomes involved in preventing a threat to the wider world.",
+      "category": "conflict",
+      "categoryGroup": "conflict_threats",
+      "compatibleWorlds": "*",
+      "requires": [],
+      "addsMechanics": [
+        "premise_world_defense"
+      ],
+      "conflictsWith": [],
+      "overrides": [],
+      "ruleDirectives": [],
+      "creationFields": [],
+      "compatibilityMode": "warning",
+      "parameters": {
+        "intensity": "moderate",
+        "scope": "global"
+      },
+      "legacyPayload": {
+        "id": "world_defense",
+        "name": "Defending the World",
+        "description": "The protagonist becomes involved in preventing a threat to the wider world.",
+        "type": "story_premise",
+        "category": "conflict",
+        "compatibleWorlds": "*",
+        "addsMechanics": [
+          "premise_world_defense"
+        ],
+        "tags": [
+          "conflict"
+        ],
+        "conflictsWith": [],
+        "requires": [],
+        "overrides": [],
+        "ruleDirectives": [],
+        "creationFields": [],
+        "categoryGroup": "conflict_threats",
+        "compatibilityMode": "warning",
+        "parameters": {
+          "intensity": "moderate",
+          "scope": "global"
+        }
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "world_defense",
+      "kind": "story-premise",
+      "payload": {
+        "id": "world_defense",
+        "name": "Defending the World",
+        "description": "The protagonist becomes involved in preventing a threat to the wider world.",
+        "type": "story_premise",
+        "category": "conflict",
+        "compatibleWorlds": "*",
+        "addsMechanics": [
+          "premise_world_defense"
+        ],
+        "tags": [
+          "conflict"
+        ],
+        "conflictsWith": [],
+        "requires": [],
+        "overrides": [],
+        "ruleDirectives": [],
+        "creationFields": [],
+        "categoryGroup": "conflict_threats",
+        "compatibilityMode": "warning",
+        "parameters": {
+          "intensity": "moderate",
+          "scope": "global"
+        }
+      },
+      "provenance": {
+        "legacyId": "world_defense",
+        "legacyCategory": "story-premise",
+        "sourceFile": "engine/world-composition.js",
+        "snapshotFile": "story-premises/world_defense.json",
+        "sourcePath": "",
+        "sourceHash": "9a13a848f85196ac99d439fa21134c30f2307e1703d5fc8c2a2966fbe638d910"
+      }
+    },
+    "sourceHash": "bb23f14739502be7bdc186c9a294a40aaf4a7e75caceec7ca8b51313ea232081",
+    "sourcePayloadHash": "9a13a848f85196ac99d439fa21134c30f2307e1703d5fc8c2a2966fbe638d910",
+    "legacyAliases": [
+      "world_defense"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "story-premises",
+      "sourceFile": "world_defense.json",
+      "sourceFields": [
+        "addsMechanics",
+        "category",
+        "categoryGroup",
+        "compatibilityMode",
+        "compatibleWorlds",
+        "conflictsWith",
+        "creationFields",
+        "description",
+        "id",
+        "name",
+        "overrides",
+        "parameters",
+        "requires",
+        "ruleDirectives",
+        "tags",
+        "type"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "207b383cf1be677e84d0167ed79d118b8b0fd49b01ebe5dcb68fa02f4f13253b"
+  }
+}

@@ -1,0 +1,197 @@
+{
+  "id": "content.character-traits.beast_tamer_traits",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "beast_tamer_traits",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "character-traits"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/character-traits/beast_tamer_traits.json",
+    "legacyIds": [
+      "character-traits:beast_tamer_traits"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "trait",
+      "name": "beast_tamer_traits",
+      "customFields": {
+        "legacyPayload": {
+          "labelA": "Beast Bond",
+          "labelB": "Tamer Role",
+          "optionsA": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "dragon",
+                "name": "Dragonkin Bond",
+                "mult": 1,
+                "weight": 1
+              },
+              {
+                "id": "wolf",
+                "name": "Dire Wolf Bond",
+                "mult": 1,
+                "weight": 1
+              }
+            ]
+          },
+          "optionsB": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "breeder",
+                "name": "Beast Breeder",
+                "mult": 1,
+                "weight": 1
+              },
+              {
+                "id": "ranger",
+                "name": "Wild Ranger",
+                "mult": 1,
+                "weight": 1
+              }
+            ]
+          }
+        },
+        "sourceCollection": "character-traits"
+      },
+      "mechanicalProfile": {
+        "domain": "trait",
+        "operationalLifecycle": [
+          "validate-content-contract",
+          "resolve-context",
+          "expose-content-to-caller",
+          "record-use"
+        ],
+        "candidateEffectFamilies": [],
+        "completionStatus": "definition_ready_handler_required",
+        "assumptionsRequireReview": true
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "beast_tamer_traits",
+      "kind": "definition",
+      "payload": {
+        "labelA": "Beast Bond",
+        "labelB": "Tamer Role",
+        "optionsA": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "dragon",
+              "name": "Dragonkin Bond",
+              "mult": 1,
+              "weight": 1
+            },
+            {
+              "id": "wolf",
+              "name": "Dire Wolf Bond",
+              "mult": 1,
+              "weight": 1
+            }
+          ]
+        },
+        "optionsB": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "breeder",
+              "name": "Beast Breeder",
+              "mult": 1,
+              "weight": 1
+            },
+            {
+              "id": "ranger",
+              "name": "Wild Ranger",
+              "mult": 1,
+              "weight": 1
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "legacyId": "beast_tamer",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/beast_tamer.json",
+        "sourcePath": "traits",
+        "sourceHash": "fa50d54d904c6906f606b0e4fe731799289cc64236fe9f31e7a31c322a23d38e"
+      }
+    },
+    "sourceHash": "8e86ed44bc3a7c7b4a0232d9668cacf070f5d237f941fdb42eea30d06ebf0580",
+    "sourcePayloadHash": "f758caaf62d05c0113372872071970d9f51491fc8d22d0d9a89489ad92e1ab92",
+    "legacyAliases": [
+      "beast_tamer_traits"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "character-traits",
+      "sourceFile": "beast_tamer_traits.json",
+      "sourceFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ],
+      "unmappedPayloadFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ]
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "trait",
+      "subtype": "trait",
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-content-contract",
+        "resolve-context",
+        "expose-content-to-caller",
+        "record-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "b51d6568d420fa55bb8924fe4782efb0099a0938a6b38dbc1160971c8be31a4c"
+  }
+}

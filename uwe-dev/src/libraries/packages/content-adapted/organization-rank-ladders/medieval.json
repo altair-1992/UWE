@@ -1,0 +1,340 @@
+{
+  "id": "content.organization-rank-ladders.medieval",
+  "type": "organization-rank-ladder",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "medieval institutional ranks",
+  "description": "Legacy faction/organization rank sequence.",
+  "tags": [
+    "institutional-ranks",
+    "legacy-migrated"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/faction-ranks/",
+    "legacyIds": [
+      "organization-rank-ladder:medieval"
+    ],
+    "legacyCategory": "legacy-faction-ranks",
+    "transformation": "h5.5c-institutional-rank-ladder-adapter-v1",
+    "notes": [
+      "Institutional ranks are kept separate from character power progression.",
+      "Rank order follows the explicit legacy factionRanks[index] source path.",
+      "Original individual rank records are preserved in extensions.migrationRecords."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No organization ownership is inferred; source records identify the legacy preset but not a specific organization instance."
+    ]
+  },
+  "contributions": {
+    "rankLadder": {
+      "name": "medieval ranks",
+      "kind": "institutional",
+      "ranks": [
+        {
+          "id": "medieval.institutional-rank-01",
+          "name": "Squire / Apprentice",
+          "order": 0,
+          "legacyRecordId": "progression_medieval_rank_1",
+          "sourceHash": "9854ca469e1b02e7cc9e8201043fece6614622e506f3aedf5f8734dd34c23e3c"
+        },
+        {
+          "id": "medieval.institutional-rank-02",
+          "name": "Sworn Knight",
+          "order": 1,
+          "legacyRecordId": "progression_medieval_rank_2",
+          "sourceHash": "06482c6f38f2c5c1327fd075bc225cc64d8d4a56de6129607fc58bcc7b66b84a"
+        },
+        {
+          "id": "medieval.institutional-rank-03",
+          "name": "Captain / Factor",
+          "order": 2,
+          "legacyRecordId": "progression_medieval_rank_3",
+          "sourceHash": "f9d58b2b98bd9f6ae33231ca8d255385aa7181f861dcd06acdd3585cea9885c3"
+        },
+        {
+          "id": "medieval.institutional-rank-04",
+          "name": "Lord / Master",
+          "order": 3,
+          "legacyRecordId": "progression_medieval_rank_4",
+          "sourceHash": "c91dedc615ba1bfe1d77edd7bd0c761ad81a4738cd0ae79b38005a90ccc3015e"
+        },
+        {
+          "id": "medieval.institutional-rank-05",
+          "name": "High Lord",
+          "order": 4,
+          "legacyRecordId": "progression_medieval_rank_5",
+          "sourceHash": "da5f1728387d53b355af121667617ed971d3e8dd95b0836615243abb25bf5994"
+        }
+      ]
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecords": [
+      {
+        "id": "progression_medieval_rank_1",
+        "kind": "definition",
+        "payload": {
+          "rank": "Squire / Apprentice"
+        },
+        "provenance": {
+          "legacyId": "medieval",
+          "legacyCategory": "legacy-preset",
+          "sourceFile": "data/presets.js",
+          "snapshotFile": "legacy-presets/medieval.json",
+          "sourcePath": "factionRanks[0]",
+          "sourceHash": "1b43726595ca61e2f479464df0a24c220992e9709b17a33e00945ff71ecfee93",
+          "alternateSources": [
+            {
+              "legacyId": "medieval",
+              "legacyCategory": "legacy-progression-framework",
+              "sourceFile": "data/progression-frameworks.js",
+              "snapshotFile": "progression/medieval.json",
+              "sourcePath": "factionRanks[0]",
+              "sourceHash": "318894670a279016b7af03b17359676554f1f323218e5212bc2e955136c7b3f1"
+            }
+          ]
+        }
+      },
+      {
+        "id": "progression_medieval_rank_2",
+        "kind": "definition",
+        "payload": {
+          "rank": "Sworn Knight"
+        },
+        "provenance": {
+          "legacyId": "medieval",
+          "legacyCategory": "legacy-preset",
+          "sourceFile": "data/presets.js",
+          "snapshotFile": "legacy-presets/medieval.json",
+          "sourcePath": "factionRanks[1]",
+          "sourceHash": "1b43726595ca61e2f479464df0a24c220992e9709b17a33e00945ff71ecfee93",
+          "alternateSources": [
+            {
+              "legacyId": "medieval",
+              "legacyCategory": "legacy-progression-framework",
+              "sourceFile": "data/progression-frameworks.js",
+              "snapshotFile": "progression/medieval.json",
+              "sourcePath": "factionRanks[1]",
+              "sourceHash": "318894670a279016b7af03b17359676554f1f323218e5212bc2e955136c7b3f1"
+            }
+          ]
+        }
+      },
+      {
+        "id": "progression_medieval_rank_3",
+        "kind": "definition",
+        "payload": {
+          "rank": "Captain / Factor"
+        },
+        "provenance": {
+          "legacyId": "medieval",
+          "legacyCategory": "legacy-preset",
+          "sourceFile": "data/presets.js",
+          "snapshotFile": "legacy-presets/medieval.json",
+          "sourcePath": "factionRanks[2]",
+          "sourceHash": "1b43726595ca61e2f479464df0a24c220992e9709b17a33e00945ff71ecfee93",
+          "alternateSources": [
+            {
+              "legacyId": "medieval",
+              "legacyCategory": "legacy-progression-framework",
+              "sourceFile": "data/progression-frameworks.js",
+              "snapshotFile": "progression/medieval.json",
+              "sourcePath": "factionRanks[2]",
+              "sourceHash": "318894670a279016b7af03b17359676554f1f323218e5212bc2e955136c7b3f1"
+            }
+          ]
+        }
+      },
+      {
+        "id": "progression_medieval_rank_4",
+        "kind": "definition",
+        "payload": {
+          "rank": "Lord / Master"
+        },
+        "provenance": {
+          "legacyId": "medieval",
+          "legacyCategory": "legacy-preset",
+          "sourceFile": "data/presets.js",
+          "snapshotFile": "legacy-presets/medieval.json",
+          "sourcePath": "factionRanks[3]",
+          "sourceHash": "1b43726595ca61e2f479464df0a24c220992e9709b17a33e00945ff71ecfee93",
+          "alternateSources": [
+            {
+              "legacyId": "medieval",
+              "legacyCategory": "legacy-progression-framework",
+              "sourceFile": "data/progression-frameworks.js",
+              "snapshotFile": "progression/medieval.json",
+              "sourcePath": "factionRanks[3]",
+              "sourceHash": "318894670a279016b7af03b17359676554f1f323218e5212bc2e955136c7b3f1"
+            }
+          ]
+        }
+      },
+      {
+        "id": "progression_medieval_rank_5",
+        "kind": "definition",
+        "payload": {
+          "rank": "High Lord"
+        },
+        "provenance": {
+          "legacyId": "medieval",
+          "legacyCategory": "legacy-preset",
+          "sourceFile": "data/presets.js",
+          "snapshotFile": "legacy-presets/medieval.json",
+          "sourcePath": "factionRanks[4]",
+          "sourceHash": "1b43726595ca61e2f479464df0a24c220992e9709b17a33e00945ff71ecfee93",
+          "alternateSources": [
+            {
+              "legacyId": "medieval",
+              "legacyCategory": "legacy-progression-framework",
+              "sourceFile": "data/progression-frameworks.js",
+              "snapshotFile": "progression/medieval.json",
+              "sourcePath": "factionRanks[4]",
+              "sourceHash": "318894670a279016b7af03b17359676554f1f323218e5212bc2e955136c7b3f1"
+            }
+          ]
+        }
+      }
+    ],
+    "sourceHashes": [
+      "9854ca469e1b02e7cc9e8201043fece6614622e506f3aedf5f8734dd34c23e3c",
+      "06482c6f38f2c5c1327fd075bc225cc64d8d4a56de6129607fc58bcc7b66b84a",
+      "f9d58b2b98bd9f6ae33231ca8d255385aa7181f861dcd06acdd3585cea9885c3",
+      "c91dedc615ba1bfe1d77edd7bd0c761ad81a4738cd0ae79b38005a90ccc3015e",
+      "da5f1728387d53b355af121667617ed971d3e8dd95b0836615243abb25bf5994"
+    ],
+    "legacyAliases": [
+      "medieval"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "faction-ranks",
+      "legacyPresetId": "medieval",
+      "rankCount": 5,
+      "orderSource": "provenance.sourcePath factionRanks[index]"
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "organization",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-rank-and-authority",
+        "validate-membership-or-succession",
+        "apply-organizational-transition",
+        "record-organization-event"
+      ],
+      "executionReadiness": "mechanically_complete_assumption_bounded",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true,
+      "resolvedDesignDecisions": [
+        "runtime-transition-values",
+        "priority-or-conflict-policy"
+      ]
+    },
+    "mechanizationSourceHash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "mechanicalCompletion": {
+      "completionVersion": "1.0.0",
+      "completionPhase": "H5.6k.1",
+      "completionMethod": "bounded_designed_completion",
+      "sourceFactsChanged": false,
+      "originalPayloadRetained": true,
+      "resolvedDecisions": [
+        {
+          "decision": "runtime-transition-values",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        },
+        {
+          "decision": "priority-or-conflict-policy",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        }
+      ],
+      "assumptions": [
+        "Generated behavior is a proposed standardized baseline, not recovered authorial intent.",
+        "No absent source fact, numerical resource pool, prerequisite, location coordinate, population or ownership is represented as source-defined.",
+        "Campaign-specific overrides may specialize this definition without changing the preserved legacy payload."
+      ],
+      "reviewStatus": "mechanically_complete_balance_or_context_review_required",
+      "requiresReview": true,
+      "transitionDefinition": {
+        "id": "content.organization-rank-ladders.medieval",
+        "domain": "organization",
+        "stateModel": "campaign-scoped-authoritative-state",
+        "transactional": true,
+        "aiPolicy": "may_propose_and_narrate_but_engine_validates_and_commits",
+        "idempotency": "same_event_id_applied_once",
+        "rankTransitions": [
+          {
+            "rankId": "medieval.institutional-rank-01",
+            "order": 0,
+            "nextRankId": "medieval.institutional-rank-02",
+            "previousRankId": null
+          },
+          {
+            "rankId": "medieval.institutional-rank-02",
+            "order": 1,
+            "nextRankId": "medieval.institutional-rank-03",
+            "previousRankId": "medieval.institutional-rank-01"
+          },
+          {
+            "rankId": "medieval.institutional-rank-03",
+            "order": 2,
+            "nextRankId": "medieval.institutional-rank-04",
+            "previousRankId": "medieval.institutional-rank-02"
+          },
+          {
+            "rankId": "medieval.institutional-rank-04",
+            "order": 3,
+            "nextRankId": "medieval.institutional-rank-05",
+            "previousRankId": "medieval.institutional-rank-03"
+          },
+          {
+            "rankId": "medieval.institutional-rank-05",
+            "order": 4,
+            "nextRankId": null,
+            "previousRankId": "medieval.institutional-rank-04"
+          }
+        ],
+        "membershipTransitions": [
+          "apply",
+          "accept",
+          "reject",
+          "suspend",
+          "reinstate",
+          "leave",
+          "expel"
+        ],
+        "promotionPolicy": "requires_authorized_leader_or_delegated_authority_and_recorded_reason",
+        "demotionPolicy": "requires_authorized_review_and_recorded_reason",
+        "rankOrder": "preserve_explicit_legacy_order",
+        "characterPowerProgression": "independent_from_institutional_rank",
+        "conflictPolicy": "rank changes are serialized per organization; explicit authority and recorded reason required; competing changes reject with diagnostic"
+      },
+      "runtimeContract": "campaign-transition-v1"
+    }
+  }
+}

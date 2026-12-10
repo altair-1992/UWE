@@ -1,0 +1,108 @@
+{
+  "id": "content.narrative-conventions.plague_doctor_trope_3",
+  "type": "narrative-convention",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Quarantine pyre",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "narrative-conventions"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/narrative-conventions/plague_doctor_trope_3.json",
+    "legacyIds": [
+      "narrative-conventions:plague_doctor_trope_3"
+    ],
+    "legacyCategory": "narrative-conventions",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Narrative convention is narration-only; no simulation or character mechanics are inferred.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "convention": {
+      "kind": "trope",
+      "value": "Quarantine pyre",
+      "label": "Quarantine pyre",
+      "application": "narrative-only",
+      "customFields": {
+        "type": "trope",
+        "value": "Quarantine pyre"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "plague_doctor_trope_3",
+      "kind": "definition",
+      "payload": {
+        "type": "trope",
+        "value": "Quarantine pyre"
+      },
+      "provenance": {
+        "legacyId": "plague_doctor",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/plague_doctor.json",
+        "sourcePath": "lore.tropes.items[2]",
+        "sourceHash": "eee76cb99675f1a6a66b837c014e103b8a0b5b27a7fc1c38adbc2b856701ed35"
+      }
+    },
+    "sourceHash": "b813994f102283e3d90adc0308c2653ca0a28a7247fd9ba18367e877ed555f2a",
+    "sourcePayloadHash": "02a062d728cffe37d9126c8a9fc62a5b664d28a674f7e125030672e99fdea257",
+    "legacyAliases": [
+      "plague_doctor"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "narrative-conventions",
+      "sourceFile": "plague_doctor_trope_3.json",
+      "sourceFields": [
+        "type",
+        "value"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "02a062d728cffe37d9126c8a9fc62a5b664d28a674f7e125030672e99fdea257"
+  }
+}

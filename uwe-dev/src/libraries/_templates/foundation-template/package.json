@@ -1,0 +1,38 @@
+{
+  "id": "foundation.example-world",
+  "type": "foundation",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Example World Foundation",
+  "description": "Template only; replace with a real foundation package.",
+  "status": "experimental",
+  "provenance": {
+    "origin": "UWE package template",
+    "notes": [
+      "This template is not a built-in foundation and is excluded from runtime registries."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "foundations": [
+      "foundation.example-world"
+    ],
+    "capabilities": []
+  },
+  "files": [
+    {
+      "path": "content/foundation.json",
+      "role": "content",
+      "registry": "foundations",
+      "schema": "uwe://schemas/categories/foundation.schema.json",
+      "required": true
+    },
+    {
+      "path": "presentation/foundation-theme.json",
+      "role": "presentation",
+      "registry": "themes",
+      "schema": "uwe://schemas/presentation/theme.schema.json",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,197 @@
+{
+  "id": "content.character-traits.plague_doctor_traits",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "plague_doctor_traits",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "character-traits"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/character-traits/plague_doctor_traits.json",
+    "legacyIds": [
+      "character-traits:plague_doctor_traits"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "trait",
+      "name": "plague_doctor_traits",
+      "customFields": {
+        "legacyPayload": {
+          "labelA": "Healing Method",
+          "labelB": "Blight Stance",
+          "optionsA": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "herb_lore",
+                "name": "Herb Lore & Poultice",
+                "mult": 1.15,
+                "weight": 9
+              },
+              {
+                "id": "lancing",
+                "name": "Blight Lancing",
+                "mult": 1.2,
+                "weight": 7
+              }
+            ]
+          },
+          "optionsB": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "mask_seal",
+                "name": "Mask-Seal Discipline",
+                "mult": 1.1,
+                "weight": 10
+              },
+              {
+                "id": "quarantine_burn",
+                "name": "Quarantine Burn Order",
+                "mult": 1.15,
+                "weight": 8
+              }
+            ]
+          }
+        },
+        "sourceCollection": "character-traits"
+      },
+      "mechanicalProfile": {
+        "domain": "trait",
+        "operationalLifecycle": [
+          "validate-content-contract",
+          "resolve-context",
+          "expose-content-to-caller",
+          "record-use"
+        ],
+        "candidateEffectFamilies": [],
+        "completionStatus": "definition_ready_handler_required",
+        "assumptionsRequireReview": true
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "plague_doctor_traits",
+      "kind": "definition",
+      "payload": {
+        "labelA": "Healing Method",
+        "labelB": "Blight Stance",
+        "optionsA": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "herb_lore",
+              "name": "Herb Lore & Poultice",
+              "mult": 1.15,
+              "weight": 9
+            },
+            {
+              "id": "lancing",
+              "name": "Blight Lancing",
+              "mult": 1.2,
+              "weight": 7
+            }
+          ]
+        },
+        "optionsB": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "mask_seal",
+              "name": "Mask-Seal Discipline",
+              "mult": 1.1,
+              "weight": 10
+            },
+            {
+              "id": "quarantine_burn",
+              "name": "Quarantine Burn Order",
+              "mult": 1.15,
+              "weight": 8
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "legacyId": "plague_doctor",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/plague_doctor.json",
+        "sourcePath": "traits",
+        "sourceHash": "eee76cb99675f1a6a66b837c014e103b8a0b5b27a7fc1c38adbc2b856701ed35"
+      }
+    },
+    "sourceHash": "15a580dcf2e660bac9fae57f0d4678ca514aca83f369f58f905942effa048197",
+    "sourcePayloadHash": "8b6abda8db491ebb462e9ceade0d1967d1e55ea6721b5f31b59f8bad00aca077",
+    "legacyAliases": [
+      "plague_doctor_traits"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "character-traits",
+      "sourceFile": "plague_doctor_traits.json",
+      "sourceFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ],
+      "unmappedPayloadFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ]
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "trait",
+      "subtype": "trait",
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-content-contract",
+        "resolve-context",
+        "expose-content-to-caller",
+        "record-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "d61928643338afff2522673bbb7ba8e0553bdfe0159afee07a5183448f9fba32"
+  }
+}

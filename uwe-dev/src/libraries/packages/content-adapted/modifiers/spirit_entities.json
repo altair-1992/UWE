@@ -1,0 +1,244 @@
+{
+  "id": "content.modifiers.spirit_entities",
+  "type": "world-modifier",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Spirit Entities",
+  "description": "Spirits inhabit natural features, objects or communities and have varied motives.",
+  "tags": [
+    "spirits",
+    "supernatural"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/modifiers/spirit_entities.json",
+    "legacyIds": [
+      "modifiers:spirit_entities"
+    ],
+    "legacyCategory": "world-modifier",
+    "transformation": "h5.4a-safe-modifier-envelope-v1",
+    "notes": [
+      "Original record is preserved byte-semantically in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "foundations": [
+      "cultivation",
+      "high_fantasy",
+      "low_fantasy",
+      "urban_fantasy",
+      "custom"
+    ],
+    "notes": [
+      "Compatibility values retained as source values; identifier resolution is deferred to H5.4b."
+    ]
+  },
+  "contributions": {
+    "modifier": {
+      "scope": "world",
+      "contributions": {
+        "legacyPayload": {
+          "id": "spirit_entities",
+          "name": "Spirit Entities",
+          "description": "Spirits inhabit natural features, objects or communities and have varied motives.",
+          "category": "species",
+          "compatibleWorlds": [
+            "cultivation",
+            "high_fantasy",
+            "low_fantasy",
+            "urban_fantasy",
+            "custom"
+          ],
+          "addsMechanics": [
+            "spirit_populations",
+            "spirit_bargains"
+          ],
+          "ruleDirectives": [
+            "Spirits have origins, habitats, capabilities and motives; they are not all benevolent or hostile."
+          ],
+          "tags": [
+            "spirits",
+            "supernatural"
+          ],
+          "type": "creation_option",
+          "conflictsWith": [],
+          "requires": [],
+          "overrides": [],
+          "creationFields": [],
+          "categoryGroup": "supernatural_species",
+          "compatibilityMode": "warning",
+          "parameters": {
+            "intensity": "moderate",
+            "scope": "global"
+          }
+        }
+      },
+      "compatibility": {
+        "mode": "warning",
+        "foundations": [
+          "cultivation",
+          "high_fantasy",
+          "low_fantasy",
+          "urban_fantasy",
+          "custom"
+        ]
+      },
+      "conflicts": [],
+      "requirements": [],
+      "mergePolicy": {
+        "legacy": "add"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "spirit_entities",
+      "kind": "world-modifier",
+      "payload": {
+        "id": "spirit_entities",
+        "name": "Spirit Entities",
+        "description": "Spirits inhabit natural features, objects or communities and have varied motives.",
+        "category": "species",
+        "compatibleWorlds": [
+          "cultivation",
+          "high_fantasy",
+          "low_fantasy",
+          "urban_fantasy",
+          "custom"
+        ],
+        "addsMechanics": [
+          "spirit_populations",
+          "spirit_bargains"
+        ],
+        "ruleDirectives": [
+          "Spirits have origins, habitats, capabilities and motives; they are not all benevolent or hostile."
+        ],
+        "tags": [
+          "spirits",
+          "supernatural"
+        ],
+        "type": "creation_option",
+        "conflictsWith": [],
+        "requires": [],
+        "overrides": [],
+        "creationFields": [],
+        "categoryGroup": "supernatural_species",
+        "compatibilityMode": "warning",
+        "parameters": {
+          "intensity": "moderate",
+          "scope": "global"
+        }
+      },
+      "provenance": {
+        "legacyId": "spirit_entities",
+        "legacyCategory": "world-modifier",
+        "sourceFile": "engine/world-composition.js",
+        "snapshotFile": "modifiers/spirit_entities.json",
+        "sourcePath": "",
+        "sourceHash": "6b3a5a1b702b7e0ac8438c21b85a680c636b746dee0bdabeb7184480777c9218"
+      }
+    },
+    "sourceHash": "11c6e31d64a2ff343b0230512ef285ecca850fae34b718e234689ab42b2b2d41",
+    "sourcePayloadHash": "6b3a5a1b702b7e0ac8438c21b85a680c636b746dee0bdabeb7184480777c9218",
+    "rawLegacyAliases": [
+      "spirit_entities"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "world-system",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-compatibility",
+        "apply-modifier-policy",
+        "recompute-derived-world-capabilities",
+        "record-world-system-change"
+      ],
+      "executionReadiness": "mechanically_complete_assumption_bounded",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true,
+      "resolvedDesignDecisions": [
+        "runtime-transition-values",
+        "priority-or-conflict-policy"
+      ]
+    },
+    "mechanizationSourceHash": "18cddbd42b9ecbe3449e3cef2afafe44b3a302113de84e652aaf595dd1833fdb",
+    "mechanicalCompletion": {
+      "completionVersion": "1.0.0",
+      "completionPhase": "H5.6k.1",
+      "completionMethod": "bounded_designed_completion",
+      "sourceFactsChanged": false,
+      "originalPayloadRetained": true,
+      "resolvedDecisions": [
+        {
+          "decision": "runtime-transition-values",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        },
+        {
+          "decision": "priority-or-conflict-policy",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        }
+      ],
+      "assumptions": [
+        "Generated behavior is a proposed standardized baseline, not recovered authorial intent.",
+        "No absent source fact, numerical resource pool, prerequisite, location coordinate, population or ownership is represented as source-defined.",
+        "Campaign-specific overrides may specialize this definition without changing the preserved legacy payload."
+      ],
+      "reviewStatus": "mechanically_complete_balance_or_context_review_required",
+      "requiresReview": true,
+      "transitionDefinition": {
+        "id": "content.modifiers.spirit_entities",
+        "domain": "world-system",
+        "stateModel": "campaign-scoped-authoritative-state",
+        "transactional": true,
+        "aiPolicy": "may_propose_and_narrate_but_engine_validates_and_commits",
+        "idempotency": "same_event_id_applied_once",
+        "activation": {
+          "mode": "campaign_configuration_toggle",
+          "default": "inactive_unless_selected_or_explicitly_enabled",
+          "stateField": "worldSystems.spirit_entities.active"
+        },
+        "transitions": [
+          {
+            "event": "enable",
+            "from": [
+              false
+            ],
+            "to": true
+          },
+          {
+            "event": "disable",
+            "from": [
+              true
+            ],
+            "to": false
+          }
+        ],
+        "effects": "only declared feature contributions; no implied numeric effects",
+        "conflictPolicy": "merge_non_conflicting; same-key conflict resolved by campaign override > modifier > variant > foundation > global; equal-priority conflict blocks commit and emits diagnostic"
+      },
+      "runtimeContract": "campaign-transition-v1"
+    }
+  }
+}

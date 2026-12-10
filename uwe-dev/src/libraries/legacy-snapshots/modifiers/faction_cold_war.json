@@ -1,0 +1,35 @@
+{
+  "legacyId": "faction_cold_war",
+  "category": "world-modifier",
+  "sourceFile": "engine/world-composition.js",
+  "owners": [],
+  "payload": {
+    "id": "faction_cold_war",
+    "name": "Faction Cold War",
+    "description": "Major factions compete through espionage, proxy conflicts and influence campaigns.",
+    "category": "conflict",
+    "compatibleWorlds": "*",
+    "addsMechanics": [
+      "covert_operations",
+      "proxy_conflicts"
+    ],
+    "ruleDirectives": [
+      "Factions avoid direct total war while using diplomacy, intelligence, proxies and economic pressure."
+    ],
+    "tags": [
+      "factions",
+      "espionage"
+    ],
+    "type": "creation_option",
+    "conflictsWith": [],
+    "requires": [],
+    "overrides": [],
+    "creationFields": [],
+    "categoryGroup": "conflict_threats",
+    "compatibilityMode": "warning",
+    "parameters": {
+      "intensity": "moderate",
+      "scope": "global"
+    }
+  }
+}

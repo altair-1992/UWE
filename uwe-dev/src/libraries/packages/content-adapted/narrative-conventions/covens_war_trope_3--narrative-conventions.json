@@ -1,0 +1,108 @@
+{
+  "id": "content.narrative-conventions.covens_war_trope_3",
+  "type": "narrative-convention",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Midnight assassination",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "narrative-conventions"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/narrative-conventions/covens_war_trope_3.json",
+    "legacyIds": [
+      "narrative-conventions:covens_war_trope_3"
+    ],
+    "legacyCategory": "narrative-conventions",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Narrative convention is narration-only; no simulation or character mechanics are inferred.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "convention": {
+      "kind": "trope",
+      "value": "Midnight assassination",
+      "label": "Midnight assassination",
+      "application": "narrative-only",
+      "customFields": {
+        "type": "trope",
+        "value": "Midnight assassination"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "covens_war_trope_3",
+      "kind": "definition",
+      "payload": {
+        "type": "trope",
+        "value": "Midnight assassination"
+      },
+      "provenance": {
+        "legacyId": "covens_war",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/covens_war.json",
+        "sourcePath": "lore.tropes.items[2]",
+        "sourceHash": "c28ff2e5a1350666018221531bc6ac97bd2d98e7ee7b8ed2f15da9998295145f"
+      }
+    },
+    "sourceHash": "e9e44d0c4829167927a0b9e7bc56f247d5f3c82a6fec383397ecdacd9eefc291",
+    "sourcePayloadHash": "b0855cab3ab77c06ce856c95e58fa6b0399072889f3ce330b0ef54d50b614f95",
+    "legacyAliases": [
+      "covens_war"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "narrative-conventions",
+      "sourceFile": "covens_war_trope_3.json",
+      "sourceFields": [
+        "type",
+        "value"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "b0855cab3ab77c06ce856c95e58fa6b0399072889f3ce330b0ef54d50b614f95"
+  }
+}

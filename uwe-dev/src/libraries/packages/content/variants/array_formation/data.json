@@ -1,0 +1,132 @@
+{
+  "id": "array_formation",
+  "kind": "variant-package-contribution",
+  "payload": {
+    "id": "array_formation",
+    "name": "Array Master",
+    "tagline": "Lines and formations shape reality — you are the architect.",
+    "worldName": "Nine Firmaments Ascent — Array Master",
+    "lore": {
+      "premise": "You master arrays and formations, drawing power from inscribed lines and geometric patterns. Array masters control battlefield terrain, seal enemies, and fortify sects.",
+      "canon": {
+        "mode": "append",
+        "items": [
+          "Array formations can trap, protect, empower, or destroy based on design.",
+          "Array masters are valued in every sect for defense and offense.",
+          "Drawing arrays requires rare inks, precise geometry, and steady qi."
+        ]
+      },
+      "rules": {
+        "mode": "append",
+        "items": [
+          "Array power scales with inscription quality and qi infusion.",
+          "Breaking an enemy array disrupts their formation and morale."
+        ]
+      },
+      "tone": "Strategic, geometric, formation warfare.",
+      "tropes": {
+        "mode": "replace",
+        "items": [
+          "Array formation",
+          "Sealing talisman",
+          "Formation eye",
+          "Array master duel"
+        ]
+      }
+    },
+    "traits": {
+      "labelA": "Array School",
+      "labelB": "Formation Role",
+      "optionsA": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "defensive",
+            "name": "Defensive Array",
+            "mult": 1.15,
+            "weight": 10
+          },
+          {
+            "id": "killing",
+            "name": "Killing Array",
+            "mult": 1.3,
+            "weight": 6
+          }
+        ]
+      },
+      "optionsB": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "array_architect",
+            "name": "Array Architect",
+            "mult": 1.2,
+            "weight": 8
+          },
+          {
+            "id": "breaker",
+            "name": "Array Breaker",
+            "mult": 1.25,
+            "weight": 7
+          }
+        ]
+      }
+    },
+    "origins": {
+      "mode": "append",
+      "items": [
+        {
+          "name": "Array Disciple",
+          "stage": 0,
+          "resources": {}
+        },
+        {
+          "name": "Formation Specialist",
+          "stage": 1,
+          "resources": {}
+        }
+      ]
+    },
+    "pool": {
+      "bodies": [
+        "Scholar Frame",
+        "Array Cultivator Build"
+      ],
+      "aptitudes": [
+        "Array Inscription",
+        "Formation Geometry"
+      ],
+      "techniques": [
+        "Seal Array",
+        "Formation Eye"
+      ],
+      "professions": [
+        "Array Master",
+        "Formation Specialist"
+      ],
+      "regions": [
+        "Array Pavilion",
+        "Sealing Grounds"
+      ],
+      "places": [
+        "Inscription Hall",
+        "Formation Testing Field"
+      ]
+    },
+    "skin": {
+      "badge": "📐",
+      "titles": {
+        "start": "Array Master"
+      }
+    },
+    "mainId": "cultivation"
+  },
+  "provenance": {
+    "legacyId": "array_formation",
+    "legacyCategory": "legacy-variant",
+    "sourceFile": "data/preset-variants.js",
+    "snapshotFile": "variants/array_formation.json",
+    "sourcePath": "",
+    "sourceHash": "aaa9c4391b755e8a3c63bd6df5b49b5207986a6cfbbd29e3a2dd627cd52346f9"
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "id": "content.canon.qi_deviation_canon_3",
+  "type": "canon-entry",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "qi_deviation_canon_3",
+  "description": "",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/canon/qi_deviation_canon_3.json",
+    "legacyIds": [
+      "canon:qi_deviation_canon_3"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5a-direct-text-semantic-adapter-v1",
+    "notes": [
+      "Original source record retained without field loss in extensions.migrationRecord.",
+      "Authority/domain/category defaults are explicitly marked as migration classifications, not asserted source facts."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Legacy compatibility was not inferred where no explicit structured references existed."
+    ]
+  },
+  "contributions": {
+    "entry": {
+      "key": "qi_deviation_canon_3",
+      "statement": "Sect healers fear deviation; most deviates are shunned or hunted.",
+      "authority": "provisional",
+      "scope": "variant",
+      "source": {
+        "type": "legacy-migration",
+        "id": "qi_deviation"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "qi_deviation_canon_3",
+      "kind": "definition",
+      "payload": {
+        "text": "Sect healers fear deviation; most deviates are shunned or hunted.",
+        "scope": "variant"
+      },
+      "provenance": {
+        "legacyId": "qi_deviation",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/qi_deviation.json",
+        "sourcePath": "lore.canon.items[2]",
+        "sourceHash": "4f25a248e91a7ccbb2edf048e4275e5b166eedc6352eba784ccfb2fd13da059a"
+      }
+    },
+    "sourceHash": "d425eb8bc21433fff94cdd0dd9a77e05071e4271492fde51e08e15b3bc080bc6",
+    "sourcePayloadHash": "868f64820a36292ebab7a887489996119375882760f852164a1b5db38e7dd3ec",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "canon",
+      "contributionKey": "entry",
+      "classification": "direct-text-field"
+    },
+    "rawLegacyAliases": [
+      "qi_deviation_canon_3"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "knowledge",
+      "subtype": null,
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "scope"
+        ],
+        "keywordCandidates": {
+          "tags": [
+            "healing",
+            "resource-cultivation"
+          ],
+          "candidateEffectFamilies": [
+            "healing",
+            "resource-cultivation"
+          ],
+          "evidence": "name-description-and-preserved-payload-keyword-match"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-authority-and-scope",
+        "retrieve-context",
+        "apply-canon-or-lore-constraint",
+        "record-knowledge-reference"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "baf973a8b91d722463c20afa220cbe98b945c3a092b75c1238241bd641df114e"
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "uwe://schemas/categories/narrative-convention.schema.json",
+  "title": "UWE Narrative Convention Package",
+  "description": "Canonical narrative-convention content package.",
+  "allOf": [
+    {
+      "$ref": "uwe://schemas/content-package.schema.json"
+    }
+  ],
+  "properties": {
+    "type": {
+      "const": "narrative-convention"
+    },
+    "contributions": {
+      "type": "object",
+      "required": [
+        "convention"
+      ],
+      "properties": {
+        "convention": {
+          "type": "object",
+          "required": [
+            "kind",
+            "value",
+            "application"
+          ],
+          "properties": {
+            "kind": {
+              "enum": [
+                "tone",
+                "trope",
+                "narration-directive",
+                "unspecified"
+              ]
+            },
+            "value": {
+              "type": "string"
+            },
+            "text": {
+              "type": "string"
+            },
+            "label": {
+              "type": "string"
+            },
+            "application": {
+              "const": "narrative-only"
+            },
+            "customFields": {
+              "type": "object"
+            }
+          },
+          "additionalProperties": true
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "required": [
+    "type",
+    "contributions"
+  ],
+  "unevaluatedProperties": false
+}

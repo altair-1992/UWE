@@ -1,0 +1,134 @@
+{
+  "id": "content.attributes.urban_fantasy_arcana",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Arcana & Rituals",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "attributes"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/attributes/urban_fantasy_arcana.json",
+    "legacyIds": [
+      "attributes:urban_fantasy_arcana"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "attribute",
+      "name": "Arcana & Rituals",
+      "customFields": {
+        "legacyPayload": {
+          "id": "arcana",
+          "name": "Arcana & Rituals",
+          "base": 10
+        },
+        "sourceCollection": "attributes"
+      },
+      "attributes": [
+        {
+          "id": "arcana",
+          "name": "Arcana & Rituals",
+          "base": 10
+        }
+      ],
+      "mechanicalProfile": {
+        "domain": "attribute",
+        "operationalLifecycle": [
+          "validate-content-contract",
+          "resolve-context",
+          "expose-content-to-caller",
+          "record-use"
+        ],
+        "candidateEffectFamilies": [],
+        "completionStatus": "definition_ready_handler_required",
+        "assumptionsRequireReview": false
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "urban_fantasy_arcana",
+      "kind": "definition",
+      "payload": {
+        "id": "arcana",
+        "name": "Arcana & Rituals",
+        "base": 10
+      },
+      "provenance": {
+        "legacyId": "urban_fantasy",
+        "legacyCategory": "legacy-preset",
+        "sourceFile": "data/presets.js",
+        "snapshotFile": "legacy-presets/urban_fantasy.json",
+        "sourcePath": "attributes[0]",
+        "sourceHash": "d39b0a478d76381498bfc71306b58aabb29648448cdce794a66f3f14669fd157"
+      }
+    },
+    "sourceHash": "911c5d122245f4241c419692f2a8dc9bb5bfb026c084e47b0a7289d1bfffdede",
+    "sourcePayloadHash": "5e0f4784ab482217da52085f5ff46ce605019b64123d9699a8037175f259b8af",
+    "legacyAliases": [
+      "urban_fantasy_arcana"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "attributes",
+      "sourceFile": "urban_fantasy_arcana.json",
+      "sourceFields": [
+        "base",
+        "id",
+        "name"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "attribute",
+      "subtype": "attribute",
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "adapted.attributes"
+        ],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-content-contract",
+        "resolve-context",
+        "expose-content-to-caller",
+        "record-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "7d477724a9bd10f47d13a8f1ea1333915680f2792be48140bc0d1b4e1914f90b"
+  }
+}

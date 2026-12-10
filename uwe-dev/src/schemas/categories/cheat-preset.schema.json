@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "uwe://schemas/categories/cheat-preset.schema.json",
+  "title": "UWE Cheat Preset Package",
+  "description": "Preset-defined cheat, system or exceptional-inheritance template.",
+  "allOf": [
+    {
+      "$ref": "uwe://schemas/content-package.schema.json"
+    }
+  ],
+  "properties": {
+    "type": {
+      "const": "cheat-preset"
+    },
+    "contributions": {
+      "type": "object",
+      "required": [
+        "cheatPreset"
+      ],
+      "properties": {
+        "cheatPreset": {
+          "type": "object",
+          "required": [
+            "name",
+            "category",
+            "limits",
+            "stages",
+            "details"
+          ],
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "category": {
+              "type": "string"
+            },
+            "limits": {
+              "type": "string"
+            },
+            "stages": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "details": {
+              "type": "object"
+            },
+            "customFields": {
+              "type": "object"
+            }
+          },
+          "additionalProperties": true
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "required": [
+    "type",
+    "contributions"
+  ],
+  "unevaluatedProperties": false
+}

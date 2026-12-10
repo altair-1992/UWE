@@ -1,0 +1,365 @@
+{
+  "id": "content.variants.nuclear_wasteland",
+  "type": "variant",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Nuclear Fallout",
+  "description": "The missiles flew. The world burned.",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/variants/nuclear_wasteland.json",
+    "legacyIds": [
+      "variants:nuclear_wasteland"
+    ],
+    "legacyCategory": "variant-package-contribution",
+    "transformation": "h5.5b-variant-multi-registry-adapter-v1",
+    "notes": [
+      "Legacy mainId was resolved by exact match to one foundation legacyPresetId.",
+      "Legacy append/replace modes were translated to explicit merge policies where present; unspecified merge behavior defaults to conflict.",
+      "Skin data is retained as presentation; original record remains in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [
+    {
+      "id": "content.foundations.post_apocalyptic",
+      "optional": false,
+      "reason": "Resolved legacy mainId parent foundation."
+    }
+  ],
+  "compatibility": {
+    "foundations": [
+      "content.foundations.post_apocalyptic"
+    ],
+    "notes": [
+      "Resolved from legacy mainId 'post_apocalyptic'."
+    ]
+  },
+  "contributions": {
+    "parentFoundations": [
+      "content.foundations.post_apocalyptic"
+    ],
+    "mergePolicy": {
+      "content/lore/tropes": "replace",
+      "content/canon": "add",
+      "content/worldRules": "add",
+      "content/traits/optionsA": "add",
+      "content/traits/optionsB": "add",
+      "content/origins": "add",
+      "content/characterPools": "extend"
+    },
+    "content": {
+      "lore": {
+        "premise": "Nuclear exchange reduced cities to glass and fallout. You survive in a radioactive wasteland scrounging for clean water and fuel.",
+        "tone": "Grim radioactive survival.",
+        "tropes": {
+          "mode": "replace",
+          "items": [
+            "Fallout shelter",
+            "Rad-scorched ruins",
+            "Pre-fall relic",
+            "Wasteland trader"
+          ]
+        }
+      },
+      "canon": {
+        "mode": "append",
+        "items": [
+          "Fallout zones are lethal without rad gear.",
+          "Pre-fall bunkers hold guarded stockpiles."
+        ]
+      },
+      "worldRules": {
+        "mode": "append",
+        "items": [
+          "Rad exposure accumulates and causes lasting sickness.",
+          "Clean water and fuel are the real currency."
+        ]
+      },
+      "traits": {
+        "labelA": "Rad Tolerance",
+        "labelB": "Survivor Role",
+        "optionsA": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "rad_hardy",
+              "name": "Rad-Hardy",
+              "mult": 1,
+              "weight": 1
+            },
+            {
+              "id": "rad_sensitive",
+              "name": "Rad-Sensitive",
+              "mult": 0.85,
+              "weight": 1
+            }
+          ]
+        },
+        "optionsB": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "scavenger",
+              "name": "Wasteland Scavenger",
+              "mult": 1,
+              "weight": 1
+            },
+            {
+              "id": "trader",
+              "name": "Caravan Trader",
+              "mult": 1,
+              "weight": 1
+            }
+          ]
+        }
+      },
+      "origins": {
+        "mode": "append",
+        "items": [
+          {
+            "name": "Bunker Dweller",
+            "stage": 0,
+            "resources": {}
+          },
+          {
+            "name": "Surface Nomad",
+            "stage": 0,
+            "resources": {}
+          }
+        ]
+      },
+      "characterPools": {
+        "bodies": [
+          "Rad-Hardened Build",
+          "Lean Nomad Frame"
+        ],
+        "aptitudes": [
+          "Rad Detection",
+          "Scrap Mechanics"
+        ],
+        "techniques": [
+          "Rad Flush",
+          "Jury-Rig Repair"
+        ],
+        "professions": [
+          "Scavenger",
+          "Mechanic"
+        ],
+        "regions": [
+          "Glass Crater",
+          "Fallout Belt"
+        ],
+        "places": [
+          "Bunker Vault",
+          "Trading Post"
+        ]
+      },
+      "scenarioContext": {
+        "tagline": "The missiles flew. The world burned.",
+        "worldName": "Ruinborn Wasteland — Nuclear Fallout"
+      }
+    }
+  },
+  "presentation": {
+    "skin": {
+      "badge": "☢️",
+      "titles": {
+        "start": "Survivor"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "nuclear_wasteland",
+      "kind": "variant-package-contribution",
+      "payload": {
+        "id": "nuclear_wasteland",
+        "name": "Nuclear Fallout",
+        "tagline": "The missiles flew. The world burned.",
+        "worldName": "Ruinborn Wasteland — Nuclear Fallout",
+        "lore": {
+          "premise": "Nuclear exchange reduced cities to glass and fallout. You survive in a radioactive wasteland scrounging for clean water and fuel.",
+          "canon": {
+            "mode": "append",
+            "items": [
+              "Fallout zones are lethal without rad gear.",
+              "Pre-fall bunkers hold guarded stockpiles."
+            ]
+          },
+          "rules": {
+            "mode": "append",
+            "items": [
+              "Rad exposure accumulates and causes lasting sickness.",
+              "Clean water and fuel are the real currency."
+            ]
+          },
+          "tone": "Grim radioactive survival.",
+          "tropes": {
+            "mode": "replace",
+            "items": [
+              "Fallout shelter",
+              "Rad-scorched ruins",
+              "Pre-fall relic",
+              "Wasteland trader"
+            ]
+          }
+        },
+        "traits": {
+          "labelA": "Rad Tolerance",
+          "labelB": "Survivor Role",
+          "optionsA": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "rad_hardy",
+                "name": "Rad-Hardy",
+                "mult": 1,
+                "weight": 1
+              },
+              {
+                "id": "rad_sensitive",
+                "name": "Rad-Sensitive",
+                "mult": 0.85,
+                "weight": 1
+              }
+            ]
+          },
+          "optionsB": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "scavenger",
+                "name": "Wasteland Scavenger",
+                "mult": 1,
+                "weight": 1
+              },
+              {
+                "id": "trader",
+                "name": "Caravan Trader",
+                "mult": 1,
+                "weight": 1
+              }
+            ]
+          }
+        },
+        "origins": {
+          "mode": "append",
+          "items": [
+            {
+              "name": "Bunker Dweller",
+              "stage": 0,
+              "resources": {}
+            },
+            {
+              "name": "Surface Nomad",
+              "stage": 0,
+              "resources": {}
+            }
+          ]
+        },
+        "pool": {
+          "bodies": [
+            "Rad-Hardened Build",
+            "Lean Nomad Frame"
+          ],
+          "aptitudes": [
+            "Rad Detection",
+            "Scrap Mechanics"
+          ],
+          "techniques": [
+            "Rad Flush",
+            "Jury-Rig Repair"
+          ],
+          "professions": [
+            "Scavenger",
+            "Mechanic"
+          ],
+          "regions": [
+            "Glass Crater",
+            "Fallout Belt"
+          ],
+          "places": [
+            "Bunker Vault",
+            "Trading Post"
+          ]
+        },
+        "skin": {
+          "badge": "☢️",
+          "titles": {
+            "start": "Survivor"
+          }
+        },
+        "mainId": "post_apocalyptic"
+      },
+      "provenance": {
+        "legacyId": "nuclear_wasteland",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/nuclear_wasteland.json",
+        "sourcePath": "",
+        "sourceHash": "ab0741d24d64a5bf501bc43e78d6b5f695820697aeb9982f26eca9df96b8deba"
+      }
+    },
+    "sourceHash": "fe07d188007bb66a7a9683aa68d0e3c17bf87347da55d523894cd8a656f1ccd1",
+    "sourcePayloadHash": "ab0741d24d64a5bf501bc43e78d6b5f695820697aeb9982f26eca9df96b8deba",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "variants",
+      "legacyParent": "post_apocalyptic",
+      "classification": "multi-registry-contribution",
+      "mappedKeys": [
+        "lore",
+        "canon",
+        "worldRules",
+        "traits",
+        "origins",
+        "characterPools",
+        "scenarioContext"
+      ],
+      "mergePolicyCoverage": [
+        "content/lore/tropes",
+        "content/canon",
+        "content/worldRules",
+        "content/traits/optionsA",
+        "content/traits/optionsB",
+        "content/origins",
+        "content/characterPools"
+      ]
+    },
+    "rawLegacyAliases": [
+      "nuclear_wasteland"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "world-variant",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-parent-and-compatibility",
+        "compose-variant-contributions",
+        "resolve-merge-policy"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "2a0d8b05fd65d259629715fff21827ccf6791857625c37b17f9c1941c4ca2a6d"
+  }
+}

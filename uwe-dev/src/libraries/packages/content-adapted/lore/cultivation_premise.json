@@ -1,0 +1,111 @@
+{
+  "id": "content.lore.cultivation_premise",
+  "type": "lore-entry",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Nine Firmaments Ascent",
+  "description": "",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/lore/cultivation_premise.json",
+    "legacyIds": [
+      "lore:cultivation_premise"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5a-direct-text-semantic-adapter-v1",
+    "notes": [
+      "Original source record retained without field loss in extensions.migrationRecord.",
+      "Authority/domain/category defaults are explicitly marked as migration classifications, not asserted source facts."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Legacy compatibility was not inferred where no explicit structured references existed."
+    ]
+  },
+  "contributions": {
+    "entry": {
+      "key": "cultivation_premise",
+      "title": "Nine Firmaments Ascent",
+      "body": "Above the Mortal Plain rise the Nine Firmaments, each thick with denser spirit qi and ruled by older powers. Sects, clans and hidden immortals compete for spirit veins, pills and heaven-defying treasures. Those who cultivate extend their lifespans by realm, but every step upward invites tribulation, jealousy and karmic debt.",
+      "category": "legacy-preset",
+      "tags": [],
+      "visibility": "known",
+      "retrievalHints": [
+        "legacy-preset"
+      ]
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "cultivation_premise",
+      "kind": "definition",
+      "payload": {
+        "title": "Nine Firmaments Ascent",
+        "text": "Above the Mortal Plain rise the Nine Firmaments, each thick with denser spirit qi and ruled by older powers. Sects, clans and hidden immortals compete for spirit veins, pills and heaven-defying treasures. Those who cultivate extend their lifespans by realm, but every step upward invites tribulation, jealousy and karmic debt.",
+        "scope": "legacy-preset"
+      },
+      "provenance": {
+        "legacyId": "cultivation",
+        "legacyCategory": "legacy-preset",
+        "sourceFile": "data/presets.js",
+        "snapshotFile": "legacy-presets/cultivation.json",
+        "sourcePath": "lore.premise",
+        "sourceHash": "5c1341a5acc5f29cdeb623581da3bfb91bc6024bbb0e0be9f490c265f1d0c9da"
+      }
+    },
+    "sourceHash": "3d600a14abfbbca11a683f9c23d4e736e6aa5d8500b2ee2fc203d63c909001bd",
+    "sourcePayloadHash": "b0489aa5e2a25240e081afc539c7a513b9652b7bc7ae629a455e289a5e0d9b80",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "lore",
+      "contributionKey": "entry",
+      "classification": "direct-text-field"
+    },
+    "rawLegacyAliases": [
+      "cultivation_premise"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "knowledge",
+      "subtype": null,
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "scope"
+        ],
+        "keywordCandidates": {
+          "tags": [
+            "cultivation",
+            "resource-cultivation"
+          ],
+          "candidateEffectFamilies": [
+            "cultivation",
+            "resource-cultivation"
+          ],
+          "evidence": "name-description-and-preserved-payload-keyword-match"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-authority-and-scope",
+        "retrieve-context",
+        "apply-canon-or-lore-constraint",
+        "record-knowledge-reference"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "5675d7012c46e75e2da5d19f49143351d73f0b9b50ba5706403786db50d86ea9"
+  }
+}

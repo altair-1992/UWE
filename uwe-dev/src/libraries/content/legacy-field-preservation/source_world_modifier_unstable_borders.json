@@ -1,0 +1,41 @@
+{
+  "id": "source_world_modifier_unstable_borders",
+  "kind": "source-record-preservation",
+  "payload": {
+    "id": "unstable_borders",
+    "name": "Unstable Borders",
+    "description": "Territorial boundaries frequently shift through conflict, migration or political change.",
+    "category": "conflict",
+    "compatibleWorlds": "*",
+    "addsMechanics": [
+      "border_disputes",
+      "territorial_change"
+    ],
+    "ruleDirectives": [
+      "Borders change through causes such as war, treaties, settlement or collapse, and changes affect local populations."
+    ],
+    "tags": [
+      "borders",
+      "conflict"
+    ],
+    "type": "creation_option",
+    "conflictsWith": [],
+    "requires": [],
+    "overrides": [],
+    "creationFields": [],
+    "categoryGroup": "conflict_threats",
+    "compatibilityMode": "warning",
+    "parameters": {
+      "intensity": "moderate",
+      "scope": "global"
+    }
+  },
+  "provenance": {
+    "legacyId": "unstable_borders",
+    "legacyCategory": "world-modifier",
+    "sourceFile": "engine/world-composition.js",
+    "snapshotFile": "modifiers/unstable_borders.json",
+    "sourcePath": "",
+    "sourceHash": "a2fb1c86e26172280098b3bc651a42f7a729fa0f4c8f638476d04fef1360615b"
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "id": "content.narrative-conventions.villain_reincarnation_trope_3",
+  "type": "narrative-convention",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Hidden kindness",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "narrative-conventions"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/narrative-conventions/villain_reincarnation_trope_3.json",
+    "legacyIds": [
+      "narrative-conventions:villain_reincarnation_trope_3"
+    ],
+    "legacyCategory": "narrative-conventions",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Narrative convention is narration-only; no simulation or character mechanics are inferred.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "convention": {
+      "kind": "trope",
+      "value": "Hidden kindness",
+      "label": "Hidden kindness",
+      "application": "narrative-only",
+      "customFields": {
+        "type": "trope",
+        "value": "Hidden kindness"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "villain_reincarnation_trope_3",
+      "kind": "definition",
+      "payload": {
+        "type": "trope",
+        "value": "Hidden kindness"
+      },
+      "provenance": {
+        "legacyId": "villain_reincarnation",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/villain_reincarnation.json",
+        "sourcePath": "lore.tropes.items[2]",
+        "sourceHash": "17332db19112368eb2a609b069fc4c3f1149c5a1c296d19b7bc7a03f22d2f895"
+      }
+    },
+    "sourceHash": "846a6d9935ecfbf27605d7869c2e15e9f6a16787549cd181f3bfe07aef13fda7",
+    "sourcePayloadHash": "3d62f7b18de557a83d8e97c050bc70f628beac5ed9a0a7d7618b54f1fdf13dfa",
+    "legacyAliases": [
+      "villain_reincarnation"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "narrative-conventions",
+      "sourceFile": "villain_reincarnation_trope_3.json",
+      "sourceFields": [
+        "type",
+        "value"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "3d62f7b18de557a83d8e97c050bc70f628beac5ed9a0a7d7618b54f1fdf13dfa"
+  }
+}

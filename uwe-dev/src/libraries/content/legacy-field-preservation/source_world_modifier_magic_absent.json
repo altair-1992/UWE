@@ -1,0 +1,48 @@
+{
+  "id": "source_world_modifier_magic_absent",
+  "kind": "source-record-preservation",
+  "payload": {
+    "id": "magic_absent",
+    "name": "No Supernatural Magic",
+    "description": "The world follows mundane causality without supernatural magic.",
+    "type": "world_modifier",
+    "compatibleWorlds": [
+      "low_fantasy",
+      "scifi",
+      "post_apocalyptic",
+      "custom"
+    ],
+    "conflictsWith": [
+      "high_magic",
+      "low_magic",
+      "ancient_races"
+    ],
+    "addsMechanics": [
+      "mundane_causality"
+    ],
+    "ruleDirectives": [
+      "Do not introduce supernatural magic as an ordinary causal force; explain extraordinary events through mundane or technological causes."
+    ],
+    "tags": [
+      "mundane"
+    ],
+    "requires": [],
+    "overrides": [],
+    "creationFields": [],
+    "category": "mundane",
+    "categoryGroup": "metaphysical",
+    "compatibilityMode": "warning",
+    "parameters": {
+      "intensity": "moderate",
+      "scope": "global"
+    }
+  },
+  "provenance": {
+    "legacyId": "magic_absent",
+    "legacyCategory": "world-modifier",
+    "sourceFile": "engine/world-composition.js",
+    "snapshotFile": "modifiers/magic_absent.json",
+    "sourcePath": "",
+    "sourceHash": "eee027192987168cb928d30c9c95b4b73071c9a0e58bf58b5a9e8e6f25dd122d"
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "id": "loop_breaker",
+  "kind": "variant-package-contribution",
+  "payload": {
+    "id": "loop_breaker",
+    "name": "Loop Breaker",
+    "tagline": "You relive the same day — until you break the cycle.",
+    "worldName": "Chronos Fracture — Loop Breaker",
+    "lore": {
+      "premise": "You are trapped in a time loop, reliving the same period over and over. Each loop teaches you more, but escaping requires finding the trigger.",
+      "canon": {
+        "mode": "append",
+        "items": [
+          "The loop resets on death or a fixed time.",
+          "Memories persist across loops; physical items do not.",
+          "Each iteration reveals new details and choices."
+        ]
+      },
+      "rules": {
+        "mode": "append",
+        "items": [
+          "Loop length is fixed and cannot be extended.",
+          "Breaking the loop requires a specific action or revelation."
+        ]
+      },
+      "tone": "Groundhog repetition, iterative learning, escape urgency.",
+      "tropes": {
+        "mode": "replace",
+        "items": [
+          "Time loop",
+          "Death reset",
+          "Perfect knowledge loop",
+          "Trigger discovery"
+        ]
+      }
+    },
+    "traits": {
+      "labelA": "Loop Role",
+      "labelB": "Iteration Count",
+      "optionsA": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "first_loop",
+            "name": "First Loop",
+            "mult": 1,
+            "weight": 20
+          },
+          {
+            "id": "hundredth_loop",
+            "name": "Hundredth Loop",
+            "mult": 1.3,
+            "weight": 4
+          }
+        ]
+      },
+      "optionsB": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "loop_aware",
+            "name": "Loop Aware",
+            "mult": 1.15,
+            "weight": 10
+          },
+          {
+            "id": "trigger_seeker",
+            "name": "Trigger Seeker",
+            "mult": 1.2,
+            "weight": 8
+          }
+        ]
+      }
+    },
+    "origins": {
+      "mode": "append",
+      "items": [
+        {
+          "name": "Loop Victim",
+          "stage": 0,
+          "resources": {}
+        },
+        {
+          "name": "Veteran Looper",
+          "stage": 1,
+          "resources": {}
+        }
+      ]
+    },
+    "pool": {
+      "bodies": [
+        "Loop-Weathered Frame",
+        "Cycle-Broken Build"
+      ],
+      "aptitudes": [
+        "Pattern Recognition",
+        "Loop Timing"
+      ],
+      "techniques": [
+        "Reset Memory",
+        "Loop Break"
+      ],
+      "professions": [
+        "Loop Breaker",
+        "Cycle Scholar"
+      ],
+      "regions": [
+        "Loop Anchor",
+        "Reset Point"
+      ],
+      "places": [
+        "Loop Start",
+        "Break Threshold"
+      ]
+    },
+    "skin": {
+      "badge": "🔄",
+      "titles": {
+        "start": "Loop Breaker"
+      }
+    },
+    "mainId": "time_timelines"
+  },
+  "provenance": {
+    "legacyId": "loop_breaker",
+    "legacyCategory": "legacy-variant",
+    "sourceFile": "data/preset-variants.js",
+    "snapshotFile": "variants/loop_breaker.json",
+    "sourcePath": "",
+    "sourceHash": "a1d0a3255f5c50889bf4e4a90a7cd2abd2988fa7b8d48de056946759f85ef5bf"
+  }
+}

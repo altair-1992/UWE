@@ -1,0 +1,131 @@
+{
+  "id": "source_legacy_variant_demon_lord",
+  "kind": "source-record-preservation",
+  "payload": {
+    "id": "demon_lord",
+    "name": "Demon Lord Reincarnation",
+    "tagline": "You were the final boss. Now you just want a quiet lair.",
+    "worldName": "Another Life in Aethelgard — Demon Lord Reincarnation",
+    "lore": {
+      "premise": "You reincarnated as the Demon Lord, feared by all heroes. The hero's party is already training to storm your castle.",
+      "canon": {
+        "mode": "append",
+        "items": [
+          "Heroes will come to subjugate the Demon Lord on schedule.",
+          "Demon territory is full of loyal monsters and dark mana."
+        ]
+      },
+      "rules": {
+        "mode": "append",
+        "items": [
+          "Hero parties scale to your demonstrated strength.",
+          "Demon generals expect you to lead and protect them."
+        ]
+      },
+      "tone": "Sympathetic villain with fortress-management stakes.",
+      "tropes": {
+        "mode": "replace",
+        "items": [
+          "Demon Castle",
+          "Hero Party",
+          "Demon General",
+          "Dark Mana Core"
+        ]
+      }
+    },
+    "traits": {
+      "labelA": "Demon Aspect",
+      "labelB": "Castle Role",
+      "optionsA": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "flame",
+            "name": "Flame Demon",
+            "mult": 1,
+            "weight": 1
+          },
+          {
+            "id": "shadow",
+            "name": "Shadow Demon",
+            "mult": 1,
+            "weight": 1
+          }
+        ]
+      },
+      "optionsB": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "overlord",
+            "name": "Tyrant Overlord",
+            "mult": 1,
+            "weight": 1
+          },
+          {
+            "id": "benevolent",
+            "name": "Benevolent Lord",
+            "mult": 1,
+            "weight": 1
+          }
+        ]
+      }
+    },
+    "origins": {
+      "mode": "append",
+      "items": [
+        {
+          "name": "New Demon Lord",
+          "stage": 0,
+          "resources": {}
+        },
+        {
+          "name": "Castle Steward",
+          "stage": 1,
+          "resources": {}
+        }
+      ]
+    },
+    "pool": {
+      "bodies": [
+        "Demon Vessel",
+        "Fiend Frame"
+      ],
+      "aptitudes": [
+        "Dark Magic",
+        "Monster Command"
+      ],
+      "techniques": [
+        "Dark Wave",
+        "Castle Ward"
+      ],
+      "professions": [
+        "Demon Lord",
+        "General"
+      ],
+      "regions": [
+        "Demon Realm",
+        "Dark Fortress"
+      ],
+      "places": [
+        "Throne Room",
+        "Monster Barracks"
+      ]
+    },
+    "skin": {
+      "badge": "😈",
+      "titles": {
+        "start": "Demon Lord"
+      }
+    },
+    "mainId": "isekai"
+  },
+  "provenance": {
+    "legacyId": "demon_lord",
+    "legacyCategory": "legacy-variant",
+    "sourceFile": "data/preset-variants.js",
+    "snapshotFile": "variants/demon_lord.json",
+    "sourcePath": "",
+    "sourceHash": "f8151810af69452f62cb52b7c2af7d088d8e7331a53815f398abc07ab9e5d4b9"
+  }
+}

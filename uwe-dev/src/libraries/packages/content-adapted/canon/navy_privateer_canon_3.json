@@ -1,0 +1,103 @@
+{
+  "id": "content.canon.navy_privateer_canon_3",
+  "type": "canon-entry",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "navy_privateer_canon_3",
+  "description": "",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/canon/navy_privateer_canon_3.json",
+    "legacyIds": [
+      "canon:navy_privateer_canon_3"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5a-direct-text-semantic-adapter-v1",
+    "notes": [
+      "Original source record retained without field loss in extensions.migrationRecord.",
+      "Authority/domain/category defaults are explicitly marked as migration classifications, not asserted source facts."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Legacy compatibility was not inferred where no explicit structured references existed."
+    ]
+  },
+  "contributions": {
+    "entry": {
+      "key": "navy_privateer_canon_3",
+      "statement": "Without a current letter, you are just a pirate to the gallows.",
+      "authority": "provisional",
+      "scope": "variant",
+      "source": {
+        "type": "legacy-migration",
+        "id": "navy_privateer"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "navy_privateer_canon_3",
+      "kind": "definition",
+      "payload": {
+        "text": "Without a current letter, you are just a pirate to the gallows.",
+        "scope": "variant"
+      },
+      "provenance": {
+        "legacyId": "navy_privateer",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/navy_privateer.json",
+        "sourcePath": "lore.canon.items[2]",
+        "sourceHash": "455a2d21c2af07d7195700925237f9465189e54620be31668fff854873805c8e"
+      }
+    },
+    "sourceHash": "e2a655a54b7edd1793f980aa84bc7a44c673437281683c1756abcf5a2e0b808b",
+    "sourcePayloadHash": "c5ba8290ac3482d1e2545ae39cdd735a384dfa9f2709ab8a042abfc2baec736f",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "canon",
+      "contributionKey": "entry",
+      "classification": "direct-text-field"
+    },
+    "rawLegacyAliases": [
+      "navy_privateer_canon_3"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "knowledge",
+      "subtype": null,
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "scope"
+        ],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-authority-and-scope",
+        "retrieve-context",
+        "apply-canon-or-lore-constraint",
+        "record-knowledge-reference"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "ebc08a7247231843e9d896989abdb3194cef70d577be60fac6efc5b7384d3a60"
+  }
+}

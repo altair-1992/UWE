@@ -1,0 +1,162 @@
+{
+  "id": "content.cheat-presets.cl4",
+  "type": "cheat-preset",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Appraisal Eyes",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "cheat-presets"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/cheat-presets/cl4.json",
+    "legacyIds": [
+      "cheat-presets:cl4"
+    ],
+    "legacyCategory": "cheat-presets",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "No geographic structure or spatial mechanics are inferred beyond source fields.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "cheatPreset": {
+      "name": "Appraisal Eyes",
+      "category": "Systems",
+      "limits": "Strains the eyes; high-rank targets resist or sense it",
+      "stages": [
+        "Surface Read",
+        "Depth Read",
+        "Weakness Read",
+        "Truth Read",
+        "All-Seeing"
+      ],
+      "details": {
+        "overview": "Special perception that reveals information ordinary senses cannot reliably detect.",
+        "capabilities": "Inspect status, composition, energy, weaknesses, intent, hidden properties or causal traces; choose which layers exist.",
+        "activation": "Define range, line of sight, focus time, concealment and whether targets can sense an inspection.",
+        "progression": "Unlock deeper layers, more precise analysis, broader target classes or resistance to deception.",
+        "resources": "May cause eye strain, mental load, energy consumption or temporary sensory overload.",
+        "risks": "False positives, protected information, feedback from powerful targets, privacy consequences or misleading incomplete readings.",
+        "hooks": "Is the information objectively true, probabilistic, translated, or filtered through the user’s understanding?"
+      },
+      "customFields": {
+        "id": "cl4",
+        "cat": "Systems",
+        "name": "Appraisal Eyes",
+        "limits": "Strains the eyes; high-rank targets resist or sense it",
+        "stages": [
+          "Surface Read",
+          "Depth Read",
+          "Weakness Read",
+          "Truth Read",
+          "All-Seeing"
+        ],
+        "details": {
+          "overview": "Special perception that reveals information ordinary senses cannot reliably detect.",
+          "capabilities": "Inspect status, composition, energy, weaknesses, intent, hidden properties or causal traces; choose which layers exist.",
+          "activation": "Define range, line of sight, focus time, concealment and whether targets can sense an inspection.",
+          "progression": "Unlock deeper layers, more precise analysis, broader target classes or resistance to deception.",
+          "resources": "May cause eye strain, mental load, energy consumption or temporary sensory overload.",
+          "risks": "False positives, protected information, feedback from powerful targets, privacy consequences or misleading incomplete readings.",
+          "hooks": "Is the information objectively true, probabilistic, translated, or filtered through the user’s understanding?"
+        }
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "cl4",
+      "kind": "cheat-template",
+      "payload": {
+        "id": "cl4",
+        "cat": "Systems",
+        "name": "Appraisal Eyes",
+        "limits": "Strains the eyes; high-rank targets resist or sense it",
+        "stages": [
+          "Surface Read",
+          "Depth Read",
+          "Weakness Read",
+          "Truth Read",
+          "All-Seeing"
+        ],
+        "details": {
+          "overview": "Special perception that reveals information ordinary senses cannot reliably detect.",
+          "capabilities": "Inspect status, composition, energy, weaknesses, intent, hidden properties or causal traces; choose which layers exist.",
+          "activation": "Define range, line of sight, focus time, concealment and whether targets can sense an inspection.",
+          "progression": "Unlock deeper layers, more precise analysis, broader target classes or resistance to deception.",
+          "resources": "May cause eye strain, mental load, energy consumption or temporary sensory overload.",
+          "risks": "False positives, protected information, feedback from powerful targets, privacy consequences or misleading incomplete readings.",
+          "hooks": "Is the information objectively true, probabilistic, translated, or filtered through the user’s understanding?"
+        }
+      },
+      "provenance": {
+        "legacyId": "4",
+        "legacyCategory": "legacy-cheat-template",
+        "sourceFile": "data/cheat-library.js",
+        "snapshotFile": "cheats/4.json",
+        "sourcePath": "",
+        "sourceHash": "b0f207390eae7a11c616624f9fa5ae2fa59d4e1a648dcfafb79e552ca326aaf6"
+      }
+    },
+    "sourceHash": "7e029112ee6205fa18029dd133e28cc1f4c94d8490dbab966369221945225e2d",
+    "sourcePayloadHash": "b0f207390eae7a11c616624f9fa5ae2fa59d4e1a648dcfafb79e552ca326aaf6",
+    "legacyAliases": [
+      "4"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "cheat-presets",
+      "sourceFile": "cl4.json",
+      "sourceFields": [
+        "cat",
+        "details",
+        "id",
+        "limits",
+        "name",
+        "stages"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "player-modifier",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-permission-and-scope",
+        "apply-bounded-modifier",
+        "record-modifier-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "ba4093b4ec9b0b0d6350d9672d9199ca7a2599156762509f1c8c5a3fdb4c7c30"
+  }
+}

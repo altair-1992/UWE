@@ -1,0 +1,183 @@
+{
+  "id": "content.story-premises.diplomacy",
+  "type": "story-premise",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Diplomacy",
+  "description": "Negotiation, treaties and relationships between powers drive the campaign.",
+  "tags": [
+    "political",
+    "legacy-migrated",
+    "story-premises"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/story-premises/diplomacy.json",
+    "legacyIds": [
+      "story-premises:diplomacy"
+    ],
+    "legacyCategory": "story-premises",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Story premise remains distinct from a starting scenario; source composition directives are preserved.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "premise": {
+      "name": "Diplomacy",
+      "description": "Negotiation, treaties and relationships between powers drive the campaign.",
+      "category": "political",
+      "categoryGroup": "special_conditions",
+      "compatibleWorlds": "*",
+      "requires": [],
+      "addsMechanics": [
+        "premise_diplomacy"
+      ],
+      "conflictsWith": [],
+      "overrides": [],
+      "ruleDirectives": [],
+      "creationFields": [],
+      "compatibilityMode": "warning",
+      "parameters": {
+        "intensity": "moderate",
+        "scope": "global"
+      },
+      "legacyPayload": {
+        "id": "diplomacy",
+        "name": "Diplomacy",
+        "description": "Negotiation, treaties and relationships between powers drive the campaign.",
+        "type": "story_premise",
+        "category": "political",
+        "compatibleWorlds": "*",
+        "addsMechanics": [
+          "premise_diplomacy"
+        ],
+        "tags": [
+          "political"
+        ],
+        "conflictsWith": [],
+        "requires": [],
+        "overrides": [],
+        "ruleDirectives": [],
+        "creationFields": [],
+        "categoryGroup": "special_conditions",
+        "compatibilityMode": "warning",
+        "parameters": {
+          "intensity": "moderate",
+          "scope": "global"
+        }
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "diplomacy",
+      "kind": "story-premise",
+      "payload": {
+        "id": "diplomacy",
+        "name": "Diplomacy",
+        "description": "Negotiation, treaties and relationships between powers drive the campaign.",
+        "type": "story_premise",
+        "category": "political",
+        "compatibleWorlds": "*",
+        "addsMechanics": [
+          "premise_diplomacy"
+        ],
+        "tags": [
+          "political"
+        ],
+        "conflictsWith": [],
+        "requires": [],
+        "overrides": [],
+        "ruleDirectives": [],
+        "creationFields": [],
+        "categoryGroup": "special_conditions",
+        "compatibilityMode": "warning",
+        "parameters": {
+          "intensity": "moderate",
+          "scope": "global"
+        }
+      },
+      "provenance": {
+        "legacyId": "diplomacy",
+        "legacyCategory": "story-premise",
+        "sourceFile": "engine/world-composition.js",
+        "snapshotFile": "story-premises/diplomacy.json",
+        "sourcePath": "",
+        "sourceHash": "f736f20ee05e3582bf4b837eeba0794e306ceb6a164bcb9841d6a8aea07746b5"
+      }
+    },
+    "sourceHash": "d618761e82f4c3bd81b8fca6b363ab6d4176f6327a13f37079ee0729a57275d6",
+    "sourcePayloadHash": "f736f20ee05e3582bf4b837eeba0794e306ceb6a164bcb9841d6a8aea07746b5",
+    "legacyAliases": [
+      "diplomacy"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "story-premises",
+      "sourceFile": "diplomacy.json",
+      "sourceFields": [
+        "addsMechanics",
+        "category",
+        "categoryGroup",
+        "compatibilityMode",
+        "compatibleWorlds",
+        "conflictsWith",
+        "creationFields",
+        "description",
+        "id",
+        "name",
+        "overrides",
+        "parameters",
+        "requires",
+        "ruleDirectives",
+        "tags",
+        "type"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "context_inferred",
+      "confidence": "medium",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [
+            "diplomacy"
+          ],
+          "candidateEffectFamilies": [
+            "diplomacy"
+          ],
+          "evidence": "name-description-and-preserved-payload-keyword-match"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "592a85b616ce4ccb742655a4d920d66b8222bb7047a2d1fc366b0b6038517252"
+  }
+}

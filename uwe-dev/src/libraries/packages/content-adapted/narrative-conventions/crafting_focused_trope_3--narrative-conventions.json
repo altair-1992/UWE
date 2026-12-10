@@ -1,0 +1,108 @@
+{
+  "id": "content.narrative-conventions.crafting_focused_trope_3",
+  "type": "narrative-convention",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Maker's Mark",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "narrative-conventions"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/narrative-conventions/crafting_focused_trope_3.json",
+    "legacyIds": [
+      "narrative-conventions:crafting_focused_trope_3"
+    ],
+    "legacyCategory": "narrative-conventions",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Narrative convention is narration-only; no simulation or character mechanics are inferred.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "convention": {
+      "kind": "trope",
+      "value": "Maker's Mark",
+      "label": "Maker's Mark",
+      "application": "narrative-only",
+      "customFields": {
+        "type": "trope",
+        "value": "Maker's Mark"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "crafting_focused_trope_3",
+      "kind": "definition",
+      "payload": {
+        "type": "trope",
+        "value": "Maker's Mark"
+      },
+      "provenance": {
+        "legacyId": "crafting_focused",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/crafting_focused.json",
+        "sourcePath": "lore.tropes.items[2]",
+        "sourceHash": "dcac48f8eee9d0e47251787cd800007a3d88baadb793994fce2614e0a65141d0"
+      }
+    },
+    "sourceHash": "eed961eacf53b1b81150f88bbbf80ee321b185d73fffaf3fc24b4c0edcf61604",
+    "sourcePayloadHash": "2d197e877b672981e97cd7473ceaba4784733ad1b111ee9a1415445a6224aa27",
+    "legacyAliases": [
+      "crafting_focused"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "narrative-conventions",
+      "sourceFile": "crafting_focused_trope_3.json",
+      "sourceFields": [
+        "type",
+        "value"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "2d197e877b672981e97cd7473ceaba4784733ad1b111ee9a1415445a6224aa27"
+  }
+}

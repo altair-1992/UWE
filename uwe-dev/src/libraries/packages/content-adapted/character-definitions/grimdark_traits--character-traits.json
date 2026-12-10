@@ -1,0 +1,185 @@
+{
+  "id": "content.character-traits.grimdark_traits",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "grimdark_traits",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "character-traits"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/character-traits/grimdark_traits.json",
+    "legacyIds": [
+      "character-traits:grimdark_traits"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "trait",
+      "name": "grimdark_traits",
+      "customFields": {
+        "legacyPayload": {
+          "labelA": "Grim Mark",
+          "labelB": "Bleak Conviction",
+          "optionsA": [
+            {
+              "id": "ash_brand",
+              "name": "Ashen Brand",
+              "mult": 1.25,
+              "weight": 8
+            },
+            {
+              "id": "iron_oath",
+              "name": "Unforgiving Iron Oath",
+              "mult": 1.15,
+              "weight": 10
+            }
+          ],
+          "optionsB": [
+            {
+              "id": "unbroken",
+              "name": "Unbroken Will",
+              "mult": 1.2,
+              "weight": 9
+            },
+            {
+              "id": "cold_blade",
+              "name": "Merciless Precision",
+              "mult": 1.15,
+              "weight": 9
+            }
+          ]
+        },
+        "sourceCollection": "character-traits"
+      },
+      "mechanicalProfile": {
+        "domain": "trait",
+        "operationalLifecycle": [
+          "validate-content-contract",
+          "resolve-context",
+          "expose-content-to-caller",
+          "record-use"
+        ],
+        "candidateEffectFamilies": [],
+        "completionStatus": "definition_ready_handler_required",
+        "assumptionsRequireReview": true
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "grimdark_traits",
+      "kind": "definition",
+      "payload": {
+        "labelA": "Grim Mark",
+        "labelB": "Bleak Conviction",
+        "optionsA": [
+          {
+            "id": "ash_brand",
+            "name": "Ashen Brand",
+            "mult": 1.25,
+            "weight": 8
+          },
+          {
+            "id": "iron_oath",
+            "name": "Unforgiving Iron Oath",
+            "mult": 1.15,
+            "weight": 10
+          }
+        ],
+        "optionsB": [
+          {
+            "id": "unbroken",
+            "name": "Unbroken Will",
+            "mult": 1.2,
+            "weight": 9
+          },
+          {
+            "id": "cold_blade",
+            "name": "Merciless Precision",
+            "mult": 1.15,
+            "weight": 9
+          }
+        ]
+      },
+      "provenance": {
+        "legacyId": "grimdark",
+        "legacyCategory": "legacy-preset",
+        "sourceFile": "data/presets.js",
+        "snapshotFile": "legacy-presets/grimdark.json",
+        "sourcePath": "traits",
+        "sourceHash": "cd02e5204b1e38508ba8da42edab36e36fac7b56d4b69bb7b5a5526b1db56a5e"
+      }
+    },
+    "sourceHash": "cb3ee97b0bdf758ec00bf28e8c13ab5c0c3e23ae654ec3869aa736f55b46daca",
+    "sourcePayloadHash": "2908aa1d4c4d25acfc039d5d5c20c78fd2afaf0986099a5f1c91531a2109566a",
+    "legacyAliases": [
+      "grimdark_traits"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "character-traits",
+      "sourceFile": "grimdark_traits.json",
+      "sourceFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ],
+      "unmappedPayloadFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ]
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "trait",
+      "subtype": "trait",
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-content-contract",
+        "resolve-context",
+        "expose-content-to-caller",
+        "record-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "4312eb11e04245d6d3c2e402464ebfa46f8cf89c2e2eaeb352f36b6095ea4582"
+  }
+}

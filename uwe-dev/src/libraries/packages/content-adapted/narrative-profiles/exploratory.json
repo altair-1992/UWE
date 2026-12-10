@@ -1,0 +1,132 @@
+{
+  "id": "content.narrative-profiles.exploratory",
+  "type": "narrative-profile",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Exploration & Discovery",
+  "description": "Prioritizes discovery, atmosphere, geography, mysteries and meaningful finds.",
+  "tags": [
+    "exploration",
+    "discovery"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/narrative-profiles/exploratory.json",
+    "legacyIds": [
+      "narrative-profile:exploratory"
+    ],
+    "legacyCategory": "narrative-profile",
+    "transformation": "h5.5d-narrative-profile-adapter-v1",
+    "notes": [
+      "Narrative profile is presentation-only; it does not modify world mechanics or simulation outcomes.",
+      "Required voice value \"unspecified\" is an adapter placeholder because no legacy voice field exists.",
+      "Legacy controls are preserved without reinterpreting their scale or semantics beyond their original keys."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation compatibility restriction is inferred from this source."
+    ]
+  },
+  "contributions": {
+    "profile": {
+      "name": "Exploration & Discovery",
+      "voice": "unspecified",
+      "tone": [],
+      "constraints": [],
+      "styleRefs": [],
+      "controls": {
+        "worldDetail": 95,
+        "mystery": 65,
+        "sceneDetail": 80
+      },
+      "legacyMetadata": {},
+      "adapterMetadata": {
+        "voiceStatus": "not-specified-in-legacy",
+        "voiceValueIsPlaceholder": true,
+        "toneStatus": "not-inferred-from-tags",
+        "controlsStatus": "preserved-exactly",
+        "presentationOnly": true
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "exploratory",
+      "kind": "narrative-profile",
+      "payload": {
+        "id": "exploratory",
+        "name": "Exploration & Discovery",
+        "description": "Prioritizes discovery, atmosphere, geography, mysteries and meaningful finds.",
+        "tags": [
+          "exploration",
+          "discovery"
+        ],
+        "controls": {
+          "worldDetail": 95,
+          "mystery": 65,
+          "sceneDetail": 80
+        }
+      },
+      "provenance": {
+        "legacyId": "exploratory",
+        "legacyCategory": "narrative-profile",
+        "sourceFile": "engine/creation-extension-system.js",
+        "snapshotFile": "narrative/exploratory.json",
+        "sourcePath": "",
+        "sourceHash": "14f52bdd6652596b8b5c130dfc5501c10bf5648e4b4b0cfdb26844d7d2534fd9"
+      }
+    },
+    "sourceHash": "ab9e968e8887ff213a6ab73cc4a13cfe086d3b7d1757b8e046251e38ab056139",
+    "sourcePayloadHash": "14f52bdd6652596b8b5c130dfc5501c10bf5648e4b4b0cfdb26844d7d2534fd9",
+    "legacyAliases": [
+      "exploratory"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "narrative-profiles",
+      "snapshotFile": "libraries/legacy-snapshots/narrative/exploratory.json",
+      "snapshotPayloadHash": "14f52bdd6652596b8b5c130dfc5501c10bf5648e4b4b0cfdb26844d7d2534fd9",
+      "controlKeys": [
+        "mystery",
+        "sceneDetail",
+        "worldDetail"
+      ],
+      "controlMetricCount": 3,
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "e23808d20e7b4287a90aedfd0640f3e8ffa976516ee5378a6f70685f1ee5f1ec"
+  }
+}

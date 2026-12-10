@@ -1,0 +1,41 @@
+{
+  "legacyId": "monster_waves",
+  "category": "world-modifier",
+  "sourceFile": "engine/world-composition.js",
+  "owners": [],
+  "payload": {
+    "id": "monster_waves",
+    "name": "Periodic Monster Waves",
+    "description": "Large groups of hostile creatures periodically threaten settlements or routes.",
+    "category": "conflict",
+    "compatibleWorlds": [
+      "system_gates",
+      "high_fantasy",
+      "cultivation",
+      "post_apocalyptic",
+      "custom"
+    ],
+    "addsMechanics": [
+      "wave_forecasts",
+      "defense_preparation"
+    ],
+    "ruleDirectives": [
+      "Monster waves have causes, intervals, warning signs and variable composition; defenders can prepare and adapt."
+    ],
+    "tags": [
+      "monsters",
+      "threats"
+    ],
+    "type": "creation_option",
+    "conflictsWith": [],
+    "requires": [],
+    "overrides": [],
+    "creationFields": [],
+    "categoryGroup": "conflict_threats",
+    "compatibilityMode": "warning",
+    "parameters": {
+      "intensity": "moderate",
+      "scope": "global"
+    }
+  }
+}

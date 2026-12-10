@@ -1,0 +1,367 @@
+{
+  "id": "content.variants.hunters_academy",
+  "type": "variant",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Hunters Academy",
+  "description": "The academy trains hunters to raid Gates — and survive them.",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/variants/hunters_academy.json",
+    "legacyIds": [
+      "variants:hunters_academy"
+    ],
+    "legacyCategory": "variant-package-contribution",
+    "transformation": "h5.5b-variant-multi-registry-adapter-v1",
+    "notes": [
+      "Legacy mainId was resolved by exact match to one foundation legacyPresetId.",
+      "Legacy append/replace modes were translated to explicit merge policies where present; unspecified merge behavior defaults to conflict.",
+      "Skin data is retained as presentation; original record remains in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [
+    {
+      "id": "content.foundations.system_gates",
+      "optional": false,
+      "reason": "Resolved legacy mainId parent foundation."
+    }
+  ],
+  "compatibility": {
+    "foundations": [
+      "content.foundations.system_gates"
+    ],
+    "notes": [
+      "Resolved from legacy mainId 'system_gates'."
+    ]
+  },
+  "contributions": {
+    "parentFoundations": [
+      "content.foundations.system_gates"
+    ],
+    "mergePolicy": {
+      "content/lore/tropes": "replace",
+      "content/canon": "add",
+      "content/worldRules": "add",
+      "content/traits/optionsA": "add",
+      "content/traits/optionsB": "add",
+      "content/origins": "add",
+      "content/characterPools": "extend"
+    },
+    "content": {
+      "lore": {
+        "premise": "You are a cadet at the Hunters Academy, where awakened trainees learn to clear Gates before they Breach. Rankings, raid drills, and guild sponsorships define your future.",
+        "tone": "Academy life, hunter training, Gate raid drills, guild recruitment.",
+        "tropes": {
+          "mode": "replace",
+          "items": [
+            "Hunter cadet",
+            "Academy ranking",
+            "Gate raid drill",
+            "Guild sponsorship"
+          ]
+        }
+      },
+      "canon": {
+        "mode": "append",
+        "items": [
+          "Academy ranks determine which Gate teams you join.",
+          "Guilds scout top cadets for sponsorship and raid slots.",
+          "Uncleared Gates near the campus trigger emergency drills."
+        ]
+      },
+      "worldRules": {
+        "mode": "append",
+        "items": [
+          "Cadets cannot enter Gates above their rank without supervision.",
+          "Academy raid competitions decide ranking promotions."
+        ]
+      },
+      "traits": {
+        "labelA": "Hunter Class",
+        "labelB": "Academy Role",
+        "optionsA": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "fighter",
+              "name": "Fighter",
+              "mult": 1.15,
+              "weight": 10
+            },
+            {
+              "id": "mage",
+              "name": "Mage",
+              "mult": 1.2,
+              "weight": 8
+            }
+          ]
+        },
+        "optionsB": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "class_rep",
+              "name": "Class Representative",
+              "mult": 1.1,
+              "weight": 12
+            },
+            {
+              "id": "raid_lead",
+              "name": "Raid Team Lead",
+              "mult": 1.25,
+              "weight": 6
+            }
+          ]
+        }
+      },
+      "origins": {
+        "mode": "append",
+        "items": [
+          {
+            "name": "First-Year Cadet",
+            "stage": 0,
+            "resources": {}
+          },
+          {
+            "name": "Sponsored Trainee",
+            "stage": 1,
+            "resources": {}
+          }
+        ]
+      },
+      "characterPools": {
+        "bodies": [
+          "Cadet Frame",
+          "Athletic Build"
+        ],
+        "aptitudes": [
+          "Mana Sensing",
+          "Gate Tactics"
+        ],
+        "techniques": [
+          "Mana Strike",
+          "Gate Seal"
+        ],
+        "professions": [
+          "Hunter Cadet",
+          "Trainee Raider"
+        ],
+        "regions": [
+          "Academy Grounds",
+          "Training Gate Zone"
+        ],
+        "places": [
+          "Cadet Dorm",
+          "Ranking Board"
+        ]
+      },
+      "scenarioContext": {
+        "tagline": "The academy trains hunters to raid Gates — and survive them.",
+        "worldName": "Gate Frontier — Hunters Academy"
+      }
+    }
+  },
+  "presentation": {
+    "skin": {
+      "badge": "🏫",
+      "titles": {
+        "start": "Hunter Cadet"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "hunters_academy",
+      "kind": "variant-package-contribution",
+      "payload": {
+        "id": "hunters_academy",
+        "name": "Hunters Academy",
+        "tagline": "The academy trains hunters to raid Gates — and survive them.",
+        "worldName": "Gate Frontier — Hunters Academy",
+        "lore": {
+          "premise": "You are a cadet at the Hunters Academy, where awakened trainees learn to clear Gates before they Breach. Rankings, raid drills, and guild sponsorships define your future.",
+          "canon": {
+            "mode": "append",
+            "items": [
+              "Academy ranks determine which Gate teams you join.",
+              "Guilds scout top cadets for sponsorship and raid slots.",
+              "Uncleared Gates near the campus trigger emergency drills."
+            ]
+          },
+          "rules": {
+            "mode": "append",
+            "items": [
+              "Cadets cannot enter Gates above their rank without supervision.",
+              "Academy raid competitions decide ranking promotions."
+            ]
+          },
+          "tone": "Academy life, hunter training, Gate raid drills, guild recruitment.",
+          "tropes": {
+            "mode": "replace",
+            "items": [
+              "Hunter cadet",
+              "Academy ranking",
+              "Gate raid drill",
+              "Guild sponsorship"
+            ]
+          }
+        },
+        "traits": {
+          "labelA": "Hunter Class",
+          "labelB": "Academy Role",
+          "optionsA": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "fighter",
+                "name": "Fighter",
+                "mult": 1.15,
+                "weight": 10
+              },
+              {
+                "id": "mage",
+                "name": "Mage",
+                "mult": 1.2,
+                "weight": 8
+              }
+            ]
+          },
+          "optionsB": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "class_rep",
+                "name": "Class Representative",
+                "mult": 1.1,
+                "weight": 12
+              },
+              {
+                "id": "raid_lead",
+                "name": "Raid Team Lead",
+                "mult": 1.25,
+                "weight": 6
+              }
+            ]
+          }
+        },
+        "origins": {
+          "mode": "append",
+          "items": [
+            {
+              "name": "First-Year Cadet",
+              "stage": 0,
+              "resources": {}
+            },
+            {
+              "name": "Sponsored Trainee",
+              "stage": 1,
+              "resources": {}
+            }
+          ]
+        },
+        "pool": {
+          "bodies": [
+            "Cadet Frame",
+            "Athletic Build"
+          ],
+          "aptitudes": [
+            "Mana Sensing",
+            "Gate Tactics"
+          ],
+          "techniques": [
+            "Mana Strike",
+            "Gate Seal"
+          ],
+          "professions": [
+            "Hunter Cadet",
+            "Trainee Raider"
+          ],
+          "regions": [
+            "Academy Grounds",
+            "Training Gate Zone"
+          ],
+          "places": [
+            "Cadet Dorm",
+            "Ranking Board"
+          ]
+        },
+        "skin": {
+          "badge": "🏫",
+          "titles": {
+            "start": "Hunter Cadet"
+          }
+        },
+        "mainId": "system_gates"
+      },
+      "provenance": {
+        "legacyId": "hunters_academy",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/hunters_academy.json",
+        "sourcePath": "",
+        "sourceHash": "1b2ebc95da0cc6e5f0d3a3d119708c636aab36525fb95d593e5e3ff91ff72305"
+      }
+    },
+    "sourceHash": "7d290e6a8535921f4514cfe68d123799269e507d2c9325b4103191c13f06dbab",
+    "sourcePayloadHash": "1b2ebc95da0cc6e5f0d3a3d119708c636aab36525fb95d593e5e3ff91ff72305",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "variants",
+      "legacyParent": "system_gates",
+      "classification": "multi-registry-contribution",
+      "mappedKeys": [
+        "lore",
+        "canon",
+        "worldRules",
+        "traits",
+        "origins",
+        "characterPools",
+        "scenarioContext"
+      ],
+      "mergePolicyCoverage": [
+        "content/lore/tropes",
+        "content/canon",
+        "content/worldRules",
+        "content/traits/optionsA",
+        "content/traits/optionsB",
+        "content/origins",
+        "content/characterPools"
+      ]
+    },
+    "rawLegacyAliases": [
+      "hunters_academy"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "world-variant",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-parent-and-compatibility",
+        "compose-variant-contributions",
+        "resolve-merge-policy"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "798c9899591d7735168e66d638a5a87a4e5d7756a86acfe88d12fead9a810e02"
+  }
+}

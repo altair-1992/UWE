@@ -1,0 +1,197 @@
+{
+  "id": "content.character-traits.grave_robber_traits",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "grave_robber_traits",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "character-traits"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/character-traits/grave_robber_traits.json",
+    "legacyIds": [
+      "character-traits:grave_robber_traits"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "trait",
+      "name": "grave_robber_traits",
+      "customFields": {
+        "legacyPayload": {
+          "labelA": "Grave Craft",
+          "labelB": "Night Role",
+          "optionsA": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "crowbar_hand",
+                "name": "Crowbar & Prying Hand",
+                "mult": 1.2,
+                "weight": 7
+              },
+              {
+                "id": "barrow_map",
+                "name": "Stolen Barrow Map",
+                "mult": 1.25,
+                "weight": 5
+              }
+            ]
+          },
+          "optionsB": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "fence_contact",
+                "name": "Church Fence Contact",
+                "mult": 1.15,
+                "weight": 9
+              },
+              {
+                "id": "superstition_ward",
+                "name": "Superstition Ward Charm",
+                "mult": 1.05,
+                "weight": 14
+              }
+            ]
+          }
+        },
+        "sourceCollection": "character-traits"
+      },
+      "mechanicalProfile": {
+        "domain": "trait",
+        "operationalLifecycle": [
+          "validate-content-contract",
+          "resolve-context",
+          "expose-content-to-caller",
+          "record-use"
+        ],
+        "candidateEffectFamilies": [],
+        "completionStatus": "definition_ready_handler_required",
+        "assumptionsRequireReview": true
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "grave_robber_traits",
+      "kind": "definition",
+      "payload": {
+        "labelA": "Grave Craft",
+        "labelB": "Night Role",
+        "optionsA": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "crowbar_hand",
+              "name": "Crowbar & Prying Hand",
+              "mult": 1.2,
+              "weight": 7
+            },
+            {
+              "id": "barrow_map",
+              "name": "Stolen Barrow Map",
+              "mult": 1.25,
+              "weight": 5
+            }
+          ]
+        },
+        "optionsB": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "fence_contact",
+              "name": "Church Fence Contact",
+              "mult": 1.15,
+              "weight": 9
+            },
+            {
+              "id": "superstition_ward",
+              "name": "Superstition Ward Charm",
+              "mult": 1.05,
+              "weight": 14
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "legacyId": "grave_robber",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/grave_robber.json",
+        "sourcePath": "traits",
+        "sourceHash": "d7c941425870b09f0d8ce62a7410c4b64cd9488ec65ae0e937b0225bee5fb0e1"
+      }
+    },
+    "sourceHash": "c24d76ac887ceefe2f010e7efadce850724eb58808d2e92a02fc86cd2608fe7c",
+    "sourcePayloadHash": "c5f4af31fb514c1098e7c4d4978a73b494c4f6cf1c8f83793b546cfb1aeca5ba",
+    "legacyAliases": [
+      "grave_robber_traits"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "character-traits",
+      "sourceFile": "grave_robber_traits.json",
+      "sourceFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ],
+      "unmappedPayloadFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ]
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "trait",
+      "subtype": "trait",
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-content-contract",
+        "resolve-context",
+        "expose-content-to-caller",
+        "record-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "a212b65196d2addc3cbb15d86a0e0dad956530a41be79f3b4049adfac109b4b9"
+  }
+}

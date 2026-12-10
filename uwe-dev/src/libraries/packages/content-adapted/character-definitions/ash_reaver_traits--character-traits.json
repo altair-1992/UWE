@@ -1,0 +1,197 @@
+{
+  "id": "content.character-traits.ash_reaver_traits",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "ash_reaver_traits",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "character-traits"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/character-traits/ash_reaver_traits.json",
+    "legacyIds": [
+      "character-traits:ash_reaver_traits"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "trait",
+      "name": "ash_reaver_traits",
+      "customFields": {
+        "legacyPayload": {
+          "labelA": "Reaver Role",
+          "labelB": "Blight Gear",
+          "optionsA": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "salvage_lead",
+                "name": "Salvage Lead",
+                "mult": 1.2,
+                "weight": 8
+              },
+              {
+                "id": "relic_runner",
+                "name": "Relic Runner",
+                "mult": 1.25,
+                "weight": 6
+              }
+            ]
+          },
+          "optionsB": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "blight_walker",
+                "name": "Blight-Walker",
+                "mult": 1.15,
+                "weight": 9
+              },
+              {
+                "id": "ash_rigger",
+                "name": "Ash Rigger",
+                "mult": 1.1,
+                "weight": 11
+              }
+            ]
+          }
+        },
+        "sourceCollection": "character-traits"
+      },
+      "mechanicalProfile": {
+        "domain": "trait",
+        "operationalLifecycle": [
+          "validate-content-contract",
+          "resolve-context",
+          "expose-content-to-caller",
+          "record-use"
+        ],
+        "candidateEffectFamilies": [],
+        "completionStatus": "definition_ready_handler_required",
+        "assumptionsRequireReview": true
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "ash_reaver_traits",
+      "kind": "definition",
+      "payload": {
+        "labelA": "Reaver Role",
+        "labelB": "Blight Gear",
+        "optionsA": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "salvage_lead",
+              "name": "Salvage Lead",
+              "mult": 1.2,
+              "weight": 8
+            },
+            {
+              "id": "relic_runner",
+              "name": "Relic Runner",
+              "mult": 1.25,
+              "weight": 6
+            }
+          ]
+        },
+        "optionsB": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "blight_walker",
+              "name": "Blight-Walker",
+              "mult": 1.15,
+              "weight": 9
+            },
+            {
+              "id": "ash_rigger",
+              "name": "Ash Rigger",
+              "mult": 1.1,
+              "weight": 11
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "legacyId": "ash_reaver",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/ash_reaver.json",
+        "sourcePath": "traits",
+        "sourceHash": "ac69d68c11a338cfc7e36d5915adcb679a0fa80a71194464cde996804a6938da"
+      }
+    },
+    "sourceHash": "fc6e5c4f99ec752d88bcf4e190afb50be37607d15c6675f2e3a2d1f858b9df9e",
+    "sourcePayloadHash": "1b87d2f91c8939b49b7c525350cb490271217fb54932c6533cac691f22de6793",
+    "legacyAliases": [
+      "ash_reaver_traits"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "character-traits",
+      "sourceFile": "ash_reaver_traits.json",
+      "sourceFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ],
+      "unmappedPayloadFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ]
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "trait",
+      "subtype": "trait",
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-content-contract",
+        "resolve-context",
+        "expose-content-to-caller",
+        "record-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "7d648fb8cab61b6342768a5483096df622fe12c7c42c812ed1ce8728baf2f706"
+  }
+}

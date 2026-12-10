@@ -1,0 +1,50 @@
+{
+  "id": "qi_deviation_traits",
+  "kind": "definition",
+  "payload": {
+    "labelA": "Deviation Type",
+    "labelB": "Meridian State",
+    "optionsA": {
+      "mode": "append",
+      "items": [
+        {
+          "id": "volatile_qi",
+          "name": "Volatile Qi Core",
+          "mult": 1.35,
+          "weight": 5
+        },
+        {
+          "id": "blocked_meridian",
+          "name": "Blocked Meridian Path",
+          "mult": 0.9,
+          "weight": 15
+        }
+      ]
+    },
+    "optionsB": {
+      "mode": "append",
+      "items": [
+        {
+          "id": "wild_surge",
+          "name": "Wild Power Surge",
+          "mult": 1.25,
+          "weight": 10
+        },
+        {
+          "id": "fragile_core",
+          "name": "Fragile Core",
+          "mult": 0.95,
+          "weight": 12
+        }
+      ]
+    }
+  },
+  "provenance": {
+    "legacyId": "qi_deviation",
+    "legacyCategory": "legacy-variant",
+    "sourceFile": "data/preset-variants.js",
+    "snapshotFile": "variants/qi_deviation.json",
+    "sourcePath": "traits",
+    "sourceHash": "4f25a248e91a7ccbb2edf048e4275e5b166eedc6352eba784ccfb2fd13da059a"
+  }
+}

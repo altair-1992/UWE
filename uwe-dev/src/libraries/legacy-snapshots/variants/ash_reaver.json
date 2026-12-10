@@ -1,0 +1,127 @@
+{
+  "legacyId": "ash_reaver",
+  "category": "legacy-variant",
+  "sourceFile": "data/preset-variants.js",
+  "owners": [
+    "grimdark"
+  ],
+  "payload": {
+    "id": "ash_reaver",
+    "name": "Ash Reaver",
+    "tagline": "You raid the ashlands for relics — and the blight never leaves you.",
+    "worldName": "Gravefire Crusade — Ash Reaver",
+    "lore": {
+      "premise": "You scour the blasted ashlands for pre-Crusade relics and salvage. Every haul brings coin and blight, and the frontier settlements need what you recover.",
+      "canon": {
+        "mode": "append",
+        "items": [
+          "Ash-reaver crews operate in blight zones that kill the unprepared.",
+          "Recovered relics fetch high prices but may carry curses.",
+          "Settlements depend on reaver runs for food, ammo, and medicine."
+        ]
+      },
+      "rules": {
+        "mode": "append",
+        "items": [
+          "Blight gear is mandatory in the ashlands; exposure without it is fatal.",
+          "Relic auctions are ruthless — the highest bidder takes the lot."
+        ]
+      },
+      "tone": "Scavenger frontier, blight-haunted ruins, desperate runs.",
+      "tropes": {
+        "mode": "append",
+        "items": [
+          "Ashland salvage run",
+          "Blight-bound relic",
+          "Reaver crew auction"
+        ]
+      }
+    },
+    "traits": {
+      "labelA": "Reaver Role",
+      "labelB": "Blight Gear",
+      "optionsA": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "salvage_lead",
+            "name": "Salvage Lead",
+            "mult": 1.2,
+            "weight": 8
+          },
+          {
+            "id": "relic_runner",
+            "name": "Relic Runner",
+            "mult": 1.25,
+            "weight": 6
+          }
+        ]
+      },
+      "optionsB": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "blight_walker",
+            "name": "Blight-Walker",
+            "mult": 1.15,
+            "weight": 9
+          },
+          {
+            "id": "ash_rigger",
+            "name": "Ash Rigger",
+            "mult": 1.1,
+            "weight": 11
+          }
+        ]
+      }
+    },
+    "origins": {
+      "mode": "append",
+      "items": [
+        {
+          "name": "Green Reaver",
+          "stage": 0,
+          "resources": {}
+        },
+        {
+          "name": "Blight-Scarred Veteran",
+          "stage": 1,
+          "resources": {}
+        }
+      ]
+    },
+    "pool": {
+      "bodies": [
+        "Blight-Walker Frame",
+        "Reaver-Rigged Build"
+      ],
+      "aptitudes": [
+        "Blight Zone Navigation",
+        "Relic Appraisal"
+      ],
+      "techniques": [
+        "Ash-Step Dash",
+        "Relic Seal Crack"
+      ],
+      "professions": [
+        "Ash Reaver",
+        "Relic Scout"
+      ],
+      "regions": [
+        "Blasted Ashlands",
+        "Old-Crusade Ruins"
+      ],
+      "places": [
+        "Reaver Outpost",
+        "Relic Auction Block"
+      ]
+    },
+    "skin": {
+      "badge": "🏚️",
+      "titles": {
+        "start": "Ash Reaver"
+      }
+    },
+    "mainId": "grimdark"
+  }
+}

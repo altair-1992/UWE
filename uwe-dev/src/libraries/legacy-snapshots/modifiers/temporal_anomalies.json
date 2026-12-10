@@ -1,0 +1,35 @@
+{
+  "legacyId": "temporal_anomalies",
+  "category": "world-modifier",
+  "sourceFile": "engine/world-composition.js",
+  "owners": [],
+  "payload": {
+    "id": "temporal_anomalies",
+    "name": "Temporal Anomalies",
+    "description": "Localized events disrupt normal time order or create limited temporal effects.",
+    "category": "special",
+    "compatibleWorlds": "*",
+    "addsMechanics": [
+      "temporal_event_sites",
+      "timeline_consistency"
+    ],
+    "ruleDirectives": [
+      "Temporal anomalies have strict boundaries and causality rules; avoid creating unlimited paradox solutions."
+    ],
+    "tags": [
+      "time",
+      "anomaly"
+    ],
+    "type": "creation_option",
+    "conflictsWith": [],
+    "requires": [],
+    "overrides": [],
+    "creationFields": [],
+    "categoryGroup": "special_conditions",
+    "compatibilityMode": "warning",
+    "parameters": {
+      "intensity": "moderate",
+      "scope": "global"
+    }
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "id": "content.canon.sea_witch_canon_2",
+  "type": "canon-entry",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "sea_witch_canon_2",
+  "description": "",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/canon/sea_witch_canon_2.json",
+    "legacyIds": [
+      "canon:sea_witch_canon_2"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5a-direct-text-semantic-adapter-v1",
+    "notes": [
+      "Original source record retained without field loss in extensions.migrationRecord.",
+      "Authority/domain/category defaults are explicitly marked as migration classifications, not asserted source facts."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Legacy compatibility was not inferred where no explicit structured references existed."
+    ]
+  },
+  "contributions": {
+    "entry": {
+      "key": "sea_witch_canon_2",
+      "statement": "Every sea bargain demands a tribute — coin, blood, or memory.",
+      "authority": "provisional",
+      "scope": "variant",
+      "source": {
+        "type": "legacy-migration",
+        "id": "sea_witch"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "sea_witch_canon_2",
+      "kind": "definition",
+      "payload": {
+        "text": "Every sea bargain demands a tribute — coin, blood, or memory.",
+        "scope": "variant"
+      },
+      "provenance": {
+        "legacyId": "sea_witch",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/sea_witch.json",
+        "sourcePath": "lore.canon.items[1]",
+        "sourceHash": "599ed76633c9671cad57b4de5fe9b2c2354974d65623c2848a342db8c40994ab"
+      }
+    },
+    "sourceHash": "8f1e0e09c1432c8c6518b52d47bb9b0557f5a91d05cb00d1d17c45a4f1afdb43",
+    "sourcePayloadHash": "e64807a7f17dd8d7f77496614e80f7db9822ee958853b66cfcf6f46046bc7c68",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "canon",
+      "contributionKey": "entry",
+      "classification": "direct-text-field"
+    },
+    "rawLegacyAliases": [
+      "sea_witch_canon_2"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "knowledge",
+      "subtype": null,
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "scope"
+        ],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-authority-and-scope",
+        "retrieve-context",
+        "apply-canon-or-lore-constraint",
+        "record-knowledge-reference"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "ec225ce4c3f61132e9926e3b4420550ced76987e906a178103ade090d485c7bd"
+  }
+}

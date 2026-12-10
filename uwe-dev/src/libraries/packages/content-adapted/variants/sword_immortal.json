@@ -1,0 +1,373 @@
+{
+  "id": "content.variants.sword_immortal",
+  "type": "variant",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Sword Immortal",
+  "description": "One sword, one path — the blade is your cultivation.",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/variants/sword_immortal.json",
+    "legacyIds": [
+      "variants:sword_immortal"
+    ],
+    "legacyCategory": "variant-package-contribution",
+    "transformation": "h5.5b-variant-multi-registry-adapter-v1",
+    "notes": [
+      "Legacy mainId was resolved by exact match to one foundation legacyPresetId.",
+      "Legacy append/replace modes were translated to explicit merge policies where present; unspecified merge behavior defaults to conflict.",
+      "Skin data is retained as presentation; original record remains in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [
+    {
+      "id": "content.foundations.cultivation",
+      "optional": false,
+      "reason": "Resolved legacy mainId parent foundation."
+    }
+  ],
+  "compatibility": {
+    "foundations": [
+      "content.foundations.cultivation"
+    ],
+    "notes": [
+      "Resolved from legacy mainId 'cultivation'."
+    ]
+  },
+  "contributions": {
+    "parentFoundations": [
+      "content.foundations.cultivation"
+    ],
+    "mergePolicy": {
+      "content/lore/tropes": "replace",
+      "content/canon": "add",
+      "content/worldRules": "add",
+      "content/traits/optionsA": "add",
+      "content/traits/optionsB": "add",
+      "content/origins": "add",
+      "content/characterPools": "extend"
+    },
+    "content": {
+      "lore": {
+        "premise": "The Sword Immortal path cultivates through the blade alone. Every strike refines your spirit, and the sword becomes an extension of your soul.",
+        "tone": "Blade-focused, dueling, sword intent.",
+        "tropes": {
+          "mode": "replace",
+          "items": [
+            "Sword intent",
+            "Flying sword",
+            "Sword duel",
+            "Blade art"
+          ]
+        }
+      },
+      "canon": {
+        "mode": "append",
+        "items": [
+          "Sword immortals cultivate through sword intent and blade arts.",
+          "The sword is both weapon and cultivation focus — losing it stalls progress.",
+          "Sword sects duel to prove whose path is supreme."
+        ]
+      },
+      "worldRules": {
+        "mode": "append",
+        "items": [
+          "Sword intent grows through duels and life-or-death battles.",
+          "A broken sword can shatter a sword immortal's foundation."
+        ]
+      },
+      "traits": {
+        "labelA": "Sword Style",
+        "labelB": "Blade Path",
+        "optionsA": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "heavy",
+              "name": "Heavy Sword",
+              "mult": 1.25,
+              "weight": 7
+            },
+            {
+              "id": "light",
+              "name": "Light Sword",
+              "mult": 1.15,
+              "weight": 10
+            }
+          ]
+        },
+        "optionsB": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "sword_immortal",
+              "name": "Sword Immortal Heart",
+              "mult": 1.3,
+              "weight": 5
+            },
+            {
+              "id": "duelist",
+              "name": "Blade Duelist",
+              "mult": 1.2,
+              "weight": 9
+            }
+          ]
+        }
+      },
+      "origins": {
+        "mode": "append",
+        "items": [
+          {
+            "name": "Sect Sword Disciple",
+            "stage": 0,
+            "resources": {}
+          },
+          {
+            "name": "Wandering Sword Cultivator",
+            "stage": 1,
+            "resources": {}
+          }
+        ]
+      },
+      "characterPools": {
+        "bodies": [
+          "Sword Frame",
+          "Blade Dancer Build"
+        ],
+        "aptitudes": [
+          "Sword Intent",
+          "Blade Arts"
+        ],
+        "techniques": [
+          "Sword Draw",
+          "Flying Blade"
+        ],
+        "professions": [
+          "Sword Immortal",
+          "Blade Duelist"
+        ],
+        "regions": [
+          "Sword Sect Mountain",
+          "Dueling Grounds"
+        ],
+        "places": [
+          "Sword Tomb",
+          "Blade Forge"
+        ]
+      },
+      "scenarioContext": {
+        "tagline": "One sword, one path — the blade is your cultivation.",
+        "worldName": "Nine Firmaments Ascent — Sword Immortal"
+      }
+    }
+  },
+  "presentation": {
+    "skin": {
+      "badge": "⚔️",
+      "titles": {
+        "start": "Sword Immortal"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "sword_immortal",
+      "kind": "variant-package-contribution",
+      "payload": {
+        "id": "sword_immortal",
+        "name": "Sword Immortal",
+        "tagline": "One sword, one path — the blade is your cultivation.",
+        "worldName": "Nine Firmaments Ascent — Sword Immortal",
+        "lore": {
+          "premise": "The Sword Immortal path cultivates through the blade alone. Every strike refines your spirit, and the sword becomes an extension of your soul.",
+          "canon": {
+            "mode": "append",
+            "items": [
+              "Sword immortals cultivate through sword intent and blade arts.",
+              "The sword is both weapon and cultivation focus — losing it stalls progress.",
+              "Sword sects duel to prove whose path is supreme."
+            ]
+          },
+          "rules": {
+            "mode": "append",
+            "items": [
+              "Sword intent grows through duels and life-or-death battles.",
+              "A broken sword can shatter a sword immortal's foundation."
+            ]
+          },
+          "tone": "Blade-focused, dueling, sword intent.",
+          "tropes": {
+            "mode": "replace",
+            "items": [
+              "Sword intent",
+              "Flying sword",
+              "Sword duel",
+              "Blade art"
+            ]
+          }
+        },
+        "traits": {
+          "labelA": "Sword Style",
+          "labelB": "Blade Path",
+          "optionsA": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "heavy",
+                "name": "Heavy Sword",
+                "mult": 1.25,
+                "weight": 7
+              },
+              {
+                "id": "light",
+                "name": "Light Sword",
+                "mult": 1.15,
+                "weight": 10
+              }
+            ]
+          },
+          "optionsB": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "sword_immortal",
+                "name": "Sword Immortal Heart",
+                "mult": 1.3,
+                "weight": 5
+              },
+              {
+                "id": "duelist",
+                "name": "Blade Duelist",
+                "mult": 1.2,
+                "weight": 9
+              }
+            ]
+          }
+        },
+        "origins": {
+          "mode": "append",
+          "items": [
+            {
+              "name": "Sect Sword Disciple",
+              "stage": 0,
+              "resources": {}
+            },
+            {
+              "name": "Wandering Sword Cultivator",
+              "stage": 1,
+              "resources": {}
+            }
+          ]
+        },
+        "pool": {
+          "bodies": [
+            "Sword Frame",
+            "Blade Dancer Build"
+          ],
+          "aptitudes": [
+            "Sword Intent",
+            "Blade Arts"
+          ],
+          "techniques": [
+            "Sword Draw",
+            "Flying Blade"
+          ],
+          "professions": [
+            "Sword Immortal",
+            "Blade Duelist"
+          ],
+          "regions": [
+            "Sword Sect Mountain",
+            "Dueling Grounds"
+          ],
+          "places": [
+            "Sword Tomb",
+            "Blade Forge"
+          ]
+        },
+        "skin": {
+          "badge": "⚔️",
+          "titles": {
+            "start": "Sword Immortal"
+          }
+        },
+        "mainId": "cultivation"
+      },
+      "provenance": {
+        "legacyId": "sword_immortal",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/sword_immortal.json",
+        "sourcePath": "",
+        "sourceHash": "5ab2ea973fa4c3610053293889327bceff1dc9231d600d51aeb2ed410661a580"
+      }
+    },
+    "sourceHash": "36463ddf7e1c29875e19e24d228a19511ec2795f983f12c6e34513dbf4e99517",
+    "sourcePayloadHash": "5ab2ea973fa4c3610053293889327bceff1dc9231d600d51aeb2ed410661a580",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "variants",
+      "legacyParent": "cultivation",
+      "classification": "multi-registry-contribution",
+      "mappedKeys": [
+        "lore",
+        "canon",
+        "worldRules",
+        "traits",
+        "origins",
+        "characterPools",
+        "scenarioContext"
+      ],
+      "mergePolicyCoverage": [
+        "content/lore/tropes",
+        "content/canon",
+        "content/worldRules",
+        "content/traits/optionsA",
+        "content/traits/optionsB",
+        "content/origins",
+        "content/characterPools"
+      ]
+    },
+    "rawLegacyAliases": [
+      "sword_immortal"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "world-variant",
+      "subtype": null,
+      "method": "context_inferred",
+      "confidence": "medium",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [
+            "weapon-technique",
+            "cultivation"
+          ],
+          "candidateEffectFamilies": [
+            "weapon-technique",
+            "cultivation"
+          ],
+          "evidence": "name-description-and-preserved-payload-keyword-match"
+        }
+      },
+      "executionLifecycle": [
+        "validate-parent-and-compatibility",
+        "compose-variant-contributions",
+        "resolve-merge-policy"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "3d5faf100fbafc37c1dc8dbfbe873cc8a98eab281387e7f81e59343a3c41a832"
+  }
+}

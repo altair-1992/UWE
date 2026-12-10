@@ -1,0 +1,102 @@
+{
+  "id": "status.seafaring",
+  "type": "status-display",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "seafaring status display",
+  "description": "Migrated Beta 2 presentation package: seafaring status display.",
+  "provenance": {
+    "origin": "UWE Beta 2 legacy presentation",
+    "sourceFile": "data/genre-ui-dictionary.js",
+    "legacyIds": [
+      "genre-ui:seafaring:status"
+    ],
+    "notes": "H5.3 semantic presentation migration. Original source snapshots remain immutable; CSS/runtime authority is not switched in this phase."
+  },
+  "dependencies": [],
+  "compatibility": {},
+  "status": "legacy-preserved",
+  "tags": [
+    "presentation",
+    "legacy-migrated",
+    "status-display"
+  ],
+  "definition": {
+    "indicators": {
+      "identityheading": {
+        "labelKey": "status.identityheading",
+        "display": "text",
+        "visibility": "when-relevant"
+      },
+      "vitalsheading": {
+        "labelKey": "status.vitalsheading",
+        "display": "text",
+        "visibility": "when-relevant"
+      },
+      "detailsheading": {
+        "labelKey": "status.detailsheading",
+        "display": "text",
+        "visibility": "when-relevant"
+      },
+      "xplabel": {
+        "labelKey": "status.xplabel",
+        "display": "text",
+        "visibility": "when-relevant"
+      },
+      "loclabel": {
+        "labelKey": "status.loclabel",
+        "display": "text",
+        "visibility": "when-relevant"
+      }
+    },
+    "layouts": {
+      "legacyStatusTabs": [
+        {
+          "id": "OVERVIEW",
+          "icon": "🧭",
+          "label": "Sailor Card"
+        },
+        {
+          "id": "DETAILS",
+          "icon": "🗡️",
+          "label": "Gear & Skills"
+        },
+        {
+          "id": "RELATIONSHIPS",
+          "icon": "💞",
+          "label": "Crew & Bonds"
+        },
+        {
+          "id": "HOUSE",
+          "icon": "⚓",
+          "label": "Ship & Crew"
+        },
+        {
+          "id": "TRIBULATION",
+          "icon": "🌪️",
+          "label": "Weather & Heat"
+        },
+        {
+          "id": "CHRONICLE",
+          "icon": "🏆",
+          "label": "Voyage Deeds"
+        },
+        {
+          "id": "CYBER_LOADOUT",
+          "icon": "🌊",
+          "label": "Tide Marks & Kit"
+        },
+        {
+          "id": "SECTOR_CLEARANCE",
+          "icon": "🏴‍☠️",
+          "label": "Reputation & Bounty"
+        }
+      ],
+      "headings": {
+        "identity": "⚓ SKILL, MARK & AMBITION",
+        "vitals": "⚓ STATS, SUPPLIES & DOUBLOONS",
+        "details": "⚓ GEAR, TIDE MARKS & CREW"
+      }
+    }
+  }
+}

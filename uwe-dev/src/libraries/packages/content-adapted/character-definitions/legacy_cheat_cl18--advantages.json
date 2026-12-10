@@ -1,0 +1,211 @@
+{
+  "id": "content.advantages.legacy_cheat_cl18",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Cauldron / Forge of Heaven",
+  "description": "A specialised cauldron, forge or crafting instrument that improves creation and refinement.",
+  "tags": [
+    "legacy-migrated",
+    "advantages"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/advantages/legacy_cheat_cl18.json",
+    "legacyIds": [
+      "advantages:legacy_cheat_cl18"
+    ],
+    "legacyCategory": "special-advantage",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "advantage",
+      "name": "Cauldron / Forge of Heaven",
+      "description": "A specialised cauldron, forge or crafting instrument that improves creation and refinement.",
+      "customFields": {
+        "legacyPayload": {
+          "id": "legacy_cheat_cl18",
+          "name": "Cauldron / Forge of Heaven",
+          "category": "equipment",
+          "description": "A specialised cauldron, forge or crafting instrument that improves creation and refinement.",
+          "details": {
+            "overview": "A specialised cauldron, forge or crafting instrument that improves creation and refinement.",
+            "capabilities": "Refine materials, craft items, purify substances, combine compatible components or reveal recipes.",
+            "activation": "Requires materials, recipes, heat/energy, workspace and defined operator knowledge.",
+            "progression": "Improve quality, efficiency, recipe range, batch size or ability to handle rare materials.",
+            "resources": "Consumes fuel, catalysts, ingredients, time and maintenance materials.",
+            "risks": "Failed batches, contamination, signature traces, unstable products or equipment damage.",
+            "hooks": "The tool should not create valuable materials from nothing unless explicitly defined."
+          },
+          "suggestedLimits": "Needs rare materials; products carry its signature",
+          "growthStages": [
+            "Crude",
+            "Working",
+            "Refined",
+            "Heavenly",
+            "Origin"
+          ],
+          "compatibleWorlds": "*",
+          "conflictsWith": [],
+          "requires": [],
+          "effects": [],
+          "source": {
+            "type": "legacy_cheat_library",
+            "id": "cl18",
+            "index": 18
+          },
+          "custom": false
+        },
+        "sourceCollection": "advantages"
+      },
+      "mechanicalProfile": {
+        "domain": "advantage",
+        "operationalLifecycle": [
+          "validate-content-contract",
+          "resolve-context",
+          "expose-content-to-caller",
+          "record-use"
+        ],
+        "candidateEffectFamilies": [
+          "crafting"
+        ],
+        "completionStatus": "definition_ready_handler_required",
+        "assumptionsRequireReview": false
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "legacy_cheat_cl18",
+      "kind": "special-advantage",
+      "payload": {
+        "id": "legacy_cheat_cl18",
+        "name": "Cauldron / Forge of Heaven",
+        "category": "equipment",
+        "description": "A specialised cauldron, forge or crafting instrument that improves creation and refinement.",
+        "details": {
+          "overview": "A specialised cauldron, forge or crafting instrument that improves creation and refinement.",
+          "capabilities": "Refine materials, craft items, purify substances, combine compatible components or reveal recipes.",
+          "activation": "Requires materials, recipes, heat/energy, workspace and defined operator knowledge.",
+          "progression": "Improve quality, efficiency, recipe range, batch size or ability to handle rare materials.",
+          "resources": "Consumes fuel, catalysts, ingredients, time and maintenance materials.",
+          "risks": "Failed batches, contamination, signature traces, unstable products or equipment damage.",
+          "hooks": "The tool should not create valuable materials from nothing unless explicitly defined."
+        },
+        "suggestedLimits": "Needs rare materials; products carry its signature",
+        "growthStages": [
+          "Crude",
+          "Working",
+          "Refined",
+          "Heavenly",
+          "Origin"
+        ],
+        "compatibleWorlds": "*",
+        "conflictsWith": [],
+        "requires": [],
+        "effects": [],
+        "source": {
+          "type": "legacy_cheat_library",
+          "id": "cl18",
+          "index": 18
+        },
+        "custom": false
+      },
+      "provenance": {
+        "legacyId": "legacy_cheat_cl18",
+        "legacyCategory": "special-advantage",
+        "sourceFile": "engine/creation-extension-system.js",
+        "snapshotFile": "advantages/legacy_cheat_cl18.json",
+        "sourcePath": "",
+        "sourceHash": "798c90cf96adfd707335a15f5f48a14d93efcb688f0cf871d58571182c664846"
+      }
+    },
+    "sourceHash": "936af03b91a6401f7212b9c5ac8909b983a0a989ea7a7027d804e79cbe7fb021",
+    "sourcePayloadHash": "798c90cf96adfd707335a15f5f48a14d93efcb688f0cf871d58571182c664846",
+    "legacyAliases": [
+      "legacy_cheat_cl18"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "advantages",
+      "sourceFile": "legacy_cheat_cl18.json",
+      "sourceFields": [
+        "category",
+        "compatibleWorlds",
+        "conflictsWith",
+        "custom",
+        "description",
+        "details",
+        "effects",
+        "growthStages",
+        "id",
+        "name",
+        "requires",
+        "source",
+        "suggestedLimits"
+      ],
+      "unmappedPayloadFields": [
+        "category",
+        "compatibleWorlds",
+        "conflictsWith",
+        "custom",
+        "details",
+        "effects",
+        "growthStages",
+        "requires",
+        "source",
+        "suggestedLimits"
+      ]
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "advantage",
+      "subtype": "advantage",
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "effects"
+        ],
+        "keywordCandidates": {
+          "tags": [
+            "crafting"
+          ],
+          "candidateEffectFamilies": [
+            "crafting"
+          ],
+          "evidence": "name-description-and-preserved-payload-keyword-match"
+        }
+      },
+      "executionLifecycle": [
+        "validate-content-contract",
+        "resolve-context",
+        "expose-content-to-caller",
+        "record-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "b0e117b827235c5f6fba79d644319204a4ae5d00be7623f4ada6e16dbc29c25a"
+  }
+}

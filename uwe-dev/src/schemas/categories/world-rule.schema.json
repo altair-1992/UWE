@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "uwe://schemas/categories/world-rule.schema.json",
+  "title": "UWE World Rule Package",
+  "description": "World rule definition, distinct from lore and canon.",
+  "allOf": [
+    {
+      "$ref": "uwe://schemas/content-package.schema.json"
+    }
+  ],
+  "properties": {
+    "type": {
+      "const": "world-rule"
+    },
+    "contributions": {
+      "type": "object",
+      "required": [
+        "rule"
+      ],
+      "properties": {
+        "rule": {
+          "type": "object",
+          "required": [
+            "key",
+            "statement",
+            "domain"
+          ],
+          "properties": {
+            "key": {
+              "$ref": "uwe://schemas/common-definitions.schema.json#/$defs/id"
+            },
+            "statement": {
+              "type": "string"
+            },
+            "domain": {
+              "enum": [
+                "physics",
+                "metaphysics",
+                "magic",
+                "cultivation",
+                "technology",
+                "society",
+                "economy",
+                "time",
+                "space",
+                "biology",
+                "progression",
+                "custom"
+              ]
+            },
+            "priority": {
+              "type": "integer"
+            },
+            "conditions": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            },
+            "effects": {
+              "type": "array",
+              "items": {
+                "$ref": "uwe://schemas/common-definitions.schema.json#/$defs/effect"
+              }
+            },
+            "conflictsWith": {
+              "$ref": "uwe://schemas/common-definitions.schema.json#/$defs/referenceList"
+            },
+            "source": {
+              "$ref": "uwe://schemas/common-definitions.schema.json#/$defs/source"
+            }
+          },
+          "additionalProperties": true
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "required": [
+    "type",
+    "contributions"
+  ],
+  "unevaluatedProperties": false
+}

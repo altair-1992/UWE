@@ -1,0 +1,108 @@
+{
+  "id": "content.narrative-conventions.demon_lord_trope_1",
+  "type": "narrative-convention",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Demon Castle",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "narrative-conventions"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/narrative-conventions/demon_lord_trope_1.json",
+    "legacyIds": [
+      "narrative-conventions:demon_lord_trope_1"
+    ],
+    "legacyCategory": "narrative-conventions",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Narrative convention is narration-only; no simulation or character mechanics are inferred.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "convention": {
+      "kind": "trope",
+      "value": "Demon Castle",
+      "label": "Demon Castle",
+      "application": "narrative-only",
+      "customFields": {
+        "type": "trope",
+        "value": "Demon Castle"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "demon_lord_trope_1",
+      "kind": "definition",
+      "payload": {
+        "type": "trope",
+        "value": "Demon Castle"
+      },
+      "provenance": {
+        "legacyId": "demon_lord",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/demon_lord.json",
+        "sourcePath": "lore.tropes.items[0]",
+        "sourceHash": "f8151810af69452f62cb52b7c2af7d088d8e7331a53815f398abc07ab9e5d4b9"
+      }
+    },
+    "sourceHash": "854ad21856974947a83efc6171cf088465216168290cfd0bc9b8e1018af34117",
+    "sourcePayloadHash": "e10f3e2a8833c93d4194c681cf44bece2a61958d5105e19a734ae5ba73d0b03e",
+    "legacyAliases": [
+      "demon_lord"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "narrative-conventions",
+      "sourceFile": "demon_lord_trope_1.json",
+      "sourceFields": [
+        "type",
+        "value"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "e10f3e2a8833c93d4194c681cf44bece2a61958d5105e19a734ae5ba73d0b03e"
+  }
+}

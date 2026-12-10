@@ -1,0 +1,183 @@
+{
+  "id": "content.story-premises.wealth_fortune",
+  "type": "story-premise",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Wealth and Fortune",
+  "description": "Economic opportunity, trade, investment or treasure drives the campaign.",
+  "tags": [
+    "ambition",
+    "legacy-migrated",
+    "story-premises"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/story-premises/wealth_fortune.json",
+    "legacyIds": [
+      "story-premises:wealth_fortune"
+    ],
+    "legacyCategory": "story-premises",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Story premise remains distinct from a starting scenario; source composition directives are preserved.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "premise": {
+      "name": "Wealth and Fortune",
+      "description": "Economic opportunity, trade, investment or treasure drives the campaign.",
+      "category": "ambition",
+      "categoryGroup": "special_conditions",
+      "compatibleWorlds": "*",
+      "requires": [],
+      "addsMechanics": [
+        "premise_wealth_fortune"
+      ],
+      "conflictsWith": [],
+      "overrides": [],
+      "ruleDirectives": [],
+      "creationFields": [],
+      "compatibilityMode": "warning",
+      "parameters": {
+        "intensity": "moderate",
+        "scope": "global"
+      },
+      "legacyPayload": {
+        "id": "wealth_fortune",
+        "name": "Wealth and Fortune",
+        "description": "Economic opportunity, trade, investment or treasure drives the campaign.",
+        "type": "story_premise",
+        "category": "ambition",
+        "compatibleWorlds": "*",
+        "addsMechanics": [
+          "premise_wealth_fortune"
+        ],
+        "tags": [
+          "ambition"
+        ],
+        "conflictsWith": [],
+        "requires": [],
+        "overrides": [],
+        "ruleDirectives": [],
+        "creationFields": [],
+        "categoryGroup": "special_conditions",
+        "compatibilityMode": "warning",
+        "parameters": {
+          "intensity": "moderate",
+          "scope": "global"
+        }
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "wealth_fortune",
+      "kind": "story-premise",
+      "payload": {
+        "id": "wealth_fortune",
+        "name": "Wealth and Fortune",
+        "description": "Economic opportunity, trade, investment or treasure drives the campaign.",
+        "type": "story_premise",
+        "category": "ambition",
+        "compatibleWorlds": "*",
+        "addsMechanics": [
+          "premise_wealth_fortune"
+        ],
+        "tags": [
+          "ambition"
+        ],
+        "conflictsWith": [],
+        "requires": [],
+        "overrides": [],
+        "ruleDirectives": [],
+        "creationFields": [],
+        "categoryGroup": "special_conditions",
+        "compatibilityMode": "warning",
+        "parameters": {
+          "intensity": "moderate",
+          "scope": "global"
+        }
+      },
+      "provenance": {
+        "legacyId": "wealth_fortune",
+        "legacyCategory": "story-premise",
+        "sourceFile": "engine/world-composition.js",
+        "snapshotFile": "story-premises/wealth_fortune.json",
+        "sourcePath": "",
+        "sourceHash": "6c48b61b373ab3dae8a1cab1526a08f595a4f21156501577595f4190f0cfa1b6"
+      }
+    },
+    "sourceHash": "16334d71bf9b24565a80de7965afeead17c0dd5909fff8312dc5cf01fac0bbad",
+    "sourcePayloadHash": "6c48b61b373ab3dae8a1cab1526a08f595a4f21156501577595f4190f0cfa1b6",
+    "legacyAliases": [
+      "wealth_fortune"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "story-premises",
+      "sourceFile": "wealth_fortune.json",
+      "sourceFields": [
+        "addsMechanics",
+        "category",
+        "categoryGroup",
+        "compatibilityMode",
+        "compatibleWorlds",
+        "conflictsWith",
+        "creationFields",
+        "description",
+        "id",
+        "name",
+        "overrides",
+        "parameters",
+        "requires",
+        "ruleDirectives",
+        "tags",
+        "type"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "context_inferred",
+      "confidence": "medium",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [
+            "commerce"
+          ],
+          "candidateEffectFamilies": [
+            "commerce"
+          ],
+          "evidence": "name-description-and-preserved-payload-keyword-match"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "a6367e4ddd8ba9282f82b1a2a2fa1add7834666e927012c178ec1edf4f380271"
+  }
+}

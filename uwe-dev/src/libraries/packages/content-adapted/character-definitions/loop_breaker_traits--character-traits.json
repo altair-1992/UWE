@@ -1,0 +1,197 @@
+{
+  "id": "content.character-traits.loop_breaker_traits",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "loop_breaker_traits",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "character-traits"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/character-traits/loop_breaker_traits.json",
+    "legacyIds": [
+      "character-traits:loop_breaker_traits"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "trait",
+      "name": "loop_breaker_traits",
+      "customFields": {
+        "legacyPayload": {
+          "labelA": "Loop Role",
+          "labelB": "Iteration Count",
+          "optionsA": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "first_loop",
+                "name": "First Loop",
+                "mult": 1,
+                "weight": 20
+              },
+              {
+                "id": "hundredth_loop",
+                "name": "Hundredth Loop",
+                "mult": 1.3,
+                "weight": 4
+              }
+            ]
+          },
+          "optionsB": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "loop_aware",
+                "name": "Loop Aware",
+                "mult": 1.15,
+                "weight": 10
+              },
+              {
+                "id": "trigger_seeker",
+                "name": "Trigger Seeker",
+                "mult": 1.2,
+                "weight": 8
+              }
+            ]
+          }
+        },
+        "sourceCollection": "character-traits"
+      },
+      "mechanicalProfile": {
+        "domain": "trait",
+        "operationalLifecycle": [
+          "validate-content-contract",
+          "resolve-context",
+          "expose-content-to-caller",
+          "record-use"
+        ],
+        "candidateEffectFamilies": [],
+        "completionStatus": "definition_ready_handler_required",
+        "assumptionsRequireReview": true
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "loop_breaker_traits",
+      "kind": "definition",
+      "payload": {
+        "labelA": "Loop Role",
+        "labelB": "Iteration Count",
+        "optionsA": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "first_loop",
+              "name": "First Loop",
+              "mult": 1,
+              "weight": 20
+            },
+            {
+              "id": "hundredth_loop",
+              "name": "Hundredth Loop",
+              "mult": 1.3,
+              "weight": 4
+            }
+          ]
+        },
+        "optionsB": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "loop_aware",
+              "name": "Loop Aware",
+              "mult": 1.15,
+              "weight": 10
+            },
+            {
+              "id": "trigger_seeker",
+              "name": "Trigger Seeker",
+              "mult": 1.2,
+              "weight": 8
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "legacyId": "loop_breaker",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/loop_breaker.json",
+        "sourcePath": "traits",
+        "sourceHash": "a1d0a3255f5c50889bf4e4a90a7cd2abd2988fa7b8d48de056946759f85ef5bf"
+      }
+    },
+    "sourceHash": "a306aa2c1fbea296bef942c3a5e85e7062452ee0033d80ff29cb900a25756116",
+    "sourcePayloadHash": "a44755aecb18695307d1cb614cefb5c8905aa2655bf966145bcd5345351d8ed8",
+    "legacyAliases": [
+      "loop_breaker_traits"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "character-traits",
+      "sourceFile": "loop_breaker_traits.json",
+      "sourceFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ],
+      "unmappedPayloadFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ]
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "trait",
+      "subtype": "trait",
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-content-contract",
+        "resolve-context",
+        "expose-content-to-caller",
+        "record-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "4172bcc4a36863af5bee1323d7a56738faa2b9e4761b4ce91ee10d2b7de055e3"
+  }
+}

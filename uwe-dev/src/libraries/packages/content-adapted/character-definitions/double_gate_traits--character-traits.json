@@ -1,0 +1,197 @@
+{
+  "id": "content.character-traits.double_gate_traits",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "double_gate_traits",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "character-traits"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/character-traits/double_gate_traits.json",
+    "legacyIds": [
+      "character-traits:double_gate_traits"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "trait",
+      "name": "double_gate_traits",
+      "customFields": {
+        "legacyPayload": {
+          "labelA": "Gate Role",
+          "labelB": "Survival Tactic",
+          "optionsA": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "tank",
+                "name": "Gate Tank",
+                "mult": 1.15,
+                "weight": 9
+              },
+              {
+                "id": "scout",
+                "name": "Inner Scout",
+                "mult": 1.2,
+                "weight": 8
+              }
+            ]
+          },
+          "optionsB": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "crystal_hunter",
+                "name": "Crystal Hunter",
+                "mult": 1.1,
+                "weight": 11
+              },
+              {
+                "id": "exit_finder",
+                "name": "Exit Finder",
+                "mult": 1.25,
+                "weight": 6
+              }
+            ]
+          }
+        },
+        "sourceCollection": "character-traits"
+      },
+      "mechanicalProfile": {
+        "domain": "trait",
+        "operationalLifecycle": [
+          "validate-content-contract",
+          "resolve-context",
+          "expose-content-to-caller",
+          "record-use"
+        ],
+        "candidateEffectFamilies": [],
+        "completionStatus": "definition_ready_handler_required",
+        "assumptionsRequireReview": true
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "double_gate_traits",
+      "kind": "definition",
+      "payload": {
+        "labelA": "Gate Role",
+        "labelB": "Survival Tactic",
+        "optionsA": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "tank",
+              "name": "Gate Tank",
+              "mult": 1.15,
+              "weight": 9
+            },
+            {
+              "id": "scout",
+              "name": "Inner Scout",
+              "mult": 1.2,
+              "weight": 8
+            }
+          ]
+        },
+        "optionsB": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "crystal_hunter",
+              "name": "Crystal Hunter",
+              "mult": 1.1,
+              "weight": 11
+            },
+            {
+              "id": "exit_finder",
+              "name": "Exit Finder",
+              "mult": 1.25,
+              "weight": 6
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "legacyId": "double_gate",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/double_gate.json",
+        "sourcePath": "traits",
+        "sourceHash": "31af0b67a3f9b55042a50f93f44380ff7f8b838a8ab684e32d5f0689a154be3f"
+      }
+    },
+    "sourceHash": "f9d0f699abfa23abe55b3ba147ac10f7c070e1e6af83b04a64d539d7bd87232e",
+    "sourcePayloadHash": "aa5b4d4f76b955f7f668affde17496c08f98cd08b9709fd51481208893a9cf6b",
+    "legacyAliases": [
+      "double_gate_traits"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "character-traits",
+      "sourceFile": "double_gate_traits.json",
+      "sourceFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ],
+      "unmappedPayloadFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ]
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "trait",
+      "subtype": "trait",
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-content-contract",
+        "resolve-context",
+        "expose-content-to-caller",
+        "record-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "89430e4d278b98aaa7b978f1280e6c9f21bf8bd383573492f18ea31070299029"
+  }
+}

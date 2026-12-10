@@ -1,0 +1,129 @@
+{
+  "legacyId": "high_fantasy",
+  "category": "legacy-variant",
+  "sourceFile": "data/preset-variants.js",
+  "owners": [
+    "medieval"
+  ],
+  "payload": {
+    "id": "high_fantasy",
+    "name": "High Fantasy Realm",
+    "tagline": "Elves, dwarves, and ancient magic — the old kingdoms still remember.",
+    "worldName": "Elderglade Kingdoms — High Fantasy",
+    "lore": {
+      "premise": "You walk a realm of elder races, ancient ruins, and high magic. Elven courts hold centuries of intrigue, dwarven delves guard forgotten relics, and the old magic still flows through ley lines and standing stones.",
+      "canon": {
+        "mode": "append",
+        "items": [
+          "Elven courts play long games spanning centuries of political maneuvering.",
+          "Dwarven deep-delves hold the finest smithing and oldest grudges.",
+          "Ancient ruins pulse with wild magic that can uplift or consume the unwary."
+        ]
+      },
+      "rules": {
+        "mode": "append",
+        "items": [
+          "Elven longevity means grudges and alliances last generations.",
+          "Dwarven craftsmanship grants superior arms and armor to those who earn it.",
+          "Wild magic zones are dangerous but hold the greatest treasures."
+        ]
+      },
+      "tone": "Elder races, ancient magic, fallen kingdoms, relic hunts.",
+      "tropes": {
+        "mode": "append",
+        "items": [
+          "Elder race intrigue",
+          "Dwarven deep-delve",
+          "Ancient relic ruin",
+          "Wild magic zone"
+        ]
+      }
+    },
+    "traits": {
+      "labelA": "Lineage",
+      "labelB": "Magic Affinity",
+      "optionsA": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "elf_blooded",
+            "name": "Elf-Blooded",
+            "mult": 1.25,
+            "weight": 6
+          },
+          {
+            "id": "dwarf_kin",
+            "name": "Dwarf-Kin",
+            "mult": 1.2,
+            "weight": 7
+          }
+        ]
+      },
+      "optionsB": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "arcane_touched",
+            "name": "Arcane-Touched",
+            "mult": 1.25,
+            "weight": 6
+          },
+          {
+            "id": "blessed_soul",
+            "name": "Blessed Soul",
+            "mult": 1.15,
+            "weight": 9
+          }
+        ]
+      }
+    },
+    "origins": {
+      "mode": "append",
+      "items": [
+        {
+          "name": "Ruin Explorer",
+          "stage": 0,
+          "resources": {}
+        },
+        {
+          "name": "Court Page",
+          "stage": 1,
+          "resources": {}
+        }
+      ]
+    },
+    "pool": {
+      "bodies": [
+        "Elven Grace Frame",
+        "Dwarven Stout Build"
+      ],
+      "aptitudes": [
+        "Ancient Tongue & Lore",
+        "Elven Sword Dance"
+      ],
+      "techniques": [
+        "Elven Arrow Volley",
+        "Dwarven Forge Blow"
+      ],
+      "professions": [
+        "Ruin Explorer",
+        "Court Mage"
+      ],
+      "regions": [
+        "Elven Court Woods",
+        "Dwarven Deep Hold"
+      ],
+      "places": [
+        "Standing Stone Circle",
+        "Ancient Archive Vault"
+      ]
+    },
+    "skin": {
+      "badge": "🏰",
+      "titles": {
+        "start": "Realm Wanderer"
+      }
+    },
+    "mainId": "medieval"
+  }
+}

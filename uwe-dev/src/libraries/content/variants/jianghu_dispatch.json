@@ -1,0 +1,131 @@
+{
+  "id": "jianghu_dispatch",
+  "kind": "variant-package-contribution",
+  "payload": {
+    "id": "jianghu_dispatch",
+    "name": "Jianghu Dispatch",
+    "tagline": "The jianghu sends messages — and you deliver them, one way or another.",
+    "worldName": "Lanterns of River and Lake — Jianghu Dispatch",
+    "lore": {
+      "premise": "You are a courier and enforcer for the jianghu's hidden networks. Letters, poison, and blades — you carry whatever needs delivering.",
+      "canon": {
+        "mode": "append",
+        "items": [
+          "Dispatch runners move between sects and clans unseen.",
+          "Jianghu messages carry life-or-death weight.",
+          "Couriers are neutral — until they are not."
+        ]
+      },
+      "rules": {
+        "mode": "append",
+        "items": [
+          "Opening a sealed dispatch is a death offense among jianghu.",
+          "Couriers may pass through sect territories unchallenged."
+        ]
+      },
+      "tone": "Jianghu intrigue, courier networks, hidden messages.",
+      "tropes": {
+        "mode": "append",
+        "items": [
+          "Jianghu dispatch",
+          "Sealed letter courier",
+          "Neutral runner passage"
+        ]
+      }
+    },
+    "traits": {
+      "labelA": "Dispatch Role",
+      "labelB": "Delivery Method",
+      "optionsA": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "lightfoot",
+            "name": "Lightfoot Messenger",
+            "mult": 1.2,
+            "weight": 7
+          },
+          {
+            "id": "shadow_runner",
+            "name": "Shadow Runner",
+            "mult": 1.15,
+            "weight": 9
+          }
+        ]
+      },
+      "optionsB": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "poison_letter",
+            "name": "Poison Letter Carrier",
+            "mult": 1.1,
+            "weight": 10
+          },
+          {
+            "id": "dispatch_guard",
+            "name": "Dispatch Guard",
+            "mult": 1.25,
+            "weight": 6
+          }
+        ]
+      }
+    },
+    "origins": {
+      "mode": "append",
+      "items": [
+        {
+          "name": "Jianghu Courier",
+          "stage": 0,
+          "resources": {}
+        },
+        {
+          "name": "Ex-Sect Enforcer",
+          "stage": 1,
+          "resources": {}
+        }
+      ]
+    },
+    "pool": {
+      "bodies": [
+        "Courier Frame",
+        "Dispatch Build"
+      ],
+      "aptitudes": [
+        "Stealth Delivery",
+        "Jianghu Network"
+      ],
+      "techniques": [
+        "Lightfoot Step",
+        "Hidden Message"
+      ],
+      "professions": [
+        "Jianghu Dispatch",
+        "Courier"
+      ],
+      "regions": [
+        "Jianghu Road",
+        "Sect Border"
+      ],
+      "places": [
+        "Drop Point",
+        "Message House"
+      ]
+    },
+    "skin": {
+      "badge": "📜",
+      "titles": {
+        "start": "Dispatch Runner"
+      }
+    },
+    "mainId": "wuxia"
+  },
+  "provenance": {
+    "legacyId": "jianghu_dispatch",
+    "legacyCategory": "legacy-variant",
+    "sourceFile": "data/preset-variants.js",
+    "snapshotFile": "variants/jianghu_dispatch.json",
+    "sourcePath": "",
+    "sourceHash": "50d6eac1559e8ca5c15b8b42db5d6f8f1af1bedb35bd510f60b87c6e7d942895"
+  }
+}

@@ -1,0 +1,197 @@
+{
+  "id": "content.character-traits.club_rival_traits",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "club_rival_traits",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "character-traits"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/character-traits/club_rival_traits.json",
+    "legacyIds": [
+      "character-traits:club_rival_traits"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "trait",
+      "name": "club_rival_traits",
+      "customFields": {
+        "legacyPayload": {
+          "labelA": "Club Position",
+          "labelB": "Rival Tactic",
+          "optionsA": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "club_president",
+                "name": "Club President",
+                "mult": 1.2,
+                "weight": 7
+              },
+              {
+                "id": "founding_member",
+                "name": "Founding Member",
+                "mult": 1.15,
+                "weight": 9
+              }
+            ]
+          },
+          "optionsB": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "poacher",
+                "name": "Member Poacher",
+                "mult": 1.1,
+                "weight": 12
+              },
+              {
+                "id": "saboteur",
+                "name": "Rival Saboteur",
+                "mult": 1.25,
+                "weight": 6
+              }
+            ]
+          }
+        },
+        "sourceCollection": "character-traits"
+      },
+      "mechanicalProfile": {
+        "domain": "trait",
+        "operationalLifecycle": [
+          "validate-content-contract",
+          "resolve-context",
+          "expose-content-to-caller",
+          "record-use"
+        ],
+        "candidateEffectFamilies": [],
+        "completionStatus": "definition_ready_handler_required",
+        "assumptionsRequireReview": true
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "club_rival_traits",
+      "kind": "definition",
+      "payload": {
+        "labelA": "Club Position",
+        "labelB": "Rival Tactic",
+        "optionsA": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "club_president",
+              "name": "Club President",
+              "mult": 1.2,
+              "weight": 7
+            },
+            {
+              "id": "founding_member",
+              "name": "Founding Member",
+              "mult": 1.15,
+              "weight": 9
+            }
+          ]
+        },
+        "optionsB": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "poacher",
+              "name": "Member Poacher",
+              "mult": 1.1,
+              "weight": 12
+            },
+            {
+              "id": "saboteur",
+              "name": "Rival Saboteur",
+              "mult": 1.25,
+              "weight": 6
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "legacyId": "club_rival",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/club_rival.json",
+        "sourcePath": "traits",
+        "sourceHash": "f0b108c1276995fc327b981a9829cf7f697d19fc5c26af61d474b71c58c62336"
+      }
+    },
+    "sourceHash": "e8f6eecc7666513c248a5c56184f73efdc319b997e60478d426fef42801f87ca",
+    "sourcePayloadHash": "e00ddd1b25b6145ee040a4c83ae16bc8daf830488759d3a331d1b24f46e731c3",
+    "legacyAliases": [
+      "club_rival_traits"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "character-traits",
+      "sourceFile": "club_rival_traits.json",
+      "sourceFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ],
+      "unmappedPayloadFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ]
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "trait",
+      "subtype": "trait",
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-content-contract",
+        "resolve-context",
+        "expose-content-to-caller",
+        "record-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "647f886088cb206f340529db170105ba80f153f1c1a5dd4ac503d291e8633ab1"
+  }
+}

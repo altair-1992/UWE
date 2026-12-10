@@ -1,0 +1,108 @@
+{
+  "id": "content.narrative-conventions.merchant_reincarnation_trope_3",
+  "type": "narrative-convention",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Guild Ledger",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "narrative-conventions"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/narrative-conventions/merchant_reincarnation_trope_3.json",
+    "legacyIds": [
+      "narrative-conventions:merchant_reincarnation_trope_3"
+    ],
+    "legacyCategory": "narrative-conventions",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Narrative convention is narration-only; no simulation or character mechanics are inferred.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "convention": {
+      "kind": "trope",
+      "value": "Guild Ledger",
+      "label": "Guild Ledger",
+      "application": "narrative-only",
+      "customFields": {
+        "type": "trope",
+        "value": "Guild Ledger"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "merchant_reincarnation_trope_3",
+      "kind": "definition",
+      "payload": {
+        "type": "trope",
+        "value": "Guild Ledger"
+      },
+      "provenance": {
+        "legacyId": "merchant_reincarnation",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/merchant_reincarnation.json",
+        "sourcePath": "lore.tropes.items[2]",
+        "sourceHash": "70cdabf0f9d6ec33317e371c42d0ee3c2de8e0c04c338987135d111758c10dad"
+      }
+    },
+    "sourceHash": "3565bb2c75525df94594792dde2364a1fabc0d0454e3970d55064468f9b6655f",
+    "sourcePayloadHash": "4d59289d60d469458b936a08f75b6ac8fb959adab59975cb577d40d3b21a82c2",
+    "legacyAliases": [
+      "merchant_reincarnation"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "narrative-conventions",
+      "sourceFile": "merchant_reincarnation_trope_3.json",
+      "sourceFields": [
+        "type",
+        "value"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "4d59289d60d469458b936a08f75b6ac8fb959adab59975cb577d40d3b21a82c2"
+  }
+}

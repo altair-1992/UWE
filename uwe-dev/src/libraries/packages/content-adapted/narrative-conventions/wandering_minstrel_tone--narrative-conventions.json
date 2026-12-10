@@ -1,0 +1,108 @@
+{
+  "id": "content.narrative-conventions.wandering_minstrel_tone",
+  "type": "narrative-convention",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Troubadour road life, festival circuits, song and rumor.",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "narrative-conventions"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/narrative-conventions/wandering_minstrel_tone.json",
+    "legacyIds": [
+      "narrative-conventions:wandering_minstrel_tone"
+    ],
+    "legacyCategory": "narrative-conventions",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Narrative convention is narration-only; no simulation or character mechanics are inferred.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "convention": {
+      "kind": "tone",
+      "value": "Troubadour road life, festival circuits, song and rumor.",
+      "text": "Troubadour road life, festival circuits, song and rumor.",
+      "application": "narrative-only",
+      "customFields": {
+        "type": "tone",
+        "text": "Troubadour road life, festival circuits, song and rumor."
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "wandering_minstrel_tone",
+      "kind": "definition",
+      "payload": {
+        "type": "tone",
+        "text": "Troubadour road life, festival circuits, song and rumor."
+      },
+      "provenance": {
+        "legacyId": "wandering_minstrel",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/wandering_minstrel.json",
+        "sourcePath": "lore.tone",
+        "sourceHash": "02ed0958e8e5ab324880dc52f1ea65ebdd78d3abc818fc43258811e0e088dfd6"
+      }
+    },
+    "sourceHash": "f7c87e34521da09fe8a7b84041cf05b75e6f45a7b36a683d88e3646559097a12",
+    "sourcePayloadHash": "7483ac2620d1d734f8d549f26c556207f97b1a709eb6c87decff9c04774206e5",
+    "legacyAliases": [
+      "wandering_minstrel"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "narrative-conventions",
+      "sourceFile": "wandering_minstrel_tone.json",
+      "sourceFields": [
+        "text",
+        "type"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "642f420fca5575f670d4864f1e7e554d4fa40f8af254fccf4a7d8c11ae621e5d"
+  }
+}

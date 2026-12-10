@@ -1,0 +1,105 @@
+{
+  "id": "content.lore.android_witness_premise",
+  "type": "lore-entry",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Android Witness",
+  "description": "",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/lore/android_witness_premise.json",
+    "legacyIds": [
+      "lore:android_witness_premise"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5a-direct-text-semantic-adapter-v1",
+    "notes": [
+      "Original source record retained without field loss in extensions.migrationRecord.",
+      "Authority/domain/category defaults are explicitly marked as migration classifications, not asserted source facts."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Legacy compatibility was not inferred where no explicit structured references existed."
+    ]
+  },
+  "contributions": {
+    "entry": {
+      "key": "android_witness_premise",
+      "title": "Android Witness",
+      "body": "You are an android who witnessed a crime your owners want covered up. Your memory holds the truth, and someone wants it erased.",
+      "category": "variant",
+      "tags": [],
+      "visibility": "known",
+      "retrievalHints": [
+        "variant"
+      ]
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "android_witness_premise",
+      "kind": "definition",
+      "payload": {
+        "title": "Android Witness",
+        "text": "You are an android who witnessed a crime your owners want covered up. Your memory holds the truth, and someone wants it erased.",
+        "scope": "variant"
+      },
+      "provenance": {
+        "legacyId": "android_witness",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/android_witness.json",
+        "sourcePath": "lore.premise",
+        "sourceHash": "2a36eb5a48655200a8d1cc1a7148c01fb6843978886d4d7e26cf6a0da6ac7c2c"
+      }
+    },
+    "sourceHash": "a93e700e1ed6e7e5700ec468520c013774f1b95ada3a030ba29307d896b4d7c0",
+    "sourcePayloadHash": "263b9f01c587f64eb22ce1297f1f47ac03ed255494779b33a4d1227dad2d5265",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "lore",
+      "contributionKey": "entry",
+      "classification": "direct-text-field"
+    },
+    "rawLegacyAliases": [
+      "android_witness_premise"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "knowledge",
+      "subtype": null,
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "scope"
+        ],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-authority-and-scope",
+        "retrieve-context",
+        "apply-canon-or-lore-constraint",
+        "record-knowledge-reference"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "9eafb961eb3d50a53555d85dff5e8b4a1aa3e23e15ed07b27e058d05377fea99"
+  }
+}

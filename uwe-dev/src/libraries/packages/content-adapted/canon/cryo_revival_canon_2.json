@@ -1,0 +1,103 @@
+{
+  "id": "content.canon.cryo_revival_canon_2",
+  "type": "canon-entry",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "cryo_revival_canon_2",
+  "description": "",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/canon/cryo_revival_canon_2.json",
+    "legacyIds": [
+      "canon:cryo_revival_canon_2"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5a-direct-text-semantic-adapter-v1",
+    "notes": [
+      "Original source record retained without field loss in extensions.migrationRecord.",
+      "Authority/domain/category defaults are explicitly marked as migration classifications, not asserted source facts."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Legacy compatibility was not inferred where no explicit structured references existed."
+    ]
+  },
+  "contributions": {
+    "entry": {
+      "key": "cryo_revival_canon_2",
+      "statement": "Most sleepers never woke; you are among the few.",
+      "authority": "provisional",
+      "scope": "variant",
+      "source": {
+        "type": "legacy-migration",
+        "id": "cryo_revival"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "cryo_revival_canon_2",
+      "kind": "definition",
+      "payload": {
+        "text": "Most sleepers never woke; you are among the few.",
+        "scope": "variant"
+      },
+      "provenance": {
+        "legacyId": "cryo_revival",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/cryo_revival.json",
+        "sourcePath": "lore.canon.items[1]",
+        "sourceHash": "c57adcf9fc5d0b95c66bf697ce766232ba084bdd6a45fae3445e6117cae18660"
+      }
+    },
+    "sourceHash": "bbd5c7fa6c1e322c8fb9fba52bfd51f141d418bfc21f9780596563161746d27b",
+    "sourcePayloadHash": "6efef485164291a0de44ac1bb0b63ed1c7b67daa89bc14013979555130fe72da",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "canon",
+      "contributionKey": "entry",
+      "classification": "direct-text-field"
+    },
+    "rawLegacyAliases": [
+      "cryo_revival_canon_2"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "knowledge",
+      "subtype": null,
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "scope"
+        ],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-authority-and-scope",
+        "retrieve-context",
+        "apply-canon-or-lore-constraint",
+        "record-knowledge-reference"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "25581941325766745dbf1342bdfb5a751deca5efc8ea6760ff035ff8e50e0140"
+  }
+}

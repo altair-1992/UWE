@@ -1,0 +1,197 @@
+{
+  "id": "content.character-traits.blacksmith_guildmaster_traits",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "blacksmith_guildmaster_traits",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "character-traits"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/character-traits/blacksmith_guildmaster_traits.json",
+    "legacyIds": [
+      "character-traits:blacksmith_guildmaster_traits"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "trait",
+      "name": "blacksmith_guildmaster_traits",
+      "customFields": {
+        "legacyPayload": {
+          "labelA": "Forge Specialty",
+          "labelB": "Guild Standing",
+          "optionsA": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "armorer",
+                "name": "Plate & Mail Armorer",
+                "mult": 1.25,
+                "weight": 6
+              },
+              {
+                "id": "bladesmith",
+                "name": "Edge & Hilt Bladesmith",
+                "mult": 1.25,
+                "weight": 6
+              }
+            ]
+          },
+          "optionsB": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "guild_warden",
+                "name": "Guild Warden",
+                "mult": 1.15,
+                "weight": 9
+              },
+              {
+                "id": "journeyman_smith",
+                "name": "Journeyman Smith",
+                "mult": 1.05,
+                "weight": 14
+              }
+            ]
+          }
+        },
+        "sourceCollection": "character-traits"
+      },
+      "mechanicalProfile": {
+        "domain": "trait",
+        "operationalLifecycle": [
+          "validate-content-contract",
+          "resolve-context",
+          "expose-content-to-caller",
+          "record-use"
+        ],
+        "candidateEffectFamilies": [],
+        "completionStatus": "definition_ready_handler_required",
+        "assumptionsRequireReview": true
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "blacksmith_guildmaster_traits",
+      "kind": "definition",
+      "payload": {
+        "labelA": "Forge Specialty",
+        "labelB": "Guild Standing",
+        "optionsA": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "armorer",
+              "name": "Plate & Mail Armorer",
+              "mult": 1.25,
+              "weight": 6
+            },
+            {
+              "id": "bladesmith",
+              "name": "Edge & Hilt Bladesmith",
+              "mult": 1.25,
+              "weight": 6
+            }
+          ]
+        },
+        "optionsB": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "guild_warden",
+              "name": "Guild Warden",
+              "mult": 1.15,
+              "weight": 9
+            },
+            {
+              "id": "journeyman_smith",
+              "name": "Journeyman Smith",
+              "mult": 1.05,
+              "weight": 14
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "legacyId": "blacksmith_guildmaster",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/blacksmith_guildmaster.json",
+        "sourcePath": "traits",
+        "sourceHash": "4b8cac99bb0fe1fc7a14f06a4f3dd703d2bda829f02f7ebc12acd7732305d2f6"
+      }
+    },
+    "sourceHash": "edf76e22a7741bf3e2d8c5c8e4d7d6b839c8b0cf460d0f09779802e73fb24623",
+    "sourcePayloadHash": "e10fcad14c96ada6e3abaeaa0c8b81745437c29a17538f6ba57cfb142f4d7eb0",
+    "legacyAliases": [
+      "blacksmith_guildmaster_traits"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "character-traits",
+      "sourceFile": "blacksmith_guildmaster_traits.json",
+      "sourceFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ],
+      "unmappedPayloadFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ]
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "trait",
+      "subtype": "trait",
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-content-contract",
+        "resolve-context",
+        "expose-content-to-caller",
+        "record-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "d8116fd8d5e3e2694cc3e31d984525c768e01517fccefd13d44a02dd7b4e6dfa"
+  }
+}

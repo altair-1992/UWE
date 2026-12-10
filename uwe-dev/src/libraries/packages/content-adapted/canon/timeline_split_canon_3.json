@@ -1,0 +1,107 @@
+{
+  "id": "content.canon.timeline_split_canon_3",
+  "type": "canon-entry",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "timeline_split_canon_3",
+  "description": "",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/canon/timeline_split_canon_3.json",
+    "legacyIds": [
+      "canon:timeline_split_canon_3"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5a-direct-text-semantic-adapter-v1",
+    "notes": [
+      "Original source record retained without field loss in extensions.migrationRecord.",
+      "Authority/domain/category defaults are explicitly marked as migration classifications, not asserted source facts."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Legacy compatibility was not inferred where no explicit structured references existed."
+    ]
+  },
+  "contributions": {
+    "entry": {
+      "key": "timeline_split_canon_3",
+      "statement": "Cross-branch influence is weak but possible.",
+      "authority": "provisional",
+      "scope": "variant",
+      "source": {
+        "type": "legacy-migration",
+        "id": "timeline_split"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "timeline_split_canon_3",
+      "kind": "definition",
+      "payload": {
+        "text": "Cross-branch influence is weak but possible.",
+        "scope": "variant"
+      },
+      "provenance": {
+        "legacyId": "timeline_split",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/timeline_split.json",
+        "sourcePath": "lore.canon.items[2]",
+        "sourceHash": "7f21173fa6e933cfa28de6eec718c931ab791f70f606e77435ff4d6fd6a5277b"
+      }
+    },
+    "sourceHash": "1823195b2a2ed4b3f02e6757056a959b2ca5ab5952876b3441e7e0fd555135d6",
+    "sourcePayloadHash": "b2b23df35969b44878a89657f0073abdd6070f93fc6fca37d0d31e5db2909f14",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "canon",
+      "contributionKey": "entry",
+      "classification": "direct-text-field"
+    },
+    "rawLegacyAliases": [
+      "timeline_split_canon_3"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "knowledge",
+      "subtype": null,
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "scope"
+        ],
+        "keywordCandidates": {
+          "tags": [
+            "temporal"
+          ],
+          "candidateEffectFamilies": [
+            "temporal"
+          ],
+          "evidence": "name-description-and-preserved-payload-keyword-match"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-authority-and-scope",
+        "retrieve-context",
+        "apply-canon-or-lore-constraint",
+        "record-knowledge-reference"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "5c09febaf865f8efcabdeb768d762ee54d9596ee29ffaf31f7099dcea0a01d74"
+  }
+}

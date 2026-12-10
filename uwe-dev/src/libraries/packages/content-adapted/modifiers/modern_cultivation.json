@@ -1,0 +1,248 @@
+{
+  "id": "content.modifiers.modern_cultivation",
+  "type": "world-modifier",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Modern Cultivation",
+  "description": "Cultivation exists alongside contemporary institutions and technology.",
+  "tags": [
+    "modern",
+    "cultivation"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/modifiers/modern_cultivation.json",
+    "legacyIds": [
+      "modifiers:modern_cultivation"
+    ],
+    "legacyCategory": "world-modifier",
+    "transformation": "h5.4a-safe-modifier-envelope-v1",
+    "notes": [
+      "Original record is preserved byte-semantically in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "foundations": [
+      "cultivation",
+      "urban_fantasy",
+      "custom"
+    ],
+    "notes": [
+      "Compatibility values retained as source values; identifier resolution is deferred to H5.4b."
+    ]
+  },
+  "contributions": {
+    "modifier": {
+      "scope": "mixed",
+      "contributions": {
+        "legacyPayload": {
+          "id": "modern_cultivation",
+          "name": "Modern Cultivation",
+          "description": "Cultivation exists alongside contemporary institutions and technology.",
+          "type": "world_modifier",
+          "compatibleWorlds": [
+            "cultivation",
+            "urban_fantasy",
+            "custom"
+          ],
+          "conflictsWith": [
+            "feudal_society"
+          ],
+          "addsMechanics": [
+            "modern_institutions",
+            "modern_technology_context"
+          ],
+          "ruleDirectives": [
+            "Cultivation institutions coexist with modern civic systems and technology; neither automatically replaces the other."
+          ],
+          "tags": [
+            "modern",
+            "cultivation"
+          ],
+          "requires": [],
+          "overrides": [],
+          "creationFields": [],
+          "category": "general",
+          "categoryGroup": "special_conditions",
+          "compatibilityMode": "warning",
+          "parameters": {
+            "intensity": "moderate",
+            "scope": "global"
+          }
+        }
+      },
+      "compatibility": {
+        "mode": "warning",
+        "foundations": [
+          "cultivation",
+          "urban_fantasy",
+          "custom"
+        ]
+      },
+      "conflicts": [
+        {
+          "id": "feudal_society"
+        }
+      ],
+      "requirements": [],
+      "mergePolicy": {
+        "legacy": "add"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "modern_cultivation",
+      "kind": "world-modifier",
+      "payload": {
+        "id": "modern_cultivation",
+        "name": "Modern Cultivation",
+        "description": "Cultivation exists alongside contemporary institutions and technology.",
+        "type": "world_modifier",
+        "compatibleWorlds": [
+          "cultivation",
+          "urban_fantasy",
+          "custom"
+        ],
+        "conflictsWith": [
+          "feudal_society"
+        ],
+        "addsMechanics": [
+          "modern_institutions",
+          "modern_technology_context"
+        ],
+        "ruleDirectives": [
+          "Cultivation institutions coexist with modern civic systems and technology; neither automatically replaces the other."
+        ],
+        "tags": [
+          "modern",
+          "cultivation"
+        ],
+        "requires": [],
+        "overrides": [],
+        "creationFields": [],
+        "category": "general",
+        "categoryGroup": "special_conditions",
+        "compatibilityMode": "warning",
+        "parameters": {
+          "intensity": "moderate",
+          "scope": "global"
+        }
+      },
+      "provenance": {
+        "legacyId": "modern_cultivation",
+        "legacyCategory": "world-modifier",
+        "sourceFile": "engine/world-composition.js",
+        "snapshotFile": "modifiers/modern_cultivation.json",
+        "sourcePath": "",
+        "sourceHash": "c90e03e622f24e1b8dbb421d9ff913b80363ae9a0614f252c96109be6741f838"
+      }
+    },
+    "sourceHash": "53b30c86a0e634885fe8ba44402441d6f90907c0c05f6e6e8c9a697c2b00fbe9",
+    "sourcePayloadHash": "c90e03e622f24e1b8dbb421d9ff913b80363ae9a0614f252c96109be6741f838",
+    "rawLegacyAliases": [
+      "modern_cultivation"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "world-system",
+      "subtype": null,
+      "method": "context_inferred",
+      "confidence": "medium",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [
+            "cultivation"
+          ],
+          "candidateEffectFamilies": [
+            "cultivation"
+          ],
+          "evidence": "name-description-and-preserved-payload-keyword-match"
+        }
+      },
+      "executionLifecycle": [
+        "validate-compatibility",
+        "apply-modifier-policy",
+        "recompute-derived-world-capabilities",
+        "record-world-system-change"
+      ],
+      "executionReadiness": "mechanically_complete_assumption_bounded",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true,
+      "resolvedDesignDecisions": [
+        "runtime-transition-values",
+        "priority-or-conflict-policy"
+      ]
+    },
+    "mechanizationSourceHash": "b21731cf9907e887502e3d1f00c8dd89e2ffa39aa0d8fd1ca0f82ee48f788a96",
+    "mechanicalCompletion": {
+      "completionVersion": "1.0.0",
+      "completionPhase": "H5.6k.1",
+      "completionMethod": "bounded_designed_completion",
+      "sourceFactsChanged": false,
+      "originalPayloadRetained": true,
+      "resolvedDecisions": [
+        {
+          "decision": "runtime-transition-values",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        },
+        {
+          "decision": "priority-or-conflict-policy",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        }
+      ],
+      "assumptions": [
+        "Generated behavior is a proposed standardized baseline, not recovered authorial intent.",
+        "No absent source fact, numerical resource pool, prerequisite, location coordinate, population or ownership is represented as source-defined.",
+        "Campaign-specific overrides may specialize this definition without changing the preserved legacy payload."
+      ],
+      "reviewStatus": "mechanically_complete_balance_or_context_review_required",
+      "requiresReview": true,
+      "transitionDefinition": {
+        "id": "content.modifiers.modern_cultivation",
+        "domain": "world-system",
+        "stateModel": "campaign-scoped-authoritative-state",
+        "transactional": true,
+        "aiPolicy": "may_propose_and_narrate_but_engine_validates_and_commits",
+        "idempotency": "same_event_id_applied_once",
+        "activation": {
+          "mode": "campaign_configuration_toggle",
+          "default": "inactive_unless_selected_or_explicitly_enabled",
+          "stateField": "worldSystems.modern_cultivation.active"
+        },
+        "transitions": [
+          {
+            "event": "enable",
+            "from": [
+              false
+            ],
+            "to": true
+          },
+          {
+            "event": "disable",
+            "from": [
+              true
+            ],
+            "to": false
+          }
+        ],
+        "effects": "only declared feature contributions; no implied numeric effects",
+        "conflictPolicy": "merge_non_conflicting; same-key conflict resolved by campaign override > modifier > variant > foundation > global; equal-priority conflict blocks commit and emits diagnostic"
+      },
+      "runtimeContract": "campaign-transition-v1"
+    }
+  }
+}

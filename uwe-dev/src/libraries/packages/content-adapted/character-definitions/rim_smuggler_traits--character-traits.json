@@ -1,0 +1,197 @@
+{
+  "id": "content.character-traits.rim_smuggler_traits",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "rim_smuggler_traits",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "character-traits"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/character-traits/rim_smuggler_traits.json",
+    "legacyIds": [
+      "character-traits:rim_smuggler_traits"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "trait",
+      "name": "rim_smuggler_traits",
+      "customFields": {
+        "legacyPayload": {
+          "labelA": "Running Style",
+          "labelB": "Ship Quirk",
+          "optionsA": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "cold_runner",
+                "name": "Cold-Running Drive",
+                "mult": 1.25,
+                "weight": 6
+              },
+              {
+                "id": "ghost_run",
+                "name": "Sensor Ghost Route",
+                "mult": 1.2,
+                "weight": 8
+              }
+            ]
+          },
+          "optionsB": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "smuggle_hold",
+                "name": "Hidden Smuggle Hold",
+                "mult": 1.1,
+                "weight": 10
+              },
+              {
+                "id": "fast_dock",
+                "name": "Fast-Dock Certification",
+                "mult": 1.05,
+                "weight": 14
+              }
+            ]
+          }
+        },
+        "sourceCollection": "character-traits"
+      },
+      "mechanicalProfile": {
+        "domain": "trait",
+        "operationalLifecycle": [
+          "validate-content-contract",
+          "resolve-context",
+          "expose-content-to-caller",
+          "record-use"
+        ],
+        "candidateEffectFamilies": [],
+        "completionStatus": "definition_ready_handler_required",
+        "assumptionsRequireReview": true
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "rim_smuggler_traits",
+      "kind": "definition",
+      "payload": {
+        "labelA": "Running Style",
+        "labelB": "Ship Quirk",
+        "optionsA": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "cold_runner",
+              "name": "Cold-Running Drive",
+              "mult": 1.25,
+              "weight": 6
+            },
+            {
+              "id": "ghost_run",
+              "name": "Sensor Ghost Route",
+              "mult": 1.2,
+              "weight": 8
+            }
+          ]
+        },
+        "optionsB": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "smuggle_hold",
+              "name": "Hidden Smuggle Hold",
+              "mult": 1.1,
+              "weight": 10
+            },
+            {
+              "id": "fast_dock",
+              "name": "Fast-Dock Certification",
+              "mult": 1.05,
+              "weight": 14
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "legacyId": "rim_smuggler",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/rim_smuggler.json",
+        "sourcePath": "traits",
+        "sourceHash": "75a6c194fd09a7eceb55ef1ac56c36e48258f63df5f1685855f0c8327ce25a95"
+      }
+    },
+    "sourceHash": "83c1770908d87f5457e149fc9017adfb641688cfbfd2b20147a4d21f56b7e7cd",
+    "sourcePayloadHash": "27876d8f9bdbb4e068bb5353a4d4603f49ef116b5e3bc1f31a27503961c08e28",
+    "legacyAliases": [
+      "rim_smuggler_traits"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "character-traits",
+      "sourceFile": "rim_smuggler_traits.json",
+      "sourceFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ],
+      "unmappedPayloadFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ]
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "trait",
+      "subtype": "trait",
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-content-contract",
+        "resolve-context",
+        "expose-content-to-caller",
+        "record-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "d701292c3ea3f45cfeb50255c1b141c8f07e271de7cc42c53e5faf7cebc71c09"
+  }
+}

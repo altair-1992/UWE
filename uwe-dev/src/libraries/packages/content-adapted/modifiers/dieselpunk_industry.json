@@ -1,0 +1,244 @@
+{
+  "id": "content.modifiers.dieselpunk_industry",
+  "type": "world-modifier",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Diesel-Era Industrialization",
+  "description": "Combustion engines, heavy industry and mechanized logistics shape society.",
+  "tags": [
+    "dieselpunk",
+    "industry"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/modifiers/dieselpunk_industry.json",
+    "legacyIds": [
+      "modifiers:dieselpunk_industry"
+    ],
+    "legacyCategory": "world-modifier",
+    "transformation": "h5.4a-safe-modifier-envelope-v1",
+    "notes": [
+      "Original record is preserved byte-semantically in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "foundations": [
+      "low_fantasy",
+      "grimdark",
+      "post_apocalyptic",
+      "scifi",
+      "custom"
+    ],
+    "notes": [
+      "Compatibility values retained as source values; identifier resolution is deferred to H5.4b."
+    ]
+  },
+  "contributions": {
+    "modifier": {
+      "scope": "mixed",
+      "contributions": {
+        "legacyPayload": {
+          "id": "dieselpunk_industry",
+          "name": "Diesel-Era Industrialization",
+          "description": "Combustion engines, heavy industry and mechanized logistics shape society.",
+          "category": "technology",
+          "compatibleWorlds": [
+            "low_fantasy",
+            "grimdark",
+            "post_apocalyptic",
+            "scifi",
+            "custom"
+          ],
+          "addsMechanics": [
+            "combustion_infrastructure",
+            "mechanized_logistics"
+          ],
+          "ruleDirectives": [
+            "Industrial machinery depends on fuel, manufacturing capacity, supply chains and maintenance."
+          ],
+          "tags": [
+            "dieselpunk",
+            "industry"
+          ],
+          "type": "creation_option",
+          "conflictsWith": [],
+          "requires": [],
+          "overrides": [],
+          "creationFields": [],
+          "categoryGroup": "technology",
+          "compatibilityMode": "warning",
+          "parameters": {
+            "intensity": "moderate",
+            "scope": "global"
+          }
+        }
+      },
+      "compatibility": {
+        "mode": "warning",
+        "foundations": [
+          "low_fantasy",
+          "grimdark",
+          "post_apocalyptic",
+          "scifi",
+          "custom"
+        ]
+      },
+      "conflicts": [],
+      "requirements": [],
+      "mergePolicy": {
+        "legacy": "add"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "dieselpunk_industry",
+      "kind": "world-modifier",
+      "payload": {
+        "id": "dieselpunk_industry",
+        "name": "Diesel-Era Industrialization",
+        "description": "Combustion engines, heavy industry and mechanized logistics shape society.",
+        "category": "technology",
+        "compatibleWorlds": [
+          "low_fantasy",
+          "grimdark",
+          "post_apocalyptic",
+          "scifi",
+          "custom"
+        ],
+        "addsMechanics": [
+          "combustion_infrastructure",
+          "mechanized_logistics"
+        ],
+        "ruleDirectives": [
+          "Industrial machinery depends on fuel, manufacturing capacity, supply chains and maintenance."
+        ],
+        "tags": [
+          "dieselpunk",
+          "industry"
+        ],
+        "type": "creation_option",
+        "conflictsWith": [],
+        "requires": [],
+        "overrides": [],
+        "creationFields": [],
+        "categoryGroup": "technology",
+        "compatibilityMode": "warning",
+        "parameters": {
+          "intensity": "moderate",
+          "scope": "global"
+        }
+      },
+      "provenance": {
+        "legacyId": "dieselpunk_industry",
+        "legacyCategory": "world-modifier",
+        "sourceFile": "engine/world-composition.js",
+        "snapshotFile": "modifiers/dieselpunk_industry.json",
+        "sourcePath": "",
+        "sourceHash": "d8ed69b1328f662340050d0cded09c8cb0723c0db036368ad1d417932927982e"
+      }
+    },
+    "sourceHash": "fa7245c783a96806419828d4b6c8592437ca09736c67841b59fbd14613fbd080",
+    "sourcePayloadHash": "d8ed69b1328f662340050d0cded09c8cb0723c0db036368ad1d417932927982e",
+    "rawLegacyAliases": [
+      "dieselpunk_industry"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "world-system",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-compatibility",
+        "apply-modifier-policy",
+        "recompute-derived-world-capabilities",
+        "record-world-system-change"
+      ],
+      "executionReadiness": "mechanically_complete_assumption_bounded",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true,
+      "resolvedDesignDecisions": [
+        "runtime-transition-values",
+        "priority-or-conflict-policy"
+      ]
+    },
+    "mechanizationSourceHash": "02fa6032813be95cc421ac0847fe742f4c10c25d5334ff55ba3ff9d6bac2ea84",
+    "mechanicalCompletion": {
+      "completionVersion": "1.0.0",
+      "completionPhase": "H5.6k.1",
+      "completionMethod": "bounded_designed_completion",
+      "sourceFactsChanged": false,
+      "originalPayloadRetained": true,
+      "resolvedDecisions": [
+        {
+          "decision": "runtime-transition-values",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        },
+        {
+          "decision": "priority-or-conflict-policy",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        }
+      ],
+      "assumptions": [
+        "Generated behavior is a proposed standardized baseline, not recovered authorial intent.",
+        "No absent source fact, numerical resource pool, prerequisite, location coordinate, population or ownership is represented as source-defined.",
+        "Campaign-specific overrides may specialize this definition without changing the preserved legacy payload."
+      ],
+      "reviewStatus": "mechanically_complete_balance_or_context_review_required",
+      "requiresReview": true,
+      "transitionDefinition": {
+        "id": "content.modifiers.dieselpunk_industry",
+        "domain": "world-system",
+        "stateModel": "campaign-scoped-authoritative-state",
+        "transactional": true,
+        "aiPolicy": "may_propose_and_narrate_but_engine_validates_and_commits",
+        "idempotency": "same_event_id_applied_once",
+        "activation": {
+          "mode": "campaign_configuration_toggle",
+          "default": "inactive_unless_selected_or_explicitly_enabled",
+          "stateField": "worldSystems.diesel_era_industrialization.active"
+        },
+        "transitions": [
+          {
+            "event": "enable",
+            "from": [
+              false
+            ],
+            "to": true
+          },
+          {
+            "event": "disable",
+            "from": [
+              true
+            ],
+            "to": false
+          }
+        ],
+        "effects": "only declared feature contributions; no implied numeric effects",
+        "conflictPolicy": "merge_non_conflicting; same-key conflict resolved by campaign override > modifier > variant > foundation > global; equal-priority conflict blocks commit and emits diagnostic"
+      },
+      "runtimeContract": "campaign-transition-v1"
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "id": "source_world_modifier_survival_pressure",
+  "kind": "source-record-preservation",
+  "payload": {
+    "id": "survival_pressure",
+    "name": "Constant Survival Pressure",
+    "description": "Environmental, social or resource threats keep survival an ongoing concern.",
+    "category": "conflict",
+    "compatibleWorlds": "*",
+    "addsMechanics": [
+      "survival_needs",
+      "threat_escalation"
+    ],
+    "ruleDirectives": [
+      "Survival pressure emerges from specific needs and threats; safe periods and effective preparation remain possible."
+    ],
+    "tags": [
+      "survival",
+      "pressure"
+    ],
+    "type": "creation_option",
+    "conflictsWith": [],
+    "requires": [],
+    "overrides": [],
+    "creationFields": [],
+    "categoryGroup": "conflict_threats",
+    "compatibilityMode": "warning",
+    "parameters": {
+      "intensity": "moderate",
+      "scope": "global"
+    }
+  },
+  "provenance": {
+    "legacyId": "survival_pressure",
+    "legacyCategory": "world-modifier",
+    "sourceFile": "engine/world-composition.js",
+    "snapshotFile": "modifiers/survival_pressure.json",
+    "sourcePath": "",
+    "sourceHash": "181ff5f9e36045234f3bd70c0c655dcf16a43e214595b388a3a127ff5189ac3c"
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "id": "content.narrative-conventions.whaling_voyage_tone",
+  "type": "narrative-convention",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Leviathan hunting, long voyages, Ahabian obsession.",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "narrative-conventions"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/narrative-conventions/whaling_voyage_tone.json",
+    "legacyIds": [
+      "narrative-conventions:whaling_voyage_tone"
+    ],
+    "legacyCategory": "narrative-conventions",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Narrative convention is narration-only; no simulation or character mechanics are inferred.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "convention": {
+      "kind": "tone",
+      "value": "Leviathan hunting, long voyages, Ahabian obsession.",
+      "text": "Leviathan hunting, long voyages, Ahabian obsession.",
+      "application": "narrative-only",
+      "customFields": {
+        "type": "tone",
+        "text": "Leviathan hunting, long voyages, Ahabian obsession."
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "whaling_voyage_tone",
+      "kind": "definition",
+      "payload": {
+        "type": "tone",
+        "text": "Leviathan hunting, long voyages, Ahabian obsession."
+      },
+      "provenance": {
+        "legacyId": "whaling_voyage",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/whaling_voyage.json",
+        "sourcePath": "lore.tone",
+        "sourceHash": "339c1b0b5bc12e134ff1a46a61deba9151ee78444f64392b6a1c1dfef6608563"
+      }
+    },
+    "sourceHash": "0eae2303cfd0744389271d4975b5f7f0e2a5ba0bd93cc5c6c1e1534cefceed44",
+    "sourcePayloadHash": "a563a2a7f99a8cc37e1b323784b6b27ab60faee61c91b00d46d78b6c0e0f80ef",
+    "legacyAliases": [
+      "whaling_voyage"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "narrative-conventions",
+      "sourceFile": "whaling_voyage_tone.json",
+      "sourceFields": [
+        "text",
+        "type"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "62cdf212c0a101488a43f89e5df1a0b24892286eae8004ff607c8cc1b74a605c"
+  }
+}

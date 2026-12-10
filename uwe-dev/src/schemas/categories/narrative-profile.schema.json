@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "uwe://schemas/categories/narrative-profile.schema.json",
+  "title": "UWE Narrative Profile Package",
+  "description": "Narrative style configuration, not world or gameplay rules.",
+  "allOf": [
+    {
+      "$ref": "uwe://schemas/content-package.schema.json"
+    }
+  ],
+  "properties": {
+    "type": {
+      "const": "narrative-profile"
+    },
+    "contributions": {
+      "type": "object",
+      "required": [
+        "profile"
+      ],
+      "properties": {
+        "profile": {
+          "type": "object",
+          "required": [
+            "name",
+            "voice"
+          ],
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "voice": {
+              "type": "string"
+            },
+            "tone": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "pacing": {
+              "type": "object"
+            },
+            "verbosity": {
+              "type": "object"
+            },
+            "formatting": {
+              "type": "object"
+            },
+            "constraints": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "styleRefs": {
+              "$ref": "uwe://schemas/common-definitions.schema.json#/$defs/referenceList"
+            }
+          },
+          "additionalProperties": true
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "required": [
+    "type",
+    "contributions"
+  ],
+  "unevaluatedProperties": false
+}

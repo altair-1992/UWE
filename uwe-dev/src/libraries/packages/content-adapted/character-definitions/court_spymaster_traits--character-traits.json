@@ -1,0 +1,197 @@
+{
+  "id": "content.character-traits.court_spymaster_traits",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "court_spymaster_traits",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "character-traits"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/character-traits/court_spymaster_traits.json",
+    "legacyIds": [
+      "character-traits:court_spymaster_traits"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "trait",
+      "name": "court_spymaster_traits",
+      "customFields": {
+        "legacyPayload": {
+          "labelA": "Spycraft Method",
+          "labelB": "Information Source",
+          "optionsA": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "cipher_key",
+                "name": "Cipher & Code Master",
+                "mult": 1.25,
+                "weight": 6
+              },
+              {
+                "id": "dead_drop",
+                "name": "Dead Drop Courier",
+                "mult": 1.15,
+                "weight": 8
+              }
+            ]
+          },
+          "optionsB": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "pillow_talk",
+                "name": "Pillow Talk Informant",
+                "mult": 1.2,
+                "weight": 7
+              },
+              {
+                "id": "master_of_whispers",
+                "name": "Master of Whispers",
+                "mult": 1.15,
+                "weight": 9
+              }
+            ]
+          }
+        },
+        "sourceCollection": "character-traits"
+      },
+      "mechanicalProfile": {
+        "domain": "trait",
+        "operationalLifecycle": [
+          "validate-content-contract",
+          "resolve-context",
+          "expose-content-to-caller",
+          "record-use"
+        ],
+        "candidateEffectFamilies": [],
+        "completionStatus": "definition_ready_handler_required",
+        "assumptionsRequireReview": true
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "court_spymaster_traits",
+      "kind": "definition",
+      "payload": {
+        "labelA": "Spycraft Method",
+        "labelB": "Information Source",
+        "optionsA": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "cipher_key",
+              "name": "Cipher & Code Master",
+              "mult": 1.25,
+              "weight": 6
+            },
+            {
+              "id": "dead_drop",
+              "name": "Dead Drop Courier",
+              "mult": 1.15,
+              "weight": 8
+            }
+          ]
+        },
+        "optionsB": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "pillow_talk",
+              "name": "Pillow Talk Informant",
+              "mult": 1.2,
+              "weight": 7
+            },
+            {
+              "id": "master_of_whispers",
+              "name": "Master of Whispers",
+              "mult": 1.15,
+              "weight": 9
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "legacyId": "court_spymaster",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/court_spymaster.json",
+        "sourcePath": "traits",
+        "sourceHash": "505a17f2d75918c911b513f478d4c2f328dc5865a0a2b2f91e474e0b465d6d5e"
+      }
+    },
+    "sourceHash": "fb60bde1f232314a23b7d85e4ca86c3d4433c1c48a52028a98927273a2c69ad5",
+    "sourcePayloadHash": "bad95a23c1f83c094fc78a793f154b42a85de7229c1e18e3bf60a7901c6b14e8",
+    "legacyAliases": [
+      "court_spymaster_traits"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "character-traits",
+      "sourceFile": "court_spymaster_traits.json",
+      "sourceFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ],
+      "unmappedPayloadFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ]
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "trait",
+      "subtype": "trait",
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-content-contract",
+        "resolve-context",
+        "expose-content-to-caller",
+        "record-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "cf33e552ada640749ede50b9322935c5235682ee803dca05950a1960ca5bbc13"
+  }
+}

@@ -1,0 +1,251 @@
+{
+  "id": "content.character-traits.time_timelines_traits",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "time_timelines_traits",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "character-traits"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/character-traits/time_timelines_traits.json",
+    "legacyIds": [
+      "character-traits:time_timelines_traits"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "trait",
+      "name": "time_timelines_traits",
+      "customFields": {
+        "legacyPayload": {
+          "labelA": "Return Gift",
+          "labelB": "Anchor Focus",
+          "optionsA": [
+            {
+              "id": "foresight",
+              "name": "Battle Foreknowledge",
+              "mult": 1.3,
+              "weight": 12
+            },
+            {
+              "id": "resource_mem",
+              "name": "Hidden Resource Memory",
+              "mult": 1.2,
+              "weight": 10
+            },
+            {
+              "id": "political_hindsight",
+              "name": "Political Hindsight",
+              "mult": 1.2,
+              "weight": 10
+            },
+            {
+              "id": "tech_recall",
+              "name": "Technique Recall",
+              "mult": 1.15,
+              "weight": 12
+            },
+            {
+              "id": "anchor_sense",
+              "name": "Timeline Anchor Sense",
+              "mult": 1.25,
+              "weight": 8
+            }
+          ],
+          "optionsB": [
+            {
+              "id": "life",
+              "name": "Save a Specific Life",
+              "mult": 1,
+              "weight": 30
+            },
+            {
+              "id": "prevent",
+              "name": "Prevent a Catastrophe",
+              "mult": 1.1,
+              "weight": 25
+            },
+            {
+              "id": "build",
+              "name": "Build a Better Future",
+              "mult": 1.15,
+              "weight": 20
+            },
+            {
+              "id": "truth",
+              "name": "Uncover the True Cause",
+              "mult": 1.2,
+              "weight": 15
+            }
+          ]
+        },
+        "sourceCollection": "character-traits"
+      },
+      "mechanicalProfile": {
+        "domain": "trait",
+        "operationalLifecycle": [
+          "validate-content-contract",
+          "resolve-context",
+          "expose-content-to-caller",
+          "record-use"
+        ],
+        "candidateEffectFamilies": [
+          "temporal"
+        ],
+        "completionStatus": "definition_ready_handler_required",
+        "assumptionsRequireReview": false
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "time_timelines_traits",
+      "kind": "definition",
+      "payload": {
+        "labelA": "Return Gift",
+        "labelB": "Anchor Focus",
+        "optionsA": [
+          {
+            "id": "foresight",
+            "name": "Battle Foreknowledge",
+            "mult": 1.3,
+            "weight": 12
+          },
+          {
+            "id": "resource_mem",
+            "name": "Hidden Resource Memory",
+            "mult": 1.2,
+            "weight": 10
+          },
+          {
+            "id": "political_hindsight",
+            "name": "Political Hindsight",
+            "mult": 1.2,
+            "weight": 10
+          },
+          {
+            "id": "tech_recall",
+            "name": "Technique Recall",
+            "mult": 1.15,
+            "weight": 12
+          },
+          {
+            "id": "anchor_sense",
+            "name": "Timeline Anchor Sense",
+            "mult": 1.25,
+            "weight": 8
+          }
+        ],
+        "optionsB": [
+          {
+            "id": "life",
+            "name": "Save a Specific Life",
+            "mult": 1,
+            "weight": 30
+          },
+          {
+            "id": "prevent",
+            "name": "Prevent a Catastrophe",
+            "mult": 1.1,
+            "weight": 25
+          },
+          {
+            "id": "build",
+            "name": "Build a Better Future",
+            "mult": 1.15,
+            "weight": 20
+          },
+          {
+            "id": "truth",
+            "name": "Uncover the True Cause",
+            "mult": 1.2,
+            "weight": 15
+          }
+        ]
+      },
+      "provenance": {
+        "legacyId": "time_timelines",
+        "legacyCategory": "legacy-preset",
+        "sourceFile": "data/presets.js",
+        "snapshotFile": "legacy-presets/time_timelines.json",
+        "sourcePath": "traits",
+        "sourceHash": "fe33b819bbf1cd87c9a80581502abbae45edc22ec84518839db41f78c7187c82"
+      }
+    },
+    "sourceHash": "1a9b6a73d3dc2fe83ecd4a36a21a59943f7301b7af69db783cfe4ccbe40b6845",
+    "sourcePayloadHash": "edefcee14f0dc31b555097e8b799509d22859a618b80d137c07ea55c76e80215",
+    "legacyAliases": [
+      "time_timelines_traits"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "character-traits",
+      "sourceFile": "time_timelines_traits.json",
+      "sourceFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ],
+      "unmappedPayloadFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ]
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "trait",
+      "subtype": "trait",
+      "method": "context_inferred",
+      "confidence": "medium",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [
+            "temporal"
+          ],
+          "candidateEffectFamilies": [
+            "temporal"
+          ],
+          "evidence": "name-description-and-preserved-payload-keyword-match"
+        }
+      },
+      "executionLifecycle": [
+        "validate-content-contract",
+        "resolve-context",
+        "expose-content-to-caller",
+        "record-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "e0bbcf8e6e1aeb50147bc9355938efecdafe85a6bab04659a7dccbf8d967b579"
+  }
+}

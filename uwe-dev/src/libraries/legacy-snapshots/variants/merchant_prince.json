@@ -1,0 +1,132 @@
+{
+  "legacyId": "merchant_prince",
+  "category": "legacy-variant",
+  "sourceFile": "data/preset-variants.js",
+  "owners": [
+    "medieval"
+  ],
+  "payload": {
+    "id": "merchant_prince",
+    "name": "Merchant Prince",
+    "tagline": "A full purse opens every gate; an empty one stays outside.",
+    "worldName": "Thornmarch Kingdoms — Merchant Prince",
+    "lore": {
+      "premise": "You ride the trade roads between charter towns with wagons of wool, wine, and spice. Reputation and a full purse decide whether the guilds welcome or ruin you.",
+      "canon": {
+        "mode": "append",
+        "items": [
+          "Merchant guilds set prices, weights, and who may trade in a chartered town.",
+          "A merchant's convoy is wealth, risk, and armed guards all at once.",
+          "Credit letters and trade fairs move more gold than any royal treasury."
+        ]
+      },
+      "rules": {
+        "mode": "append",
+        "items": [
+          "Breaking a guild charter brings trade bans and seized wagons.",
+          "Road tolls and bandit losses can bankrupt a convoy in a single season."
+        ]
+      },
+      "tone": "Trade-road commerce, guild charters, ledger and purse.",
+      "tropes": {
+        "mode": "append",
+        "items": [
+          "Merchant guild convoy",
+          "Trade fair ledger",
+          "Road toll and bandit risk"
+        ]
+      }
+    },
+    "traits": {
+      "labelA": "Trade Good",
+      "labelB": "Road Role",
+      "optionsA": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "spice_trader",
+            "name": "Spice & Silk Trader",
+            "mult": 1.3,
+            "weight": 5
+          },
+          {
+            "id": "wool_factor",
+            "name": "Wool & Cloth Factor",
+            "mult": 1.2,
+            "weight": 7
+          }
+        ]
+      },
+      "optionsB": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "caravan_master",
+            "name": "Caravan Master",
+            "mult": 1.15,
+            "weight": 9
+          },
+          {
+            "id": "guild_freeman",
+            "name": "Chartered Guild Freeman",
+            "mult": 1.1,
+            "weight": 12
+          }
+        ]
+      }
+    },
+    "origins": {
+      "mode": "append",
+      "items": [
+        {
+          "name": "Wagon Apprentice",
+          "stage": 0,
+          "resources": {
+            "silver": 50
+          }
+        },
+        {
+          "name": "Charted Guild Factor",
+          "stage": 1,
+          "resources": {
+            "silver": 500,
+            "gold_florins": 10
+          }
+        }
+      ]
+    },
+    "pool": {
+      "bodies": [
+        "Road-Sore Merchant Frame",
+        "Ledger-Keeper Build"
+      ],
+      "aptitudes": [
+        "Ledger & Credit Letter",
+        "Caravan Guard Coordination"
+      ],
+      "techniques": [
+        "Bulk Bargain Haggle",
+        "Convoy Pace & Toll Route"
+      ],
+      "professions": [
+        "Merchant Prince",
+        "Caravan Master"
+      ],
+      "regions": [
+        "Chartered Market Town",
+        "River Port Shire"
+      ],
+      "places": [
+        "Merchant Guild Hall",
+        "Trade Fair Grounds"
+      ]
+    },
+    "skin": {
+      "badge": "💰",
+      "titles": {
+        "start": "Merchant Prince"
+      }
+    },
+    "mainId": "medieval"
+  }
+}

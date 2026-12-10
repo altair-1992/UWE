@@ -1,0 +1,132 @@
+{
+  "id": "floor_guardian",
+  "kind": "variant-package-contribution",
+  "payload": {
+    "id": "floor_guardian",
+    "name": "Floor Guardian",
+    "tagline": "You defend a floor — climbers are the intruders.",
+    "worldName": "The Infinite Tower — Floor Guardian",
+    "lore": {
+      "premise": "You are a Floor Guardian bound to protect a specific Tower level. Climbers ascend to challenge you, and your duty is to stop them — or die trying.",
+      "canon": {
+        "mode": "append",
+        "items": [
+          "Floor Guardians are bound to their floor and cannot leave it.",
+          "Each floor has its own rules, terrain, and Guardian.",
+          "Defeating a Guardian grants the climber floor-clear rewards."
+        ]
+      },
+      "rules": {
+        "mode": "append",
+        "items": [
+          "Guardians cannot descend below their assigned floor.",
+          "Floor resets when all climbers on it are defeated or leave."
+        ]
+      },
+      "tone": "Floor defense, Guardian duty, climber opposition.",
+      "tropes": {
+        "mode": "replace",
+        "items": [
+          "Floor Guardian",
+          "Floor trial",
+          "Guardian barrier",
+          "Climber challenger"
+        ]
+      }
+    },
+    "traits": {
+      "labelA": "Floor Type",
+      "labelB": "Guardian Duty",
+      "optionsA": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "combat_floor",
+            "name": "Combat Floor",
+            "mult": 1.25,
+            "weight": 7
+          },
+          {
+            "id": "puzzle_floor",
+            "name": "Puzzle Floor",
+            "mult": 1.15,
+            "weight": 9
+          }
+        ]
+      },
+      "optionsB": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "barrier_master",
+            "name": "Barrier Master",
+            "mult": 1.2,
+            "weight": 8
+          },
+          {
+            "id": "floor_judge",
+            "name": "Floor Judge",
+            "mult": 1.1,
+            "weight": 10
+          }
+        ]
+      }
+    },
+    "origins": {
+      "mode": "append",
+      "items": [
+        {
+          "name": "Bound Guardian",
+          "stage": 0,
+          "resources": {}
+        },
+        {
+          "name": "Former Climber Turned Guardian",
+          "stage": 1,
+          "resources": {}
+        }
+      ]
+    },
+    "pool": {
+      "bodies": [
+        "Guardian-Bound Frame",
+        "Floor-Warden Build"
+      ],
+      "aptitudes": [
+        "Floor Rule Mastery",
+        "Barrier Casting"
+      ],
+      "techniques": [
+        "Floor Slam",
+        "Guardian Ward"
+      ],
+      "professions": [
+        "Floor Guardian",
+        "Trial Warden"
+      ],
+      "regions": [
+        "Guardian Trial Floor",
+        "Aether River Tier"
+      ],
+      "places": [
+        "Trial Arena",
+        "Floor Core"
+      ]
+    },
+    "skin": {
+      "badge": "🛡️",
+      "titles": {
+        "start": "Floor Guardian"
+      }
+    },
+    "mainId": "tower_trials"
+  },
+  "provenance": {
+    "legacyId": "floor_guardian",
+    "legacyCategory": "legacy-variant",
+    "sourceFile": "data/preset-variants.js",
+    "snapshotFile": "variants/floor_guardian.json",
+    "sourcePath": "",
+    "sourceHash": "213a0803349e1794491b7f8e0e4cf87b87ffffc993efd1206e2b2dfdb8245a05"
+  }
+}

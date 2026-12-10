@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "uwe://schemas/categories/calendar-model.schema.json",
+  "title": "UWE Calendar Model Package",
+  "description": "Calendar parameters preserved from legacy preset bundles; no timekeeping behavior is inferred beyond explicit source values.",
+  "allOf": [
+    {
+      "$ref": "uwe://schemas/content-package.schema.json"
+    }
+  ],
+  "properties": {
+    "type": {
+      "const": "calendar-model"
+    },
+    "contributions": {
+      "type": "object",
+      "required": [
+        "calendar"
+      ],
+      "properties": {
+        "calendar": {
+          "type": "object",
+          "required": [
+            "minutesPerDay",
+            "daysPerYear",
+            "startYear"
+          ],
+          "properties": {
+            "presetId": {
+              "type": "string"
+            },
+            "minutesPerDay": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "daysPerYear": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "startYear": {
+              "type": "integer"
+            },
+            "sourceSemanticNote": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "type",
+    "contributions"
+  ],
+  "unevaluatedProperties": false
+}

@@ -1,0 +1,205 @@
+{
+  "id": "content.advantages.legacy_cheat_cl14",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Devour / Absorb",
+  "description": "The protagonist can absorb energy, matter, traits or abilities from external sources.",
+  "tags": [
+    "legacy-migrated",
+    "advantages"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/advantages/legacy_cheat_cl14.json",
+    "legacyIds": [
+      "advantages:legacy_cheat_cl14"
+    ],
+    "legacyCategory": "special-advantage",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "advantage",
+      "name": "Devour / Absorb",
+      "description": "The protagonist can absorb energy, matter, traits or abilities from external sources.",
+      "customFields": {
+        "legacyPayload": {
+          "id": "legacy_cheat_cl14",
+          "name": "Devour / Absorb",
+          "category": "physiology",
+          "description": "The protagonist can absorb energy, matter, traits or abilities from external sources.",
+          "details": {
+            "overview": "The protagonist can absorb energy, matter, traits or abilities from external sources.",
+            "capabilities": "Consume, store, digest, purify, convert or selectively integrate eligible substances or traits.",
+            "activation": "Define valid targets, contact requirements, consent, preparation and digestion time.",
+            "progression": "Increase capacity, purity, selectivity, compatibility or the range of absorbable sources.",
+            "resources": "Requires suitable matter or energy; storage and digestion may have finite limits.",
+            "risks": "Toxicity, foreign instincts, corruption, incompatible traits, hunger or permanent changes.",
+            "hooks": "Specify what cannot be absorbed and whether absorbed minds or identities remain."
+          },
+          "suggestedLimits": "Absorbed traits can taint you; hunger grows with power",
+          "growthStages": [
+            "Taste",
+            "Feed",
+            "Digest",
+            "Hunger",
+            "Devourer"
+          ],
+          "compatibleWorlds": "*",
+          "conflictsWith": [],
+          "requires": [],
+          "effects": [],
+          "source": {
+            "type": "legacy_cheat_library",
+            "id": "cl14",
+            "index": 14
+          },
+          "custom": false
+        },
+        "sourceCollection": "advantages"
+      },
+      "mechanicalProfile": {
+        "domain": "advantage",
+        "operationalLifecycle": [
+          "validate-content-contract",
+          "resolve-context",
+          "expose-content-to-caller",
+          "record-use"
+        ],
+        "candidateEffectFamilies": [],
+        "completionStatus": "definition_ready_handler_required",
+        "assumptionsRequireReview": false
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "legacy_cheat_cl14",
+      "kind": "special-advantage",
+      "payload": {
+        "id": "legacy_cheat_cl14",
+        "name": "Devour / Absorb",
+        "category": "physiology",
+        "description": "The protagonist can absorb energy, matter, traits or abilities from external sources.",
+        "details": {
+          "overview": "The protagonist can absorb energy, matter, traits or abilities from external sources.",
+          "capabilities": "Consume, store, digest, purify, convert or selectively integrate eligible substances or traits.",
+          "activation": "Define valid targets, contact requirements, consent, preparation and digestion time.",
+          "progression": "Increase capacity, purity, selectivity, compatibility or the range of absorbable sources.",
+          "resources": "Requires suitable matter or energy; storage and digestion may have finite limits.",
+          "risks": "Toxicity, foreign instincts, corruption, incompatible traits, hunger or permanent changes.",
+          "hooks": "Specify what cannot be absorbed and whether absorbed minds or identities remain."
+        },
+        "suggestedLimits": "Absorbed traits can taint you; hunger grows with power",
+        "growthStages": [
+          "Taste",
+          "Feed",
+          "Digest",
+          "Hunger",
+          "Devourer"
+        ],
+        "compatibleWorlds": "*",
+        "conflictsWith": [],
+        "requires": [],
+        "effects": [],
+        "source": {
+          "type": "legacy_cheat_library",
+          "id": "cl14",
+          "index": 14
+        },
+        "custom": false
+      },
+      "provenance": {
+        "legacyId": "legacy_cheat_cl14",
+        "legacyCategory": "special-advantage",
+        "sourceFile": "engine/creation-extension-system.js",
+        "snapshotFile": "advantages/legacy_cheat_cl14.json",
+        "sourcePath": "",
+        "sourceHash": "b7480304089d0d6e610784156b1c3a949b24c5edb976c183aaa253b9e21a0ca6"
+      }
+    },
+    "sourceHash": "d41147d035f349ea29d2c3d422494ae7daa49f04e314988e068e79603dfcd102",
+    "sourcePayloadHash": "b7480304089d0d6e610784156b1c3a949b24c5edb976c183aaa253b9e21a0ca6",
+    "legacyAliases": [
+      "legacy_cheat_cl14"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "advantages",
+      "sourceFile": "legacy_cheat_cl14.json",
+      "sourceFields": [
+        "category",
+        "compatibleWorlds",
+        "conflictsWith",
+        "custom",
+        "description",
+        "details",
+        "effects",
+        "growthStages",
+        "id",
+        "name",
+        "requires",
+        "source",
+        "suggestedLimits"
+      ],
+      "unmappedPayloadFields": [
+        "category",
+        "compatibleWorlds",
+        "conflictsWith",
+        "custom",
+        "details",
+        "effects",
+        "growthStages",
+        "requires",
+        "source",
+        "suggestedLimits"
+      ]
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "advantage",
+      "subtype": "advantage",
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "effects"
+        ],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-content-contract",
+        "resolve-context",
+        "expose-content-to-caller",
+        "record-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "8e8d3d354de6c0c9ce45b1d94b137073b406cf0db5b162d474fc08e260bcf2a4"
+  }
+}

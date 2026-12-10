@@ -1,0 +1,183 @@
+{
+  "id": "content.story-premises.survival",
+  "type": "story-premise",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Survival",
+  "description": "Scarcity, danger and difficult trade-offs drive immediate decisions.",
+  "tags": [
+    "survival",
+    "legacy-migrated",
+    "story-premises"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/story-premises/survival.json",
+    "legacyIds": [
+      "story-premises:survival"
+    ],
+    "legacyCategory": "story-premises",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Story premise remains distinct from a starting scenario; source composition directives are preserved.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "premise": {
+      "name": "Survival",
+      "description": "Scarcity, danger and difficult trade-offs drive immediate decisions.",
+      "category": "survival",
+      "categoryGroup": "special_conditions",
+      "compatibleWorlds": "*",
+      "requires": [],
+      "addsMechanics": [
+        "survival_pressure"
+      ],
+      "conflictsWith": [],
+      "overrides": [],
+      "ruleDirectives": [],
+      "creationFields": [],
+      "compatibilityMode": "warning",
+      "parameters": {
+        "intensity": "moderate",
+        "scope": "global"
+      },
+      "legacyPayload": {
+        "id": "survival",
+        "name": "Survival",
+        "description": "Scarcity, danger and difficult trade-offs drive immediate decisions.",
+        "type": "story_premise",
+        "compatibleWorlds": "*",
+        "addsMechanics": [
+          "survival_pressure"
+        ],
+        "tags": [
+          "survival"
+        ],
+        "category": "survival",
+        "conflictsWith": [],
+        "requires": [],
+        "overrides": [],
+        "ruleDirectives": [],
+        "creationFields": [],
+        "categoryGroup": "special_conditions",
+        "compatibilityMode": "warning",
+        "parameters": {
+          "intensity": "moderate",
+          "scope": "global"
+        }
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "survival",
+      "kind": "story-premise",
+      "payload": {
+        "id": "survival",
+        "name": "Survival",
+        "description": "Scarcity, danger and difficult trade-offs drive immediate decisions.",
+        "type": "story_premise",
+        "compatibleWorlds": "*",
+        "addsMechanics": [
+          "survival_pressure"
+        ],
+        "tags": [
+          "survival"
+        ],
+        "category": "survival",
+        "conflictsWith": [],
+        "requires": [],
+        "overrides": [],
+        "ruleDirectives": [],
+        "creationFields": [],
+        "categoryGroup": "special_conditions",
+        "compatibilityMode": "warning",
+        "parameters": {
+          "intensity": "moderate",
+          "scope": "global"
+        }
+      },
+      "provenance": {
+        "legacyId": "survival",
+        "legacyCategory": "story-premise",
+        "sourceFile": "engine/world-composition.js",
+        "snapshotFile": "story-premises/survival.json",
+        "sourcePath": "",
+        "sourceHash": "9aa89963953ea9b5f6806e0f78d611b01329af17dacc4f88d734850002bf6973"
+      }
+    },
+    "sourceHash": "9012e61d28665579c031eca3c254d3cde904258723b3fde9af5162b2e43983ee",
+    "sourcePayloadHash": "9aa89963953ea9b5f6806e0f78d611b01329af17dacc4f88d734850002bf6973",
+    "legacyAliases": [
+      "survival"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "story-premises",
+      "sourceFile": "survival.json",
+      "sourceFields": [
+        "addsMechanics",
+        "category",
+        "categoryGroup",
+        "compatibilityMode",
+        "compatibleWorlds",
+        "conflictsWith",
+        "creationFields",
+        "description",
+        "id",
+        "name",
+        "overrides",
+        "parameters",
+        "requires",
+        "ruleDirectives",
+        "tags",
+        "type"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "context_inferred",
+      "confidence": "medium",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [
+            "commerce"
+          ],
+          "candidateEffectFamilies": [
+            "commerce"
+          ],
+          "evidence": "name-description-and-preserved-payload-keyword-match"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "143cc37fc7cff31d6b62e44ba6b9106f577f6fb661bb0480650011abaa76c79e"
+  }
+}

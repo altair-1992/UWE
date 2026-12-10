@@ -1,0 +1,103 @@
+{
+  "id": "content.canon.templar_knight_canon_1",
+  "type": "canon-entry",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "templar_knight_canon_1",
+  "description": "",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/canon/templar_knight_canon_1.json",
+    "legacyIds": [
+      "canon:templar_knight_canon_1"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5a-direct-text-semantic-adapter-v1",
+    "notes": [
+      "Original source record retained without field loss in extensions.migrationRecord.",
+      "Authority/domain/category defaults are explicitly marked as migration classifications, not asserted source facts."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Legacy compatibility was not inferred where no explicit structured references existed."
+    ]
+  },
+  "contributions": {
+    "entry": {
+      "key": "templar_knight_canon_1",
+      "statement": "Templar orders answer to their grand master and the Church, not local lords.",
+      "authority": "provisional",
+      "scope": "variant",
+      "source": {
+        "type": "legacy-migration",
+        "id": "templar_knight"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "templar_knight_canon_1",
+      "kind": "definition",
+      "payload": {
+        "text": "Templar orders answer to their grand master and the Church, not local lords.",
+        "scope": "variant"
+      },
+      "provenance": {
+        "legacyId": "templar_knight",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/templar_knight.json",
+        "sourcePath": "lore.canon.items[0]",
+        "sourceHash": "cf7ab829a04a37b703e27675ce63f6a59d705b026c24368769b9a8a563a5fab2"
+      }
+    },
+    "sourceHash": "e6c474bf21597fe40137ce788482c2468b26221b764dd7265d95c126bb2578b5",
+    "sourcePayloadHash": "7daa20cb333e6bb0c54390def820438a110ebcd17cff944579c73e77ee5bed07",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "canon",
+      "contributionKey": "entry",
+      "classification": "direct-text-field"
+    },
+    "rawLegacyAliases": [
+      "templar_knight_canon_1"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "knowledge",
+      "subtype": null,
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "scope"
+        ],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-authority-and-scope",
+        "retrieve-context",
+        "apply-canon-or-lore-constraint",
+        "record-knowledge-reference"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "b7a1a8864e01427a6ff96f8ec0264e5a5b3d8d08ff33d713ddd3ff4e161f3dd0"
+  }
+}

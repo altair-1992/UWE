@@ -1,0 +1,179 @@
+{
+  "id": "content.story-premises.treasure_hunting",
+  "type": "story-premise",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Treasure Hunting",
+  "description": "The protagonist pursues valuable, rare or historically significant discoveries.",
+  "tags": [
+    "exploration",
+    "legacy-migrated",
+    "story-premises"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/story-premises/treasure_hunting.json",
+    "legacyIds": [
+      "story-premises:treasure_hunting"
+    ],
+    "legacyCategory": "story-premises",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Story premise remains distinct from a starting scenario; source composition directives are preserved.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "premise": {
+      "name": "Treasure Hunting",
+      "description": "The protagonist pursues valuable, rare or historically significant discoveries.",
+      "category": "exploration",
+      "categoryGroup": "special_conditions",
+      "compatibleWorlds": "*",
+      "requires": [],
+      "addsMechanics": [
+        "premise_treasure_hunting"
+      ],
+      "conflictsWith": [],
+      "overrides": [],
+      "ruleDirectives": [],
+      "creationFields": [],
+      "compatibilityMode": "warning",
+      "parameters": {
+        "intensity": "moderate",
+        "scope": "global"
+      },
+      "legacyPayload": {
+        "id": "treasure_hunting",
+        "name": "Treasure Hunting",
+        "description": "The protagonist pursues valuable, rare or historically significant discoveries.",
+        "type": "story_premise",
+        "category": "exploration",
+        "compatibleWorlds": "*",
+        "addsMechanics": [
+          "premise_treasure_hunting"
+        ],
+        "tags": [
+          "exploration"
+        ],
+        "conflictsWith": [],
+        "requires": [],
+        "overrides": [],
+        "ruleDirectives": [],
+        "creationFields": [],
+        "categoryGroup": "special_conditions",
+        "compatibilityMode": "warning",
+        "parameters": {
+          "intensity": "moderate",
+          "scope": "global"
+        }
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "treasure_hunting",
+      "kind": "story-premise",
+      "payload": {
+        "id": "treasure_hunting",
+        "name": "Treasure Hunting",
+        "description": "The protagonist pursues valuable, rare or historically significant discoveries.",
+        "type": "story_premise",
+        "category": "exploration",
+        "compatibleWorlds": "*",
+        "addsMechanics": [
+          "premise_treasure_hunting"
+        ],
+        "tags": [
+          "exploration"
+        ],
+        "conflictsWith": [],
+        "requires": [],
+        "overrides": [],
+        "ruleDirectives": [],
+        "creationFields": [],
+        "categoryGroup": "special_conditions",
+        "compatibilityMode": "warning",
+        "parameters": {
+          "intensity": "moderate",
+          "scope": "global"
+        }
+      },
+      "provenance": {
+        "legacyId": "treasure_hunting",
+        "legacyCategory": "story-premise",
+        "sourceFile": "engine/world-composition.js",
+        "snapshotFile": "story-premises/treasure_hunting.json",
+        "sourcePath": "",
+        "sourceHash": "0f3412ab2670a9b8186203aaccb5bba59dbfb13e4518bd9053217e59e29ccb78"
+      }
+    },
+    "sourceHash": "ecc1314a74559e88122e23d3153f51d4b5bc38dfac2ef5c1f1f46b51e0f910c4",
+    "sourcePayloadHash": "0f3412ab2670a9b8186203aaccb5bba59dbfb13e4518bd9053217e59e29ccb78",
+    "legacyAliases": [
+      "treasure_hunting"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "story-premises",
+      "sourceFile": "treasure_hunting.json",
+      "sourceFields": [
+        "addsMechanics",
+        "category",
+        "categoryGroup",
+        "compatibilityMode",
+        "compatibleWorlds",
+        "conflictsWith",
+        "creationFields",
+        "description",
+        "id",
+        "name",
+        "overrides",
+        "parameters",
+        "requires",
+        "ruleDirectives",
+        "tags",
+        "type"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "aff60be4b97e6113f3cfb1aeb52a1d38618c5565fff6bc847854e72841802da6"
+  }
+}

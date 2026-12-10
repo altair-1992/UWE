@@ -1,0 +1,139 @@
+{
+  "id": "content.narrative-profiles.character_driven",
+  "type": "narrative-profile",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Character-Driven",
+  "description": "Prioritizes motivations, relationships, personal change and consequential choices.",
+  "tags": [
+    "character",
+    "relationships"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/narrative-profiles/character_driven.json",
+    "legacyIds": [
+      "narrative-profile:character_driven"
+    ],
+    "legacyCategory": "narrative-profile",
+    "transformation": "h5.5d-narrative-profile-adapter-v1",
+    "notes": [
+      "Narrative profile is presentation-only; it does not modify world mechanics or simulation outcomes.",
+      "Required voice value \"unspecified\" is an adapter placeholder because no legacy voice field exists.",
+      "Legacy controls are preserved without reinterpreting their scale or semantics beyond their original keys."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation compatibility restriction is inferred from this source."
+    ]
+  },
+  "contributions": {
+    "profile": {
+      "name": "Character-Driven",
+      "voice": "unspecified",
+      "tone": [],
+      "constraints": [],
+      "styleRefs": [],
+      "controls": {
+        "characterFocus": 90,
+        "relationshipFocus": 80,
+        "worldDetail": 55,
+        "pacing": 50
+      },
+      "legacyMetadata": {},
+      "adapterMetadata": {
+        "voiceStatus": "not-specified-in-legacy",
+        "voiceValueIsPlaceholder": true,
+        "toneStatus": "not-inferred-from-tags",
+        "controlsStatus": "preserved-exactly",
+        "presentationOnly": true
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "character_driven",
+      "kind": "narrative-profile",
+      "payload": {
+        "id": "character_driven",
+        "name": "Character-Driven",
+        "description": "Prioritizes motivations, relationships, personal change and consequential choices.",
+        "tags": [
+          "character",
+          "relationships"
+        ],
+        "controls": {
+          "characterFocus": 90,
+          "relationshipFocus": 80,
+          "worldDetail": 55,
+          "pacing": 50
+        }
+      },
+      "provenance": {
+        "legacyId": "character_driven",
+        "legacyCategory": "narrative-profile",
+        "sourceFile": "engine/creation-extension-system.js",
+        "snapshotFile": "narrative/character_driven.json",
+        "sourcePath": "",
+        "sourceHash": "63064c69b84c454618c22ad67b0bffeda3e10a3a075ca2bbb9c7277a4713820a"
+      }
+    },
+    "sourceHash": "7eb15414607c4f6c2dc35c3b045c45410e917a116ee1f4e8a7066b8c38dd64b7",
+    "sourcePayloadHash": "63064c69b84c454618c22ad67b0bffeda3e10a3a075ca2bbb9c7277a4713820a",
+    "legacyAliases": [
+      "character_driven"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "narrative-profiles",
+      "snapshotFile": "libraries/legacy-snapshots/narrative/character_driven.json",
+      "snapshotPayloadHash": "63064c69b84c454618c22ad67b0bffeda3e10a3a075ca2bbb9c7277a4713820a",
+      "controlKeys": [
+        "characterFocus",
+        "pacing",
+        "relationshipFocus",
+        "worldDetail"
+      ],
+      "controlMetricCount": 4,
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "context_inferred",
+      "confidence": "medium",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [
+            "elemental-ice"
+          ],
+          "candidateEffectFamilies": [
+            "elemental-ice"
+          ],
+          "evidence": "name-description-and-preserved-payload-keyword-match"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "c2a9bab285ef80403e221b838bfa009661dd62a4e875b5563804a186db0ab175"
+  }
+}

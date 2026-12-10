@@ -1,0 +1,211 @@
+{
+  "id": "content.advantages.legacy_cheat_cl2",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Gacha / Summon Shop",
+  "description": "A summon or gacha interface that exchanges a defined currency or offering for random or selected outcomes.",
+  "tags": [
+    "legacy-migrated",
+    "advantages"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/advantages/legacy_cheat_cl2.json",
+    "legacyIds": [
+      "advantages:legacy_cheat_cl2"
+    ],
+    "legacyCategory": "special-advantage",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "advantage",
+      "name": "Gacha / Summon Shop",
+      "description": "A summon or gacha interface that exchanges a defined currency or offering for random or selected outcomes.",
+      "customFields": {
+        "legacyPayload": {
+          "id": "legacy_cheat_cl2",
+          "name": "Gacha / Summon Shop",
+          "category": "system",
+          "description": "A summon or gacha interface that exchanges a defined currency or offering for random or selected outcomes.",
+          "details": {
+            "overview": "A summon or gacha interface that exchanges a defined currency or offering for random or selected outcomes.",
+            "capabilities": "Summon beings, items, skills, blueprints or temporary support; rarity tiers and pity mechanics can be configured.",
+            "activation": "Requires a valid banner, pool, offering and summoning condition. Define whether summons are immediate, delayed or require a location.",
+            "progression": "Unlock banners, higher rarity pools, targeted selection, fusion or guaranteed outcomes through milestones.",
+            "resources": "Specify currency sources, costs, pity counters, duplicate conversion and whether resources can be earned outside the system.",
+            "risks": "Randomness, unwanted summons, contractual obligations, duplicate outcomes, summoning signatures or entities resisting control.",
+            "hooks": "Are summoned beings autonomous people, constructs, echoes or objects? What rights and agency do they retain?"
+          },
+          "suggestedLimits": "Currency is rare; results are random; bad pulls cost dearly",
+          "growthStages": [
+            "Common Pulls",
+            "Rare Pulls",
+            "Epic Pulls",
+            "Legendary Pulls",
+            "Pity Mastery"
+          ],
+          "compatibleWorlds": "*",
+          "conflictsWith": [],
+          "requires": [],
+          "effects": [],
+          "source": {
+            "type": "legacy_cheat_library",
+            "id": "cl2",
+            "index": 2
+          },
+          "custom": false
+        },
+        "sourceCollection": "advantages"
+      },
+      "mechanicalProfile": {
+        "domain": "advantage",
+        "operationalLifecycle": [
+          "validate-content-contract",
+          "resolve-context",
+          "expose-content-to-caller",
+          "record-use"
+        ],
+        "candidateEffectFamilies": [
+          "summoning"
+        ],
+        "completionStatus": "definition_ready_handler_required",
+        "assumptionsRequireReview": false
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "legacy_cheat_cl2",
+      "kind": "special-advantage",
+      "payload": {
+        "id": "legacy_cheat_cl2",
+        "name": "Gacha / Summon Shop",
+        "category": "system",
+        "description": "A summon or gacha interface that exchanges a defined currency or offering for random or selected outcomes.",
+        "details": {
+          "overview": "A summon or gacha interface that exchanges a defined currency or offering for random or selected outcomes.",
+          "capabilities": "Summon beings, items, skills, blueprints or temporary support; rarity tiers and pity mechanics can be configured.",
+          "activation": "Requires a valid banner, pool, offering and summoning condition. Define whether summons are immediate, delayed or require a location.",
+          "progression": "Unlock banners, higher rarity pools, targeted selection, fusion or guaranteed outcomes through milestones.",
+          "resources": "Specify currency sources, costs, pity counters, duplicate conversion and whether resources can be earned outside the system.",
+          "risks": "Randomness, unwanted summons, contractual obligations, duplicate outcomes, summoning signatures or entities resisting control.",
+          "hooks": "Are summoned beings autonomous people, constructs, echoes or objects? What rights and agency do they retain?"
+        },
+        "suggestedLimits": "Currency is rare; results are random; bad pulls cost dearly",
+        "growthStages": [
+          "Common Pulls",
+          "Rare Pulls",
+          "Epic Pulls",
+          "Legendary Pulls",
+          "Pity Mastery"
+        ],
+        "compatibleWorlds": "*",
+        "conflictsWith": [],
+        "requires": [],
+        "effects": [],
+        "source": {
+          "type": "legacy_cheat_library",
+          "id": "cl2",
+          "index": 2
+        },
+        "custom": false
+      },
+      "provenance": {
+        "legacyId": "legacy_cheat_cl2",
+        "legacyCategory": "special-advantage",
+        "sourceFile": "engine/creation-extension-system.js",
+        "snapshotFile": "advantages/legacy_cheat_cl2.json",
+        "sourcePath": "",
+        "sourceHash": "7be8cbe6d49543e6c1c063e9eed1eb99c96948e7d273fc2a89eb194d354f54f8"
+      }
+    },
+    "sourceHash": "d8ee91d6e184a18b5b6c81516b68728963ee3aeb3997bac7fe390673a5ddd5a3",
+    "sourcePayloadHash": "7be8cbe6d49543e6c1c063e9eed1eb99c96948e7d273fc2a89eb194d354f54f8",
+    "legacyAliases": [
+      "legacy_cheat_cl2"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "advantages",
+      "sourceFile": "legacy_cheat_cl2.json",
+      "sourceFields": [
+        "category",
+        "compatibleWorlds",
+        "conflictsWith",
+        "custom",
+        "description",
+        "details",
+        "effects",
+        "growthStages",
+        "id",
+        "name",
+        "requires",
+        "source",
+        "suggestedLimits"
+      ],
+      "unmappedPayloadFields": [
+        "category",
+        "compatibleWorlds",
+        "conflictsWith",
+        "custom",
+        "details",
+        "effects",
+        "growthStages",
+        "requires",
+        "source",
+        "suggestedLimits"
+      ]
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "advantage",
+      "subtype": "advantage",
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "effects"
+        ],
+        "keywordCandidates": {
+          "tags": [
+            "summoning"
+          ],
+          "candidateEffectFamilies": [
+            "summoning"
+          ],
+          "evidence": "name-description-and-preserved-payload-keyword-match"
+        }
+      },
+      "executionLifecycle": [
+        "validate-content-contract",
+        "resolve-context",
+        "expose-content-to-caller",
+        "record-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "9ceb863d04409fbc4bb8af32bc64444223be9be62939f0d12deb8a87433dc2a9"
+  }
+}

@@ -1,0 +1,236 @@
+{
+  "id": "content.modifiers.ancient_races",
+  "type": "world-modifier",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Ancient Races",
+  "description": "Adds non-human lineages with distinct ancestral cultures.",
+  "tags": [
+    "lineage",
+    "fantasy"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/modifiers/ancient_races.json",
+    "legacyIds": [
+      "modifiers:ancient_races"
+    ],
+    "legacyCategory": "world-modifier",
+    "transformation": "h5.4a-safe-modifier-envelope-v1",
+    "notes": [
+      "Original record is preserved byte-semantically in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "foundations": [
+      "high_fantasy",
+      "cultivation",
+      "custom"
+    ],
+    "notes": [
+      "Compatibility values retained as source values; identifier resolution is deferred to H5.4b."
+    ]
+  },
+  "contributions": {
+    "modifier": {
+      "scope": "mixed",
+      "contributions": {
+        "legacyPayload": {
+          "id": "ancient_races",
+          "name": "Ancient Races",
+          "description": "Adds non-human lineages with distinct ancestral cultures.",
+          "type": "world_modifier",
+          "compatibleWorlds": [
+            "high_fantasy",
+            "cultivation",
+            "custom"
+          ],
+          "addsMechanics": [
+            "nonhuman_lineages",
+            "ancestral_cultures"
+          ],
+          "ruleDirectives": [
+            "Non-human lineages have distinct histories and cultures; do not treat them as a single uniform faction."
+          ],
+          "tags": [
+            "lineage",
+            "fantasy"
+          ],
+          "conflictsWith": [],
+          "requires": [],
+          "overrides": [],
+          "creationFields": [],
+          "category": "lineage",
+          "categoryGroup": "supernatural_species",
+          "compatibilityMode": "warning",
+          "parameters": {
+            "intensity": "moderate",
+            "scope": "global"
+          }
+        }
+      },
+      "compatibility": {
+        "mode": "warning",
+        "foundations": [
+          "high_fantasy",
+          "cultivation",
+          "custom"
+        ]
+      },
+      "conflicts": [],
+      "requirements": [],
+      "mergePolicy": {
+        "legacy": "add"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "ancient_races",
+      "kind": "world-modifier",
+      "payload": {
+        "id": "ancient_races",
+        "name": "Ancient Races",
+        "description": "Adds non-human lineages with distinct ancestral cultures.",
+        "type": "world_modifier",
+        "compatibleWorlds": [
+          "high_fantasy",
+          "cultivation",
+          "custom"
+        ],
+        "addsMechanics": [
+          "nonhuman_lineages",
+          "ancestral_cultures"
+        ],
+        "ruleDirectives": [
+          "Non-human lineages have distinct histories and cultures; do not treat them as a single uniform faction."
+        ],
+        "tags": [
+          "lineage",
+          "fantasy"
+        ],
+        "conflictsWith": [],
+        "requires": [],
+        "overrides": [],
+        "creationFields": [],
+        "category": "lineage",
+        "categoryGroup": "supernatural_species",
+        "compatibilityMode": "warning",
+        "parameters": {
+          "intensity": "moderate",
+          "scope": "global"
+        }
+      },
+      "provenance": {
+        "legacyId": "ancient_races",
+        "legacyCategory": "world-modifier",
+        "sourceFile": "engine/world-composition.js",
+        "snapshotFile": "modifiers/ancient_races.json",
+        "sourcePath": "",
+        "sourceHash": "432b1d7185a5b1c28b249cd6ee47cf7ae2593e9aff12065a487d342ccd82a4cd"
+      }
+    },
+    "sourceHash": "7e68a59e883f41e2c493eda95b698242daa39212dffea16c8223d048e93397ff",
+    "sourcePayloadHash": "432b1d7185a5b1c28b249cd6ee47cf7ae2593e9aff12065a487d342ccd82a4cd",
+    "rawLegacyAliases": [
+      "ancient_races"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "world-system",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-compatibility",
+        "apply-modifier-policy",
+        "recompute-derived-world-capabilities",
+        "record-world-system-change"
+      ],
+      "executionReadiness": "mechanically_complete_assumption_bounded",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true,
+      "resolvedDesignDecisions": [
+        "runtime-transition-values",
+        "priority-or-conflict-policy"
+      ]
+    },
+    "mechanizationSourceHash": "23f53c20cdaac16ddde75f973d89590818c5fe44f1d157c290b00a1e75d1134a",
+    "mechanicalCompletion": {
+      "completionVersion": "1.0.0",
+      "completionPhase": "H5.6k.1",
+      "completionMethod": "bounded_designed_completion",
+      "sourceFactsChanged": false,
+      "originalPayloadRetained": true,
+      "resolvedDecisions": [
+        {
+          "decision": "runtime-transition-values",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        },
+        {
+          "decision": "priority-or-conflict-policy",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        }
+      ],
+      "assumptions": [
+        "Generated behavior is a proposed standardized baseline, not recovered authorial intent.",
+        "No absent source fact, numerical resource pool, prerequisite, location coordinate, population or ownership is represented as source-defined.",
+        "Campaign-specific overrides may specialize this definition without changing the preserved legacy payload."
+      ],
+      "reviewStatus": "mechanically_complete_balance_or_context_review_required",
+      "requiresReview": true,
+      "transitionDefinition": {
+        "id": "content.modifiers.ancient_races",
+        "domain": "world-system",
+        "stateModel": "campaign-scoped-authoritative-state",
+        "transactional": true,
+        "aiPolicy": "may_propose_and_narrate_but_engine_validates_and_commits",
+        "idempotency": "same_event_id_applied_once",
+        "activation": {
+          "mode": "campaign_configuration_toggle",
+          "default": "inactive_unless_selected_or_explicitly_enabled",
+          "stateField": "worldSystems.ancient_races.active"
+        },
+        "transitions": [
+          {
+            "event": "enable",
+            "from": [
+              false
+            ],
+            "to": true
+          },
+          {
+            "event": "disable",
+            "from": [
+              true
+            ],
+            "to": false
+          }
+        ],
+        "effects": "only declared feature contributions; no implied numeric effects",
+        "conflictPolicy": "merge_non_conflicting; same-key conflict resolved by campaign override > modifier > variant > foundation > global; equal-priority conflict blocks commit and emits diagnostic"
+      },
+      "runtimeContract": "campaign-transition-v1"
+    }
+  }
+}

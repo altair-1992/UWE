@@ -1,0 +1,30 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+const inventory=JSON.parse(fs.readFileSync('libraries/migration/h5.6h/LEGACY-CONTENT-INVENTORY.json','utf8'));
+const generated=JSON.parse(fs.readFileSync('libraries/migration/h5.6i/MECHANIZATION-GENERATION-INDEX.json','utf8'));
+assert.equal(inventory.counts.adaptedPackages,2981);
+assert.equal(inventory.adaptedPackages.length,2981);
+assert.equal(inventory.sourceRecords.length,3833);
+assert.equal(generated.generatedPackageCount,2981);
+const methods=new Set(['source_defined_or_structured','context_inferred','designed_completion']);
+const domains=new Set(['character','knowledge','rules','narrative','geography','world-system','organization','progression','resources','timekeeping','player-modifier','world-foundation','world-variant','composition','content','ability','skill','profession','origin','species','lineage','aptitude','attribute','trait','body-template','advantage']);
+let count=0, missing=0, legacy=0;
+for(const row of inventory.adaptedPackages){
+ const p=JSON.parse(fs.readFileSync(row.path,'utf8'));
+ assert.equal(p.id,row.id,`stable id ${row.path}`);
+ if(p.status==='legacy-preserved')legacy++;
+ const m=p.extensions?.mechanization;
+ assert.ok(m,`mechanization ${p.id}`);
+ assert.equal(m.contractVersion,'1.0.0');
+ assert.ok(methods.has(m.method),`method ${p.id}`);
+ assert.ok(domains.has(m.domain),`domain ${p.id}: ${m.domain}`);
+ assert.ok(Array.isArray(m.executionLifecycle)&&m.executionLifecycle.length>=3,`lifecycle ${p.id}`);
+ assert.equal(m.originalPayloadRetained,true);
+ assert.equal(m.statePolicy.aiMayNarrateButCannotCommit,true);
+ if(m.unresolvedDesignDecisions.length)missing++;
+ count++;
+}
+assert.equal(count,2981);
+assert.equal(legacy,2981);
+console.log(`H5.6h/i PASS — ${count} adapted legacy packages inventoried and mechanized; ${missing} retain explicit unresolved design decisions; ${inventory.sourceRecords.length} original content/snapshot source records indexed.`);

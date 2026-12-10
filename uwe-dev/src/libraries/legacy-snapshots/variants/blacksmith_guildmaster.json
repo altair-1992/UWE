@@ -1,0 +1,132 @@
+{
+  "legacyId": "blacksmith_guildmaster",
+  "category": "legacy-variant",
+  "sourceFile": "data/preset-variants.js",
+  "owners": [
+    "medieval"
+  ],
+  "payload": {
+    "id": "blacksmith_guildmaster",
+    "name": "Blacksmith Guildmaster",
+    "tagline": "The forge decides whose steel holds — and whose breaks.",
+    "worldName": "Thornmarch Kingdoms — Blacksmith Guildmaster",
+    "lore": {
+      "premise": "You run a chartered forge in a guild town, shoeing horses, shaping blades, and answering to the guild masters. Good steel feeds a family; great steel names an age.",
+      "canon": {
+        "mode": "append",
+        "items": [
+          "Guilds control who may forge, sell, and apprentice in a chartered city.",
+          "A master smith's mark on a blade commands a premium — and suspicion.",
+          "Forge fires, scale, and bellows are the rhythm of guild life."
+        ]
+      },
+      "rules": {
+        "mode": "append",
+        "items": [
+          "Selling unguilded wares brings fines, seized stock, and the pillory.",
+          "Commissioned armaments for a house require guild warrant and royal assay."
+        ]
+      },
+      "tone": "Forge heat and hammer rhythm, guild charters, steel trade.",
+      "tropes": {
+        "mode": "append",
+        "items": [
+          "Master smith mark",
+          "Guild warrant",
+          "Bellows and anvil rhythm"
+        ]
+      }
+    },
+    "traits": {
+      "labelA": "Forge Specialty",
+      "labelB": "Guild Standing",
+      "optionsA": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "armorer",
+            "name": "Plate & Mail Armorer",
+            "mult": 1.25,
+            "weight": 6
+          },
+          {
+            "id": "bladesmith",
+            "name": "Edge & Hilt Bladesmith",
+            "mult": 1.25,
+            "weight": 6
+          }
+        ]
+      },
+      "optionsB": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "guild_warden",
+            "name": "Guild Warden",
+            "mult": 1.15,
+            "weight": 9
+          },
+          {
+            "id": "journeyman_smith",
+            "name": "Journeyman Smith",
+            "mult": 1.05,
+            "weight": 14
+          }
+        ]
+      }
+    },
+    "origins": {
+      "mode": "append",
+      "items": [
+        {
+          "name": "Smithy Apprentice",
+          "stage": 0,
+          "resources": {
+            "silver": 40
+          }
+        },
+        {
+          "name": "Guild-Bound Master Smith",
+          "stage": 1,
+          "resources": {
+            "silver": 300,
+            "gold_florins": 6
+          }
+        }
+      ]
+    },
+    "pool": {
+      "bodies": [
+        "Bellows-Broad Build",
+        "Forge-Hardened Frame"
+      ],
+      "aptitudes": [
+        "Smelting & Quench Lore",
+        "Horse Shoeing & Cart Iron"
+      ],
+      "techniques": [
+        "Pattern-Welded Edge",
+        "Hot Rivet & Clench"
+      ],
+      "professions": [
+        "Blacksmith Guildmaster",
+        "Siege Bolt Smith"
+      ],
+      "regions": [
+        "Chartered Forge Town",
+        "Ironwatch Marches"
+      ],
+      "places": [
+        "Guild Forge Floor",
+        "Market Smithy Row"
+      ]
+    },
+    "skin": {
+      "badge": "⚒️",
+      "titles": {
+        "start": "Blacksmith Guildmaster"
+      }
+    },
+    "mainId": "medieval"
+  }
+}

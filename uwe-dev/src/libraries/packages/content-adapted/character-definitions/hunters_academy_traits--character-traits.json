@@ -1,0 +1,197 @@
+{
+  "id": "content.character-traits.hunters_academy_traits",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "hunters_academy_traits",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "character-traits"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/character-traits/hunters_academy_traits.json",
+    "legacyIds": [
+      "character-traits:hunters_academy_traits"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "trait",
+      "name": "hunters_academy_traits",
+      "customFields": {
+        "legacyPayload": {
+          "labelA": "Hunter Class",
+          "labelB": "Academy Role",
+          "optionsA": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "fighter",
+                "name": "Fighter",
+                "mult": 1.15,
+                "weight": 10
+              },
+              {
+                "id": "mage",
+                "name": "Mage",
+                "mult": 1.2,
+                "weight": 8
+              }
+            ]
+          },
+          "optionsB": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "class_rep",
+                "name": "Class Representative",
+                "mult": 1.1,
+                "weight": 12
+              },
+              {
+                "id": "raid_lead",
+                "name": "Raid Team Lead",
+                "mult": 1.25,
+                "weight": 6
+              }
+            ]
+          }
+        },
+        "sourceCollection": "character-traits"
+      },
+      "mechanicalProfile": {
+        "domain": "trait",
+        "operationalLifecycle": [
+          "validate-content-contract",
+          "resolve-context",
+          "expose-content-to-caller",
+          "record-use"
+        ],
+        "candidateEffectFamilies": [],
+        "completionStatus": "definition_ready_handler_required",
+        "assumptionsRequireReview": true
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "hunters_academy_traits",
+      "kind": "definition",
+      "payload": {
+        "labelA": "Hunter Class",
+        "labelB": "Academy Role",
+        "optionsA": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "fighter",
+              "name": "Fighter",
+              "mult": 1.15,
+              "weight": 10
+            },
+            {
+              "id": "mage",
+              "name": "Mage",
+              "mult": 1.2,
+              "weight": 8
+            }
+          ]
+        },
+        "optionsB": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "class_rep",
+              "name": "Class Representative",
+              "mult": 1.1,
+              "weight": 12
+            },
+            {
+              "id": "raid_lead",
+              "name": "Raid Team Lead",
+              "mult": 1.25,
+              "weight": 6
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "legacyId": "hunters_academy",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/hunters_academy.json",
+        "sourcePath": "traits",
+        "sourceHash": "1b2ebc95da0cc6e5f0d3a3d119708c636aab36525fb95d593e5e3ff91ff72305"
+      }
+    },
+    "sourceHash": "bd103a491dfd29dd5ad33f95875395952bfac954259c3fb9c8e1bb2718ec6b8d",
+    "sourcePayloadHash": "49d50ee25988852d5156aa465b73141a9357992b38f8758777f3af91356530ed",
+    "legacyAliases": [
+      "hunters_academy_traits"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "character-traits",
+      "sourceFile": "hunters_academy_traits.json",
+      "sourceFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ],
+      "unmappedPayloadFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ]
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "trait",
+      "subtype": "trait",
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-content-contract",
+        "resolve-context",
+        "expose-content-to-caller",
+        "record-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "58d08da9077c3256cb496b10fdaaf72997fe81ec20543a81836d062758923fe2"
+  }
+}

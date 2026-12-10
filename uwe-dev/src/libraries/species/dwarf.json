@@ -1,0 +1,105 @@
+{
+  "id": "content.species.dwarf",
+  "type": "species",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Dwarf",
+  "description": "A compact, resilient humanoid species adapted to demanding physical environments.",
+  "tags": [
+    "h5.6-authored",
+    "starter-library",
+    "species",
+    "playable-baseline"
+  ],
+  "provenance": {
+    "origin": "uwe-authored-starter-library",
+    "sourceFile": "libraries/species/dwarf.json",
+    "transformation": "h5.6b-c-curated-definition-v1",
+    "notes": [
+      "New authored baseline definition; not inferred from a legacy name-only record.",
+      "Mechanics are system-neutral defaults and may be extended or overridden by campaign content."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Cross-foundation by default unless explicit compatibility constraints are added."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "species",
+      "name": "Dwarf",
+      "description": "A compact, resilient humanoid species adapted to demanding physical environments.",
+      "traits": [
+        {
+          "id": "trait_1",
+          "name": "dense build",
+          "category": "species-trait"
+        },
+        {
+          "id": "trait_2",
+          "name": "high endurance",
+          "category": "species-trait"
+        }
+      ],
+      "attributes": {
+        "lifespanYears": [
+          150,
+          400
+        ],
+        "maturityYears": 30,
+        "sizeClass": "small"
+      },
+      "capabilities": [
+        {
+          "id": "cap_1",
+          "name": "craft aptitude",
+          "scope": "baseline",
+          "rule": "Available subject to campaign rules."
+        },
+        {
+          "id": "cap_2",
+          "name": "underground orientation",
+          "scope": "baseline",
+          "rule": "Available subject to campaign rules."
+        }
+      ],
+      "limitations": [
+        {
+          "id": "limit_1",
+          "name": "reduced average stride",
+          "severity": "contextual"
+        }
+      ],
+      "mechanics": {
+        "bodyPlan": "configurable",
+        "biologicalNeeds": "species-and-campaign-defined",
+        "inheritance": "lineage-system",
+        "transformation": "explicit-event-or-ability"
+      },
+      "references": [],
+      "biology": {
+        "bodyPlan": "configurable",
+        "lifespan": [
+          150,
+          400
+        ],
+        "maturity": 30,
+        "needs": [
+          "food",
+          "water",
+          "rest"
+        ],
+        "reproduction": "campaign-and-species-defined",
+        "transformation": "explicit-event-or-ability"
+      }
+    }
+  },
+  "status": "experimental",
+  "extensions": {
+    "completeness": "gameplay-ready-baseline",
+    "authorship": "curated-uwe-starter-content",
+    "runtimeActivation": "catalogued-experimental-h5.6l"
+  }
+}

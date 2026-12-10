@@ -1,0 +1,48 @@
+{
+  "id": "dungeon_network",
+  "kind": "world-modifier",
+  "payload": {
+    "id": "dungeon_network",
+    "name": "Dungeon Network",
+    "description": "Dungeons form a connected or recurring feature of the world.",
+    "category": "special",
+    "compatibleWorlds": [
+      "system_gates",
+      "tower_trials",
+      "cultivation",
+      "high_fantasy",
+      "scifi",
+      "custom"
+    ],
+    "addsMechanics": [
+      "dungeon_sites",
+      "dungeon_rewards"
+    ],
+    "ruleDirectives": [
+      "Dungeons have origins, internal ecology, access conditions and risk-reward structures; their contents are not arbitrary."
+    ],
+    "tags": [
+      "dungeons",
+      "exploration"
+    ],
+    "type": "creation_option",
+    "conflictsWith": [],
+    "requires": [],
+    "overrides": [],
+    "creationFields": [],
+    "categoryGroup": "special_conditions",
+    "compatibilityMode": "warning",
+    "parameters": {
+      "intensity": "moderate",
+      "scope": "global"
+    }
+  },
+  "provenance": {
+    "legacyId": "dungeon_network",
+    "legacyCategory": "world-modifier",
+    "sourceFile": "engine/world-composition.js",
+    "snapshotFile": "modifiers/dungeon_network.json",
+    "sourcePath": "",
+    "sourceHash": "45afc7269f1d220b4d7cfacf8ff99bc2d2e4fecc6db7717c79c7b656ef980f4b"
+  }
+}

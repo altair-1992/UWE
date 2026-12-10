@@ -1,0 +1,233 @@
+{
+  "id": "content.character-traits.tower_trials_traits",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "tower_trials_traits",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "character-traits"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/character-traits/tower_trials_traits.json",
+    "legacyIds": [
+      "character-traits:tower_trials_traits"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "trait",
+      "name": "tower_trials_traits",
+      "customFields": {
+        "legacyPayload": {
+          "labelA": "Climber Position",
+          "labelB": "Patron / Sigil",
+          "optionsA": [
+            {
+              "id": "Vanguard",
+              "name": "Frontline Vanguard",
+              "mult": 1.1,
+              "weight": 28
+            },
+            {
+              "id": "FlowWeaver",
+              "name": "Current Shaper",
+              "mult": 1.2,
+              "weight": 24
+            },
+            {
+              "id": "LumenWarden",
+              "name": "Tactician / Lumen Warden",
+              "mult": 1.1,
+              "weight": 22
+            },
+            {
+              "id": "PikeAdept",
+              "name": "Long-Range Pike Adept",
+              "mult": 1.15,
+              "weight": 18
+            },
+            {
+              "id": "Uncalled",
+              "name": "Uncalled Anomaly",
+              "mult": 1.6,
+              "weight": 8
+            }
+          ],
+          "optionsB": [
+            {
+              "id": "None",
+              "name": "Unsponsored Climber",
+              "mult": 0.95,
+              "weight": 45
+            },
+            {
+              "id": "SwordSaint",
+              "name": "Sword Saint Sponsor",
+              "mult": 1.35,
+              "weight": 25
+            },
+            {
+              "id": "Trickster",
+              "name": "Chronicle Trickster Sponsor",
+              "mult": 1.4,
+              "weight": 20
+            }
+          ]
+        },
+        "sourceCollection": "character-traits"
+      },
+      "mechanicalProfile": {
+        "domain": "trait",
+        "operationalLifecycle": [
+          "validate-content-contract",
+          "resolve-context",
+          "expose-content-to-caller",
+          "record-use"
+        ],
+        "candidateEffectFamilies": [],
+        "completionStatus": "definition_ready_handler_required",
+        "assumptionsRequireReview": true
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "tower_trials_traits",
+      "kind": "definition",
+      "payload": {
+        "labelA": "Climber Position",
+        "labelB": "Patron / Sigil",
+        "optionsA": [
+          {
+            "id": "Vanguard",
+            "name": "Frontline Vanguard",
+            "mult": 1.1,
+            "weight": 28
+          },
+          {
+            "id": "FlowWeaver",
+            "name": "Current Shaper",
+            "mult": 1.2,
+            "weight": 24
+          },
+          {
+            "id": "LumenWarden",
+            "name": "Tactician / Lumen Warden",
+            "mult": 1.1,
+            "weight": 22
+          },
+          {
+            "id": "PikeAdept",
+            "name": "Long-Range Pike Adept",
+            "mult": 1.15,
+            "weight": 18
+          },
+          {
+            "id": "Uncalled",
+            "name": "Uncalled Anomaly",
+            "mult": 1.6,
+            "weight": 8
+          }
+        ],
+        "optionsB": [
+          {
+            "id": "None",
+            "name": "Unsponsored Climber",
+            "mult": 0.95,
+            "weight": 45
+          },
+          {
+            "id": "SwordSaint",
+            "name": "Sword Saint Sponsor",
+            "mult": 1.35,
+            "weight": 25
+          },
+          {
+            "id": "Trickster",
+            "name": "Chronicle Trickster Sponsor",
+            "mult": 1.4,
+            "weight": 20
+          }
+        ]
+      },
+      "provenance": {
+        "legacyId": "tower_trials",
+        "legacyCategory": "legacy-preset",
+        "sourceFile": "data/presets.js",
+        "snapshotFile": "legacy-presets/tower_trials.json",
+        "sourcePath": "traits",
+        "sourceHash": "ef61bb362c3fa8aac2b1a004febda72435ffb9ecd159edad1d0f62d14cde629e"
+      }
+    },
+    "sourceHash": "5e4b80a0dbb81c3765522435d579291801e43fb2aa85a54759ea4347632c338c",
+    "sourcePayloadHash": "38d13de9e99a0b18a6b186bec78d8f8d291da048a5e86e662f03da3505d1933b",
+    "legacyAliases": [
+      "tower_trials_traits"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "character-traits",
+      "sourceFile": "tower_trials_traits.json",
+      "sourceFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ],
+      "unmappedPayloadFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ]
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "trait",
+      "subtype": "trait",
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-content-contract",
+        "resolve-context",
+        "expose-content-to-caller",
+        "record-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "f77d1c64f9c1f4db818f18f6be6e22c94e32dbd36f7cc65c7cfcb3e18413c1b1"
+  }
+}

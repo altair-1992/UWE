@@ -1,0 +1,47 @@
+{
+  "id": "source_world_modifier_world_quests",
+  "kind": "source-record-preservation",
+  "payload": {
+    "id": "world_quests",
+    "name": "World-Scale Quests",
+    "description": "Large objectives can affect regions, factions or the entire world.",
+    "category": "special",
+    "compatibleWorlds": [
+      "system_gates",
+      "tower_trials",
+      "high_fantasy",
+      "scifi",
+      "custom"
+    ],
+    "addsMechanics": [
+      "world_objectives",
+      "quest_consequences"
+    ],
+    "ruleDirectives": [
+      "World-scale objectives have clear conditions, stakeholders and consequences; completion is not guaranteed."
+    ],
+    "tags": [
+      "quests",
+      "system"
+    ],
+    "type": "creation_option",
+    "conflictsWith": [],
+    "requires": [],
+    "overrides": [],
+    "creationFields": [],
+    "categoryGroup": "special_conditions",
+    "compatibilityMode": "warning",
+    "parameters": {
+      "intensity": "moderate",
+      "scope": "global"
+    }
+  },
+  "provenance": {
+    "legacyId": "world_quests",
+    "legacyCategory": "world-modifier",
+    "sourceFile": "engine/world-composition.js",
+    "snapshotFile": "modifiers/world_quests.json",
+    "sourcePath": "",
+    "sourceHash": "e4958cf3f961cbc56c1003c9064e4fb1c967ab7ad547397ca57f90242952d303"
+  }
+}

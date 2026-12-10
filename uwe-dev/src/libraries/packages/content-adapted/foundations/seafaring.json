@@ -1,0 +1,150 @@
+{
+  "id": "content.foundations.seafaring",
+  "type": "foundation",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Seafaring",
+  "description": "Ships, crews, maritime powers, exploration and oceanic danger.",
+  "tags": [
+    "ocean",
+    "ships",
+    "exploration"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/foundations/seafaring.json",
+    "legacyIds": [
+      "foundations:seafaring"
+    ],
+    "legacyCategory": "foundation",
+    "transformation": "h5.5b-foundation-adapter-v1",
+    "notes": [
+      "Legacy source does not define an explicit world-model classification; model=custom is a conservative schema-required migration classification.",
+      "Legacy source does not define a structured capability list; capabilities is intentionally empty rather than inferred.",
+      "Original record is retained in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No compatibility constraints were inferred from descriptive tags."
+    ]
+  },
+  "contributions": {
+    "worldModel": {
+      "model": "custom",
+      "description": "Ships, crews, maritime powers, exploration and oceanic danger.",
+      "assumptions": []
+    },
+    "capabilities": [],
+    "defaultProgression": [
+      {
+        "id": "content.progression-frameworks.seafaring",
+        "role": "foundation-default-framework",
+        "notes": "Legacy reference 'maritime_reputation' retained as an alias; bound to this foundation's extracted framework. This is a framework-level binding, not semantic equivalence of track labels."
+      },
+      {
+        "id": "content.progression-frameworks.seafaring",
+        "role": "foundation-default-framework",
+        "notes": "Legacy reference 'skill_mastery' retained as an alias; bound to this foundation's extracted framework. This is a framework-level binding, not semantic equivalence of track labels."
+      }
+    ]
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "seafaring",
+      "kind": "foundation",
+      "payload": {
+        "id": "seafaring",
+        "name": "Seafaring",
+        "description": "Ships, crews, maritime powers, exploration and oceanic danger.",
+        "legacyPresetId": "seafaring",
+        "tags": [
+          "ocean",
+          "ships",
+          "exploration"
+        ],
+        "progression": [
+          "maritime_reputation",
+          "skill_mastery"
+        ],
+        "status": "active"
+      },
+      "provenance": {
+        "legacyId": "seafaring",
+        "legacyCategory": "active-foundation",
+        "sourceFile": "engine/world-composition.js",
+        "snapshotFile": "foundations/seafaring.json",
+        "sourcePath": "",
+        "sourceHash": "2b7c35420b2bad6b794500fd1dae6593fdacda8f2d1dbd84a546828d73943aee"
+      }
+    },
+    "sourceHash": "3e0a7f882124b61f78f889f57475940e22687780dc4a5aff31c15b767caa8309",
+    "sourcePayloadHash": "2b7c35420b2bad6b794500fd1dae6593fdacda8f2d1dbd84a546828d73943aee",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "foundations",
+      "classification": "conservative-foundation-envelope",
+      "unclassifiedFields": [
+        "worldModel.model",
+        "worldModel.assumptions",
+        "capabilities"
+      ]
+    },
+    "legacyStatus": "active",
+    "rawLegacyAliases": [
+      "seafaring"
+    ],
+    "h5_6a": {
+      "progressionReferenceBindings": [
+        {
+          "legacyReference": "maritime_reputation",
+          "canonicalFramework": "content.progression-frameworks.seafaring",
+          "semanticEquivalence": false
+        },
+        {
+          "legacyReference": "skill_mastery",
+          "canonicalFramework": "content.progression-frameworks.seafaring",
+          "semanticEquivalence": false
+        }
+      ]
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "world-foundation",
+      "subtype": null,
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "progression"
+        ],
+        "keywordCandidates": {
+          "tags": [
+            "temporal"
+          ],
+          "candidateEffectFamilies": [
+            "temporal"
+          ],
+          "evidence": "name-description-and-preserved-payload-keyword-match"
+        }
+      },
+      "executionLifecycle": [
+        "validate-foundation-capabilities",
+        "compose-world-model",
+        "expose-foundation-rules"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "52c9d75f2fd8ec36f9a7e8dfa17590337873b9e385c123b98eb28455f4a64164"
+  }
+}

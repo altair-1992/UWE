@@ -1,0 +1,197 @@
+{
+  "id": "content.character-traits.rising_star_traits",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "rising_star_traits",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "character-traits"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/character-traits/rising_star_traits.json",
+    "legacyIds": [
+      "character-traits:rising_star_traits"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "trait",
+      "name": "rising_star_traits",
+      "customFields": {
+        "legacyPayload": {
+          "labelA": "Talent Type",
+          "labelB": "Rival Role",
+          "optionsA": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "genius",
+                "name": "Natural Genius",
+                "mult": 1.25,
+                "weight": 6
+              },
+              {
+                "id": "hard_worker",
+                "name": "Hard Worker",
+                "mult": 1.15,
+                "weight": 10
+              }
+            ]
+          },
+          "optionsB": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "childhood_rival",
+                "name": "Childhood Rival",
+                "mult": 1.2,
+                "weight": 8
+              },
+              {
+                "id": "senior_rival",
+                "name": "Senior Rival",
+                "mult": 1.25,
+                "weight": 5
+              }
+            ]
+          }
+        },
+        "sourceCollection": "character-traits"
+      },
+      "mechanicalProfile": {
+        "domain": "trait",
+        "operationalLifecycle": [
+          "validate-content-contract",
+          "resolve-context",
+          "expose-content-to-caller",
+          "record-use"
+        ],
+        "candidateEffectFamilies": [],
+        "completionStatus": "definition_ready_handler_required",
+        "assumptionsRequireReview": true
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "rising_star_traits",
+      "kind": "definition",
+      "payload": {
+        "labelA": "Talent Type",
+        "labelB": "Rival Role",
+        "optionsA": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "genius",
+              "name": "Natural Genius",
+              "mult": 1.25,
+              "weight": 6
+            },
+            {
+              "id": "hard_worker",
+              "name": "Hard Worker",
+              "mult": 1.15,
+              "weight": 10
+            }
+          ]
+        },
+        "optionsB": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "childhood_rival",
+              "name": "Childhood Rival",
+              "mult": 1.2,
+              "weight": 8
+            },
+            {
+              "id": "senior_rival",
+              "name": "Senior Rival",
+              "mult": 1.25,
+              "weight": 5
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "legacyId": "rising_star",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/rising_star.json",
+        "sourcePath": "traits",
+        "sourceHash": "4885f71a32ed4f4cb3920414f25d48064d0bdf549f4259e96e39a60f1597846b"
+      }
+    },
+    "sourceHash": "f53a3cc80c9de3394af640b97fd2e805e1020030e14e7e31da2dcb3cb273dabc",
+    "sourcePayloadHash": "b66d1d9b8ac88e1d7a1b56048b259018d3d442d21a2dfb2e3d381a989d931bbb",
+    "legacyAliases": [
+      "rising_star_traits"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "character-traits",
+      "sourceFile": "rising_star_traits.json",
+      "sourceFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ],
+      "unmappedPayloadFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ]
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "trait",
+      "subtype": "trait",
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-content-contract",
+        "resolve-context",
+        "expose-content-to-caller",
+        "record-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "d5cdfcc8a56d0b12581d502249b9f411a58c453b4aee27850799ba773a7c71eb"
+  }
+}

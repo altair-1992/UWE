@@ -1,0 +1,182 @@
+{
+  "id": "content.story-premises.war",
+  "type": "story-premise",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "War",
+  "description": "An active conflict shapes resources, loyalties, logistics and personal stakes.",
+  "tags": [
+    "war",
+    "legacy-migrated",
+    "story-premises"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/story-premises/war.json",
+    "legacyIds": [
+      "story-premises:war"
+    ],
+    "legacyCategory": "story-premises",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Story premise remains distinct from a starting scenario; source composition directives are preserved.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "premise": {
+      "name": "War",
+      "description": "An active conflict shapes resources, loyalties, logistics and personal stakes.",
+      "category": "conflict",
+      "categoryGroup": "conflict_threats",
+      "compatibleWorlds": "*",
+      "requires": [],
+      "addsMechanics": [
+        "war_fronts",
+        "military_logistics"
+      ],
+      "conflictsWith": [],
+      "overrides": [],
+      "ruleDirectives": [],
+      "creationFields": [],
+      "compatibilityMode": "warning",
+      "parameters": {
+        "intensity": "moderate",
+        "scope": "global"
+      },
+      "legacyPayload": {
+        "id": "war",
+        "name": "War",
+        "description": "An active conflict shapes resources, loyalties, logistics and personal stakes.",
+        "type": "story_premise",
+        "compatibleWorlds": "*",
+        "addsMechanics": [
+          "war_fronts",
+          "military_logistics"
+        ],
+        "tags": [
+          "war"
+        ],
+        "category": "conflict",
+        "conflictsWith": [],
+        "requires": [],
+        "overrides": [],
+        "ruleDirectives": [],
+        "creationFields": [],
+        "categoryGroup": "conflict_threats",
+        "compatibilityMode": "warning",
+        "parameters": {
+          "intensity": "moderate",
+          "scope": "global"
+        }
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "war",
+      "kind": "story-premise",
+      "payload": {
+        "id": "war",
+        "name": "War",
+        "description": "An active conflict shapes resources, loyalties, logistics and personal stakes.",
+        "type": "story_premise",
+        "compatibleWorlds": "*",
+        "addsMechanics": [
+          "war_fronts",
+          "military_logistics"
+        ],
+        "tags": [
+          "war"
+        ],
+        "category": "conflict",
+        "conflictsWith": [],
+        "requires": [],
+        "overrides": [],
+        "ruleDirectives": [],
+        "creationFields": [],
+        "categoryGroup": "conflict_threats",
+        "compatibilityMode": "warning",
+        "parameters": {
+          "intensity": "moderate",
+          "scope": "global"
+        }
+      },
+      "provenance": {
+        "legacyId": "war",
+        "legacyCategory": "story-premise",
+        "sourceFile": "engine/world-composition.js",
+        "snapshotFile": "story-premises/war.json",
+        "sourcePath": "",
+        "sourceHash": "6d3ef24fa587b39fc7c1da5b36a5c0cb84039e1bd7e54937afe94044a1624940"
+      }
+    },
+    "sourceHash": "f690b4c04fc420d71990dbfc0ff6f418169231847c06570cc0fda03b95aba580",
+    "sourcePayloadHash": "6d3ef24fa587b39fc7c1da5b36a5c0cb84039e1bd7e54937afe94044a1624940",
+    "legacyAliases": [
+      "war"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "story-premises",
+      "sourceFile": "war.json",
+      "sourceFields": [
+        "addsMechanics",
+        "category",
+        "categoryGroup",
+        "compatibilityMode",
+        "compatibleWorlds",
+        "conflictsWith",
+        "creationFields",
+        "description",
+        "id",
+        "name",
+        "overrides",
+        "parameters",
+        "requires",
+        "ruleDirectives",
+        "tags",
+        "type"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "ece9a66e77197417fef34fb0ab9651d56117e4829a4ec8b71896d55ebd4a89e4"
+  }
+}

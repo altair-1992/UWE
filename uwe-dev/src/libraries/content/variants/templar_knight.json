@@ -1,0 +1,138 @@
+{
+  "id": "templar_knight",
+  "kind": "variant-package-contribution",
+  "payload": {
+    "id": "templar_knight",
+    "name": "Templar Knight",
+    "tagline": "The order gave you a cross and a duty — die for it if you must.",
+    "worldName": "Thornmarch Kingdoms — Templar Knight",
+    "lore": {
+      "premise": "You swore vows to a militant holy order, defending shrines and pilgrims against heathen and heretic alike. The cross on your cloak binds you to death before dishonor.",
+      "canon": {
+        "mode": "append",
+        "items": [
+          "Templar orders answer to their grand master and the Church, not local lords.",
+          "Order strongholds hold relics, arms, and oath-bound knights.",
+          "Breaking a Templar vow means expulsion — or the penance block."
+        ]
+      },
+      "rules": {
+        "mode": "append",
+        "items": [
+          "Templars may claim shelter and aid at any order house or shrine.",
+          "Declaring a crusade on a target requires chapter consent."
+        ]
+      },
+      "tone": "Holy order duty, crusade vows, shrine defense.",
+      "tropes": {
+        "mode": "append",
+        "items": [
+          "Militant order oath",
+          "Relic guard duty",
+          "Templar chapter politics"
+        ]
+      }
+    },
+    "traits": {
+      "labelA": "Order Vow",
+      "labelB": "Battle Station",
+      "optionsA": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "silence_vow",
+            "name": "Vow of Silence & Prayer",
+            "mult": 1.15,
+            "weight": 8
+          },
+          {
+            "id": "crusade_vow",
+            "name": "Vow of the Perpetual Crusade",
+            "mult": 1.25,
+            "weight": 6
+          }
+        ]
+      },
+      "optionsB": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "relic_guard",
+            "name": "Order Relic Guard",
+            "mult": 1.15,
+            "weight": 9
+          },
+          {
+            "id": "pilgrim_shield",
+            "name": "Pilgrim Road Shield",
+            "mult": 1.1,
+            "weight": 11
+          }
+        ]
+      }
+    },
+    "origins": {
+      "mode": "append",
+      "items": [
+        {
+          "name": "Postulant Squire",
+          "stage": 0,
+          "resources": {
+            "silver": 30,
+            "levies": 1
+          }
+        },
+        {
+          "name": "Knight Commander Appointee",
+          "stage": 1,
+          "resources": {
+            "silver": 400,
+            "gold_florins": 8,
+            "levies": 6
+          }
+        }
+      ]
+    },
+    "pool": {
+      "bodies": [
+        "Cross-Bound Knight Frame",
+        "Shield-Wall Templar Build"
+      ],
+      "aptitudes": [
+        "Holy Oath & Canon Law",
+        "Pike & Formation Drill"
+      ],
+      "techniques": [
+        "Crusader Lance Charge",
+        "Order Prayer Ward"
+      ],
+      "professions": [
+        "Templar Knight",
+        "Order Chaplain"
+      ],
+      "regions": [
+        "Border Shrine Stronghold",
+        "Holy Order Commandery"
+      ],
+      "places": [
+        "Chapter House Hall",
+        "Shrine Reliquary"
+      ]
+    },
+    "skin": {
+      "badge": "✝️",
+      "titles": {
+        "start": "Templar Knight"
+      }
+    },
+    "mainId": "medieval"
+  },
+  "provenance": {
+    "legacyId": "templar_knight",
+    "legacyCategory": "legacy-variant",
+    "sourceFile": "data/preset-variants.js",
+    "snapshotFile": "variants/templar_knight.json",
+    "sourcePath": "",
+    "sourceHash": "cf7ab829a04a37b703e27675ce63f6a59d705b026c24368769b9a8a563a5fab2"
+  }
+}

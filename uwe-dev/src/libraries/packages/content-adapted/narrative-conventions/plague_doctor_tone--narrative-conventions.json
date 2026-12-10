@@ -1,0 +1,112 @@
+{
+  "id": "content.narrative-conventions.plague_doctor_tone",
+  "type": "narrative-convention",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Blight medicine, herb poultices, quarantine dread.",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "narrative-conventions"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/narrative-conventions/plague_doctor_tone.json",
+    "legacyIds": [
+      "narrative-conventions:plague_doctor_tone"
+    ],
+    "legacyCategory": "narrative-conventions",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Narrative convention is narration-only; no simulation or character mechanics are inferred.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "convention": {
+      "kind": "tone",
+      "value": "Blight medicine, herb poultices, quarantine dread.",
+      "text": "Blight medicine, herb poultices, quarantine dread.",
+      "application": "narrative-only",
+      "customFields": {
+        "type": "tone",
+        "text": "Blight medicine, herb poultices, quarantine dread."
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "plague_doctor_tone",
+      "kind": "definition",
+      "payload": {
+        "type": "tone",
+        "text": "Blight medicine, herb poultices, quarantine dread."
+      },
+      "provenance": {
+        "legacyId": "plague_doctor",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/plague_doctor.json",
+        "sourcePath": "lore.tone",
+        "sourceHash": "eee76cb99675f1a6a66b837c014e103b8a0b5b27a7fc1c38adbc2b856701ed35"
+      }
+    },
+    "sourceHash": "3efea8d16db265fd92af05e3c34a16f4f83a5018ac17b415083a9daa59284d53",
+    "sourcePayloadHash": "e87ed0671dfdc5a9aeac57a633ca5389b796552f183fb925b622f08ea0130c8f",
+    "legacyAliases": [
+      "plague_doctor"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "narrative-conventions",
+      "sourceFile": "plague_doctor_tone.json",
+      "sourceFields": [
+        "text",
+        "type"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "context_inferred",
+      "confidence": "medium",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [
+            "elemental-ice"
+          ],
+          "candidateEffectFamilies": [
+            "elemental-ice"
+          ],
+          "evidence": "name-description-and-preserved-payload-keyword-match"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "1397e3c7f538046e438e91f70532e1d7a6485084d08ece02895620b228fe9da9"
+  }
+}

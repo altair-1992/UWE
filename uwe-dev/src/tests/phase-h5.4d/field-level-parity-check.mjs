@@ -1,0 +1,20 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import crypto from 'node:crypto';
+const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
+const sha=b=>crypto.createHash('sha256').update(b).digest('hex');
+const report=read('libraries/migration/h5.4d/FIELD-LEVEL-PARITY-REPORT.json');
+const snapshots=read('libraries/legacy-snapshots/H5.1-EXTRACTION-MANIFEST.json');
+const sourceLedger=read('libraries/legacy-snapshots/H5.1-FIELD-LEVEL-LEDGER.json');
+const map=read('libraries/migration/H5.2-FIELD-DESTINATION-MAP.json');
+const presManifest=read('libraries/migration/H5.3-PRESENTATION-PACKAGE-MANIFEST.json');
+const active=read('manifest/package-catalog.json');
+let checks=0;const ok=(v,m)=>{assert.ok(v,m);checks++;};const eq=(a,b,m)=>{assert.equal(a,b,m);checks++;};
+eq(report.phase,'H5.4d','phase marker');eq(report.totals.h51Snapshots,396,'snapshot count');eq(report.totals.h51FieldPaths,21517,'source field count');eq(map.length,21517,'H5.2 mapping count');
+const expected=new Set(sourceLedger.flatMap(r=>r.fields.map(f=>`${r.category}\0${r.id}\0${f.path}`)));
+const mapped=map.map(x=>`${x.legacyCategory}\0${x.legacyId}\0${x.sourcePath}`);
+eq(new Set(mapped).size,mapped.length,'mapping paths must be unique');eq(expected.size,mapped.length,'all source paths mapped');for(const k of mapped)ok(expected.has(k),`unexpected field mapping ${k}`);
+for(const s of snapshots.files){const b=fs.readFileSync(s.path);eq(b.length,s.bytes,`snapshot bytes ${s.path}`);eq(sha(b),s.sha256,`snapshot hash ${s.path}`);}
+eq(report.checks.missingFieldPaths,0,'no missing source fields');eq(report.checks.extraFieldPaths,0,'no extra field mappings');eq(report.checks.duplicateFieldMappings,0,'no duplicate mappings');eq(report.checks.missingH52Destinations,0,'all H5.2 destinations exist');eq(report.checks.missingPresentationDestinations,0,'all H5.3 destinations exist');eq(report.checks.presentationPackageHashFailures,0,'H5.3 package hashes');eq(report.checks.packageDescriptorFailures,0,'H5.4 package descriptors');eq(report.checks.summaryMismatches,0,'inventory summary parity');
+eq(report.checks.unledgeredPresentationPackages,1,'historical H5.4d snapshot recorded one unledgered artifact');eq(report.findings.unledgeredPresentationPackages[0],'libraries/presentation/packages/emblems/legacy-emblems.json','unledgered artifact path');eq(presManifest.manifest.length,225,'H5.3 manifest package count after H5.6a reconciliation');eq(report.totals.h53PresentationFilesOnDisk,225,'presentation package files on disk');eq(active.packages.filter(x=>x.status==='active').length,0,'canonical active catalog must remain empty');eq(active.packages.length,172,'H5.6l experimental catalog registrations');ok(report.activation.activeRuntimeCatalogRemainsEmpty,'activation guard remains in place');
+console.log(`H5.4d field-level parity: ${checks} assertions passed; 21,517/21,517 source field paths mapped; one unledgered artifact explicitly quarantined.`);

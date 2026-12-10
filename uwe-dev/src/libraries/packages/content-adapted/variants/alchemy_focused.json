@@ -1,0 +1,373 @@
+{
+  "id": "content.variants.alchemy_focused",
+  "type": "variant",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Alchemy Adept",
+  "description": "Pills and elixirs are your path — brew, trade, dominate.",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/variants/alchemy_focused.json",
+    "legacyIds": [
+      "variants:alchemy_focused"
+    ],
+    "legacyCategory": "variant-package-contribution",
+    "transformation": "h5.5b-variant-multi-registry-adapter-v1",
+    "notes": [
+      "Legacy mainId was resolved by exact match to one foundation legacyPresetId.",
+      "Legacy append/replace modes were translated to explicit merge policies where present; unspecified merge behavior defaults to conflict.",
+      "Skin data is retained as presentation; original record remains in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [
+    {
+      "id": "content.foundations.cultivation",
+      "optional": false,
+      "reason": "Resolved legacy mainId parent foundation."
+    }
+  ],
+  "compatibility": {
+    "foundations": [
+      "content.foundations.cultivation"
+    ],
+    "notes": [
+      "Resolved from legacy mainId 'cultivation'."
+    ]
+  },
+  "contributions": {
+    "parentFoundations": [
+      "content.foundations.cultivation"
+    ],
+    "mergePolicy": {
+      "content/lore/tropes": "replace",
+      "content/canon": "add",
+      "content/worldRules": "add",
+      "content/traits/optionsA": "add",
+      "content/traits/optionsB": "add",
+      "content/origins": "add",
+      "content/characterPools": "extend"
+    },
+    "content": {
+      "lore": {
+        "premise": "You walk the path of alchemy, refining pills and elixirs that heal, empower, or poison. Alchemists are courted by every sect and hunted by those who want their recipes.",
+        "tone": "Crafting-focused, refinement, alchemical intrigue.",
+        "tropes": {
+          "mode": "replace",
+          "items": [
+            "Alchemy furnace",
+            "Spirit fire",
+            "Pill recipe",
+            "Alchemist guild"
+          ]
+        }
+      },
+      "canon": {
+        "mode": "append",
+        "items": [
+          "Alchemy furnaces require rare spirit fire and precise timing.",
+          "High-tier pills can skip cultivation realms but risk backlash.",
+          "Alchemist guilds control the pill trade and set prices."
+        ]
+      },
+      "worldRules": {
+        "mode": "append",
+        "items": [
+          "Failed concoctions destroy ingredients and damage the furnace.",
+          "Famous alchemists attract both patrons and assassins."
+        ]
+      },
+      "traits": {
+        "labelA": "Pill Type",
+        "labelB": "Furnace Role",
+        "optionsA": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "healing",
+              "name": "Healing Pill",
+              "mult": 1,
+              "weight": 12
+            },
+            {
+              "id": "breakthrough",
+              "name": "Breakthrough Elixir",
+              "mult": 1.3,
+              "weight": 5
+            }
+          ]
+        },
+        "optionsB": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "master_refiner",
+              "name": "Master Refiner",
+              "mult": 1.2,
+              "weight": 8
+            },
+            {
+              "id": "apothecary",
+              "name": "Apothecary",
+              "mult": 1.1,
+              "weight": 10
+            }
+          ]
+        }
+      },
+      "origins": {
+        "mode": "append",
+        "items": [
+          {
+            "name": "Apprentice Alchemist",
+            "stage": 0,
+            "resources": {}
+          },
+          {
+            "name": "Furnace Inheritor",
+            "stage": 1,
+            "resources": {}
+          }
+        ]
+      },
+      "characterPools": {
+        "bodies": [
+          "Alchemist Frame",
+          "Refiner Build"
+        ],
+        "aptitudes": [
+          "Pill Refinement",
+          "Herb Lore"
+        ],
+        "techniques": [
+          "Fire Control",
+          "Elixir Brew"
+        ],
+        "professions": [
+          "Alchemist",
+          "Pill Master"
+        ],
+        "regions": [
+          "Alchemy Pavilion",
+          "Herb Garden"
+        ],
+        "places": [
+          "Furnace Room",
+          "Pill Vault"
+        ]
+      },
+      "scenarioContext": {
+        "tagline": "Pills and elixirs are your path — brew, trade, dominate.",
+        "worldName": "Nine Firmaments Ascent — Alchemy Adept"
+      }
+    }
+  },
+  "presentation": {
+    "skin": {
+      "badge": "🧪",
+      "titles": {
+        "start": "Alchemist"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "alchemy_focused",
+      "kind": "variant-package-contribution",
+      "payload": {
+        "id": "alchemy_focused",
+        "name": "Alchemy Adept",
+        "tagline": "Pills and elixirs are your path — brew, trade, dominate.",
+        "worldName": "Nine Firmaments Ascent — Alchemy Adept",
+        "lore": {
+          "premise": "You walk the path of alchemy, refining pills and elixirs that heal, empower, or poison. Alchemists are courted by every sect and hunted by those who want their recipes.",
+          "canon": {
+            "mode": "append",
+            "items": [
+              "Alchemy furnaces require rare spirit fire and precise timing.",
+              "High-tier pills can skip cultivation realms but risk backlash.",
+              "Alchemist guilds control the pill trade and set prices."
+            ]
+          },
+          "rules": {
+            "mode": "append",
+            "items": [
+              "Failed concoctions destroy ingredients and damage the furnace.",
+              "Famous alchemists attract both patrons and assassins."
+            ]
+          },
+          "tone": "Crafting-focused, refinement, alchemical intrigue.",
+          "tropes": {
+            "mode": "replace",
+            "items": [
+              "Alchemy furnace",
+              "Spirit fire",
+              "Pill recipe",
+              "Alchemist guild"
+            ]
+          }
+        },
+        "traits": {
+          "labelA": "Pill Type",
+          "labelB": "Furnace Role",
+          "optionsA": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "healing",
+                "name": "Healing Pill",
+                "mult": 1,
+                "weight": 12
+              },
+              {
+                "id": "breakthrough",
+                "name": "Breakthrough Elixir",
+                "mult": 1.3,
+                "weight": 5
+              }
+            ]
+          },
+          "optionsB": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "master_refiner",
+                "name": "Master Refiner",
+                "mult": 1.2,
+                "weight": 8
+              },
+              {
+                "id": "apothecary",
+                "name": "Apothecary",
+                "mult": 1.1,
+                "weight": 10
+              }
+            ]
+          }
+        },
+        "origins": {
+          "mode": "append",
+          "items": [
+            {
+              "name": "Apprentice Alchemist",
+              "stage": 0,
+              "resources": {}
+            },
+            {
+              "name": "Furnace Inheritor",
+              "stage": 1,
+              "resources": {}
+            }
+          ]
+        },
+        "pool": {
+          "bodies": [
+            "Alchemist Frame",
+            "Refiner Build"
+          ],
+          "aptitudes": [
+            "Pill Refinement",
+            "Herb Lore"
+          ],
+          "techniques": [
+            "Fire Control",
+            "Elixir Brew"
+          ],
+          "professions": [
+            "Alchemist",
+            "Pill Master"
+          ],
+          "regions": [
+            "Alchemy Pavilion",
+            "Herb Garden"
+          ],
+          "places": [
+            "Furnace Room",
+            "Pill Vault"
+          ]
+        },
+        "skin": {
+          "badge": "🧪",
+          "titles": {
+            "start": "Alchemist"
+          }
+        },
+        "mainId": "cultivation"
+      },
+      "provenance": {
+        "legacyId": "alchemy_focused",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/alchemy_focused.json",
+        "sourcePath": "",
+        "sourceHash": "a5c7043fb24467d488dabb909e228810113c310a0f9c2709b66fd4fd55c6fd56"
+      }
+    },
+    "sourceHash": "80944850b7701b819fc11e95438a3b1b8db38aae987b7382f8ca3a8bc1d503ca",
+    "sourcePayloadHash": "a5c7043fb24467d488dabb909e228810113c310a0f9c2709b66fd4fd55c6fd56",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "variants",
+      "legacyParent": "cultivation",
+      "classification": "multi-registry-contribution",
+      "mappedKeys": [
+        "lore",
+        "canon",
+        "worldRules",
+        "traits",
+        "origins",
+        "characterPools",
+        "scenarioContext"
+      ],
+      "mergePolicyCoverage": [
+        "content/lore/tropes",
+        "content/canon",
+        "content/worldRules",
+        "content/traits/optionsA",
+        "content/traits/optionsB",
+        "content/origins",
+        "content/characterPools"
+      ]
+    },
+    "rawLegacyAliases": [
+      "alchemy_focused"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "world-variant",
+      "subtype": null,
+      "method": "context_inferred",
+      "confidence": "medium",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [
+            "crafting-alchemy",
+            "commerce"
+          ],
+          "candidateEffectFamilies": [
+            "crafting-alchemy",
+            "commerce"
+          ],
+          "evidence": "name-description-and-preserved-payload-keyword-match"
+        }
+      },
+      "executionLifecycle": [
+        "validate-parent-and-compatibility",
+        "compose-variant-contributions",
+        "resolve-merge-policy"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "3301cb57dab1068b8108c9f434918190762ed985b8399b6f7d5df4f782efab70"
+  }
+}

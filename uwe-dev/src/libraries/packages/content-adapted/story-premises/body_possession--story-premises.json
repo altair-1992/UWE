@@ -1,0 +1,179 @@
+{
+  "id": "content.story-premises.body_possession",
+  "type": "story-premise",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Body Possession",
+  "description": "An outside consciousness inhabits an existing person, with identity and consent questions central to the story.",
+  "tags": [
+    "arrival",
+    "legacy-migrated",
+    "story-premises"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/story-premises/body_possession.json",
+    "legacyIds": [
+      "story-premises:body_possession"
+    ],
+    "legacyCategory": "story-premises",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Story premise remains distinct from a starting scenario; source composition directives are preserved.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "premise": {
+      "name": "Body Possession",
+      "description": "An outside consciousness inhabits an existing person, with identity and consent questions central to the story.",
+      "category": "arrival",
+      "categoryGroup": "special_conditions",
+      "compatibleWorlds": "*",
+      "requires": [],
+      "addsMechanics": [
+        "premise_body_possession"
+      ],
+      "conflictsWith": [],
+      "overrides": [],
+      "ruleDirectives": [],
+      "creationFields": [],
+      "compatibilityMode": "warning",
+      "parameters": {
+        "intensity": "moderate",
+        "scope": "global"
+      },
+      "legacyPayload": {
+        "id": "body_possession",
+        "name": "Body Possession",
+        "description": "An outside consciousness inhabits an existing person, with identity and consent questions central to the story.",
+        "type": "story_premise",
+        "category": "arrival",
+        "compatibleWorlds": "*",
+        "addsMechanics": [
+          "premise_body_possession"
+        ],
+        "tags": [
+          "arrival"
+        ],
+        "conflictsWith": [],
+        "requires": [],
+        "overrides": [],
+        "ruleDirectives": [],
+        "creationFields": [],
+        "categoryGroup": "special_conditions",
+        "compatibilityMode": "warning",
+        "parameters": {
+          "intensity": "moderate",
+          "scope": "global"
+        }
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "body_possession",
+      "kind": "story-premise",
+      "payload": {
+        "id": "body_possession",
+        "name": "Body Possession",
+        "description": "An outside consciousness inhabits an existing person, with identity and consent questions central to the story.",
+        "type": "story_premise",
+        "category": "arrival",
+        "compatibleWorlds": "*",
+        "addsMechanics": [
+          "premise_body_possession"
+        ],
+        "tags": [
+          "arrival"
+        ],
+        "conflictsWith": [],
+        "requires": [],
+        "overrides": [],
+        "ruleDirectives": [],
+        "creationFields": [],
+        "categoryGroup": "special_conditions",
+        "compatibilityMode": "warning",
+        "parameters": {
+          "intensity": "moderate",
+          "scope": "global"
+        }
+      },
+      "provenance": {
+        "legacyId": "body_possession",
+        "legacyCategory": "story-premise",
+        "sourceFile": "engine/world-composition.js",
+        "snapshotFile": "story-premises/body_possession.json",
+        "sourcePath": "",
+        "sourceHash": "3c8ff39e50e75548f0b3a5e69029ec30b70b0363dc46313901930e0fbeeb3a71"
+      }
+    },
+    "sourceHash": "b74b69676e8a848638b889ceeefa0786d17a975697b32cdc11f1c72d4b3e057f",
+    "sourcePayloadHash": "3c8ff39e50e75548f0b3a5e69029ec30b70b0363dc46313901930e0fbeeb3a71",
+    "legacyAliases": [
+      "body_possession"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "story-premises",
+      "sourceFile": "body_possession.json",
+      "sourceFields": [
+        "addsMechanics",
+        "category",
+        "categoryGroup",
+        "compatibilityMode",
+        "compatibleWorlds",
+        "conflictsWith",
+        "creationFields",
+        "description",
+        "id",
+        "name",
+        "overrides",
+        "parameters",
+        "requires",
+        "ruleDirectives",
+        "tags",
+        "type"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "3733bb6bd9be2bd8f9c733d724f305998db1505f6bc580323580831be6441d20"
+  }
+}

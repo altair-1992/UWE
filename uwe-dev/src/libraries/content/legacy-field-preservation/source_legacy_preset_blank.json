@@ -1,0 +1,210 @@
+{
+  "id": "source_legacy_preset_blank",
+  "kind": "source-record-preservation",
+  "payload": {
+    "id": "blank",
+    "name": "Custom Genre Forge",
+    "genre": "Custom Narrative & RPG",
+    "description": "Clean, genre-neutral foundation for any setting, power system, or campaign style.",
+    "defaultRules": "Maintain grounded world consequences, consistent character motivations, and clear cause-and-effect.",
+    "narrationDirective": "Narrate with clear cause-and-effect, grounded sensory detail, and distinct character voices tailored to the protagonist's chosen world and persona.",
+    "lore": {
+      "premise": "A blank world waiting for your own rules. Build the setting, power system and tone you want; the narrator follows whatever you establish.",
+      "canon": [
+        "Nothing is fixed yet; whatever the player sets up in World Rules and the Genre Blend becomes canon."
+      ],
+      "rules": [
+        "Maintain grounded world consequences, consistent character motivations, and clear cause-and-effect.",
+        "Whatever power system or genre rules you define must be applied consistently, with costs and limits."
+      ],
+      "tone": "Flexible; follows the player's lead",
+      "tropes": [
+        "A defined power system with clear costs and limits",
+        "Factions and rivals shaped by the player",
+        "Choices that carry lasting world consequences"
+      ]
+    },
+    "calendar": {
+      "minutesPerDay": 1440,
+      "daysPerYear": 365,
+      "startYear": 1000
+    },
+    "progression": {
+      "name": "Tier",
+      "baseNeed": 100,
+      "stages": [
+        {
+          "name": "Initiate"
+        },
+        {
+          "name": "Adept"
+        },
+        {
+          "name": "Veteran"
+        },
+        {
+          "name": "Master"
+        },
+        {
+          "name": "Grandmaster"
+        },
+        {
+          "name": "Sovereign"
+        }
+      ]
+    },
+    "traits": {
+      "labelA": "Innate Aptitude",
+      "labelB": "Edge / Flaw",
+      "optionsA": [
+        {
+          "id": "keen_mind",
+          "name": "Keen Mind",
+          "mult": 1.15,
+          "weight": 10
+        },
+        {
+          "id": "iron_body",
+          "name": "Iron Body",
+          "mult": 1.15,
+          "weight": 10
+        },
+        {
+          "id": "silver_tongue",
+          "name": "Silver Tongue",
+          "mult": 1.1,
+          "weight": 10
+        },
+        {
+          "id": "shadow_foot",
+          "name": "Shadow Foot",
+          "mult": 1.12,
+          "weight": 9
+        },
+        {
+          "id": "relic_sense",
+          "name": "Relic Sense",
+          "mult": 1.15,
+          "weight": 8
+        }
+      ],
+      "optionsB": [
+        {
+          "id": "relentless",
+          "name": "Relentless Drive",
+          "mult": 1.1,
+          "weight": 10
+        },
+        {
+          "id": "cautious",
+          "name": "Cautious Planner",
+          "mult": 1.05,
+          "weight": 10
+        },
+        {
+          "id": "reckless_spark",
+          "name": "Reckless Spark",
+          "mult": 1.08,
+          "weight": 8
+        },
+        {
+          "id": "oathbound",
+          "name": "Oathbound Heart",
+          "mult": 1.1,
+          "weight": 9
+        }
+      ]
+    },
+    "attributes": [
+      {
+        "id": "might",
+        "name": "Might",
+        "base": 10
+      },
+      {
+        "id": "agility",
+        "name": "Agility",
+        "base": 10
+      },
+      {
+        "id": "intellect",
+        "name": "Intellect",
+        "base": 10
+      },
+      {
+        "id": "will",
+        "name": "Will",
+        "base": 10
+      },
+      {
+        "id": "charm",
+        "name": "Charm",
+        "base": 10
+      }
+    ],
+    "resources": [
+      {
+        "id": "wealth",
+        "name": "Wealth",
+        "start": 50
+      },
+      {
+        "id": "energy",
+        "name": "Stamina",
+        "start": 100
+      },
+      {
+        "id": "influence",
+        "name": "Influence",
+        "start": 10
+      }
+    ],
+    "factionRanks": [
+      "Outsider",
+      "Initiate",
+      "Member",
+      "Senior",
+      "Elder",
+      "Leader"
+    ],
+    "origins": [
+      {
+        "name": "Wanderer",
+        "stage": 0,
+        "resources": {
+          "wealth": 60
+        }
+      },
+      {
+        "name": "Scholar",
+        "stage": 0,
+        "resources": {
+          "wealth": 80
+        }
+      },
+      {
+        "name": "Frontier Guard",
+        "stage": 1,
+        "resources": {
+          "wealth": 40
+        }
+      },
+      {
+        "name": "Merchant Courier",
+        "stage": 0,
+        "resources": {
+          "wealth": 110,
+          "influence": 12
+        }
+      }
+    ]
+  },
+  "provenance": {
+    "legacyId": "blank",
+    "legacyCategory": "legacy-preset",
+    "sourceFile": "data/presets.js",
+    "snapshotFile": "legacy-presets/blank.json",
+    "sourcePath": "",
+    "sourceHash": "797f58a03521cca6955d91934a4704da14ceb0b441dde458b948b3511aa6fff8"
+  }
+}

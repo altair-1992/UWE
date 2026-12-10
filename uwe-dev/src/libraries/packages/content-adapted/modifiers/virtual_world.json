@@ -1,0 +1,240 @@
+{
+  "id": "content.modifiers.virtual_world",
+  "type": "world-modifier",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Virtual World",
+  "description": "Identity, avatars and simulation rules shape the setting.",
+  "tags": [
+    "virtual",
+    "system"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/modifiers/virtual_world.json",
+    "legacyIds": [
+      "modifiers:virtual_world"
+    ],
+    "legacyCategory": "world-modifier",
+    "transformation": "h5.4a-safe-modifier-envelope-v1",
+    "notes": [
+      "Original record is preserved byte-semantically in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "foundations": [
+      "scifi",
+      "system_gates",
+      "tower_trials",
+      "custom"
+    ],
+    "notes": [
+      "Compatibility values retained as source values; identifier resolution is deferred to H5.4b."
+    ]
+  },
+  "contributions": {
+    "modifier": {
+      "scope": "mixed",
+      "contributions": {
+        "legacyPayload": {
+          "id": "virtual_world",
+          "name": "Virtual World",
+          "description": "Identity, avatars and simulation rules shape the setting.",
+          "type": "world_modifier",
+          "compatibleWorlds": [
+            "scifi",
+            "system_gates",
+            "tower_trials",
+            "custom"
+          ],
+          "addsMechanics": [
+            "avatar_identity",
+            "simulation_rules"
+          ],
+          "ruleDirectives": [
+            "Avatar identity and simulation rules may differ from physical-world identity and causality; enforce the established boundary rules."
+          ],
+          "tags": [
+            "virtual",
+            "system"
+          ],
+          "conflictsWith": [],
+          "requires": [],
+          "overrides": [],
+          "creationFields": [],
+          "category": "virtual",
+          "categoryGroup": "special_conditions",
+          "compatibilityMode": "warning",
+          "parameters": {
+            "intensity": "moderate",
+            "scope": "global"
+          }
+        }
+      },
+      "compatibility": {
+        "mode": "warning",
+        "foundations": [
+          "scifi",
+          "system_gates",
+          "tower_trials",
+          "custom"
+        ]
+      },
+      "conflicts": [],
+      "requirements": [],
+      "mergePolicy": {
+        "legacy": "add"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "virtual_world",
+      "kind": "world-modifier",
+      "payload": {
+        "id": "virtual_world",
+        "name": "Virtual World",
+        "description": "Identity, avatars and simulation rules shape the setting.",
+        "type": "world_modifier",
+        "compatibleWorlds": [
+          "scifi",
+          "system_gates",
+          "tower_trials",
+          "custom"
+        ],
+        "addsMechanics": [
+          "avatar_identity",
+          "simulation_rules"
+        ],
+        "ruleDirectives": [
+          "Avatar identity and simulation rules may differ from physical-world identity and causality; enforce the established boundary rules."
+        ],
+        "tags": [
+          "virtual",
+          "system"
+        ],
+        "conflictsWith": [],
+        "requires": [],
+        "overrides": [],
+        "creationFields": [],
+        "category": "virtual",
+        "categoryGroup": "special_conditions",
+        "compatibilityMode": "warning",
+        "parameters": {
+          "intensity": "moderate",
+          "scope": "global"
+        }
+      },
+      "provenance": {
+        "legacyId": "virtual_world",
+        "legacyCategory": "world-modifier",
+        "sourceFile": "engine/world-composition.js",
+        "snapshotFile": "modifiers/virtual_world.json",
+        "sourcePath": "",
+        "sourceHash": "55ff08f5e862791f713d31d5d475907228b7ba9271b20f31e3ce76307d38c91b"
+      }
+    },
+    "sourceHash": "85a1a1f0a97e30b46d95ab840d5cd4b2ac0cbf8d977d8321cad94cb4cc0c4a84",
+    "sourcePayloadHash": "55ff08f5e862791f713d31d5d475907228b7ba9271b20f31e3ce76307d38c91b",
+    "rawLegacyAliases": [
+      "virtual_world"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "world-system",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-compatibility",
+        "apply-modifier-policy",
+        "recompute-derived-world-capabilities",
+        "record-world-system-change"
+      ],
+      "executionReadiness": "mechanically_complete_assumption_bounded",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true,
+      "resolvedDesignDecisions": [
+        "runtime-transition-values",
+        "priority-or-conflict-policy"
+      ]
+    },
+    "mechanizationSourceHash": "e8cadd66296d173adaf5858a3989d0e064cb79a8dc033ef73b4c4d9209dbda1f",
+    "mechanicalCompletion": {
+      "completionVersion": "1.0.0",
+      "completionPhase": "H5.6k.1",
+      "completionMethod": "bounded_designed_completion",
+      "sourceFactsChanged": false,
+      "originalPayloadRetained": true,
+      "resolvedDecisions": [
+        {
+          "decision": "runtime-transition-values",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        },
+        {
+          "decision": "priority-or-conflict-policy",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        }
+      ],
+      "assumptions": [
+        "Generated behavior is a proposed standardized baseline, not recovered authorial intent.",
+        "No absent source fact, numerical resource pool, prerequisite, location coordinate, population or ownership is represented as source-defined.",
+        "Campaign-specific overrides may specialize this definition without changing the preserved legacy payload."
+      ],
+      "reviewStatus": "mechanically_complete_balance_or_context_review_required",
+      "requiresReview": true,
+      "transitionDefinition": {
+        "id": "content.modifiers.virtual_world",
+        "domain": "world-system",
+        "stateModel": "campaign-scoped-authoritative-state",
+        "transactional": true,
+        "aiPolicy": "may_propose_and_narrate_but_engine_validates_and_commits",
+        "idempotency": "same_event_id_applied_once",
+        "activation": {
+          "mode": "campaign_configuration_toggle",
+          "default": "inactive_unless_selected_or_explicitly_enabled",
+          "stateField": "worldSystems.virtual_world.active"
+        },
+        "transitions": [
+          {
+            "event": "enable",
+            "from": [
+              false
+            ],
+            "to": true
+          },
+          {
+            "event": "disable",
+            "from": [
+              true
+            ],
+            "to": false
+          }
+        ],
+        "effects": "only declared feature contributions; no implied numeric effects",
+        "conflictPolicy": "merge_non_conflicting; same-key conflict resolved by campaign override > modifier > variant > foundation > global; equal-priority conflict blocks commit and emits diagnostic"
+      },
+      "runtimeContract": "campaign-transition-v1"
+    }
+  }
+}

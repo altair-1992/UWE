@@ -1,0 +1,108 @@
+{
+  "id": "content.narrative-conventions.grave_robber_trope_1",
+  "type": "narrative-convention",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Midnight barrow dig",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "narrative-conventions"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/narrative-conventions/grave_robber_trope_1.json",
+    "legacyIds": [
+      "narrative-conventions:grave_robber_trope_1"
+    ],
+    "legacyCategory": "narrative-conventions",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Narrative convention is narration-only; no simulation or character mechanics are inferred.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "convention": {
+      "kind": "trope",
+      "value": "Midnight barrow dig",
+      "label": "Midnight barrow dig",
+      "application": "narrative-only",
+      "customFields": {
+        "type": "trope",
+        "value": "Midnight barrow dig"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "grave_robber_trope_1",
+      "kind": "definition",
+      "payload": {
+        "type": "trope",
+        "value": "Midnight barrow dig"
+      },
+      "provenance": {
+        "legacyId": "grave_robber",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/grave_robber.json",
+        "sourcePath": "lore.tropes.items[0]",
+        "sourceHash": "d7c941425870b09f0d8ce62a7410c4b64cd9488ec65ae0e937b0225bee5fb0e1"
+      }
+    },
+    "sourceHash": "c4f0a979711bfe64d116965a2c8755c929de4ad921a136b39af1cd08ed17aef8",
+    "sourcePayloadHash": "c7942b5c0cb19caf9d5a52148c7a4aca8cc49479cf3a7acc6d5f2072133e2ae1",
+    "legacyAliases": [
+      "grave_robber"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "narrative-conventions",
+      "sourceFile": "grave_robber_trope_1.json",
+      "sourceFields": [
+        "type",
+        "value"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "c7942b5c0cb19caf9d5a52148c7a4aca8cc49479cf3a7acc6d5f2072133e2ae1"
+  }
+}

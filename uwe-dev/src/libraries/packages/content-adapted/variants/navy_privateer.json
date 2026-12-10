@@ -1,0 +1,367 @@
+{
+  "id": "content.variants.navy_privateer",
+  "type": "variant",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Navy Privateer",
+  "description": "A letter of marque makes your piracy legal — until it doesn't.",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/variants/navy_privateer.json",
+    "legacyIds": [
+      "variants:navy_privateer"
+    ],
+    "legacyCategory": "variant-package-contribution",
+    "transformation": "h5.5b-variant-multi-registry-adapter-v1",
+    "notes": [
+      "Legacy mainId was resolved by exact match to one foundation legacyPresetId.",
+      "Legacy append/replace modes were translated to explicit merge policies where present; unspecified merge behavior defaults to conflict.",
+      "Skin data is retained as presentation; original record remains in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [
+    {
+      "id": "content.foundations.seafaring",
+      "optional": false,
+      "reason": "Resolved legacy mainId parent foundation."
+    }
+  ],
+  "compatibility": {
+    "foundations": [
+      "content.foundations.seafaring"
+    ],
+    "notes": [
+      "Resolved from legacy mainId 'seafaring'."
+    ]
+  },
+  "contributions": {
+    "parentFoundations": [
+      "content.foundations.seafaring"
+    ],
+    "mergePolicy": {
+      "content/lore/tropes": "replace",
+      "content/canon": "add",
+      "content/worldRules": "add",
+      "content/traits/optionsA": "add",
+      "content/traits/optionsB": "add",
+      "content/origins": "add",
+      "content/characterPools": "extend"
+    },
+    "content": {
+      "lore": {
+        "premise": "You sail with a letter of marque, authorized to attack enemy shipping in wartime. You are a privateer when convenient and a pirate when convenient.",
+        "tone": "State-sanctioned piracy, prize courts, shifting loyalties.",
+        "tropes": {
+          "mode": "replace",
+          "items": [
+            "Letter of marque",
+            "Prize court",
+            "Enemy commerce raiding",
+            "Admiralty share"
+          ]
+        }
+      },
+      "canon": {
+        "mode": "append",
+        "items": [
+          "A letter of marque licenses attacks on enemy vessels during declared war.",
+          "Privateers split prizes with the admiralty — usually half.",
+          "Without a current letter, you are just a pirate to the gallows."
+        ]
+      },
+      "worldRules": {
+        "mode": "append",
+        "items": [
+          "Attacking neutral shipping voids the marque and brings execution.",
+          "Prize courts decide what is lawful plunder — slowly and politically."
+        ]
+      },
+      "traits": {
+        "labelA": "Commission Type",
+        "labelB": "Prize Role",
+        "optionsA": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "commerce_raider",
+              "name": "Commerce Raider",
+              "mult": 1.2,
+              "weight": 8
+            },
+            {
+              "id": "convoy_raider",
+              "name": "Convoy Raider",
+              "mult": 1.15,
+              "weight": 9
+            }
+          ]
+        },
+        "optionsB": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "prize_master",
+              "name": "Prize Master",
+              "mult": 1.1,
+              "weight": 11
+            },
+            {
+              "id": "marine_officer",
+              "name": "Naval Marine",
+              "mult": 1.2,
+              "weight": 7
+            }
+          ]
+        }
+      },
+      "origins": {
+        "mode": "append",
+        "items": [
+          {
+            "name": "Midshipman",
+            "stage": 0,
+            "resources": {}
+          },
+          {
+            "name": "Disgraced Officer",
+            "stage": 1,
+            "resources": {}
+          }
+        ]
+      },
+      "characterPools": {
+        "bodies": [
+          "Marine-Hardened Frame",
+          "Deck Officer Build"
+        ],
+        "aptitudes": [
+          "Prize Law",
+          "Broadside Gunnery"
+        ],
+        "techniques": [
+          "Rake Fire",
+          "Boarding Action"
+        ],
+        "professions": [
+          "Privateer",
+          "Prize Master"
+        ],
+        "regions": [
+          "Enemy Waters",
+          "Prize Court Port"
+        ],
+        "places": [
+          "Admiralty Office",
+          "Prize Auction Block"
+        ]
+      },
+      "scenarioContext": {
+        "tagline": "A letter of marque makes your piracy legal — until it doesn't.",
+        "worldName": "Azure Reach — Navy Privateer"
+      }
+    }
+  },
+  "presentation": {
+    "skin": {
+      "badge": "⚓",
+      "titles": {
+        "start": "Privateer"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "navy_privateer",
+      "kind": "variant-package-contribution",
+      "payload": {
+        "id": "navy_privateer",
+        "name": "Navy Privateer",
+        "tagline": "A letter of marque makes your piracy legal — until it doesn't.",
+        "worldName": "Azure Reach — Navy Privateer",
+        "lore": {
+          "premise": "You sail with a letter of marque, authorized to attack enemy shipping in wartime. You are a privateer when convenient and a pirate when convenient.",
+          "canon": {
+            "mode": "append",
+            "items": [
+              "A letter of marque licenses attacks on enemy vessels during declared war.",
+              "Privateers split prizes with the admiralty — usually half.",
+              "Without a current letter, you are just a pirate to the gallows."
+            ]
+          },
+          "rules": {
+            "mode": "append",
+            "items": [
+              "Attacking neutral shipping voids the marque and brings execution.",
+              "Prize courts decide what is lawful plunder — slowly and politically."
+            ]
+          },
+          "tone": "State-sanctioned piracy, prize courts, shifting loyalties.",
+          "tropes": {
+            "mode": "replace",
+            "items": [
+              "Letter of marque",
+              "Prize court",
+              "Enemy commerce raiding",
+              "Admiralty share"
+            ]
+          }
+        },
+        "traits": {
+          "labelA": "Commission Type",
+          "labelB": "Prize Role",
+          "optionsA": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "commerce_raider",
+                "name": "Commerce Raider",
+                "mult": 1.2,
+                "weight": 8
+              },
+              {
+                "id": "convoy_raider",
+                "name": "Convoy Raider",
+                "mult": 1.15,
+                "weight": 9
+              }
+            ]
+          },
+          "optionsB": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "prize_master",
+                "name": "Prize Master",
+                "mult": 1.1,
+                "weight": 11
+              },
+              {
+                "id": "marine_officer",
+                "name": "Naval Marine",
+                "mult": 1.2,
+                "weight": 7
+              }
+            ]
+          }
+        },
+        "origins": {
+          "mode": "append",
+          "items": [
+            {
+              "name": "Midshipman",
+              "stage": 0,
+              "resources": {}
+            },
+            {
+              "name": "Disgraced Officer",
+              "stage": 1,
+              "resources": {}
+            }
+          ]
+        },
+        "pool": {
+          "bodies": [
+            "Marine-Hardened Frame",
+            "Deck Officer Build"
+          ],
+          "aptitudes": [
+            "Prize Law",
+            "Broadside Gunnery"
+          ],
+          "techniques": [
+            "Rake Fire",
+            "Boarding Action"
+          ],
+          "professions": [
+            "Privateer",
+            "Prize Master"
+          ],
+          "regions": [
+            "Enemy Waters",
+            "Prize Court Port"
+          ],
+          "places": [
+            "Admiralty Office",
+            "Prize Auction Block"
+          ]
+        },
+        "skin": {
+          "badge": "⚓",
+          "titles": {
+            "start": "Privateer"
+          }
+        },
+        "mainId": "seafaring"
+      },
+      "provenance": {
+        "legacyId": "navy_privateer",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/navy_privateer.json",
+        "sourcePath": "",
+        "sourceHash": "455a2d21c2af07d7195700925237f9465189e54620be31668fff854873805c8e"
+      }
+    },
+    "sourceHash": "ac8d480a30ac191caa2bb2ed1a410e094b8a0a374b730cc765a3c0ae8524e207",
+    "sourcePayloadHash": "455a2d21c2af07d7195700925237f9465189e54620be31668fff854873805c8e",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "variants",
+      "legacyParent": "seafaring",
+      "classification": "multi-registry-contribution",
+      "mappedKeys": [
+        "lore",
+        "canon",
+        "worldRules",
+        "traits",
+        "origins",
+        "characterPools",
+        "scenarioContext"
+      ],
+      "mergePolicyCoverage": [
+        "content/lore/tropes",
+        "content/canon",
+        "content/worldRules",
+        "content/traits/optionsA",
+        "content/traits/optionsB",
+        "content/origins",
+        "content/characterPools"
+      ]
+    },
+    "rawLegacyAliases": [
+      "navy_privateer"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "world-variant",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-parent-and-compatibility",
+        "compose-variant-contributions",
+        "resolve-merge-policy"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "591574304b85e7b5d69887d26cabeb5793d99183dd62ea30a56ce639b47216be"
+  }
+}

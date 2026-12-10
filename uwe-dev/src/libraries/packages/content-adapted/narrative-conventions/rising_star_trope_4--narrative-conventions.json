@@ -1,0 +1,108 @@
+{
+  "id": "content.narrative-conventions.rising_star_trope_4",
+  "type": "narrative-convention",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Training montage",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "narrative-conventions"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/narrative-conventions/rising_star_trope_4.json",
+    "legacyIds": [
+      "narrative-conventions:rising_star_trope_4"
+    ],
+    "legacyCategory": "narrative-conventions",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Narrative convention is narration-only; no simulation or character mechanics are inferred.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "convention": {
+      "kind": "trope",
+      "value": "Training montage",
+      "label": "Training montage",
+      "application": "narrative-only",
+      "customFields": {
+        "type": "trope",
+        "value": "Training montage"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "rising_star_trope_4",
+      "kind": "definition",
+      "payload": {
+        "type": "trope",
+        "value": "Training montage"
+      },
+      "provenance": {
+        "legacyId": "rising_star",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/rising_star.json",
+        "sourcePath": "lore.tropes.items[3]",
+        "sourceHash": "4885f71a32ed4f4cb3920414f25d48064d0bdf549f4259e96e39a60f1597846b"
+      }
+    },
+    "sourceHash": "954ca477478dcb22b850c0ac9417dfd5de420cea30553b9506ab5c06e457673d",
+    "sourcePayloadHash": "909f610ad5927ccf0f116de6e193ac81a935ec1ba441031ea04d1cec5d48c805",
+    "legacyAliases": [
+      "rising_star"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "narrative-conventions",
+      "sourceFile": "rising_star_trope_4.json",
+      "sourceFields": [
+        "type",
+        "value"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "909f610ad5927ccf0f116de6e193ac81a935ec1ba441031ea04d1cec5d48c805"
+  }
+}

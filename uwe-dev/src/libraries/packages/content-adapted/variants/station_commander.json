@@ -1,0 +1,365 @@
+{
+  "id": "content.variants.station_commander",
+  "type": "variant",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Station Commander",
+  "description": "The station is your responsibility — and everyone's life depends on you.",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/variants/station_commander.json",
+    "legacyIds": [
+      "variants:station_commander"
+    ],
+    "legacyCategory": "variant-package-contribution",
+    "transformation": "h5.5b-variant-multi-registry-adapter-v1",
+    "notes": [
+      "Legacy mainId was resolved by exact match to one foundation legacyPresetId.",
+      "Legacy append/replace modes were translated to explicit merge policies where present; unspecified merge behavior defaults to conflict.",
+      "Skin data is retained as presentation; original record remains in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [
+    {
+      "id": "content.foundations.scifi",
+      "optional": false,
+      "reason": "Resolved legacy mainId parent foundation."
+    }
+  ],
+  "compatibility": {
+    "foundations": [
+      "content.foundations.scifi"
+    ],
+    "notes": [
+      "Resolved from legacy mainId 'scifi'."
+    ]
+  },
+  "contributions": {
+    "parentFoundations": [
+      "content.foundations.scifi"
+    ],
+    "mergePolicy": {
+      "content/lore/tropes": "add",
+      "content/canon": "add",
+      "content/worldRules": "add",
+      "content/traits/optionsA": "add",
+      "content/traits/optionsB": "add",
+      "content/origins": "add",
+      "content/characterPools": "extend"
+    },
+    "content": {
+      "lore": {
+        "premise": "You command a deep-space station or outpost. Life support, security, and diplomacy with visiting ships all fall on your shoulders.",
+        "tone": "Station command, life-or-death decisions, deep-space isolation.",
+        "tropes": {
+          "mode": "append",
+          "items": [
+            "Station command",
+            "Life support crisis",
+            "Docking refusal"
+          ]
+        }
+      },
+      "canon": {
+        "mode": "append",
+        "items": [
+          "Station commanders have absolute authority within their airlocks.",
+          "Every decision trades resources against lives.",
+          "Visiting captains respect your authority — or face lockdown."
+        ]
+      },
+      "worldRules": {
+        "mode": "append",
+        "items": [
+          "Life support failure means station-wide evacuation.",
+          "Refusing docking to a plague ship is your call — and your blame."
+        ]
+      },
+      "traits": {
+        "labelA": "Command Style",
+        "labelB": "Station Crisis",
+        "optionsA": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "diplomat",
+              "name": "Diplomatic Commander",
+              "mult": 1.15,
+              "weight": 9
+            },
+            {
+              "id": "martial",
+              "name": "Martial Commander",
+              "mult": 1.2,
+              "weight": 7
+            }
+          ]
+        },
+        "optionsB": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "life_support",
+              "name": "Life Support Expert",
+              "mult": 1.1,
+              "weight": 11
+            },
+            {
+              "id": "security_chief",
+              "name": "Security Chief",
+              "mult": 1.15,
+              "weight": 9
+            }
+          ]
+        }
+      },
+      "origins": {
+        "mode": "append",
+        "items": [
+          {
+            "name": "Station Officer",
+            "stage": 0,
+            "resources": {}
+          },
+          {
+            "name": "Fleet Appointee",
+            "stage": 1,
+            "resources": {}
+          }
+        ]
+      },
+      "characterPools": {
+        "bodies": [
+          "Command Frame",
+          "Station Build"
+        ],
+        "aptitudes": [
+          "Station Management",
+          "Crisis Command"
+        ],
+        "techniques": [
+          "Airlock Lockdown",
+          "Resource Ration"
+        ],
+        "professions": [
+          "Station Commander",
+          "Outpost Chief"
+        ],
+        "regions": [
+          "Deep Space Station",
+          "Outpost Hub"
+        ],
+        "places": [
+          "Command Deck",
+          "Airlock Control"
+        ]
+      },
+      "scenarioContext": {
+        "tagline": "The station is your responsibility — and everyone's life depends on you.",
+        "worldName": "Outer Rim Frontier — Station Commander"
+      }
+    }
+  },
+  "presentation": {
+    "skin": {
+      "badge": "🚀",
+      "titles": {
+        "start": "Station Commander"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "station_commander",
+      "kind": "variant-package-contribution",
+      "payload": {
+        "id": "station_commander",
+        "name": "Station Commander",
+        "tagline": "The station is your responsibility — and everyone's life depends on you.",
+        "worldName": "Outer Rim Frontier — Station Commander",
+        "lore": {
+          "premise": "You command a deep-space station or outpost. Life support, security, and diplomacy with visiting ships all fall on your shoulders.",
+          "canon": {
+            "mode": "append",
+            "items": [
+              "Station commanders have absolute authority within their airlocks.",
+              "Every decision trades resources against lives.",
+              "Visiting captains respect your authority — or face lockdown."
+            ]
+          },
+          "rules": {
+            "mode": "append",
+            "items": [
+              "Life support failure means station-wide evacuation.",
+              "Refusing docking to a plague ship is your call — and your blame."
+            ]
+          },
+          "tone": "Station command, life-or-death decisions, deep-space isolation.",
+          "tropes": {
+            "mode": "append",
+            "items": [
+              "Station command",
+              "Life support crisis",
+              "Docking refusal"
+            ]
+          }
+        },
+        "traits": {
+          "labelA": "Command Style",
+          "labelB": "Station Crisis",
+          "optionsA": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "diplomat",
+                "name": "Diplomatic Commander",
+                "mult": 1.15,
+                "weight": 9
+              },
+              {
+                "id": "martial",
+                "name": "Martial Commander",
+                "mult": 1.2,
+                "weight": 7
+              }
+            ]
+          },
+          "optionsB": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "life_support",
+                "name": "Life Support Expert",
+                "mult": 1.1,
+                "weight": 11
+              },
+              {
+                "id": "security_chief",
+                "name": "Security Chief",
+                "mult": 1.15,
+                "weight": 9
+              }
+            ]
+          }
+        },
+        "origins": {
+          "mode": "append",
+          "items": [
+            {
+              "name": "Station Officer",
+              "stage": 0,
+              "resources": {}
+            },
+            {
+              "name": "Fleet Appointee",
+              "stage": 1,
+              "resources": {}
+            }
+          ]
+        },
+        "pool": {
+          "bodies": [
+            "Command Frame",
+            "Station Build"
+          ],
+          "aptitudes": [
+            "Station Management",
+            "Crisis Command"
+          ],
+          "techniques": [
+            "Airlock Lockdown",
+            "Resource Ration"
+          ],
+          "professions": [
+            "Station Commander",
+            "Outpost Chief"
+          ],
+          "regions": [
+            "Deep Space Station",
+            "Outpost Hub"
+          ],
+          "places": [
+            "Command Deck",
+            "Airlock Control"
+          ]
+        },
+        "skin": {
+          "badge": "🚀",
+          "titles": {
+            "start": "Station Commander"
+          }
+        },
+        "mainId": "scifi"
+      },
+      "provenance": {
+        "legacyId": "station_commander",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/station_commander.json",
+        "sourcePath": "",
+        "sourceHash": "a166fa8d4d40f65f8ff63a876fc7461e73a50a9bcdac5d2e85ca5056b7913373"
+      }
+    },
+    "sourceHash": "8ad1224b0076c2b93cde8713c4b587c4cd33dafd4903d12d41ee69c13374606a",
+    "sourcePayloadHash": "a166fa8d4d40f65f8ff63a876fc7461e73a50a9bcdac5d2e85ca5056b7913373",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "variants",
+      "legacyParent": "scifi",
+      "classification": "multi-registry-contribution",
+      "mappedKeys": [
+        "lore",
+        "canon",
+        "worldRules",
+        "traits",
+        "origins",
+        "characterPools",
+        "scenarioContext"
+      ],
+      "mergePolicyCoverage": [
+        "content/lore/tropes",
+        "content/canon",
+        "content/worldRules",
+        "content/traits/optionsA",
+        "content/traits/optionsB",
+        "content/origins",
+        "content/characterPools"
+      ]
+    },
+    "rawLegacyAliases": [
+      "station_commander"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "world-variant",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-parent-and-compatibility",
+        "compose-variant-contributions",
+        "resolve-merge-policy"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "eb5a9b0d7f5e94f3cb7653515cf140c621da8e4ef5444f0e27094ae25fc5574d"
+  }
+}

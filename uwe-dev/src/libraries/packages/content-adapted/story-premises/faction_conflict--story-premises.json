@@ -1,0 +1,179 @@
+{
+  "id": "content.story-premises.faction_conflict",
+  "type": "story-premise",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Faction Conflict",
+  "description": "Organizations compete over influence, resources, territory or incompatible goals.",
+  "tags": [
+    "political",
+    "legacy-migrated",
+    "story-premises"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/story-premises/faction_conflict.json",
+    "legacyIds": [
+      "story-premises:faction_conflict"
+    ],
+    "legacyCategory": "story-premises",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Story premise remains distinct from a starting scenario; source composition directives are preserved.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "premise": {
+      "name": "Faction Conflict",
+      "description": "Organizations compete over influence, resources, territory or incompatible goals.",
+      "category": "political",
+      "categoryGroup": "special_conditions",
+      "compatibleWorlds": "*",
+      "requires": [],
+      "addsMechanics": [
+        "premise_faction_conflict"
+      ],
+      "conflictsWith": [],
+      "overrides": [],
+      "ruleDirectives": [],
+      "creationFields": [],
+      "compatibilityMode": "warning",
+      "parameters": {
+        "intensity": "moderate",
+        "scope": "global"
+      },
+      "legacyPayload": {
+        "id": "faction_conflict",
+        "name": "Faction Conflict",
+        "description": "Organizations compete over influence, resources, territory or incompatible goals.",
+        "type": "story_premise",
+        "category": "political",
+        "compatibleWorlds": "*",
+        "addsMechanics": [
+          "premise_faction_conflict"
+        ],
+        "tags": [
+          "political"
+        ],
+        "conflictsWith": [],
+        "requires": [],
+        "overrides": [],
+        "ruleDirectives": [],
+        "creationFields": [],
+        "categoryGroup": "special_conditions",
+        "compatibilityMode": "warning",
+        "parameters": {
+          "intensity": "moderate",
+          "scope": "global"
+        }
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "faction_conflict",
+      "kind": "story-premise",
+      "payload": {
+        "id": "faction_conflict",
+        "name": "Faction Conflict",
+        "description": "Organizations compete over influence, resources, territory or incompatible goals.",
+        "type": "story_premise",
+        "category": "political",
+        "compatibleWorlds": "*",
+        "addsMechanics": [
+          "premise_faction_conflict"
+        ],
+        "tags": [
+          "political"
+        ],
+        "conflictsWith": [],
+        "requires": [],
+        "overrides": [],
+        "ruleDirectives": [],
+        "creationFields": [],
+        "categoryGroup": "special_conditions",
+        "compatibilityMode": "warning",
+        "parameters": {
+          "intensity": "moderate",
+          "scope": "global"
+        }
+      },
+      "provenance": {
+        "legacyId": "faction_conflict",
+        "legacyCategory": "story-premise",
+        "sourceFile": "engine/world-composition.js",
+        "snapshotFile": "story-premises/faction_conflict.json",
+        "sourcePath": "",
+        "sourceHash": "6b73af908e37579669757cd025f4d8da7d2e1b6eaa6d4fe2c75e8626d3406bcc"
+      }
+    },
+    "sourceHash": "c229003311addb55c1a051735838dc471743b2ee0a60ad62d08f82f6d3683503",
+    "sourcePayloadHash": "6b73af908e37579669757cd025f4d8da7d2e1b6eaa6d4fe2c75e8626d3406bcc",
+    "legacyAliases": [
+      "faction_conflict"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "story-premises",
+      "sourceFile": "faction_conflict.json",
+      "sourceFields": [
+        "addsMechanics",
+        "category",
+        "categoryGroup",
+        "compatibilityMode",
+        "compatibleWorlds",
+        "conflictsWith",
+        "creationFields",
+        "description",
+        "id",
+        "name",
+        "overrides",
+        "parameters",
+        "requires",
+        "ruleDirectives",
+        "tags",
+        "type"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "1f25065af1ceeb617696aa51f52f72deda1202ddb44a6b45a328d29b16d8b555"
+  }
+}

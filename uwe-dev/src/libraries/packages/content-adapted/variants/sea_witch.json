@@ -1,0 +1,367 @@
+{
+  "id": "content.variants.sea_witch",
+  "type": "variant",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Sea Witch",
+  "description": "You bargain with tides and storms — the ocean always collects.",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/variants/sea_witch.json",
+    "legacyIds": [
+      "variants:sea_witch"
+    ],
+    "legacyCategory": "variant-package-contribution",
+    "transformation": "h5.5b-variant-multi-registry-adapter-v1",
+    "notes": [
+      "Legacy mainId was resolved by exact match to one foundation legacyPresetId.",
+      "Legacy append/replace modes were translated to explicit merge policies where present; unspecified merge behavior defaults to conflict.",
+      "Skin data is retained as presentation; original record remains in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [
+    {
+      "id": "content.foundations.seafaring",
+      "optional": false,
+      "reason": "Resolved legacy mainId parent foundation."
+    }
+  ],
+  "compatibility": {
+    "foundations": [
+      "content.foundations.seafaring"
+    ],
+    "notes": [
+      "Resolved from legacy mainId 'seafaring'."
+    ]
+  },
+  "contributions": {
+    "parentFoundations": [
+      "content.foundations.seafaring"
+    ],
+    "mergePolicy": {
+      "content/lore/tropes": "replace",
+      "content/canon": "add",
+      "content/worldRules": "add",
+      "content/traits/optionsA": "add",
+      "content/traits/optionsB": "add",
+      "content/origins": "add",
+      "content/characterPools": "extend"
+    },
+    "content": {
+      "lore": {
+        "premise": "You practice sea witchery — knot magic, tide bargains, and storm calling. Sailors seek you for fair winds and fear you for the tempests you can unleash.",
+        "tone": "Tide magic, drowned bargains, coastal fear.",
+        "tropes": {
+          "mode": "replace",
+          "items": [
+            "Wind knot",
+            "Bottled fog",
+            "Drowned tribute",
+            "Storm call"
+          ]
+        }
+      },
+      "canon": {
+        "mode": "append",
+        "items": [
+          "Sea witches sell wind in knotted ropes and calm in bottled fog.",
+          "Every sea bargain demands a tribute — coin, blood, or memory.",
+          "Drowned sailors whisper to witches who listen at the tide line."
+        ]
+      },
+      "worldRules": {
+        "mode": "append",
+        "items": [
+          "Breaking a sea oath brings the drowned curse.",
+          "Storm calling draws the eye of deep things best left asleep."
+        ]
+      },
+      "traits": {
+        "labelA": "Witch Craft",
+        "labelB": "Tide Pact",
+        "optionsA": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "knot_magic",
+              "name": "Knot Magic",
+              "mult": 1.15,
+              "weight": 9
+            },
+            {
+              "id": "tide_reader",
+              "name": "Tide Reader",
+              "mult": 1.1,
+              "weight": 11
+            }
+          ]
+        },
+        "optionsB": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "storm_caller",
+              "name": "Storm Caller",
+              "mult": 1.3,
+              "weight": 5
+            },
+            {
+              "id": "drowned_servant",
+              "name": "Drowned Servant",
+              "mult": 1.2,
+              "weight": 7
+            }
+          ]
+        }
+      },
+      "origins": {
+        "mode": "append",
+        "items": [
+          {
+            "name": "Coastal Cunning Woman",
+            "stage": 0,
+            "resources": {}
+          },
+          {
+            "name": "Drowned-and-Returned",
+            "stage": 1,
+            "resources": {}
+          }
+        ]
+      },
+      "characterPools": {
+        "bodies": [
+          "Brine-Weathered Frame",
+          "Tide-Touched Build"
+        ],
+        "aptitudes": [
+          "Sea Bargain",
+          "Storm Lore"
+        ],
+        "techniques": [
+          "Wind Knot Tie",
+          "Tide Bargain"
+        ],
+        "professions": [
+          "Sea Witch",
+          "Tide Reader"
+        ],
+        "regions": [
+          "Tide Line",
+          "Drowned Cove"
+        ],
+        "places": [
+          "Witch's Hut",
+          "Bottled Fog Cellar"
+        ]
+      },
+      "scenarioContext": {
+        "tagline": "You bargain with tides and storms — the ocean always collects.",
+        "worldName": "Azure Reach — Sea Witch"
+      }
+    }
+  },
+  "presentation": {
+    "skin": {
+      "badge": "🧙‍♀️",
+      "titles": {
+        "start": "Sea Witch"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "sea_witch",
+      "kind": "variant-package-contribution",
+      "payload": {
+        "id": "sea_witch",
+        "name": "Sea Witch",
+        "tagline": "You bargain with tides and storms — the ocean always collects.",
+        "worldName": "Azure Reach — Sea Witch",
+        "lore": {
+          "premise": "You practice sea witchery — knot magic, tide bargains, and storm calling. Sailors seek you for fair winds and fear you for the tempests you can unleash.",
+          "canon": {
+            "mode": "append",
+            "items": [
+              "Sea witches sell wind in knotted ropes and calm in bottled fog.",
+              "Every sea bargain demands a tribute — coin, blood, or memory.",
+              "Drowned sailors whisper to witches who listen at the tide line."
+            ]
+          },
+          "rules": {
+            "mode": "append",
+            "items": [
+              "Breaking a sea oath brings the drowned curse.",
+              "Storm calling draws the eye of deep things best left asleep."
+            ]
+          },
+          "tone": "Tide magic, drowned bargains, coastal fear.",
+          "tropes": {
+            "mode": "replace",
+            "items": [
+              "Wind knot",
+              "Bottled fog",
+              "Drowned tribute",
+              "Storm call"
+            ]
+          }
+        },
+        "traits": {
+          "labelA": "Witch Craft",
+          "labelB": "Tide Pact",
+          "optionsA": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "knot_magic",
+                "name": "Knot Magic",
+                "mult": 1.15,
+                "weight": 9
+              },
+              {
+                "id": "tide_reader",
+                "name": "Tide Reader",
+                "mult": 1.1,
+                "weight": 11
+              }
+            ]
+          },
+          "optionsB": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "storm_caller",
+                "name": "Storm Caller",
+                "mult": 1.3,
+                "weight": 5
+              },
+              {
+                "id": "drowned_servant",
+                "name": "Drowned Servant",
+                "mult": 1.2,
+                "weight": 7
+              }
+            ]
+          }
+        },
+        "origins": {
+          "mode": "append",
+          "items": [
+            {
+              "name": "Coastal Cunning Woman",
+              "stage": 0,
+              "resources": {}
+            },
+            {
+              "name": "Drowned-and-Returned",
+              "stage": 1,
+              "resources": {}
+            }
+          ]
+        },
+        "pool": {
+          "bodies": [
+            "Brine-Weathered Frame",
+            "Tide-Touched Build"
+          ],
+          "aptitudes": [
+            "Sea Bargain",
+            "Storm Lore"
+          ],
+          "techniques": [
+            "Wind Knot Tie",
+            "Tide Bargain"
+          ],
+          "professions": [
+            "Sea Witch",
+            "Tide Reader"
+          ],
+          "regions": [
+            "Tide Line",
+            "Drowned Cove"
+          ],
+          "places": [
+            "Witch's Hut",
+            "Bottled Fog Cellar"
+          ]
+        },
+        "skin": {
+          "badge": "🧙‍♀️",
+          "titles": {
+            "start": "Sea Witch"
+          }
+        },
+        "mainId": "seafaring"
+      },
+      "provenance": {
+        "legacyId": "sea_witch",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/sea_witch.json",
+        "sourcePath": "",
+        "sourceHash": "599ed76633c9671cad57b4de5fe9b2c2354974d65623c2848a342db8c40994ab"
+      }
+    },
+    "sourceHash": "ae6220d42c1d1326bdbd411c6db31ee237f777a60a18c3beaf7487c67b1100ca",
+    "sourcePayloadHash": "599ed76633c9671cad57b4de5fe9b2c2354974d65623c2848a342db8c40994ab",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "variants",
+      "legacyParent": "seafaring",
+      "classification": "multi-registry-contribution",
+      "mappedKeys": [
+        "lore",
+        "canon",
+        "worldRules",
+        "traits",
+        "origins",
+        "characterPools",
+        "scenarioContext"
+      ],
+      "mergePolicyCoverage": [
+        "content/lore/tropes",
+        "content/canon",
+        "content/worldRules",
+        "content/traits/optionsA",
+        "content/traits/optionsB",
+        "content/origins",
+        "content/characterPools"
+      ]
+    },
+    "rawLegacyAliases": [
+      "sea_witch"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "world-variant",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-parent-and-compatibility",
+        "compose-variant-contributions",
+        "resolve-merge-policy"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "6d39c1049e09a9a59a45d3dbac3b745cc34ac4d19551888260f46b6e765d44cd"
+  }
+}

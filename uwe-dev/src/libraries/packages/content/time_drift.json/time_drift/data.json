@@ -1,0 +1,132 @@
+{
+  "id": "time_drift",
+  "kind": "variant-package-contribution",
+  "payload": {
+    "id": "time_drift",
+    "name": "Time Drifter",
+    "tagline": "You slipped between seconds — and now history wobbles around you.",
+    "worldName": "Chronos Fracture — Time Drifter",
+    "lore": {
+      "premise": "You drifted out of your own time and now exist between moments. Events shift around you, and you can see timelines branching like rivers.",
+      "canon": {
+        "mode": "append",
+        "items": [
+          "Time drifters perceive multiple timelines at once.",
+          "Small changes ripple outward unpredictably.",
+          "Returning to your own time may be impossible."
+        ]
+      },
+      "rules": {
+        "mode": "append",
+        "items": [
+          "Touching your past self causes a paradox event.",
+          "Changing a major event spawns a new timeline branch."
+        ]
+      },
+      "tone": "Temporal disorientation, branching histories, lost identity.",
+      "tropes": {
+        "mode": "replace",
+        "items": [
+          "Timeline branching",
+          "Past self encounter",
+          "Ripple effect",
+          "Time slip"
+        ]
+      }
+    },
+    "traits": {
+      "labelA": "Drift Sense",
+      "labelB": "Temporal Anchor",
+      "optionsA": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "thread_seer",
+            "name": "Thread Seer",
+            "mult": 1.2,
+            "weight": 8
+          },
+          {
+            "id": "echo_listener",
+            "name": "Echo Listener",
+            "mult": 1.15,
+            "weight": 9
+          }
+        ]
+      },
+      "optionsB": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "anchor_object",
+            "name": "Anchor Object",
+            "mult": 1.1,
+            "weight": 12
+          },
+          {
+            "id": "moment_step",
+            "name": "Moment Step",
+            "mult": 1.25,
+            "weight": 6
+          }
+        ]
+      }
+    },
+    "origins": {
+      "mode": "append",
+      "items": [
+        {
+          "name": "Accidental Drifter",
+          "stage": 0,
+          "resources": {}
+        },
+        {
+          "name": "Experimental Subject",
+          "stage": 1,
+          "resources": {}
+        }
+      ]
+    },
+    "pool": {
+      "bodies": [
+        "Temporal-Fluid Frame",
+        "Drift-Touched Build"
+      ],
+      "aptitudes": [
+        "Timeline Reading",
+        "Paradox Avoidance"
+      ],
+      "techniques": [
+        "Moment Rewind",
+        "Echo Step"
+      ],
+      "professions": [
+        "Time Drifter",
+        "Chrononaut"
+      ],
+      "regions": [
+        "Between Moments",
+        "Fracture Point"
+      ],
+      "places": [
+        "Convergence Nexus",
+        "Still Point"
+      ]
+    },
+    "skin": {
+      "badge": "⏳",
+      "titles": {
+        "start": "Time Drifter"
+      }
+    },
+    "mainId": "time_timelines"
+  },
+  "provenance": {
+    "legacyId": "time_drift",
+    "legacyCategory": "legacy-variant",
+    "sourceFile": "data/preset-variants.js",
+    "snapshotFile": "variants/time_drift.json",
+    "sourcePath": "",
+    "sourceHash": "506beab55cd0b0d3d1c07b57f5874ca3990997896e6247e2dae48dbc5a88c082"
+  }
+}

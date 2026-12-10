@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "uwe://schemas/categories/legacy-preset-bundle.schema.json",
+  "title": "UWE Legacy Preset Bridge Package",
+  "description": "Archival compatibility package preserving a complete legacy preset bundle and its field-level decomposition map. Not a runtime foundation.",
+  "allOf": [
+    {
+      "$ref": "uwe://schemas/content-package.schema.json"
+    }
+  ],
+  "properties": {
+    "type": {
+      "const": "legacy-preset-bundle"
+    },
+    "contributions": {
+      "type": "object",
+      "required": [
+        "bundle"
+      ],
+      "properties": {
+        "bundle": {
+          "type": "object",
+          "required": [
+            "legacyPresetId",
+            "foundationResolution",
+            "sourceFields",
+            "fieldDestinations",
+            "legacyPayload"
+          ],
+          "properties": {
+            "legacyPresetId": {
+              "type": "string"
+            },
+            "genre": {
+              "type": "string"
+            },
+            "foundationResolution": {
+              "type": "object",
+              "required": [
+                "status",
+                "candidates"
+              ],
+              "properties": {
+                "status": {
+                  "enum": [
+                    "mapped",
+                    "ambiguous",
+                    "unmapped-by-design"
+                  ]
+                },
+                "candidates": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "uniqueItems": true
+                },
+                "note": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            },
+            "calendarRef": {
+              "type": "string"
+            },
+            "sourceFields": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "uniqueItems": true
+            },
+            "fieldDestinations": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "sourcePath",
+                  "destinationCollection",
+                  "destinationRecordId",
+                  "classification"
+                ],
+                "properties": {
+                  "sourcePath": {
+                    "type": "string"
+                  },
+                  "destinationCollection": {
+                    "type": "string"
+                  },
+                  "destinationRecordId": {
+                    "type": "string"
+                  },
+                  "classification": {
+                    "enum": [
+                      "semantic",
+                      "preserved"
+                    ]
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "legacyPayload": {
+              "type": "object"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "type",
+    "contributions"
+  ],
+  "unevaluatedProperties": false
+}

@@ -1,0 +1,378 @@
+{
+  "id": "content.variants.wandering_minstrel",
+  "type": "variant",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Wandering Minstrel",
+  "description": "A song for supper, a tale for the hall — and news from every road.",
+  "tags": [
+    "h5.6a-reconciled",
+    "setting-variant",
+    "legacy-parent:medieval"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/variants/wandering_minstrel.json",
+    "legacyIds": [
+      "variants:wandering_minstrel",
+      "wandering_minstrel"
+    ],
+    "legacyCategory": "variant-package-contribution",
+    "transformation": "h5.6a-cross-foundation-taxonomy-adapter-v1",
+    "notes": [
+      "The legacy Medieval parent is a broad setting family; retain compatibility with both High Fantasy and Low Fantasy rather than arbitrarily selecting one.",
+      "Full original source record retained in extensions.migrationRecord.",
+      "Cross-foundation compatibility is permissive; campaign composition must validate conflicts before activation."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "foundations": [
+      "content.foundations.high_fantasy",
+      "content.foundations.low_fantasy"
+    ],
+    "notes": [
+      "The legacy Medieval parent is a broad setting family; retain compatibility with both High Fantasy and Low Fantasy rather than arbitrarily selecting one.",
+      "No foundation is silently selected as the sole parent."
+    ]
+  },
+  "contributions": {
+    "parentFoundations": [
+      "content.foundations.high_fantasy",
+      "content.foundations.low_fantasy"
+    ],
+    "mergePolicy": {
+      "content/lore/tropes": "add",
+      "content/canon": "add",
+      "content/worldRules": "add",
+      "content/traits/optionsA": "add",
+      "content/traits/optionsB": "add",
+      "content/origins": "add",
+      "content/characterPools": "extend"
+    },
+    "content": {
+      "lore": {
+        "premise": "You travel fairs, keeps, and taverns with lute and voice, carrying songs, rumors, and the occasional message between courts. Every road knows your face.",
+        "tone": "Troubadour road life, festival circuits, song and rumor.",
+        "tropes": {
+          "mode": "append",
+          "items": [
+            "Wandering minstrel lute",
+            "Satirical ballad",
+            "Troubadour safe passage"
+          ]
+        }
+      },
+      "canon": {
+        "mode": "append",
+        "items": [
+          "Minstrels are welcomed at feast tables but trusted nowhere entirely.",
+          "A good ballad can make a lord famous — or infamous for generations.",
+          "Troubadours move freely where soldiers and taxmen are barred."
+        ]
+      },
+      "worldRules": {
+        "mode": "append",
+        "items": [
+          "A satirical song about a noble can earn a purse — or a beating in the stables.",
+          "Festival and fair season brings the best crowds and the highest pay."
+        ]
+      },
+      "traits": {
+        "labelA": "Instrument",
+        "labelB": "Repertoire",
+        "optionsA": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "lute_voice",
+              "name": "Lute & Clear Voice",
+              "mult": 1.2,
+              "weight": 8
+            },
+            {
+              "id": "harp_pipes",
+              "name": "Harp & Pipes",
+              "mult": 1.15,
+              "weight": 7
+            }
+          ]
+        },
+        "optionsB": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "fair_singer",
+              "name": "Festival Fair Singer",
+              "mult": 1.1,
+              "weight": 12
+            },
+            {
+              "id": "keep_bard",
+              "name": "Keep Retainer Bard",
+              "mult": 1.15,
+              "weight": 10
+            }
+          ]
+        }
+      },
+      "origins": {
+        "mode": "append",
+        "items": [
+          {
+            "name": "Orphaned Choirboy",
+            "stage": 0,
+            "resources": {
+              "silver": 15
+            }
+          },
+          {
+            "name": "Disgraced Court Troubadour",
+            "stage": 1,
+            "resources": {
+              "silver": 100,
+              "gold_florins": 1
+            }
+          }
+        ]
+      },
+      "characterPools": {
+        "bodies": [
+          "Road-Hardened Frame",
+          "Nimble Finger Build"
+        ],
+        "aptitudes": [
+          "Ballad Composition & Memory",
+          "Roadcraft & Inn Etiquette"
+        ],
+        "techniques": [
+          "Lullaby Crowd Calm",
+          "Satirical Verse Sting"
+        ],
+        "professions": [
+          "Wandering Minstrel",
+          "Fairground Performer"
+        ],
+        "regions": [
+          "King Highway",
+          "Market Town Fair"
+        ],
+        "places": [
+          "Tavern Common Room",
+          "Festival Stage"
+        ]
+      },
+      "scenarioContext": {
+        "tagline": "A song for supper, a tale for the hall — and news from every road.",
+        "worldName": "Thornmarch Kingdoms — Wandering Minstrel"
+      }
+    },
+    "presentation": {
+      "skin": {
+        "badge": "🎵",
+        "titles": {
+          "start": "Wandering Minstrel"
+        }
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "wandering_minstrel",
+      "kind": "variant-package-contribution",
+      "payload": {
+        "id": "wandering_minstrel",
+        "name": "Wandering Minstrel",
+        "tagline": "A song for supper, a tale for the hall — and news from every road.",
+        "worldName": "Thornmarch Kingdoms — Wandering Minstrel",
+        "lore": {
+          "premise": "You travel fairs, keeps, and taverns with lute and voice, carrying songs, rumors, and the occasional message between courts. Every road knows your face.",
+          "canon": {
+            "mode": "append",
+            "items": [
+              "Minstrels are welcomed at feast tables but trusted nowhere entirely.",
+              "A good ballad can make a lord famous — or infamous for generations.",
+              "Troubadours move freely where soldiers and taxmen are barred."
+            ]
+          },
+          "rules": {
+            "mode": "append",
+            "items": [
+              "A satirical song about a noble can earn a purse — or a beating in the stables.",
+              "Festival and fair season brings the best crowds and the highest pay."
+            ]
+          },
+          "tone": "Troubadour road life, festival circuits, song and rumor.",
+          "tropes": {
+            "mode": "append",
+            "items": [
+              "Wandering minstrel lute",
+              "Satirical ballad",
+              "Troubadour safe passage"
+            ]
+          }
+        },
+        "traits": {
+          "labelA": "Instrument",
+          "labelB": "Repertoire",
+          "optionsA": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "lute_voice",
+                "name": "Lute & Clear Voice",
+                "mult": 1.2,
+                "weight": 8
+              },
+              {
+                "id": "harp_pipes",
+                "name": "Harp & Pipes",
+                "mult": 1.15,
+                "weight": 7
+              }
+            ]
+          },
+          "optionsB": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "fair_singer",
+                "name": "Festival Fair Singer",
+                "mult": 1.1,
+                "weight": 12
+              },
+              {
+                "id": "keep_bard",
+                "name": "Keep Retainer Bard",
+                "mult": 1.15,
+                "weight": 10
+              }
+            ]
+          }
+        },
+        "origins": {
+          "mode": "append",
+          "items": [
+            {
+              "name": "Orphaned Choirboy",
+              "stage": 0,
+              "resources": {
+                "silver": 15
+              }
+            },
+            {
+              "name": "Disgraced Court Troubadour",
+              "stage": 1,
+              "resources": {
+                "silver": 100,
+                "gold_florins": 1
+              }
+            }
+          ]
+        },
+        "pool": {
+          "bodies": [
+            "Road-Hardened Frame",
+            "Nimble Finger Build"
+          ],
+          "aptitudes": [
+            "Ballad Composition & Memory",
+            "Roadcraft & Inn Etiquette"
+          ],
+          "techniques": [
+            "Lullaby Crowd Calm",
+            "Satirical Verse Sting"
+          ],
+          "professions": [
+            "Wandering Minstrel",
+            "Fairground Performer"
+          ],
+          "regions": [
+            "King Highway",
+            "Market Town Fair"
+          ],
+          "places": [
+            "Tavern Common Room",
+            "Festival Stage"
+          ]
+        },
+        "skin": {
+          "badge": "🎵",
+          "titles": {
+            "start": "Wandering Minstrel"
+          }
+        },
+        "mainId": "medieval"
+      },
+      "provenance": {
+        "legacyId": "wandering_minstrel",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/wandering_minstrel.json",
+        "sourcePath": "",
+        "sourceHash": "02ed0958e8e5ab324880dc52f1ea65ebdd78d3abc818fc43258811e0e088dfd6"
+      }
+    },
+    "sourceHash": "27d8c4a5ffa8700fb2830c9eec252d40863ef0fd80ecd9705ac0f6c70760a6a3",
+    "sourcePayloadHash": "02ed0958e8e5ab324880dc52f1ea65ebdd78d3abc818fc43258811e0e088dfd6",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "variants",
+      "legacyParent": "medieval",
+      "classification": "setting-variant",
+      "mappedKeys": [
+        "lore",
+        "canon",
+        "worldRules",
+        "traits",
+        "origins",
+        "characterPools",
+        "scenarioContext"
+      ],
+      "mergePolicyCoverage": [
+        "content/lore/tropes",
+        "content/canon",
+        "content/worldRules",
+        "content/traits/optionsA",
+        "content/traits/optionsB",
+        "content/origins",
+        "content/characterPools"
+      ],
+      "h5_6a": {
+        "taxonomyReason": "The legacy Medieval parent is a broad setting family; retain compatibility with both High Fantasy and Low Fantasy rather than arbitrarily selecting one.",
+        "runtimeActivation": "deferred-to-H5.6h"
+      }
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "world-variant",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-parent-and-compatibility",
+        "compose-variant-contributions",
+        "resolve-merge-policy"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "200889bb1e588cdfc5ddcd92e64a50126371dda405de57afb905bce38b2b2901"
+  }
+}

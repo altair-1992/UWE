@@ -1,0 +1,205 @@
+{
+  "id": "content.advantages.legacy_cheat_cl4",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Appraisal Eyes",
+  "description": "Special perception that reveals information ordinary senses cannot reliably detect.",
+  "tags": [
+    "legacy-migrated",
+    "advantages"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/advantages/legacy_cheat_cl4.json",
+    "legacyIds": [
+      "advantages:legacy_cheat_cl4"
+    ],
+    "legacyCategory": "special-advantage",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "advantage",
+      "name": "Appraisal Eyes",
+      "description": "Special perception that reveals information ordinary senses cannot reliably detect.",
+      "customFields": {
+        "legacyPayload": {
+          "id": "legacy_cheat_cl4",
+          "name": "Appraisal Eyes",
+          "category": "system",
+          "description": "Special perception that reveals information ordinary senses cannot reliably detect.",
+          "details": {
+            "overview": "Special perception that reveals information ordinary senses cannot reliably detect.",
+            "capabilities": "Inspect status, composition, energy, weaknesses, intent, hidden properties or causal traces; choose which layers exist.",
+            "activation": "Define range, line of sight, focus time, concealment and whether targets can sense an inspection.",
+            "progression": "Unlock deeper layers, more precise analysis, broader target classes or resistance to deception.",
+            "resources": "May cause eye strain, mental load, energy consumption or temporary sensory overload.",
+            "risks": "False positives, protected information, feedback from powerful targets, privacy consequences or misleading incomplete readings.",
+            "hooks": "Is the information objectively true, probabilistic, translated, or filtered through the user’s understanding?"
+          },
+          "suggestedLimits": "Strains the eyes; high-rank targets resist or sense it",
+          "growthStages": [
+            "Surface Read",
+            "Depth Read",
+            "Weakness Read",
+            "Truth Read",
+            "All-Seeing"
+          ],
+          "compatibleWorlds": "*",
+          "conflictsWith": [],
+          "requires": [],
+          "effects": [],
+          "source": {
+            "type": "legacy_cheat_library",
+            "id": "cl4",
+            "index": 4
+          },
+          "custom": false
+        },
+        "sourceCollection": "advantages"
+      },
+      "mechanicalProfile": {
+        "domain": "advantage",
+        "operationalLifecycle": [
+          "validate-content-contract",
+          "resolve-context",
+          "expose-content-to-caller",
+          "record-use"
+        ],
+        "candidateEffectFamilies": [],
+        "completionStatus": "definition_ready_handler_required",
+        "assumptionsRequireReview": false
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "legacy_cheat_cl4",
+      "kind": "special-advantage",
+      "payload": {
+        "id": "legacy_cheat_cl4",
+        "name": "Appraisal Eyes",
+        "category": "system",
+        "description": "Special perception that reveals information ordinary senses cannot reliably detect.",
+        "details": {
+          "overview": "Special perception that reveals information ordinary senses cannot reliably detect.",
+          "capabilities": "Inspect status, composition, energy, weaknesses, intent, hidden properties or causal traces; choose which layers exist.",
+          "activation": "Define range, line of sight, focus time, concealment and whether targets can sense an inspection.",
+          "progression": "Unlock deeper layers, more precise analysis, broader target classes or resistance to deception.",
+          "resources": "May cause eye strain, mental load, energy consumption or temporary sensory overload.",
+          "risks": "False positives, protected information, feedback from powerful targets, privacy consequences or misleading incomplete readings.",
+          "hooks": "Is the information objectively true, probabilistic, translated, or filtered through the user’s understanding?"
+        },
+        "suggestedLimits": "Strains the eyes; high-rank targets resist or sense it",
+        "growthStages": [
+          "Surface Read",
+          "Depth Read",
+          "Weakness Read",
+          "Truth Read",
+          "All-Seeing"
+        ],
+        "compatibleWorlds": "*",
+        "conflictsWith": [],
+        "requires": [],
+        "effects": [],
+        "source": {
+          "type": "legacy_cheat_library",
+          "id": "cl4",
+          "index": 4
+        },
+        "custom": false
+      },
+      "provenance": {
+        "legacyId": "legacy_cheat_cl4",
+        "legacyCategory": "special-advantage",
+        "sourceFile": "engine/creation-extension-system.js",
+        "snapshotFile": "advantages/legacy_cheat_cl4.json",
+        "sourcePath": "",
+        "sourceHash": "ce9e0c849ff7968b437e852fdaa201d1d7629e2e1e5f2c124f0d8ba1b7382efd"
+      }
+    },
+    "sourceHash": "8958eb7039eba1628ae9158a99051654fe9b52e13dd5b8ff810b7e6b31997592",
+    "sourcePayloadHash": "ce9e0c849ff7968b437e852fdaa201d1d7629e2e1e5f2c124f0d8ba1b7382efd",
+    "legacyAliases": [
+      "legacy_cheat_cl4"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "advantages",
+      "sourceFile": "legacy_cheat_cl4.json",
+      "sourceFields": [
+        "category",
+        "compatibleWorlds",
+        "conflictsWith",
+        "custom",
+        "description",
+        "details",
+        "effects",
+        "growthStages",
+        "id",
+        "name",
+        "requires",
+        "source",
+        "suggestedLimits"
+      ],
+      "unmappedPayloadFields": [
+        "category",
+        "compatibleWorlds",
+        "conflictsWith",
+        "custom",
+        "details",
+        "effects",
+        "growthStages",
+        "requires",
+        "source",
+        "suggestedLimits"
+      ]
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "advantage",
+      "subtype": "advantage",
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "effects"
+        ],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-content-contract",
+        "resolve-context",
+        "expose-content-to-caller",
+        "record-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "5106abcd187d7f3cd66fe7893a9738be4da8452540db22553176079499d2c465"
+  }
+}

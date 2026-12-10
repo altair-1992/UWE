@@ -1,0 +1,365 @@
+{
+  "id": "content.variants.resource_wars",
+  "type": "variant",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Resource Wars",
+  "description": "The last oil well, the last aquifer — worth killing for.",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/variants/resource_wars.json",
+    "legacyIds": [
+      "variants:resource_wars"
+    ],
+    "legacyCategory": "variant-package-contribution",
+    "transformation": "h5.5b-variant-multi-registry-adapter-v1",
+    "notes": [
+      "Legacy mainId was resolved by exact match to one foundation legacyPresetId.",
+      "Legacy append/replace modes were translated to explicit merge policies where present; unspecified merge behavior defaults to conflict.",
+      "Skin data is retained as presentation; original record remains in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [
+    {
+      "id": "content.foundations.post_apocalyptic",
+      "optional": false,
+      "reason": "Resolved legacy mainId parent foundation."
+    }
+  ],
+  "compatibility": {
+    "foundations": [
+      "content.foundations.post_apocalyptic"
+    ],
+    "notes": [
+      "Resolved from legacy mainId 'post_apocalyptic'."
+    ]
+  },
+  "contributions": {
+    "parentFoundations": [
+      "content.foundations.post_apocalyptic"
+    ],
+    "mergePolicy": {
+      "content/lore/tropes": "replace",
+      "content/canon": "add",
+      "content/worldRules": "add",
+      "content/traits/optionsA": "add",
+      "content/traits/optionsB": "add",
+      "content/origins": "add",
+      "content/characterPools": "extend"
+    },
+    "content": {
+      "lore": {
+        "premise": "Society collapsed fighting over the last remaining resources. Warlords control aquifers and refineries while free settlements scrounge in between.",
+        "tone": "Gritty, resource-scarce conflict.",
+        "tropes": {
+          "mode": "replace",
+          "items": [
+            "Warlord fortress",
+            "Aquifer well",
+            "Refinery convoy",
+            "Trading post"
+          ]
+        }
+      },
+      "canon": {
+        "mode": "append",
+        "items": [
+          "Aquifers and refineries are the primary strategic assets.",
+          "Warlord armies patrol the resource corridors."
+        ]
+      },
+      "worldRules": {
+        "mode": "append",
+        "items": [
+          "Resource control determines who eats and who starves.",
+          "Neutral trading posts are the only safe ground."
+        ]
+      },
+      "traits": {
+        "labelA": "Resource Access",
+        "labelB": "Faction Role",
+        "optionsA": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "aquifer",
+              "name": "Aquifer Access",
+              "mult": 1,
+              "weight": 1
+            },
+            {
+              "id": "refinery",
+              "name": "Refinery Access",
+              "mult": 1,
+              "weight": 1
+            }
+          ]
+        },
+        "optionsB": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "warlord",
+              "name": "Warlord Lieutenant",
+              "mult": 1,
+              "weight": 1
+            },
+            {
+              "id": "free",
+              "name": "Free Settler",
+              "mult": 1,
+              "weight": 1
+            }
+          ]
+        }
+      },
+      "origins": {
+        "mode": "append",
+        "items": [
+          {
+            "name": "Free Settler",
+            "stage": 0,
+            "resources": {}
+          },
+          {
+            "name": "Warlord Lieutenant",
+            "stage": 1,
+            "resources": {}
+          }
+        ]
+      },
+      "characterPools": {
+        "bodies": [
+          "Militia Build",
+          "Settler Frame"
+        ],
+        "aptitudes": [
+          "Convoy Defense",
+          "Water Rights Negotiation"
+        ],
+        "techniques": [
+          "Convoy Guard",
+          "Well Repair"
+        ],
+        "professions": [
+          "Settler",
+          "Lieutenant"
+        ],
+        "regions": [
+          "Aquifer Valley",
+          "Refinery Corridor"
+        ],
+        "places": [
+          "Trading Post",
+          "Warlord Gate"
+        ]
+      },
+      "scenarioContext": {
+        "tagline": "The last oil well, the last aquifer — worth killing for.",
+        "worldName": "Ruinborn Wasteland — Resource Wars"
+      }
+    }
+  },
+  "presentation": {
+    "skin": {
+      "badge": "🛢️",
+      "titles": {
+        "start": "Settler"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "resource_wars",
+      "kind": "variant-package-contribution",
+      "payload": {
+        "id": "resource_wars",
+        "name": "Resource Wars",
+        "tagline": "The last oil well, the last aquifer — worth killing for.",
+        "worldName": "Ruinborn Wasteland — Resource Wars",
+        "lore": {
+          "premise": "Society collapsed fighting over the last remaining resources. Warlords control aquifers and refineries while free settlements scrounge in between.",
+          "canon": {
+            "mode": "append",
+            "items": [
+              "Aquifers and refineries are the primary strategic assets.",
+              "Warlord armies patrol the resource corridors."
+            ]
+          },
+          "rules": {
+            "mode": "append",
+            "items": [
+              "Resource control determines who eats and who starves.",
+              "Neutral trading posts are the only safe ground."
+            ]
+          },
+          "tone": "Gritty, resource-scarce conflict.",
+          "tropes": {
+            "mode": "replace",
+            "items": [
+              "Warlord fortress",
+              "Aquifer well",
+              "Refinery convoy",
+              "Trading post"
+            ]
+          }
+        },
+        "traits": {
+          "labelA": "Resource Access",
+          "labelB": "Faction Role",
+          "optionsA": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "aquifer",
+                "name": "Aquifer Access",
+                "mult": 1,
+                "weight": 1
+              },
+              {
+                "id": "refinery",
+                "name": "Refinery Access",
+                "mult": 1,
+                "weight": 1
+              }
+            ]
+          },
+          "optionsB": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "warlord",
+                "name": "Warlord Lieutenant",
+                "mult": 1,
+                "weight": 1
+              },
+              {
+                "id": "free",
+                "name": "Free Settler",
+                "mult": 1,
+                "weight": 1
+              }
+            ]
+          }
+        },
+        "origins": {
+          "mode": "append",
+          "items": [
+            {
+              "name": "Free Settler",
+              "stage": 0,
+              "resources": {}
+            },
+            {
+              "name": "Warlord Lieutenant",
+              "stage": 1,
+              "resources": {}
+            }
+          ]
+        },
+        "pool": {
+          "bodies": [
+            "Militia Build",
+            "Settler Frame"
+          ],
+          "aptitudes": [
+            "Convoy Defense",
+            "Water Rights Negotiation"
+          ],
+          "techniques": [
+            "Convoy Guard",
+            "Well Repair"
+          ],
+          "professions": [
+            "Settler",
+            "Lieutenant"
+          ],
+          "regions": [
+            "Aquifer Valley",
+            "Refinery Corridor"
+          ],
+          "places": [
+            "Trading Post",
+            "Warlord Gate"
+          ]
+        },
+        "skin": {
+          "badge": "🛢️",
+          "titles": {
+            "start": "Settler"
+          }
+        },
+        "mainId": "post_apocalyptic"
+      },
+      "provenance": {
+        "legacyId": "resource_wars",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/resource_wars.json",
+        "sourcePath": "",
+        "sourceHash": "3ae2274709e4b1cf249da589591e4560ae8af85f2c5df57ce8a26713f8de58d7"
+      }
+    },
+    "sourceHash": "1574d1b0fef24384cd6339387af8c8ce9462515a9f888dabaabc9a520df5c811",
+    "sourcePayloadHash": "3ae2274709e4b1cf249da589591e4560ae8af85f2c5df57ce8a26713f8de58d7",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "variants",
+      "legacyParent": "post_apocalyptic",
+      "classification": "multi-registry-contribution",
+      "mappedKeys": [
+        "lore",
+        "canon",
+        "worldRules",
+        "traits",
+        "origins",
+        "characterPools",
+        "scenarioContext"
+      ],
+      "mergePolicyCoverage": [
+        "content/lore/tropes",
+        "content/canon",
+        "content/worldRules",
+        "content/traits/optionsA",
+        "content/traits/optionsB",
+        "content/origins",
+        "content/characterPools"
+      ]
+    },
+    "rawLegacyAliases": [
+      "resource_wars"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "world-variant",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-parent-and-compatibility",
+        "compose-variant-contributions",
+        "resolve-merge-policy"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "dd847520ced639bc022d27610b4a6ec0d2620d871d6448a09fe5fc52f5377fcd"
+  }
+}

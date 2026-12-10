@@ -1,0 +1,179 @@
+{
+  "id": "content.story-premises.uncharted_territory",
+  "type": "story-premise",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Uncharted Territory",
+  "description": "The campaign explores places beyond established maps, routes or political control.",
+  "tags": [
+    "exploration",
+    "legacy-migrated",
+    "story-premises"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/story-premises/uncharted_territory.json",
+    "legacyIds": [
+      "story-premises:uncharted_territory"
+    ],
+    "legacyCategory": "story-premises",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Story premise remains distinct from a starting scenario; source composition directives are preserved.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "premise": {
+      "name": "Uncharted Territory",
+      "description": "The campaign explores places beyond established maps, routes or political control.",
+      "category": "exploration",
+      "categoryGroup": "special_conditions",
+      "compatibleWorlds": "*",
+      "requires": [],
+      "addsMechanics": [
+        "premise_uncharted_territory"
+      ],
+      "conflictsWith": [],
+      "overrides": [],
+      "ruleDirectives": [],
+      "creationFields": [],
+      "compatibilityMode": "warning",
+      "parameters": {
+        "intensity": "moderate",
+        "scope": "global"
+      },
+      "legacyPayload": {
+        "id": "uncharted_territory",
+        "name": "Uncharted Territory",
+        "description": "The campaign explores places beyond established maps, routes or political control.",
+        "type": "story_premise",
+        "category": "exploration",
+        "compatibleWorlds": "*",
+        "addsMechanics": [
+          "premise_uncharted_territory"
+        ],
+        "tags": [
+          "exploration"
+        ],
+        "conflictsWith": [],
+        "requires": [],
+        "overrides": [],
+        "ruleDirectives": [],
+        "creationFields": [],
+        "categoryGroup": "special_conditions",
+        "compatibilityMode": "warning",
+        "parameters": {
+          "intensity": "moderate",
+          "scope": "global"
+        }
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "uncharted_territory",
+      "kind": "story-premise",
+      "payload": {
+        "id": "uncharted_territory",
+        "name": "Uncharted Territory",
+        "description": "The campaign explores places beyond established maps, routes or political control.",
+        "type": "story_premise",
+        "category": "exploration",
+        "compatibleWorlds": "*",
+        "addsMechanics": [
+          "premise_uncharted_territory"
+        ],
+        "tags": [
+          "exploration"
+        ],
+        "conflictsWith": [],
+        "requires": [],
+        "overrides": [],
+        "ruleDirectives": [],
+        "creationFields": [],
+        "categoryGroup": "special_conditions",
+        "compatibilityMode": "warning",
+        "parameters": {
+          "intensity": "moderate",
+          "scope": "global"
+        }
+      },
+      "provenance": {
+        "legacyId": "uncharted_territory",
+        "legacyCategory": "story-premise",
+        "sourceFile": "engine/world-composition.js",
+        "snapshotFile": "story-premises/uncharted_territory.json",
+        "sourcePath": "",
+        "sourceHash": "0631bcd54ef7d8abbd7b1cff1e724e5b05d46ccaad01133bc4f0da77afcd313c"
+      }
+    },
+    "sourceHash": "92693de6c310ea45ee92974d1025662d2b492a2ca79f2aba3bc73d66f99a87b6",
+    "sourcePayloadHash": "0631bcd54ef7d8abbd7b1cff1e724e5b05d46ccaad01133bc4f0da77afcd313c",
+    "legacyAliases": [
+      "uncharted_territory"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "story-premises",
+      "sourceFile": "uncharted_territory.json",
+      "sourceFields": [
+        "addsMechanics",
+        "category",
+        "categoryGroup",
+        "compatibilityMode",
+        "compatibleWorlds",
+        "conflictsWith",
+        "creationFields",
+        "description",
+        "id",
+        "name",
+        "overrides",
+        "parameters",
+        "requires",
+        "ruleDirectives",
+        "tags",
+        "type"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "dd5c1018c23521e389118430d27ac3768a71f7bb8d5458cdffb92e46db8272e5"
+  }
+}

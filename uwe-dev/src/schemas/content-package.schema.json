@@ -1,0 +1,209 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "uwe://schemas/content-package.schema.json",
+  "title": "UWE Content Package Envelope",
+  "type": "object",
+  "required": [
+    "id",
+    "type",
+    "schemaVersion",
+    "version",
+    "name",
+    "provenance",
+    "dependencies",
+    "compatibility",
+    "contributions"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]*$"
+    },
+    "type": {
+      "type": "string",
+      "minLength": 1
+    },
+    "schemaVersion": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:-[0-9A-Za-z.-]+)?$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "description": {
+      "type": "string"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "provenance": {
+      "$ref": "#/$defs/provenance"
+    },
+    "dependencies": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/dependency"
+      }
+    },
+    "compatibility": {
+      "type": "object",
+      "properties": {
+        "foundations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "variants": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "capabilities": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "contributions": {
+      "type": "object",
+      "description": "Category-specific contributions. A package may contribute to multiple registries.",
+      "additionalProperties": true
+    },
+    "presentation": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "overrides": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/override"
+      }
+    },
+    "status": {
+      "enum": [
+        "active",
+        "deprecated",
+        "experimental",
+        "legacy-preserved"
+      ]
+    },
+    "extensions": {
+      "type": "object"
+    },
+    "references": {
+      "type": "array",
+      "items": {
+        "$ref": "uwe://schemas/cross-reference.schema.json"
+      }
+    }
+  },
+  "$defs": {
+    "provenance": {
+      "type": "object",
+      "required": [
+        "origin"
+      ],
+      "properties": {
+        "origin": {
+          "type": "string"
+        },
+        "sourceFile": {
+          "type": "string"
+        },
+        "legacyIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "legacyCategory": {
+          "type": "string"
+        },
+        "transformation": {
+          "type": "string"
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "dependency": {
+      "type": "object",
+      "required": [
+        "id"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "versionRange": {
+          "type": "string"
+        },
+        "optional": {
+          "type": "boolean"
+        },
+        "reason": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "override": {
+      "type": "object",
+      "required": [
+        "target",
+        "strategy"
+      ],
+      "properties": {
+        "target": {
+          "type": "string"
+        },
+        "strategy": {
+          "enum": [
+            "add",
+            "extend",
+            "replace",
+            "override",
+            "disable",
+            "remove",
+            "conflict"
+          ]
+        },
+        "fields": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "reason": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

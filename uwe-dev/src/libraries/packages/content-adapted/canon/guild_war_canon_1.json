@@ -1,0 +1,103 @@
+{
+  "id": "content.canon.guild_war_canon_1",
+  "type": "canon-entry",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "guild_war_canon_1",
+  "description": "",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/canon/guild_war_canon_1.json",
+    "legacyIds": [
+      "canon:guild_war_canon_1"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5a-direct-text-semantic-adapter-v1",
+    "notes": [
+      "Original source record retained without field loss in extensions.migrationRecord.",
+      "Authority/domain/category defaults are explicitly marked as migration classifications, not asserted source facts."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Legacy compatibility was not inferred where no explicit structured references existed."
+    ]
+  },
+  "contributions": {
+    "entry": {
+      "key": "guild_war_canon_1",
+      "statement": "Guilds control Gate access and charge raid fees.",
+      "authority": "provisional",
+      "scope": "variant",
+      "source": {
+        "type": "legacy-migration",
+        "id": "guild_war"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "guild_war_canon_1",
+      "kind": "definition",
+      "payload": {
+        "text": "Guilds control Gate access and charge raid fees.",
+        "scope": "variant"
+      },
+      "provenance": {
+        "legacyId": "guild_war",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/guild_war.json",
+        "sourcePath": "lore.canon.items[0]",
+        "sourceHash": "cee5777f1d732ee2c65dc2d339102540ffba8eea155f9addd977e88ecf26249c"
+      }
+    },
+    "sourceHash": "ce5c2b05be9ad8cc9696ff71711970da79d418be7d0581a1cd4eb3c77f4de171",
+    "sourcePayloadHash": "e658ed3424f83b330d37ca728b44d63cbb7e6b4649d5f2c3ca0811fcd6b15efb",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "canon",
+      "contributionKey": "entry",
+      "classification": "direct-text-field"
+    },
+    "rawLegacyAliases": [
+      "guild_war_canon_1"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "knowledge",
+      "subtype": null,
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "scope"
+        ],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-authority-and-scope",
+        "retrieve-context",
+        "apply-canon-or-lore-constraint",
+        "record-knowledge-reference"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "cb1cb6310f03cc0cec36b6fcec78d972c22877ce152673c7713b0a41e63ba20e"
+  }
+}

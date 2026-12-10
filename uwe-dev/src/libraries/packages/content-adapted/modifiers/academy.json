@@ -1,0 +1,264 @@
+{
+  "id": "content.modifiers.academy",
+  "type": "world-modifier",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Academy",
+  "description": "Adds an organized institution for teaching, examinations and student relationships.",
+  "tags": [
+    "institution",
+    "education"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/modifiers/academy.json",
+    "legacyIds": [
+      "modifiers:academy"
+    ],
+    "legacyCategory": "world-modifier",
+    "transformation": "h5.4a-safe-modifier-envelope-v1",
+    "notes": [
+      "Original record is preserved byte-semantically in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "foundations": [
+      "cultivation",
+      "wuxia",
+      "low_fantasy",
+      "high_fantasy",
+      "urban_fantasy",
+      "scifi",
+      "system_gates",
+      "tower_trials",
+      "custom"
+    ],
+    "notes": [
+      "Compatibility values retained as source values; identifier resolution is deferred to H5.4b."
+    ]
+  },
+  "contributions": {
+    "modifier": {
+      "scope": "mixed",
+      "contributions": {
+        "legacyPayload": {
+          "id": "academy",
+          "name": "Academy",
+          "description": "Adds an organized institution for teaching, examinations and student relationships.",
+          "type": "world_modifier",
+          "compatibleWorlds": [
+            "cultivation",
+            "wuxia",
+            "low_fantasy",
+            "high_fantasy",
+            "urban_fantasy",
+            "scifi",
+            "system_gates",
+            "tower_trials",
+            "custom"
+          ],
+          "addsMechanics": [
+            "academy_calendar",
+            "courses",
+            "examinations",
+            "student_relations"
+          ],
+          "ruleDirectives": [
+            "The academy has courses, examinations, schedules and student relationships that can generate ongoing events."
+          ],
+          "tags": [
+            "institution",
+            "education"
+          ],
+          "conflictsWith": [],
+          "requires": [],
+          "overrides": [],
+          "creationFields": [],
+          "category": "institution",
+          "categoryGroup": "civilization_society",
+          "compatibilityMode": "warning",
+          "parameters": {
+            "intensity": "moderate",
+            "scope": "global"
+          }
+        }
+      },
+      "compatibility": {
+        "mode": "warning",
+        "foundations": [
+          "cultivation",
+          "wuxia",
+          "low_fantasy",
+          "high_fantasy",
+          "urban_fantasy",
+          "scifi",
+          "system_gates",
+          "tower_trials",
+          "custom"
+        ]
+      },
+      "conflicts": [],
+      "requirements": [],
+      "mergePolicy": {
+        "legacy": "add"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "academy",
+      "kind": "world-modifier",
+      "payload": {
+        "id": "academy",
+        "name": "Academy",
+        "description": "Adds an organized institution for teaching, examinations and student relationships.",
+        "type": "world_modifier",
+        "compatibleWorlds": [
+          "cultivation",
+          "wuxia",
+          "low_fantasy",
+          "high_fantasy",
+          "urban_fantasy",
+          "scifi",
+          "system_gates",
+          "tower_trials",
+          "custom"
+        ],
+        "addsMechanics": [
+          "academy_calendar",
+          "courses",
+          "examinations",
+          "student_relations"
+        ],
+        "ruleDirectives": [
+          "The academy has courses, examinations, schedules and student relationships that can generate ongoing events."
+        ],
+        "tags": [
+          "institution",
+          "education"
+        ],
+        "conflictsWith": [],
+        "requires": [],
+        "overrides": [],
+        "creationFields": [],
+        "category": "institution",
+        "categoryGroup": "civilization_society",
+        "compatibilityMode": "warning",
+        "parameters": {
+          "intensity": "moderate",
+          "scope": "global"
+        }
+      },
+      "provenance": {
+        "legacyId": "academy",
+        "legacyCategory": "world-modifier",
+        "sourceFile": "engine/world-composition.js",
+        "snapshotFile": "modifiers/academy.json",
+        "sourcePath": "",
+        "sourceHash": "ef79483ca449abfefc6f75bf77ff9fecdfec83f410ad81652418f62e27a96d28"
+      }
+    },
+    "sourceHash": "409e3a8e94a2fe841d86707710e78fac44bd6b1d60092fea3a3f72e46299d9a6",
+    "sourcePayloadHash": "ef79483ca449abfefc6f75bf77ff9fecdfec83f410ad81652418f62e27a96d28",
+    "rawLegacyAliases": [
+      "academy"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "world-system",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-compatibility",
+        "apply-modifier-policy",
+        "recompute-derived-world-capabilities",
+        "record-world-system-change"
+      ],
+      "executionReadiness": "mechanically_complete_assumption_bounded",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true,
+      "resolvedDesignDecisions": [
+        "runtime-transition-values",
+        "priority-or-conflict-policy"
+      ]
+    },
+    "mechanizationSourceHash": "7d63d86e7e17819e7cf99c9ec4aea03c94677df86780d70d010ea76887023127",
+    "mechanicalCompletion": {
+      "completionVersion": "1.0.0",
+      "completionPhase": "H5.6k.1",
+      "completionMethod": "bounded_designed_completion",
+      "sourceFactsChanged": false,
+      "originalPayloadRetained": true,
+      "resolvedDecisions": [
+        {
+          "decision": "runtime-transition-values",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        },
+        {
+          "decision": "priority-or-conflict-policy",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        }
+      ],
+      "assumptions": [
+        "Generated behavior is a proposed standardized baseline, not recovered authorial intent.",
+        "No absent source fact, numerical resource pool, prerequisite, location coordinate, population or ownership is represented as source-defined.",
+        "Campaign-specific overrides may specialize this definition without changing the preserved legacy payload."
+      ],
+      "reviewStatus": "mechanically_complete_balance_or_context_review_required",
+      "requiresReview": true,
+      "transitionDefinition": {
+        "id": "content.modifiers.academy",
+        "domain": "world-system",
+        "stateModel": "campaign-scoped-authoritative-state",
+        "transactional": true,
+        "aiPolicy": "may_propose_and_narrate_but_engine_validates_and_commits",
+        "idempotency": "same_event_id_applied_once",
+        "activation": {
+          "mode": "campaign_configuration_toggle",
+          "default": "inactive_unless_selected_or_explicitly_enabled",
+          "stateField": "worldSystems.academy.active"
+        },
+        "transitions": [
+          {
+            "event": "enable",
+            "from": [
+              false
+            ],
+            "to": true
+          },
+          {
+            "event": "disable",
+            "from": [
+              true
+            ],
+            "to": false
+          }
+        ],
+        "effects": "only declared feature contributions; no implied numeric effects",
+        "conflictPolicy": "merge_non_conflicting; same-key conflict resolved by campaign override > modifier > variant > foundation > global; equal-priority conflict blocks commit and emits diagnostic"
+      },
+      "runtimeContract": "campaign-transition-v1"
+    }
+  }
+}

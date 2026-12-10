@@ -1,0 +1,254 @@
+{
+  "schemaCatalogVersion": 1,
+  "baseEnvelope": "content-package.schema.json",
+  "sharedDefinitions": "common-definitions.schema.json",
+  "crossReference": "cross-reference.schema.json",
+  "categories": {
+    "foundation": {
+      "schema": "categories/foundation.schema.json",
+      "packageType": "foundation",
+      "requiredContributionKeys": [
+        "worldModel",
+        "capabilities"
+      ]
+    },
+    "variant": {
+      "schema": "categories/variant.schema.json",
+      "packageType": "variant",
+      "requiredContributionKeys": [
+        "contributions"
+      ]
+    },
+    "modifier": {
+      "schema": "categories/modifier.schema.json",
+      "packageType": "world-modifier",
+      "requiredContributionKeys": [
+        "modifier"
+      ]
+    },
+    "progression-framework": {
+      "schema": "categories/progression-framework.schema.json",
+      "packageType": "progression-framework",
+      "requiredContributionKeys": [
+        "framework"
+      ]
+    },
+    "character-definition": {
+      "schema": "categories/character-definition.schema.json",
+      "packageType": "character-definition",
+      "requiredContributionKeys": [
+        "definition"
+      ]
+    },
+    "resource-model": {
+      "schema": "categories/resource-model.schema.json",
+      "packageType": "resource-model",
+      "requiredContributionKeys": [
+        "resourceModel"
+      ]
+    },
+    "organization": {
+      "schema": "categories/organization.schema.json",
+      "packageType": "organization",
+      "requiredContributionKeys": [
+        "organization"
+      ],
+      "description": "Reusable organizations and factions with membership, governance, territory, resources, diplomacy and autonomous development."
+    },
+    "lore-entry": {
+      "schema": "categories/lore-entry.schema.json",
+      "packageType": "lore-entry",
+      "requiredContributionKeys": [
+        "entry"
+      ]
+    },
+    "canon-entry": {
+      "schema": "categories/canon-entry.schema.json",
+      "packageType": "canon-entry",
+      "requiredContributionKeys": [
+        "entry"
+      ]
+    },
+    "world-rule": {
+      "schema": "categories/world-rule.schema.json",
+      "packageType": "world-rule",
+      "requiredContributionKeys": [
+        "rule"
+      ]
+    },
+    "scenario": {
+      "schema": "categories/scenario.schema.json",
+      "packageType": "starting-scenario",
+      "requiredContributionKeys": [
+        "scenario"
+      ]
+    },
+    "event-encounter": {
+      "schema": "categories/event-encounter.schema.json",
+      "packageType": "event-encounter",
+      "requiredContributionKeys": [
+        "definition"
+      ],
+      "description": "Reusable event and encounter definitions with deterministic triggers, validated resolution, outcomes and autonomous world simulation."
+    },
+    "narrative-profile": {
+      "schema": "categories/narrative-profile.schema.json",
+      "packageType": "narrative-profile",
+      "requiredContributionKeys": [
+        "profile"
+      ]
+    },
+    "organization-rank-ladder": {
+      "schema": "categories/organization-rank-ladder.schema.json",
+      "packageType": "organization-rank-ladder",
+      "requiredContributionKeys": [
+        "rankLadder"
+      ]
+    },
+    "story-premise": {
+      "schema": "categories/story-premise.schema.json",
+      "packageType": "story-premise",
+      "requiredContributionKeys": [
+        "premise"
+      ]
+    },
+    "world-location": {
+      "schema": "categories/world-location.schema.json",
+      "packageType": "world-location",
+      "requiredContributionKeys": [
+        "location"
+      ]
+    },
+    "world-region": {
+      "schema": "categories/world-region.schema.json",
+      "packageType": "world-region",
+      "requiredContributionKeys": [
+        "region"
+      ]
+    },
+    "narrative-convention": {
+      "schema": "categories/narrative-convention.schema.json",
+      "packageType": "narrative-convention",
+      "requiredContributionKeys": [
+        "convention"
+      ]
+    },
+    "cheat-preset": {
+      "schema": "categories/cheat-preset.schema.json",
+      "packageType": "cheat-preset",
+      "requiredContributionKeys": [
+        "cheatPreset"
+      ]
+    },
+    "calendar-model": {
+      "schema": "categories/calendar-model.schema.json",
+      "packageType": "calendar-model",
+      "requiredContributionKeys": [
+        "calendar"
+      ]
+    },
+    "legacy-preset-bundle": {
+      "schema": "categories/legacy-preset-bundle.schema.json",
+      "packageType": "legacy-preset-bundle",
+      "requiredContributionKeys": [
+        "bundle"
+      ]
+    },
+    "species": {
+      "schema": "categories/species.schema.json",
+      "packageType": "species",
+      "requiredContributionKeys": [
+        "definition"
+      ]
+    },
+    "lineage": {
+      "schema": "categories/lineage.schema.json",
+      "packageType": "lineage",
+      "requiredContributionKeys": [
+        "definition"
+      ]
+    },
+    "skill": {
+      "schema": "categories/skill.schema.json",
+      "packageType": "skill",
+      "requiredContributionKeys": [
+        "definition"
+      ]
+    },
+    "ability": {
+      "schema": "categories/ability.schema.json",
+      "packageType": "ability",
+      "requiredContributionKeys": [
+        "definition"
+      ]
+    },
+    "profession": {
+      "schema": "categories/profession.schema.json",
+      "packageType": "profession",
+      "requiredContributionKeys": [
+        "definition"
+      ]
+    },
+    "character-origin": {
+      "schema": "categories/character-origin.schema.json",
+      "packageType": "character-origin",
+      "requiredContributionKeys": [
+        "origin"
+      ],
+      "description": "Reusable character origin definitions, distinct from profession, lineage and starting scenario."
+    }
+  },
+  "registryMappings": {
+    "foundations": "foundation",
+    "variants": "variant",
+    "world-modifiers": "modifier",
+    "progression": "progression-framework",
+    "species": "character-definition",
+    "lineages": "character-definition",
+    "attributes": "character-definition",
+    "skills": "character-definition",
+    "abilities": "character-definition",
+    "professions": "character-definition",
+    "archetypes": "character-definition",
+    "origins": "character-origin",
+    "resources": "resource-model",
+    "organizations": "organization",
+    "factions": "organization",
+    "lore": "lore-entry",
+    "canon": "canon-entry",
+    "world-rules": "world-rule",
+    "scenarios": "scenario",
+    "events": "event-encounter",
+    "encounters": "event-encounter",
+    "narrative": "narrative-profile",
+    "faction-ranks": "organization-rank-ladder",
+    "character-traits": "character-definition",
+    "advantages": "character-definition",
+    "resource-models": "resource-model",
+    "resource-model": "resource-model",
+    "story-premises": "story-premise",
+    "locations": "world-location",
+    "regions": "world-region",
+    "narrative-conventions": "narrative-convention",
+    "cheat-presets": "cheat-preset",
+    "calendars": "calendar-model",
+    "legacy-preset-bundles": "legacy-preset-bundle"
+  },
+  "notes": [
+    "Several related registries intentionally share a category schema while retaining distinct definition.kind values.",
+    "Cross-library reference integrity is validated at package registration/composition time, not by JSON Schema alone.",
+    "Category schemas validate the package envelope plus category-specific contribution payloads.",
+    "Institutional faction rank ladders use a dedicated package type and remain separate from character power progression frameworks.",
+    "Story premises, world locations, world regions and narrative conventions have dedicated schemas and remain separate semantic libraries; narrative conventions are narration-only.",
+    "Preset cheats are a separate reusable package type; they are not conflated with character advantages, secret inheritance or unlimited freeform cheat controls.",
+    "H5.5g adds source-backed calendar models and archival legacy-preset bridge packages. Legacy preset bundles remain non-activating compatibility records, not replacement foundations.",
+    "H5.5g adds source-backed calendar models and archival legacy-preset bridge packages. Legacy preset bundles remain non-activating compatibility records, not replacement foundations.",
+    "H5.5g adds source-backed calendar models and archival legacy-preset bridge packages. Legacy preset bundles remain non-activating compatibility records, not replacement foundations.",
+    "H5.5g adds source-backed calendar models and archival legacy-preset bridge packages. Legacy preset bundles remain non-activating compatibility records, not replacement foundations.",
+    "H5.6g gives character origins a dedicated semantic package type; origins are distinct from species, lineage, profession, advantages and campaign starting scenarios."
+  ],
+  "packageDescriptor": "package-descriptor.schema.json",
+  "packageCatalog": "package-catalog.schema.json",
+  "packageLock": "package-lock.schema.json",
+  "packageContributionLoader": "../engine/package-contribution-loader.js"
+}

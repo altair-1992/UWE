@@ -1,0 +1,109 @@
+{
+  "id": "content.lore.beast_taming_premise",
+  "type": "lore-entry",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Beast Tamer Cultivator",
+  "description": "",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/lore/beast_taming_premise.json",
+    "legacyIds": [
+      "lore:beast_taming_premise"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5a-direct-text-semantic-adapter-v1",
+    "notes": [
+      "Original source record retained without field loss in extensions.migrationRecord.",
+      "Authority/domain/category defaults are explicitly marked as migration classifications, not asserted source facts."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Legacy compatibility was not inferred where no explicit structured references existed."
+    ]
+  },
+  "contributions": {
+    "entry": {
+      "key": "beast_taming_premise",
+      "title": "Beast Tamer Cultivator",
+      "body": "You cultivate alongside spirit beasts, forming bonds that let you fight as one. Taming sects raise loyal companions while others see beasts as mere resources.",
+      "category": "variant",
+      "tags": [],
+      "visibility": "known",
+      "retrievalHints": [
+        "variant"
+      ]
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "beast_taming_premise",
+      "kind": "definition",
+      "payload": {
+        "title": "Beast Tamer Cultivator",
+        "text": "You cultivate alongside spirit beasts, forming bonds that let you fight as one. Taming sects raise loyal companions while others see beasts as mere resources.",
+        "scope": "variant"
+      },
+      "provenance": {
+        "legacyId": "beast_taming",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/beast_taming.json",
+        "sourcePath": "lore.premise",
+        "sourceHash": "13440237c309f7bbd51575a2496fadff60d015980a36bdcaf054d0cb0fd56f3c"
+      }
+    },
+    "sourceHash": "eb136658e11271ed2cf078f8b24c0973e2c6b9b4b9b1b71139aa9434febfd38e",
+    "sourcePayloadHash": "8b1edb7d61f634d6679eb31cbebb470afd31d4b8cf222cf5f597c59534fc08d7",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "lore",
+      "contributionKey": "entry",
+      "classification": "direct-text-field"
+    },
+    "rawLegacyAliases": [
+      "beast_taming_premise"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "knowledge",
+      "subtype": null,
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "scope"
+        ],
+        "keywordCandidates": {
+          "tags": [
+            "cultivation"
+          ],
+          "candidateEffectFamilies": [
+            "cultivation"
+          ],
+          "evidence": "name-description-and-preserved-payload-keyword-match"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-authority-and-scope",
+        "retrieve-context",
+        "apply-canon-or-lore-constraint",
+        "record-knowledge-reference"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "0fb1ae741798ae9fd3afd935d2c4101ad7b1bd903d4d7ed7664ecc7bea04a9ab"
+  }
+}

@@ -1,0 +1,29 @@
+UWE v2.0 Beta 2 — Phase H5.5d QA Summary
+
+Narrative migration:
+- H5.1 narrative snapshots: 17/17 matched H5.2 narrative-profile source payloads.
+- Canonical narrative-profile packages: 17/17 generated.
+- Actual narrative-profile schema validation: 17/17 passed.
+- Legacy control-driven profiles: 8.
+- Metadata-only profiles retained without synthetic controls: 9.
+- Legacy control metrics preserved exactly: 25.
+- Complete source records and SHA-256 hashes: 17/17 verified.
+- Deterministic adapter regeneration: passed.
+- Presentation-only boundary checks: passed.
+
+Project QA:
+- Node/MJS test scripts: 67 passed, 0 failed.
+- JavaScript/MJS syntax checks: 155 passed, 0 failed.
+- JSON files parsed: 17,684 passed, 0 failed (directories whose names end in .json excluded).
+- Beta 2 smoke checks: passed.
+- Standalone HTML build: passed.
+- Active package catalog: 0 packages (intentionally unchanged).
+- Active package lock: 0 packages (intentionally unchanged).
+
+Not performed:
+- Browser interaction testing beyond automated source/smoke tests.
+- Android physical-device acceptance testing.
+- Live AI-provider workflows.
+
+Conclusion:
+H5.5d closes the missed narrative-profile adapter gap. It does not activate the migrated packages or claim completion of the remaining H5.5 content categories.

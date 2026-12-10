@@ -1,0 +1,340 @@
+{
+  "id": "content.organization-rank-ladders.post_apocalyptic",
+  "type": "organization-rank-ladder",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "post apocalyptic institutional ranks",
+  "description": "Legacy faction/organization rank sequence.",
+  "tags": [
+    "institutional-ranks",
+    "legacy-migrated"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/faction-ranks/",
+    "legacyIds": [
+      "organization-rank-ladder:post_apocalyptic"
+    ],
+    "legacyCategory": "legacy-faction-ranks",
+    "transformation": "h5.5c-institutional-rank-ladder-adapter-v1",
+    "notes": [
+      "Institutional ranks are kept separate from character power progression.",
+      "Rank order follows the explicit legacy factionRanks[index] source path.",
+      "Original individual rank records are preserved in extensions.migrationRecords."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No organization ownership is inferred; source records identify the legacy preset but not a specific organization instance."
+    ]
+  },
+  "contributions": {
+    "rankLadder": {
+      "name": "post apocalyptic ranks",
+      "kind": "institutional",
+      "ranks": [
+        {
+          "id": "post_apocalyptic.institutional-rank-01",
+          "name": "Drifter",
+          "order": 0,
+          "legacyRecordId": "progression_post_apocalyptic_rank_1",
+          "sourceHash": "6106ed4fe738ab3e6b71b7ac6c612a6e27a5708d404e52dedb3a2e953054b76c"
+        },
+        {
+          "id": "post_apocalyptic.institutional-rank-02",
+          "name": "Scavenger",
+          "order": 1,
+          "legacyRecordId": "progression_post_apocalyptic_rank_2",
+          "sourceHash": "4c6c517a05e08e4fe90ee3c41d205b9e7f4a31aad6c588dca0987b0257fc9b85"
+        },
+        {
+          "id": "post_apocalyptic.institutional-rank-03",
+          "name": "Outrider",
+          "order": 2,
+          "legacyRecordId": "progression_post_apocalyptic_rank_3",
+          "sourceHash": "166d4a0f78f1d9b83eb1ebe5e306b13a411b4c8792f5b42cace89d420940c8a3"
+        },
+        {
+          "id": "post_apocalyptic.institutional-rank-04",
+          "name": "Quartermaster",
+          "order": 3,
+          "legacyRecordId": "progression_post_apocalyptic_rank_4",
+          "sourceHash": "463c280f60920515f6c326a2812c4c0a058be65063440bea50480188661517ab"
+        },
+        {
+          "id": "post_apocalyptic.institutional-rank-05",
+          "name": "Haven Chief",
+          "order": 4,
+          "legacyRecordId": "progression_post_apocalyptic_rank_5",
+          "sourceHash": "250d703f67c746e8772ff6af2d5a7b1012290443176d8416499aa532de07607a"
+        }
+      ]
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecords": [
+      {
+        "id": "progression_post_apocalyptic_rank_1",
+        "kind": "definition",
+        "payload": {
+          "rank": "Drifter"
+        },
+        "provenance": {
+          "legacyId": "post_apocalyptic",
+          "legacyCategory": "legacy-preset",
+          "sourceFile": "data/presets.js",
+          "snapshotFile": "legacy-presets/post_apocalyptic.json",
+          "sourcePath": "factionRanks[0]",
+          "sourceHash": "9971a4f3a6689de3aace9fa1c0f31e64e7f6ec9d3b686ddc6cdefa60834d5022",
+          "alternateSources": [
+            {
+              "legacyId": "post_apocalyptic",
+              "legacyCategory": "legacy-progression-framework",
+              "sourceFile": "data/progression-frameworks.js",
+              "snapshotFile": "progression/post_apocalyptic.json",
+              "sourcePath": "factionRanks[0]",
+              "sourceHash": "0a266f2f248d3c37b84f7f8a1fc9901d01caa6eed2381a80813c84e384966e74"
+            }
+          ]
+        }
+      },
+      {
+        "id": "progression_post_apocalyptic_rank_2",
+        "kind": "definition",
+        "payload": {
+          "rank": "Scavenger"
+        },
+        "provenance": {
+          "legacyId": "post_apocalyptic",
+          "legacyCategory": "legacy-preset",
+          "sourceFile": "data/presets.js",
+          "snapshotFile": "legacy-presets/post_apocalyptic.json",
+          "sourcePath": "factionRanks[1]",
+          "sourceHash": "9971a4f3a6689de3aace9fa1c0f31e64e7f6ec9d3b686ddc6cdefa60834d5022",
+          "alternateSources": [
+            {
+              "legacyId": "post_apocalyptic",
+              "legacyCategory": "legacy-progression-framework",
+              "sourceFile": "data/progression-frameworks.js",
+              "snapshotFile": "progression/post_apocalyptic.json",
+              "sourcePath": "factionRanks[1]",
+              "sourceHash": "0a266f2f248d3c37b84f7f8a1fc9901d01caa6eed2381a80813c84e384966e74"
+            }
+          ]
+        }
+      },
+      {
+        "id": "progression_post_apocalyptic_rank_3",
+        "kind": "definition",
+        "payload": {
+          "rank": "Outrider"
+        },
+        "provenance": {
+          "legacyId": "post_apocalyptic",
+          "legacyCategory": "legacy-preset",
+          "sourceFile": "data/presets.js",
+          "snapshotFile": "legacy-presets/post_apocalyptic.json",
+          "sourcePath": "factionRanks[2]",
+          "sourceHash": "9971a4f3a6689de3aace9fa1c0f31e64e7f6ec9d3b686ddc6cdefa60834d5022",
+          "alternateSources": [
+            {
+              "legacyId": "post_apocalyptic",
+              "legacyCategory": "legacy-progression-framework",
+              "sourceFile": "data/progression-frameworks.js",
+              "snapshotFile": "progression/post_apocalyptic.json",
+              "sourcePath": "factionRanks[2]",
+              "sourceHash": "0a266f2f248d3c37b84f7f8a1fc9901d01caa6eed2381a80813c84e384966e74"
+            }
+          ]
+        }
+      },
+      {
+        "id": "progression_post_apocalyptic_rank_4",
+        "kind": "definition",
+        "payload": {
+          "rank": "Quartermaster"
+        },
+        "provenance": {
+          "legacyId": "post_apocalyptic",
+          "legacyCategory": "legacy-preset",
+          "sourceFile": "data/presets.js",
+          "snapshotFile": "legacy-presets/post_apocalyptic.json",
+          "sourcePath": "factionRanks[3]",
+          "sourceHash": "9971a4f3a6689de3aace9fa1c0f31e64e7f6ec9d3b686ddc6cdefa60834d5022",
+          "alternateSources": [
+            {
+              "legacyId": "post_apocalyptic",
+              "legacyCategory": "legacy-progression-framework",
+              "sourceFile": "data/progression-frameworks.js",
+              "snapshotFile": "progression/post_apocalyptic.json",
+              "sourcePath": "factionRanks[3]",
+              "sourceHash": "0a266f2f248d3c37b84f7f8a1fc9901d01caa6eed2381a80813c84e384966e74"
+            }
+          ]
+        }
+      },
+      {
+        "id": "progression_post_apocalyptic_rank_5",
+        "kind": "definition",
+        "payload": {
+          "rank": "Haven Chief"
+        },
+        "provenance": {
+          "legacyId": "post_apocalyptic",
+          "legacyCategory": "legacy-preset",
+          "sourceFile": "data/presets.js",
+          "snapshotFile": "legacy-presets/post_apocalyptic.json",
+          "sourcePath": "factionRanks[4]",
+          "sourceHash": "9971a4f3a6689de3aace9fa1c0f31e64e7f6ec9d3b686ddc6cdefa60834d5022",
+          "alternateSources": [
+            {
+              "legacyId": "post_apocalyptic",
+              "legacyCategory": "legacy-progression-framework",
+              "sourceFile": "data/progression-frameworks.js",
+              "snapshotFile": "progression/post_apocalyptic.json",
+              "sourcePath": "factionRanks[4]",
+              "sourceHash": "0a266f2f248d3c37b84f7f8a1fc9901d01caa6eed2381a80813c84e384966e74"
+            }
+          ]
+        }
+      }
+    ],
+    "sourceHashes": [
+      "6106ed4fe738ab3e6b71b7ac6c612a6e27a5708d404e52dedb3a2e953054b76c",
+      "4c6c517a05e08e4fe90ee3c41d205b9e7f4a31aad6c588dca0987b0257fc9b85",
+      "166d4a0f78f1d9b83eb1ebe5e306b13a411b4c8792f5b42cace89d420940c8a3",
+      "463c280f60920515f6c326a2812c4c0a058be65063440bea50480188661517ab",
+      "250d703f67c746e8772ff6af2d5a7b1012290443176d8416499aa532de07607a"
+    ],
+    "legacyAliases": [
+      "post_apocalyptic"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "faction-ranks",
+      "legacyPresetId": "post_apocalyptic",
+      "rankCount": 5,
+      "orderSource": "provenance.sourcePath factionRanks[index]"
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "organization",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-rank-and-authority",
+        "validate-membership-or-succession",
+        "apply-organizational-transition",
+        "record-organization-event"
+      ],
+      "executionReadiness": "mechanically_complete_assumption_bounded",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true,
+      "resolvedDesignDecisions": [
+        "runtime-transition-values",
+        "priority-or-conflict-policy"
+      ]
+    },
+    "mechanizationSourceHash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "mechanicalCompletion": {
+      "completionVersion": "1.0.0",
+      "completionPhase": "H5.6k.1",
+      "completionMethod": "bounded_designed_completion",
+      "sourceFactsChanged": false,
+      "originalPayloadRetained": true,
+      "resolvedDecisions": [
+        {
+          "decision": "runtime-transition-values",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        },
+        {
+          "decision": "priority-or-conflict-policy",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        }
+      ],
+      "assumptions": [
+        "Generated behavior is a proposed standardized baseline, not recovered authorial intent.",
+        "No absent source fact, numerical resource pool, prerequisite, location coordinate, population or ownership is represented as source-defined.",
+        "Campaign-specific overrides may specialize this definition without changing the preserved legacy payload."
+      ],
+      "reviewStatus": "mechanically_complete_balance_or_context_review_required",
+      "requiresReview": true,
+      "transitionDefinition": {
+        "id": "content.organization-rank-ladders.post_apocalyptic",
+        "domain": "organization",
+        "stateModel": "campaign-scoped-authoritative-state",
+        "transactional": true,
+        "aiPolicy": "may_propose_and_narrate_but_engine_validates_and_commits",
+        "idempotency": "same_event_id_applied_once",
+        "rankTransitions": [
+          {
+            "rankId": "post_apocalyptic.institutional-rank-01",
+            "order": 0,
+            "nextRankId": "post_apocalyptic.institutional-rank-02",
+            "previousRankId": null
+          },
+          {
+            "rankId": "post_apocalyptic.institutional-rank-02",
+            "order": 1,
+            "nextRankId": "post_apocalyptic.institutional-rank-03",
+            "previousRankId": "post_apocalyptic.institutional-rank-01"
+          },
+          {
+            "rankId": "post_apocalyptic.institutional-rank-03",
+            "order": 2,
+            "nextRankId": "post_apocalyptic.institutional-rank-04",
+            "previousRankId": "post_apocalyptic.institutional-rank-02"
+          },
+          {
+            "rankId": "post_apocalyptic.institutional-rank-04",
+            "order": 3,
+            "nextRankId": "post_apocalyptic.institutional-rank-05",
+            "previousRankId": "post_apocalyptic.institutional-rank-03"
+          },
+          {
+            "rankId": "post_apocalyptic.institutional-rank-05",
+            "order": 4,
+            "nextRankId": null,
+            "previousRankId": "post_apocalyptic.institutional-rank-04"
+          }
+        ],
+        "membershipTransitions": [
+          "apply",
+          "accept",
+          "reject",
+          "suspend",
+          "reinstate",
+          "leave",
+          "expel"
+        ],
+        "promotionPolicy": "requires_authorized_leader_or_delegated_authority_and_recorded_reason",
+        "demotionPolicy": "requires_authorized_review_and_recorded_reason",
+        "rankOrder": "preserve_explicit_legacy_order",
+        "characterPowerProgression": "independent_from_institutional_rank",
+        "conflictPolicy": "rank changes are serialized per organization; explicit authority and recorded reason required; competing changes reject with diagnostic"
+      },
+      "runtimeContract": "campaign-transition-v1"
+    }
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "id": "academy_tournament",
+  "kind": "variant-package-contribution",
+  "payload": {
+    "id": "academy_tournament",
+    "name": "Academy Tournament",
+    "tagline": "The inter-academy games decide who is the best — prove it.",
+    "worldName": "Rising Star Academy — Academy Tournament",
+    "lore": {
+      "premise": "You are competing in the inter-academy tournament where schools battle for prestige, scholarships, and bragging rights. Every match is televised.",
+      "canon": {
+        "mode": "append",
+        "items": [
+          "Tournament brackets determine advancement through single elimination.",
+          "Winning brings scholarships, sponsorships, and academy prestige.",
+          "Spectator crowds and media cover every major match."
+        ]
+      },
+      "rules": {
+        "mode": "append",
+        "items": [
+          "Tournament rules forbid lethal force and outside interference.",
+          "Injury forfeits the match but not the tournament."
+        ]
+      },
+      "tone": "Competitive tournament, school pride, public spectacle.",
+      "tropes": {
+        "mode": "replace",
+        "items": [
+          "Inter-academy tournament",
+          "Champion bracket",
+          "Spectator crowd",
+          "Tournament arc"
+        ]
+      }
+    },
+    "traits": {
+      "labelA": "Fighting Style",
+      "labelB": "Tournament Role",
+      "optionsA": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "striker",
+            "name": "Striker",
+            "mult": 1.2,
+            "weight": 8
+          },
+          {
+            "id": "grappler",
+            "name": "Grappler",
+            "mult": 1.15,
+            "weight": 9
+          }
+        ]
+      },
+      "optionsB": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "dark_horse",
+            "name": "Dark Horse",
+            "mult": 1.1,
+            "weight": 12
+          },
+          {
+            "id": "favorite",
+            "name": "Tournament Favorite",
+            "mult": 1.25,
+            "weight": 5
+          }
+        ]
+      }
+    },
+    "origins": {
+      "mode": "append",
+      "items": [
+        {
+          "name": "Academy Representative",
+          "stage": 0,
+          "resources": {}
+        },
+        {
+          "name": "Underdog Entrant",
+          "stage": 1,
+          "resources": {}
+        }
+      ]
+    },
+    "pool": {
+      "bodies": [
+        "Athlete Frame",
+        "Competitor Build"
+      ],
+      "aptitudes": [
+        "Tournament Fighting",
+        "Crowd Performance"
+      ],
+      "techniques": [
+        "Finisher Move",
+        "Crowd Roar"
+      ],
+      "professions": [
+        "Student Athlete",
+        "Tournament Competitor"
+      ],
+      "regions": [
+        "Tournament Arena",
+        "Academy Stadium"
+      ],
+      "places": [
+        "Fighter's Tunnel",
+        "Winner's Podium"
+      ]
+    },
+    "skin": {
+      "badge": "🏆",
+      "titles": {
+        "start": "Competitor"
+      }
+    },
+    "mainId": "shounen"
+  },
+  "provenance": {
+    "legacyId": "academy_tournament",
+    "legacyCategory": "legacy-variant",
+    "sourceFile": "data/preset-variants.js",
+    "snapshotFile": "variants/academy_tournament.json",
+    "sourcePath": "",
+    "sourceHash": "04601f2603b8929c542d61324fe841b8701d16a28604b19e2319f528db2f064f"
+  }
+}

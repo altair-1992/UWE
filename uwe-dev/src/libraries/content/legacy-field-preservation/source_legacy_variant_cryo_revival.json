@@ -1,0 +1,131 @@
+{
+  "id": "source_legacy_variant_cryo_revival",
+  "kind": "source-record-preservation",
+  "payload": {
+    "id": "cryo_revival",
+    "name": "Cryo Sleeper Revival",
+    "tagline": "You woke up centuries late. The world moved on without you.",
+    "worldName": "Ruinborn Wasteland — Cryo Sleeper Revival",
+    "lore": {
+      "premise": "You were placed in cryogenic stasis before the fall and revived into a world that forgot you existed. Facilities are decaying and wake-up pods are failing.",
+      "canon": {
+        "mode": "append",
+        "items": [
+          "Cryo facilities are failing and power is fading.",
+          "Most sleepers never woke; you are among the few."
+        ]
+      },
+      "rules": {
+        "mode": "append",
+        "items": [
+          "Cryo sickness fades over days of activity.",
+          "Pre-fall knowledge is valuable but often outdated."
+        ]
+      },
+      "tone": "Lonely, displaced awakening.",
+      "tropes": {
+        "mode": "replace",
+        "items": [
+          "Cryo pod",
+          "Decaying facility",
+          "Pre-fall archive",
+          "Lost sleeper"
+        ]
+      }
+    },
+    "traits": {
+      "labelA": "Cryo Sickness",
+      "labelB": "Facility Role",
+      "optionsA": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "fading",
+            "name": "Fading Cryo Sickness",
+            "mult": 0.9,
+            "weight": 1
+          },
+          {
+            "id": "clear",
+            "name": "Cleared Mind",
+            "mult": 1,
+            "weight": 1
+          }
+        ]
+      },
+      "optionsB": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "technician",
+            "name": "Facility Technician",
+            "mult": 1,
+            "weight": 1
+          },
+          {
+            "id": "civilian",
+            "name": "Pre-Fall Civilian",
+            "mult": 1,
+            "weight": 1
+          }
+        ]
+      }
+    },
+    "origins": {
+      "mode": "append",
+      "items": [
+        {
+          "name": "Revived Sleeper",
+          "stage": 0,
+          "resources": {}
+        },
+        {
+          "name": "Facility Technician",
+          "stage": 1,
+          "resources": {}
+        }
+      ]
+    },
+    "pool": {
+      "bodies": [
+        "Cryo-Weakened Frame",
+        "Technician Build"
+      ],
+      "aptitudes": [
+        "Facility Maintenance",
+        "Pre-Fall Knowledge"
+      ],
+      "techniques": [
+        "Pod Repair",
+        "Power Cell Swap"
+      ],
+      "professions": [
+        "Technician",
+        "Archivist"
+      ],
+      "regions": [
+        "Cryo Facility",
+        "Stasis Wing"
+      ],
+      "places": [
+        "Control Room",
+        "Pod Bay"
+      ]
+    },
+    "skin": {
+      "badge": "❄️",
+      "titles": {
+        "start": "Sleeper"
+      }
+    },
+    "mainId": "post_apocalyptic"
+  },
+  "provenance": {
+    "legacyId": "cryo_revival",
+    "legacyCategory": "legacy-variant",
+    "sourceFile": "data/preset-variants.js",
+    "snapshotFile": "variants/cryo_revival.json",
+    "sourcePath": "",
+    "sourceHash": "c57adcf9fc5d0b95c66bf697ce766232ba084bdd6a45fae3445e6117cae18660"
+  }
+}

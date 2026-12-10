@@ -1,0 +1,179 @@
+{
+  "id": "content.story-premises.lost_civilization",
+  "type": "story-premise",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Lost Civilization",
+  "description": "The campaign uncovers the remains, history and consequences of a vanished civilization.",
+  "tags": [
+    "exploration",
+    "legacy-migrated",
+    "story-premises"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/story-premises/lost_civilization.json",
+    "legacyIds": [
+      "story-premises:lost_civilization"
+    ],
+    "legacyCategory": "story-premises",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Story premise remains distinct from a starting scenario; source composition directives are preserved.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "premise": {
+      "name": "Lost Civilization",
+      "description": "The campaign uncovers the remains, history and consequences of a vanished civilization.",
+      "category": "exploration",
+      "categoryGroup": "special_conditions",
+      "compatibleWorlds": "*",
+      "requires": [],
+      "addsMechanics": [
+        "premise_lost_civilization"
+      ],
+      "conflictsWith": [],
+      "overrides": [],
+      "ruleDirectives": [],
+      "creationFields": [],
+      "compatibilityMode": "warning",
+      "parameters": {
+        "intensity": "moderate",
+        "scope": "global"
+      },
+      "legacyPayload": {
+        "id": "lost_civilization",
+        "name": "Lost Civilization",
+        "description": "The campaign uncovers the remains, history and consequences of a vanished civilization.",
+        "type": "story_premise",
+        "category": "exploration",
+        "compatibleWorlds": "*",
+        "addsMechanics": [
+          "premise_lost_civilization"
+        ],
+        "tags": [
+          "exploration"
+        ],
+        "conflictsWith": [],
+        "requires": [],
+        "overrides": [],
+        "ruleDirectives": [],
+        "creationFields": [],
+        "categoryGroup": "special_conditions",
+        "compatibilityMode": "warning",
+        "parameters": {
+          "intensity": "moderate",
+          "scope": "global"
+        }
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "lost_civilization",
+      "kind": "story-premise",
+      "payload": {
+        "id": "lost_civilization",
+        "name": "Lost Civilization",
+        "description": "The campaign uncovers the remains, history and consequences of a vanished civilization.",
+        "type": "story_premise",
+        "category": "exploration",
+        "compatibleWorlds": "*",
+        "addsMechanics": [
+          "premise_lost_civilization"
+        ],
+        "tags": [
+          "exploration"
+        ],
+        "conflictsWith": [],
+        "requires": [],
+        "overrides": [],
+        "ruleDirectives": [],
+        "creationFields": [],
+        "categoryGroup": "special_conditions",
+        "compatibilityMode": "warning",
+        "parameters": {
+          "intensity": "moderate",
+          "scope": "global"
+        }
+      },
+      "provenance": {
+        "legacyId": "lost_civilization",
+        "legacyCategory": "story-premise",
+        "sourceFile": "engine/world-composition.js",
+        "snapshotFile": "story-premises/lost_civilization.json",
+        "sourcePath": "",
+        "sourceHash": "be76b1dab3a93a9d8178b5c8852208358d8ba2c6399ea535b9a085ecfff608b0"
+      }
+    },
+    "sourceHash": "64714692089d0f5555b9b64da35cd5997a17b6972da1a5b1afeb8a8201705b8d",
+    "sourcePayloadHash": "be76b1dab3a93a9d8178b5c8852208358d8ba2c6399ea535b9a085ecfff608b0",
+    "legacyAliases": [
+      "lost_civilization"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "story-premises",
+      "sourceFile": "lost_civilization.json",
+      "sourceFields": [
+        "addsMechanics",
+        "category",
+        "categoryGroup",
+        "compatibilityMode",
+        "compatibleWorlds",
+        "conflictsWith",
+        "creationFields",
+        "description",
+        "id",
+        "name",
+        "overrides",
+        "parameters",
+        "requires",
+        "ruleDirectives",
+        "tags",
+        "type"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "a404026dd70744db36e69e834e3b5103d7cc1e79477f169f4232f9e4bcd4fa5f"
+  }
+}

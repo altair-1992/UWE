@@ -1,0 +1,160 @@
+{
+  "id": "urban_fantasy",
+  "kind": "legacy-bundle",
+  "payload": {
+    "id": "urban_fantasy",
+    "name": "Midnight Veil City",
+    "genre": "Urban Fantasy / Hidden Arcana & Night Courts",
+    "description": "Hidden covens, spirit pacts, leyline wards, and nocturnal politics beneath modern city lights.",
+    "defaultRules": "The Veil hides magic from ordinary mortals; blood pacts, spirit favors, and ward territory shape night affairs.",
+    "narrationDirective": "Narrate with moody nocturnal urban fantasy: contrast modern streets and neon with hidden leylines, spirit bargains, coven politics, and keeping the Veil intact.",
+    "lore": {
+      "premise": "Beneath the modern city is a hidden world kept secret by the Veil: spirits, practitioners, Courts that rule districts at night, and old bargains between them. Ordinary people sometimes see through the Veil and are pulled in. A thinning Veil threatens a collision between worlds.",
+      "canon": [
+        "The Veil hides the supernatural from most people; those with Sight can perceive it.",
+        "Courts (Night, Dawn, Iron, Tide and others) claim territory and enforce their own laws.",
+        "Practitioners use rituals, charms and bargains; true power comes from deals, bloodlines or places of power.",
+        "Wardens enforce the Veil's secrecy and arbitrate disputes between Courts.",
+        "Spirits, fae, ghosts and other beings coexist uneasily with the mundane city.",
+        "Mundane authorities (police, press, corporations) are unaware, deceived or quietly complicit."
+      ],
+      "rules": [
+        "The Veil must hold; open displays of magic invite Warden attention.",
+        "Bargains are binding; wording, price and consequences matter.",
+        "Names, iron, salt, thresholds and invitations carry rules and power.",
+        "Ordinary life (job, rent, relationships) is real pressure that interacts with the supernatural.",
+        "Courts retaliate for insult or trespass; debts are remembered."
+      ],
+      "tone": "Moody, witty, modern with uncanny menace",
+      "tropes": [
+        "Bargain with a spirit",
+        "Night Court politics",
+        "Veil breach",
+        "Sensitive pulled in",
+        "Haunted location case"
+      ]
+    },
+    "calendar": {
+      "minutesPerDay": 1440,
+      "daysPerYear": 365,
+      "startYear": 2026
+    },
+    "progression": {
+      "name": "Veil Initiation",
+      "baseNeed": 100,
+      "stages": [
+        {
+          "name": "Veil Initiate"
+        },
+        {
+          "name": "Ward Adept"
+        },
+        {
+          "name": "Court Arbiter"
+        },
+        {
+          "name": "Arch-Mage / Night Regent"
+        }
+      ]
+    },
+    "traits": {
+      "labelA": "Arcane Tradition",
+      "labelB": "Night Affinity",
+      "optionsA": [
+        {
+          "id": "sigil_craft",
+          "name": "Sigil & Ward Craft",
+          "mult": 1.2,
+          "weight": 10
+        },
+        {
+          "id": "spirit_bond",
+          "name": "Spirit & Shadow Pact",
+          "mult": 1.2,
+          "weight": 9
+        },
+        {
+          "id": "blood_rite",
+          "name": "Crimson Rite",
+          "mult": 1.22,
+          "weight": 7
+        }
+      ],
+      "optionsB": [
+        {
+          "id": "silver_tongue_uv",
+          "name": "Court Diplomacy",
+          "mult": 1.12,
+          "weight": 10
+        },
+        {
+          "id": "veil_sight",
+          "name": "Veil Sight",
+          "mult": 1.15,
+          "weight": 9
+        }
+      ]
+    },
+    "attributes": [
+      {
+        "id": "arcana",
+        "name": "Arcana & Rituals",
+        "base": 10
+      },
+      {
+        "id": "agility",
+        "name": "Evasion & Stealth",
+        "base": 10
+      },
+      {
+        "id": "influence",
+        "name": "Court & Street Pull",
+        "base": 10
+      }
+    ],
+    "resources": [
+      {
+        "id": "cash",
+        "name": "Cash & Favors ($)",
+        "start": 600
+      },
+      {
+        "id": "aether",
+        "name": "Aether Shards",
+        "start": 3
+      }
+    ],
+    "factionRanks": [
+      "Initiate",
+      "Enforcer",
+      "Ward Keeper",
+      "Regent"
+    ],
+    "origins": [
+      {
+        "name": "Midnight Courier",
+        "stage": 0,
+        "resources": {
+          "cash": 500,
+          "aether": 2
+        }
+      },
+      {
+        "name": "Fallen Coven Scion",
+        "stage": 1,
+        "resources": {
+          "cash": 1200,
+          "aether": 5
+        }
+      }
+    ]
+  },
+  "provenance": {
+    "legacyId": "urban_fantasy",
+    "legacyCategory": "legacy-preset",
+    "sourceFile": "data/presets.js",
+    "snapshotFile": "legacy-presets/urban_fantasy.json",
+    "sourcePath": "",
+    "sourceHash": "d39b0a478d76381498bfc71306b58aabb29648448cdce794a66f3f14669fd157"
+  }
+}

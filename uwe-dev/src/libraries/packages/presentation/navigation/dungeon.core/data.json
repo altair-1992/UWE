@@ -1,0 +1,451 @@
+{
+  "id": "navigation.dungeon.core",
+  "type": "navigation",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "dungeon_core navigation",
+  "description": "Migrated Beta 2 presentation package: dungeon_core navigation.",
+  "provenance": {
+    "origin": "UWE Beta 2 legacy presentation",
+    "sourceFile": "data/genre-ui-dictionary.js",
+    "legacyIds": [
+      "genre-ui:dungeon_core:navigation"
+    ],
+    "notes": "H5.3 semantic presentation migration. Original source snapshots remain immutable; CSS/runtime authority is not switched in this phase."
+  },
+  "dependencies": [],
+  "compatibility": {},
+  "status": "legacy-preserved",
+  "tags": [
+    "presentation",
+    "legacy-migrated",
+    "navigation"
+  ],
+  "definition": {
+    "menus": {
+      "primary": [
+        {
+          "id": "story",
+          "labelKey": "nav.story",
+          "order": 0,
+          "icon": {
+            "assetId": "icon.dungeon.core.nav.story",
+            "glyphFallback": "🕳️",
+            "alt": "dungeon_core Story",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:dungeon_core"
+          }
+        },
+        {
+          "id": "status",
+          "labelKey": "nav.status",
+          "order": 1,
+          "icon": {
+            "assetId": "icon.dungeon.core.nav.status",
+            "glyphFallback": "💎",
+            "alt": "dungeon_core Status",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:dungeon_core"
+          }
+        },
+        {
+          "id": "atlas",
+          "labelKey": "nav.atlas",
+          "order": 2,
+          "icon": {
+            "assetId": "icon.dungeon.core.nav.atlas",
+            "glyphFallback": "🗺️",
+            "alt": "dungeon_core Atlas",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:dungeon_core"
+          }
+        },
+        {
+          "id": "codex",
+          "labelKey": "nav.codex",
+          "order": 3,
+          "icon": {
+            "assetId": "icon.dungeon.core.nav.codex",
+            "glyphFallback": "👾",
+            "alt": "dungeon_core Codex",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:dungeon_core"
+          }
+        },
+        {
+          "id": "archive",
+          "labelKey": "nav.archive",
+          "order": 4,
+          "icon": {
+            "assetId": "icon.dungeon.core.nav.archive",
+            "glyphFallback": "📝",
+            "alt": "dungeon_core Archive",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:dungeon_core"
+          }
+        }
+      ],
+      "status": [
+        {
+          "id": "OVERVIEW",
+          "labelKey": "tab.status.overview",
+          "order": 0,
+          "icon": {
+            "assetId": "icon.dungeon.core.status.overview",
+            "glyphFallback": "💎",
+            "alt": "dungeon_core Heart Status",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:dungeon_core"
+          },
+          "enabled": true
+        },
+        {
+          "id": "DETAILS",
+          "labelKey": "tab.status.details",
+          "order": 1,
+          "icon": {
+            "assetId": "icon.dungeon.core.status.details",
+            "glyphFallback": "📕",
+            "alt": "dungeon_core Skills & Relics",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:dungeon_core"
+          },
+          "enabled": true
+        },
+        {
+          "id": "RELATIONSHIPS",
+          "labelKey": "tab.status.relationships",
+          "order": 2,
+          "icon": {
+            "assetId": "icon.dungeon.core.status.relationships",
+            "glyphFallback": "💞",
+            "alt": "dungeon_core Monsters & Allies",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:dungeon_core"
+          },
+          "enabled": true
+        },
+        {
+          "id": "HOUSE",
+          "labelKey": "tab.status.house",
+          "order": 3,
+          "icon": {
+            "assetId": "icon.dungeon.core.status.house",
+            "glyphFallback": "🏚️",
+            "alt": "dungeon_core Lair & Resources",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:dungeon_core"
+          },
+          "enabled": true
+        },
+        {
+          "id": "TRIBULATION",
+          "labelKey": "tab.status.tribulation",
+          "order": 4,
+          "icon": {
+            "assetId": "icon.dungeon.core.status.tribulation",
+            "glyphFallback": "⚠️",
+            "alt": "dungeon_core Intruders & Strain",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:dungeon_core"
+          },
+          "enabled": true
+        },
+        {
+          "id": "CHRONICLE",
+          "labelKey": "tab.status.chronicle",
+          "order": 5,
+          "icon": {
+            "assetId": "icon.dungeon.core.status.chronicle",
+            "glyphFallback": "🌱",
+            "alt": "dungeon_core Growth Log",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:dungeon_core"
+          },
+          "enabled": true
+        },
+        {
+          "id": "SYSTEM_WINDOW",
+          "labelKey": "tab.status.system.window",
+          "order": 6,
+          "icon": {
+            "assetId": "icon.dungeon.core.status.system.window",
+            "glyphFallback": "💎",
+            "alt": "dungeon_core Core Interface",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:dungeon_core"
+          },
+          "enabled": true
+        },
+        {
+          "id": "RAID_GEAR",
+          "labelKey": "tab.status.raid.gear",
+          "order": 7,
+          "icon": {
+            "assetId": "icon.dungeon.core.status.raid.gear",
+            "glyphFallback": "🪤",
+            "alt": "dungeon_core Traps & Loadout",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:dungeon_core"
+          },
+          "enabled": true
+        }
+      ],
+      "codex": [
+        {
+          "id": "HUNTERS",
+          "labelKey": "tab.codex.hunters",
+          "order": 0,
+          "icon": {
+            "assetId": "icon.dungeon.core.codex.hunters",
+            "glyphFallback": "🧑‍🤝‍🧑",
+            "alt": "dungeon_core Adventurers",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:dungeon_core"
+          },
+          "enabled": true
+        },
+        {
+          "id": "BEASTS",
+          "labelKey": "tab.codex.beasts",
+          "order": 1,
+          "icon": {
+            "assetId": "icon.dungeon.core.codex.beasts",
+            "glyphFallback": "👾",
+            "alt": "dungeon_core Monsters",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:dungeon_core"
+          },
+          "enabled": true
+        },
+        {
+          "id": "GUILDS",
+          "labelKey": "tab.codex.guilds",
+          "order": 2,
+          "icon": {
+            "assetId": "icon.dungeon.core.codex.guilds",
+            "glyphFallback": "🏰",
+            "alt": "dungeon_core Guilds & Rivals",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:dungeon_core"
+          },
+          "enabled": true
+        },
+        {
+          "id": "GATES",
+          "labelKey": "tab.codex.gates",
+          "order": 3,
+          "icon": {
+            "assetId": "icon.dungeon.core.codex.gates",
+            "glyphFallback": "🚪",
+            "alt": "dungeon_core Floors & Rooms",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:dungeon_core"
+          },
+          "enabled": true
+        },
+        {
+          "id": "ARTIFACTS",
+          "labelKey": "tab.codex.artifacts",
+          "order": 4,
+          "icon": {
+            "assetId": "icon.dungeon.core.codex.artifacts",
+            "glyphFallback": "💎",
+            "alt": "dungeon_core Treasures",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:dungeon_core"
+          },
+          "enabled": true
+        },
+        {
+          "id": "ALERTS",
+          "labelKey": "tab.codex.alerts",
+          "order": 5,
+          "icon": {
+            "assetId": "icon.dungeon.core.codex.alerts",
+            "glyphFallback": "🚨",
+            "alt": "dungeon_core Intrusion Alerts",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:dungeon_core"
+          },
+          "enabled": true
+        }
+      ],
+      "atlas": [
+        {
+          "id": "CHART",
+          "labelKey": "tab.atlas.chart",
+          "order": 0,
+          "icon": {
+            "assetId": "icon.dungeon.core.atlas.chart",
+            "glyphFallback": "🧭",
+            "alt": "dungeon_core Floor Radar",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:dungeon_core"
+          },
+          "enabled": true
+        },
+        {
+          "id": "MAP",
+          "labelKey": "tab.atlas.map",
+          "order": 1,
+          "icon": {
+            "assetId": "icon.dungeon.core.atlas.map",
+            "glyphFallback": "🗺️",
+            "alt": "dungeon_core Dungeon Map",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:dungeon_core"
+          },
+          "enabled": true
+        },
+        {
+          "id": "GEOGRAPHY",
+          "labelKey": "tab.atlas.geography",
+          "order": 2,
+          "icon": {
+            "assetId": "icon.dungeon.core.atlas.geography",
+            "glyphFallback": "🌍",
+            "alt": "dungeon_core Dungeon Geography",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:dungeon_core"
+          },
+          "enabled": true
+        },
+        {
+          "id": "ROUTES",
+          "labelKey": "tab.atlas.routes",
+          "order": 3,
+          "icon": {
+            "assetId": "icon.dungeon.core.atlas.routes",
+            "glyphFallback": "🚪",
+            "alt": "dungeon_core Passages & Surface Roads",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:dungeon_core"
+          },
+          "enabled": true
+        },
+        {
+          "id": "DOMAINS",
+          "labelKey": "tab.atlas.domains",
+          "order": 4,
+          "icon": {
+            "assetId": "icon.dungeon.core.atlas.domains",
+            "glyphFallback": "🏰",
+            "alt": "dungeon_core Territory Control",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:dungeon_core"
+          },
+          "enabled": true
+        },
+        {
+          "id": "LOG_PLACE",
+          "labelKey": "tab.atlas.log.place",
+          "order": 5,
+          "icon": {
+            "assetId": "icon.dungeon.core.atlas.log.place",
+            "glyphFallback": "➕",
+            "alt": "dungeon_core Log Floor / Room",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:dungeon_core"
+          },
+          "enabled": true
+        }
+      ],
+      "archive": [
+        {
+          "id": "RAID LOG",
+          "labelKey": "tab.archive.raid.log",
+          "order": 0,
+          "icon": {
+            "assetId": "icon.dungeon.core.archive.raid.log",
+            "glyphFallback": "📝",
+            "alt": "dungeon_core Raid Log",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:dungeon_core"
+          },
+          "enabled": true
+        },
+        {
+          "id": "RANK UPS",
+          "labelKey": "tab.archive.rank.ups",
+          "order": 1,
+          "icon": {
+            "assetId": "icon.dungeon.core.archive.rank.ups",
+            "glyphFallback": "🌱",
+            "alt": "dungeon_core Evolutions",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:dungeon_core"
+          },
+          "enabled": true
+        },
+        {
+          "id": "PLACES",
+          "labelKey": "tab.archive.places",
+          "order": 2,
+          "icon": {
+            "assetId": "icon.dungeon.core.archive.places",
+            "glyphFallback": "📡",
+            "alt": "dungeon_core Gate Zones",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:dungeon_core"
+          },
+          "enabled": true
+        },
+        {
+          "id": "CHRONICLE_STATS",
+          "labelKey": "tab.archive.chronicle.stats",
+          "order": 3,
+          "icon": {
+            "assetId": "icon.dungeon.core.archive.chronicle.stats",
+            "glyphFallback": "📊",
+            "alt": "dungeon_core Dungeon Metrics",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:dungeon_core"
+          },
+          "enabled": true
+        },
+        {
+          "id": "BONDS_LOG",
+          "labelKey": "tab.archive.bonds.log",
+          "order": 4,
+          "icon": {
+            "assetId": "icon.dungeon.core.archive.bonds.log",
+            "glyphFallback": "💞",
+            "alt": "dungeon_core Monster Roster",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:dungeon_core"
+          },
+          "enabled": true
+        },
+        {
+          "id": "MEMORY_RECAPS",
+          "labelKey": "tab.archive.memory.recaps",
+          "order": 5,
+          "icon": {
+            "assetId": "icon.dungeon.core.archive.memory.recaps",
+            "glyphFallback": "💾",
+            "alt": "dungeon_core Mission Recaps",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:dungeon_core"
+          },
+          "enabled": true
+        }
+      ]
+    },
+    "defaultMenuId": "primary",
+    "legacyLabels": {
+      "Story": "Lair",
+      "Status": "Heart",
+      "Atlas": "Floors",
+      "Codex": "Monsters",
+      "Archive": "Log"
+    },
+    "legacyIcons": {
+      "Story": "🕳️",
+      "Status": "💎",
+      "Atlas": "🗺️",
+      "Codex": "👾",
+      "Archive": "📝"
+    }
+  }
+}

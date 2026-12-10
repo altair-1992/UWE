@@ -1,0 +1,108 @@
+{
+  "id": "content.narrative-conventions.team_synergy_tone",
+  "type": "narrative-convention",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Party coordination, role-based combat, shared progress.",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "narrative-conventions"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/narrative-conventions/team_synergy_tone.json",
+    "legacyIds": [
+      "narrative-conventions:team_synergy_tone"
+    ],
+    "legacyCategory": "narrative-conventions",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Narrative convention is narration-only; no simulation or character mechanics are inferred.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "convention": {
+      "kind": "tone",
+      "value": "Party coordination, role-based combat, shared progress.",
+      "text": "Party coordination, role-based combat, shared progress.",
+      "application": "narrative-only",
+      "customFields": {
+        "type": "tone",
+        "text": "Party coordination, role-based combat, shared progress."
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "team_synergy_tone",
+      "kind": "definition",
+      "payload": {
+        "type": "tone",
+        "text": "Party coordination, role-based combat, shared progress."
+      },
+      "provenance": {
+        "legacyId": "team_synergy",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/team_synergy.json",
+        "sourcePath": "lore.tone",
+        "sourceHash": "69b8aa662fbbaef0a5c486885b37df8aa7ffb5253b6e374f8d14ec31524e6ecc"
+      }
+    },
+    "sourceHash": "6fcc904f310cd41a7b0f60191366ad92ad510225128d0f2a55c67a2ead8965cc",
+    "sourcePayloadHash": "f61b28d01aedf7d9dfc29b2e301f072fd29439f892abc4c8cd409ace9cfc4365",
+    "legacyAliases": [
+      "team_synergy"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "narrative-conventions",
+      "sourceFile": "team_synergy_tone.json",
+      "sourceFields": [
+        "text",
+        "type"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "62dd11d75a613ca5050df29a5636b2a6ee305978480bda621014a62832943f68"
+  }
+}

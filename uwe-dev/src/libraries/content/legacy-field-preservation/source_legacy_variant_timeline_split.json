@@ -1,0 +1,132 @@
+{
+  "id": "source_legacy_variant_timeline_split",
+  "kind": "source-record-preservation",
+  "payload": {
+    "id": "timeline_split",
+    "name": "Timeline Split",
+    "tagline": "One choice split you into two — both are real.",
+    "worldName": "Chronos Fracture — Timeline Split",
+    "lore": {
+      "premise": "A single decision split your timeline into two divergent branches. You exist in both, and actions in one echo faintly in the other.",
+      "canon": {
+        "mode": "append",
+        "items": [
+          "Timeline splits create parallel versions of the same person.",
+          "Branches can reconverge or diverge forever.",
+          "Cross-branch influence is weak but possible."
+        ]
+      },
+      "rules": {
+        "mode": "append",
+        "items": [
+          "Major choices create new branches.",
+          "Branch collapse erases one version permanently."
+        ]
+      },
+      "tone": "Divergent lives, parallel existence, choice weight.",
+      "tropes": {
+        "mode": "replace",
+        "items": [
+          "Timeline split",
+          "Parallel self",
+          "Branch convergence",
+          "Choice consequence"
+        ]
+      }
+    },
+    "traits": {
+      "labelA": "Branch Side",
+      "labelB": "Split Cause",
+      "optionsA": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "alpha_branch",
+            "name": "Alpha Branch",
+            "mult": 1.1,
+            "weight": 10
+          },
+          {
+            "id": "beta_branch",
+            "name": "Beta Branch",
+            "mult": 1.1,
+            "weight": 10
+          }
+        ]
+      },
+      "optionsB": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "choice_weight",
+            "name": "Choice Weight",
+            "mult": 1.15,
+            "weight": 9
+          },
+          {
+            "id": "branch_echo",
+            "name": "Branch Echo",
+            "mult": 1.2,
+            "weight": 7
+          }
+        ]
+      }
+    },
+    "origins": {
+      "mode": "append",
+      "items": [
+        {
+          "name": "Split Origin",
+          "stage": 0,
+          "resources": {}
+        },
+        {
+          "name": "Branch Walker",
+          "stage": 1,
+          "resources": {}
+        }
+      ]
+    },
+    "pool": {
+      "bodies": [
+        "Dual-Branch Frame",
+        "Split-Touched Build"
+      ],
+      "aptitudes": [
+        "Branch Navigation",
+        "Cross-Timeline Sense"
+      ],
+      "techniques": [
+        "Branch Step",
+        "Echo Influence"
+      ],
+      "professions": [
+        "Timeline Split",
+        "Branch Walker"
+      ],
+      "regions": [
+        "Split Point",
+        "Branch Border"
+      ],
+      "places": [
+        "Decision Nexus",
+        "Convergence Point"
+      ]
+    },
+    "skin": {
+      "badge": "🌿",
+      "titles": {
+        "start": "Timeline Split"
+      }
+    },
+    "mainId": "time_timelines"
+  },
+  "provenance": {
+    "legacyId": "timeline_split",
+    "legacyCategory": "legacy-variant",
+    "sourceFile": "data/preset-variants.js",
+    "snapshotFile": "variants/timeline_split.json",
+    "sourcePath": "",
+    "sourceHash": "7f21173fa6e933cfa28de6eec718c931ab791f70f606e77435ff4d6fd6a5277b"
+  }
+}

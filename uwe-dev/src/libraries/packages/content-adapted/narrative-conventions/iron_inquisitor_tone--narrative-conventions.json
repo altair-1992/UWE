@@ -1,0 +1,108 @@
+{
+  "id": "content.narrative-conventions.iron_inquisitor_tone",
+  "type": "narrative-convention",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Armored inquisition, blight containment, grim duty.",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "narrative-conventions"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/narrative-conventions/iron_inquisitor_tone.json",
+    "legacyIds": [
+      "narrative-conventions:iron_inquisitor_tone"
+    ],
+    "legacyCategory": "narrative-conventions",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Narrative convention is narration-only; no simulation or character mechanics are inferred.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "convention": {
+      "kind": "tone",
+      "value": "Armored inquisition, blight containment, grim duty.",
+      "text": "Armored inquisition, blight containment, grim duty.",
+      "application": "narrative-only",
+      "customFields": {
+        "type": "tone",
+        "text": "Armored inquisition, blight containment, grim duty."
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "iron_inquisitor_tone",
+      "kind": "definition",
+      "payload": {
+        "type": "tone",
+        "text": "Armored inquisition, blight containment, grim duty."
+      },
+      "provenance": {
+        "legacyId": "iron_inquisitor",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/iron_inquisitor.json",
+        "sourcePath": "lore.tone",
+        "sourceHash": "31cac8ef1324e1e2aeb83a0d4bed5adbb235d5215713f5b5ad9eb3d27e6dd95e"
+      }
+    },
+    "sourceHash": "c074b14f9800eb3727bdb71435896def58734160e8f8e6a6f2b7a8c742881116",
+    "sourcePayloadHash": "d2662b35707a9eb6e13e3fd24b7cb4c5db956ebd13d0f32dd98c1b5f1e8818b8",
+    "legacyAliases": [
+      "iron_inquisitor"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "narrative-conventions",
+      "sourceFile": "iron_inquisitor_tone.json",
+      "sourceFields": [
+        "text",
+        "type"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "83f1efd8614ed717a4da4cc5ecdff5bfdbf88690fa7ef0d61591b777d7a49e10"
+  }
+}

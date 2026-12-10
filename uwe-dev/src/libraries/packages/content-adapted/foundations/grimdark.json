@@ -1,0 +1,150 @@
+{
+  "id": "content.foundations.grimdark",
+  "type": "foundation",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Grimdark",
+  "description": "War, corruption, brutal institutions and costly choices.",
+  "tags": [
+    "war",
+    "corruption",
+    "grim"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/foundations/grimdark.json",
+    "legacyIds": [
+      "foundations:grimdark"
+    ],
+    "legacyCategory": "foundation",
+    "transformation": "h5.5b-foundation-adapter-v1",
+    "notes": [
+      "Legacy source does not define an explicit world-model classification; model=custom is a conservative schema-required migration classification.",
+      "Legacy source does not define a structured capability list; capabilities is intentionally empty rather than inferred.",
+      "Original record is retained in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No compatibility constraints were inferred from descriptive tags."
+    ]
+  },
+  "contributions": {
+    "worldModel": {
+      "model": "custom",
+      "description": "War, corruption, brutal institutions and costly choices.",
+      "assumptions": []
+    },
+    "capabilities": [],
+    "defaultProgression": [
+      {
+        "id": "content.progression-frameworks.grimdark",
+        "role": "foundation-default-framework",
+        "notes": "Legacy reference 'martial_mastery' retained as an alias; bound to this foundation's extracted framework. This is a framework-level binding, not semantic equivalence of track labels."
+      },
+      {
+        "id": "content.progression-frameworks.grimdark",
+        "role": "foundation-default-framework",
+        "notes": "Legacy reference 'social_reputation' retained as an alias; bound to this foundation's extracted framework. This is a framework-level binding, not semantic equivalence of track labels."
+      }
+    ]
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "grimdark",
+      "kind": "foundation",
+      "payload": {
+        "id": "grimdark",
+        "name": "Grimdark",
+        "description": "War, corruption, brutal institutions and costly choices.",
+        "legacyPresetId": "grimdark",
+        "tags": [
+          "war",
+          "corruption",
+          "grim"
+        ],
+        "progression": [
+          "martial_mastery",
+          "social_reputation"
+        ],
+        "status": "active"
+      },
+      "provenance": {
+        "legacyId": "grimdark",
+        "legacyCategory": "active-foundation",
+        "sourceFile": "engine/world-composition.js",
+        "snapshotFile": "foundations/grimdark.json",
+        "sourcePath": "",
+        "sourceHash": "2e72ee280d718284283fa0b99a038cb98ffa6c9ab1ccb110326a1e7cf57d712e"
+      }
+    },
+    "sourceHash": "1f6a9228db2bac1712ec968810e7ea6c0738f60560eef87c1a72a587eb20286c",
+    "sourcePayloadHash": "2e72ee280d718284283fa0b99a038cb98ffa6c9ab1ccb110326a1e7cf57d712e",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "foundations",
+      "classification": "conservative-foundation-envelope",
+      "unclassifiedFields": [
+        "worldModel.model",
+        "worldModel.assumptions",
+        "capabilities"
+      ]
+    },
+    "legacyStatus": "active",
+    "rawLegacyAliases": [
+      "grimdark"
+    ],
+    "h5_6a": {
+      "progressionReferenceBindings": [
+        {
+          "legacyReference": "martial_mastery",
+          "canonicalFramework": "content.progression-frameworks.grimdark",
+          "semanticEquivalence": false
+        },
+        {
+          "legacyReference": "social_reputation",
+          "canonicalFramework": "content.progression-frameworks.grimdark",
+          "semanticEquivalence": false
+        }
+      ]
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "world-foundation",
+      "subtype": null,
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "progression"
+        ],
+        "keywordCandidates": {
+          "tags": [
+            "elemental-ice"
+          ],
+          "candidateEffectFamilies": [
+            "elemental-ice"
+          ],
+          "evidence": "name-description-and-preserved-payload-keyword-match"
+        }
+      },
+      "executionLifecycle": [
+        "validate-foundation-capabilities",
+        "compose-world-model",
+        "expose-foundation-rules"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "7be1b042ef8e28bc359ce2f411edb367fb451e2188bf5db4b44eb549f9d95fad"
+  }
+}

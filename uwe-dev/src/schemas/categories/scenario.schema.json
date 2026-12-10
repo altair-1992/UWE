@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "uwe://schemas/categories/scenario.schema.json",
+  "title": "UWE Scenario Package",
+  "description": "Starting scenario with initial state and references.",
+  "allOf": [
+    {
+      "$ref": "uwe://schemas/content-package.schema.json"
+    }
+  ],
+  "properties": {
+    "type": {
+      "const": "starting-scenario"
+    },
+    "contributions": {
+      "type": "object",
+      "required": [
+        "scenario"
+      ],
+      "properties": {
+        "scenario": {
+          "type": "object",
+          "required": [
+            "name",
+            "openingState"
+          ],
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "premise": {
+              "type": "string"
+            },
+            "openingState": {
+              "type": "object"
+            },
+            "locationRefs": {
+              "$ref": "uwe://schemas/common-definitions.schema.json#/$defs/referenceList"
+            },
+            "characterRequirements": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            },
+            "factionRefs": {
+              "$ref": "uwe://schemas/common-definitions.schema.json#/$defs/referenceList"
+            },
+            "eventRefs": {
+              "$ref": "uwe://schemas/common-definitions.schema.json#/$defs/referenceList"
+            },
+            "tags": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "additionalProperties": true
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "required": [
+    "type",
+    "contributions"
+  ],
+  "unevaluatedProperties": false
+}

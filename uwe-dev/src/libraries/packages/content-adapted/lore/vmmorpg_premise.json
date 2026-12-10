@@ -1,0 +1,109 @@
+{
+  "id": "content.lore.vmmorpg_premise",
+  "type": "lore-entry",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "VMMO Player",
+  "description": "",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/lore/vmmorpg_premise.json",
+    "legacyIds": [
+      "lore:vmmorpg_premise"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5a-direct-text-semantic-adapter-v1",
+    "notes": [
+      "Original source record retained without field loss in extensions.migrationRecord.",
+      "Authority/domain/category defaults are explicitly marked as migration classifications, not asserted source facts."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Legacy compatibility was not inferred where no explicit structured references existed."
+    ]
+  },
+  "contributions": {
+    "entry": {
+      "key": "vmmorpg_premise",
+      "title": "VMMO Player",
+      "body": "You awoke inside Aether Online, a full-dive virtual world where guild politics, raid lockouts, respawn timers, and daily quests govern life. Patch notes drop as world events, and server resets reshuffle the landscape overnight. You start as a rookie and must grind, train, and bond with teammates to rise through the ranks.",
+      "category": "variant",
+      "tags": [],
+      "visibility": "known",
+      "retrievalHints": [
+        "variant"
+      ]
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "vmmorpg_premise",
+      "kind": "definition",
+      "payload": {
+        "title": "VMMO Player",
+        "text": "You awoke inside Aether Online, a full-dive virtual world where guild politics, raid lockouts, respawn timers, and daily quests govern life. Patch notes drop as world events, and server resets reshuffle the landscape overnight. You start as a rookie and must grind, train, and bond with teammates to rise through the ranks.",
+        "scope": "variant"
+      },
+      "provenance": {
+        "legacyId": "vmmorpg",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/vmmorpg.json",
+        "sourcePath": "lore.premise",
+        "sourceHash": "8e316b4566cbff55d472cb3374d9ee713e57e2574a1014964e8f3990542d4f7c"
+      }
+    },
+    "sourceHash": "5896a781b8c171ab405ce4f5a5d1bf44df235a80eb7191668b5e8d74285d8a8e",
+    "sourcePayloadHash": "e869a7afafcb17a0ffaf5e865ff750bf5784e07196335b48119fcecd430e2092",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "lore",
+      "contributionKey": "entry",
+      "classification": "direct-text-field"
+    },
+    "rawLegacyAliases": [
+      "vmmorpg_premise"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "knowledge",
+      "subtype": null,
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "scope"
+        ],
+        "keywordCandidates": {
+          "tags": [
+            "temporal"
+          ],
+          "candidateEffectFamilies": [
+            "temporal"
+          ],
+          "evidence": "name-description-and-preserved-payload-keyword-match"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-authority-and-scope",
+        "retrieve-context",
+        "apply-canon-or-lore-constraint",
+        "record-knowledge-reference"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "fea892e93750f2a68a494c9150405c83fa5a1030eb4cfdcf289a5f3574fd405f"
+  }
+}

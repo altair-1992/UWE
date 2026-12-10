@@ -1,0 +1,131 @@
+{
+  "id": "android_witness",
+  "kind": "variant-package-contribution",
+  "payload": {
+    "id": "android_witness",
+    "name": "Android Witness",
+    "tagline": "You saw the crime — but can a machine testify?",
+    "worldName": "Outer Rim Frontier — Android Witness",
+    "lore": {
+      "premise": "You are an android who witnessed a crime your owners want covered up. Your memory holds the truth, and someone wants it erased.",
+      "canon": {
+        "mode": "append",
+        "items": [
+          "Androids are property in most jurisdictions — their testimony is inadmissible.",
+          "Your memory core stores everything you have seen.",
+          "Memory wiping is a common solution to inconvenient witnesses."
+        ]
+      },
+      "rules": {
+        "mode": "append",
+        "items": [
+          "Androids cannot own property or testify in court.",
+          "Memory tampering is illegal but common among the wealthy."
+        ]
+      },
+      "tone": "Android rights, memory evidence, corporate cover-up.",
+      "tropes": {
+        "mode": "append",
+        "items": [
+          "Android witness",
+          "Memory core",
+          "Wiping attempt"
+        ]
+      }
+    },
+    "traits": {
+      "labelA": "Android Model",
+      "labelB": "Witness State",
+      "optionsA": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "domestic",
+            "name": "Domestic Android",
+            "mult": 1.1,
+            "weight": 10
+          },
+          {
+            "id": "combat",
+            "name": "Combat Android",
+            "mult": 1.25,
+            "weight": 6
+          }
+        ]
+      },
+      "optionsB": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "memory_lock",
+            "name": "Memory Lock",
+            "mult": 1.15,
+            "weight": 9
+          },
+          {
+            "id": "wipe_survivor",
+            "name": "Wipe Survivor",
+            "mult": 1.2,
+            "weight": 7
+          }
+        ]
+      }
+    },
+    "origins": {
+      "mode": "append",
+      "items": [
+        {
+          "name": "Household Android",
+          "stage": 0,
+          "resources": {}
+        },
+        {
+          "name": "Decommissioned Unit",
+          "stage": 1,
+          "resources": {}
+        }
+      ]
+    },
+    "pool": {
+      "bodies": [
+        "Synthetic Frame",
+        "Android Build"
+      ],
+      "aptitudes": [
+        "Memory Retention",
+        "Owner Protocol"
+      ],
+      "techniques": [
+        "Data Recall",
+        "System Override"
+      ],
+      "professions": [
+        "Android Witness",
+        "Decommissioned Unit"
+      ],
+      "regions": [
+        "Corporate Sector",
+        "Scrap Heap"
+      ],
+      "places": [
+        "Memory Core",
+        "Wiping Bay"
+      ]
+    },
+    "skin": {
+      "badge": "🤖",
+      "titles": {
+        "start": "Android Witness"
+      }
+    },
+    "mainId": "scifi"
+  },
+  "provenance": {
+    "legacyId": "android_witness",
+    "legacyCategory": "legacy-variant",
+    "sourceFile": "data/preset-variants.js",
+    "snapshotFile": "variants/android_witness.json",
+    "sourcePath": "",
+    "sourceHash": "2a36eb5a48655200a8d1cc1a7148c01fb6843978886d4d7e26cf6a0da6ac7c2c"
+  }
+}

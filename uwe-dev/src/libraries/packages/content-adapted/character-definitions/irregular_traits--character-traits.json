@@ -1,0 +1,197 @@
+{
+  "id": "content.character-traits.irregular_traits",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "irregular_traits",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "character-traits"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/character-traits/irregular_traits.json",
+    "legacyIds": [
+      "character-traits:irregular_traits"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "trait",
+      "name": "irregular_traits",
+      "customFields": {
+        "legacyPayload": {
+          "labelA": "Irregular Mark",
+          "labelB": "Ascent Method",
+          "optionsA": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "door_opener",
+                "name": "Door Opener",
+                "mult": 1.25,
+                "weight": 6
+              },
+              {
+                "id": "tower_defier",
+                "name": "Tower Defier",
+                "mult": 1.3,
+                "weight": 5
+              }
+            ]
+          },
+          "optionsB": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "floor_climber",
+                "name": "Floor Climber",
+                "mult": 1.15,
+                "weight": 9
+              },
+              {
+                "id": "guardian_slayer",
+                "name": "Guardian Slayer",
+                "mult": 1.2,
+                "weight": 7
+              }
+            ]
+          }
+        },
+        "sourceCollection": "character-traits"
+      },
+      "mechanicalProfile": {
+        "domain": "trait",
+        "operationalLifecycle": [
+          "validate-content-contract",
+          "resolve-context",
+          "expose-content-to-caller",
+          "record-use"
+        ],
+        "candidateEffectFamilies": [],
+        "completionStatus": "definition_ready_handler_required",
+        "assumptionsRequireReview": true
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "irregular_traits",
+      "kind": "definition",
+      "payload": {
+        "labelA": "Irregular Mark",
+        "labelB": "Ascent Method",
+        "optionsA": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "door_opener",
+              "name": "Door Opener",
+              "mult": 1.25,
+              "weight": 6
+            },
+            {
+              "id": "tower_defier",
+              "name": "Tower Defier",
+              "mult": 1.3,
+              "weight": 5
+            }
+          ]
+        },
+        "optionsB": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "floor_climber",
+              "name": "Floor Climber",
+              "mult": 1.15,
+              "weight": 9
+            },
+            {
+              "id": "guardian_slayer",
+              "name": "Guardian Slayer",
+              "mult": 1.2,
+              "weight": 7
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "legacyId": "irregular",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/irregular.json",
+        "sourcePath": "traits",
+        "sourceHash": "f051f15cfc172fdeb9c9267649ff16ba7e1507e04515c674aa567e90d8efccb7"
+      }
+    },
+    "sourceHash": "bb4d85ce7a23089edcbe67451f9a4145d0e28a5826b205888196a63bd68e8b53",
+    "sourcePayloadHash": "0fd41ec4a4105f6e61ea1050f2465bb8e6b52de8060b6fa0c56a94558c5c37a4",
+    "legacyAliases": [
+      "irregular_traits"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "character-traits",
+      "sourceFile": "irregular_traits.json",
+      "sourceFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ],
+      "unmappedPayloadFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ]
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "trait",
+      "subtype": "trait",
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-content-contract",
+        "resolve-context",
+        "expose-content-to-caller",
+        "record-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "fc022c1fbc4cff27487114bd0177edfaddfd01f1eb7cb0d12dbada12fac9b2e0"
+  }
+}

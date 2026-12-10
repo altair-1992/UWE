@@ -1,0 +1,372 @@
+{
+  "id": "content.variants.royal_inquisitor",
+  "type": "variant",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Royal Inquisitor",
+  "description": "The Crown sent you to root out heresy — by fire if needed.",
+  "tags": [
+    "h5.6a-reconciled",
+    "setting-variant",
+    "legacy-parent:medieval"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/variants/royal_inquisitor.json",
+    "legacyIds": [
+      "variants:royal_inquisitor",
+      "royal_inquisitor"
+    ],
+    "legacyCategory": "variant-package-contribution",
+    "transformation": "h5.6a-cross-foundation-taxonomy-adapter-v1",
+    "notes": [
+      "The legacy Medieval parent is a broad setting family; retain compatibility with both High Fantasy and Low Fantasy rather than arbitrarily selecting one.",
+      "Full original source record retained in extensions.migrationRecord.",
+      "Cross-foundation compatibility is permissive; campaign composition must validate conflicts before activation."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "foundations": [
+      "content.foundations.high_fantasy",
+      "content.foundations.low_fantasy"
+    ],
+    "notes": [
+      "The legacy Medieval parent is a broad setting family; retain compatibility with both High Fantasy and Low Fantasy rather than arbitrarily selecting one.",
+      "No foundation is silently selected as the sole parent."
+    ]
+  },
+  "contributions": {
+    "parentFoundations": [
+      "content.foundations.high_fantasy",
+      "content.foundations.low_fantasy"
+    ],
+    "mergePolicy": {
+      "content/lore/tropes": "add",
+      "content/canon": "add",
+      "content/worldRules": "add",
+      "content/traits/optionsA": "add",
+      "content/traits/optionsB": "add",
+      "content/origins": "add",
+      "content/characterPools": "extend"
+    },
+    "content": {
+      "lore": {
+        "premise": "You are an Inquisitor of the Crown, empowered to judge heresy, witchcraft, and treason. Your authority comes from the throne, and your methods are feared.",
+        "tone": "Inquisition tribunal, heresy hunts, religious authority.",
+        "tropes": {
+          "mode": "append",
+          "items": [
+            "Crown Inquisitor mandate",
+            "Heresy pyre trial",
+            "Noble vs. throne conflict"
+          ]
+        }
+      },
+      "canon": {
+        "mode": "append",
+        "items": [
+          "Royal Inquisitors can arrest, try, and execute without local consent.",
+          "Suspected heresy carries the pyre — evidence is secondary to conviction.",
+          "Nobles and commoners alike fear the Inquisitor's arrival."
+        ]
+      },
+      "worldRules": {
+        "mode": "append",
+        "items": [
+          "Declaring a domain heretical strips local lords of authority temporarily.",
+          "Executing a noble requires Crown sign-off or risks political ruin."
+        ]
+      },
+      "traits": {
+        "labelA": "Inquisitorial Method",
+        "labelB": "Authority Level",
+        "optionsA": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "fire_brand",
+              "name": "Purifying Flame",
+              "mult": 1.3,
+              "weight": 6
+            },
+            {
+              "id": "silent_judge",
+              "name": "Silent Inquisition",
+              "mult": 1.2,
+              "weight": 8
+            }
+          ]
+        },
+        "optionsB": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "high_inquisitor",
+              "name": "High Inquisitor Warrant",
+              "mult": 1.15,
+              "weight": 9
+            },
+            {
+              "id": "field_executor",
+              "name": "Field Execution Authority",
+              "mult": 1.1,
+              "weight": 11
+            }
+          ]
+        }
+      },
+      "origins": {
+        "mode": "append",
+        "items": [
+          {
+            "name": "Temple Acolyte",
+            "stage": 0,
+            "resources": {}
+          },
+          {
+            "name": "Crown Appointee",
+            "stage": 1,
+            "resources": {}
+          }
+        ]
+      },
+      "characterPools": {
+        "bodies": [
+          "Iron-Clad Dread Frame",
+          "Battle-Tested Frame"
+        ],
+        "aptitudes": [
+          "Merciless Bladework",
+          "Feudal Steward & Trade"
+        ],
+        "techniques": [
+          "Executioner Cleave",
+          "Parley & Fealty"
+        ],
+        "professions": [
+          "Relic Inquisitor",
+          "Bailiff / Scout"
+        ],
+        "regions": [
+          "Ironwatch Marches",
+          "River Port Shire"
+        ],
+        "places": [
+          "Ossuary Chapel",
+          "Watchtower Outpost"
+        ]
+      },
+      "scenarioContext": {
+        "tagline": "The Crown sent you to root out heresy — by fire if needed.",
+        "worldName": "Thornmarch Kingdoms — Royal Inquisitor"
+      }
+    },
+    "presentation": {
+      "skin": {
+        "badge": "⚜️",
+        "titles": {
+          "start": "Royal Inquisitor"
+        }
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "royal_inquisitor",
+      "kind": "variant-package-contribution",
+      "payload": {
+        "id": "royal_inquisitor",
+        "name": "Royal Inquisitor",
+        "tagline": "The Crown sent you to root out heresy — by fire if needed.",
+        "worldName": "Thornmarch Kingdoms — Royal Inquisitor",
+        "lore": {
+          "premise": "You are an Inquisitor of the Crown, empowered to judge heresy, witchcraft, and treason. Your authority comes from the throne, and your methods are feared.",
+          "canon": {
+            "mode": "append",
+            "items": [
+              "Royal Inquisitors can arrest, try, and execute without local consent.",
+              "Suspected heresy carries the pyre — evidence is secondary to conviction.",
+              "Nobles and commoners alike fear the Inquisitor's arrival."
+            ]
+          },
+          "rules": {
+            "mode": "append",
+            "items": [
+              "Declaring a domain heretical strips local lords of authority temporarily.",
+              "Executing a noble requires Crown sign-off or risks political ruin."
+            ]
+          },
+          "tone": "Inquisition tribunal, heresy hunts, religious authority.",
+          "tropes": {
+            "mode": "append",
+            "items": [
+              "Crown Inquisitor mandate",
+              "Heresy pyre trial",
+              "Noble vs. throne conflict"
+            ]
+          }
+        },
+        "traits": {
+          "labelA": "Inquisitorial Method",
+          "labelB": "Authority Level",
+          "optionsA": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "fire_brand",
+                "name": "Purifying Flame",
+                "mult": 1.3,
+                "weight": 6
+              },
+              {
+                "id": "silent_judge",
+                "name": "Silent Inquisition",
+                "mult": 1.2,
+                "weight": 8
+              }
+            ]
+          },
+          "optionsB": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "high_inquisitor",
+                "name": "High Inquisitor Warrant",
+                "mult": 1.15,
+                "weight": 9
+              },
+              {
+                "id": "field_executor",
+                "name": "Field Execution Authority",
+                "mult": 1.1,
+                "weight": 11
+              }
+            ]
+          }
+        },
+        "origins": {
+          "mode": "append",
+          "items": [
+            {
+              "name": "Temple Acolyte",
+              "stage": 0,
+              "resources": {}
+            },
+            {
+              "name": "Crown Appointee",
+              "stage": 1,
+              "resources": {}
+            }
+          ]
+        },
+        "pool": {
+          "bodies": [
+            "Iron-Clad Dread Frame",
+            "Battle-Tested Frame"
+          ],
+          "aptitudes": [
+            "Merciless Bladework",
+            "Feudal Steward & Trade"
+          ],
+          "techniques": [
+            "Executioner Cleave",
+            "Parley & Fealty"
+          ],
+          "professions": [
+            "Relic Inquisitor",
+            "Bailiff / Scout"
+          ],
+          "regions": [
+            "Ironwatch Marches",
+            "River Port Shire"
+          ],
+          "places": [
+            "Ossuary Chapel",
+            "Watchtower Outpost"
+          ]
+        },
+        "skin": {
+          "badge": "⚜️",
+          "titles": {
+            "start": "Royal Inquisitor"
+          }
+        },
+        "mainId": "medieval"
+      },
+      "provenance": {
+        "legacyId": "royal_inquisitor",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/royal_inquisitor.json",
+        "sourcePath": "",
+        "sourceHash": "0973ecb7cd39a52cea8ee290312ab69a52b4d3e0fff0cf7d4c95fae28b749114"
+      }
+    },
+    "sourceHash": "729cca1bee57be3e8aa8334bce7516e1692f5663c77c045a2b60ab2a06fdd2eb",
+    "sourcePayloadHash": "0973ecb7cd39a52cea8ee290312ab69a52b4d3e0fff0cf7d4c95fae28b749114",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "variants",
+      "legacyParent": "medieval",
+      "classification": "setting-variant",
+      "mappedKeys": [
+        "lore",
+        "canon",
+        "worldRules",
+        "traits",
+        "origins",
+        "characterPools",
+        "scenarioContext"
+      ],
+      "mergePolicyCoverage": [
+        "content/lore/tropes",
+        "content/canon",
+        "content/worldRules",
+        "content/traits/optionsA",
+        "content/traits/optionsB",
+        "content/origins",
+        "content/characterPools"
+      ],
+      "h5_6a": {
+        "taxonomyReason": "The legacy Medieval parent is a broad setting family; retain compatibility with both High Fantasy and Low Fantasy rather than arbitrarily selecting one.",
+        "runtimeActivation": "deferred-to-H5.6h"
+      }
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "world-variant",
+      "subtype": null,
+      "method": "context_inferred",
+      "confidence": "medium",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [
+            "elemental-fire"
+          ],
+          "candidateEffectFamilies": [
+            "elemental-fire"
+          ],
+          "evidence": "name-description-and-preserved-payload-keyword-match"
+        }
+      },
+      "executionLifecycle": [
+        "validate-parent-and-compatibility",
+        "compose-variant-contributions",
+        "resolve-merge-policy"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "0a08b8da773e0916e92f7830e26b452d8c930b95d454329129da282d0b5e4d54"
+  }
+}

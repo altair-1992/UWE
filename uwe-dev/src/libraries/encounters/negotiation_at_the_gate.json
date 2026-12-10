@@ -1,0 +1,83 @@
+{
+  "id": "content.events_encounters.negotiation_at_the_gate",
+  "type": "event-encounter",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Negotiation at the Gate",
+  "description": "The party must negotiate access with a guarded authority.",
+  "tags": [
+    "h5.6-authored",
+    "starter-library",
+    "event-encounter",
+    "social"
+  ],
+  "provenance": {
+    "origin": "uwe-authored-starter-library",
+    "sourceFile": "libraries/events-encounters/negotiation_at_the_gate.json",
+    "transformation": "h5.6e-curated-definition-v1",
+    "notes": [
+      "New authored baseline definition; not inferred from legacy name-only records.",
+      "System-neutral template; campaign rules and engines determine concrete mechanics."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Cross-foundation by default; campaigns may add explicit compatibility constraints."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "encounter",
+      "name": "Negotiation at the Gate",
+      "description": "The party must negotiate access with a guarded authority.",
+      "domain": "social",
+      "trigger": {
+        "type": "restricted-entry",
+        "evaluation": "deterministic-world-state-condition",
+        "cooldown": "campaign-defined"
+      },
+      "conditions": [
+        {
+          "id": "eligibility",
+          "description": "All required participants, location and campaign rules are valid.",
+          "evaluation": "engine-validated"
+        }
+      ],
+      "outcomes": [
+        {
+          "id": "resolve",
+          "description": "Resolve through explicit player choice, autonomous actor decision or deterministic system rule.",
+          "effects": "recorded-state-transitions",
+          "narration": "generated-after-resolution"
+        }
+      ],
+      "participants": [],
+      "locationRefs": [],
+      "repeatPolicy": "conditional",
+      "effects": [],
+      "resolution": {
+        "authority": "gameplay-engine",
+        "aiRole": "propose-options-and-narrate-only",
+        "playerAgency": "preserve-meaningful-choice",
+        "failure": "record-consequences-without-forcing-success"
+      },
+      "autonomous": {
+        "eligible": true,
+        "requiresPlayerPresence": false,
+        "worldSimulationEligible": true
+      },
+      "safetyAndContinuity": {
+        "noUntrackedStateMutation": true,
+        "recordEventHistory": true,
+        "respectCampaignCanon": true
+      }
+    }
+  },
+  "status": "experimental",
+  "extensions": {
+    "completeness": "gameplay-ready-baseline",
+    "authorship": "curated-uwe-starter-content",
+    "runtimeActivation": "catalogued-experimental-h5.6l"
+  }
+}

@@ -1,0 +1,367 @@
+{
+  "id": "content.variants.sect_war",
+  "type": "variant",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Sect War",
+  "description": "Orthodox and demonic sects clash — pick your side or be crushed.",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/variants/sect_war.json",
+    "legacyIds": [
+      "variants:sect_war"
+    ],
+    "legacyCategory": "variant-package-contribution",
+    "transformation": "h5.5b-variant-multi-registry-adapter-v1",
+    "notes": [
+      "Legacy mainId was resolved by exact match to one foundation legacyPresetId.",
+      "Legacy append/replace modes were translated to explicit merge policies where present; unspecified merge behavior defaults to conflict.",
+      "Skin data is retained as presentation; original record remains in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [
+    {
+      "id": "content.foundations.cultivation",
+      "optional": false,
+      "reason": "Resolved legacy mainId parent foundation."
+    }
+  ],
+  "compatibility": {
+    "foundations": [
+      "content.foundations.cultivation"
+    ],
+    "notes": [
+      "Resolved from legacy mainId 'cultivation'."
+    ]
+  },
+  "contributions": {
+    "parentFoundations": [
+      "content.foundations.cultivation"
+    ],
+    "mergePolicy": {
+      "content/lore/tropes": "replace",
+      "content/canon": "add",
+      "content/worldRules": "add",
+      "content/traits/optionsA": "add",
+      "content/traits/optionsB": "add",
+      "content/origins": "add",
+      "content/characterPools": "extend"
+    },
+    "content": {
+      "lore": {
+        "premise": "A great war has erupted between the Orthodox Alliance and the Demonic Coalition. Every cultivator must choose a side, and neutrality is no longer safe.",
+        "tone": "Large-scale conflict, sect loyalty, battlefield cultivation.",
+        "tropes": {
+          "mode": "replace",
+          "items": [
+            "Sect army",
+            "Battlefield breakthrough",
+            "War banner",
+            "Enemy sect spy"
+          ]
+        }
+      },
+      "canon": {
+        "mode": "append",
+        "items": [
+          "Sect armies march on each other's territories.",
+          "Battlefield promotions decide who rises and who dies.",
+          "Neutral cultivators are pressured or purged by both sides."
+        ]
+      },
+      "worldRules": {
+        "mode": "append",
+        "items": [
+          "Sect rank determines your war duties and rewards.",
+          "Captured enemy cultivators are interrogated or executed."
+        ]
+      },
+      "traits": {
+        "labelA": "Sect Allegiance",
+        "labelB": "War Role",
+        "optionsA": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "orthodox",
+              "name": "Orthodox Sect",
+              "mult": 1.15,
+              "weight": 10
+            },
+            {
+              "id": "demonic",
+              "name": "Demonic Sect",
+              "mult": 1.25,
+              "weight": 6
+            }
+          ]
+        },
+        "optionsB": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "vanguard",
+              "name": "Sect Vanguard",
+              "mult": 1.2,
+              "weight": 8
+            },
+            {
+              "id": "rearguard",
+              "name": "Rearguard",
+              "mult": 1.1,
+              "weight": 12
+            }
+          ]
+        }
+      },
+      "origins": {
+        "mode": "append",
+        "items": [
+          {
+            "name": "Sect Disciple",
+            "stage": 0,
+            "resources": {}
+          },
+          {
+            "name": "Mercenary Cultivator",
+            "stage": 1,
+            "resources": {}
+          }
+        ]
+      },
+      "characterPools": {
+        "bodies": [
+          "War-Scarred Frame",
+          "Sect Soldier Build"
+        ],
+        "aptitudes": [
+          "Sect Tactics",
+          "Warfare Cultivation"
+        ],
+        "techniques": [
+          "Formation Strike",
+          "Banner Call"
+        ],
+        "professions": [
+          "Sect Soldier",
+          "War Mercenary"
+        ],
+        "regions": [
+          "Sect Fortress",
+          "Battlefield Front"
+        ],
+        "places": [
+          "War Council Tent",
+          "Frontline Camp"
+        ]
+      },
+      "scenarioContext": {
+        "tagline": "Orthodox and demonic sects clash — pick your side or be crushed.",
+        "worldName": "Nine Firmaments Ascent — Sect War"
+      }
+    }
+  },
+  "presentation": {
+    "skin": {
+      "badge": "⚔️",
+      "titles": {
+        "start": "War Disciple"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "sect_war",
+      "kind": "variant-package-contribution",
+      "payload": {
+        "id": "sect_war",
+        "name": "Sect War",
+        "tagline": "Orthodox and demonic sects clash — pick your side or be crushed.",
+        "worldName": "Nine Firmaments Ascent — Sect War",
+        "lore": {
+          "premise": "A great war has erupted between the Orthodox Alliance and the Demonic Coalition. Every cultivator must choose a side, and neutrality is no longer safe.",
+          "canon": {
+            "mode": "append",
+            "items": [
+              "Sect armies march on each other's territories.",
+              "Battlefield promotions decide who rises and who dies.",
+              "Neutral cultivators are pressured or purged by both sides."
+            ]
+          },
+          "rules": {
+            "mode": "append",
+            "items": [
+              "Sect rank determines your war duties and rewards.",
+              "Captured enemy cultivators are interrogated or executed."
+            ]
+          },
+          "tone": "Large-scale conflict, sect loyalty, battlefield cultivation.",
+          "tropes": {
+            "mode": "replace",
+            "items": [
+              "Sect army",
+              "Battlefield breakthrough",
+              "War banner",
+              "Enemy sect spy"
+            ]
+          }
+        },
+        "traits": {
+          "labelA": "Sect Allegiance",
+          "labelB": "War Role",
+          "optionsA": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "orthodox",
+                "name": "Orthodox Sect",
+                "mult": 1.15,
+                "weight": 10
+              },
+              {
+                "id": "demonic",
+                "name": "Demonic Sect",
+                "mult": 1.25,
+                "weight": 6
+              }
+            ]
+          },
+          "optionsB": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "vanguard",
+                "name": "Sect Vanguard",
+                "mult": 1.2,
+                "weight": 8
+              },
+              {
+                "id": "rearguard",
+                "name": "Rearguard",
+                "mult": 1.1,
+                "weight": 12
+              }
+            ]
+          }
+        },
+        "origins": {
+          "mode": "append",
+          "items": [
+            {
+              "name": "Sect Disciple",
+              "stage": 0,
+              "resources": {}
+            },
+            {
+              "name": "Mercenary Cultivator",
+              "stage": 1,
+              "resources": {}
+            }
+          ]
+        },
+        "pool": {
+          "bodies": [
+            "War-Scarred Frame",
+            "Sect Soldier Build"
+          ],
+          "aptitudes": [
+            "Sect Tactics",
+            "Warfare Cultivation"
+          ],
+          "techniques": [
+            "Formation Strike",
+            "Banner Call"
+          ],
+          "professions": [
+            "Sect Soldier",
+            "War Mercenary"
+          ],
+          "regions": [
+            "Sect Fortress",
+            "Battlefield Front"
+          ],
+          "places": [
+            "War Council Tent",
+            "Frontline Camp"
+          ]
+        },
+        "skin": {
+          "badge": "⚔️",
+          "titles": {
+            "start": "War Disciple"
+          }
+        },
+        "mainId": "cultivation"
+      },
+      "provenance": {
+        "legacyId": "sect_war",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/sect_war.json",
+        "sourcePath": "",
+        "sourceHash": "7d689ccfb319a85c934fed3c5e0290dc98def1eb55d782c738bf782d2cee60ec"
+      }
+    },
+    "sourceHash": "cb2474fd6881900830e531dcbf5d990039bf1ab493507a41a4475483495984a4",
+    "sourcePayloadHash": "7d689ccfb319a85c934fed3c5e0290dc98def1eb55d782c738bf782d2cee60ec",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "variants",
+      "legacyParent": "cultivation",
+      "classification": "multi-registry-contribution",
+      "mappedKeys": [
+        "lore",
+        "canon",
+        "worldRules",
+        "traits",
+        "origins",
+        "characterPools",
+        "scenarioContext"
+      ],
+      "mergePolicyCoverage": [
+        "content/lore/tropes",
+        "content/canon",
+        "content/worldRules",
+        "content/traits/optionsA",
+        "content/traits/optionsB",
+        "content/origins",
+        "content/characterPools"
+      ]
+    },
+    "rawLegacyAliases": [
+      "sect_war"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "world-variant",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-parent-and-compatibility",
+        "compose-variant-contributions",
+        "resolve-merge-policy"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "4035db512b7b9d80c06e95a2e0be28db6158d0c441ad7f2eaf3c64cb0cef2a9a"
+  }
+}

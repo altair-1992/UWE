@@ -1,0 +1,220 @@
+{
+  "id": "cultivation",
+  "kind": "legacy-bundle",
+  "payload": {
+    "id": "cultivation",
+    "name": "Nine Firmaments Ascent",
+    "genre": "Xianxia / Immortal Cultivation",
+    "description": "Refining spiritual essence, tempering physical and Dao foundations, navigating sects and tribulations.",
+    "defaultRules": "Heavenly tribulations and realm breakthroughs carry real peril; sect hierarchy, face, and Dao insight shape outcomes.",
+    "narrationDirective": "Write in an elevated Xianxia register: evoke spirit-qi tides, meridian circulation, heavenly tribulations, sect face, elder scrutiny, and Dao comprehension.",
+    "lore": {
+      "premise": "Above the Mortal Plain rise the Nine Firmaments, each thick with denser spirit qi and ruled by older powers. Sects, clans and hidden immortals compete for spirit veins, pills and heaven-defying treasures. Those who cultivate extend their lifespans by realm, but every step upward invites tribulation, jealousy and karmic debt.",
+      "canon": [
+        "Spirit qi is densest in spirit veins and sect mountains; the Mortal Plain is thin and the lowest firmament.",
+        "Everyone is born with a spiritual root (element and grade); better roots cultivate faster but do not guarantee the Dao.",
+        "Realms must be crossed in order: Mortal Tempering, Qi Gathering, Foundation, Golden Core, Nascent Soul, Soul Transformation, Tribulation Transcendence, Immortal Ascension.",
+        "Sects are ranked by their highest living elder; the Orthodox Path, the Unorthodox Path and the Demonic Path are in permanent cold war.",
+        "Alchemy, formation arrays, talisman craft and weapon forging are respected trades with their own ranks.",
+        "Heavenly tribulation arrives at major breakthroughs; its strength scales with the cultivator's sins and the quality of their foundation.",
+        "The Five Elements (Metal, Wood, Water, Fire, Earth) generate and overcome each other; roots, arts, pills and formations follow this cycle, and Yin-Yang balance governs rare constitutions.",
+        "The Dao Heart is a cultivator's core conviction; unresolved desire or fear manifests as a heart demon during Core Formation and Nascent Soul breakthroughs.",
+        "Alchemy furnaces, talismans and arrays are graded; masters are addressed as Daoist, Elder or Senior, and Dao titles are earned by realm and deed."
+      ],
+      "rules": [
+        "Breakthroughs need foundation, resources, safe seclusion and (at major realms) surviving a tribulation. Rushing causes qi deviation.",
+        "Killing and robbing in the open creates karmic debt and enemies; powerful backers matter more than raw talent.",
+        "Face and seniority are real social currency; insulting an elder or sect carries consequences.",
+        "Treasures draw envy: the stronger the treasure, the more dangerous it is to show.",
+        "Power gaps between realms are large; a lower realm winning requires preparation, terrain, treasures or deception.",
+        "Elemental cycle matters: a technique countered by the opposing element loses power, and balanced roots resist deviation better.",
+        "A shaken Dao Heart invites a heart demon at breakthrough; vows, sacrifices and clear intent strengthen it."
+      ],
+      "tone": "Epic, hierarchical, slow-burn with sudden danger",
+      "tropes": [
+        "Sect examinations",
+        "Hidden elder in a ring",
+        "Auction house schemes",
+        "Secret realm expeditions",
+        "Heavenly tribulations"
+      ]
+    },
+    "calendar": {
+      "minutesPerDay": 1440,
+      "daysPerYear": 365,
+      "startYear": 34800
+    },
+    "progression": {
+      "name": "Cultivation Realm",
+      "baseNeed": 120,
+      "stages": [
+        {
+          "name": "Body Tempering"
+        },
+        {
+          "name": "Qi Refinement"
+        },
+        {
+          "name": "Foundation Establishment"
+        },
+        {
+          "name": "Core Formation"
+        },
+        {
+          "name": "Nascent Soul"
+        },
+        {
+          "name": "Tribulation Saint"
+        },
+        {
+          "name": "Immortal Ascension"
+        }
+      ]
+    },
+    "traits": {
+      "labelA": "Spiritual Root",
+      "labelB": "Physique / Constitution",
+      "optionsA": [
+        {
+          "id": "heaven_root",
+          "name": "Heavenly Sword Root",
+          "mult": 1.35,
+          "weight": 5
+        },
+        {
+          "id": "five_element",
+          "name": "Five-Element Root",
+          "mult": 1.05,
+          "weight": 12
+        },
+        {
+          "id": "frost_pulse",
+          "name": "Frost Spirit Root",
+          "mult": 1.2,
+          "weight": 8
+        },
+        {
+          "id": "thunder_vein",
+          "name": "Nine-Thunder Vein",
+          "mult": 1.3,
+          "weight": 6
+        },
+        {
+          "id": "lotus_heart",
+          "name": "Pure Lotus Spirit Root",
+          "mult": 1.22,
+          "weight": 8
+        }
+      ],
+      "optionsB": [
+        {
+          "id": "vajra_body",
+          "name": "Vajra Meridian Body",
+          "mult": 1.25,
+          "weight": 6
+        },
+        {
+          "id": "mortal_vessel",
+          "name": "Mortal Vessel",
+          "mult": 1,
+          "weight": 14
+        },
+        {
+          "id": "alchemy_sense",
+          "name": "Heavenly Pill Nose",
+          "mult": 1.2,
+          "weight": 8
+        }
+      ]
+    },
+    "attributes": [
+      {
+        "id": "physique",
+        "name": "Physique",
+        "base": 10
+      },
+      {
+        "id": "comprehension",
+        "name": "Comprehension",
+        "base": 10
+      },
+      {
+        "id": "soul",
+        "name": "Soul Force",
+        "base": 10
+      },
+      {
+        "id": "dao_affinity",
+        "name": "Dao Affinity",
+        "base": 10
+      }
+    ],
+    "resources": [
+      {
+        "id": "spirit_stones",
+        "name": "Spirit Stones",
+        "start": 100
+      },
+      {
+        "id": "pills",
+        "name": "Elixirs",
+        "start": 3
+      },
+      {
+        "id": "contribution",
+        "name": "Sect Contribution",
+        "start": 10
+      }
+    ],
+    "factionRanks": [
+      "Outer Disciple",
+      "Inner Disciple",
+      "Core Disciple",
+      "True Disciple",
+      "Elder",
+      "Grand Elder",
+      "Sect Sovereign"
+    ],
+    "origins": [
+      {
+        "name": "Outer Sect Orphan",
+        "stage": 0,
+        "resources": {
+          "spirit_stones": 50
+        }
+      },
+      {
+        "name": "Fallen Clan Scion",
+        "stage": 0,
+        "resources": {
+          "spirit_stones": 180
+        }
+      },
+      {
+        "name": "Wandering Pill Apprentice",
+        "stage": 1,
+        "resources": {
+          "spirit_stones": 120,
+          "pills": 6
+        }
+      },
+      {
+        "name": "Ancient Cave Inheritor",
+        "stage": 1,
+        "resources": {
+          "spirit_stones": 220,
+          "pills": 4,
+          "contribution": 25
+        }
+      }
+    ]
+  },
+  "provenance": {
+    "legacyId": "cultivation",
+    "legacyCategory": "legacy-preset",
+    "sourceFile": "data/presets.js",
+    "snapshotFile": "legacy-presets/cultivation.json",
+    "sourcePath": "",
+    "sourceHash": "5c1341a5acc5f29cdeb623581da3bfb91bc6024bbb0e0be9f490c265f1d0c9da"
+  }
+}

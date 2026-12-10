@@ -1,0 +1,197 @@
+{
+  "id": "content.character-traits.frontier_settler_traits",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "frontier_settler_traits",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "character-traits"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/character-traits/frontier_settler_traits.json",
+    "legacyIds": [
+      "character-traits:frontier_settler_traits"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "trait",
+      "name": "frontier_settler_traits",
+      "customFields": {
+        "legacyPayload": {
+          "labelA": "Settler Skill",
+          "labelB": "Town Role",
+          "optionsA": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "farm",
+                "name": "Homesteader",
+                "mult": 1,
+                "weight": 1
+              },
+              {
+                "id": "build",
+                "name": "Town Builder",
+                "mult": 1,
+                "weight": 1
+              }
+            ]
+          },
+          "optionsB": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "militia",
+                "name": "Militia Captain",
+                "mult": 1,
+                "weight": 1
+              },
+              {
+                "id": "healer",
+                "name": "Frontier Healer",
+                "mult": 1,
+                "weight": 1
+              }
+            ]
+          }
+        },
+        "sourceCollection": "character-traits"
+      },
+      "mechanicalProfile": {
+        "domain": "trait",
+        "operationalLifecycle": [
+          "validate-content-contract",
+          "resolve-context",
+          "expose-content-to-caller",
+          "record-use"
+        ],
+        "candidateEffectFamilies": [],
+        "completionStatus": "definition_ready_handler_required",
+        "assumptionsRequireReview": true
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "frontier_settler_traits",
+      "kind": "definition",
+      "payload": {
+        "labelA": "Settler Skill",
+        "labelB": "Town Role",
+        "optionsA": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "farm",
+              "name": "Homesteader",
+              "mult": 1,
+              "weight": 1
+            },
+            {
+              "id": "build",
+              "name": "Town Builder",
+              "mult": 1,
+              "weight": 1
+            }
+          ]
+        },
+        "optionsB": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "militia",
+              "name": "Militia Captain",
+              "mult": 1,
+              "weight": 1
+            },
+            {
+              "id": "healer",
+              "name": "Frontier Healer",
+              "mult": 1,
+              "weight": 1
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "legacyId": "frontier_settler",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/frontier_settler.json",
+        "sourcePath": "traits",
+        "sourceHash": "56c96ec75105fcbf7461a255600800052afdd59e10251d5eb43d97f6c0f7dcb5"
+      }
+    },
+    "sourceHash": "b722cd1f10dd82354e1142f363d83ad51b2907b12326ef49e97258f852625e77",
+    "sourcePayloadHash": "4be096d6ddd28f3284468a402d0c5e243eaa264a8a280f517aba4848bb7a681c",
+    "legacyAliases": [
+      "frontier_settler_traits"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "character-traits",
+      "sourceFile": "frontier_settler_traits.json",
+      "sourceFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ],
+      "unmappedPayloadFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ]
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "trait",
+      "subtype": "trait",
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-content-contract",
+        "resolve-context",
+        "expose-content-to-caller",
+        "record-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "71a2f4c6279aed375f6b49bfe96a582de8792b049f5bc191266dbebc49e32ba5"
+  }
+}

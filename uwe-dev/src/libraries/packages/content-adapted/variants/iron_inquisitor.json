@@ -1,0 +1,365 @@
+{
+  "id": "content.variants.iron_inquisitor",
+  "type": "variant",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Iron Inquisitor",
+  "description": "The Inquisition forged you in iron — now you hunt what it fears.",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/variants/iron_inquisitor.json",
+    "legacyIds": [
+      "variants:iron_inquisitor"
+    ],
+    "legacyCategory": "variant-package-contribution",
+    "transformation": "h5.5b-variant-multi-registry-adapter-v1",
+    "notes": [
+      "Legacy mainId was resolved by exact match to one foundation legacyPresetId.",
+      "Legacy append/replace modes were translated to explicit merge policies where present; unspecified merge behavior defaults to conflict.",
+      "Skin data is retained as presentation; original record remains in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [
+    {
+      "id": "content.foundations.grimdark",
+      "optional": false,
+      "reason": "Resolved legacy mainId parent foundation."
+    }
+  ],
+  "compatibility": {
+    "foundations": [
+      "content.foundations.grimdark"
+    ],
+    "notes": [
+      "Resolved from legacy mainId 'grimdark'."
+    ]
+  },
+  "contributions": {
+    "parentFoundations": [
+      "content.foundations.grimdark"
+    ],
+    "mergePolicy": {
+      "content/lore/tropes": "add",
+      "content/canon": "add",
+      "content/worldRules": "add",
+      "content/traits/optionsA": "add",
+      "content/traits/optionsB": "add",
+      "content/origins": "add",
+      "content/characterPools": "extend"
+    },
+    "content": {
+      "lore": {
+        "premise": "You are an Iron Inquisitor, armored and augmented to contain blighted horrors and recover dangerous relics. The Crusade fears what you carry — and what you might become.",
+        "tone": "Armored inquisition, blight containment, grim duty.",
+        "tropes": {
+          "mode": "append",
+          "items": [
+            "Sealed iron plate",
+            "Blighted relic vault",
+            "Inquisition tribunal"
+          ]
+        }
+      },
+      "canon": {
+        "mode": "append",
+        "items": [
+          "Iron Inquisitors wear sealed plate that filters blight and dampens corruption.",
+          "You answer to the High Inquisition, not to any local lord or settlement.",
+          "Recovered relics are sealed in lead-lined vaults beneath the Citadel."
+        ]
+      },
+      "worldRules": {
+        "mode": "append",
+        "items": [
+          "Sealing a blighted relic requires a ritual and a willing assistant.",
+          "Reporting a corrupted comrade is mandatory — hiding it is treason."
+        ]
+      },
+      "traits": {
+        "labelA": "Inquisition Rank",
+        "labelB": "Seal Method",
+        "optionsA": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "initiator",
+              "name": "Inquisitor Initiate",
+              "mult": 1.1,
+              "weight": 12
+            },
+            {
+              "id": "high_inquisitor",
+              "name": "High Inquisitor",
+              "mult": 1.25,
+              "weight": 6
+            }
+          ]
+        },
+        "optionsB": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "lead_seal",
+              "name": "Lead-Seal Binding",
+              "mult": 1.15,
+              "weight": 9
+            },
+            {
+              "id": "iron_ward",
+              "name": "Iron Ward Technique",
+              "mult": 1.2,
+              "weight": 8
+            }
+          ]
+        }
+      },
+      "origins": {
+        "mode": "append",
+        "items": [
+          {
+            "name": "Citadel Recruit",
+            "stage": 0,
+            "resources": {}
+          },
+          {
+            "name": "Field-Sealed Veteran",
+            "stage": 1,
+            "resources": {}
+          }
+        ]
+      },
+      "characterPools": {
+        "bodies": [
+          "Sealed-Plate Frame",
+          "Iron-Augmented Build"
+        ],
+        "aptitudes": [
+          "Blight Containment",
+          "Relic Ritual Sealing"
+        ],
+        "techniques": [
+          "Seal-Breaker Strike",
+          "Ward-Shatter Smash"
+        ],
+        "professions": [
+          "Iron Inquisitor",
+          "Relic Sealer"
+        ],
+        "regions": [
+          "Iron Citadel",
+          "Blighted Frontier"
+        ],
+        "places": [
+          "Sealing Chamber",
+          "Vault Corridor"
+        ]
+      },
+      "scenarioContext": {
+        "tagline": "The Inquisition forged you in iron — now you hunt what it fears.",
+        "worldName": "Gravefire Crusade — Iron Inquisitor"
+      }
+    }
+  },
+  "presentation": {
+    "skin": {
+      "badge": "⚔️",
+      "titles": {
+        "start": "Iron Inquisitor"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "iron_inquisitor",
+      "kind": "variant-package-contribution",
+      "payload": {
+        "id": "iron_inquisitor",
+        "name": "Iron Inquisitor",
+        "tagline": "The Inquisition forged you in iron — now you hunt what it fears.",
+        "worldName": "Gravefire Crusade — Iron Inquisitor",
+        "lore": {
+          "premise": "You are an Iron Inquisitor, armored and augmented to contain blighted horrors and recover dangerous relics. The Crusade fears what you carry — and what you might become.",
+          "canon": {
+            "mode": "append",
+            "items": [
+              "Iron Inquisitors wear sealed plate that filters blight and dampens corruption.",
+              "You answer to the High Inquisition, not to any local lord or settlement.",
+              "Recovered relics are sealed in lead-lined vaults beneath the Citadel."
+            ]
+          },
+          "rules": {
+            "mode": "append",
+            "items": [
+              "Sealing a blighted relic requires a ritual and a willing assistant.",
+              "Reporting a corrupted comrade is mandatory — hiding it is treason."
+            ]
+          },
+          "tone": "Armored inquisition, blight containment, grim duty.",
+          "tropes": {
+            "mode": "append",
+            "items": [
+              "Sealed iron plate",
+              "Blighted relic vault",
+              "Inquisition tribunal"
+            ]
+          }
+        },
+        "traits": {
+          "labelA": "Inquisition Rank",
+          "labelB": "Seal Method",
+          "optionsA": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "initiator",
+                "name": "Inquisitor Initiate",
+                "mult": 1.1,
+                "weight": 12
+              },
+              {
+                "id": "high_inquisitor",
+                "name": "High Inquisitor",
+                "mult": 1.25,
+                "weight": 6
+              }
+            ]
+          },
+          "optionsB": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "lead_seal",
+                "name": "Lead-Seal Binding",
+                "mult": 1.15,
+                "weight": 9
+              },
+              {
+                "id": "iron_ward",
+                "name": "Iron Ward Technique",
+                "mult": 1.2,
+                "weight": 8
+              }
+            ]
+          }
+        },
+        "origins": {
+          "mode": "append",
+          "items": [
+            {
+              "name": "Citadel Recruit",
+              "stage": 0,
+              "resources": {}
+            },
+            {
+              "name": "Field-Sealed Veteran",
+              "stage": 1,
+              "resources": {}
+            }
+          ]
+        },
+        "pool": {
+          "bodies": [
+            "Sealed-Plate Frame",
+            "Iron-Augmented Build"
+          ],
+          "aptitudes": [
+            "Blight Containment",
+            "Relic Ritual Sealing"
+          ],
+          "techniques": [
+            "Seal-Breaker Strike",
+            "Ward-Shatter Smash"
+          ],
+          "professions": [
+            "Iron Inquisitor",
+            "Relic Sealer"
+          ],
+          "regions": [
+            "Iron Citadel",
+            "Blighted Frontier"
+          ],
+          "places": [
+            "Sealing Chamber",
+            "Vault Corridor"
+          ]
+        },
+        "skin": {
+          "badge": "⚔️",
+          "titles": {
+            "start": "Iron Inquisitor"
+          }
+        },
+        "mainId": "grimdark"
+      },
+      "provenance": {
+        "legacyId": "iron_inquisitor",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/iron_inquisitor.json",
+        "sourcePath": "",
+        "sourceHash": "31cac8ef1324e1e2aeb83a0d4bed5adbb235d5215713f5b5ad9eb3d27e6dd95e"
+      }
+    },
+    "sourceHash": "1692e1a8fcf61fe7c1c6896b1eff0c5a244eb5f83611010a04643092c4c42c38",
+    "sourcePayloadHash": "31cac8ef1324e1e2aeb83a0d4bed5adbb235d5215713f5b5ad9eb3d27e6dd95e",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "variants",
+      "legacyParent": "grimdark",
+      "classification": "multi-registry-contribution",
+      "mappedKeys": [
+        "lore",
+        "canon",
+        "worldRules",
+        "traits",
+        "origins",
+        "characterPools",
+        "scenarioContext"
+      ],
+      "mergePolicyCoverage": [
+        "content/lore/tropes",
+        "content/canon",
+        "content/worldRules",
+        "content/traits/optionsA",
+        "content/traits/optionsB",
+        "content/origins",
+        "content/characterPools"
+      ]
+    },
+    "rawLegacyAliases": [
+      "iron_inquisitor"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "world-variant",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-parent-and-compatibility",
+        "compose-variant-contributions",
+        "resolve-merge-policy"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "b67ab844f58d6feac9f24c029be9d66759a47e69069809f38c65105547c27eb8"
+  }
+}

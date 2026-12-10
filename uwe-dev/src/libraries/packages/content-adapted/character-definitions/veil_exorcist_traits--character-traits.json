@@ -1,0 +1,197 @@
+{
+  "id": "content.character-traits.veil_exorcist_traits",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "veil_exorcist_traits",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "character-traits"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/character-traits/veil_exorcist_traits.json",
+    "legacyIds": [
+      "character-traits:veil_exorcist_traits"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "trait",
+      "name": "veil_exorcist_traits",
+      "customFields": {
+        "legacyPayload": {
+          "labelA": "Exorcism Rite",
+          "labelB": "Spirit Type",
+          "optionsA": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "binding_rite",
+                "name": "Binding Rite",
+                "mult": 1.15,
+                "weight": 9
+              },
+              {
+                "id": "banishing_rite",
+                "name": "Banishing Rite",
+                "mult": 1.2,
+                "weight": 7
+              }
+            ]
+          },
+          "optionsB": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "poltergeist",
+                "name": "Poltergeist",
+                "mult": 1.1,
+                "weight": 10
+              },
+              {
+                "id": "revenant",
+                "name": "Revenant Spirit",
+                "mult": 1.15,
+                "weight": 8
+              }
+            ]
+          }
+        },
+        "sourceCollection": "character-traits"
+      },
+      "mechanicalProfile": {
+        "domain": "trait",
+        "operationalLifecycle": [
+          "validate-content-contract",
+          "resolve-context",
+          "expose-content-to-caller",
+          "record-use"
+        ],
+        "candidateEffectFamilies": [],
+        "completionStatus": "definition_ready_handler_required",
+        "assumptionsRequireReview": true
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "veil_exorcist_traits",
+      "kind": "definition",
+      "payload": {
+        "labelA": "Exorcism Rite",
+        "labelB": "Spirit Type",
+        "optionsA": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "binding_rite",
+              "name": "Binding Rite",
+              "mult": 1.15,
+              "weight": 9
+            },
+            {
+              "id": "banishing_rite",
+              "name": "Banishing Rite",
+              "mult": 1.2,
+              "weight": 7
+            }
+          ]
+        },
+        "optionsB": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "poltergeist",
+              "name": "Poltergeist",
+              "mult": 1.1,
+              "weight": 10
+            },
+            {
+              "id": "revenant",
+              "name": "Revenant Spirit",
+              "mult": 1.15,
+              "weight": 8
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "legacyId": "veil_exorcist",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/veil_exorcist.json",
+        "sourcePath": "traits",
+        "sourceHash": "4bfdfdea9f7ac09875b50344914ea08dd12e9a29c4126bca0c1b5149f88d458e"
+      }
+    },
+    "sourceHash": "aa01c49244662c50d9ca0cff0cf48a7cd623faf185f32b1e37bb4aaf23a1b6ad",
+    "sourcePayloadHash": "4f3962793dd92a0048b85923ba0379f99950cc461a53c59504a5ca58672cb6aa",
+    "legacyAliases": [
+      "veil_exorcist_traits"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "character-traits",
+      "sourceFile": "veil_exorcist_traits.json",
+      "sourceFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ],
+      "unmappedPayloadFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ]
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "trait",
+      "subtype": "trait",
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-content-contract",
+        "resolve-context",
+        "expose-content-to-caller",
+        "record-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "ede9b13164635c011fa27329c329808f2825157aad24371a3c927d42953fe996"
+  }
+}

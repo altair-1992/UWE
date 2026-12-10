@@ -1,0 +1,70 @@
+{
+  "id": "content.regions.inner_sea_basin",
+  "type": "world-region",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Inner Sea Basin",
+  "description": "A navigable inland sea and its coastal settlements.",
+  "tags": [
+    "h5.6-authored",
+    "starter-library",
+    "regions",
+    "h5.6f-region"
+  ],
+  "provenance": {
+    "origin": "uwe-authored-starter-library",
+    "sourceFile": "libraries/regions/inner_sea_basin.json",
+    "transformation": "h5.6f-region-curated-definition-v1",
+    "notes": [
+      "New authored baseline definition; not inferred from legacy name-only records.",
+      "System-neutral template; campaign rules and engines determine concrete mechanics."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Cross-foundation by default; campaigns may add explicit compatibility constraints."
+    ]
+  },
+  "contributions": {
+    "region": {
+      "name": "Inner Sea Basin",
+      "kind": "marine-region",
+      "description": "A navigable inland sea and its coastal settlements.",
+      "sourceCollection": "regions",
+      "sourceField": "authored-template",
+      "boundaryModel": "explicit-or-fuzzy-campaign-defined",
+      "subregionRefs": [],
+      "locationRefs": [],
+      "neighbors": [],
+      "travelNetwork": {
+        "routes": [],
+        "constraints": "campaign-defined"
+      },
+      "environment": {
+        "climate": "campaign-defined",
+        "biomes": [],
+        "hazards": []
+      },
+      "politics": {
+        "claims": "campaign-state",
+        "controllers": "campaign-state",
+        "disputes": []
+      },
+      "economy": {
+        "resources": [],
+        "tradeFlows": []
+      },
+      "knowledge": {
+        "mappingStatus": "campaign-defined",
+        "knownBy": []
+      },
+      "customFields": {}
+    }
+  },
+  "status": "experimental",
+  "extensions": {
+    "completeness": "gameplay-ready-baseline",
+    "runtimeActivation": "catalogued-experimental-h5.6l"
+  }
+}

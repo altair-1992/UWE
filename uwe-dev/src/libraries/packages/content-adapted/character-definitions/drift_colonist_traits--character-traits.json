@@ -1,0 +1,197 @@
+{
+  "id": "content.character-traits.drift_colonist_traits",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "drift_colonist_traits",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "character-traits"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/character-traits/drift_colonist_traits.json",
+    "legacyIds": [
+      "character-traits:drift_colonist_traits"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "trait",
+      "name": "drift_colonist_traits",
+      "customFields": {
+        "legacyPayload": {
+          "labelA": "Drift Adaptation",
+          "labelB": "Station Role",
+          "optionsA": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "zero_g",
+                "name": "Zero-G Native",
+                "mult": 1.2,
+                "weight": 8
+              },
+              {
+                "id": "recycled_air",
+                "name": "Recycled Air Lung",
+                "mult": 1.1,
+                "weight": 10
+              }
+            ]
+          },
+          "optionsB": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "station_tech",
+                "name": "Station Technician",
+                "mult": 1.15,
+                "weight": 9
+              },
+              {
+                "id": "void_scout",
+                "name": "Void Scout",
+                "mult": 1.25,
+                "weight": 6
+              }
+            ]
+          }
+        },
+        "sourceCollection": "character-traits"
+      },
+      "mechanicalProfile": {
+        "domain": "trait",
+        "operationalLifecycle": [
+          "validate-content-contract",
+          "resolve-context",
+          "expose-content-to-caller",
+          "record-use"
+        ],
+        "candidateEffectFamilies": [],
+        "completionStatus": "definition_ready_handler_required",
+        "assumptionsRequireReview": true
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "drift_colonist_traits",
+      "kind": "definition",
+      "payload": {
+        "labelA": "Drift Adaptation",
+        "labelB": "Station Role",
+        "optionsA": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "zero_g",
+              "name": "Zero-G Native",
+              "mult": 1.2,
+              "weight": 8
+            },
+            {
+              "id": "recycled_air",
+              "name": "Recycled Air Lung",
+              "mult": 1.1,
+              "weight": 10
+            }
+          ]
+        },
+        "optionsB": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "station_tech",
+              "name": "Station Technician",
+              "mult": 1.15,
+              "weight": 9
+            },
+            {
+              "id": "void_scout",
+              "name": "Void Scout",
+              "mult": 1.25,
+              "weight": 6
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "legacyId": "drift_colonist",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/drift_colonist.json",
+        "sourcePath": "traits",
+        "sourceHash": "52f7acbda4478aec10c93bb47475b9918b713cab6cafba9ddddba969b3c35bbf"
+      }
+    },
+    "sourceHash": "27e686fd40cfe980547a850946f192780affa3c62b01b3513c8238a74a7950c5",
+    "sourcePayloadHash": "aca90346e5d2acdf912a8eba15dbeb78d3c37ec50e821989fa34d118e0297a25",
+    "legacyAliases": [
+      "drift_colonist_traits"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "character-traits",
+      "sourceFile": "drift_colonist_traits.json",
+      "sourceFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ],
+      "unmappedPayloadFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ]
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "trait",
+      "subtype": "trait",
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-content-contract",
+        "resolve-context",
+        "expose-content-to-caller",
+        "record-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "f6e33e6bfc9d384f0b913391e99bb1861f34f01c26b1d11b80291ac58b3657a6"
+  }
+}

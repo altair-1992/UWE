@@ -1,0 +1,179 @@
+{
+  "id": "content.story-premises.identity_replacement",
+  "type": "story-premise",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Identity Replacement",
+  "description": "The protagonist assumes or inherits an identity with an existing history, obligations and relationships.",
+  "tags": [
+    "arrival",
+    "legacy-migrated",
+    "story-premises"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/story-premises/identity_replacement.json",
+    "legacyIds": [
+      "story-premises:identity_replacement"
+    ],
+    "legacyCategory": "story-premises",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Story premise remains distinct from a starting scenario; source composition directives are preserved.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "premise": {
+      "name": "Identity Replacement",
+      "description": "The protagonist assumes or inherits an identity with an existing history, obligations and relationships.",
+      "category": "arrival",
+      "categoryGroup": "special_conditions",
+      "compatibleWorlds": "*",
+      "requires": [],
+      "addsMechanics": [
+        "premise_identity_replacement"
+      ],
+      "conflictsWith": [],
+      "overrides": [],
+      "ruleDirectives": [],
+      "creationFields": [],
+      "compatibilityMode": "warning",
+      "parameters": {
+        "intensity": "moderate",
+        "scope": "global"
+      },
+      "legacyPayload": {
+        "id": "identity_replacement",
+        "name": "Identity Replacement",
+        "description": "The protagonist assumes or inherits an identity with an existing history, obligations and relationships.",
+        "type": "story_premise",
+        "category": "arrival",
+        "compatibleWorlds": "*",
+        "addsMechanics": [
+          "premise_identity_replacement"
+        ],
+        "tags": [
+          "arrival"
+        ],
+        "conflictsWith": [],
+        "requires": [],
+        "overrides": [],
+        "ruleDirectives": [],
+        "creationFields": [],
+        "categoryGroup": "special_conditions",
+        "compatibilityMode": "warning",
+        "parameters": {
+          "intensity": "moderate",
+          "scope": "global"
+        }
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "identity_replacement",
+      "kind": "story-premise",
+      "payload": {
+        "id": "identity_replacement",
+        "name": "Identity Replacement",
+        "description": "The protagonist assumes or inherits an identity with an existing history, obligations and relationships.",
+        "type": "story_premise",
+        "category": "arrival",
+        "compatibleWorlds": "*",
+        "addsMechanics": [
+          "premise_identity_replacement"
+        ],
+        "tags": [
+          "arrival"
+        ],
+        "conflictsWith": [],
+        "requires": [],
+        "overrides": [],
+        "ruleDirectives": [],
+        "creationFields": [],
+        "categoryGroup": "special_conditions",
+        "compatibilityMode": "warning",
+        "parameters": {
+          "intensity": "moderate",
+          "scope": "global"
+        }
+      },
+      "provenance": {
+        "legacyId": "identity_replacement",
+        "legacyCategory": "story-premise",
+        "sourceFile": "engine/world-composition.js",
+        "snapshotFile": "story-premises/identity_replacement.json",
+        "sourcePath": "",
+        "sourceHash": "1315940abecac40b6e1559615e450a21cb0c9db5863846a84965324a74216d2f"
+      }
+    },
+    "sourceHash": "71f07c7745811358ed7af69461dd3ea4e7f55929ce7be2473a688f1373b7c5ac",
+    "sourcePayloadHash": "1315940abecac40b6e1559615e450a21cb0c9db5863846a84965324a74216d2f",
+    "legacyAliases": [
+      "identity_replacement"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "story-premises",
+      "sourceFile": "identity_replacement.json",
+      "sourceFields": [
+        "addsMechanics",
+        "category",
+        "categoryGroup",
+        "compatibilityMode",
+        "compatibleWorlds",
+        "conflictsWith",
+        "creationFields",
+        "description",
+        "id",
+        "name",
+        "overrides",
+        "parameters",
+        "requires",
+        "ruleDirectives",
+        "tags",
+        "type"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "1db212c23d28c9df5947025534057695b01684ea4ad4d8a79e7c506941fc4f6e"
+  }
+}

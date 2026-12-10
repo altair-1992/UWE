@@ -1,0 +1,131 @@
+{
+  "id": "source_legacy_variant_iron_inquisitor",
+  "kind": "source-record-preservation",
+  "payload": {
+    "id": "iron_inquisitor",
+    "name": "Iron Inquisitor",
+    "tagline": "The Inquisition forged you in iron — now you hunt what it fears.",
+    "worldName": "Gravefire Crusade — Iron Inquisitor",
+    "lore": {
+      "premise": "You are an Iron Inquisitor, armored and augmented to contain blighted horrors and recover dangerous relics. The Crusade fears what you carry — and what you might become.",
+      "canon": {
+        "mode": "append",
+        "items": [
+          "Iron Inquisitors wear sealed plate that filters blight and dampens corruption.",
+          "You answer to the High Inquisition, not to any local lord or settlement.",
+          "Recovered relics are sealed in lead-lined vaults beneath the Citadel."
+        ]
+      },
+      "rules": {
+        "mode": "append",
+        "items": [
+          "Sealing a blighted relic requires a ritual and a willing assistant.",
+          "Reporting a corrupted comrade is mandatory — hiding it is treason."
+        ]
+      },
+      "tone": "Armored inquisition, blight containment, grim duty.",
+      "tropes": {
+        "mode": "append",
+        "items": [
+          "Sealed iron plate",
+          "Blighted relic vault",
+          "Inquisition tribunal"
+        ]
+      }
+    },
+    "traits": {
+      "labelA": "Inquisition Rank",
+      "labelB": "Seal Method",
+      "optionsA": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "initiator",
+            "name": "Inquisitor Initiate",
+            "mult": 1.1,
+            "weight": 12
+          },
+          {
+            "id": "high_inquisitor",
+            "name": "High Inquisitor",
+            "mult": 1.25,
+            "weight": 6
+          }
+        ]
+      },
+      "optionsB": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "lead_seal",
+            "name": "Lead-Seal Binding",
+            "mult": 1.15,
+            "weight": 9
+          },
+          {
+            "id": "iron_ward",
+            "name": "Iron Ward Technique",
+            "mult": 1.2,
+            "weight": 8
+          }
+        ]
+      }
+    },
+    "origins": {
+      "mode": "append",
+      "items": [
+        {
+          "name": "Citadel Recruit",
+          "stage": 0,
+          "resources": {}
+        },
+        {
+          "name": "Field-Sealed Veteran",
+          "stage": 1,
+          "resources": {}
+        }
+      ]
+    },
+    "pool": {
+      "bodies": [
+        "Sealed-Plate Frame",
+        "Iron-Augmented Build"
+      ],
+      "aptitudes": [
+        "Blight Containment",
+        "Relic Ritual Sealing"
+      ],
+      "techniques": [
+        "Seal-Breaker Strike",
+        "Ward-Shatter Smash"
+      ],
+      "professions": [
+        "Iron Inquisitor",
+        "Relic Sealer"
+      ],
+      "regions": [
+        "Iron Citadel",
+        "Blighted Frontier"
+      ],
+      "places": [
+        "Sealing Chamber",
+        "Vault Corridor"
+      ]
+    },
+    "skin": {
+      "badge": "⚔️",
+      "titles": {
+        "start": "Iron Inquisitor"
+      }
+    },
+    "mainId": "grimdark"
+  },
+  "provenance": {
+    "legacyId": "iron_inquisitor",
+    "legacyCategory": "legacy-variant",
+    "sourceFile": "data/preset-variants.js",
+    "snapshotFile": "variants/iron_inquisitor.json",
+    "sourcePath": "",
+    "sourceHash": "31cac8ef1324e1e2aeb83a0d4bed5adbb235d5215713f5b5ad9eb3d27e6dd95e"
+  }
+}

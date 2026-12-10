@@ -1,0 +1,50 @@
+{
+  "id": "loop_breaker_traits",
+  "kind": "definition",
+  "payload": {
+    "labelA": "Loop Role",
+    "labelB": "Iteration Count",
+    "optionsA": {
+      "mode": "append",
+      "items": [
+        {
+          "id": "first_loop",
+          "name": "First Loop",
+          "mult": 1,
+          "weight": 20
+        },
+        {
+          "id": "hundredth_loop",
+          "name": "Hundredth Loop",
+          "mult": 1.3,
+          "weight": 4
+        }
+      ]
+    },
+    "optionsB": {
+      "mode": "append",
+      "items": [
+        {
+          "id": "loop_aware",
+          "name": "Loop Aware",
+          "mult": 1.15,
+          "weight": 10
+        },
+        {
+          "id": "trigger_seeker",
+          "name": "Trigger Seeker",
+          "mult": 1.2,
+          "weight": 8
+        }
+      ]
+    }
+  },
+  "provenance": {
+    "legacyId": "loop_breaker",
+    "legacyCategory": "legacy-variant",
+    "sourceFile": "data/preset-variants.js",
+    "snapshotFile": "variants/loop_breaker.json",
+    "sourcePath": "traits",
+    "sourceHash": "a1d0a3255f5c50889bf4e4a90a7cd2abd2988fa7b8d48de056946759f85ef5bf"
+  }
+}

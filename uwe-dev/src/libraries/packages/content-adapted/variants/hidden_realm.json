@@ -1,0 +1,375 @@
+{
+  "id": "content.variants.hidden_realm",
+  "type": "variant",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Hidden Realm Expedition",
+  "description": "A sealed spirit realm has reopened — treasures and death await.",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/variants/hidden_realm.json",
+    "legacyIds": [
+      "variants:hidden_realm"
+    ],
+    "legacyCategory": "variant-package-contribution",
+    "transformation": "h5.5b-variant-multi-registry-adapter-v1",
+    "notes": [
+      "Legacy mainId was resolved by exact match to one foundation legacyPresetId.",
+      "Legacy append/replace modes were translated to explicit merge policies where present; unspecified merge behavior defaults to conflict.",
+      "Skin data is retained as presentation; original record remains in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [
+    {
+      "id": "content.foundations.cultivation",
+      "optional": false,
+      "reason": "Resolved legacy mainId parent foundation."
+    }
+  ],
+  "compatibility": {
+    "foundations": [
+      "content.foundations.cultivation"
+    ],
+    "notes": [
+      "Resolved from legacy mainId 'cultivation'."
+    ]
+  },
+  "contributions": {
+    "parentFoundations": [
+      "content.foundations.cultivation"
+    ],
+    "mergePolicy": {
+      "content/lore/tropes": "add",
+      "content/canon": "add",
+      "content/worldRules": "add",
+      "content/traits/optionsA": "add",
+      "content/traits/optionsB": "add",
+      "content/origins": "add",
+      "content/characterPools": "extend"
+    },
+    "content": {
+      "lore": {
+        "premise": "An ancient secret realm sealed for ten thousand years has cracked open. Sects rush in for inheritances, while you seek what lies at its heart.",
+        "tone": "Exploration-heavy, high-risk treasure hunt.",
+        "tropes": {
+          "mode": "append",
+          "items": [
+            "Sealed inheritance ruin",
+            "Realm spirit guardian",
+            "Intersecting sect expeditions"
+          ]
+        }
+      },
+      "canon": {
+        "mode": "append",
+        "items": [
+          "The secret realm opens once per century and closes without warning.",
+          "Inheritance treasures inside can skip entire realms of cultivation.",
+          "Realm beasts and ancient guardians protect every treasure."
+        ]
+      },
+      "worldRules": {
+        "mode": "append",
+        "items": [
+          "Time flows differently inside the realm; hours outside are days within.",
+          "Leaving before the realm closes traps you for another century."
+        ]
+      },
+      "traits": {
+        "labelA": "Realm Affinity",
+        "labelB": "Entrance Method",
+        "optionsA": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "spirit_tongue",
+              "name": "Realm-Speaker Affinity",
+              "mult": 1.2,
+              "weight": 8
+            },
+            {
+              "id": "ruin_sense",
+              "name": "Ancient Ruin Sense",
+              "mult": 1.15,
+              "weight": 10
+            }
+          ]
+        },
+        "optionsB": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "jade_token",
+              "name": "Broken Jade Token",
+              "mult": 1,
+              "weight": 12
+            },
+            {
+              "id": "blood_pact",
+              "name": "Blood Pact Entry",
+              "mult": 1.1,
+              "weight": 6
+            }
+          ]
+        }
+      },
+      "origins": {
+        "mode": "append",
+        "items": [
+          {
+            "name": "Realm-Born Orphan",
+            "stage": 0,
+            "resources": {
+              "spirit_stones": 40
+            }
+          },
+          {
+            "name": "Sect-Backed Treasure Hunter",
+            "stage": 1,
+            "resources": {
+              "spirit_stones": 200,
+              "contribution": 30
+            }
+          }
+        ]
+      },
+      "characterPools": {
+        "bodies": [
+          "Realm-Tempered Frame",
+          "Spirit-Sensitive Vessel"
+        ],
+        "aptitudes": [
+          "Realm Navigation",
+          "Inheritance Sensitivity"
+        ],
+        "techniques": [
+          "Realm Step",
+          "Ancient Script Reading"
+        ],
+        "professions": [
+          "Realm Explorer",
+          "Inheritance Seeker"
+        ],
+        "regions": [
+          "Hidden Spirit Realm",
+          "Ancient Ruin Depths"
+        ],
+        "places": [
+          "Realm Entrance Altar",
+          "Treasure Chamber"
+        ]
+      },
+      "scenarioContext": {
+        "tagline": "A sealed spirit realm has reopened — treasures and death await.",
+        "worldName": "Nine Firmaments Ascent — Hidden Realm Expedition"
+      }
+    }
+  },
+  "presentation": {
+    "skin": {
+      "badge": "🕳️",
+      "titles": {
+        "start": "Realm Walker"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "hidden_realm",
+      "kind": "variant-package-contribution",
+      "payload": {
+        "id": "hidden_realm",
+        "name": "Hidden Realm Expedition",
+        "tagline": "A sealed spirit realm has reopened — treasures and death await.",
+        "worldName": "Nine Firmaments Ascent — Hidden Realm Expedition",
+        "lore": {
+          "premise": "An ancient secret realm sealed for ten thousand years has cracked open. Sects rush in for inheritances, while you seek what lies at its heart.",
+          "canon": {
+            "mode": "append",
+            "items": [
+              "The secret realm opens once per century and closes without warning.",
+              "Inheritance treasures inside can skip entire realms of cultivation.",
+              "Realm beasts and ancient guardians protect every treasure."
+            ]
+          },
+          "rules": {
+            "mode": "append",
+            "items": [
+              "Time flows differently inside the realm; hours outside are days within.",
+              "Leaving before the realm closes traps you for another century."
+            ]
+          },
+          "tone": "Exploration-heavy, high-risk treasure hunt.",
+          "tropes": {
+            "mode": "append",
+            "items": [
+              "Sealed inheritance ruin",
+              "Realm spirit guardian",
+              "Intersecting sect expeditions"
+            ]
+          }
+        },
+        "traits": {
+          "labelA": "Realm Affinity",
+          "labelB": "Entrance Method",
+          "optionsA": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "spirit_tongue",
+                "name": "Realm-Speaker Affinity",
+                "mult": 1.2,
+                "weight": 8
+              },
+              {
+                "id": "ruin_sense",
+                "name": "Ancient Ruin Sense",
+                "mult": 1.15,
+                "weight": 10
+              }
+            ]
+          },
+          "optionsB": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "jade_token",
+                "name": "Broken Jade Token",
+                "mult": 1,
+                "weight": 12
+              },
+              {
+                "id": "blood_pact",
+                "name": "Blood Pact Entry",
+                "mult": 1.1,
+                "weight": 6
+              }
+            ]
+          }
+        },
+        "origins": {
+          "mode": "append",
+          "items": [
+            {
+              "name": "Realm-Born Orphan",
+              "stage": 0,
+              "resources": {
+                "spirit_stones": 40
+              }
+            },
+            {
+              "name": "Sect-Backed Treasure Hunter",
+              "stage": 1,
+              "resources": {
+                "spirit_stones": 200,
+                "contribution": 30
+              }
+            }
+          ]
+        },
+        "pool": {
+          "bodies": [
+            "Realm-Tempered Frame",
+            "Spirit-Sensitive Vessel"
+          ],
+          "aptitudes": [
+            "Realm Navigation",
+            "Inheritance Sensitivity"
+          ],
+          "techniques": [
+            "Realm Step",
+            "Ancient Script Reading"
+          ],
+          "professions": [
+            "Realm Explorer",
+            "Inheritance Seeker"
+          ],
+          "regions": [
+            "Hidden Spirit Realm",
+            "Ancient Ruin Depths"
+          ],
+          "places": [
+            "Realm Entrance Altar",
+            "Treasure Chamber"
+          ]
+        },
+        "skin": {
+          "badge": "🕳️",
+          "titles": {
+            "start": "Realm Walker"
+          }
+        },
+        "mainId": "cultivation"
+      },
+      "provenance": {
+        "legacyId": "hidden_realm",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/hidden_realm.json",
+        "sourcePath": "",
+        "sourceHash": "40651ab93fb86e5d0d4a0d414001809ceac4d538c52ce595cc83ed358ce08b2d"
+      }
+    },
+    "sourceHash": "0055d3da73bccf324b24b0f49b984b1dcbb3315a39db1e3bd0e920e35a82d55f",
+    "sourcePayloadHash": "40651ab93fb86e5d0d4a0d414001809ceac4d538c52ce595cc83ed358ce08b2d",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "variants",
+      "legacyParent": "cultivation",
+      "classification": "multi-registry-contribution",
+      "mappedKeys": [
+        "lore",
+        "canon",
+        "worldRules",
+        "traits",
+        "origins",
+        "characterPools",
+        "scenarioContext"
+      ],
+      "mergePolicyCoverage": [
+        "content/lore/tropes",
+        "content/canon",
+        "content/worldRules",
+        "content/traits/optionsA",
+        "content/traits/optionsB",
+        "content/origins",
+        "content/characterPools"
+      ]
+    },
+    "rawLegacyAliases": [
+      "hidden_realm"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "world-variant",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-parent-and-compatibility",
+        "compose-variant-contributions",
+        "resolve-merge-policy"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "d99f86077fcb101d5618ae39d4d9d84924c6e1774f2beb617f49cbd29a3ed3aa"
+  }
+}

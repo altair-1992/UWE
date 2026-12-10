@@ -1,0 +1,149 @@
+{
+  "id": "content.narrative-profiles.political_drama",
+  "type": "narrative-profile",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Political Drama",
+  "description": "Legacy narrative style: Political Drama.",
+  "tags": [
+    "factions",
+    "intrigue"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/narrative-profiles/political_drama.json",
+    "legacyIds": [
+      "narrative-profile:political_drama"
+    ],
+    "legacyCategory": "narrative-profile",
+    "transformation": "h5.5d-narrative-profile-adapter-v1",
+    "notes": [
+      "Narrative profile is presentation-only; it does not modify world mechanics or simulation outcomes.",
+      "Required voice value \"unspecified\" is an adapter placeholder because no legacy voice field exists.",
+      "Legacy controls are preserved without reinterpreting their scale or semantics beyond their original keys."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Legacy compatibleWorlds=\"*\" indicates no foundation restriction."
+    ]
+  },
+  "contributions": {
+    "profile": {
+      "name": "Political Drama",
+      "voice": "unspecified",
+      "tone": [],
+      "constraints": [],
+      "styleRefs": [],
+      "controls": {},
+      "legacyMetadata": {
+        "type": "narrative_style",
+        "category": "general",
+        "categoryGroup": "special_conditions",
+        "compatibilityMode": "warning",
+        "parameters": {
+          "intensity": "moderate",
+          "scope": "global"
+        },
+        "compatibleWorlds": "*"
+      },
+      "adapterMetadata": {
+        "voiceStatus": "not-specified-in-legacy",
+        "voiceValueIsPlaceholder": true,
+        "toneStatus": "not-inferred-from-tags",
+        "controlsStatus": "no-legacy-controls",
+        "presentationOnly": true
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "political_drama",
+      "kind": "narrative-profile",
+      "payload": {
+        "id": "political_drama",
+        "name": "Political Drama",
+        "type": "narrative_style",
+        "compatibleWorlds": "*",
+        "tags": [
+          "factions",
+          "intrigue"
+        ],
+        "conflictsWith": [],
+        "requires": [],
+        "overrides": [],
+        "addsMechanics": [],
+        "ruleDirectives": [],
+        "creationFields": [],
+        "category": "general",
+        "categoryGroup": "special_conditions",
+        "compatibilityMode": "warning",
+        "parameters": {
+          "intensity": "moderate",
+          "scope": "global"
+        },
+        "description": "Legacy narrative style: Political Drama.",
+        "controls": {},
+        "source": {
+          "type": "legacy_narrative_registry",
+          "id": "political_drama"
+        }
+      },
+      "provenance": {
+        "legacyId": "political_drama",
+        "legacyCategory": "narrative-profile",
+        "sourceFile": "engine/creation-extension-system.js",
+        "snapshotFile": "narrative/political_drama.json",
+        "sourcePath": "",
+        "sourceHash": "a1efc9587904f68c911f1d9a2f10d69313da86c7b6ef91aa3bebdf654a824796"
+      }
+    },
+    "sourceHash": "984bb9a35fcec2cd36fe81eff569c6610b31b121522e3046e49475609233fad5",
+    "sourcePayloadHash": "a1efc9587904f68c911f1d9a2f10d69313da86c7b6ef91aa3bebdf654a824796",
+    "legacyAliases": [
+      "political_drama"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "narrative-profiles",
+      "snapshotFile": "libraries/legacy-snapshots/narrative/political_drama.json",
+      "snapshotPayloadHash": "a1efc9587904f68c911f1d9a2f10d69313da86c7b6ef91aa3bebdf654a824796",
+      "controlKeys": [],
+      "controlMetricCount": 0,
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "f4432eb10e7b4f91456c871e8e3ae51db66cf25b44137c18e7c559374025e537"
+  }
+}

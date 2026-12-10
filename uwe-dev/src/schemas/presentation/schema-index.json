@@ -1,0 +1,65 @@
+{
+  "presentationSchemaCatalogVersion": 1,
+  "packageEnvelope": "../presentation-package.schema.json",
+  "inheritanceContract": "inheritance.schema.json",
+  "categories": {
+    "theme": {
+      "schema": "theme.schema.json",
+      "packageType": "theme"
+    },
+    "icon-set": {
+      "schema": "icon-set.schema.json",
+      "packageType": "icon-set"
+    },
+    "emblem-set": {
+      "schema": "emblem-set.schema.json",
+      "packageType": "emblem-set"
+    },
+    "badge-set": {
+      "schema": "badge-set.schema.json",
+      "packageType": "badge-set"
+    },
+    "terminology": {
+      "schema": "terminology.schema.json",
+      "packageType": "terminology"
+    },
+    "navigation": {
+      "schema": "navigation.schema.json",
+      "packageType": "navigation"
+    },
+    "status-display": {
+      "schema": "status-display.schema.json",
+      "packageType": "status-display"
+    },
+    "progression-display": {
+      "schema": "progression-display.schema.json",
+      "packageType": "progression-display"
+    },
+    "resource-display": {
+      "schema": "resource-display.schema.json",
+      "packageType": "resource-display"
+    },
+    "archive-display": {
+      "schema": "archive-display.schema.json",
+      "packageType": "archive-display"
+    },
+    "presentation-overlay": {
+      "schema": "presentation-overlay.schema.json",
+      "packageType": "presentation-overlay"
+    }
+  },
+  "compositionOrder": [
+    "global",
+    "foundation",
+    "variant",
+    "modifier",
+    "campaign",
+    "user"
+  ],
+  "notes": [
+    "Presentation packages describe visual and terminology choices only.",
+    "Gameplay rules, authoritative state and progression calculations are prohibited from presentation payloads.",
+    "Overrides are explicit JSON Pointer operations; no implicit destructive replacement is permitted.",
+    "Arrays are not implicitly merged unless the target schema declares stable item identity."
+  ]
+}

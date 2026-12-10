@@ -1,0 +1,197 @@
+{
+  "id": "content.character-traits.veil_hunter_traits",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "veil_hunter_traits",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "character-traits"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/character-traits/veil_hunter_traits.json",
+    "legacyIds": [
+      "character-traits:veil_hunter_traits"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "trait",
+      "name": "veil_hunter_traits",
+      "customFields": {
+        "legacyPayload": {
+          "labelA": "Hunter Specialty",
+          "labelB": "Banishing Method",
+          "optionsA": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "spirit_slayer",
+                "name": "Spirit Slayer",
+                "mult": 1.3,
+                "weight": 5
+              },
+              {
+                "id": "ward_breaker",
+                "name": "Ward Breaker",
+                "mult": 1.2,
+                "weight": 7
+              }
+            ]
+          },
+          "optionsB": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "true_name",
+                "name": "True Name Knowledge",
+                "mult": 1.15,
+                "weight": 9
+              },
+              {
+                "id": "silver_iron",
+                "name": "Silver-Iron Arms",
+                "mult": 1.1,
+                "weight": 11
+              }
+            ]
+          }
+        },
+        "sourceCollection": "character-traits"
+      },
+      "mechanicalProfile": {
+        "domain": "trait",
+        "operationalLifecycle": [
+          "validate-content-contract",
+          "resolve-context",
+          "expose-content-to-caller",
+          "record-use"
+        ],
+        "candidateEffectFamilies": [],
+        "completionStatus": "definition_ready_handler_required",
+        "assumptionsRequireReview": true
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "veil_hunter_traits",
+      "kind": "definition",
+      "payload": {
+        "labelA": "Hunter Specialty",
+        "labelB": "Banishing Method",
+        "optionsA": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "spirit_slayer",
+              "name": "Spirit Slayer",
+              "mult": 1.3,
+              "weight": 5
+            },
+            {
+              "id": "ward_breaker",
+              "name": "Ward Breaker",
+              "mult": 1.2,
+              "weight": 7
+            }
+          ]
+        },
+        "optionsB": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "true_name",
+              "name": "True Name Knowledge",
+              "mult": 1.15,
+              "weight": 9
+            },
+            {
+              "id": "silver_iron",
+              "name": "Silver-Iron Arms",
+              "mult": 1.1,
+              "weight": 11
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "legacyId": "veil_hunter",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/veil_hunter.json",
+        "sourcePath": "traits",
+        "sourceHash": "ee220a117fece7d5cb5b81cdd121bd3502870f85ca589e55c6e73e841d175c60"
+      }
+    },
+    "sourceHash": "5da1208cdb45224270e42f6104561f21efbc6be205f44b4f692fe66339d8bf7a",
+    "sourcePayloadHash": "175039863dbe0856e2c7bea2bd0235a1d950b6460bb556a4450630f5bcbed537",
+    "legacyAliases": [
+      "veil_hunter_traits"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "character-traits",
+      "sourceFile": "veil_hunter_traits.json",
+      "sourceFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ],
+      "unmappedPayloadFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ]
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "trait",
+      "subtype": "trait",
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-content-contract",
+        "resolve-context",
+        "expose-content-to-caller",
+        "record-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "bb8e956ef98d5147849f8153cb7b670620a08e95c67b1007e160d823c4de80c7"
+  }
+}

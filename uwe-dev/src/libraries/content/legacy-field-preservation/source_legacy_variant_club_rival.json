@@ -1,0 +1,132 @@
+{
+  "id": "source_legacy_variant_club_rival",
+  "kind": "source-record-preservation",
+  "payload": {
+    "id": "club_rival",
+    "name": "Club Rival",
+    "tagline": "Your club is everything — and the rival club wants it gone.",
+    "worldName": "Rising Star Academy — Club Rival",
+    "lore": {
+      "premise": "You lead (or fight for) a school club facing disbandment. The rival club has more members, more funding, and the faculty's ear. Only victory at the festival can save you.",
+      "canon": {
+        "mode": "append",
+        "items": [
+          "Club budgets depend on festival performance and membership.",
+          "Rival clubs sabotage, poach members, and spread rumors.",
+          "The faculty advisor can make or break a club."
+        ]
+      },
+      "rules": {
+        "mode": "append",
+        "items": [
+          "Losing the festival competition means club disbandment.",
+          "Recruiting new members requires public demonstration."
+        ]
+      },
+      "tone": "School club drama, festival competition, underdog victory.",
+      "tropes": {
+        "mode": "replace",
+        "items": [
+          "Club disbandment crisis",
+          "Rival club sabotage",
+          "Festival showdown",
+          "Faculty advisor"
+        ]
+      }
+    },
+    "traits": {
+      "labelA": "Club Position",
+      "labelB": "Rival Tactic",
+      "optionsA": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "club_president",
+            "name": "Club President",
+            "mult": 1.2,
+            "weight": 7
+          },
+          {
+            "id": "founding_member",
+            "name": "Founding Member",
+            "mult": 1.15,
+            "weight": 9
+          }
+        ]
+      },
+      "optionsB": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "poacher",
+            "name": "Member Poacher",
+            "mult": 1.1,
+            "weight": 12
+          },
+          {
+            "id": "saboteur",
+            "name": "Rival Saboteur",
+            "mult": 1.25,
+            "weight": 6
+          }
+        ]
+      }
+    },
+    "origins": {
+      "mode": "append",
+      "items": [
+        {
+          "name": "New Club Member",
+          "stage": 0,
+          "resources": {}
+        },
+        {
+          "name": "Disbanded Club Veteran",
+          "stage": 1,
+          "resources": {}
+        }
+      ]
+    },
+    "pool": {
+      "bodies": [
+        "School Uniform Build",
+        "Club Member Frame"
+      ],
+      "aptitudes": [
+        "Club Management",
+        "Event Planning"
+      ],
+      "techniques": [
+        "Club Recruitment",
+        "Festival Prep"
+      ],
+      "professions": [
+        "Club President",
+        "Club Member"
+      ],
+      "regions": [
+        "Club Room",
+        "Festival Grounds"
+      ],
+      "places": [
+        "Club Room",
+        "Faculty Office"
+      ]
+    },
+    "skin": {
+      "badge": "🏫",
+      "titles": {
+        "start": "Club Member"
+      }
+    },
+    "mainId": "shounen"
+  },
+  "provenance": {
+    "legacyId": "club_rival",
+    "legacyCategory": "legacy-variant",
+    "sourceFile": "data/preset-variants.js",
+    "snapshotFile": "variants/club_rival.json",
+    "sourcePath": "",
+    "sourceHash": "f0b108c1276995fc327b981a9829cf7f697d19fc5c26af61d474b71c58c62336"
+  }
+}

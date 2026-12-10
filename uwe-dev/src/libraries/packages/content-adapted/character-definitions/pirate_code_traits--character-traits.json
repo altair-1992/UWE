@@ -1,0 +1,197 @@
+{
+  "id": "content.character-traits.pirate_code_traits",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "pirate_code_traits",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "character-traits"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/character-traits/pirate_code_traits.json",
+    "legacyIds": [
+      "character-traits:pirate_code_traits"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "trait",
+      "name": "pirate_code_traits",
+      "customFields": {
+        "legacyPayload": {
+          "labelA": "Crew Role",
+          "labelB": "Code Stance",
+          "optionsA": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "quartermaster",
+                "name": "Quartermaster",
+                "mult": 1.2,
+                "weight": 8
+              },
+              {
+                "id": "boatswain",
+                "name": "Boatswain",
+                "mult": 1.15,
+                "weight": 9
+              }
+            ]
+          },
+          "optionsB": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "code_keeper",
+                "name": "Code Keeper",
+                "mult": 1.1,
+                "weight": 11
+              },
+              {
+                "id": "breaker",
+                "name": "Code Breaker",
+                "mult": 1.25,
+                "weight": 6
+              }
+            ]
+          }
+        },
+        "sourceCollection": "character-traits"
+      },
+      "mechanicalProfile": {
+        "domain": "trait",
+        "operationalLifecycle": [
+          "validate-content-contract",
+          "resolve-context",
+          "expose-content-to-caller",
+          "record-use"
+        ],
+        "candidateEffectFamilies": [],
+        "completionStatus": "definition_ready_handler_required",
+        "assumptionsRequireReview": true
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "pirate_code_traits",
+      "kind": "definition",
+      "payload": {
+        "labelA": "Crew Role",
+        "labelB": "Code Stance",
+        "optionsA": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "quartermaster",
+              "name": "Quartermaster",
+              "mult": 1.2,
+              "weight": 8
+            },
+            {
+              "id": "boatswain",
+              "name": "Boatswain",
+              "mult": 1.15,
+              "weight": 9
+            }
+          ]
+        },
+        "optionsB": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "code_keeper",
+              "name": "Code Keeper",
+              "mult": 1.1,
+              "weight": 11
+            },
+            {
+              "id": "breaker",
+              "name": "Code Breaker",
+              "mult": 1.25,
+              "weight": 6
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "legacyId": "pirate_code",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/pirate_code.json",
+        "sourcePath": "traits",
+        "sourceHash": "b0764541078b54adffbe27113fb6ea96a79b83e85c2b90d515eaff803e9df544"
+      }
+    },
+    "sourceHash": "cafac205908f5982fad4bd94b21eafe445b8dcae99d8014a60e7f12e9b847e60",
+    "sourcePayloadHash": "058d8a0ec7774e3cecd6c3553d4f3ea83e0163e630c9e337d4b2a04635d6810a",
+    "legacyAliases": [
+      "pirate_code_traits"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "character-traits",
+      "sourceFile": "pirate_code_traits.json",
+      "sourceFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ],
+      "unmappedPayloadFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ]
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "trait",
+      "subtype": "trait",
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-content-contract",
+        "resolve-context",
+        "expose-content-to-caller",
+        "record-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "6064b8715b700fea7984797f2f25596a23aff07da2f5a3c76e9bc6bd9fee7920"
+  }
+}

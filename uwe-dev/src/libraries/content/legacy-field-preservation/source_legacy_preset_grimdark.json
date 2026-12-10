@@ -1,0 +1,154 @@
+{
+  "id": "source_legacy_preset_grimdark",
+  "kind": "source-record-preservation",
+  "payload": {
+    "id": "grimdark",
+    "name": "Gravefire Crusade",
+    "genre": "Grimdark / Bleak Warfare & Cursed Relics",
+    "description": "Endless attrition wars, blighted provinces, ruthless orders, and ancient relics that demand a heavy price.",
+    "defaultRules": "Power carries steep costs; betrayal, blight, and bleak compromises shape the world unless forged by iron will.",
+    "narrationDirective": "Narrate with heavy grimdark atmosphere: emphasize bleak attrition, ash and blight, moral trade-offs, ruthless factions, and relics that exact a real toll.",
+    "lore": {
+      "premise": "The gods have fallen silent and the Blight crawls across the continent, turning soldiers, beasts and land into horrors. Kingdoms send levies to the front under crusading banners while inquisitors, mercenary companies and cults pursue their own ends. Relics of the dead gods promise power at the cost of corruption.",
+      "canon": [
+        "The Blight spreads through land and flesh; those touched change slowly and are shunned or hunted.",
+        "The Crusade is a coalition of kingdoms, orders and mercenary companies of dubious unity.",
+        "Relics of the fallen gods grant power and spread corruption; wielding one is a bargain.",
+        "Inquisitors root out heresy and taint, often cruelly and sometimes wrongly.",
+        "Cities are walled, starving and fractious; the front moves unpredictably.",
+        "Mercenary companies sell loyalty by the season; desertion is common and punished."
+      ],
+      "rules": [
+        "Corruption accumulates from relics, Blight contact and atrocities; its effects are lasting.",
+        "Wounds, supply and morale decide fights; heroes are mortal.",
+        "Moral choices rarely have clean outcomes; each carries a cost.",
+        "Command, pay and loyalty are fragile; betrayals are plausible and often rational.",
+        "Magic and miracles are rare, costly and unreliable."
+      ],
+      "tone": "Bleak, brutal, morally gray",
+      "tropes": [
+        "Lost battle",
+        "Relic with a price",
+        "Mercenary betrayal",
+        "Inquisitor's witch hunt",
+        "Desperate last stand"
+      ]
+    },
+    "calendar": {
+      "minutesPerDay": 1440,
+      "daysPerYear": 365,
+      "startYear": 666
+    },
+    "progression": {
+      "name": "Bleak Rank",
+      "baseNeed": 115,
+      "stages": [
+        {
+          "name": "Ash Conscript"
+        },
+        {
+          "name": "Battle-Scarred Veteran"
+        },
+        {
+          "name": "Dread Captain"
+        },
+        {
+          "name": "Ashen Sovereign"
+        }
+      ]
+    },
+    "traits": {
+      "labelA": "Grim Mark",
+      "labelB": "Bleak Conviction",
+      "optionsA": [
+        {
+          "id": "ash_brand",
+          "name": "Ashen Brand",
+          "mult": 1.25,
+          "weight": 8
+        },
+        {
+          "id": "iron_oath",
+          "name": "Unforgiving Iron Oath",
+          "mult": 1.15,
+          "weight": 10
+        }
+      ],
+      "optionsB": [
+        {
+          "id": "unbroken",
+          "name": "Unbroken Will",
+          "mult": 1.2,
+          "weight": 9
+        },
+        {
+          "id": "cold_blade",
+          "name": "Merciless Precision",
+          "mult": 1.15,
+          "weight": 9
+        }
+      ]
+    },
+    "attributes": [
+      {
+        "id": "ferocity",
+        "name": "Ferocity & Arms",
+        "base": 11
+      },
+      {
+        "id": "endurance",
+        "name": "Endurance",
+        "base": 11
+      },
+      {
+        "id": "cunning",
+        "name": "Cunning & Dread",
+        "base": 10
+      }
+    ],
+    "resources": [
+      {
+        "id": "war_crowns",
+        "name": "War Crowns",
+        "start": 90
+      },
+      {
+        "id": "supplies",
+        "name": "Bandages & Pitch",
+        "start": 8
+      }
+    ],
+    "factionRanks": [
+      "Conscript",
+      "Cutthroat",
+      "Flag-Bearer",
+      "War-Lord"
+    ],
+    "origins": [
+      {
+        "name": "Penitent Trench Blade",
+        "stage": 0,
+        "resources": {
+          "war_crowns": 50,
+          "supplies": 10
+        }
+      },
+      {
+        "name": "Border Bastion Survivor",
+        "stage": 1,
+        "resources": {
+          "war_crowns": 160,
+          "supplies": 12
+        }
+      }
+    ]
+  },
+  "provenance": {
+    "legacyId": "grimdark",
+    "legacyCategory": "legacy-preset",
+    "sourceFile": "data/presets.js",
+    "snapshotFile": "legacy-presets/grimdark.json",
+    "sourcePath": "",
+    "sourceHash": "cd02e5204b1e38508ba8da42edab36e36fac7b56d4b69bb7b5a5526b1db56a5e"
+  }
+}

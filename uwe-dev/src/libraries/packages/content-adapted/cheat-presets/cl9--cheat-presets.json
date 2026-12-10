@@ -1,0 +1,162 @@
+{
+  "id": "content.cheat-presets.cl9",
+  "type": "cheat-preset",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Past-Life Memories",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "cheat-presets"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/cheat-presets/cl9.json",
+    "legacyIds": [
+      "cheat-presets:cl9"
+    ],
+    "legacyCategory": "cheat-presets",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "No geographic structure or spatial mechanics are inferred beyond source fields.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "cheatPreset": {
+      "name": "Past-Life Memories",
+      "category": "Memory & Knowledge",
+      "limits": "Memories return in fragments; the world differs from what you remember",
+      "stages": [
+        "Fragments",
+        "Recall",
+        "Mastery",
+        "Foresight",
+        "Complete Memory"
+      ],
+      "details": {
+        "overview": "Memories from a previous life return and provide knowledge, skills or emotional continuity.",
+        "capabilities": "Recall personal experiences, learned skills, relationships, historical facts or techniques from another life.",
+        "activation": "Define whether memories are always accessible, triggered by places, dreams, objects or stress.",
+        "progression": "Recover fragmented memories, reconcile identities, restore skills or distinguish memory from present reality.",
+        "resources": "Recall may be incomplete and may require time, context or emotional stability.",
+        "risks": "False memories, changed timelines, conflicting identities, trauma or knowledge that no longer applies.",
+        "hooks": "What changed between lives, and which memories are reliable rather than merely believed?"
+      },
+      "customFields": {
+        "id": "cl9",
+        "cat": "Memory & Knowledge",
+        "name": "Past-Life Memories",
+        "limits": "Memories return in fragments; the world differs from what you remember",
+        "stages": [
+          "Fragments",
+          "Recall",
+          "Mastery",
+          "Foresight",
+          "Complete Memory"
+        ],
+        "details": {
+          "overview": "Memories from a previous life return and provide knowledge, skills or emotional continuity.",
+          "capabilities": "Recall personal experiences, learned skills, relationships, historical facts or techniques from another life.",
+          "activation": "Define whether memories are always accessible, triggered by places, dreams, objects or stress.",
+          "progression": "Recover fragmented memories, reconcile identities, restore skills or distinguish memory from present reality.",
+          "resources": "Recall may be incomplete and may require time, context or emotional stability.",
+          "risks": "False memories, changed timelines, conflicting identities, trauma or knowledge that no longer applies.",
+          "hooks": "What changed between lives, and which memories are reliable rather than merely believed?"
+        }
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "cl9",
+      "kind": "cheat-template",
+      "payload": {
+        "id": "cl9",
+        "cat": "Memory & Knowledge",
+        "name": "Past-Life Memories",
+        "limits": "Memories return in fragments; the world differs from what you remember",
+        "stages": [
+          "Fragments",
+          "Recall",
+          "Mastery",
+          "Foresight",
+          "Complete Memory"
+        ],
+        "details": {
+          "overview": "Memories from a previous life return and provide knowledge, skills or emotional continuity.",
+          "capabilities": "Recall personal experiences, learned skills, relationships, historical facts or techniques from another life.",
+          "activation": "Define whether memories are always accessible, triggered by places, dreams, objects or stress.",
+          "progression": "Recover fragmented memories, reconcile identities, restore skills or distinguish memory from present reality.",
+          "resources": "Recall may be incomplete and may require time, context or emotional stability.",
+          "risks": "False memories, changed timelines, conflicting identities, trauma or knowledge that no longer applies.",
+          "hooks": "What changed between lives, and which memories are reliable rather than merely believed?"
+        }
+      },
+      "provenance": {
+        "legacyId": "9",
+        "legacyCategory": "legacy-cheat-template",
+        "sourceFile": "data/cheat-library.js",
+        "snapshotFile": "cheats/9.json",
+        "sourcePath": "",
+        "sourceHash": "51e6f3e287334a84c405ab75b737ccfa97e6a72aaf9a02fbd16e0f2d41bbfb2f"
+      }
+    },
+    "sourceHash": "07cb99a17433194bbcecd6033e8c4972b0d219db2501204d66aac8c574131231",
+    "sourcePayloadHash": "51e6f3e287334a84c405ab75b737ccfa97e6a72aaf9a02fbd16e0f2d41bbfb2f",
+    "legacyAliases": [
+      "9"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "cheat-presets",
+      "sourceFile": "cl9.json",
+      "sourceFields": [
+        "cat",
+        "details",
+        "id",
+        "limits",
+        "name",
+        "stages"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "player-modifier",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-permission-and-scope",
+        "apply-bounded-modifier",
+        "record-modifier-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "6a4c3710ccc40542274981296c928edd38992ba621fe80b1b8535eaf1351b393"
+  }
+}

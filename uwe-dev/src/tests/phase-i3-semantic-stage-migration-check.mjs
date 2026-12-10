@@ -1,0 +1,13 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+const source=fs.readFileSync(new URL('../main.js',import.meta.url),'utf8');
+const block=source.slice(source.indexOf('const topics = ['),source.indexOf('const stageNames ='));
+const ids=[...block.matchAll(/id:'([^']+)'/g)].map(x=>x[1]);
+assert.deepEqual(ids,['foundation','modifiers','premise','archetype','identity','progression','starting_situation','advantages','narrative','review']);
+assert.match(source,/foundation:\s*\(\)\s*=>\s*\{[\s\S]*?renderWorldFoundationPicker\(draft\)[\s\S]*?renderUniversalSettingsCard/);
+assert.match(source,/modifiers:\s*\(\)\s*=>\s*\{[\s\S]*?renderWorldModifierPicker\(draft\)/);
+assert.match(source,/premise:\s*\(\)\s*=>\s*\{[\s\S]*?renderStoryPremisePicker\(draft\)[\s\S]*?renderCampaignObjectivePicker/);
+assert.match(source,/stageRenderers\.starting_situation\s*=\s*\(\)\s*=>\s*\{\s*stageRenderers\.location\(\);\s*stageRenderers\.origin\(\);\s*\}/);
+assert.match(source,/stageRenderers\.advantages\s*=\s*stageRenderers\.bonds/);
+assert.match(source,/stageRenderers\.narrative\s*=\s*stageRenderers\.opening/);
+console.log('Phase I3 semantic stage migration checks passed: ten canonical stages registered; foundation, modifiers and premise are independently rendered; legacy controls remain reachable through semantic mappings.');

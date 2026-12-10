@@ -1,0 +1,197 @@
+{
+  "id": "content.character-traits.demonic_path_traits",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "demonic_path_traits",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "character-traits"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/character-traits/demonic_path_traits.json",
+    "legacyIds": [
+      "character-traits:demonic_path_traits"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "trait",
+      "name": "demonic_path_traits",
+      "customFields": {
+        "legacyPayload": {
+          "labelA": "Demonic Root",
+          "labelB": "Karmic Stain",
+          "optionsA": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "demon_core",
+                "name": "Demon Core Root",
+                "mult": 1.4,
+                "weight": 4
+              },
+              {
+                "id": "blood_qi",
+                "name": "Blood Qi Root",
+                "mult": 1.25,
+                "weight": 6
+              }
+            ]
+          },
+          "optionsB": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "heavy_karma",
+                "name": "Heavy Karmic Stain",
+                "mult": 0.9,
+                "weight": 10
+              },
+              {
+                "id": "veiled_aura",
+                "name": "Veiled Demonic Aura",
+                "mult": 1,
+                "weight": 8
+              }
+            ]
+          }
+        },
+        "sourceCollection": "character-traits"
+      },
+      "mechanicalProfile": {
+        "domain": "trait",
+        "operationalLifecycle": [
+          "validate-content-contract",
+          "resolve-context",
+          "expose-content-to-caller",
+          "record-use"
+        ],
+        "candidateEffectFamilies": [],
+        "completionStatus": "definition_ready_handler_required",
+        "assumptionsRequireReview": true
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "demonic_path_traits",
+      "kind": "definition",
+      "payload": {
+        "labelA": "Demonic Root",
+        "labelB": "Karmic Stain",
+        "optionsA": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "demon_core",
+              "name": "Demon Core Root",
+              "mult": 1.4,
+              "weight": 4
+            },
+            {
+              "id": "blood_qi",
+              "name": "Blood Qi Root",
+              "mult": 1.25,
+              "weight": 6
+            }
+          ]
+        },
+        "optionsB": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "heavy_karma",
+              "name": "Heavy Karmic Stain",
+              "mult": 0.9,
+              "weight": 10
+            },
+            {
+              "id": "veiled_aura",
+              "name": "Veiled Demonic Aura",
+              "mult": 1,
+              "weight": 8
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "legacyId": "demonic_path",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/demonic_path.json",
+        "sourcePath": "traits",
+        "sourceHash": "17d68498338ffecb57f53904eda6c016f46a046e6ac4f36e3e7ab8269ce675ce"
+      }
+    },
+    "sourceHash": "d9fd8198d9227894ae149485019a9ede255bf50e6dc92f169d04db451b5d2ac4",
+    "sourcePayloadHash": "ee4a73e3007088b12c6454efa8dca8a11b9d2ca8e4314146ae74a60eec28f13f",
+    "legacyAliases": [
+      "demonic_path_traits"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "character-traits",
+      "sourceFile": "demonic_path_traits.json",
+      "sourceFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ],
+      "unmappedPayloadFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ]
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "trait",
+      "subtype": "trait",
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-content-contract",
+        "resolve-context",
+        "expose-content-to-caller",
+        "record-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "13e386a761a00f0e61068506a221c8eeb22aaf77d2f0d6211d66ac2476458d06"
+  }
+}

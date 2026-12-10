@@ -1,0 +1,56 @@
+UWE v2.0 Beta 2 — Integrated Phase E completion test results
+
+Build: PASS
+Automated test scripts: 31/31 PASS
+Source JavaScript/MJS syntax: 90/90 PASS
+Built single-file HTML module syntax: PASS
+Static unresolved identifier diagnostics (TS2304) on assembled module: 0
+Static duplicate object-key diagnostics (TS1117) on assembled module: 0
+
+Character identity:
+- 28 canonical archetypes: PASS
+- 51 canonical professions: PASS
+- 140 retained legacy specialization mappings: PASS
+- 29 legacy profession merges: PASS
+- 51 reclassified legacy role labels: PASS
+- 32 legacy archetype semantic mappings: PASS
+- Structured education records: PASS
+- Structured service/rank records: PASS
+- Structured affiliations and social profile: PASS
+- Character, narrative, party, temporal and gameplay role destinations: PASS
+- Repeat-normalization/idempotence: PASS
+
+Character editors and persistence:
+- Main protagonist structured identity editor: PASS
+- Additional protagonist structured identity editor: PASS
+- Companion structured identity editor: PASS
+- Structured background fields exposed across party profiles: PASS
+- Shared post-launch profile editor exposes structured identity, relationships and affiliations: PASS
+- Relationship target IDs retained by post-launch editor parser: PASS
+- Full party profiles retained through draft normalization: PASS
+- Campaign profile construction and narration context include structured identity: PASS
+
+Background consequences and AI assistance:
+- Deterministic consequence proposals: PASS
+- Existing relationship/affiliation/resource duplicate avoidance: PASS
+- Consequences remain unaccepted until explicit selection: PASS
+- AI background proposal JSON parsing and allowlist normalization: PASS
+- Per-field acceptance and editing: PASS
+- Individual field regeneration: PASS
+- Proposal field locks disable regeneration: PASS
+- Accepted contacts, affiliations, obligations and assets map to typed records: PASS
+- Creation Studio, compact party and post-launch workflows wired: PASS
+
+Existing regressions:
+- `makeGenderSelect` shared helper scope regression: PASS
+- Gender/species dropdown and species detail-card assertions: PASS
+- Legacy save/campaign builder/launch rollback tests: PASS
+- Existing 30 test scripts remain passing: PASS
+
+Not performed:
+- Interactive browser testing: Chromium did not complete startup in this environment; headless run timed out during DBus/mojo startup.
+- Physical Android/device testing.
+- Live AI-provider testing with a user credential.
+- Full user save import/export round-trip in a real browser session.
+
+Status: Integrated Phase E implementation substantially complete; formal acceptance remains pending browser/device/provider QA.

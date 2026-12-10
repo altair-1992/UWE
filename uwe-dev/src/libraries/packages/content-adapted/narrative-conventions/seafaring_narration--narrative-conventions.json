@@ -1,0 +1,108 @@
+{
+  "id": "content.narrative-conventions.seafaring_narration",
+  "type": "narrative-convention",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Narrate with salt-spray seafaring adventure: emphasize shipboard life, weather and navigation, naval combat, port intrigue, and the mystery of the deep.",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "narrative-conventions"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/narrative-conventions/seafaring_narration.json",
+    "legacyIds": [
+      "narrative-conventions:seafaring_narration"
+    ],
+    "legacyCategory": "narrative-conventions",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Narrative convention is narration-only; no simulation or character mechanics are inferred.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "convention": {
+      "kind": "narration-directive",
+      "value": "Narrate with salt-spray seafaring adventure: emphasize shipboard life, weather and navigation, naval combat, port intrigue, and the mystery of the deep.",
+      "text": "Narrate with salt-spray seafaring adventure: emphasize shipboard life, weather and navigation, naval combat, port intrigue, and the mystery of the deep.",
+      "application": "narrative-only",
+      "customFields": {
+        "type": "narration-directive",
+        "text": "Narrate with salt-spray seafaring adventure: emphasize shipboard life, weather and navigation, naval combat, port intrigue, and the mystery of the deep."
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "seafaring_narration",
+      "kind": "definition",
+      "payload": {
+        "type": "narration-directive",
+        "text": "Narrate with salt-spray seafaring adventure: emphasize shipboard life, weather and navigation, naval combat, port intrigue, and the mystery of the deep."
+      },
+      "provenance": {
+        "legacyId": "seafaring",
+        "legacyCategory": "legacy-preset",
+        "sourceFile": "data/presets.js",
+        "snapshotFile": "legacy-presets/seafaring.json",
+        "sourcePath": "narrationDirective",
+        "sourceHash": "f870111a45a269ce3688b6fa66f2bf01ffa1030646c8e92e7fa99eb91dfce688"
+      }
+    },
+    "sourceHash": "d75994874bcebe9443813992161e1fda0485f3dec2849cc54567ac164edc6bfb",
+    "sourcePayloadHash": "07e0e69aeb0030503506d540408da872485b30f883c359cb1ae1a65a30febcb9",
+    "legacyAliases": [
+      "seafaring"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "narrative-conventions",
+      "sourceFile": "seafaring_narration.json",
+      "sourceFields": [
+        "text",
+        "type"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "c0c787e24b3f8ded591b49283a99390c4ae8e1b737d122db74a423a604515823"
+  }
+}

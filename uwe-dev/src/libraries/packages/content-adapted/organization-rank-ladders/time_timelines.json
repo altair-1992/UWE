@@ -1,0 +1,305 @@
+{
+  "id": "content.organization-rank-ladders.time_timelines",
+  "type": "organization-rank-ladder",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "time timelines institutional ranks",
+  "description": "Legacy faction/organization rank sequence.",
+  "tags": [
+    "institutional-ranks",
+    "legacy-migrated"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/faction-ranks/",
+    "legacyIds": [
+      "organization-rank-ladder:time_timelines"
+    ],
+    "legacyCategory": "legacy-faction-ranks",
+    "transformation": "h5.5c-institutional-rank-ladder-adapter-v1",
+    "notes": [
+      "Institutional ranks are kept separate from character power progression.",
+      "Rank order follows the explicit legacy factionRanks[index] source path.",
+      "Original individual rank records are preserved in extensions.migrationRecords."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No organization ownership is inferred; source records identify the legacy preset but not a specific organization instance."
+    ]
+  },
+  "contributions": {
+    "rankLadder": {
+      "name": "time timelines ranks",
+      "kind": "institutional",
+      "ranks": [
+        {
+          "id": "time_timelines.institutional-rank-01",
+          "name": "Returned",
+          "order": 0,
+          "legacyRecordId": "progression_time_timelines_rank_1",
+          "sourceHash": "1804e54c6ec0abeeb014c741f12af8f2ba761dee71eca579fa7fb5c7eeda0d0a"
+        },
+        {
+          "id": "time_timelines.institutional-rank-02",
+          "name": "Anchor Keeper",
+          "order": 1,
+          "legacyRecordId": "progression_time_timelines_rank_2",
+          "sourceHash": "197992c6674b7b63b2e56d1c0bdc3d8b1344f03371b69da5f35ecc9b0ba4cd69"
+        },
+        {
+          "id": "time_timelines.institutional-rank-03",
+          "name": "Divergence Agent",
+          "order": 2,
+          "legacyRecordId": "progression_time_timelines_rank_3",
+          "sourceHash": "88ce435fc4cea581fb7ad96af4fc9b54127913deb9146acf1337daa976d46152"
+        },
+        {
+          "id": "time_timelines.institutional-rank-04",
+          "name": "Timeline Architect",
+          "order": 3,
+          "legacyRecordId": "progression_time_timelines_rank_4",
+          "sourceHash": "fd2dc8fb3e1cc8793d4270fe9bf3d9965115c7085959974fa2f168ad16100711"
+        }
+      ]
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecords": [
+      {
+        "id": "progression_time_timelines_rank_1",
+        "kind": "definition",
+        "payload": {
+          "rank": "Returned"
+        },
+        "provenance": {
+          "legacyId": "time_timelines",
+          "legacyCategory": "legacy-preset",
+          "sourceFile": "data/presets.js",
+          "snapshotFile": "legacy-presets/time_timelines.json",
+          "sourcePath": "factionRanks[0]",
+          "sourceHash": "fe33b819bbf1cd87c9a80581502abbae45edc22ec84518839db41f78c7187c82",
+          "alternateSources": [
+            {
+              "legacyId": "time_timelines",
+              "legacyCategory": "legacy-progression-framework",
+              "sourceFile": "data/progression-frameworks.js",
+              "snapshotFile": "progression/time_timelines.json",
+              "sourcePath": "factionRanks[0]",
+              "sourceHash": "199731e053b9e4159eece8d249b1cac1a4ba121386e209ec3102c6c56db825db"
+            }
+          ]
+        }
+      },
+      {
+        "id": "progression_time_timelines_rank_2",
+        "kind": "definition",
+        "payload": {
+          "rank": "Anchor Keeper"
+        },
+        "provenance": {
+          "legacyId": "time_timelines",
+          "legacyCategory": "legacy-preset",
+          "sourceFile": "data/presets.js",
+          "snapshotFile": "legacy-presets/time_timelines.json",
+          "sourcePath": "factionRanks[1]",
+          "sourceHash": "fe33b819bbf1cd87c9a80581502abbae45edc22ec84518839db41f78c7187c82",
+          "alternateSources": [
+            {
+              "legacyId": "time_timelines",
+              "legacyCategory": "legacy-progression-framework",
+              "sourceFile": "data/progression-frameworks.js",
+              "snapshotFile": "progression/time_timelines.json",
+              "sourcePath": "factionRanks[1]",
+              "sourceHash": "199731e053b9e4159eece8d249b1cac1a4ba121386e209ec3102c6c56db825db"
+            }
+          ]
+        }
+      },
+      {
+        "id": "progression_time_timelines_rank_3",
+        "kind": "definition",
+        "payload": {
+          "rank": "Divergence Agent"
+        },
+        "provenance": {
+          "legacyId": "time_timelines",
+          "legacyCategory": "legacy-preset",
+          "sourceFile": "data/presets.js",
+          "snapshotFile": "legacy-presets/time_timelines.json",
+          "sourcePath": "factionRanks[2]",
+          "sourceHash": "fe33b819bbf1cd87c9a80581502abbae45edc22ec84518839db41f78c7187c82",
+          "alternateSources": [
+            {
+              "legacyId": "time_timelines",
+              "legacyCategory": "legacy-progression-framework",
+              "sourceFile": "data/progression-frameworks.js",
+              "snapshotFile": "progression/time_timelines.json",
+              "sourcePath": "factionRanks[2]",
+              "sourceHash": "199731e053b9e4159eece8d249b1cac1a4ba121386e209ec3102c6c56db825db"
+            }
+          ]
+        }
+      },
+      {
+        "id": "progression_time_timelines_rank_4",
+        "kind": "definition",
+        "payload": {
+          "rank": "Timeline Architect"
+        },
+        "provenance": {
+          "legacyId": "time_timelines",
+          "legacyCategory": "legacy-preset",
+          "sourceFile": "data/presets.js",
+          "snapshotFile": "legacy-presets/time_timelines.json",
+          "sourcePath": "factionRanks[3]",
+          "sourceHash": "fe33b819bbf1cd87c9a80581502abbae45edc22ec84518839db41f78c7187c82",
+          "alternateSources": [
+            {
+              "legacyId": "time_timelines",
+              "legacyCategory": "legacy-progression-framework",
+              "sourceFile": "data/progression-frameworks.js",
+              "snapshotFile": "progression/time_timelines.json",
+              "sourcePath": "factionRanks[3]",
+              "sourceHash": "199731e053b9e4159eece8d249b1cac1a4ba121386e209ec3102c6c56db825db"
+            }
+          ]
+        }
+      }
+    ],
+    "sourceHashes": [
+      "1804e54c6ec0abeeb014c741f12af8f2ba761dee71eca579fa7fb5c7eeda0d0a",
+      "197992c6674b7b63b2e56d1c0bdc3d8b1344f03371b69da5f35ecc9b0ba4cd69",
+      "88ce435fc4cea581fb7ad96af4fc9b54127913deb9146acf1337daa976d46152",
+      "fd2dc8fb3e1cc8793d4270fe9bf3d9965115c7085959974fa2f168ad16100711"
+    ],
+    "legacyAliases": [
+      "time_timelines"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "faction-ranks",
+      "legacyPresetId": "time_timelines",
+      "rankCount": 4,
+      "orderSource": "provenance.sourcePath factionRanks[index]"
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "organization",
+      "subtype": null,
+      "method": "context_inferred",
+      "confidence": "medium",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [
+            "temporal"
+          ],
+          "candidateEffectFamilies": [
+            "temporal"
+          ],
+          "evidence": "name-description-and-preserved-payload-keyword-match"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-rank-and-authority",
+        "validate-membership-or-succession",
+        "apply-organizational-transition",
+        "record-organization-event"
+      ],
+      "executionReadiness": "mechanically_complete_assumption_bounded",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true,
+      "resolvedDesignDecisions": [
+        "runtime-transition-values",
+        "priority-or-conflict-policy"
+      ]
+    },
+    "mechanizationSourceHash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "mechanicalCompletion": {
+      "completionVersion": "1.0.0",
+      "completionPhase": "H5.6k.1",
+      "completionMethod": "bounded_designed_completion",
+      "sourceFactsChanged": false,
+      "originalPayloadRetained": true,
+      "resolvedDecisions": [
+        {
+          "decision": "runtime-transition-values",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        },
+        {
+          "decision": "priority-or-conflict-policy",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        }
+      ],
+      "assumptions": [
+        "Generated behavior is a proposed standardized baseline, not recovered authorial intent.",
+        "No absent source fact, numerical resource pool, prerequisite, location coordinate, population or ownership is represented as source-defined.",
+        "Campaign-specific overrides may specialize this definition without changing the preserved legacy payload."
+      ],
+      "reviewStatus": "mechanically_complete_balance_or_context_review_required",
+      "requiresReview": true,
+      "transitionDefinition": {
+        "id": "content.organization-rank-ladders.time_timelines",
+        "domain": "organization",
+        "stateModel": "campaign-scoped-authoritative-state",
+        "transactional": true,
+        "aiPolicy": "may_propose_and_narrate_but_engine_validates_and_commits",
+        "idempotency": "same_event_id_applied_once",
+        "rankTransitions": [
+          {
+            "rankId": "time_timelines.institutional-rank-01",
+            "order": 0,
+            "nextRankId": "time_timelines.institutional-rank-02",
+            "previousRankId": null
+          },
+          {
+            "rankId": "time_timelines.institutional-rank-02",
+            "order": 1,
+            "nextRankId": "time_timelines.institutional-rank-03",
+            "previousRankId": "time_timelines.institutional-rank-01"
+          },
+          {
+            "rankId": "time_timelines.institutional-rank-03",
+            "order": 2,
+            "nextRankId": "time_timelines.institutional-rank-04",
+            "previousRankId": "time_timelines.institutional-rank-02"
+          },
+          {
+            "rankId": "time_timelines.institutional-rank-04",
+            "order": 3,
+            "nextRankId": null,
+            "previousRankId": "time_timelines.institutional-rank-03"
+          }
+        ],
+        "membershipTransitions": [
+          "apply",
+          "accept",
+          "reject",
+          "suspend",
+          "reinstate",
+          "leave",
+          "expel"
+        ],
+        "promotionPolicy": "requires_authorized_leader_or_delegated_authority_and_recorded_reason",
+        "demotionPolicy": "requires_authorized_review_and_recorded_reason",
+        "rankOrder": "preserve_explicit_legacy_order",
+        "characterPowerProgression": "independent_from_institutional_rank",
+        "conflictPolicy": "rank changes are serialized per organization; explicit authority and recorded reason required; competing changes reject with diagnostic"
+      },
+      "runtimeContract": "campaign-transition-v1"
+    }
+  }
+}

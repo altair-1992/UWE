@@ -1,0 +1,197 @@
+{
+  "id": "content.character-traits.shadow_sovereign_traits",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "shadow_sovereign_traits",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "character-traits"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/character-traits/shadow_sovereign_traits.json",
+    "legacyIds": [
+      "character-traits:shadow_sovereign_traits"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "trait",
+      "name": "shadow_sovereign_traits",
+      "customFields": {
+        "legacyPayload": {
+          "labelA": "Shadow Rank",
+          "labelB": "Soldier Type",
+          "optionsA": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "knight",
+                "name": "Shadow Knight",
+                "mult": 1.25,
+                "weight": 6
+              },
+              {
+                "id": "berserker",
+                "name": "Shadow Berserker",
+                "mult": 1.35,
+                "weight": 4
+              }
+            ]
+          },
+          "optionsB": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "extractor",
+                "name": "Master Extractor",
+                "mult": 1.2,
+                "weight": 8
+              },
+              {
+                "id": "commander",
+                "name": "Army Commander",
+                "mult": 1.15,
+                "weight": 9
+              }
+            ]
+          }
+        },
+        "sourceCollection": "character-traits"
+      },
+      "mechanicalProfile": {
+        "domain": "trait",
+        "operationalLifecycle": [
+          "validate-content-contract",
+          "resolve-context",
+          "expose-content-to-caller",
+          "record-use"
+        ],
+        "candidateEffectFamilies": [],
+        "completionStatus": "definition_ready_handler_required",
+        "assumptionsRequireReview": true
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "shadow_sovereign_traits",
+      "kind": "definition",
+      "payload": {
+        "labelA": "Shadow Rank",
+        "labelB": "Soldier Type",
+        "optionsA": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "knight",
+              "name": "Shadow Knight",
+              "mult": 1.25,
+              "weight": 6
+            },
+            {
+              "id": "berserker",
+              "name": "Shadow Berserker",
+              "mult": 1.35,
+              "weight": 4
+            }
+          ]
+        },
+        "optionsB": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "extractor",
+              "name": "Master Extractor",
+              "mult": 1.2,
+              "weight": 8
+            },
+            {
+              "id": "commander",
+              "name": "Army Commander",
+              "mult": 1.15,
+              "weight": 9
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "legacyId": "shadow_sovereign",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/shadow_sovereign.json",
+        "sourcePath": "traits",
+        "sourceHash": "a3eca951dc9941151d37285b6801f43ace4ea7dc8d2a4c034d7c8148809af11d"
+      }
+    },
+    "sourceHash": "6e9fa68979b5ba7a57ef6003b0f8f5c53756f987765ca165c668d7af60f3ac27",
+    "sourcePayloadHash": "e84ecc4561f7f75ee235782973ae8766bf193f78c6e254dad578aa9284b68718",
+    "legacyAliases": [
+      "shadow_sovereign_traits"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "character-traits",
+      "sourceFile": "shadow_sovereign_traits.json",
+      "sourceFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ],
+      "unmappedPayloadFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ]
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "trait",
+      "subtype": "trait",
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-content-contract",
+        "resolve-context",
+        "expose-content-to-caller",
+        "record-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "233649ba0a28a92c610abc5bd299eea887d68c6bc08a8e677c501a571ec5bf9c"
+  }
+}

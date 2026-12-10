@@ -1,0 +1,108 @@
+{
+  "id": "content.narrative-conventions.ash_reaver_tone",
+  "type": "narrative-convention",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Scavenger frontier, blight-haunted ruins, desperate runs.",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "narrative-conventions"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/narrative-conventions/ash_reaver_tone.json",
+    "legacyIds": [
+      "narrative-conventions:ash_reaver_tone"
+    ],
+    "legacyCategory": "narrative-conventions",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Narrative convention is narration-only; no simulation or character mechanics are inferred.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "convention": {
+      "kind": "tone",
+      "value": "Scavenger frontier, blight-haunted ruins, desperate runs.",
+      "text": "Scavenger frontier, blight-haunted ruins, desperate runs.",
+      "application": "narrative-only",
+      "customFields": {
+        "type": "tone",
+        "text": "Scavenger frontier, blight-haunted ruins, desperate runs."
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "ash_reaver_tone",
+      "kind": "definition",
+      "payload": {
+        "type": "tone",
+        "text": "Scavenger frontier, blight-haunted ruins, desperate runs."
+      },
+      "provenance": {
+        "legacyId": "ash_reaver",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/ash_reaver.json",
+        "sourcePath": "lore.tone",
+        "sourceHash": "ac69d68c11a338cfc7e36d5915adcb679a0fa80a71194464cde996804a6938da"
+      }
+    },
+    "sourceHash": "03c33c0ee42dd7db83e17047eefae3b146f10e4df50fa8b442565c6265506778",
+    "sourcePayloadHash": "974b024b41b0c8728b983eded9fa12a4e4a058b69cbeca70f2a47ddbe481e7fb",
+    "legacyAliases": [
+      "ash_reaver"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "narrative-conventions",
+      "sourceFile": "ash_reaver_tone.json",
+      "sourceFields": [
+        "text",
+        "type"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "38c5c212cfe6af2aa90c87f6326862f084a9e882a6e283715bdb0770091f6b80"
+  }
+}

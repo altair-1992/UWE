@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+const read=p=>fs.readFileSync(new URL(`../${p}`,import.meta.url),'utf8');
+const ui=read('main.js'),components=read('ui/components.js'),css=read('styles.css'),build=read('build.mjs');
+assert.match(components,/function uwSection\(app, spec\)/,'shared collapsible section component exists');
+assert.match(components,/app\.cfg\.wizOpen = app\.wizOpen/,'collapsible open state persists in app config');
+assert.match(ui,/function wrapCreationSection\(/,'creation workflow uses shared collapsible wrapper');
+for(const id of ['origin-affiliation','relationships-assets','opening-hook-notes','world-foundation','world-modifiers','universal-settings','genre-forge','story-premises','campaign-objectives','world-premise','preset-canon','world-rules','world-document-import','progression-frameworks','starting-attributes','starting-location','identity-profile','adaptive-details','special-cheat','secret-inheritance','character-architecture','narrative-style','starting-scenario','opening-event']) assert.ok(ui.includes(`'${id}'`),`missing collapsible creation section: ${id}`);
+assert.match(ui,/uwe-adaptive-group/,'adaptive field subgroups remain independently collapsible');
+assert.match(css,/\.uw-sec-body \{ display: none;/,'collapsed section body is hidden');
+assert.match(css,/\.uw-sec\.open \.uw-sec-body \{ display: block;/,'expanded section body is shown');
+assert.ok(ui.includes("'special-cheat'") && ui.includes("'secret-inheritance'"));
+assert.match(components,/app\.wizOpen\[spec\.id\]/,'open state is keyed by stable section IDs');
+assert.match(build,/phase-H5.6l-content-integration/,'build output is versioned for the current Phase H4 milestone');
+console.log('PASS Phase G5: shared persistent collapsibles cover major creation sections; adaptive subgroups and independent cheat/inheritance sections remain distinct.');

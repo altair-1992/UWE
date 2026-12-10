@@ -1,0 +1,367 @@
+{
+  "id": "content.variants.gate_breach",
+  "type": "variant",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Gate Breach",
+  "description": "The Gate broke. Monsters are loose in the city.",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/variants/gate_breach.json",
+    "legacyIds": [
+      "variants:gate_breach"
+    ],
+    "legacyCategory": "variant-package-contribution",
+    "transformation": "h5.5b-variant-multi-registry-adapter-v1",
+    "notes": [
+      "Legacy mainId was resolved by exact match to one foundation legacyPresetId.",
+      "Legacy append/replace modes were translated to explicit merge policies where present; unspecified merge behavior defaults to conflict.",
+      "Skin data is retained as presentation; original record remains in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [
+    {
+      "id": "content.foundations.system_gates",
+      "optional": false,
+      "reason": "Resolved legacy mainId parent foundation."
+    }
+  ],
+  "compatibility": {
+    "foundations": [
+      "content.foundations.system_gates"
+    ],
+    "notes": [
+      "Resolved from legacy mainId 'system_gates'."
+    ]
+  },
+  "contributions": {
+    "parentFoundations": [
+      "content.foundations.system_gates"
+    ],
+    "mergePolicy": {
+      "content/lore/tropes": "replace",
+      "content/canon": "add",
+      "content/worldRules": "add",
+      "content/traits/optionsA": "add",
+      "content/traits/optionsB": "add",
+      "content/origins": "add",
+      "content/characterPools": "extend"
+    },
+    "content": {
+      "lore": {
+        "premise": "A Gate Breach occurred and monsters flooded into the urban zone. Hunters scramble to contain the breach before it becomes a full-scale dungeon outbreak.",
+        "tone": "Urban monster outbreak, emergency response, containment.",
+        "tropes": {
+          "mode": "replace",
+          "items": [
+            "Monster breach",
+            "Emergency lockdown",
+            "Containment team",
+            "Dungeon outbreak"
+          ]
+        }
+      },
+      "canon": {
+        "mode": "append",
+        "items": [
+          "Breached Gates release monsters until cleared or sealed.",
+          "Emergency protocols lock down the surrounding district.",
+          "S-rank Breaches require Association-level response."
+        ]
+      },
+      "worldRules": {
+        "mode": "append",
+        "items": [
+          "Civilian evacuation takes priority over loot.",
+          "Unsealed Breaches spawn stronger monsters over time."
+        ]
+      },
+      "traits": {
+        "labelA": "Response Role",
+        "labelB": "Breach Tactic",
+        "optionsA": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "containment",
+              "name": "Containment Specialist",
+              "mult": 1.2,
+              "weight": 9
+            },
+            {
+              "id": "evacuation",
+              "name": "Evacuation Lead",
+              "mult": 1.15,
+              "weight": 10
+            }
+          ]
+        },
+        "optionsB": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "breach_closer",
+              "name": "Breach Closer",
+              "mult": 1.25,
+              "weight": 7
+            },
+            {
+              "id": "monster_lure",
+              "name": "Monster Lure",
+              "mult": 1.1,
+              "weight": 11
+            }
+          ]
+        }
+      },
+      "origins": {
+        "mode": "append",
+        "items": [
+          {
+            "name": "First Responder",
+            "stage": 0,
+            "resources": {}
+          },
+          {
+            "name": "Breach Survivor",
+            "stage": 1,
+            "resources": {}
+          }
+        ]
+      },
+      "characterPools": {
+        "bodies": [
+          "Response Frame",
+          "Urban Combat Build"
+        ],
+        "aptitudes": [
+          "Monster Containment",
+          "Urban Tactics"
+        ],
+        "techniques": [
+          "Breach Seal",
+          "Crowd Control"
+        ],
+        "professions": [
+          "Emergency Hunter",
+          "Containment Officer"
+        ],
+        "regions": [
+          "Breach District",
+          "Evacuation Zone"
+        ],
+        "places": [
+          "Command Center",
+          "Evacuation Shelter"
+        ]
+      },
+      "scenarioContext": {
+        "tagline": "The Gate broke. Monsters are loose in the city.",
+        "worldName": "Gate Frontier — Gate Breach"
+      }
+    }
+  },
+  "presentation": {
+    "skin": {
+      "badge": "🚨",
+      "titles": {
+        "start": "Responder"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "gate_breach",
+      "kind": "variant-package-contribution",
+      "payload": {
+        "id": "gate_breach",
+        "name": "Gate Breach",
+        "tagline": "The Gate broke. Monsters are loose in the city.",
+        "worldName": "Gate Frontier — Gate Breach",
+        "lore": {
+          "premise": "A Gate Breach occurred and monsters flooded into the urban zone. Hunters scramble to contain the breach before it becomes a full-scale dungeon outbreak.",
+          "canon": {
+            "mode": "append",
+            "items": [
+              "Breached Gates release monsters until cleared or sealed.",
+              "Emergency protocols lock down the surrounding district.",
+              "S-rank Breaches require Association-level response."
+            ]
+          },
+          "rules": {
+            "mode": "append",
+            "items": [
+              "Civilian evacuation takes priority over loot.",
+              "Unsealed Breaches spawn stronger monsters over time."
+            ]
+          },
+          "tone": "Urban monster outbreak, emergency response, containment.",
+          "tropes": {
+            "mode": "replace",
+            "items": [
+              "Monster breach",
+              "Emergency lockdown",
+              "Containment team",
+              "Dungeon outbreak"
+            ]
+          }
+        },
+        "traits": {
+          "labelA": "Response Role",
+          "labelB": "Breach Tactic",
+          "optionsA": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "containment",
+                "name": "Containment Specialist",
+                "mult": 1.2,
+                "weight": 9
+              },
+              {
+                "id": "evacuation",
+                "name": "Evacuation Lead",
+                "mult": 1.15,
+                "weight": 10
+              }
+            ]
+          },
+          "optionsB": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "breach_closer",
+                "name": "Breach Closer",
+                "mult": 1.25,
+                "weight": 7
+              },
+              {
+                "id": "monster_lure",
+                "name": "Monster Lure",
+                "mult": 1.1,
+                "weight": 11
+              }
+            ]
+          }
+        },
+        "origins": {
+          "mode": "append",
+          "items": [
+            {
+              "name": "First Responder",
+              "stage": 0,
+              "resources": {}
+            },
+            {
+              "name": "Breach Survivor",
+              "stage": 1,
+              "resources": {}
+            }
+          ]
+        },
+        "pool": {
+          "bodies": [
+            "Response Frame",
+            "Urban Combat Build"
+          ],
+          "aptitudes": [
+            "Monster Containment",
+            "Urban Tactics"
+          ],
+          "techniques": [
+            "Breach Seal",
+            "Crowd Control"
+          ],
+          "professions": [
+            "Emergency Hunter",
+            "Containment Officer"
+          ],
+          "regions": [
+            "Breach District",
+            "Evacuation Zone"
+          ],
+          "places": [
+            "Command Center",
+            "Evacuation Shelter"
+          ]
+        },
+        "skin": {
+          "badge": "🚨",
+          "titles": {
+            "start": "Responder"
+          }
+        },
+        "mainId": "system_gates"
+      },
+      "provenance": {
+        "legacyId": "gate_breach",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/gate_breach.json",
+        "sourcePath": "",
+        "sourceHash": "72bbac7d770b9ee88380e0878b08a6b3f6bd0aa07325201cae9379b2f28dee3b"
+      }
+    },
+    "sourceHash": "776e16224ca95e9803ff27bce05747f7e155044c5f0893f9611110e1e999a26f",
+    "sourcePayloadHash": "72bbac7d770b9ee88380e0878b08a6b3f6bd0aa07325201cae9379b2f28dee3b",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "variants",
+      "legacyParent": "system_gates",
+      "classification": "multi-registry-contribution",
+      "mappedKeys": [
+        "lore",
+        "canon",
+        "worldRules",
+        "traits",
+        "origins",
+        "characterPools",
+        "scenarioContext"
+      ],
+      "mergePolicyCoverage": [
+        "content/lore/tropes",
+        "content/canon",
+        "content/worldRules",
+        "content/traits/optionsA",
+        "content/traits/optionsB",
+        "content/origins",
+        "content/characterPools"
+      ]
+    },
+    "rawLegacyAliases": [
+      "gate_breach"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "world-variant",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-parent-and-compatibility",
+        "compose-variant-contributions",
+        "resolve-merge-policy"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "974148f145c3b6a7011076ec45ca97f428e253f9f8442e89f3e39893edd5c971"
+  }
+}

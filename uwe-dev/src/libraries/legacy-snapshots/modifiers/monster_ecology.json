@@ -1,0 +1,41 @@
+{
+  "legacyId": "monster_ecology",
+  "category": "world-modifier",
+  "sourceFile": "engine/world-composition.js",
+  "owners": [],
+  "payload": {
+    "id": "monster_ecology",
+    "name": "Structured Monster Ecology",
+    "description": "Monsters reproduce, compete, migrate and occupy ecological roles.",
+    "category": "species",
+    "compatibleWorlds": [
+      "cultivation",
+      "high_fantasy",
+      "system_gates",
+      "post_apocalyptic",
+      "custom"
+    ],
+    "addsMechanics": [
+      "monster_habitats",
+      "monster_migration"
+    ],
+    "ruleDirectives": [
+      "Monsters form ecological systems with habitats, population pressures and interactions rather than appearing only as random encounters."
+    ],
+    "tags": [
+      "monsters",
+      "ecology"
+    ],
+    "type": "creation_option",
+    "conflictsWith": [],
+    "requires": [],
+    "overrides": [],
+    "creationFields": [],
+    "categoryGroup": "supernatural_species",
+    "compatibilityMode": "warning",
+    "parameters": {
+      "intensity": "moderate",
+      "scope": "global"
+    }
+  }
+}

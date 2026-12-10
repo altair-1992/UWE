@@ -1,0 +1,132 @@
+{
+  "id": "source_legacy_variant_patron_favored",
+  "kind": "source-record-preservation",
+  "payload": {
+    "id": "patron_favored",
+    "name": "Patron-Favored",
+    "tagline": "An Ascendant chose you — and expects you to deliver.",
+    "worldName": "The Infinite Tower — Patron-Favored",
+    "lore": {
+      "premise": "An Ascendant (a former climber who reached the top) has taken you under their wing. Their guidance accelerates your climb — but their demands are absolute.",
+      "canon": {
+        "mode": "append",
+        "items": [
+          "Ascendants are legendary climbers who reached the Tower's summit.",
+          "Patron-favored climbers receive direct mentorship and rare techniques.",
+          "Patron demands can conflict with Tower rules or team loyalty."
+        ]
+      },
+      "rules": {
+        "mode": "append",
+        "items": [
+          "Patron tasks take priority over personal goals.",
+          "Disappointing your patron risks losing all mentorship benefits."
+        ]
+      },
+      "tone": "Mentorship, patron debt, accelerated climb.",
+      "tropes": {
+        "mode": "replace",
+        "items": [
+          "Ascendant patron",
+          "Direct mentorship",
+          "Patron demand",
+          "Accelerated growth"
+        ]
+      }
+    },
+    "traits": {
+      "labelA": "Patron Type",
+      "labelB": "Owed Debt",
+      "optionsA": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "retired_ranker",
+            "name": "Retired Ranker",
+            "mult": 1.2,
+            "weight": 8
+          },
+          {
+            "id": "hidden_ascendant",
+            "name": "Hidden Ascendant",
+            "mult": 1.3,
+            "weight": 5
+          }
+        ]
+      },
+      "optionsB": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "technique_debt",
+            "name": "Technique Debt",
+            "mult": 1.15,
+            "weight": 9
+          },
+          {
+            "id": "favor_debt",
+            "name": "Favor Debt",
+            "mult": 1.2,
+            "weight": 7
+          }
+        ]
+      }
+    },
+    "origins": {
+      "mode": "append",
+      "items": [
+        {
+          "name": "Patron Protégé",
+          "stage": 0,
+          "resources": {}
+        },
+        {
+          "name": "Ascendant Apprentice",
+          "stage": 1,
+          "resources": {}
+        }
+      ]
+    },
+    "pool": {
+      "bodies": [
+        "Patron-Touched Frame",
+        "Ascendant-Trained Build"
+      ],
+      "aptitudes": [
+        "Trial Rule Intuition",
+        "Aetheric Flow Control"
+      ],
+      "techniques": [
+        "Patron Boon",
+        "Ascendant Step"
+      ],
+      "professions": [
+        "Patron Protégé",
+        "Ascendant Apprentice"
+      ],
+      "regions": [
+        "Sponsor Plaza",
+        "Ascendant Lounge"
+      ],
+      "places": [
+        "Contract Hall",
+        "Master Chamber"
+      ]
+    },
+    "skin": {
+      "badge": "👑",
+      "titles": {
+        "start": "Patron Protégé"
+      }
+    },
+    "mainId": "tower_trials"
+  },
+  "provenance": {
+    "legacyId": "patron_favored",
+    "legacyCategory": "legacy-variant",
+    "sourceFile": "data/preset-variants.js",
+    "snapshotFile": "variants/patron_favored.json",
+    "sourcePath": "",
+    "sourceHash": "bdfb4eff76c81afc8c33b11423c1e98686583fee0afd0189562ccf181a16e5ff"
+  }
+}

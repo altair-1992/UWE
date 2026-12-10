@@ -1,0 +1,197 @@
+{
+  "id": "content.character-traits.mountain_hermit_traits",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "mountain_hermit_traits",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "character-traits"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/character-traits/mountain_hermit_traits.json",
+    "legacyIds": [
+      "character-traits:mountain_hermit_traits"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "trait",
+      "name": "mountain_hermit_traits",
+      "customFields": {
+        "legacyPayload": {
+          "labelA": "Hermit Path",
+          "labelB": "Mountain Trial",
+          "optionsA": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "cave_cultivator",
+                "name": "Cave Cultivator",
+                "mult": 1.2,
+                "weight": 7
+              },
+              {
+                "id": "summit_seeker",
+                "name": "Summit Seeker",
+                "mult": 1.15,
+                "weight": 9
+              }
+            ]
+          },
+          "optionsB": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "hermit_art",
+                "name": "Hermit Secret Art",
+                "mult": 1.25,
+                "weight": 6
+              },
+              {
+                "id": "mountain_wise",
+                "name": "Mountain Wisdom",
+                "mult": 1.1,
+                "weight": 12
+              }
+            ]
+          }
+        },
+        "sourceCollection": "character-traits"
+      },
+      "mechanicalProfile": {
+        "domain": "trait",
+        "operationalLifecycle": [
+          "validate-content-contract",
+          "resolve-context",
+          "expose-content-to-caller",
+          "record-use"
+        ],
+        "candidateEffectFamilies": [],
+        "completionStatus": "definition_ready_handler_required",
+        "assumptionsRequireReview": true
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "mountain_hermit_traits",
+      "kind": "definition",
+      "payload": {
+        "labelA": "Hermit Path",
+        "labelB": "Mountain Trial",
+        "optionsA": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "cave_cultivator",
+              "name": "Cave Cultivator",
+              "mult": 1.2,
+              "weight": 7
+            },
+            {
+              "id": "summit_seeker",
+              "name": "Summit Seeker",
+              "mult": 1.15,
+              "weight": 9
+            }
+          ]
+        },
+        "optionsB": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "hermit_art",
+              "name": "Hermit Secret Art",
+              "mult": 1.25,
+              "weight": 6
+            },
+            {
+              "id": "mountain_wise",
+              "name": "Mountain Wisdom",
+              "mult": 1.1,
+              "weight": 12
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "legacyId": "mountain_hermit",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/mountain_hermit.json",
+        "sourcePath": "traits",
+        "sourceHash": "c1a83fee0974c2030cda19f9189c5392047560d34588e8efc1bed542587e7e74"
+      }
+    },
+    "sourceHash": "eb3bef57e7145000295917d7a4be9cf5d0985b4a73674587073eef3c62f17da6",
+    "sourcePayloadHash": "302c872e7266420181c2c6a2e533d49887dc15dbc37575abd072108b9c3cd77c",
+    "legacyAliases": [
+      "mountain_hermit_traits"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "character-traits",
+      "sourceFile": "mountain_hermit_traits.json",
+      "sourceFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ],
+      "unmappedPayloadFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ]
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "trait",
+      "subtype": "trait",
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-content-contract",
+        "resolve-context",
+        "expose-content-to-caller",
+        "record-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "1061a52849b0641f111d2a35025bea99c18fe3d792cec43bfa239f07f7e48361"
+  }
+}
