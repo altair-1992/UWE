@@ -4,7 +4,9 @@
 **Baseline ZIP:** `UWE-v2.0-beta2-RGS-R3-source.zip`  
 **Baseline SHA-256:** `f9d5fa92f8e4cbbabda3e8f2ab0acbadd197679435518429e3f8978d41974786`  
 **Integrated patch SHA-256:** `fdab1242878e66492b5ddf4711ea0f0a22c1eb86a594ca231b8acbd9dd162841`  
-**Standalone RGS build SHA-256:** `8e11ae9a80f3508fd5aa9a6bfa2fa0e96d0ebfa67a76a356ab2d2f969fa40938`
+**Standalone RGS build SHA-256:** `8e11ae9a80f3508fd5aa9a6bfa2fa0e96d0ebfa67a76a356ab2d2f969fa40938`  
+**Integrated source ZIP SHA-256:** `d6220cd8c83ac0bdcbbaf98ba98e3dbe5fb7fc62763a5595de67832159880467`  
+**Integrated source ZIP integrity:** passed; 30,455 entries.
 
 ## Scope implemented
 
