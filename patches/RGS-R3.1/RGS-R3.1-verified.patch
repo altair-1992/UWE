@@ -1,0 +1,33 @@
+--- a/main.js
++++ b/main.js
+@@ -1883,7 +1883,15 @@
+             !target&&rel.targetCharacterId?h('small',{class:'uwe-character-warning'},'The linked party member is no longer present. This relationship is retained until you remove or relink it.'):null
+           );
+         });
+-        return h('section',{class:'uwe-compact-subsection'},h('div',{class:'uwe-character-record-head'},h('strong',{},`Relationships · ${rows.length}`),h('button',{type:'button',class:'btn sm g',disabled:!available.length,onclick:()=>{const target=available[0];if(!target){notify('Add another party member before creating a relationship.','warning');return;}const result=createUwePartyRelationship(partyProfiles,character.id,target.id,{type:'Friend',disposition:'Friendly',trustLevel:50});if(!result.ok){notify(`Could not link party member: ${result.reason}`,'error');return;}app.paint();notify(`Linked ${label} and ${target.name} as friends.`,'success');}},'＋ Link party member')),h('p',{class:'m'},'Relationship labels are from this character’s point of view. The other character automatically receives the reciprocal role (for example, Master ↔ Disciple or Parent ↔ Child).'),rows.length?h('div',{class:'uwe-character-record-list'},...rows):h('p',{class:'m'},`No relationships linked for ${label}.`));
++        const pendingLink=draft.pendingPartyRelationship?.sourceCharacterId===character.id?draft.pendingPartyRelationship:null;
++        const linkComposer=pendingLink?h('div',{class:'uwe-relationship-link-composer'},
++          h('label',{},'Party member',h('select',{value:pendingLink.targetCharacterId||'',onchange:e=>{pendingLink.targetCharacterId=e.target.value;app.paint();}},h('option',{value:''},'Choose a party member'),...available.map(member=>h('option',{value:member.id},`${member.name} · ${member.type}`)))),
++          h('label',{},'Relationship',h('select',{value:pendingLink.type||'Friend',onchange:e=>{pendingLink.type=e.target.value;app.paint();}},...relationshipGroups.map(group=>h('optgroup',{label:group.label},...group.values.map(value=>h('option',{value},value)))))),
++          h('div',{class:'uwe-character-record-actions'},
++            h('button',{type:'button',class:'btn sm g',disabled:!available.some(member=>member.id===pendingLink.targetCharacterId),onclick:()=>{const target=available.find(member=>member.id===pendingLink.targetCharacterId);if(!target){notify('Choose an available party member first.','warning');return;}const result=createUwePartyRelationship(partyProfiles,character.id,target.id,{type:pendingLink.type||'Friend',disposition:'Friendly',trustLevel:50});if(!result.ok){notify(`Could not link party member: ${result.reason}`,'error');return;}draft.pendingPartyRelationship=null;app.paint();notify(`Linked ${label} and ${target.name}.`,'success');}},'Create link'),
++            h('button',{type:'button',class:'btn sm',onclick:()=>{draft.pendingPartyRelationship=null;app.paint();}},'Cancel'))
++        ):null;
++        return h('section',{class:'uwe-compact-subsection'},h('div',{class:'uwe-character-record-head'},h('strong',{},`Relationships · ${rows.length}`),h('button',{type:'button',class:'btn sm g',disabled:!available.length,onclick:()=>{draft.pendingPartyRelationship={sourceCharacterId:character.id,targetCharacterId:'',type:'Friend'};app.paint();}},'＋ Link party member')),h('p',{class:'m'},'Relationship labels are from this character’s point of view. The other character automatically receives the reciprocal role (for example, Master ↔ Disciple or Parent ↔ Child).'),!available.length?h('p',{class:'m'},'No other active party members are available. Enable a second player character or add a companion to create a relationship.'):null,linkComposer,rows.length?h('div',{class:'uwe-character-record-list'},...rows):h('p',{class:'m'},`No relationships linked for ${label}.`));
+       };
+       const renderCompactBackgroundTools=(character,key)=>{
+         character.background=character.background&&typeof character.background==='object'?character.background:{};
+--- a/tests/rgs-creation-studio-unified-relationships-check.mjs
++++ b/tests/rgs-creation-studio-unified-relationships-check.mjs
+@@ -20,7 +20,12 @@
+ assert.match(main, /'Master','Disciple','Lord','Vassal','Guardian','Ward'/, 'relationship editor exposes hierarchical and social roles');
+ assert.match(main, /Family & lineage[\s\S]*Marriage & partnership[\s\S]*Friendship & social[\s\S]*Guidance & hierarchy/, 'relationship choices are grouped by meaning');
+ assert.match(main, /Your role:[\s\S]*getUwePartyRelationshipInverseType/, 'editor previews the reciprocal role before saving');
+-assert.match(main, /createUwePartyRelationship\(partyProfiles,character.id,target.id/, 'Link Party Member creates a complete selected-target link instead of an empty row');
++assert.match(main, /draft\.pendingPartyRelationship=\{sourceCharacterId:character\.id,targetCharacterId:'',type:'Friend'\}/, 'Link Party Member opens an explicit target-selection composer');
++assert.match(main, /Choose a party member/, 'relationship composer requires an explicit target choice');
++assert.match(main, /available\.find\(member=>member\.id===pendingLink\.targetCharacterId\)/, 'confirmation resolves only the user-selected target');
++assert.doesNotMatch(main, /const target=available\[0\]/, 'relationship creation never silently chooses the first party member');
++assert.match(main, /No other active party members are available/, 'empty party state explains why linking is unavailable');
++assert.match(main, /createUwePartyRelationship\(partyProfiles,character\.id,target\.id/, 'confirmed link creates a complete target-linked record');
+ assert.doesNotMatch(main, /character\.relationships\.push\(\{id:`party_rel_[\s\S]*?targetCharacterId:''/, 'Link Party Member does not create a normalisation-prone blank row');
