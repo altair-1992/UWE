@@ -1,6 +1,6 @@
 # RGS R3.1 — Relationship Workflow Remediation
 
-**Status:** Source patch implemented and automated regression checks passed. Browser acceptance remains pending.  
+**Status:** Source patch implemented; automated verification passed; browser/device acceptance remains pending.  
 **Baseline:** `UWE-v2.0-beta2-RGS-R3-source.zip`  
 **Baseline SHA-256:** `f9d5fa92f8e4cbbabda3e8f2ab0acbadd197679435518429e3f8978d41974786`
 
@@ -22,16 +22,18 @@ The R3.1 patch replaces automatic-first-member linking with an explicit inline c
 
 The patch does not change the canonical RGS schema, campaign persistence format, or migration behavior.
 
-## Verification
+## Reproducibility and verification
 
-Performed in the extracted R3 baseline after applying the patch:
+The uploaded ZIP was treated as immutable. The original versions of `main.js` and the unified relationship regression test were extracted directly from the ZIP. The committed unified patch was checked against those originals, applied to a clean two-file staging directory, and byte-compared with the patched working source. Patch reproducibility passed.
+
+Fresh checks against the patched full extracted source:
 
 - Build: passed.
 - RGS unified relationship regression test: passed.
 - Full test suite: 96/96 passed.
-- JavaScript/MJS syntax checks: passed.
+- JavaScript/MJS syntax checks: 202/202 passed.
 
-These checks are automated source/runtime checks. They do **not** establish real-browser acceptance.
+A headless Chromium run against the local HTTP-served standalone build did not complete within the execution timeout. Therefore no browser interaction, campaign launch, IndexedDB/save-reload, or mobile acceptance is claimed.
 
 ## Still required
 
@@ -43,4 +45,4 @@ These checks are automated source/runtime checks. They do **not** establish real
 
 ## Repository packaging note
 
-The repository's existing `uwe-dev/src` is an older source line and does not contain the RGS R3 module set. To avoid mixing incompatible source trees, this branch stores the R3.1 changes as patches against the verified R3 ZIP baseline. The complete 41 MB ZIP has not been uploaded by this commit; the available GitHub connector exposes text-file and Git-object operations but no binary release-asset upload action. The original uploaded archive remains the authoritative baseline.
+The repository's existing `uwe-dev/src` is an older source line and does not contain the RGS R3 module set. To avoid mixing incompatible source trees, this branch stores the R3.1 changes as a reproducible patch against the verified R3 ZIP baseline. The complete 41 MB ZIP and its 30,451 archive entries have not been synchronized into the repository. The available GitHub connector exposes text-file and Git-object operations but no binary release-asset upload action. The original uploaded archive remains the authoritative baseline.
