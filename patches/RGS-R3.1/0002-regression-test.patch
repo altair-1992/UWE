@@ -1,0 +1,14 @@
+--- a/tests/rgs-creation-studio-unified-relationships-check.mjs
++++ b/tests/rgs-creation-studio-unified-relationships-check.mjs
+@@ -20,7 +20,12 @@
+ assert.match(main, /'Master','Disciple','Lord','Vassal','Guardian','Ward'/, 'relationship editor exposes hierarchical and social roles');
+ assert.match(main, /Family & lineage[\s\S]*Marriage & partnership[\s\S]*Friendship & social[\s\S]*Guidance & hierarchy/, 'relationship choices are grouped by meaning');
+ assert.match(main, /Your role:[\s\S]*getUwePartyRelationshipInverseType/, 'editor previews the reciprocal role before saving');
+-assert.match(main, /createUwePartyRelationship\(partyProfiles,character.id,target.id/, 'Link Party Member creates a complete selected-target link instead of an empty row');
++assert.match(main, /draft\.pendingPartyRelationship=\{sourceCharacterId:character\.id,targetCharacterId:'',type:'Friend'\}/, 'Link Party Member opens an explicit target-selection composer');
++assert.match(main, /Choose a party member/, 'relationship composer requires an explicit target choice');
++assert.match(main, /available\.find\(member=>member\.id===pendingLink\.targetCharacterId\)/, 'confirmation resolves only the user-selected target');
++assert.doesNotMatch(main, /const target=available\[0\]/, 'relationship creation never silently chooses the first party member');
++assert.match(main, /No other active party members are available/, 'empty party state explains why linking is unavailable');
++assert.match(main, /createUwePartyRelationship\(partyProfiles,character\.id,target\.id/, 'confirmed link creates a complete target-linked record');
+ assert.doesNotMatch(main, /character\.relationships\.push\(\{id:`party_rel_[\s\S]*?targetCharacterId:''/, 'Link Party Member does not create a normalisation-prone blank row');
