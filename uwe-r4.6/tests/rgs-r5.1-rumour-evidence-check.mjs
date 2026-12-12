@@ -23,6 +23,7 @@ a.rgsNormalizeState(S);
 // Evidence is a provenance-bearing record, not a world-truth mutation.
 const evidence = a.rgsRecordEvidence(S, { id:'letter-1', factId:'parentage:secret-child', type:'document', description:'A sealed letter names the child\'s biological parent.', sourceCharacterId:'witness', reliability:80, authenticity:'unverified', secrecy:'secret', provenance:'Found in the family archive.' }, { eventId:'evt-evidence-1', actorCharacterId:'investigator', timestamp:'year-40-day-1' });
 assert.equal(evidence.ok, true);
+assert.equal(a.rgsRecordEvidence(S, { id:'letter-1', factId:'parentage:secret-child', description:'retry' }, { eventId:'evt-evidence-1' }).duplicate, true, 'same event ID is idempotent');
 assert.equal(S.rgs.evidenceById['letter-1'].authenticity, 'unverified');
 assert.equal(a.rgsGetKnowledge(S, 'investigator', 'parentage:secret-child'), null, 'recording evidence does not reveal the underlying fact');
 assert.equal(a.rgsRecordEvidenceDiscovery(S, { evidenceId:'letter-1', characterIds:['investigator'] }, { eventId:'evt-evidence-discovery', timestamp:'year-40-day-2' }).ok, true);
@@ -32,6 +33,7 @@ assert.equal(a.rgsGetKnowledge(S, 'heir', 'evidence:letter-1'), null, 'evidence 
 // Rumour creation and transmission require explicit recipients and known access.
 const rumour = a.rgsCreateRumour(S, { id:'rumour-1', factId:'parentage:secret-child', claim:'The heir may have been born outside the recognised marriage.', createdByCharacterId:'witness', originCharacterId:'witness', evidenceIds:['letter-1'], credibility:65, secrecy:'secret' }, { eventId:'evt-rumour-1', timestamp:'year-40-day-3' });
 assert.equal(rumour.ok, true);
+assert.equal(a.rgsCreateRumour(S, { id:'rumour-1', factId:'parentage:secret-child', claim:'retry', createdByCharacterId:'witness' }, { eventId:'evt-rumour-1' }).duplicate, true, 'same event ID is idempotent');
 assert.equal(a.rgsGetKnowledge(S, 'witness', 'rumour:rumour-1').state, 'known');
 assert.equal(a.rgsGetKnowledge(S, 'outsider', 'rumour:rumour-1'), null, 'rumour creation does not broadcast');
 assert.equal(a.rgsTransmitRumour(S, { rumourId:'rumour-1', senderCharacterId:'outsider', recipientCharacterIds:['heir'] }).reason, 'sender_unaware_of_rumour');
