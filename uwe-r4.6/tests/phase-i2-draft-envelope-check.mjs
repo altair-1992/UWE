@@ -44,8 +44,15 @@ assert.equal(rebase.payload.age, 25);
 assert.equal(rebase.payload.origin.town, 'East');
 assert.equal(rebase.payload.profession, 'Cartographer');
 assert.equal(rebase.envelope.payload.age, 25);
-assert.equal(rebase.envelope.payload.origin.town, 'East');
+assert.equal(rebase.envelope.payload.origin.town, 'North');
+assert.equal(rebase.conflicts.length, 1);
 assert.equal(rebase.envelope.payload.profession, 'Cartographer');
+const safeProposal = call('createCreationDraftProposal', call('createCreationDraftEnvelope', basePayload), { ...basePayload, origin: { town: 'East', mentor: 'Mira' } });
+const safeRebase = call('rebaseCreationDraftProposalOntoEnvelope', local, safeProposal);
+assert.equal(safeRebase.conflicts.length, 0);
+assert.equal(safeRebase.envelope.payload.origin.town, 'East');
+assert.equal(safeRebase.envelope.payload.profession, 'Cartographer');
+
 const conflict = call('rebaseCreationDraftProposal', basePayload, { ...basePayload, age: 25 }, { ...basePayload, age: 26 });
 assert.equal(conflict.conflicts.length, 1);
 assert.equal(conflict.conflicts[0].path, 'age');
