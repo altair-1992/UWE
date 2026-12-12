@@ -115,6 +115,35 @@ try {
     const heading = page.locator('.uwe-stage-heading h2');
     assert.equal((await heading.innerText()).trim(), stageName, `stage heading renders: ${stageName}`);
   }
+  await page.locator('.uwe-stage-link').filter({ hasText: 'Character Identity & Background' }).click();
+  const identityPanel = page.locator('.uwe-character-stage-identity');
+  await identityPanel.waitFor({ state: 'attached' });
+  await identityPanel.locator('input[placeholder="Character name"]').fill('Playwright Acceptance Hero');
+  await identityPanel.locator('input[type="number"]').first().fill('25');
+  await identityPanel.locator('textarea[placeholder^="Describe appearance"]').fill('Silver eyes, weathered travel coat and a distinctive scar.');
+  await identityPanel.locator('textarea[placeholder="Family history, formative events, education, hardships, achievements…"]').fill('Raised among travelling archivists; learned to preserve oral histories.');
+
+  const backgroundPanel = identityPanel.locator('.uwe-character-builder-panel').filter({ hasText: 'Life before the campaign' });
+  await backgroundPanel.locator('input[placeholder="Add a custom background…"]').fill('Playwright Custom Background');
+  await backgroundPanel.getByRole('button', { name: 'Add custom' }).click();
+  await backgroundPanel.locator('.uwe-character-chip').filter({ hasText: 'Playwright Custom Background' }).waitFor({ state: 'attached' });
+
+  await page.locator('.uwe-stage-link').filter({ hasText: 'World Foundation' }).click();
+  await page.waitForFunction(() => document.querySelector('.uwe-stage-heading h2')?.textContent.trim() === 'World Foundation');
+  await page.locator('.uwe-stage-link').filter({ hasText: 'Character Identity & Background' }).click();
+  await page.waitForFunction(() => document.querySelector('.uwe-stage-heading h2')?.textContent.trim() === 'Character Identity & Background');
+  const identityReloaded = page.locator('.uwe-character-stage-identity');
+  assert.equal(await identityReloaded.locator('input[placeholder="Character name"]').inputValue(), 'Playwright Acceptance Hero',
+    'identity name survives semantic stage navigation');
+  assert.equal(await identityReloaded.locator('input[type="number"]').first().inputValue(), '25',
+    'identity age survives semantic stage navigation');
+  assert.equal(await identityReloaded.locator('textarea[placeholder^="Describe appearance"]').inputValue(), 'Silver eyes, weathered travel coat and a distinctive scar.',
+    'appearance notes survive semantic stage navigation');
+  assert.equal(await identityReloaded.locator('textarea[placeholder="Family history, formative events, education, hardships, achievements…"]').inputValue(), 'Raised among travelling archivists; learned to preserve oral histories.',
+    'background notes survive semantic stage navigation');
+  assert.equal(await identityReloaded.locator('.uwe-character-chip').filter({ hasText: 'Playwright Custom Background' }).count(), 1,
+    'custom background selection survives semantic stage navigation');
+
   await page.locator('.uwe-stage-link').filter({ hasText: 'Review & Launch' }).click();
   await page.waitForTimeout(150);
   assert.match(await page.locator('body').innerText(), /Review|Launch|Campaign/i,
