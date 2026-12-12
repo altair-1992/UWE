@@ -32,6 +32,24 @@ assert.equal(state._creationDraftEnvelope.payload, draft);
 assert.throws(() => call('reviseCreationDraftEnvelope', env, { mode: 'invalid' }), /Invalid creation mode/);
 assert.throws(() => call('instantiateCampaignCreationTemplate', { schema: 'bad' }), /invalid or unsupported/);
 
+const basePayload = { name: 'Ari', age: 24, origin: { town: 'North', mentor: 'Mira' }, tags: ['one'] };
+const changedPayload = { name: 'Ari', age: 25, origin: { town: 'South', mentor: 'Mira' }, tags: ['one'] };
+const changes = call('diffCreationDraftPayload', basePayload, changedPayload);
+assert.deepEqual(Array.from(changes, item => item.path), ['age', 'origin.town']);
+const proposal = call('createCreationDraftProposal', call('createCreationDraftEnvelope', basePayload), { ...basePayload, age: 26, origin: { town: 'East', mentor: 'Mira' } }, { label: 'AI edit' });
+const local = call('reviseCreationDraftEnvelope', call('createCreationDraftEnvelope', basePayload), { payload: { ...basePayload, age: 25, origin: { town: 'North', mentor: 'Mira' }, profession: 'Cartographer' } });
+const rebase = call('rebaseCreationDraftProposalOntoEnvelope', local, proposal);
+assert.deepEqual(Array.from(rebase.applied), ['origin.town']);
+assert.equal(rebase.payload, undefined);
+assert.equal(rebase.envelope.payload.age, 25);
+assert.equal(rebase.envelope.payload.origin.town, 'East');
+assert.equal(rebase.envelope.payload.profession, 'Cartographer');
+const conflict = call('rebaseCreationDraftProposal', basePayload, { ...basePayload, age: 25 }, { ...basePayload, age: 26 });
+assert.equal(conflict.conflicts.length, 1);
+assert.equal(conflict.conflicts[0].path, 'age');
+assert.equal(conflict.payload.age, 25);
+
+
 const kv = new Map();
 const storageContext = {
   console, Date, Math, JSON,
