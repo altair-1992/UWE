@@ -15,8 +15,8 @@ The legitimacy engine is a world-truth evaluator: it derives legitimacy from can
 - Claims use the stable knowledge fact ID `inheritance-claim:<claimId>`.
 - Assessments use `succession-assessment:<assessmentId>`.
 - Rulings use `succession-ruling:<rulingId>`.
-- Knowledge states `known`, `suspected`, `believed` and `disputed` can expose a record. `unaware` does not.
-- Records explicitly marked public are visible.
+- Knowledge states `known`, `suspected`, `believed` and `disputed` can expose a record. `unaware` suppresses it, including a generally public record.
+- Public visibility means publicly accessible/recorded; it is not itself proof that a character personally learned the fact. An explicit character-specific `unaware` record takes precedence.
 - Existing event-journal records are checked. A private/secret record is visible to its recorded author.
 - An explicit private/secret record setting takes precedence over a public event-journal entry. Only legacy records without their own visibility field inherit event visibility.
 - Assessment candidates and reasons are only rendered after the assessment itself passes the visibility check.
