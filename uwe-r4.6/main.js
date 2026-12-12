@@ -435,7 +435,9 @@
         const name=prompt('Name for this modifier preset:','My World Modifier Preset');
         if(!name?.trim())return;
         const description=prompt('Explain what this preset is designed to create:','A custom combination of world modifiers.')||'';
-        const presetId=name.toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_+|_+$/g,'').slice(0,54);\n        if(UWE_CUSTOM_WORLD_MODIFIER_PRESETS[presetId]&&!confirm(`Replace your saved preset “${name}”?`))return;\n        const saved=saveUweCustomWorldModifierPreset({name,description,modifiers:selected,modifierParameters:composition.modifierParameters||{}});
+        const presetId=name.toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_+|_+$/g,'').slice(0,54);
+        if(UWE_CUSTOM_WORLD_MODIFIER_PRESETS[presetId]&&!confirm(`Replace your saved preset “${name}”?`))return;
+        const saved=saveUweCustomWorldModifierPreset({name,description,modifiers:selected,modifierParameters:composition.modifierParameters||{}});
         if(!saved.valid){notify(saved.errors.join(' '),'error');return;}
         draft.worldComposition={...composition,modifierPresetId:saved.preset.id,modifierPresetCustomized:false};
         notify('Custom modifier preset saved.');app.paint();
