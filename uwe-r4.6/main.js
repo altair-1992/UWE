@@ -2187,7 +2187,7 @@
         try {
           const currentId = state._creationDraftEnvelope?.draftId;
           const saved = await listCreationDraftEnvelopes();
-          const recoverable = saved.filter(item => item.draftId !== currentId).slice(0, 5);
+          const recoverable = findRecoverableCreationDraftEnvelopes(saved, currentId, 5);
           if (!recoverable.length || app.state !== state) return;
           state._creationDraftRecovery = recoverable;
           app.paint();
