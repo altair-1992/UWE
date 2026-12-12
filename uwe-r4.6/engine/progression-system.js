@@ -150,9 +150,12 @@ function validateUweProgressionFramework(raw) {
 function getUweProgressionRequirement(frameworkId,stageIndex) {
   const framework=UWE_PROGRESSION_FRAMEWORKS[String(frameworkId||'')];
   if(!framework) return null;
+  const method=framework.advancement.method;
+  if(method!=='experience'&&method!=='practice') return null;
   const index=Math.max(0,Math.floor(Number(stageIndex)||0));
-  if(framework.advancement.method!=='experience') return null;
-  return Math.round(framework.advancement.baseNeed*Math.pow(framework.advancement.growthRate,index));
+  const baseNeed=Math.max(1,Number(framework.advancement.baseNeed)||100);
+  const growthRate=Math.max(1,Number(framework.advancement.growthRate)||1.65);
+  return Math.round(baseNeed*Math.pow(growthRate,index));
 }
 function registerUweCustomProgressionFramework(raw) {
   const candidate={...uweProgressionClone(raw||{}),custom:true,source:{type:'user_authored'}};
