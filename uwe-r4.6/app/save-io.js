@@ -43,13 +43,14 @@
       };
     }
 
-    async function restoreCampaignRecords(snapshot, expectedRevision = app._campaignRevision ?? 0) {
+    async function restoreCampaignRecords(snapshot, expectedRevision, owner = null) {
+      const revision = Math.max(0, Number(expectedRevision ?? owner?._campaignRevision ?? snapshot.campaignRevision?.v) || 0);
       const current = await snapshotCampaignRecords();
       const restoredAtomically = await replaceCampaignData({
         turns: snapshot.turns || [], ents: snapshot.ents || [], codex: snapshot.codex || []
-      }, snapshot.stateRecord ? snapshot.stateRecord.v : null, current, expectedRevision);
+      }, snapshot.stateRecord ? snapshot.stateRecord.v : null, current, revision);
       if (restoredAtomically !== false) {
-        app._campaignRevision = restoredAtomically;
+        if (owner) owner._campaignRevision = restoredAtomically;
         return;
       }
       const failures = [];
@@ -62,35 +63,35 @@
       try {
         if (snapshot.stateRecord) await put('kv', snapshot.stateRecord);
         else await del('kv', 'state');
-        app._campaignRevision = await putCampaignSnapshot([
+        if (owner) owner._campaignRevision = await putCampaignSnapshot([
           { k: 'state', v: snapshot.stateRecord ? clone(snapshot.stateRecord.v) : null }
-        ], expectedRevision);
+        ], revision);
       } catch (err) { failures.push(`state/revision: ${err?.message || err}`); }
       if (failures.length) throw new Error(failures.join('; '));
     }
 
-    async function replaceCampaignRecords(next, nextState) {
+    async function replaceCampaignRecords(next, nextState, owner = null) {
       const prepared = prepareCampaignRecords(next);
       const previous = await snapshotCampaignRecords();
-      const expectedRevision = Math.max(0, Number(app._campaignRevision ?? previous.campaignRevision?.v) || 0);
+      const expectedRevision = Math.max(0, Number(owner?._campaignRevision ?? previous.campaignRevision?.v) || 0);
       try {
         const atomic = nextState !== undefined && nextState !== null
           ? await replaceCampaignData(prepared, nextState, previous, expectedRevision)
           : false;
         if (atomic !== false) {
-          app._campaignRevision = atomic;
+          if (owner) owner._campaignRevision = atomic;
         } else {
           for (const store of ['turns', 'ents', 'codex']) {
             for (const row of previous[store]) await del(store, row.id);
             for (const row of prepared[store]) await put(store, row);
           }
           if (nextState !== undefined && nextState !== null) await put('kv', { k: 'state', v: clone(nextState) });
-          app._campaignRevision = await putCampaignSnapshot([{ k: 'state', v: clone(nextState) }], expectedRevision);
+          if (owner) owner._campaignRevision = await putCampaignSnapshot([{ k: 'state', v: clone(nextState) }], expectedRevision);
         }
         return previous;
       } catch (err) {
         if (err?.code === 'UWE_SAVE_CONFLICT') throw err;
-        try { await restoreCampaignRecords(previous, app._campaignRevision ?? expectedRevision); }
+        try { await restoreCampaignRecords(previous, owner?._campaignRevision ?? expectedRevision, owner); }
         catch (rollbackErr) {
           throw new Error(`Campaign replacement failed (${err?.message || err}); automatic rollback also failed (${rollbackErr?.message || rollbackErr}). Do not close this tab; export/recover the stored campaign before continuing.`);
         }
@@ -167,7 +168,7 @@
         const prepared = prepareCampaignRecords({ turns: data.turns || [], ents: data.ents || [], codex: data.codex || [] });
         const nextCfg = data.cfg && typeof data.cfg === 'object' && !Array.isArray(data.cfg) ? { ...data.cfg } : null;
         const nextProfile = data.profile && typeof data.profile === 'object' && !Array.isArray(data.profile) ? { ...data.profile } : null;
-        const previous = await replaceCampaignRecords(prepared, nextState);
+        const previous = await replaceCampaignRecords(prepared, nextState, this);
         const previousState = clone(this.state), previousCfg = clone(this.cfg), previousProfile = clone(this.profile);
         const previousUndo = clone(this.undoStack || []);
         const previousRecovery = { mode: this._recoveryMode, backupExported: this._recoveryBackupExported, rawState: this._recoveryRawState };
@@ -195,7 +196,7 @@
           notify('Save imported');
         } catch (err) {
           try {
-            await restoreCampaignRecords(previous, this._campaignRevision ?? 0);
+            await restoreCampaignRecords(previous, this._campaignRevision ?? 0, this);
             this.state = previousState;
             this._recoveryMode = previousRecovery.mode;
             this._recoveryBackupExported = previousRecovery.backupExported;
