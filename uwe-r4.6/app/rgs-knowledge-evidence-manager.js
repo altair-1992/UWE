@@ -7,7 +7,7 @@ function rgsKEMCsv(text){return String(text||'').split(',').map(x=>x.trim()).fil
 Object.assign(app,{
  openRgsKnowledgeEvidenceManager(characterId){
   const S=this.state;
-  if(typeof rgsEnsureState!=='function'||typeof rgsSetKnowledge!=='function'||typeof rgsRecordEvidence!=='function'||typeof rgsCreateRumour!=='function'||typeof rgsCreateParentageClaim!=='function'){notify('RGS knowledge and evidence services are unavailable.','error');return;}
+  if(typeof rgsEnsureState!=='function'||typeof rgsResolveCharacterId!=='function'||typeof rgsSetKnowledge!=='function'||typeof rgsGetKnowledge!=='function'||typeof rgsRecordEvidence!=='function'||typeof rgsShareEvidence!=='function'||typeof rgsCreateRumour!=='function'||typeof rgsListRumours!=='function'||typeof rgsTransmitRumour!=='function'||typeof rgsUpdateRumourStatus!=='function'||typeof rgsCorrectRumour!=='function'||typeof rgsRetractRumour!=='function'||typeof rgsCreateParentageClaim!=='function'||typeof rgsDisputeParentage!=='function'||typeof rgsResolveParentageClaim!=='function'||typeof rgsRecordParentageDiscovery!=='function'){notify('RGS knowledge and evidence services are unavailable.','error');return;}
   const resolved=rgsResolveCharacterId(S,characterId);if(!resolved.ok){notify('Character could not be resolved by stable ID.','error');return;}
   const focusId=resolved.id,r=rgsEnsureState(S);
   const people=new Map();for(const x of [...(S.party?.playerControlled||[]),...(S.party?.companions||[])]){const id=x?.id||x?.entityId;if(id)people.set(id,x.identity?.name||x.name||id);}for(const [id,x] of Object.entries(S.npcRecords||{}))people.set(id,x?.name||x?.characterProfile?.identity?.name||id);
