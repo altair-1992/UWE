@@ -2982,6 +2982,7 @@
     //@include app/npc-social-editor.js
 
     //@include app/character-profile-editor.js
+    //@include app/character-relationship-dossier.js
 
     //@include app/memory-recap.js
 
