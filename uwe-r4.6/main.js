@@ -1493,24 +1493,54 @@
       const proposal = app._creationProposal;
       if (!proposal?.preset) return;
       const selected = proposal.selected || {};
-      const nextWorld = clone(getWorld(app.state));
       const draft = ensureSetupDraft(app.state);
+      const mode = app.setupMode === 'advanced' ? 'custom' : app.setupMode === 'ai' ? 'ai_assisted' : 'guided';
+      const currentEnvelope = syncCreationDraftEnvelope(app.state, draft, mode);
+      const baseEnvelope = uweCreationClone(currentEnvelope);
+      baseEnvelope.revision = Number.isInteger(proposal.baseRevision) ? proposal.baseRevision : currentEnvelope.revision;
+      baseEnvelope.payload = uweCreationClone(proposal.baseDraftPayload || draft);
+      const proposedPayload = uweCreationClone(baseEnvelope.payload);
+      const draftFieldForWorldField = { name: 'worldName', genre: 'presetLabel', defaultRules: 'worldRules', description: 'worldPremise' };
+      for (const [worldKey, draftKey] of Object.entries(draftFieldForWorldField)) {
+        if (selected[worldKey]) proposedPayload[draftKey] = String(proposal.preset[worldKey] || '');
+      }
+      const draftProposal = createCreationDraftProposal(baseEnvelope, proposedPayload, { label: 'AI world blueprint' });
+      const rebased = rebaseCreationDraftProposalOntoEnvelope(currentEnvelope, draftProposal);
+      if (rebased.conflicts.length && !proposal.conflictReviewOpen) {
+        proposal.draftProposal = draftProposal;
+        proposal.rebasePreview = rebased;
+        proposal.conflictChoices = Object.fromEntries(rebased.conflicts.map(item => [item.path, 'local']));
+        proposal.conflictReviewOpen = true;
+        app.paint();
+        notify('Some AI fields changed while generation was running. Resolve each conflict before applying the proposal.', 'info');
+        return;
+      }
+      const resolved = rebased.conflicts.length
+        ? resolveCreationDraftProposalConflicts(rebased, proposal.conflictChoices || {})
+        : { payload: rebased.payload, decisions: [] };
+      const nextWorld = clone(getWorld(app.state));
       for (const [key] of CREATION_PROPOSAL_FIELDS) {
         if (!selected[key]) continue;
+        const draftKey = draftFieldForWorldField[key];
+        const conflict = draftKey && rebased.conflicts.find(item => item.path === draftKey);
+        if (conflict && proposal.conflictChoices?.[draftKey] !== 'proposed') continue;
         nextWorld[key] = clone(proposal.preset[key]);
-        if (key === 'name') draft.worldName = String(proposal.preset.name || '');
-        if (key === 'genre') draft.presetLabel = String(proposal.preset.genre || '');
-        if (key === 'defaultRules') draft.worldRules = String(proposal.preset.defaultRules || '');
-        if (key === 'description') draft.worldPremise = String(proposal.preset.description || '');
       }
+      for (const key of Object.keys(draft)) delete draft[key];
+      Object.assign(draft, resolved.payload);
       app.state.worldConfig = nextWorld;
       draft.presetId = nextWorld.id || draft.presetId;
       draft.variantId = 'Standard';
       app._creationProposal = null;
       app._creationReviewOpen = true;
       app.applyAppearance();
+      persistCurrentCreationDraft(draft, mode, true).catch(error => {
+        app.state._creationDraftAutosaveError = error?.message || String(error);
+        updateCreationDraftAutosaveStatus('Save failed · use Save draft to retry');
+        console.warn('[CreationDraft] AI proposal save failed:', error);
+      });
       app.paint();
-      notify('Accepted AI world proposals were applied. Your protagonist and custom setup fields were preserved.', 'success');
+      notify('Accepted AI fields were applied. Local conflict choices and unrelated character details were preserved.', 'success');
     }
 
     function openCreationReview() {
@@ -2929,6 +2959,9 @@
             style: 'width:100%',
             onclick: async (ev) => {
               draft.aiOutline = outlineTa.value;
+              const baseEnvelope = syncCreationDraftEnvelope(app.state, draft, app.setupMode === 'advanced' ? 'custom' : app.setupMode === 'ai' ? 'ai_assisted' : 'guided');
+              const proposalBasePayload = uweCreationClone(draft);
+              const proposalBaseRevision = baseEnvelope.revision;
               const btn = ev.currentTarget;
               const oldLabel = btn.textContent;
               btn.disabled = true;
@@ -2937,7 +2970,10 @@
                 const builtPreset = await generateWorldFromAIOutline(draft);
                 app._creationProposal = {
                   preset: builtPreset,
-                  selected: Object.fromEntries(CREATION_PROPOSAL_FIELDS.map(([key]) => [key, true]))
+                  baseDraftPayload: proposalBasePayload,
+                  baseRevision: proposalBaseRevision,
+                  selected: Object.fromEntries(CREATION_PROPOSAL_FIELDS.map(([key]) => [key, true])),
+                  conflictChoices: {}
                 };
                 app._creationReviewOpen = true;
                 app.paint();
