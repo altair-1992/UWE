@@ -7,8 +7,8 @@ assert.deepEqual(ids,['foundation','modifiers','premise','archetype','identity',
 assert.match(source,/foundation:\s*\(\)\s*=>\s*\{[\s\S]*?renderWorldFoundationPicker\(draft\)[\s\S]*?renderUniversalSettingsCard/);
 assert.match(source,/modifiers:\s*\(\)\s*=>\s*\{[\s\S]*?renderWorldModifierPicker\(draft\)/);
 assert.match(source,/premise:\s*\(\)\s*=>\s*\{[\s\S]*?renderStoryPremisePicker\(draft\)[\s\S]*?renderCampaignObjectivePicker/);
-assert.match(source,/stageRenderers\.starting_situation\s*=\s*\(\)\s*=>\s*\{\s*stageRenderers\.location\(\);\s*stageRenderers\.origin\(\);\s*appendNonNull\(panel,\s*wrapCreationSection\('starting-companions'/);
-assert.match(source,/stageRenderers\.advantages\s*=\s*stageRenderers\.bonds/);
+assert.match(source,/stageRenderers\.starting_situation\s*=\s*\(\)\s*=>\s*\{\s*stageRenderers\.location\(\);\s*stageRenderers\.origin\(\);\s*stageRenderers\.bonds\(\);\s*appendNonNull\(panel,\s*wrapCreationSection\('starting-companions'/);
+assert.match(source,/stageRenderers\.advantages\s*=\s*\(\)\s*=>\s*appendNonNull\(panel,[\s\S]*?renderAdaptiveCreationFields\(draft,preset\),[\s\S]*?renderCheatCard\(draft,preset\)/);
 assert.match(source,/stageRenderers\.narrative\s*=\s*stageRenderers\.opening/);
 console.log('Phase I3 semantic stage migration checks passed: ten canonical stages registered; foundation, modifiers and premise are independently rendered; legacy controls remain reachable through semantic mappings.');
 
