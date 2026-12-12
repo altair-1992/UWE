@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>UWE RGS — R7 to R8 Handoff</title>
+<style>
+:root{font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.6;color-scheme:light dark}
+body{margin:0;background:Canvas;color:CanvasText}
+main{max-width:1000px;margin:auto;padding:clamp(1rem,4vw,3rem)}
+header{border-bottom:1px solid color-mix(in srgb,CanvasText 20%,transparent);padding-bottom:1.5rem;margin-bottom:2rem}
+.eyebrow{letter-spacing:.12em;text-transform:uppercase;font-size:.78rem;font-weight:700;opacity:.7}
+h1{line-height:1.15;font-size:clamp(2rem,5vw,3.2rem);margin:.4rem 0}
+h2{margin-top:2.2rem;border-bottom:1px solid color-mix(in srgb,CanvasText 18%,transparent);padding-bottom:.4rem}
+h3{margin-top:1.5rem}
+.meta{display:flex;flex-wrap:wrap;gap:.6rem}
+.badge{border:1px solid color-mix(in srgb,CanvasText 25%,transparent);border-radius:999px;padding:.25rem .7rem;font-size:.85rem}
+.callout{padding:1rem 1.2rem;border-left:4px solid #4b91d1;background:color-mix(in srgb,#4b91d1 12%,Canvas);border-radius:.35rem}
+table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}
+th,td{text-align:left;vertical-align:top;padding:.7rem;border-bottom:1px solid color-mix(in srgb,CanvasText 18%,transparent)}
+th{font-weight:700}
+code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.92em;overflow-wrap:anywhere}
+li{margin:.35rem 0}
+footer{margin-top:3rem;padding-top:1rem;border-top:1px solid color-mix(in srgb,CanvasText 20%,transparent);opacity:.7;font-size:.9rem}
+@media print{body{background:white;color:black}main{max-width:none;padding:0}.badge{border:1px solid #999}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="eyebrow">Universal World Engine · v2.0 Beta 2</div>
+<h1>RGS R7 → R8 Milestone Boundary</h1>
+<p>Integration, hardening and acceptance handoff</p>
+<div class="meta"><span class="badge">Branch: src-r4.6</span><span class="badge">Baseline: R7.12</span><span class="badge">R7 acceptance: Open</span><span class="badge">R8: Not started</span></div>
+</header>
+<section class="callout"><strong>Decision:</strong> Keep R7 as the feature-development milestone. Freeze new feature scope provisionally at R7.12. R8 owns system-wide integration, browser acceptance, compatibility, performance and platform validation. R7 is not yet accepted.</section>
+<h2>1. Evidence at the boundary</h2>
+<p>R7.12 addressed secrecy leakage in genealogy and kinship projections, with changes to <code>engine/genealogy-engine.js</code>, <code>engine/relationship-kinship.js</code> and <code>app/family-tree.js</code>. Its regression coverage includes ancestry, descendants, kinship, sibling/cousin facts, in-laws, cache separation, family-tree rendering and dossier projections.</p>
+<p>Recorded verification is limited to syntax checks and an isolated runtime harness with an in-memory DOM shim. Full repository tests, real-browser acceptance, Android WebView and the wider secrecy audit remain open.</p>
+<h2>2. R7 scope retained</h2>
+<ol><li>Character relationship dossier/profile.</li><li>Family tree and direct/derived kinship presentation.</li><li>Dynasty-facing views and related navigation.</li><li>Consistent use of the canonical RGS graph and genealogy projections.</li><li>Secrecy-aware presentation rules established by R7.12.</li></ol>
+<p>R7 must not introduce a parallel relationship store or duplicate canonical facts.</p>
+<h2>3. R8 scope</h2>
+<h3>R8.1 — Full regression execution</h3>
+<ul><li>Run committed R7.1–R7.12 tests with the repository's actual test runner.</li><li>Run the wider RGS test suite and record commands, environment, totals and skipped tests.</li><li>Fix regressions at source; do not weaken assertions to manufacture a pass.</li></ul>
+<h3>R8.2 — Browser end-to-end acceptance</h3>
+<ul><li>Exercise dossier, family tree, relationship manager and dynasty views in a real browser.</li><li>Verify create, edit, end, navigate, refresh and reopen flows against an actual campaign.</li><li>Check labels, counts, tooltips, search, notifications, history and derived summaries for indirect secrecy leaks.</li><li>Re-test Link Party Member and reciprocal role display.</li></ul>
+<h3>R8.3 — Secrecy and knowledge-boundary audit</h3>
+<p>Audit rumours/testimony, evidence/discovery, NPC reactions/social summaries, dynasty/succession/inheritance, search, filters, notifications, logs and history panels. Keep world truth, public recognition and character knowledge/belief distinct.</p>
+<h3>R8.4 — Persistence and compatibility</h3>
+<ul><li>Verify real IndexedDB transactions and save/reload in a browser.</li><li>Verify LocalStorage fallback and strict IndexedDB-only failure behavior.</li><li>Load historical campaign records without silent loss or identity guessing.</li><li>Confirm durable, idempotent events and canonical cache rebuilding.</li></ul>
+<h3>R8.5 — Scale and platform validation</h3>
+<ul><li>Exercise large family trees and dense relationship graphs.</li><li>Measure query/render behavior and fix demonstrated bottlenecks.</li><li>Verify responsive layouts, touch interactions and Android WebView.</li></ul>
+<h3>R8.6 — Final acceptance record</h3>
+<p>Publish an evidence-backed R8 report with exact source commit, commands, environment, automated/browser/Android results, known limitations and pass/fail status for every gate.</p>
+<h2>4. Acceptance gates</h2>
+<table><thead><tr><th>Gate</th><th>Required evidence</th><th>State</th></tr></thead><tbody>
+<tr><td>R7 source scope</td><td>Dossier, family tree and dynasty scope present and audited</td><td>Provisional; R8 audit</td></tr>
+<tr><td>Automated regression</td><td>R7 tests run with repository runner</td><td>Open</td></tr>
+<tr><td>Browser interaction</td><td>Real browser end-to-end checks</td><td>Open</td></tr>
+<tr><td>Link Party Member</td><td>Reciprocal roles and campaign persistence verified</td><td>Open</td></tr>
+<tr><td>Secrecy projections</td><td>All relevant user-facing projections audited</td><td>Partial; R7.12 scope only</td></tr>
+<tr><td>Persistence</td><td>Real IndexedDB save/reload and fallback checks</td><td>Partial; isolated harness only</td></tr>
+<tr><td>Legacy compatibility</td><td>Historical campaign fixtures preserve facts</td><td>Open</td></tr>
+<tr><td>Performance</td><td>Large graph/tree measurements</td><td>Open</td></tr>
+<tr><td>Android</td><td>WebView interaction and rendering</td><td>Open</td></tr>
+<tr><td>R8 final report</td><td>Evidence-backed acceptance report</td><td>Not started</td></tr>
+</tbody></table>
+<h2>5. Execution order</h2>
+<ol><li>Use R7.12 as the review baseline.</li><li>Inspect test scripts and package/build configuration before selecting commands.</li><li>Establish the automated regression baseline; do not assume existing failures are newly introduced.</li><li>Audit remaining secrecy projections, then browser workflows and persistence.</li><li>Fix verified defects in small increments.</li><li>Build/update the HTML deliverable for every development increment and keep the source/report counterpart in GitHub.</li><li>Do not mark R7 or R8 complete without acceptance evidence.</li></ol>
+<h2>6. Explicit non-goals</h2>
+<ul><li>No RGS canonical model redesign unless a reproducible defect requires it.</li><li>No separate player, companion, NPC or family relationship systems.</li><li>No ambiguous name-based identity inference.</li><li>No exposure of secret world facts through derived projections.</li><li>No describing isolated harness checks as browser, Android or full-suite acceptance.</li></ul>
+<h2>7. Current conclusion</h2>
+<p>R7 feature development is provisionally frozen at R7.12. R7 acceptance remains open. R8 is the next milestone and owns integrated verification and hardening of R0–R7. This handoff does not claim final RGS completion.</p>
+<footer>UWE v2.0 Beta 2 · RGS milestone handoff · Baseline commit 5da59fc65b8979bae813c4545f4920520f397978</footer>
+</main>
+</body>
+</html>
