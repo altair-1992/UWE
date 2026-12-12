@@ -2567,6 +2567,19 @@
         );
 
         // Each stage owns its renderer. The shared draft is the only data contract.
+        const factionCombo = makeDropdownWithTextInput(
+          schema.factions,
+          () => draft.factionName,
+          (val) => { draft.factionName = val; },
+          'Custom faction / sect / guild...'
+        );
+        const factionRanks = preset.factionRanks || ['Outsider', 'Initiate', 'Member', 'Senior', 'Elder', 'Leader'];
+        const rankCombo = makeDropdownWithTextInput(
+          factionRanks,
+          () => draft.factionRank,
+          (val) => { draft.factionRank = val; },
+          'Custom starting rank...'
+        );
         const stageRenderers = {
           foundation: () => {
           appendNonNull(panel,
@@ -2830,25 +2843,11 @@
             (val) => { draft.originName = val; },
             'Custom starting origin...'
           );
-          const facCombo = makeDropdownWithTextInput(
-            schema.factions,
-            () => draft.factionName,
-            (val) => { draft.factionName = val; },
-            'Custom faction / sect / guild...'
-          );
-          const ranks = preset.factionRanks || ['Outsider', 'Initiate', 'Member', 'Senior', 'Elder', 'Leader'];
-          const rankCombo = makeDropdownWithTextInput(
-            ranks,
-            () => draft.factionRank,
-            (val) => { draft.factionRank = val; },
-            'Custom starting rank...'
-          );
-
           appendNonNull(panel,
-            wrapCreationSection('origin-affiliation','Origin & Affiliations',h('div',{},
-              h('label', {}, L.origin),origCombo.element,h('label', {}, L.faction),facCombo.element,h('label', {}, L.rank),rankCombo.element,
-              renderSchemaExtras(draft, preset, '06'),renderSchemaExtras(draft, preset, 'unmapped')
-            ),'Origin, faction, sect, guild and starting rank','🏛️',true)
+            wrapCreationSection('origin-background','Origin & Background',h('div',{},
+              h('label', {}, L.origin),origCombo.element,
+              renderSchemaExtras(draft, preset, '06')
+            ),'Personal origin, upbringing and background','🧭',true)
           );
         
           },
@@ -2872,11 +2871,13 @@
           const rollSpouseBtn = h('button', { class: 'btn g sm', type: 'button', onclick: () => { spIn.value = randomDraftName(draft, draft.startingSpouse); draft.startingSpouse = spIn.value; } }, '🎲 Random name');
           const rollBondBtn = h('button', { class: 'btn g sm', type: 'button', onclick: () => { bondIn.value = randomDraftName(draft, draft.startingBondName); draft.startingBondName = bondIn.value; } }, '🎲 Random name');
           appendNonNull(panel,
-            wrapCreationSection('relationships-assets','Relationships & Assets',h('div',{},
+            wrapCreationSection('starting-family-bonds','Family & Personal Bonds',h('div',{},
               h('label', {}, L.house),houseIn,h('label', {}, 'Starting Spouse / Partner (Custom)'),spIn,rollSpouseBtn,
-              h('div', { class: 'row' },h('div', {}, h('label', {}, L.bond), bondIn, rollBondBtn),h('div', {}, h('label', {}, 'Bond Type'), roleCombo.element)),
+              h('div', { class: 'row' },h('div', {}, h('label', {}, L.bond), bondIn, rollBondBtn),h('div', {}, h('label', {}, 'Bond Type'), roleCombo.element))
+            ),'Family, partners, allies, mentors and rivals','🤝',true),
+            wrapCreationSection('starting-assets','Starting Assets & Equipment',h('div',{},
               h('label', {}, L.venture),assetIn,h('label',{},L.gear),startingGear.element,renderSchemaExtras(draft, preset, '07')
-            ),'Family, partners, allies, mentors, rivals and holdings','🤝',true)
+            ),'Holdings, property, ventures and starting equipment','🎒',true)
           );
         
           },
@@ -2935,11 +2936,22 @@
           renderCharacterArchitectureControls(draft, 'identity')
         );
         stageRenderers.starting_situation = () => {
-          stageRenderers.location(); stageRenderers.origin(); stageRenderers.bonds(); stageRenderers.opening();
+          stageRenderers.location();
+          stageRenderers.origin();
+          stageRenderers.bonds();
           appendNonNull(panel,
+            wrapCreationSection('starting-affiliations','Organizational Affiliations',h('div',{},
+              h('p',{class:'m'},'Record memberships, organizational roles and standing separately from personal relationships.'),
+              h('label',{},L.faction),factionCombo.element,
+              h('label',{},L.rank),rankCombo.element,
+              renderSchemaExtras(draft,preset,'unmapped'),
+              renderCharacterArchitectureControls(draft,'affiliations')
+            ),'Factions, guilds, houses, institutions and other memberships','🏛️',true),
+            wrapCreationSection('starting-resources','Starting Resources',renderCharacterArchitectureControls(draft,'resources'),'Currency, property, equipment, services, obligations and other starting resources','💰',true),
             wrapCreationSection('starting-companions','Starting Companions',renderCharacterArchitectureControls(draft,'companions'),'Optional AI-controlled companions who begin with the party','👥',true),
             wrapCreationSection('starting-relationships','Starting Relationships',renderCharacterArchitectureControls(draft,'relationships'),'One unified editor for relationships among player characters and companions','💞',true)
           );
+          stageRenderers.opening();
         };
         // Special advantages have their own semantic owner. Starting family,
         // social bonds and holdings remain with the starting situation.
