@@ -17,6 +17,8 @@ function rgsEmptyState() {
     parentageById: {},
     parentageClaimsById: {},
     knowledgeById: {},
+    evidenceById: {},
+    rumoursById: {},
     housesById: {},
     inheritanceClaimsById: {},
     legitimacyAssessmentsById: {},
@@ -118,7 +120,7 @@ function rgsEnsureState(S) {
   const defaults = rgsEmptyState();
   r.schemaVersion = RGS_SCHEMA_VERSION;
   r.revision = Math.max(0, Math.floor(Number(r.revision) || 0));
-  for (const key of ['relationshipsById', 'parentageById', 'parentageClaimsById', 'knowledgeById', 'housesById', 'inheritanceClaimsById', 'legitimacyAssessmentsById', 'successionTitlesById', 'successionAssessmentsById', 'successionRulingsById', 'conceptionsById', 'pregnanciesById', 'birthsById', 'adoptionsById']) {
+  for (const key of ['relationshipsById', 'parentageById', 'parentageClaimsById', 'knowledgeById', 'evidenceById', 'rumoursById', 'housesById', 'inheritanceClaimsById', 'legitimacyAssessmentsById', 'successionTitlesById', 'successionAssessmentsById', 'successionRulingsById', 'conceptionsById', 'pregnanciesById', 'birthsById', 'adoptionsById']) {
     if (!r[key] || typeof r[key] !== 'object' || Array.isArray(r[key])) r[key] = {};
   }
   if (!Array.isArray(r.eventJournal)) r.eventJournal = [];
