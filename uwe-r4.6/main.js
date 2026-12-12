@@ -2586,24 +2586,6 @@
           });
           const scenarioResult = resolveUweWorldComposition({ ...(draft.worldComposition || {}), worldId:draft.worldFoundationId || foundationIdForWorld(getWorld(app.state), draft) });
           const scenarioErrors = scenarioResult.issues.filter(issue => issue.severity === 'error');
-          const narrativeState = draft.worldComposition || {};
-          const selectedNarrativeIds = Array.isArray(narrativeState.narrativeStyles) ? narrativeState.narrativeStyles : [];
-          const narrativeProfiles = Object.values(UWE_NARRATIVE_PROFILES || {}).sort((a,b)=>a.name.localeCompare(b.name));
-          const narrativeCards = narrativeProfiles.map(profile => {
-            const active = selectedNarrativeIds.includes(profile.id);
-            return h('button',{type:'button',class:'uwe-scenario-card'+(active?' active':''),'aria-pressed':active?'true':'false',onclick:()=>{const ids=new Set(selectedNarrativeIds);active?ids.delete(profile.id):ids.add(profile.id);draft.worldComposition={...(draft.worldComposition||{}),narrativeStyles:[...ids].slice(0,12)};app.paint();}},h('strong',{},profile.name),h('small',{},profile.description||''),h('span',{class:'uwe-catalogue-meta'},(profile.tags||[]).join(' · ')));
-          });
-          const narrativeDimensions = [...new Set(selectedNarrativeIds.flatMap(id=>Object.keys(UWE_NARRATIVE_PROFILES?.[id]?.controls||{})))].sort();
-          const narrativeControlInputs = narrativeDimensions.map(key=>{
-            const defaultValue = Math.round(selectedNarrativeIds.reduce((sum,id)=>sum+(Number(UWE_NARRATIVE_PROFILES?.[id]?.controls?.[key])||50),0)/Math.max(1,selectedNarrativeIds.filter(id=>UWE_NARRATIVE_PROFILES?.[id]?.controls?.[key]!==undefined).length));
-            const current = Number(narrativeState.narrativeControls?.[key] ?? defaultValue);
-            const label = key.replace(/([A-Z])/g,' $1').replace(/^./,x=>x.toUpperCase());
-            const input = h('input',{type:'range',min:0,max:100,step:5,value:current,'aria-label':label,oninput:e=>{draft.worldComposition={...(draft.worldComposition||{}),narrativeControls:{...(draft.worldComposition?.narrativeControls||{}),[key]:Number(e.target.value)}};const out=e.target.parentElement.querySelector('output');if(out)out.textContent=e.target.value;}});
-            return h('label',{class:'uwe-narrative-control'},h('span',{},label),input,h('output',{},String(current)));
-          });
-          const narrativeSection = h('section',{class:'uwe-scenario-picker uwe-narrative-picker','aria-label':'Narrative style'},h('div',{class:'hdr-kicker'},'NARRATIVE STYLE'),h('h3',{},'How should the story be told?'),h('p',{},'Select one or more presentation styles. These guide prose, pacing and scene emphasis; they do not alter simulation rules or outcomes.'),selectedNarrativeIds.length?h('div',{class:'uwe-catalogue-selected'},h('strong',{},'Selected styles'),h('span',{},selectedNarrativeIds.map(id=>UWE_NARRATIVE_PROFILES?.[id]?.name||id).join(' · ')),h('button',{type:'button',class:'btn sm',onclick:()=>{draft.worldComposition={...(draft.worldComposition||{}),narrativeStyles:[],narrativeControls:{}};app.paint();}},'Clear')):h('div',{class:'uwe-catalogue-empty'},'No style selected; balanced default will be used.'),h('div',{class:'uwe-scenario-grid'},...narrativeCards),narrativeControlInputs.length?h('div',{class:'uwe-narrative-controls'},h('strong',{},'Fine-tune selected styles'),...narrativeControlInputs):null);
-          appendNonNull(panel,
-            wrapCreationSection('narrative-style','Narrative Style',narrativeSection,`${selectedNarrativeIds.length} selected`,'✍️',selectedNarrativeIds.length>0),
             wrapCreationSection('starting-scenario','Starting Scenario',h('section', { class:'uwe-scenario-picker', 'aria-label':'Starting scenarios' },
               h('div', { class:'hdr-kicker' }, 'STARTING SCENARIO'), h('h3', {}, 'Where does the story begin?'),
               h('p', {}, 'Choose one opening situation, or leave it unset and write your own.'),
@@ -2636,7 +2618,7 @@
         );
         stageRenderers.progression = stageRenderers.abilities;
         stageRenderers.starting_situation = () => {
-          stageRenderers.location(); stageRenderers.origin(); stageRenderers.bonds();
+          stageRenderers.location(); stageRenderers.origin(); stageRenderers.bonds(); stageRenderers.opening();
           appendNonNull(panel,
             wrapCreationSection('starting-companions','Starting Companions',renderCharacterArchitectureControls(draft,'companions'),'Optional AI-controlled companions who begin with the party','👥',true),
             wrapCreationSection('starting-relationships','Starting Relationships',renderCharacterArchitectureControls(draft,'relationships'),'One unified editor for relationships among player characters and companions','💞',true)
@@ -2648,7 +2630,27 @@
           renderAdaptiveCreationFields(draft,preset),
           renderCheatCard(draft,preset)
         );
-        stageRenderers.narrative = stageRenderers.opening;
+        stageRenderers.narrative = () => {
+            const narrativeState = draft.worldComposition || {};
+            const selectedNarrativeIds = Array.isArray(narrativeState.narrativeStyles) ? narrativeState.narrativeStyles : [];
+            const narrativeProfiles = Object.values(UWE_NARRATIVE_PROFILES || {}).sort((a,b)=>a.name.localeCompare(b.name));
+            const narrativeCards = narrativeProfiles.map(profile => {
+              const active = selectedNarrativeIds.includes(profile.id);
+              return h('button',{type:'button',class:'uwe-scenario-card'+(active?' active':''),'aria-pressed':active?'true':'false',onclick:()=>{const ids=new Set(selectedNarrativeIds);active?ids.delete(profile.id):ids.add(profile.id);draft.worldComposition={...(draft.worldComposition||{}),narrativeStyles:[...ids].slice(0,12)};app.paint();}},h('strong',{},profile.name),h('small',{},profile.description||''),h('span',{class:'uwe-catalogue-meta'},(profile.tags||[]).join(' · ')));
+            });
+            const narrativeDimensions = [...new Set(selectedNarrativeIds.flatMap(id=>Object.keys(UWE_NARRATIVE_PROFILES?.[id]?.controls||{})))].sort();
+            const narrativeControlInputs = narrativeDimensions.map(key=>{
+              const defaultValue = Math.round(selectedNarrativeIds.reduce((sum,id)=>sum+(Number(UWE_NARRATIVE_PROFILES?.[id]?.controls?.[key])||50),0)/Math.max(1,selectedNarrativeIds.filter(id=>UWE_NARRATIVE_PROFILES?.[id]?.controls?.[key]!==undefined).length));
+              const current = Number(narrativeState.narrativeControls?.[key] ?? defaultValue);
+              const label = key.replace(/([A-Z])/g,' $1').replace(/^./,x=>x.toUpperCase());
+              const input = h('input',{type:'range',min:0,max:100,step:5,value:current,'aria-label':label,oninput:e=>{draft.worldComposition={...(draft.worldComposition||{}),narrativeControls:{...(draft.worldComposition?.narrativeControls||{}),[key]:Number(e.target.value)}};const out=e.target.parentElement.querySelector('output');if(out)out.textContent=e.target.value;}});
+              return h('label',{class:'uwe-narrative-control'},h('span',{},label),input,h('output',{},String(current)));
+            });
+            const narrativeSection = h('section',{class:'uwe-scenario-picker uwe-narrative-picker','aria-label':'Narrative style'},h('div',{class:'hdr-kicker'},'NARRATIVE STYLE'),h('h3',{},'How should the story be told?'),h('p',{},'Select one or more presentation styles. These guide prose, pacing and scene emphasis; they do not alter simulation rules or outcomes.'),selectedNarrativeIds.length?h('div',{class:'uwe-catalogue-selected'},h('strong',{},'Selected styles'),h('span',{},selectedNarrativeIds.map(id=>UWE_NARRATIVE_PROFILES?.[id]?.name||id).join(' · ')),h('button',{type:'button',class:'btn sm',onclick:()=>{draft.worldComposition={...(draft.worldComposition||{}),narrativeStyles:[],narrativeControls:{}};app.paint();}},'Clear')):h('div',{class:'uwe-catalogue-empty'},'No style selected; balanced default will be used.'),h('div',{class:'uwe-scenario-grid'},...narrativeCards),narrativeControlInputs.length?h('div',{class:'uwe-narrative-controls'},h('strong',{},'Fine-tune selected styles'),...narrativeControlInputs):null);
+            appendNonNull(panel,
+              wrapCreationSection('narrative-style','Narrative Style',narrativeSection,`${selectedNarrativeIds.length} selected`,'✍️',selectedNarrativeIds.length>0),
+  
+        };
         stageRenderers.review = () => { openCreationReview(); };
         const renderActiveStage = stageRenderers[app.setupStep];
         if (renderActiveStage) renderActiveStage();
