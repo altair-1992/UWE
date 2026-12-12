@@ -623,6 +623,8 @@
 
     //@include engine/relationship-rumours.js
 
+    //@include engine/relationship-reactions.js
+
     //@include engine/relationship-reproduction.js
 
     //@include engine/relationship-culture.js
