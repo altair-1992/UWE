@@ -46,3 +46,13 @@ Make the existing UWE systems behave as one coherent engine before expanding gam
 - Do not claim physical Android/WebView, live-provider, or owner-supplied historical-save corpus acceptance unless those tests actually run.
 - Build standalone HTML and source ZIP after each completed batch.
 - Do not introduce Playwright.
+
+
+## Progress update — Batch 6
+
+- I5.1–I5.4: completed in Batches 1–5 with source contracts, runtime simulation/composition fixtures, the 1,224-pair compatibility matrix, relationship event continuity and campaign/RGS bridge tests.
+- I5.5: player-facing World-screen diagnostics are implemented. The panel exposes aggregate tick, pending-queue, cursor-lag and social-cycle information without rendering private event payloads.
+- I5.6: a synthetic large-world bounded-work profile is now part of CI. The current fixture covers 400 NPCs, 30 settlements, 90 resource stocks and 100 trade routes; it processed eight capped ticks in 21 ms on the GitHub Actions runner.
+- I4's multi-context IndexedDB browser harness received a stability correction and passed in the same workflow.
+- Latest automated acceptance: [workflow run #263](https://github.com/altair-1992/UWE/actions/runs/48983758169), tested commit `1de6b764720c80c6551e500884cda030ebaf5c4c`. Standalone HTML and source ZIP packaging passed.
+- Remaining: broader long-duration scenario profiles, manual Android/WebView and mobile performance acceptance, then I5.7 final beta integration acceptance. Owner-supplied historical saves and live provider credentials remain external acceptance inputs.
