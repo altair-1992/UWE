@@ -20,7 +20,7 @@ Object.assign(app,{
     const header=el('div',undefined,panel,'display:flex;justify-content:space-between;align-items:center;gap:10px;position:sticky;top:-14px;background:var(--panel,#17212d);padding:6px 0 12px;z-index:2');
     const title=el('h2','Dynasty & House Management',header,'margin:0');
     const close=el('button','Close',header);close.type='button';close.className='btn';close.addEventListener('click',()=>overlay.remove());
-    const message=el('div','',panel,'font-size:12px;min-height:18px;color:var(--muted,#9aa8b7)');
+    const message=el('div','Authoritative campaign-record management view. This interface exposes canonical dynasty records for campaign administration; character-facing projections use character-specific knowledge filters.',panel,'font-size:12px;min-height:18px;color:var(--muted,#9aa8b7);padding:4px 0 10px');
     const refresh=()=>{while(content.firstChild)content.removeChild(content.firstChild);render();};
     const content=el('div',undefined,panel);
     const button=(host,label,fn)=>{const b=el('button',label,host);b.type='button';b.className='btn';b.addEventListener('click',fn);return b;};
