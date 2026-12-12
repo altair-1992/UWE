@@ -108,3 +108,21 @@ for (const settlement of Object.values(state.worldSim.settlements)) {
 for (const route of state.worldSim.tradeRoutes) assert.equal(route.lastTradeMinute, oneYear - (oneYear % 360));
 assert.ok(elapsedMs < 15000, `large-world bounded simulation exceeded generous 15s CI budget (${elapsedMs}ms)`);
 console.log(`PASS I5.6 large-world profile: 400 NPCs, 30 settlements, 90 resource stocks, ${state.worldSim.tradeRoutes.length} routes, 8 bounded ticks in ${elapsedMs}ms; ${generated.length} generated records`);
+
+const tenYears = oneYear * 10;
+const longStarted = Date.now();
+const longGenerated = context.__api.simulateWorldElapsed(state, tenYears, {
+  backgroundSim: true,
+  backgroundSimRate: 6,
+  maxCatchupDays: 90,
+  relationshipSocialSimulation: false
+});
+const longElapsedMs = Date.now() - longStarted;
+assert.equal(state.worldSim.totalTicks, 368, 'the additional 90-day catch-up window processes exactly 360 ticks');
+assert.equal(state.worldSim.lastSimulatedMinute, tenYears, 'ten-year simulation reaches the requested world time');
+assert.equal(state.npcRecords.npc_0.age, 30, 'NPC calendar aging spans the full ten-year interval despite capped background catch-up');
+assert.ok(state.worldSim.events.length <= 120 && state.worldSim.history.length <= 500, 'long-running simulation retains bounded activity and chronicle collections');
+assert.ok(longGenerated.length <= 360 * 3, 'long-run generated records remain bounded by the capped tick count');
+assert.ok(longElapsedMs < 15000, `ten-year large-world catch-up exceeded generous 15s CI budget (${longElapsedMs}ms)`);
+console.log(`PASS I5.6 long-run profile: 10 in-world years, 90-day catch-up cap, 360 ticks, ${longElapsedMs}ms; ${longGenerated.length} generated records`);
+
