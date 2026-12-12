@@ -2,7 +2,7 @@
 
 **Branch:** `src-r4.6`  
 **Baseline:** accepted Phase I5 source/build baseline  
-**Status:** implementation started; source audit in progress
+**Status:** I6.1 audit baseline recorded; I6.3 starting-context validation contract implemented; I6.2/I6.4–I6.6 remain open
 
 ## Objective
 
@@ -14,13 +14,29 @@ The ten-stage Creation Studio already declares `starting_situation`, but its ren
 
 This is partial implementation, not a clean I6 completion: the stage still composes legacy renderers, and location/organization/character references need explicit validation and launch-time integration checks.
 
+## I6.1 field ownership matrix
+
+| Draft field / record | Authoritative owner | Runtime destination | Notes |
+|---|---|---|---|
+| `region`, `place`, `realmDanger` | CreationDraft legacy location fields | `char.loc`, atlas/current-place initialization path | Currently free text; do not assume a stable atlas place ID. |
+| `originName`, `originIdx` | CreationDraft origin selection | `char.origin`, protagonist background, starting-stage/resource resolution | Preset origin is matched by name with index fallback. |
+| `factionName`, `factionRank`, `factionStance` | CreationDraft legacy faction fields | `options.faction`, `options.factionRank` | Keep distinct from structured character affiliations. |
+| `characterAffiliations[]` | Protagonist character profile | `characterProfile.affiliations` | Organization/group membership records, separate from person-to-person links. |
+| `protagonistRelationships[]`, `characterRelationships[]` | CreationDraft relationship records | Protagonist profile relationships and party synchronization | Explicit party IDs must resolve; free-text NPC names remain supported. |
+| `companions[]`, `additionalPlayerCharacters[]` | CreationDraft party records | Campaign party/profile records | IDs form the valid target set for explicit party relationship references. |
+| `houseName`, `houseRank`, `startingSpouse`, `startingBondName`, `startingBondRole` | Legacy family/bond fields | Family/spouse and relationship initialization | Must not be duplicated by structured affiliation records. |
+| `startingItem`, `startingTechnique`, `startingAsset` | Legacy starting equipment/economy fields | Inventory, technique and economy asset records | Existing launch mapping remains authoritative. |
+| `worldComposition.startingScenario`, `openingEvent`, `customStartingScenarioText`, `openingNotes` | World-composition and legacy opening fields | Initial campaign context and narrative prompt | Scenario compatibility is separately resolved by the composition engine. |
+
+The first validation increment is implemented in `data/creation-draft.js`: structured affiliations with details require a name; duplicate affiliation names produce a warning; explicit protagonist relationship target IDs must resolve to declared party characters; free-text NPC relationships remain valid. The check is included in `validateCreationDraft`, so the existing pure campaign-candidate builder rejects invalid references before launch.
+
 ## Work packages
 
 | Increment | Scope | Exit evidence |
 |---|---|---|
-| I6.1 | Inventory existing starting-location, origin, affiliation, party, bond, resource and opening-scene fields; map each to its authoritative data owner. | Source-backed field/owner matrix; no duplicate state. |
+| I6.1 | Inventory existing starting-location, origin, affiliation, party, bond, resource and opening-scene fields; map each to its authoritative data owner. | **Baseline recorded** in the field/owner matrix; runtime destination checks remain part of I6.4. |
 | I6.2 | Separate the I6 renderer into coherent sections: starting place and circumstances; origin/background; resources and starting assets; affiliations; party and initial relationships; opening situation. | Renderer contract tests; existing fields remain editable. |
-| I6.3 | Validate references and coherence: selected location/region, organization membership, character links, ranks/statuses and foundation/modifier constraints. | Positive/negative validation fixtures; actionable blocking/warning messages. |
+| I6.3 | Validate references and coherence: selected location/region, organization membership, character links, ranks/statuses and foundation/modifier constraints. | **Initial contract implemented** for affiliation completeness/duplicates and party relationship targets; location and organization registry validation remains open. |
 | I6.4 | Integrate the validated starting context into campaign launch and initial runtime state. | Launch fixture proves selected location, resources, affiliations and relationships are present exactly once. |
 | I6.5 | Verify draft autosave, checkpoint, template, export/import, migration and save/reload round-trips. | CreationDraft and campaign persistence regression tests. |
 | I6.6 | Guided/Custom UI acceptance, standalone build, smoke test and source packaging. | Green CI and artifacts from the same commit. |
