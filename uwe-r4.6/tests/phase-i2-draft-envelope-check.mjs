@@ -91,6 +91,12 @@ vm.createContext(restartedContext);
 vm.runInContext(source, restartedContext);
 const afterRestart = await restartedContext.loadCreationDraftEnvelope(env.draftId);
 assert.equal(afterRestart.payload.name, env.payload.name);
+const recoverable = restartedContext.findRecoverableCreationDraftEnvelopes(
+  [afterRestart, call('createCreationDraftEnvelope', { worldName: 'Older draft' }, { draftId: 'draft:older', now: '2026-12-01T00:00:00.000Z' })],
+  'draft:current', 5);
+assert.equal(recoverable[0].draftId, env.draftId);
+assert.equal(recoverable.length, 2);
+assert.equal(restartedContext.findRecoverableCreationDraftEnvelopes(recoverable, env.draftId, 5).length, 1);
 const savedCheckpoint = await storageContext.saveCreationDraftCheckpoint(reloaded, 'Before next edit');
 assert.equal(savedCheckpoint.envelope.checkpoints.length, reloaded.checkpoints.length + 1);
 assert.equal((await storageContext.loadCreationDraftEnvelope(env.draftId)).checkpoints.length, 1);
