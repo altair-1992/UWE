@@ -41,6 +41,7 @@ const S = {
       r1: { id: 'r1', characterId: 'character:protagonist', reactionType: 'reconcile', status: 'acted', createdAt: '92', outcome: 'Apologised', sourceEventId: 'event:trust' }
     },
     eventJournal: [
+      { id: 'event:comfort', type: 'relationship.emotional.changed', timestamp: '90', actorCharacterId: 'character:protagonist', payload: { participantCharacterIds: ['character:protagonist'] }, visibility: 'public' },
       { id: 'event:trust', type: 'relationship.trust.changed', timestamp: '91', actorCharacterId: 'character:protagonist', payload: { participantCharacterIds: ['character:protagonist'] }, visibility: 'public' },
       { id: 'event:known-secret', type: 'relationship.secret.discovered', timestamp: '92', actorCharacterId: 'character:protagonist', payload: { factId: 'fact:known-secret-event', participantCharacterIds: ['character:protagonist'] }, visibility: 'secret' },
       { id: 'event:hidden-secret', type: 'relationship.secret.discovered', timestamp: '93', actorCharacterId: 'character:protagonist', payload: { factId: 'fact:unknown-secret', participantCharacterIds: ['character:protagonist'] }, visibility: 'secret' },
