@@ -27,7 +27,7 @@ const api=vm.runInContext(`({
  UWE_LEGACY_VARIANT_PROGRESSION_AUDIT,UWE_PROGRESSION_FRAMEWORK_AUDIT,
  validateUweProgressionFramework,registerUweCustomProgressionFramework,createUweProgressionTrack,normalizeUweProgressionState,
  syncUweTechniqueProgression,appendUweProgressionEvent,getUweProgressionRequirement,getUweProgressionNextStages,addUweInstitutionalProgressionTrack,setUweInstitutionalProgressionRank,awardUweInstitutionalRank,
- syncUweLegacyPrimaryProgression
+ syncUweLegacyPrimaryProgression,recordUweSkillPractice,unlockUweCharacterAbility,canUweCharacterUseAbility
 })`,context);
 assert.equal(api.UWE_PROGRESSION_SCHEMA_VERSION,1);
 assert.equal(Object.keys(api.UWE_LEGACY_PROGRESSION_DEFINITIONS).length,14,'all 14 legacy base presets must be extracted');
@@ -90,6 +90,15 @@ assert.equal(rankUpdate.track.stageIndex,1);assert.equal(rankUpdate.event.type,'
 const socialRuntimeState={worldConfig:{id:'cultivation'},char:{stage:0,xp:0},party:{playerControlled:[],companions:[]},n:2,progressionState:socialState};
 const rankAward=api.awardUweInstitutionalRank(socialRuntimeState,'character:protagonist','sect:azure',api.UWE_PROGRESSION_FRAMEWORKS[sectTrack.frameworkId].stages[2].id);
 assert.equal(rankAward.track.stageIndex,2);assert.equal(socialRuntimeState.progressionState.events.at(-1).type,'rank_awarded');
+const skillRuntime={worldConfig:{id:'cultivation'},char:{stage:0,xp:0,characterProfile:{id:'character:protagonist',control:'player',skills:[{id:'sword',name:'Swordsmanship',acquisitionState:'starting'}],abilities:[{id:'aura',name:'Aura Sight',acquisitionState:'locked',unlockRequirement:'Awaken latent sense'}]}},party:{playerControlled:[],companions:[]},n:4};
+const practice=api.recordUweSkillPractice(skillRuntime,{id:'sword',name:'Swordsmanship',acquisitionState:'starting'},{amount:12,source:'training'});
+assert.equal(practice.track.metadata.skillId,'sword');assert.equal(practice.track.progress,12);assert.equal(practice.event.type,'practice');
+assert.throws(()=>api.recordUweSkillPractice(skillRuntime,{id:'hidden',name:'Hidden Art',acquisitionState:'locked'},{amount:5}),/cannot gain active practice/);
+assert.equal(api.canUweCharacterUseAbility(skillRuntime.char.characterProfile,'aura'),false);
+assert.throws(()=>api.unlockUweCharacterAbility(skillRuntime,'aura'),/requirement has not been confirmed/);
+const unlocked=api.unlockUweCharacterAbility(skillRuntime,'aura',{requirementMet:true,source:'quest:awakening'});
+assert.equal(unlocked.unlocked,true);assert.equal(unlocked.ability.acquisitionState,'starting');assert.equal(api.canUweCharacterUseAbility(skillRuntime.char.characterProfile,'aura'),true);
+assert.equal(skillRuntime.progressionState.events.at(-1).type,'achievement');
 const branch=api.registerUweCustomProgressionFramework({id:'custom_branching_test',name:'Custom Branching Test',trackType:'primary',structure:'branching',advancement:{method:'experience'},stages:[{id:'start',name:'Start',nextStageIds:['left','right']},{id:'left',name:'Left Path'},{id:'right',name:'Right Path'}]});
 assert.equal(api.getUweProgressionNextStages({frameworkId:branch.id,currentStageId:'start'}).length,2);
 const customCampaignState=api.normalizeUweProgressionState({}, {worldConfig:{id:'cultivation'},primaryFrameworkId:branch.id,legacyStage:0,legacyXp:0,characterProfile:{id:'character:protagonist',control:'player'}});
