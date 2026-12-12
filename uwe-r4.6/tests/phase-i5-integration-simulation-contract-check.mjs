@@ -65,6 +65,9 @@ assert.ok(mechanics.includes('if (!focused && !applied) return [];'), 'non-produ
 assert.ok(mechanics.includes("ownerId: owner.id, amount: focused ? 5 : 2"), 'explicitly named skills can advance on party members as well as the protagonist');
 assert.ok(mechanics.includes("S?.party?.companions"), 'party companion skill profiles are included in the practice adapter');
 assert.ok(turns.includes('recordUweGameplaySkillPractice(this.state, cleanInput, outLog)'), 'completed player turns invoke the gameplay skill-practice adapter');
+assert.ok(mechanics.includes('result?.advancementEvent'), 'skill adapter returns mastery advancement events to the turn layer');
+assert.ok(turns.includes("item?.type === 'stage_advanced'"), 'completed turns detect mastery advancement events');
+assert.ok(turns.includes("notify(event.description || 'A skill mastery stage advanced.', 'success')"), 'mastery advancement produces an in-game success notification');
 assert.ok(prompt.includes('canUweCharacterUseAbility(c.characterProfile, a.id)'), 'narration receives authoritative ability availability');
 assert.ok(prompt.includes('Only use abilities marked AVAILABLE'), 'locked abilities are explicitly prohibited in narration');
 const paint = read('app/paint.js');
