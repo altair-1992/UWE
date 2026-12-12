@@ -354,7 +354,7 @@ function awardUweProgressionAchievement(S,achievementId,options={}) {
     if(ability.acquisitionState==='starting')continue;
     const requirement=String(ability.unlockRequirement||'');
     const explicitId=String(ability.unlockAchievementId||'').trim();
-    const requirementTokens=requirement.toLowerCase().split(/[\\s,;]+/);
+    const requirementTokens=requirement.toLowerCase().split(/[\s,;]+/);
     if(explicitId!==id&& !requirementTokens.includes('achievement:'+id.toLowerCase()))continue;
     const result=unlockUweCharacterAbility(S,ability.id,{requirementMet:true,ownerId,source:`achievement:${id}`});
     if(result.unlocked)unlocked.push(result.ability);
