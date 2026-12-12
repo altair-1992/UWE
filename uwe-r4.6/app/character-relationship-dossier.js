@@ -42,11 +42,17 @@ Object.assign(app, {
     const evidence = Object.values(rgs.evidenceById || {}).filter(item => item.characterId === id || item.subjectCharacterId === id || item.ownerCharacterId === id || String(item.factId || '').includes(id));
     const allEvents = (rgs.eventJournal || []).filter(event => event.actorCharacterId === id || Object.values(event.payload || {}).some(value => value === id));
     const eventVisible = event => {
-      if (!event || event.visibility !== 'secret') return true;
-      const factId = event.payload?.factId || event.payload?.relationshipFactId || event.payload?.parentageFactId ||
-        (event.payload?.relationshipId ? `relationship:${event.payload.relationshipId}` : '') ||
-        (event.payload?.parentageId ? `parentage:${event.payload.parentageId}` : '');
-      return knowsFact(factId);
+      if (!event) return false;
+      if (event.visibility === 'public') return true;
+      const payload = event.payload || {};
+      const involved = event.actorCharacterId === id ||
+        ['characterId','subjectCharacterId','ownerCharacterId','fromCharacterId','toCharacterId','parentCharacterId','childCharacterId'].some(key => payload[key] === id) ||
+        ['characterIds','participantCharacterIds','witnessedCharacterIds','recipientCharacterIds'].some(key => Array.isArray(payload[key]) && payload[key].includes(id));
+      if (event.visibility === 'private' && involved) return true;
+      const factId = payload.factId || payload.relationshipFactId || payload.parentageFactId ||
+        (payload.relationshipId ? `relationship:${payload.relationshipId}` : '') ||
+        (payload.parentageId ? `parentage:${payload.parentageId}` : '');
+      return event.actorCharacterId === id || knowsFact(factId) || knowsFact(event.id) || knowsFact(`event:${event.id}`);
     };
     const sourceVisible = sourceEventId => {
       const source = (rgs.eventJournal || []).find(event => event.id === sourceEventId);
@@ -110,6 +116,43 @@ Object.assign(app, {
     const title = document.createElement('div'); const h = document.createElement('h2'); h.textContent = name; h.style.margin='0';
     const sub = document.createElement('div'); sub.textContent = `Unified relationship dossier · ${id}`; sub.style.cssText='font-size:12px;opacity:.72;margin-top:4px'; title.append(h,sub);
     const actions = document.createElement('div'); actions.style.cssText='display:flex;gap:6px;flex-wrap:wrap'; const knowledgeManage = document.createElement('button'); knowledgeManage.type='button'; knowledgeManage.className='btn'; knowledgeManage.textContent='Knowledge & Evidence'; knowledgeManage.addEventListener('click',()=>{overlay.remove(); this.openRgsKnowledgeEvidenceManager(id);}); const manage = document.createElement('button'); manage.type='button'; manage.className='btn'; manage.textContent='Manage Relationships'; manage.addEventListener('click',()=>{overlay.remove(); this.openRgsRelationshipManager(id);}); const family = document.createElement('button'); family.type='button'; family.className='btn'; family.textContent='Family Tree'; family.addEventListener('click',()=>{overlay.remove(); this.openRgsFamilyTree(id);}); const audit = document.createElement('button'); audit.type='button'; audit.className='btn'; audit.textContent='RGS Integrity Audit'; audit.addEventListener('click',()=>{overlay.remove(); this.openRgsIntegrityAudit(id);}); const dynasty = document.createElement('button'); dynasty.type='button'; dynasty.className='btn'; dynasty.textContent='Houses & Dynasty'; dynasty.addEventListener('click',()=>{overlay.remove(); this.openRgsDynastyOverview();}); const close = document.createElement('button'); close.type='button'; close.className='btn'; close.textContent='Close'; close.addEventListener('click',()=>overlay.remove()); actions.append(manage,knowledgeManage,family,dynasty,audit,close); heading.append(title,actions); panel.append(heading);
+    // Interactive relationship-status projection inside the character profile.
+    const relationshipPanel = document.createElement('section');
+    relationshipPanel.style.cssText='border:1px solid var(--line,#526273);border-radius:10px;padding:12px;margin:4px 0 12px;background:rgba(127,145,165,.06)';
+    const relationshipHeading=document.createElement('h3');relationshipHeading.textContent='Relationship status';relationshipHeading.style.margin='0 0 9px';relationshipPanel.append(relationshipHeading);
+    const roster=new Map();
+    for(const item of party){const personId=item?.id||item?.entityId;if(personId)roster.set(personId,item.identity?.name||item.name||personId);}
+    for(const [personId,item] of Object.entries(S.npcRecords||{}))roster.set(personId,item?.name||item?.characterProfile?.identity?.name||personId);
+    roster.set(id,name);
+    const makeSelect=(labelText,options)=>{
+      const wrap=document.createElement('label');wrap.style.cssText='display:grid;gap:4px;font-size:12px;min-width:140px;flex:1';
+      const caption=document.createElement('span');caption.textContent=labelText;
+      const control=document.createElement('select');control.className='input';control.style.cssText='width:100%;padding:8px;box-sizing:border-box';
+      for(const [value,label] of options){const option=document.createElement('option');option.value=value;option.textContent=label;control.append(option);}
+      wrap.append(caption,control);return control;
+    };
+    const controls=document.createElement('div');controls.style.cssText='display:flex;gap:8px;flex-wrap:wrap;align-items:end';
+    const targetFilter=makeSelect('Related character',[['','All characters'],...[...roster].filter(([personId])=>personId!==id).sort((a,b)=>a[1].localeCompare(b[1])).map(([personId,label])=>[personId,label])]);
+    const natureFilter=makeSelect('Nature of relationship',[['','All relationship types'],...RGS_RELATIONSHIP_TYPES.filter(type=>type!=='parent_child').map(type=>[type,type.replaceAll('_',' ')])]);
+    const statusFilter=makeSelect('Relationship status',[['','All statuses'],['active','Active'],['ended','Ended'],['annulled','Annulled'],['unknown','Unknown']]);
+    const manageSelected=document.createElement('button');manageSelected.type='button';manageSelected.className='btn';manageSelected.textContent='Manage relationships';manageSelected.addEventListener('click',()=>{this.openRgsRelationshipManager(id,{targetCharacterId:targetFilter.value,relationshipType:natureFilter.value});});
+    controls.append(targetFilter,natureFilter,statusFilter,manageSelected);relationshipPanel.append(controls);
+    const relationshipResults=document.createElement('div');relationshipResults.style.cssText='margin-top:10px';
+    const renderRelationshipResults=()=>{
+      relationshipResults.replaceChildren();
+      const rows=direct.filter(edge=>(!targetFilter.value || (edge.fromCharacterId===id?edge.toCharacterId:edge.fromCharacterId)===targetFilter.value) && (!natureFilter.value || edge.type===natureFilter.value) && (!statusFilter.value || edge.status===statusFilter.value));
+      const count=document.createElement('div');count.textContent=`${rows.length} matching relationship record${rows.length===1?'':'s'}`;count.style.cssText='font-size:12px;opacity:.7;margin-bottom:5px';relationshipResults.append(count);
+      if(!rows.length){const empty=document.createElement('p');empty.textContent='No relationship records match these selections.';empty.style.cssText='font-size:13px;opacity:.7';relationshipResults.append(empty);}
+      for(const edge of rows){
+        const other=edge.fromCharacterId===id?edge.toCharacterId:edge.fromCharacterId;
+        const row=document.createElement('div');row.style.cssText='padding:8px 0;border-top:1px solid rgba(127,145,165,.18)';
+        const title=document.createElement('strong');title.textContent=`${rgsDossierCharacterName(S,other)} · ${edge.type.replaceAll('_',' ')}`;
+        const detail=document.createElement('div');detail.textContent=`Status: ${edge.status} · ${edge.partnership?edge.partnership.status+' partnership · ':''}Recognition: ${edge.publicRecognition?.status||'unknown'} · Visibility: ${edge.secrecy?.level||'unknown'}`;
+        detail.style.cssText='font-size:12px;opacity:.78;margin-top:3px';row.append(title,detail);relationshipResults.append(row);
+      }
+    };
+    for(const control of [targetFilter,natureFilter,statusFilter])control.addEventListener('change',renderRelationshipResults);
+    renderRelationshipResults();relationshipPanel.append(relationshipResults);panel.append(relationshipPanel);
     for (const [sectionTitle, rows] of sections) {
       const section = document.createElement('section'); section.style.cssText='border-top:1px solid var(--line, #526273);padding:12px 0';
       const sh = document.createElement('h3'); sh.textContent = `${sectionTitle} · ${rows.length}`; sh.style.margin='0 0 8px'; section.append(sh);
