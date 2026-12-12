@@ -12,7 +12,6 @@ const main=read('main.js');
 const dossier=read('app/character-relationship-dossier.js');
 const context={Date,Math,String,Number,Object,Array,Set,Map,WeakMap,JSON};
 const api=new Function('context',`
- const rgsCleanText=(value,max=1200)=>value===null||value===undefined||typeof value==='object'?'':String(value).trim().slice(0,max);
  ${schema}
  ${auditSource}
  return {rgsEmptyState,rgsResolveCharacterId,rgsRunIntegrityAudit};
