@@ -82,7 +82,7 @@ Object.assign(app, {
         edit.scrollIntoView?.({block:'nearest'});
       }),button('End',()=>{
         if(typeof confirm==='function'&&!confirm(`End relationship with ${rgsDossierCharacterName(S,other)}?`))return;
-        const result=rgsEndRelationship(S,edge.id,{timestamp:S.t});
+        const result=rgsEndRelationship(S,edge.id,{timestamp:S.t,actorCharacterId:focusId});
         if(!result.ok){notify(`Could not end relationship: ${result.reason}`,'error');return;}
         notify('Relationship ended.','success');overlay.remove();this.openRgsRelationshipManager(focusId);
       },'btn danger'));
@@ -96,7 +96,7 @@ Object.assign(app, {
     const notes=rgsManagerInput('','Context / notes');
     const add=button('Create relationship',()=>{
       if(from.value===to.value){notify('Choose two different characters.','error');return;}
-      const result=rgsCreateRelationship(S,{fromCharacterId:from.value,toCharacterId:to.value,type:type.value,subtype:subtype.value,notes:notes.value,secrecy:{level:visibility.value}},{timestamp:S.t,actorCharacterId:focusId});
+      const result=rgsCreateRelationship(S,{fromCharacterId:from.value,toCharacterId:to.value,type:type.value,subtype:subtype.value,notes:notes.value,secrecy:{level:visibility.value}},{timestamp:S.t,actorCharacterId:focusId,visibility:visibility.value});
       if(!result.ok){notify(`Relationship was not created: ${result.reason}`,'error');return;}
       notify('Relationship created.','success');overlay.remove();this.openRgsRelationshipManager(focusId);
     });
@@ -122,7 +122,7 @@ Object.assign(app, {
         }));
       }),button('End',()=>{
         if(typeof confirm==='function'&&!confirm('End this parentage record?'))return;
-        const result=rgsEndParentage(S,edge.id,{timestamp:S.t});
+        const result=rgsEndParentage(S,edge.id,{timestamp:S.t,actorCharacterId:focusId});
         if(!result.ok){notify(`Could not end parentage: ${result.reason}`,'error');return;}
         notify('Parentage record ended.','success');overlay.remove();this.openRgsRelationshipManager(focusId);
       },'btn danger'));
