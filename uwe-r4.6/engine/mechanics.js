@@ -278,6 +278,18 @@
         addMilestone(S, `Advanced to ${getStage(S).info.name}`, 'Breakthrough');
         log.push('promote:' + getStage(S).info.name);
         if (typeof syncUweLegacyPrimaryProgression === 'function') syncUweLegacyPrimaryProgression(S,'stage_advanced',1,previousStage);
+        // Primary breakthroughs are authoritative achievements: this runs only
+        // after the engine has crossed the configured XP threshold.
+        if (typeof awardUweProgressionAchievement === 'function') {
+          const primaryTrack = S?.progressionState?.characters?.['character:protagonist']?.primary;
+          const frameworkId = String(primaryTrack?.frameworkId || getWorld(S).progression?.frameworkId || 'primary');
+          const achievementId = 'primary_stage:' + frameworkId + ':' + String(c.stage);
+          awardUweProgressionAchievement(S, achievementId, {
+            ownerId: 'character:protagonist',
+            source: 'primary_stage_breakthrough',
+            description: 'Reached ' + String(getStage(S).info?.name || ('stage ' + c.stage)) + '.'
+          });
+        }
       }
       if (typeof syncUweLegacyPrimaryProgression === 'function') syncUweLegacyPrimaryProgression(S);
     }
