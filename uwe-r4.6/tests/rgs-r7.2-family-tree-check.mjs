@@ -23,7 +23,7 @@ assert.equal(document.body.children.length,1,'family tree opens');
 let overlay=document.body.children[0];
 let rendered=overlay.textContent;
 for(const text of ['Family tree','Ancestors · upward generations','Generation −1','Generation −2','Ari','Mira','Sena','Descendants · downward generations','Ren','Other recorded parentage','disputed','Awaiting evidence']) assert.ok(rendered.includes(text),'renders '+text);
-assert.ok(overlay.children[0].children.some(x=>x.attributes?.role==='dialog'),'dialog semantics present');
+assert.equal(overlay.children[0].attributes.role,'dialog','dialog semantics present');
 assert.ok(overlay.textContent.includes('Open dossier'),'character dossier navigation exists');
 const select=overlay.children[0].children[0].children[1].children.find(x=>x.tag==='label')?.children[0];
 assert.ok(select,'generation depth selector exists');
