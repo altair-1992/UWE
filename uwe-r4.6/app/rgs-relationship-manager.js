@@ -1,0 +1,149 @@
+// RGS R7.5 — relationship management UI backed exclusively by canonical RGS domain operations.
+function rgsManagerNode(tag, text = '') {
+  const node = document.createElement(tag);
+  if (text !== '') node.textContent = String(text);
+  return node;
+}
+function rgsManagerField(labelText, control) {
+  const label = rgsManagerNode('label');
+  label.style.cssText = 'display:grid;gap:4px;font-size:13px;min-width:0';
+  const caption = rgsManagerNode('span', labelText);
+  label.append(caption, control);
+  return label;
+}
+function rgsManagerInput(value = '', placeholder = '') {
+  const input = rgsManagerNode('input');
+  input.type = 'text'; input.value = String(value ?? ''); input.placeholder = placeholder;
+  input.style.cssText = 'width:100%;box-sizing:border-box;padding:8px;border-radius:7px;border:1px solid var(--line,#526273);background:var(--bg,#101820);color:inherit';
+  return input;
+}
+function rgsManagerSelect(values, selected) {
+  const select = rgsManagerNode('select');
+  select.style.cssText = 'width:100%;box-sizing:border-box;padding:8px;border-radius:7px;border:1px solid var(--line,#526273);background:var(--bg,#101820);color:inherit';
+  for (const [value, label] of values) {
+    const option = rgsManagerNode('option', label); option.value = value; option.selected = value === selected; select.append(option);
+  }
+  return select;
+}
+Object.assign(app, {
+  openRgsRelationshipManager(characterId) {
+    const S = this.state;
+    if (typeof rgsEnsureState !== 'function' || typeof rgsCreateRelationship !== 'function' || typeof rgsCreateParentage !== 'function') {
+      notify('RGS relationship editing services are unavailable.', 'error'); return;
+    }
+    const resolved = rgsResolveCharacterId(S, characterId);
+    if (!resolved.ok) { notify('Character could not be resolved by stable ID.', 'error'); return; }
+    const focusId = resolved.id, rgs = rgsEnsureState(S);
+    const people = new Map();
+    for (const item of [...(S.party?.playerControlled || []), ...(S.party?.companions || [])]) {
+      const id = item?.id || item?.entityId; if (id) people.set(id, item.identity?.name || item.name || id);
+    }
+    for (const [id, item] of Object.entries(S.npcRecords || {})) people.set(id, item?.name || item?.characterProfile?.identity?.name || id);
+    if (!people.has(focusId)) people.set(focusId, rgsDossierCharacterName(S, focusId));
+    const personOptions = [...people].sort((a,b) => String(a[1]).localeCompare(String(b[1]))).map(([id,name]) => [id, name]);
+    const overlay = rgsManagerNode('div'); overlay.setAttribute('role','presentation');
+    Object.assign(overlay.style,{position:'fixed',inset:'0',zIndex:'10010',background:'rgba(0,0,0,.74)',display:'flex',alignItems:'center',justifyContent:'center',padding:'10px'});
+    const panel = rgsManagerNode('section'); panel.setAttribute('role','dialog'); panel.setAttribute('aria-modal','true');
+    panel.setAttribute('aria-label', 'RGS relationship manager');
+    Object.assign(panel.style,{width:'min(920px,100%)',maxHeight:'90vh',overflow:'auto',background:'var(--panel,#17212d)',color:'var(--text,#eef3f8)',border:'1px solid var(--line,#526273)',borderRadius:'14px',padding:'16px'});
+    const header=rgsManagerNode('div'); header.style.cssText='display:flex;justify-content:space-between;align-items:center;gap:10px;position:sticky;top:-16px;background:var(--panel,#17212d);padding:4px 0 12px;z-index:2';
+    const title=rgsManagerNode('h2',`Manage relationships · ${rgsDossierCharacterName(S,focusId)}`); title.style.margin='0';
+    const close=rgsManagerNode('button','Close'); close.type='button'; close.className='btn'; close.addEventListener('click',()=>overlay.remove()); header.append(title,close); panel.append(header);
+    const status=rgsManagerNode('p','Changes are written through RGS domain operations and recorded in its event journal.'); status.style.cssText='font-size:12px;opacity:.75';
+    panel.append(status);
+    const inputStyle='padding:8px;border-radius:7px;border:1px solid var(--line,#526273);background:var(--bg,#101820);color:inherit';
+    const button=(label,fn,kind='btn')=>{const b=rgsManagerNode('button',label);b.type='button';b.className=kind;b.addEventListener('click',fn);return b;};
+    const select=(vals,selected)=>rgsManagerSelect(vals,selected);
+    const section=(label)=>{const box=rgsManagerNode('section');box.style.cssText='border-top:1px solid var(--line,#526273);padding:12px 0';const h=rgsManagerNode('h3',label);h.style.margin='0 0 10px';box.append(h);panel.append(box);return box;};
+    const grid=(...items)=>{const g=rgsManagerNode('div');g.style.cssText='display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:9px;margin:8px 0';g.append(...items);return g;};
+    const refresh=()=>this.openRgsRelationshipManager(focusId) && overlay.remove();
+    const relationshipSection=section('Direct relationships');
+    const relationships=Object.values(rgs.relationshipsById||{}).filter(x=>(x.fromCharacterId===focusId||x.toCharacterId===focusId));
+    if(!relationships.length) relationshipSection.append(rgsManagerNode('p','No direct relationship records.'));
+    for(const edge of relationships){
+      const row=rgsManagerNode('div');row.style.cssText='padding:9px 0;border-bottom:1px solid rgba(127,145,165,.2)';
+      const other=edge.fromCharacterId===focusId?edge.toCharacterId:edge.fromCharacterId;
+      const heading=rgsManagerNode('strong',`${rgsDossierCharacterName(S,other)} · ${edge.type} · ${edge.status}`);
+      const detail=rgsManagerNode('div',`ID: ${edge.id} · Direction: ${edge.fromCharacterId===focusId?'outgoing':'incoming'} · Visibility: ${edge.secrecy?.level||'unknown'} · ${edge.notes||'No notes'}`);
+      detail.style.cssText='font-size:12px;opacity:.75;margin:4px 0';
+      const actions=rgsManagerNode('div');actions.style.cssText='display:flex;gap:6px;flex-wrap:wrap';
+      actions.append(button('Edit',()=>{
+        const edit=section(`Edit relationship · ${edge.id}`);
+        const notes=rgsManagerInput(edge.notes,'Relationship notes');
+        const subtype=rgsManagerInput(edge.subtype,'Subtype');
+        const visibility=select([['public','Public'],['private','Private'],['secret','Secret'],['unknown','Unknown']],edge.secrecy?.level||'public');
+        const recognition=select([['recognised','Recognised'],['unrecognised','Unrecognised'],['contested','Contested'],['unknown','Unknown']],edge.publicRecognition?.status||'unknown');
+        const save=button('Save relationship changes',()=>{
+          const result=rgsUpdateRelationship(S,edge.id,{notes:notes.value,subtype:subtype.value,secrecy:{...(edge.secrecy||{}),level:visibility.value},publicRecognition:{...(edge.publicRecognition||{}),status:recognition.value}},{timestamp:S.t});
+          if(!result.ok){notify(`Relationship update failed: ${result.reason}`,'error');return;}
+          notify('Relationship updated.','success');overlay.remove();this.openRgsRelationshipManager(focusId);
+        });
+        edit.append(grid(rgsManagerField('Subtype',subtype),rgsManagerField('Visibility',visibility),rgsManagerField('Public recognition',recognition),rgsManagerField('Notes',notes)),save);
+        edit.scrollIntoView?.({block:'nearest'});
+      }),button('End',()=>{
+        if(typeof confirm==='function'&&!confirm(`End relationship with ${rgsDossierCharacterName(S,other)}?`))return;
+        const result=rgsEndRelationship(S,edge.id,{timestamp:S.t});
+        if(!result.ok){notify(`Could not end relationship: ${result.reason}`,'error');return;}
+        notify('Relationship ended.','success');overlay.remove();this.openRgsRelationshipManager(focusId);
+      },'btn danger'));
+      row.append(heading,detail,actions);relationshipSection.append(row);
+    }
+    const addRelationship=section('Add a relationship');
+    const from=select(personOptions,focusId),to=select(personOptions,personOptions.find(x=>x[0]!==focusId)?.[0]||focusId);
+    const type=select(['friend','rival','enemy','ally','mentor','student','guardian','ward','spouse','romantic','betrothed','other'].map(x=>[x,x.replaceAll('_',' ')]),'friend');
+    const subtype=rgsManagerInput('','Optional subtype');
+    const visibility=select([['public','Public'],['private','Private'],['secret','Secret'],['unknown','Unknown']],'public');
+    const notes=rgsManagerInput('','Context / notes');
+    const add=button('Create relationship',()=>{
+      if(from.value===to.value){notify('Choose two different characters.','error');return;}
+      const result=rgsCreateRelationship(S,{fromCharacterId:from.value,toCharacterId:to.value,type:type.value,subtype:subtype.value,notes:notes.value,secrecy:{level:visibility.value}},{timestamp:S.t});
+      if(!result.ok){notify(`Relationship was not created: ${result.reason}`,'error');return;}
+      notify('Relationship created.','success');overlay.remove();this.openRgsRelationshipManager(focusId);
+    });
+    addRelationship.append(grid(rgsManagerField('From',from),rgsManagerField('To',to),rgsManagerField('Type',type),rgsManagerField('Subtype',subtype),rgsManagerField('Visibility',visibility),rgsManagerField('Notes',notes)),add);
+    const parentageSection=section('Parentage records');
+    const parentage=Object.values(rgs.parentageById||{}).filter(x=>x.parentCharacterId===focusId||x.childCharacterId===focusId);
+    if(!parentage.length) parentageSection.append(rgsManagerNode('p','No parentage records.'));
+    for(const edge of parentage){
+      const row=rgsManagerNode('div');row.style.cssText='padding:9px 0;border-bottom:1px solid rgba(127,145,165,.2)';
+      const other=edge.parentCharacterId===focusId?edge.childCharacterId:edge.parentCharacterId;
+      row.append(rgsManagerNode('strong',`${edge.type} · ${edge.parentCharacterId===focusId?'Parent of':'Child of'} ${rgsDossierCharacterName(S,other)} · ${edge.status}`));
+      const detail=rgsManagerNode('div',`ID: ${edge.id} · Certainty: ${edge.certainty} · Legal: ${edge.legalRecognition} · Visibility: ${edge.secrecy?.level||'unknown'}`);
+      detail.style.cssText='font-size:12px;opacity:.75;margin:4px 0';row.append(detail);
+      const actions=rgsManagerNode('div');actions.style.cssText='display:flex;gap:6px;flex-wrap:wrap';
+      actions.append(button('Edit notes / visibility',()=>{
+        const edit=section(`Edit parentage · ${edge.id}`),n=rgsManagerInput(edge.notes,'Parentage notes');
+        const v=select([['public','Public'],['private','Private'],['secret','Secret'],['unknown','Unknown']],edge.secrecy?.level||'public');
+        const certainty=select([['confirmed','Confirmed'],['probable','Probable'],['suspected','Suspected'],['disputed','Disputed'],['unknown','Unknown']],edge.certainty||'confirmed');
+        edit.append(grid(rgsManagerField('Notes',n),rgsManagerField('Visibility',v),rgsManagerField('Certainty',certainty)),button('Save parentage changes',()=>{
+          const result=rgsUpdateParentage(S,edge.id,{notes:n.value,secrecy:{...(edge.secrecy||{}),level:v.value},certainty:certainty.value},{timestamp:S.t});
+          if(!result.ok){notify(`Parentage update failed: ${result.reason}`,'error');return;}
+          notify('Parentage updated.','success');overlay.remove();this.openRgsRelationshipManager(focusId);
+        }));
+      }),button('End',()=>{
+        if(typeof confirm==='function'&&!confirm('End this parentage record?'))return;
+        const result=rgsEndParentage(S,edge.id,{timestamp:S.t});
+        if(!result.ok){notify(`Could not end parentage: ${result.reason}`,'error');return;}
+        notify('Parentage record ended.','success');overlay.remove();this.openRgsRelationshipManager(focusId);
+      },'btn danger'));
+      row.append(actions);parentageSection.append(row);
+    }
+    const addParentage=section('Add a parentage fact');
+    const parent=select(personOptions,focusId),child=select(personOptions,personOptions.find(x=>x[0]!==focusId)?.[0]||focusId);
+    const ptype=select([['biological','Biological'],['gestational','Gestational'],['legal','Legal'],['adoptive','Adoptive'],['foster','Foster'],['social','Social'],['step','Step']],'biological');
+    const certainty=select([['confirmed','Confirmed'],['probable','Probable'],['suspected','Suspected'],['disputed','Disputed'],['unknown','Unknown']],'confirmed');
+    const pvisibility=select([['public','Public'],['private','Private'],['secret','Secret'],['unknown','Unknown']],'public');
+    const pnotes=rgsManagerInput('','Parentage context / notes');
+    const createParentage=button('Create parentage',()=>{
+      if(parent.value===child.value){notify('Choose different parent and child characters.','error');return;}
+      const result=rgsCreateParentage(S,{parentCharacterId:parent.value,childCharacterId:child.value,type:ptype.value,certainty:certainty.value,secrecy:{level:pvisibility.value},notes:pnotes.value},{timestamp:S.t,visibility:pvisibility.value});
+      if(!result.ok){notify(`Parentage was not created: ${result.reason}`,'error');return;}
+      notify('Parentage recorded.','success');overlay.remove();this.openRgsRelationshipManager(focusId);
+    });
+    addParentage.append(grid(rgsManagerField('Parent',parent),rgsManagerField('Child',child),rgsManagerField('Parentage type',ptype),rgsManagerField('Certainty',certainty),rgsManagerField('Visibility',pvisibility),rgsManagerField('Notes',pnotes)),createParentage);
+    const footer=rgsManagerNode('p','This manager edits direct RGS records only. Uncertain parentage assertions should remain claims, not be entered as confirmed genealogy facts.');footer.style.cssText='font-size:12px;opacity:.72;border-top:1px solid var(--line,#526273);padding-top:10px';panel.append(footer);
+    overlay.addEventListener('click',event=>{if(event.target===overlay)overlay.remove();});
+    overlay.addEventListener('keydown',event=>{if(event.key==='Escape')overlay.remove();});
+    overlay.append(panel);document.body.append(overlay);close.focus();
+  }
+});
