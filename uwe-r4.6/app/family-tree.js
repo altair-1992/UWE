@@ -16,7 +16,7 @@ Object.assign(app, {
     const focusId = resolved.id;
     const maxDepth = Math.max(1, Math.min(8, Number(options.maxDepth) || 3));
     const rgs = rgsEnsureState(S);
-    const parentage = Object.values(rgs.parentageById || {});
+    const parentage = Object.values(rgs.parentageById || {}).filter(edge => edge?.secrecy?.level !== 'secret');
     const active = parentage.filter(e => e && e.status === 'active');
     const ancestors = rgsGetAncestors(S, focusId, { maxDepth }).filter(x => x.generation <= maxDepth);
     const descendants = rgsGetDescendants(S, focusId, { maxDepth }).filter(x => x.generation <= maxDepth);
@@ -66,7 +66,7 @@ Object.assign(app, {
     const incomplete=parentage.filter(e=>e.status==='active'&&(e.parentCharacterId===focusId||e.childCharacterId===focusId)&&(!e.parentCharacterId||!e.childCharacterId));
     // Canonical RGS claim records use childCharacterId / parentCharacterId and state.
     // Keep claims visible even when the asserted parent is unknown (empty parentCharacterId).
-    const claims=Object.values(rgs.parentageClaimsById||{}).filter(x=>x.parentCharacterId===focusId||x.childCharacterId===focusId);
+    const claims=Object.values(rgs.parentageClaimsById||{}).filter(x=>x.secrecy?.level!=='secret'&&(x.parentCharacterId===focusId||x.childCharacterId===focusId));
     if(!nonActive.length&&!incomplete.length&&!claims.length)make('p','No disputed, ended, incomplete or unknown parentage records directly attached to this person.',extra,'opacity:.65');
     for(const edge of nonActive){const other=edge.parentCharacterId===focusId?edge.childCharacterId:edge.parentCharacterId;make('div',rgsFamilyTreeName(S,other)+' · '+edge.type+' · '+edge.status+' · certainty '+(edge.certainty||'unknown')+' · recognition '+(edge.legalRecognition||'unknown'),extra,'padding:6px 0;border-bottom:1px solid rgba(127,145,165,.16);font-size:12px');}
     for(const edge of incomplete){const role=edge.childCharacterId===focusId?'Parent not recorded':'Child not recorded';make('div',role+' · '+(edge.type||'parentage')+' · certainty '+(edge.certainty||'unknown')+' · record '+(edge.id||'unidentified'),extra,'padding:6px 0;border-bottom:1px solid rgba(127,145,165,.16);font-size:12px');}
