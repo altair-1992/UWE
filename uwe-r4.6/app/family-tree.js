@@ -63,10 +63,12 @@ Object.assign(app, {
     const extra=make('section',undefined,panel,'border-top:1px solid var(--line,#526273);margin-top:12px;padding-top:10px');
     make('h3','Other recorded parentage',extra,'margin:0 0 6px;font-size:14px');
     const nonActive=parentage.filter(e=>e.status!=='active'&&(e.parentCharacterId===focusId||e.childCharacterId===focusId));
-    const claims=Object.values(rgs.parentageClaimsById||{}).filter(x=>x.parentCharacterId===focusId||x.childCharacterId===focusId||x.subjectCharacterId===focusId);
+    // Canonical RGS claim records use childCharacterId / parentCharacterId and state.
+    // Keep claims visible even when the asserted parent is unknown (empty parentCharacterId).
+    const claims=Object.values(rgs.parentageClaimsById||{}).filter(x=>x.parentCharacterId===focusId||x.childCharacterId===focusId);
     if(!nonActive.length&&!claims.length)make('p','No disputed, ended or unknown parentage records directly attached to this person.',extra,'opacity:.65');
     for(const edge of nonActive){const other=edge.parentCharacterId===focusId?edge.childCharacterId:edge.parentCharacterId;make('div',rgsFamilyTreeName(S,other)+' · '+edge.type+' · '+edge.status+' · certainty '+(edge.certainty||'unknown')+' · recognition '+(edge.legalRecognition||'unknown'),extra,'padding:6px 0;border-bottom:1px solid rgba(127,145,165,.16);font-size:12px');}
-    for(const claim of claims){make('div','Claim '+(claim.id||'')+' · '+(claim.status||'unresolved')+' · '+(claim.type||'parentage')+' · '+(claim.notes||claim.description||'No details recorded'),extra,'padding:6px 0;border-bottom:1px solid rgba(127,145,165,.16);font-size:12px');}
+    for(const claim of claims){const parentLabel=claim.parentCharacterId?rgsFamilyTreeName(S,claim.parentCharacterId):'Unknown / unrecorded parent';make('div','Claim '+(claim.id||'')+' · '+(claim.state||'proposed')+' · '+(claim.type||'parentage')+' · '+parentLabel+' · certainty '+(claim.certainty||'unknown')+' · '+(claim.source||claim.resolutionReason||'No details recorded'),extra,'padding:6px 0;border-bottom:1px solid rgba(127,145,165,.16);font-size:12px');}
     const note=make('p','Biological, gestational, adoptive, legal, social, foster and guardian records retain their own types. Active ancestry is traversed from canonical parentage only; disputed and historical records are shown separately. Kinship is derived and is not written back.',panel,'font-size:11px;opacity:.7;margin:12px 0 0');
     overlay.addEventListener('click',e=>{if(e.target===overlay)overlay.remove();});
     overlay.addEventListener('keydown',e=>{if(e.key==='Escape')overlay.remove();});
