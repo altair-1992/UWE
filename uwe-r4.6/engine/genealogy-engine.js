@@ -265,9 +265,10 @@ function rgsRecordParentageDiscovery(S, input = {}, options = {}) {
   const claim = claimId ? r.parentageClaimsById?.[claimId] : null;
   const edgeId = factId.startsWith('parentage:') ? factId.slice('parentage:'.length) : '';
   const edge = edgeId ? r.parentageById?.[edgeId] : null;
-  const childId = claim?.childCharacterId || edge?.childCharacterId || '';
+  const childIdentity = edgeId && !edge ? rgsResolveCharacterId(S, edgeId) : null;
+  const childId = claim?.childCharacterId || edge?.childCharacterId || (childIdentity?.ok ? childIdentity.id : '');
   const parentId = claim?.parentCharacterId || edge?.parentCharacterId || '';
-  if ((claimId && !claim) || (edgeId && !edge)) return { ok: false, reason: 'parentage_fact_not_found' };
+  if ((claimId && !claim) || (edgeId && !edge && !childIdentity?.ok)) return { ok: false, reason: 'parentage_fact_not_found' };
   const matchesFact = evidence => evidence.factId === factId ||
     (!!childId && evidence.factId === `parentage:${childId}`) ||
     (!!parentId && !!childId && evidence.factId === `parentage:${parentId}:${childId}`);
