@@ -2077,6 +2077,110 @@
     }
 
     // draws the whole setup/wizard screen
+
+    function renderCreationDraftLifecycleTools(draft) {
+      const mode = app.setupMode === 'advanced' ? 'custom' : app.setupMode === 'ai' ? 'ai_assisted' : 'guided';
+      const section = h('section', { class: 'card uwe-draft-lifecycle-tools' },
+        h('div', { class: 'hdr-kicker' }, 'DRAFT MANAGEMENT'),
+        h('h3', {}, 'Save, restore and reuse your creation'),
+        h('p', { class: 'm' }, 'Drafts and checkpoints are stored in browser storage. Templates preserve a reusable copy without changing your current draft.'),
+        h('div', { class: 'uw-toolbar uwe-draft-lifecycle-actions' },
+          h('button', { type: 'button', class: 'btn g', onclick: async event => {
+            const button = event.currentTarget; button.disabled = true;
+            try {
+              const envelope = syncCreationDraftEnvelope(app.state, draft, mode);
+              await persistCreationDraftEnvelope(envelope);
+              notify('Creation draft saved.');
+            } catch (error) { notify(error?.message || String(error), 'error'); }
+            finally { button.disabled = false; }
+          } }, 'Save draft'),
+          h('button', { type: 'button', class: 'btn g', onclick: async event => {
+            const button = event.currentTarget; button.disabled = true;
+            try {
+              const drafts = await listCreationDraftEnvelopes();
+              if (!drafts.length) { notify('No saved creation drafts found.'); return; }
+              const choice = prompt('Load which saved draft? Enter its number:\n' + drafts.map((item, index) => `${index + 1}. ${item.payload?.worldName || item.payload?.name || 'Untitled'} · ${new Date(item.updatedAt).toLocaleString()}`).join('\n'));
+              if (choice === null) return;
+              const selected = drafts[Number(choice) - 1];
+              if (!selected) { notify('That draft number is not valid.', 'error'); return; }
+              app.state._setupDraft = uweCreationClone(selected.payload);
+              selected.payload = app.state._setupDraft;
+              app.state._creationDraftEnvelope = selected;
+              app.setupMode = selected.mode === 'custom' ? 'advanced' : selected.mode === 'ai_assisted' ? 'ai' : 'basic';
+              app._keepDraft = null; app.paint();
+              notify('Saved creation draft loaded.');
+            } catch (error) { notify(error?.message || String(error), 'error'); }
+            finally { button.disabled = false; }
+          } }, 'Load draft'),
+          h('button', { type: 'button', class: 'btn g', onclick: async event => {
+            const button = event.currentTarget; button.disabled = true;
+            try {
+              const label = prompt('Checkpoint name:', 'Before changes');
+              if (label === null) return;
+              const envelope = syncCreationDraftEnvelope(app.state, draft, mode);
+              const result = await saveCreationDraftCheckpoint(envelope, label);
+              result.envelope.payload = draft;
+              app.state._creationDraftEnvelope = result.envelope;
+              notify('Checkpoint saved.');
+              app.paint();
+            } catch (error) { notify(error?.message || String(error), 'error'); }
+            finally { button.disabled = false; }
+          } }, 'Save checkpoint'),
+          h('button', { type: 'button', class: 'btn g', onclick: async event => {
+            const button = event.currentTarget; button.disabled = true;
+            try {
+              const envelope = syncCreationDraftEnvelope(app.state, draft, mode);
+              const checkpoints = envelope.checkpoints || [];
+              if (!checkpoints.length) { notify('This draft has no checkpoints yet.'); return; }
+              const choice = prompt('Restore which checkpoint? Enter its number:\n' + checkpoints.map((item, index) => `${index + 1}. ${item.label} · revision ${item.revision}`).join('\n'));
+              if (choice === null) return;
+              const selected = checkpoints[Number(choice) - 1];
+              if (!selected) { notify('That checkpoint number is not valid.', 'error'); return; }
+              const restored = restoreCreationDraftCheckpoint(envelope, selected.checkpointId);
+              app.state._setupDraft = restored.payload;
+              restored.payload = app.state._setupDraft;
+              app.state._creationDraftEnvelope = restored;
+              app.setupMode = restored.mode === 'custom' ? 'advanced' : restored.mode === 'ai_assisted' ? 'ai' : 'basic';
+              app._keepDraft = null; app.paint();
+              notify('Checkpoint restored.');
+            } catch (error) { notify(error?.message || String(error), 'error'); }
+            finally { button.disabled = false; }
+          } }, 'Restore checkpoint'),
+          h('button', { type: 'button', class: 'btn g', onclick: async event => {
+            const button = event.currentTarget; button.disabled = true;
+            try {
+              const name = prompt('Template name:', draft.worldName || draft.name || 'My campaign template');
+              if (name === null) return;
+              const envelope = syncCreationDraftEnvelope(app.state, draft, mode);
+              const template = createCampaignCreationTemplate(envelope, { name });
+              await persistCampaignCreationTemplate(template);
+              notify('Campaign template saved.');
+            } catch (error) { notify(error?.message || String(error), 'error'); }
+            finally { button.disabled = false; }
+          } }, 'Save template'),
+          h('button', { type: 'button', class: 'btn g', onclick: async event => {
+            const button = event.currentTarget; button.disabled = true;
+            try {
+              const templates = await listCampaignCreationTemplates();
+              if (!templates.length) { notify('No saved campaign templates found.'); return; }
+              const choice = prompt('Load which template? Enter its number:\n' + templates.map((item, index) => `${index + 1}. ${item.name}`).join('\n'));
+              if (choice === null) return;
+              const selected = templates[Number(choice) - 1];
+              if (!selected) { notify('That template number is not valid.', 'error'); return; }
+              const loaded = instantiateCampaignCreationTemplate(selected, { mode });
+              app.state._setupDraft = loaded.payload;
+              loaded.payload = app.state._setupDraft;
+              app.state._creationDraftEnvelope = loaded;
+              app._keepDraft = null; app.paint();
+              notify('Campaign template loaded into a new draft.');
+            } catch (error) { notify(error?.message || String(error), 'error'); }
+            finally { button.disabled = false; }
+          } }, 'Load template')
+        )
+      );
+      return section;
+    }
+
     function renderWizard() {
       const S = app.state;
       const draft = ensureSetupDraft(S);
@@ -2123,6 +2227,8 @@
           )
         )
       );
+
+      box.append(renderCreationDraftLifecycleTools(draft));
 
       const _listed = new Set(PRESET_CATEGORIES.flatMap(c => c.ids));
       const _groups = [...PRESET_CATEGORIES, { label: 'Other', ids: Object.keys(PRESETS).filter(id => !_listed.has(id)) }].filter(c => c.ids.some(id => PRESETS[id]));
