@@ -2984,6 +2984,8 @@
     //@include app/character-profile-editor.js
     //@include app/character-relationship-dossier.js
 
+    //@include app/family-tree.js
+
     //@include app/memory-recap.js
 
     //@include app/lifecycle.js
