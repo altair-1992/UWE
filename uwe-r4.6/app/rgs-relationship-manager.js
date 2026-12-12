@@ -21,8 +21,14 @@ function rgsManagerSelect(values, selected) {
   const select = rgsManagerNode('select');
   select.style.cssText = 'width:100%;box-sizing:border-box;padding:8px;border-radius:7px;border:1px solid var(--line,#526273);background:var(--bg,#101820);color:inherit';
   for (const [value, label] of values) {
-    const option = rgsManagerNode('option', label); option.value = value; option.selected = value === selected; select.append(option);
+    const option = rgsManagerNode('option', label); option.value = value; select.append(option);
   }
+  // Set the value only after all options are attached. Some WebViews reset a
+  // select's selection while options are appended, even when option.selected
+  // was assigned before insertion.
+  const requested = String(selected ?? '');
+  if (values.some(([value]) => String(value) === requested)) select.value = requested;
+  else if (values.length) select.value = String(values[0][0]);
   return select;
 }
 Object.assign(app, {
@@ -54,6 +60,13 @@ Object.assign(app, {
     const inputStyle='padding:8px;border-radius:7px;border:1px solid var(--line,#526273);background:var(--bg,#101820);color:inherit';
     const button=(label,fn,kind='btn')=>{const b=rgsManagerNode('button',label);b.type='button';b.className=kind;b.addEventListener('click',fn);return b;};
     const select=(vals,selected)=>rgsManagerSelect(vals,selected);
+    // Keep the add-relationship selectors stable across UI rebuilds and saves.
+    // The state is captured from live controls, not inferred from defaults.
+    const selectedOptions = {
+      fromCharacterId: options.fromCharacterId || focusId,
+      targetCharacterId: options.targetCharacterId || '',
+      relationshipType: options.relationshipType || 'friend'
+    };
     // RGS domain events mutate the in-memory campaign. Persist each successful
     // edit before reporting success or closing the editor. Restore the complete
     // prior state if persistence fails, so the UI cannot claim an unsaved edit.
@@ -68,8 +81,11 @@ Object.assign(app, {
         }
         await this.save();
         notify(successMessage,'success');
+        selectedOptions.fromCharacterId = from.value;
+        selectedOptions.targetCharacterId = to.value;
+        selectedOptions.relationshipType = type.value;
         overlay.remove();
-        this.openRgsRelationshipManager(focusId);
+        this.openRgsRelationshipManager(focusId, selectedOptions);
       }catch(error){
         this.state=snapshot;
         notify(`${failureLabel}: ${error?.message||error}. The unsaved change was rolled back.`,'error');
@@ -109,8 +125,13 @@ Object.assign(app, {
       row.append(heading,detail,actions);relationshipSection.append(row);
     }
     const addRelationship=section('Add a relationship');
-    const from=select(personOptions,focusId),to=select(personOptions,personOptions.some(x=>x[0]===options.targetCharacterId&&x[0]!==focusId)?options.targetCharacterId:(personOptions.find(x=>x[0]!==focusId)?.[0]||focusId));
-    const type=select(['spouse','sibling','family','friend','ally','mentor','master_servant','master_disciple','lord_vassal','guardian_ward','employer_employee','commander_subordinate','romantic','business_partner','betrothed','rival','enemy','colleague','other'].map(x=>[x,x.replaceAll('_',' ')]),(typeof RGS_RELATIONSHIP_TYPES!=='undefined' && RGS_RELATIONSHIP_TYPES.includes(options.relationshipType))?options.relationshipType:'friend');
+    const from=select(personOptions,personOptions.some(x=>x[0]===selectedOptions.fromCharacterId)?selectedOptions.fromCharacterId:focusId);
+    const to=select(personOptions,personOptions.some(x=>x[0]===selectedOptions.targetCharacterId&&x[0]!==from.value)?selectedOptions.targetCharacterId:(personOptions.find(x=>x[0]!==from.value)?.[0]||focusId));
+    const type=select(['spouse','sibling','family','friend','ally','mentor','master_servant','master_disciple','lord_vassal','guardian_ward','employer_employee','commander_subordinate','romantic','business_partner','betrothed','rival','enemy','colleague','other'].map(x=>[x,x.replaceAll('_',' ')]),(typeof RGS_RELATIONSHIP_TYPES!=='undefined' && RGS_RELATIONSHIP_TYPES.includes(selectedOptions.relationshipType))?selectedOptions.relationshipType:'friend');
+    const rememberSelections=()=>{selectedOptions.fromCharacterId=from.value;selectedOptions.targetCharacterId=to.value;selectedOptions.relationshipType=type.value;};
+    from.addEventListener('change',rememberSelections);
+    to.addEventListener('change',rememberSelections);
+    type.addEventListener('change',rememberSelections);
     const subtype=rgsManagerInput('','Optional subtype');
     const visibility=select([['public','Public'],['private','Private'],['secret','Secret'],['unknown','Unknown']],'public');
     const notes=rgsManagerInput('','Context / notes');
