@@ -56,7 +56,7 @@ await assert.rejects(
 );
 for(const store of ['turns','ents','codex']){
   const rows=await context.all(store);
-  assert.deepEqual(rows.map(x=>x.id),[`old-${store==='turns'?'turn':store==='ents'?'entity':'codex'}`],`${store} records restored after failure`);
+  assert.deepEqual(Array.from(rows,x=>x.id),[`old-${store==='turns'?'turn':store==='ents'?'entity':'codex'}`],`${store} records restored after failure`);
 }
 assert.equal(app.state.char.name,'Old','in-memory campaign state restored');
 assert.equal(app.cfg.key,undefined,'untrusted credential never imported');
