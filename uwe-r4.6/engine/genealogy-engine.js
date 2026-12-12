@@ -261,7 +261,24 @@ function rgsRecordParentageDiscovery(S, input = {}, options = {}) {
   const r = rgsEnsureState(S);
   const evidenceIds = Array.isArray(input.evidenceIds) ? [...new Set(input.evidenceIds.map(String))].slice(0, 50) : [];
   if (evidenceIds.some(id => !r.evidenceById?.[id])) return { ok: false, reason: 'discovery_evidence_not_found' };
-  const evidenceDescriptions = evidenceIds.map(id => r.evidenceById[id].description);
+  const claimId = factId.startsWith('parentage-claim:') ? factId.slice('parentage-claim:'.length) : '';
+  const claim = claimId ? r.parentageClaimsById?.[claimId] : null;
+  const edgeId = factId.startsWith('parentage:') ? factId.slice('parentage:'.length) : '';
+  const edge = edgeId ? r.parentageById?.[edgeId] : null;
+  const childId = claim?.childCharacterId || edge?.childCharacterId || '';
+  const parentId = claim?.parentCharacterId || edge?.parentCharacterId || '';
+  if ((claimId && !claim) || (edgeId && !edge)) return { ok: false, reason: 'parentage_fact_not_found' };
+  const matchesFact = evidence => evidence.factId === factId ||
+    (!!childId && evidence.factId === `parentage:${childId}`) ||
+    (!!parentId && !!childId && evidence.factId === `parentage:${parentId}:${childId}`);
+  if (evidenceIds.some(id => !matchesFact(r.evidenceById[id]))) return { ok: false, reason: 'discovery_evidence_fact_mismatch' };
+  const evidence = evidenceIds.map(id => r.evidenceById[id]);
+  for (const characterId of resolved) {
+    if (evidence.some(item => item.secrecy !== 'public' && item.custodianCharacterId !== characterId && !(item.accessCharacterIds || []).includes(characterId) && !rgsGetKnowledge(S, characterId, `evidence:${item.id}`))) {
+      return { ok: false, reason: 'discovery_evidence_access_not_authorized' };
+    }
+  }
+  const evidenceDescriptions = evidence.map(item => item.description);
   const state = String(input.state || 'known').toLowerCase();
   if (!RGS_KNOWLEDGE_STATES.includes(state)) return { ok: false, reason: 'invalid_knowledge_state' };
   const eventId = String(options.eventId || input.eventId || rgsCreateEventId()).slice(0, 180);
