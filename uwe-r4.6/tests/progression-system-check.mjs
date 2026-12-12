@@ -27,7 +27,7 @@ const api=vm.runInContext(`({
  UWE_LEGACY_VARIANT_PROGRESSION_AUDIT,UWE_PROGRESSION_FRAMEWORK_AUDIT,
  validateUweProgressionFramework,registerUweCustomProgressionFramework,createUweProgressionTrack,normalizeUweProgressionState,
  syncUweTechniqueProgression,appendUweProgressionEvent,getUweProgressionRequirement,getUweProgressionNextStages,addUweInstitutionalProgressionTrack,setUweInstitutionalProgressionRank,awardUweInstitutionalRank,
- syncUweLegacyPrimaryProgression,recordUweSkillPractice,unlockUweCharacterAbility,canUweCharacterUseAbility
+ syncUweLegacyPrimaryProgression,recordUweSkillPractice,unlockUweCharacterAbility,canUweCharacterUseAbility,awardUweProgressionAchievement,getUweProgressionHistory
 })`,context);
 assert.equal(api.UWE_PROGRESSION_SCHEMA_VERSION,1);
 assert.equal(Object.keys(api.UWE_LEGACY_PROGRESSION_DEFINITIONS).length,14,'all 14 legacy base presets must be extracted');
@@ -103,6 +103,16 @@ assert.throws(()=>api.unlockUweCharacterAbility(skillRuntime,'aura'),/requiremen
 const unlocked=api.unlockUweCharacterAbility(skillRuntime,'aura',{requirementMet:true,source:'quest:awakening'});
 assert.equal(unlocked.unlocked,true);assert.equal(unlocked.ability.acquisitionState,'starting');assert.equal(api.canUweCharacterUseAbility(skillRuntime.char.characterProfile,'aura'),true);
 assert.equal(skillRuntime.progressionState.events.at(-1).type,'achievement');
+const companionRuntime={worldConfig:{id:'cultivation'},char:{stage:0,xp:0,characterProfile:{id:'character:protagonist',skills:[],abilities:[]}},party:{playerControlled:[],companions:[{id:'character:companion-1',identity:{name:'Mira'},skills:[{id:'archery',name:'Archery',acquisitionState:'starting'}],abilities:[{id:'eagle_eye',name:'Eagle Eye',acquisitionState:'locked',unlockRequirement:'achievement:archery_trial'}]}]},n:8};
+const companionPractice=api.recordUweSkillPractice(companionRuntime,{id:'archery',name:'Archery',acquisitionState:'starting'},{ownerId:'character:companion-1',amount:7,source:'companion_training'});
+assert.equal(companionPractice.track.ownerId,'character:companion-1','companion practice must have an independent owner track');
+const achievementResult=api.awardUweProgressionAchievement(companionRuntime,'archery_trial',{ownerId:'character:companion-1',source:'test_fixture'});
+assert.equal(achievementResult.unlocked.length,1,'matching achievement IDs unlock explicitly gated companion abilities');
+assert.equal(achievementResult.unlocked[0].id,'eagle_eye');
+assert.equal(api.canUweCharacterUseAbility(companionRuntime.party.companions[0],'eagle_eye'),true);
+assert.equal(api.getUweProgressionHistory(companionRuntime,{ownerId:'character:companion-1',limit:10}).length,3,'history returns companion-scoped practice, achievement and unlock events');
+assert.equal(api.awardUweProgressionAchievement(companionRuntime,'unrelated_badge',{ownerId:'character:companion-1'}).unlocked.length,0,'unrelated achievements cannot unlock abilities');
+
 const branch=api.registerUweCustomProgressionFramework({id:'custom_branching_test',name:'Custom Branching Test',trackType:'primary',structure:'branching',advancement:{method:'experience'},stages:[{id:'start',name:'Start',nextStageIds:['left','right']},{id:'left',name:'Left Path'},{id:'right',name:'Right Path'}]});
 assert.equal(api.getUweProgressionNextStages({frameworkId:branch.id,currentStageId:'start'}).length,2);
 const customCampaignState=api.normalizeUweProgressionState({}, {worldConfig:{id:'cultivation'},primaryFrameworkId:branch.id,legacyStage:0,legacyXp:0,characterProfile:{id:'character:protagonist',control:'player'}});
