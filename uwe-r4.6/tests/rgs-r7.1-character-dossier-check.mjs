@@ -24,8 +24,20 @@ const S = {
   npcRecords: {}, rel: {},
   rgs: {
     relationshipsById: {}, parentageById: {}, knowledgeById: {}, rumoursById: {}, evidenceById: {},
-    emotionalStateByCharacterId: { 'character:protagonist': { mood: 'guarded' } },
-    socialDynamicsById: {}, eventJournal: []
+    emotionalStateByCharacterId: { 'character:protagonist': { stress: 60, mood: 'guarded' } },
+    emotionalEffectJournal: {
+      visible: { id:'visible', characterId:'character:protagonist', sourceEventId:'public-event', effects:{stress:10}, timestamp:'1' },
+      hidden: { id:'hidden', characterId:'character:protagonist', sourceEventId:'secret-event', effects:{stress:50}, timestamp:'2' }
+    },
+    socialDynamicsById: { 'character:protagonist|npc:friend': { id:'character:protagonist|npc:friend', fromCharacterId:'character:protagonist', toCharacterId:'npc:friend', trustDelta:99 } },
+    socialEffectJournal: {
+      visible: { id:'visible', sourceEventId:'public-event', fromCharacterId:'character:protagonist', toCharacterId:'npc:friend', effects:{trustDelta:5}, timestamp:'1' },
+      hidden: { id:'hidden', sourceEventId:'secret-event', fromCharacterId:'character:protagonist', toCharacterId:'npc:friend', effects:{trustDelta:90}, timestamp:'2' }
+    },
+    eventJournal: [
+      { id:'public-event', type:'public.test', visibility:'public', payload:{} },
+      { id:'secret-event', type:'secret.test', visibility:'secret', payload:{factId:'secret:unlearned'} }
+    ]
   }
 };
 const original = JSON.stringify(S);
@@ -49,6 +61,9 @@ for (const label of ['Ari', 'Relationship status', 'Related character', 'Nature 
   assert.ok(rendered.includes(label), `dossier includes ${label}`);
 }
 assert.ok(rendered.includes('secret:origin'), 'character knowledge is shown separately');
-assert.ok(rendered.includes('mood'), 'emotional state is displayed separately from partnership');
+assert.ok(rendered.includes('stress: 10'), 'emotional state is reconstructed from visible effects only');
+assert.ok(!rendered.includes('mood: guarded'), 'unprovenanced aggregate emotional state is not exposed');
+assert.ok(rendered.includes('trustDelta: 5'), 'social dynamics are reconstructed from visible effects only');
+assert.ok(!rendered.includes('trustDelta: 99'), 'stored aggregate social dynamics are not exposed');
 assert.equal(JSON.stringify(S), original, 'dossier is read-only and does not mutate campaign state');
 console.log('RGS R7.1 dossier check: PASS');
