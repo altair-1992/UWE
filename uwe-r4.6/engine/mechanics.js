@@ -104,6 +104,26 @@
           });
           if (result?.event) events.push(result.event);
           if (result?.advancementEvent) events.push(result.advancementEvent);
+          // Repeat-practice milestones are deterministic, skill-specific achievements.
+          // Count persisted practice events rather than trusting narrative claims.
+          if (typeof awardUweProgressionAchievement === 'function') {
+            const practiceCount = (S?.progressionState?.events || []).filter(event =>
+              event?.type === 'practice' && event.ownerId === owner.id &&
+              event.metadata?.skillId === String(skill.id) &&
+              event.trackId === result.track?.id
+            ).length;
+            const practiceMilestones = [1, 10, 25, 50].filter(threshold => practiceCount >= threshold &&
+              (S?.progressionState?.events || []).some(event => event?.type === 'achievement' &&
+                event.ownerId === owner.id && event.metadata?.achievementId === 'skill_practice:' + String(skill.id) + ':sessions_' + threshold) === false);
+            for (const threshold of practiceMilestones) {
+              const achievementId = 'skill_practice:' + String(skill.id) + ':sessions_' + threshold;
+              const award = awardUweProgressionAchievement(S, achievementId, {
+                ownerId: owner.id, source: 'skill_practice_milestone',
+                description: owner.profile.name + ' completed ' + threshold + ' practice sessions in ' + String(skill.name || skill.id) + '.'
+              });
+              if (award?.event) events.push(award.event);
+            }
+          }
           if (result?.advanced) {
             const ownerName = String(owner.profile.name || owner.profile.identity?.name || owner.id);
             log.push('skill-mastery:' + ownerName + ':' + String(skill.name || skill.id));
