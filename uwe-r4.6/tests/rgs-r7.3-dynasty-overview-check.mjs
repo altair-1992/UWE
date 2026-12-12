@@ -15,7 +15,7 @@ const S={char:{name:'Ari'},party:{playerControlled:[{id:'character:protagonist',
  eventJournal:[{id:'evt-ruling1',type:'dynasty.succession.ruled',visibility:'public',actorCharacterId:'npc:monarch',payload:{rulingId:'ruling1'}},{id:'evt-secret-claim',type:'dynasty.inheritance.claim.created',visibility:'public',actorCharacterId:'npc:monarch',payload:{claimId:'secretClaim'}}]
 }};
 const app={state:S,openCharacterRelationshipDossier(id){this.opened=id;}};
-const context={app,document,notify(){},rgsEnsureState:s=>s.rgs,rgsGetKnowledge:(s,characterId,factId)=>s.rgs.knowledgeById?.[`${characterId}|${factId}`]||null,rgsDossierCharacterName:(s,id)=>s.npcRecords[id]?.name||id};
+const context={app,document,notify(){},rgsEnsureState:s=>s.rgs,rgsGetKnowledge:(s,characterId,factId)=>s.rgs.knowledgeById?.[`${characterId}|${factId}`]||null,rgsDossierCharacterName:(s,id)=>id==='character:protagonist'?'Ari':s.npcRecords[id]?.name||id};
 const source=fs.readFileSync(path.join(root,'app/dynasty-overview.js'),'utf8');
 new Function(...Object.keys(context),source)(...Object.values(context));
 const before=JSON.stringify(S);
