@@ -85,7 +85,8 @@ function resolveUweWorldModifierPreset(id,worldId='custom') {
 function auditUweBuiltinWorldModifierPresets() {
   return Object.values(UWE_BUILTIN_WORLD_MODIFIER_PRESETS).map(preset=>{
     const checked=validateUweWorldModifierPreset(preset);
-    const unknown=checked.errors;
-    return {id:preset.id,name:preset.name,valid:checked.valid,errors:unknown,modifierCount:preset.modifiers.length};
+    const composition=resolveUweWorldComposition({worldId:'custom',modifiers:preset.modifiers,modifierParameters:preset.modifierParameters});
+    const errors=[...checked.errors,...composition.issues.filter(issue=>issue.severity==='error').map(issue=>issue.message)];
+    return {id:preset.id,name:preset.name,valid:errors.length===0,errors,modifierCount:preset.modifiers.length};
   });
 }
