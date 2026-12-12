@@ -115,3 +115,38 @@ await assert.rejects(app.importJSON({size:JSON.stringify(malformed).length,text:
 assert.equal(app.state.char.name,before,'invalid import leaves active in-memory campaign unchanged');
 assert.equal((await context.get('kv','state')).v.char.name,before,'invalid import leaves persisted campaign unchanged');
 console.log('PASS import preflight contract: malformed store rejected before campaign mutation');
+
+
+// Increment 22: adversarial historical-envelope boundaries. Each campaign store is
+// independently validated before any active state or persisted row is replaced.
+const stableName=app.state.char.name;
+const stableTurns=Array.from(await context.all('turns'),row=>row.id);
+const stableEntities=Array.from(await context.all('ents'),row=>row.id);
+const stableCodex=Array.from(await context.all('codex'),row=>row.id);
+for (const store of ['turns','ents','codex']) {
+  const invalid={state:{char:{name:'Must not commit'}}};
+  invalid[store]=[{id:'duplicate',value:1},{id:'duplicate',value:2}];
+  await assert.rejects(
+    app.importJSON({size:JSON.stringify(invalid).length,text:async()=>JSON.stringify(invalid)}),
+    new RegExp('Duplicate record ID in '+store)
+  );
+  assert.equal(app.state.char.name,stableName,store+' duplicate IDs must not replace active state');
+  assert.deepEqual(Array.from(await context.all('turns'),row=>row.id),stableTurns);
+  assert.deepEqual(Array.from(await context.all('ents'),row=>row.id),stableEntities);
+  assert.deepEqual(Array.from(await context.all('codex'),row=>row.id),stableCodex);
+}
+for (const store of ['turns','ents','codex']) {
+  const invalid={state:{char:{name:'Must not commit'}}};
+  invalid[store]=[{id:'   ',value:1}];
+  await assert.rejects(
+    app.importJSON({size:JSON.stringify(invalid).length,text:async()=>JSON.stringify(invalid)}),
+    new RegExp('Invalid record in '+store)
+  );
+  assert.equal(app.state.char.name,stableName,store+' invalid row must not replace active state');
+}
+await assert.rejects(
+  app.importJSON({size:2,text:async()=>'{]'}),
+  SyntaxError
+);
+assert.equal(app.state.char.name,stableName,'unparseable JSON must not replace active state');
+console.log('PASS I4 Increment 22 adversarial envelope corpus: duplicate IDs and malformed rows independently rejected in turns/entities/codex; malformed JSON rejected; all pre-existing campaign stores remain unchanged');
