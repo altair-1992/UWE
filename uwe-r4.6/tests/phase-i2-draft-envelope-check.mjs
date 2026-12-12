@@ -40,7 +40,9 @@ const proposal = call('createCreationDraftProposal', call('createCreationDraftEn
 const local = call('reviseCreationDraftEnvelope', call('createCreationDraftEnvelope', basePayload), { payload: { ...basePayload, age: 25, origin: { town: 'North', mentor: 'Mira' }, profession: 'Cartographer' } });
 const rebase = call('rebaseCreationDraftProposalOntoEnvelope', local, proposal);
 assert.deepEqual(Array.from(rebase.applied), ['origin.town']);
-assert.equal(rebase.payload, undefined);
+assert.equal(rebase.payload.age, 25);
+assert.equal(rebase.payload.origin.town, 'East');
+assert.equal(rebase.payload.profession, 'Cartographer');
 assert.equal(rebase.envelope.payload.age, 25);
 assert.equal(rebase.envelope.payload.origin.town, 'East');
 assert.equal(rebase.envelope.payload.profession, 'Cartographer');
