@@ -352,12 +352,12 @@ function awardUweProgressionAchievement(S,achievementId,options={}) {
     if(ability.acquisitionState==='starting')continue;
     const requirement=String(ability.unlockRequirement||'');
     const explicitId=String(ability.unlockAchievementId||'').trim();
-    const token=new RegExp(`(?:^|[\\s,;])achievement:${id.replace(/[.*+?^${}()|[\\]\\\\]/g,'\\\\function canUweCharacterUseAbility(profile,abilityId) {
+    const requirementTokens=requirement.toLowerCase().split(/[\\s,;]+/);
   const ability=Array.isArray(profile?.abilities)?profile.abilities.find(item=>item.id===String(abilityId||'')):null;
   return !!ability&&ability.acquisitionState==='starting';
 }
 ')}(?:$|[\\s,;])`,'i');
-    if(explicitId!==id&&!token.test(requirement))continue;
+    if(explicitId!==id&&!requirementTokens.includes('achievement:'+id.toLowerCase()))continue;
     const result=unlockUweCharacterAbility(S,ability.id,{requirementMet:true,ownerId,source:`achievement:${id}`});
     if(result.unlocked)unlocked.push(result.ability);
   }
