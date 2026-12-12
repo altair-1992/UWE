@@ -59,6 +59,9 @@ jobs:
       - name: Run grouped Phase I5 integration and simulation contracts
         working-directory: uwe-r4.6
         run: node tests/phase-i5-integration-simulation-contract-check.mjs
+      - name: Run I5 runtime simulation and composition fixtures
+        working-directory: uwe-r4.6
+        run: node tests/phase-i5-runtime-simulation-composition-check.mjs
       - name: Build standalone application HTML
         working-directory: uwe-r4.6
         run: node build.mjs
