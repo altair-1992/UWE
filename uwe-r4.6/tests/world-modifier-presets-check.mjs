@@ -10,10 +10,12 @@ const composition=fs.readFileSync(path.join(root,'engine/world-composition.js'),
 const draft=fs.readFileSync(path.join(root,'data/creation-draft.js'),'utf8');
 assert.ok(main.includes('//@include data/world-modifier-presets.js'),'preset registry is bundled after the modifier library');
 assert.ok(main.includes('uwe-modifier-preset-select'),'modifier picker exposes a preset dropdown');
+assert.ok(main.includes("if(nextId==='custom')"),'manual selection clears preset association without changing modifiers');
 assert.ok(main.includes('Save current as preset'),'custom preset save control is available');
 assert.ok(main.includes('Added: ${describe(added)}')&&main.includes('Removed: ${describe(removed)}'),'switching a non-empty selection previews additions/removals before confirmation');
 assert.ok(main.includes('modifierPresetCustomized:!!composition.modifierPresetId'),'manual changes mark the applied preset as customized');
 assert.ok(presets.includes('function validateUweWorldModifierPreset')&&presets.includes('Unknown modifier ID'),'preset IDs are validated against the canonical modifier registry');
+assert.ok(presets.includes('Unsupported preset schema version'),'custom preset storage is schema-version guarded');
 assert.ok(presets.includes('function resolveUweWorldModifierPreset')&&presets.includes('resolveUweWorldComposition'),'presets use the canonical composition resolver');
 assert.ok(presets.includes('function saveUweCustomWorldModifierPreset'),'custom presets have a persistence path');
 const match=composition.match(/const UWE_WORLD_MODIFIERS = \{([\s\S]*?)\n\};/);
