@@ -15,7 +15,7 @@ class Node{
  set textContent(v){this._text=String(v);this.children=[];} get textContent(){return this._text+this.children.map(x=>x.textContent||'').join(' ');}
 }
 const document={body:new Node('body'),createElement:tag=>new Node(tag)};
-const S={t:10,party:{playerControlled:[{id:'character:protagonist',identity:{name:'Ari'}}],companions:[{id:'npc:friend',identity:{name:'Bela'}}]},npcRecords:{},rgs:{knowledgeById:{},evidenceById:{},parentageClaimsById:{},parentageById:{},rumoursById:{},eventJournal:[]}};
+const S={t:10,party:{playerControlled:[{id:'character:protagonist',identity:{name:'Ari'}}],companions:[{id:'npc:friend',identity:{name:'Bela'}}]},npcRecords:{},rgs:{knowledgeById:{},evidenceById:{publicEvidence:{id:'publicEvidence',factId:'fact:public',type:'record',authenticity:'authentic',reliability:90,secrecy:'public',description:'Public archive'},hiddenEvidence:{id:'hiddenEvidence',factId:'fact:hidden',type:'document',authenticity:'unverified',reliability:40,secrecy:'secret',custodianCharacterId:'npc:friend',description:'Hidden sealed letter'}},parentageClaimsById:{ownClaim:{id:'ownClaim',kind:'claim',childCharacterId:'character:protagonist',parentCharacterId:'npc:friend',type:'biological',state:'proposed',assertedByCharacterId:'character:protagonist'},hiddenClaim:{id:'hiddenClaim',kind:'claim',childCharacterId:'npc:friend',parentCharacterId:'character:protagonist',type:'biological',state:'proposed',assertedByCharacterId:'npc:friend'}},parentageById:{},rumoursById:{},eventJournal:[]}};
 const calls=[];
 const context={
  app:{state:S},document,notify(){},
@@ -23,6 +23,8 @@ const context={
  rgsResolveCharacterId:(s,id)=>[...s.party.playerControlled,...s.party.companions].some(x=>x.id===id)?{ok:true,id}:{ok:false,reason:'unknown'},
  rgsDossierCharacterName:(_s,id)=>id,
  rgsSetKnowledge:(s,input,options)=>{calls.push({kind:'knowledge',input,options});return{ok:true};},
+ rgsGetKnowledge:(s,id,factId)=>factId?null:[],
+ rgsListRumours:()=>[],
  rgsRecordEvidence:(s,input,options)=>{calls.push({kind:'evidence',input,options});return{ok:true};},
  rgsShareEvidence:(s,input,options)=>{calls.push({kind:'shareEvidence',input,options});return{ok:true};},
  rgsCreateParentageClaim:(s,input,options)=>{calls.push({kind:'parentageClaim',input,options});return{ok:true};},
@@ -46,6 +48,10 @@ b=find(document.body,'Create parentage claim');assert.ok(b);b.click();
 assert.equal(calls.at(-1).kind,'parentageClaim');assert.equal(calls.at(-1).input.assertedByCharacterId,'character:protagonist');
 b=find(document.body,'Create rumour');assert.ok(b);b.click();
 assert.equal(calls.at(-1).kind,'rumour');assert.equal(calls.at(-1).input.createdByCharacterId,'character:protagonist');
+assert.ok(!document.body.children[0].textContent.includes('hiddenEvidence'),'inaccessible secret evidence is not listed');
+assert.ok(document.body.children[0].textContent.includes('publicEvidence'),'public evidence is listed');
+assert.ok(document.body.children[0].textContent.includes('ownClaim'),'character-authored claim is listed');
+assert.ok(!document.body.children[0].textContent.includes('hiddenClaim'),'another character claim is not listed without knowledge');
 assert.ok(main.includes('//@include app/rgs-knowledge-evidence-manager.js'));
 assert.ok(dossier.includes('this.openRgsKnowledgeEvidenceManager(id)'));
 console.log('RGS R7.6 knowledge/evidence manager integration check: PASS');
