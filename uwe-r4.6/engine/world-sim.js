@@ -478,11 +478,14 @@
     // MAIN off-screen simulation; runs after each turn for elapsed time. DEBUG: odd world events start here
     function simulateWorldElapsed(S, targetMinute, cfg = {}) {
       const sim = normalizeWorldSimulation(S);
-      const target = Math.max(0, Number(targetMinute) || 0);
+      const requestedTarget = Math.max(0, Number(targetMinute) || 0);
+      // Simulation time is monotonic. A stale/backward caller must not rewind the
+      // cursor, age NPCs backwards, or make already-processed ticks eligible again.
+      const target = Math.max(requestedTarget, sim.lastSimulatedMinute);
       // Character aging is part of the world's calendar, not an optional background event.
       // It therefore continues even when background activity generation is disabled.
       updateNpcAges(S, target);
-      const from = Math.min(target, sim.lastSimulatedMinute);
+      const from = sim.lastSimulatedMinute;
       if (cfg.backgroundSim === false) {
         sim.lastSimulatedMinute = target;
         return [];
