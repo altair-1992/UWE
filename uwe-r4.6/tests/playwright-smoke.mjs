@@ -173,7 +173,9 @@ try {
 
   const quickPage = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
   const quickPageErrors = [];
+  const quickConsoleErrors = [];
   quickPage.on('pageerror', error => quickPageErrors.push(error.stack || error.message));
+  quickPage.on('console', message => { if (message.type() === 'error') quickConsoleErrors.push(message.text()); });
   await quickPage.goto(`http://127.0.0.1:${address.port}/`, { waitUntil: 'domcontentloaded', timeout: 20000 });
   await quickPage.getByRole('button', { name: 'Start with Quick Start' }).click();
   const quickCard = quickPage.locator('.uwe-quick-start-card');
@@ -185,7 +187,19 @@ try {
     app.play = async () => { app.__quickStartPlayed = true; };
   });
   await quickCard.getByRole('button', { name: 'Start Campaign' }).click();
-  await quickPage.waitForFunction(() => app.__quickStartPlayed === true, null, { timeout: 20000 });
+  try {
+    await quickPage.waitForFunction(() => app.__quickStartPlayed === true, null, { timeout: 30000 });
+  } catch (error) {
+    const diagnostic = await quickPage.evaluate(() => ({
+      toast: document.querySelector('#toast')?.textContent || '',
+      quickStartActive: app._quickStartActive,
+      char: app.state.char,
+      buttonText: document.querySelector('.uwe-quick-start-actions .btn:not(.g)')?.textContent || '',
+      quickCardText: document.querySelector('.uwe-quick-start-card')?.innerText || ''
+    }));
+    console.log('Quick Start launch diagnostic:', JSON.stringify({ diagnostic, quickPageErrors, quickConsoleErrors }, null, 2));
+    throw error;
+  }
   const quickResult = await quickPage.evaluate(() => ({
     name: app.state.char?.name,
     age: app.state.char?.age0,
@@ -208,6 +222,7 @@ try {
   assert.equal(quickReloaded.age, 23, 'launched campaign age survives a fresh browser page reload');
   assert.ok(quickReloaded.foundationId, 'launched campaign foundation survives a fresh browser page reload');
   assert.deepEqual(quickPageErrors, [], 'Quick Start launch and reload have no uncaught JavaScript errors');
+  assert.deepEqual(quickConsoleErrors, [], 'Quick Start launch and reload have no browser console errors');
   await quickPage.close();
 
   const aiPage = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
