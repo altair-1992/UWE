@@ -8,7 +8,7 @@ const files = ['engine/relationship-schema.js','engine/relationship-events.js','
 const source = files.map(file => fs.readFileSync(path.join(root, file), 'utf8')).join('\n');
 const context = { Date, Math, String, Number, Object, Array, Set, Map, JSON };
 vm.createContext(context);
-vm.runInContext(`${source}\n;globalThis.api={rgsNormalizeState,rgsCreateParentage,rgsCreatePartnership,rgsAssessLegitimacy,rgsGetLegitimacyAssessment,rgsGetLatestLegitimacyAssessment,rgsGetAncestors,rgsDisputeParentage,rgsChangePartnershipStatus};`, context);
+vm.runInContext(`${source}\n;globalThis.api={rgsNormalizeState,rgsCreateParentage,rgsCreatePartnership,rgsAssessLegitimacy,rgsGetLegitimacyAssessment,rgsGetLatestLegitimacyAssessment,rgsGetAncestors,rgsDisputeParentage,rgsChangePartnershipStatus,rgsGetLegitimacyAssessmentForViewer,rgsSetKnowledge};`, context);
 const api = context.api;
 const S = { t: 'year-10', char: { name: 'Protagonist' }, rel: {}, npcRecords: {}, party: { playerControlled: [], companions: [] } };
 for (const id of ['parent-a','parent-b','child','adoptive-parent','unknown-parent']) { S.rel[id] = { name: id }; S.npcRecords[id] = { id, name: id }; }
@@ -65,6 +65,20 @@ assert.equal(historic.assessment.factsSnapshot.partnerships.some(p => p.id === '
 const unknownPolicy = { id: 'strict', version: '1', legitimacyRules: [{ id: 'needs-parentage', status: 'legitimate', when: { requireAnyParentage: true } }] };
 const noEdge = api.rgsAssessLegitimacy(S, { id: 'legitimacy-no-edge', childCharacterId: 'unknown-parent', jurisdiction: 'kingdom' }, unknownPolicy, { eventId: 'evt-legitimacy-no-edge' });
 assert.equal(noEdge.assessment.status, 'unknown');
+
+// Viewer-facing legitimacy snapshots must not expose private assessment records or hidden underlying facts.
+S.rgs.parentageById['bio-parent-b'].secrecy = { level: 'secret' };
+assert.equal(api.rgsGetLegitimacyAssessmentForViewer(S, 'legitimacy-1', 'unknown-parent'), null,
+  'a character who is neither the assessment actor nor subject cannot read a private assessment');
+const scoped = api.rgsGetLegitimacyAssessmentForViewer(S, 'legitimacy-1', 'child');
+assert.equal(scoped.status, 'unknown', 'hidden underlying parentage withholds the aggregate legitimacy outcome');
+assert.equal(scoped.partiallyRedacted, true);
+assert.equal(scoped.factsSnapshot.parentage.some(edge => edge.id === 'bio-parent-b'), false,
+  'secret parentage is removed from viewer-facing fact snapshots');
+assert.equal(scoped.factsSnapshot.parentage.length, 1);
+api.rgsSetKnowledge(S, { characterId: 'unknown-parent', factId: 'legitimacy-assessment:legitimacy-1', state: 'known' });
+assert.equal(api.rgsGetLegitimacyAssessmentForViewer(S, 'legitimacy-1', 'unknown-parent').partiallyRedacted, true,
+  'explicit knowledge of the assessment does not disclose secret facts beneath it');
 
 api.rgsNormalizeState(S);
 assert.equal(S.rgs.legitimacyAssessmentsById['legitimacy-1'].status, 'legitimate');
