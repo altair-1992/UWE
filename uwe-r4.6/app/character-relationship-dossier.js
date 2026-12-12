@@ -122,7 +122,6 @@ Object.assign(app, {
     const relationshipHeading=document.createElement('h3');relationshipHeading.textContent='Relationship status';relationshipHeading.style.margin='0 0 9px';relationshipPanel.append(relationshipHeading);
     const roster=new Map();
     for(const item of party){const personId=item?.id||item?.entityId;if(personId)roster.set(personId,item.identity?.name||item.name||personId);}
-    for(const [personId,item] of Object.entries(S.npcRecords||{}))roster.set(personId,item?.name||item?.characterProfile?.identity?.name||personId);
     roster.set(id,name);
     const makeSelect=(labelText,options)=>{
       const wrap=document.createElement('label');wrap.style.cssText='display:grid;gap:4px;font-size:12px;min-width:140px;flex:1';
