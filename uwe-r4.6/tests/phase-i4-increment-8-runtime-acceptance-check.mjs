@@ -88,7 +88,7 @@ const proposalContext = {
 vm.createContext(proposalContext);
 vm.runInContext(draftDataSource, proposalContext);
 proposalContext.app.state._creationDraftEnvelope = proposalContext.createCreationDraftEnvelope(proposalDraft, { mode: 'ai_assisted' });
-vm.runInContext(`${proposalSource}\\nglobalThis.__applyProposal = applyCreationProposal;`, proposalContext);
+vm.runInContext(`${proposalSource}\nglobalThis.__applyProposal = applyCreationProposal;`, proposalContext);
 proposalContext.__applyProposal();
 assert.equal(proposalContext.app.state.worldConfig.name, 'AI name');
 assert.equal(proposalContext.app.state.worldConfig.genre, 'Old genre', 'unchecked proposal field remains unchanged');
