@@ -2207,7 +2207,7 @@
           { id:'narrative', icon:'✍️', name:'Narrative Configuration', hint:'Set narrative style, prose preferences, pacing and scene emphasis.' },
           { id:'review', icon:'✓', name:'Review & Launch', hint:'Review the campaign blueprint and validate it before launch.' }
         ];
-        const legacyStageMap = { world:'foundation', canon:'premise', abilities:'progression', location:'starting_situation', origin:'starting_situation', bonds:'advantages', opening:'narrative' };
+        const legacyStageMap = { world:'foundation', canon:'premise', abilities:'progression', location:'starting_situation', origin:'starting_situation', bonds:'starting_situation', opening:'starting_situation' };
         if (legacyStageMap[app.setupStep]) app.setupStep = legacyStageMap[app.setupStep];
         if (!topics.some(t => t.id === app.setupStep)) app.setupStep = 'foundation';
         const stageNames = Object.fromEntries(topics.map(t => [t.id, [t.name, t.hint, t.icon]]));
