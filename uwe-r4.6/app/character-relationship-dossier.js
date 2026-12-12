@@ -86,7 +86,7 @@ Object.assign(app, {
       ['Social dynamics', dynamics.map(item => [`${rgsDossierCharacterName(S, item.fromCharacterId)} → ${rgsDossierCharacterName(S, item.toCharacterId)}`, rgsDossierText(item)])],
       ['Trust, affection & respect history', socialHistory.slice(-150).reverse().map(item => [`${item.timestamp || 'Undated'} · ${rgsDossierCharacterName(S, item.fromCharacterId)} → ${rgsDossierCharacterName(S, item.toCharacterId)}`, `Source: ${item.sourceEventId} · ${rgsDossierText(item.effects)}`])],
       ['NPC reaction history', reactions.slice(-100).reverse().map(item => [item.reactionType || item.id, `${item.status} · ${item.createdAt || 'Undated'} · ${item.outcome || item.intent?.summary || 'No outcome recorded'} · Source event: ${item.sourceEventId}`])],
-      ['Recorded event history', events.slice(-100).reverse().map(event => [event.type, `${event.timestamp || 'Undated'} · ${rgsDossierText(event.payload)}`])
+      ['Recorded event history', events.slice(-100).reverse().map(event => [event.type, `${event.timestamp || 'Undated'} · ${rgsDossierText(event.payload)}`])]
     ];
     const overlay = document.createElement('div');
     overlay.setAttribute('role', 'presentation');
