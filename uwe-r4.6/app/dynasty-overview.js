@@ -1,5 +1,19 @@
 // RGS R7.3 — read-only house and dynasty overview.
 // This is a projection of canonical RGS house, title, claim, assessment and ruling records.
+// Claims and assessments are character-scoped: world truth is not automatically known.
+function rgsDynastyRecordKnownTo(S, characterId, factId, record, eventType, eventRecordIdKey) {
+  const visibility = String(record?.visibility || '');
+  if (visibility === 'public') return true;
+  const knowledge = typeof rgsGetKnowledge === 'function' ? rgsGetKnowledge(S, characterId, factId) : null;
+  if (knowledge && ['known', 'suspected', 'believed', 'disputed'].includes(knowledge.state)) return true;
+  const r = S?.rgs || S?.relationshipGraph || {};
+  const events = Array.isArray(r.eventJournal) ? r.eventJournal : [];
+  const event = events.find(item => item?.type === eventType && item?.payload?.[eventRecordIdKey] === record?.id);
+  if (!event) return false;
+  // A private/secret record is known to its recorded author, but not to other characters.
+  if (event.actorCharacterId && event.actorCharacterId === characterId) return true;
+  return event.visibility === 'public';
+}
 function rgsDynastyDisplayName(S, id) {
   if (!id) return 'Unknown / unrecorded';
   if (typeof rgsDossierCharacterName === 'function') return rgsDossierCharacterName(S, id);
@@ -9,11 +23,14 @@ Object.assign(app, {
   openRgsDynastyOverview(options = {}) {
     const S = this.state, r = rgsEnsureState(S);
     if (!r) { notify('Campaign RGS state is unavailable.', 'error'); return; }
+    const viewerId = String(options.characterId || 'character:protagonist');
     const houses = Object.values(r.housesById || {});
     const titles = Object.values(r.successionTitlesById || {});
-    const claims = Object.values(r.inheritanceClaimsById || {});
-    const assessments = Object.values(r.successionAssessmentsById || {});
-    const rulings = Object.values(r.successionRulingsById || {});
+    const allClaims = Object.values(r.inheritanceClaimsById || {});
+    const allAssessments = Object.values(r.successionAssessmentsById || {});
+    const claims = allClaims.filter(record => rgsDynastyRecordKnownTo(S, viewerId, `inheritance-claim:${record.id}`, record, 'dynasty.inheritance.claim.created', 'claimId'));
+    const assessments = allAssessments.filter(record => rgsDynastyRecordKnownTo(S, viewerId, `succession-assessment:${record.id}`, record, 'dynasty.succession.assessed', 'assessmentId'));
+    const rulings = Object.values(r.successionRulingsById || {}).filter(record => rgsDynastyRecordKnownTo(S, viewerId, `succession-ruling:${record.id}`, record, 'dynasty.succession.ruled', 'rulingId'));
     const overlay = document.createElement('div');
     overlay.setAttribute('role','presentation');
     Object.assign(overlay.style,{position:'fixed',inset:'0',zIndex:'10002',background:'rgba(0,0,0,.76)',display:'flex',alignItems:'center',justifyContent:'center',padding:'10px'});
