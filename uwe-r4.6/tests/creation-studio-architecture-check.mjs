@@ -17,6 +17,9 @@ const checks = [
 ];
 let failed = false;
 const lifecycleChecks = [
+  ['Creation Studio autosaves edits after input and change events', /function scheduleCreationDraftAutosave[\\s\\S]*?setTimeout[\\s\\S]*?900/.test(main) && /box.addEventListener\('input'[\\s\\S]*?scheduleCreationDraftAutosave/.test(main)],
+  ['draft lifecycle supports semantic diffs and AI proposal rebase', /function diffCreationDraftPayload[\\s\\S]*?function rebaseCreationDraftProposal[\\s\\S]*?function createCreationDraftProposal/.test(draftSource)],
+
   ['Creation Studio exposes saved draft, checkpoint and template actions', /function renderCreationDraftLifecycleTools[\s\S]*?Save draft[\s\S]*?Load draft[\s\S]*?Save checkpoint[\s\S]*?Restore checkpoint[\s\S]*?Save template[\s\S]*?Load template/.test(main)],
   ['loading a draft or template restores its preset and variant configuration', /function applyLoadedCreationDraftEnvelope[\s\S]*?PRESETS\[payload\.presetId\][\s\S]*?resolveVariantPreset/.test(main)],
 ];
