@@ -472,10 +472,10 @@ function rgsGetCousins(S, characterId, options = {}) {
   return [...result.values()];
 }
 
-function rgsGetStepRelations(S, characterId) {
+function rgsGetStepRelations(S, characterId, options = {}) {
   const resolved = rgsResolveCharacterId(S, characterId);
   if (!resolved.ok) return { stepParents: [], stepChildren: [], stepSiblings: [] };
-  const index = rgsGetGenealogyIndex(S), id = resolved.id;
+  const index = rgsGetGenealogyIndex(S, options), id = resolved.id;
   const parents = new Set((index.parentsByChild.get(id) || []).map(edge => edge.parentCharacterId));
   const children = new Set((index.childrenByParent.get(id) || []).map(edge => edge.childCharacterId));
   const siblings = new Set(rgsGetSiblings(S, id).map(item => item.characterId));
