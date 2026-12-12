@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = f => fs.readFileSync(path.join(root, f), 'utf8');
 const main = read('main.js');
+const draftSource = read('data/creation-draft.js');
 const wizard = main.split('function renderWizard() {')[1].split('function trackSubtabScroll')[0];
 const checks = [
   ['semantic stage catalogue exists independently of genre UI skins', wizard.includes('const topics = [') && !wizard.includes('gDict.gridTopics')],
@@ -17,8 +18,8 @@ const checks = [
 ];
 let failed = false;
 const lifecycleChecks = [
-  ['Creation Studio autosaves edits after input and change events', /function scheduleCreationDraftAutosave[\\s\\S]*?setTimeout[\\s\\S]*?900/.test(main) && /box.addEventListener\('input'[\\s\\S]*?scheduleCreationDraftAutosave/.test(main)],
-  ['draft lifecycle supports semantic diffs and AI proposal rebase', /function diffCreationDraftPayload[\\s\\S]*?function rebaseCreationDraftProposal[\\s\\S]*?function createCreationDraftProposal/.test(draftSource)],
+  ['Creation Studio autosaves edits after input and change events', /function scheduleCreationDraftAutosave[\s\S]*?setTimeout[\s\S]*?900/.test(main) && /box.addEventListener\('input'[\s\S]*?scheduleCreationDraftAutosave/.test(main)],
+  ['draft lifecycle supports semantic diffs and AI proposal rebase', /function diffCreationDraftPayload[\s\S]*?function rebaseCreationDraftProposal[\s\S]*?function createCreationDraftProposal/.test(draftSource)],
 
   ['Creation Studio exposes saved draft, checkpoint and template actions', /function renderCreationDraftLifecycleTools[\s\S]*?Save draft[\s\S]*?Load draft[\s\S]*?Save checkpoint[\s\S]*?Restore checkpoint[\s\S]*?Save template[\s\S]*?Load template/.test(main)],
   ['loading a draft or template restores its preset and variant configuration', /function applyLoadedCreationDraftEnvelope[\s\S]*?PRESETS\[payload\.presetId\][\s\S]*?resolveVariantPreset/.test(main)],
