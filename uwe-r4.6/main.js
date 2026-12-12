@@ -391,7 +391,7 @@
       const selected = Array.isArray(composition.modifiers) ? [...composition.modifiers] : [];
       const result = resolveUweWorldComposition({ worldId, modifiers:selected, modifierParameters:composition.modifierParameters || {}, premises:composition.premises || [] });
       const modifierRegistry = { ...UWE_WORLD_MODIFIERS, ...UWE_USER_WORLD_MODIFIERS };
-      const presetOptions = getUweWorldModifierPresetOptions();
+      const presetOptions = [{id:'custom',name:'Manual selection'},...getUweWorldModifierPresetOptions()];
       const currentPresetId = composition.modifierPresetId || 'custom';
       const selectedPreset = getUweWorldModifierPreset(currentPresetId);
       const presetSelect = h('select', {
@@ -407,7 +407,7 @@
           const removed = currentIds.filter(id => !nextIds.includes(id));
           const describe = ids => ids.map(id => getUweWorldModifier(id)?.name || id).join(', ') || 'None';
           if ((added.length || removed.length) && currentIds.length) {
-            const message = `Apply “${nextPreset.name}”?\\n\\nAdded: ${describe(added)}\\nRemoved: ${describe(removed)}\\n\\nYour current modifier selection will be replaced. You can continue to edit the selection after applying.`;
+            const message = `Apply “${nextPreset.name}”?\n\nAdded: ${describe(added)}\nRemoved: ${describe(removed)}\n\nYour current modifier selection will be replaced. You can continue to edit the selection after applying.`;
             if (!confirm(message)) { event.target.value = currentPresetId; return; }
           }
           const nextParameters = {};
@@ -434,7 +434,7 @@
         const name=prompt('Name for this modifier preset:','My World Modifier Preset');
         if(!name?.trim())return;
         const description=prompt('Explain what this preset is designed to create:','A custom combination of world modifiers.')||'';
-        const saved=saveUweCustomWorldModifierPreset({name,description,modifiers:selected,modifierParameters:composition.modifierParameters||{}});
+        const presetId=name.toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_+|_+$/g,'').slice(0,54);\n        if(UWE_CUSTOM_WORLD_MODIFIER_PRESETS[presetId]&&!confirm(`Replace your saved preset “${name}”?`))return;\n        const saved=saveUweCustomWorldModifierPreset({name,description,modifiers:selected,modifierParameters:composition.modifierParameters||{}});
         if(!saved.valid){notify(saved.errors.join(' '),'error');return;}
         draft.worldComposition={...composition,modifierPresetId:saved.preset.id,modifierPresetCustomized:false};
         notify('Custom modifier preset saved.');app.paint();
@@ -442,7 +442,7 @@
       const presetSummary = selectedPreset ? h('div',{class:'uwe-modifier-preset-description'},
         h('strong',{},selectedPreset.name),
         h('p',{},selectedPreset.description),
-        h('small',{},selectedPreset.modifiers.length ? `${selectedPreset.modifiers.length} preselected modifiers` : 'No preselected modifiers')
+        h('small',{},`${selectedPreset.modifiers.length ? `${selectedPreset.modifiers.length} preselected modifiers` : 'No preselected modifiers'}${composition.modifierPresetCustomized ? ' · manually customized' : ''}`)
       ) : h('div',{class:'uwe-modifier-preset-description'},'Custom modifier selection. Choose a preset to load a curated starting combination.');
 
       const statusOrder = ['recommended','available','caution','unavailable'];
