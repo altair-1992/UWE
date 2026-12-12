@@ -101,9 +101,38 @@ function rgsEvaluateReactionEvent(S, input = {}, options = {}) {
   return { ok: true, reactions: created, skipped, revision: r.revision };
 }
 
+function rgsCanCharacterSeeSocialSource(S, viewerCharacterId, sourceEventId) {
+  const viewer = rgsResolveCharacterId(S, viewerCharacterId);
+  if (!viewer.ok || !sourceEventId) return false;
+  const r = rgsEnsureState(S);
+  let event = (r.eventJournal || []).find(item => item.id === sourceEventId);
+  if (!event && String(sourceEventId).startsWith('reaction:')) {
+    const reaction = r.reactionsById?.[String(sourceEventId).slice('reaction:'.length)];
+    event = reaction && (r.eventJournal || []).find(item => item.id === reaction.sourceEventId);
+  }
+  if (!event) return false;
+  if (event.visibility === 'public') return true;
+  const payload = event.payload || {};
+  const involved = event.actorCharacterId === viewer.id ||
+    ['characterId','subjectCharacterId','ownerCharacterId','fromCharacterId','toCharacterId','parentCharacterId','childCharacterId'].some(key => payload[key] === viewer.id) ||
+    ['characterIds','participantCharacterIds','witnessedCharacterIds','recipientCharacterIds'].some(key => Array.isArray(payload[key]) && payload[key].includes(viewer.id));
+  if (event.visibility === 'private' && involved) return true;
+  const factId = payload.factId || payload.relationshipFactId || payload.parentageFactId ||
+    (payload.relationshipId ? `relationship:${payload.relationshipId}` : '') ||
+    (payload.parentageId ? `parentage:${payload.parentageId}` : '');
+  return [factId,event.id,`event:${event.id}`].filter(Boolean).some(id => {
+    const knowledge = rgsGetKnowledge(S, viewer.id, id);
+    return !!knowledge && ['known','believed','suspected'].includes(knowledge.state);
+  });
+}
 function rgsListReactions(S, filters = {}) {
   const r = rgsEnsureState(S); if (!r) return [];
-  return Object.values(r.reactionsById).filter(x => (!filters.characterId || x.characterId === filters.characterId) && (!filters.status || x.status === filters.status) && (!filters.sourceEventId || x.sourceEventId === filters.sourceEventId)).sort((a,b) => (b.decisionScore ?? b.priority)-(a.decisionScore ?? a.priority) || a.createdAt.localeCompare(b.createdAt));
+  return Object.values(r.reactionsById).filter(x =>
+    (!filters.characterId || x.characterId === filters.characterId) &&
+    (!filters.status || x.status === filters.status) &&
+    (!filters.sourceEventId || x.sourceEventId === filters.sourceEventId) &&
+    (!filters.viewerCharacterId || rgsCanCharacterSeeSocialSource(S, filters.viewerCharacterId, x.sourceEventId))
+  ).sort((a,b) => (b.decisionScore ?? b.priority)-(a.decisionScore ?? a.priority) || String(a.createdAt || '').localeCompare(String(b.createdAt || '')));
 }
 
 function rgsUpdateReactionStatus(S, reactionId, status, options = {}) {
@@ -255,9 +284,21 @@ function rgsApplyEmotionalEffects(S, input = {}, options = {}) {
   r.revision += 1;
   return { ok:true, state, effects:clean, revision:r.revision };
 }
-function rgsGetEmotionalState(S, characterId) {
+function rgsGetEmotionalState(S, characterId, options = {}) {
   const owner = rgsResolveCharacterId(S, characterId);
-  return owner.ok ? rgsEnsureSocialDevelopmentState(S).emotionalStateByCharacterId[owner.id] || null : null;
+  if (!owner.ok) return null;
+  const r = rgsEnsureSocialDevelopmentState(S);
+  if (!options.viewerCharacterId) return r.emotionalStateByCharacterId[owner.id] || null;
+  const history = Object.values(r.emotionalEffectJournal || {}).filter(item =>
+    item.characterId === owner.id && rgsCanCharacterSeeSocialSource(S, options.viewerCharacterId, item.sourceEventId)
+  ).sort((a,b) => String(a.timestamp || '').localeCompare(String(b.timestamp || '')));
+  if (!history.length) return null;
+  const state = { characterId:owner.id, stress:0, anger:0, fear:0, grief:0, joy:0, hope:0, updatedAt:'' };
+  for (const item of history) {
+    for (const [key,delta] of Object.entries(item.effects || {})) if (RGS_EMOTION_DIMENSIONS.includes(key)) state[key] = rgsClampSocialValue(state[key] + (Number(delta) || 0));
+    state.updatedAt = String(item.timestamp || state.updatedAt);
+  }
+  return state;
 }
 function rgsApplySocialEffects(S, input = {}, options = {}) {
   const r = rgsEnsureSocialDevelopmentState(S), from = rgsResolveCharacterId(S,input.fromCharacterId), to = rgsResolveCharacterId(S,input.toCharacterId);
@@ -279,9 +320,22 @@ function rgsApplySocialEffects(S, input = {}, options = {}) {
   r.revision += 1;
   return { ok:true,dynamics,effects:clean,revision:r.revision };
 }
-function rgsGetSocialDynamics(S, fromCharacterId, toCharacterId) {
+function rgsGetSocialDynamics(S, fromCharacterId, toCharacterId, options = {}) {
   const from = rgsResolveCharacterId(S,fromCharacterId), to = rgsResolveCharacterId(S,toCharacterId);
-  return from.ok && to.ok ? rgsEnsureSocialDevelopmentState(S).socialDynamicsById[`${from.id}|${to.id}`] || null : null;
+  if (!from.ok || !to.ok) return null;
+  const r = rgsEnsureSocialDevelopmentState(S), pairId = `${from.id}|${to.id}`;
+  if (!options.viewerCharacterId) return r.socialDynamicsById[pairId] || null;
+  const history = Object.values(r.socialEffectJournal || {}).filter(item =>
+    item.fromCharacterId === from.id && item.toCharacterId === to.id &&
+    rgsCanCharacterSeeSocialSource(S, options.viewerCharacterId, item.sourceEventId)
+  ).sort((a,b) => String(a.timestamp || '').localeCompare(String(b.timestamp || '')));
+  if (!history.length) return null;
+  const dynamics = { id:pairId, fromCharacterId:from.id, toCharacterId:to.id, affectionDelta:0, trustDelta:0, respectDelta:0, resentmentDelta:0, fearDelta:0, updatedAt:'' };
+  for (const item of history) {
+    for (const [key,delta] of Object.entries(item.effects || {})) if (RGS_SOCIAL_DIMENSIONS.includes(key)) dynamics[key] = Math.max(-100,Math.min(100,dynamics[key] + (Number(delta) || 0)));
+    dynamics.updatedAt = String(item.timestamp || dynamics.updatedAt);
+  }
+  return dynamics;
 }
 function rgsValidateReactionConsequenceInput(S, reaction, outcome = {}) {
   if (outcome.emotionalEffects && !Object.entries(outcome.emotionalEffects).some(([key,value]) => RGS_EMOTION_DIMENSIONS.includes(key) && Number(value)!==0)) return {ok:false,reason:'valid_emotional_effect_required'};
