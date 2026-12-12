@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import vm from 'node:vm';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const main=fs.readFileSync(path.join(root,'main.js'),'utf8');
 const presets=fs.readFileSync(path.join(root,'data/world-modifier-presets.js'),'utf8');
@@ -29,4 +30,13 @@ for(const id of builtins){
   for(const item of list[1].matchAll(/'([a-z0-9_]+)'/g))assert.ok(ids.includes(item[1]),`preset ${id} uses existing modifier ${item[1]}`);
 }
 assert.ok(draft.includes('clone(input.worldComposition)'),'CreationDraft preserves modifier preset metadata inside worldComposition');
+const sandbox={localStorage:{getItem:()=>null,setItem:()=>{}},UWE_USER_WORLD_MODIFIERS:{}};
+vm.createContext(sandbox);
+vm.runInContext(composition,pandboxSafe(sandbox));
+function pandboxSafe(context){return context;}
+vm.runInContext(presets,sandbox);
+const audit=vm.runInContext('auditUweBuiltinWorldModifierPresets()',sandbox);
+assert.equal(audit.length,11,'all built-in presets are audited');
+for(const result of audit)assert.ok(result.valid,`preset ${result.id} resolves without hard composition errors: ${result.errors.join('; ')}`);
+
 console.log('PASS Phase I modifier preset contract: canonical IDs, preset dropdown, confirmation diff, custom save, composition resolver and draft persistence.');
