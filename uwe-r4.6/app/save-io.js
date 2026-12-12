@@ -70,7 +70,8 @@
       if (failures.length) throw new Error(failures.join('; '));
     }
 
-    async function replaceCampaignRecords(next, nextState, owner = null) {
+    async function replaceCampaignRecords(next, nextState) {
+      const owner = typeof app !== 'undefined' ? app : null;
       const prepared = prepareCampaignRecords(next);
       const previous = await snapshotCampaignRecords();
       const expectedRevision = Math.max(0, Number(owner?._campaignRevision ?? previous.campaignRevision?.v) || 0);
@@ -168,7 +169,7 @@
         const prepared = prepareCampaignRecords({ turns: data.turns || [], ents: data.ents || [], codex: data.codex || [] });
         const nextCfg = data.cfg && typeof data.cfg === 'object' && !Array.isArray(data.cfg) ? { ...data.cfg } : null;
         const nextProfile = data.profile && typeof data.profile === 'object' && !Array.isArray(data.profile) ? { ...data.profile } : null;
-        const previous = await replaceCampaignRecords(prepared, nextState, this);
+        const previous = await replaceCampaignRecords(prepared, nextState);
         const previousState = clone(this.state), previousCfg = clone(this.cfg), previousProfile = clone(this.profile);
         const previousUndo = clone(this.undoStack || []);
         const previousRecovery = { mode: this._recoveryMode, backupExported: this._recoveryBackupExported, rawState: this._recoveryRawState };
