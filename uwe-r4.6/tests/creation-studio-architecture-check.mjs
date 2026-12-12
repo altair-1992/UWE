@@ -23,6 +23,11 @@ const lifecycleChecks = [
 
   ['Creation Studio exposes saved draft, checkpoint and template actions', /function renderCreationDraftLifecycleTools[\s\S]*?Save draft[\s\S]*?Load draft[\s\S]*?Save checkpoint[\s\S]*?Restore checkpoint[\s\S]*?Save template[\s\S]*?Load template/.test(main)],
   ['Creation Studio exposes live autosave state and checkpoint/template management', main.includes('data-uwe-draft-autosave-status') && main.includes('updateCreationDraftAutosaveStatus') && main.includes('Manage checkpoints') && main.includes('Delete template')],
+  ['Creation Studio offers interrupted-session recovery from persisted drafts', main.includes('scheduleCreationDraftRecoveryCheck') && main.includes('RECOVER A PREVIOUS SESSION') && main.includes('findRecoverableCreationDraftEnvelopes') && main.includes('Keep current draft')],
+  ['saved drafts can be renamed or deleted', main.includes('Manage saved drafts') && main.includes('deleteCreationDraftEnvelope(selected.draftId)')],
+  ['AI world proposals capture their base revision and use a three-way rebase', main.includes('proposalBasePayload') && main.includes('proposalBaseRevision') && main.includes('rebaseCreationDraftProposalOntoEnvelope')],
+  ['AI proposal conflicts expose per-field local versus proposed choices', main.includes('FIELD CONFLICT REVIEW') && main.includes('Keep my current value') && main.includes('Use AI proposal') && main.includes('resolveCreationDraftProposalConflicts')],
+
   ['loading a draft or template restores its preset and variant configuration', /function applyLoadedCreationDraftEnvelope[\s\S]*?PRESETS\[payload\.presetId\][\s\S]*?resolveVariantPreset/.test(main)],
 ];
 for (const [label, ok] of lifecycleChecks) { console.log(`${ok?'PASS':'FAIL'} ${label}`); if (!ok) failed = true; }
