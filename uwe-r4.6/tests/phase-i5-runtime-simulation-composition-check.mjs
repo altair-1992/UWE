@@ -21,18 +21,22 @@ function loadComposition() {
 }
 
 function loadSimulation() {
+  const rgsCalls = [];
   const context = {
     console, JSON, Math, Number, String, Array, Object, Set, Map,
     cl: (value, min, max) => Math.max(min, Math.min(max, value)),
     getWorld: S => S.worldConfig || { calendar: { minutesPerDay: 1440, daysPerYear: 365, startYear: 1000 } },
-    npcAgeAt: (_S, _id, minute) => 20 + Math.floor(Math.max(0, minute) / (1440 * 365)),
-    normalizeNpcDossiers: () => {}
+    normalizeNpcDossiers: () => {},
+    rgsRunSocialSimulationCycle: (_state, options) => {
+      rgsCalls.push(options);
+      return { ok:true, processedEvents:2, reactionsCreated:3, cursor:'rgs-cursor-2', cycles:1 };
+    }
   };
   vm.createContext(context);
   vm.runInContext(read('engine/world-sim.js') + `
     globalThis.__api = { simulateWorldElapsed, simulateSettlementEconomyTick, normalizeWorldSimulation };
   `, context, { filename: 'world-sim.js' });
-  return context.__api;
+  return { ...context.__api, rgsCalls };
 }
 
 const composition = loadComposition();
