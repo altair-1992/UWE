@@ -59,14 +59,20 @@
 - Verified the legacy `abilities` and `opening` stage IDs still map to semantic destinations.
 - Updated stage navigation hints so Starting Situation, Special Advantages and Narrative Configuration describe their current field ownership accurately.
 
+### Increment 8 — Full semantic-stage browser traversal
+- Extended the Playwright Chromium workflow to navigate all ten semantic stages in Custom mode.
+- Asserted each of the first nine stage headings after navigation and verified the Review & Launch surface opens.
+- Kept the focused ownership checks for Narrative Configuration versus Starting Situation and the modifier preset dropdown.
+- All browser assertions passed in the integrated run below.
+
 ## Verification
 
-**Successful integrated run:** [48957381510](https://github.com/altair-1992/UWE/actions/runs/48957381510).
+**Successful integrated run:** [48957650769](https://github.com/altair-1992/UWE/actions/runs/48957650769).
 
 - RGS regression: 35 passed, 0 accepted baseline exceptions, 0 unaccepted failures.
 - Creation Studio and modifier preset contract checks passed.
 - Phase I3 Increment 3 through 7 semantic ownership checks passed.
-- Playwright Chromium loaded the standalone HTML over local HTTP; application boot, local storage, ten-stage navigation, Narrative Configuration/Starting Situation ownership and modifier preset dropdown checks passed.
+- Playwright Chromium loaded the standalone HTML over local HTTP; application boot, local storage, all ten semantic stage destinations, Review & Launch, Narrative Configuration/Starting Situation ownership and modifier preset dropdown checks passed.
 - Standalone HTML and complete source ZIP packaging passed; artifact upload succeeded.
 
 ## Remaining Phase I work
@@ -79,4 +85,4 @@
 
 ## Exit assessment
 
-Increments 5, 6 and 7 and the Playwright browser smoke checks passed in the integrated run above. Phase I3 remains open pending broader end-to-end acceptance across creation modes, persistence and mobile/WebView. Phase I and Phase R final acceptance remain open.
+Increments 5–8 and the Playwright browser smoke checks passed in the integrated run above. Phase I3 remains open pending broader end-to-end acceptance across creation modes, persistence and mobile/WebView. Phase I and Phase R final acceptance remain open.
