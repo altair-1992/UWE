@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>UWE Phase I4 multi-context IndexedDB upgrade acceptance</title>
+<style>body{font:16px system-ui,sans-serif;max-width:850px;margin:2rem auto;padding:0 1rem;color:#20242a}button{padding:.7rem 1rem}pre{white-space:pre-wrap;background:#f3f5f7;padding:1rem;border-radius:8px}.status{padding:.8rem;margin:1rem 0;border-radius:6px;background:#eee}.pass{background:#e5f5e9}.fail{background:#fde8e7}</style></head>
+<body><h1>Phase I4 — multi-context IndexedDB upgrade acceptance</h1>
+<p>This isolated test database validates blocked upgrades and cooperative connection release across separate same-origin browsing contexts. The production UWE database is not touched.</p>
+<button id="run">Run multi-context upgrade checks</button><div id="status" class="status">Not run yet.</div><pre id="log" aria-live="polite"></pre>
+<script>
+'use strict';
+const DB='uwe_i4_multicontext_upgrade_test';
+function log(s){document.querySelector('#log').textContent+=s+'\\n';}
+function assert(ok,msg){if(!ok)throw new Error(msg);log('PASS '+msg);}
+function openDb(version,upgrade){return new Promise((resolve,reject)=>{const req=indexedDB.open(DB,version);req.onupgradeneeded=()=>{if(upgrade)upgrade(req.result);};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error||new Error('open failed'));});}
+function deleteDb(){return new Promise((resolve,reject)=>{const req=indexedDB.deleteDatabase(DB);req.onsuccess=resolve;req.onerror=()=>reject(req.error);req.onblocked=()=>reject(new Error('Cleanup blocked by a leftover test connection'));});}
+function makeFrame(script){const frame=document.createElement('iframe');frame.style.display='none';frame.srcdoc='<script>'+script+'<\\/script>';document.body.append(frame);return frame;}
+function waitMessage(frame,type,timeout=5000){return new Promise((resolve,reject)=>{const timer=setTimeout(()=>{window.removeEventListener('message',handler);reject(new Error('Timed out waiting for context message: '+type));},timeout);function handler(event){if(event.source!==frame.contentWindow||event.data?.type!==type)return;clearTimeout(timer);window.removeEventListener('message',handler);resolve(event.data); }window.addEventListener('message',handler);});}
+async function run(){
+ const button=document.querySelector('#run'),status=document.querySelector('#status');button.disabled=true;document.querySelector('#log').textContent='';
+ let parentDb,frame,frame2;
+ try{
+  assert(!!indexedDB,'Native IndexedDB is available.');
+  await deleteDb();
+  parentDb=await openDb(2,db=>db.createObjectStore('records',{keyPath:'id'}));
+  parentDb.transaction('records','readwrite').objectStore('records').put({id:'persisted',value:'kept'});
+  await new Promise((resolve,reject)=>{const tx=parentDb.transaction('records','readonly');const req=tx.objectStore('records').get('persisted');req.onsuccess=()=>{try{assert(req.result?.value==='kept','Initial database and fixture are ready.');resolve();}catch(e){reject(e);}};req.onerror=()=>reject(req.error);});
+  const passiveScript="let db; indexedDB.open('"+DB+"',2).onsuccess=e=>{db=e.target.result;parent.postMessage({type:'passive-open'},'*')}; addEventListener('message',e=>{if(e.data?.type==='close-passive'){db?.close();parent.postMessage({type:'passive-closed'},'*')}});";
+  frame=makeFrame(passiveScript);
+  await waitMessage(frame,'passive-open');
+  let blocked=false,upgraded=false;
+  const upgradePromise=new Promise((resolve,reject)=>{const req=indexedDB.open(DB,3);req.onblocked=()=>{blocked=true;log('NOTICE upgrade was blocked while the older context held its connection');};req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains('upgrade3'))req.result.createObjectStore('upgrade3');};req.onsuccess=()=>{upgraded=true;resolve(req.result);};req.onerror=()=>reject(req.error||new Error('Version 3 upgrade failed'));});
+  await new Promise(resolve=>setTimeout(resolve,150));
+  assert(blocked,'A live older browsing context blocks the version upgrade.');
+  frame.contentWindow.postMessage({type:'close-passive'},'*');
+  await waitMessage(frame,'passive-closed');
+  const v3=await upgradePromise;
+  assert(upgraded && v3.version===3,'Blocked upgrade resumes and opens version 3 after the older context closes.');
+  v3.close();frame.remove();frame=null;
+  const cooperativeScript="let db; indexedDB.open('"+DB+"',3).onsuccess=e=>{db=e.target.result;db.onversionchange=()=>{db.close();parent.postMessage({type:'cooperative-closed'},'*')};parent.postMessage({type:'cooperative-open'},'*')};";
+  frame2=makeFrame(cooperativeScript);
+  await waitMessage(frame2,'cooperative-open');
+  parentDb=await openDb(3);
+  let parentVersionchange=false;
+  parentDb.onversionchange=()=>{parentVersionchange=true;parentDb.close();};
+  const v4Promise=new Promise((resolve,reject)=>{const req=indexedDB.open(DB,4);req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains('upgrade4'))req.result.createObjectStore('upgrade4');};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error||new Error('Version 4 upgrade failed'));});
+  await waitMessage(frame2,'cooperative-closed');
+  const v4=await v4Promise;
+  assert(parentVersionchange,'The current context receives versionchange and closes its stale connection.');
+  assert(v4.version===4,'A second upgrade completes after the older context cooperatively closes.');
+  v4.close();frame2.remove();frame2=null;
+  const reopened=await openDb(4);
+  assert(reopened.objectStoreNames.contains('records')&&reopened.objectStoreNames.contains('upgrade3')&&reopened.objectStoreNames.contains('upgrade4'),'All expected object stores remain available after the upgrades.');
+  const tx=reopened.transaction('records','readonly');
+  const saved=await new Promise((resolve,reject)=>{const req=tx.objectStore('records').get('persisted');req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});
+  assert(saved?.value==='kept','Existing campaign data survives blocked and successful version upgrades.');
+  reopened.close();status.className='status pass';status.textContent='All multi-context IndexedDB upgrade checks passed.';
+  log('RESULT PASS — blocked upgrade notification, manual connection release, versionchange cooperation, schema continuity and data persistence verified.');
+ }catch(error){status.className='status fail';status.textContent='Acceptance test failed: '+(error?.message||String(error));log('FAIL '+(error?.stack||error));}
+ finally{try{parentDb?.close();}catch{}frame?.remove();frame2?.remove();button.disabled=false;}
+}
+document.querySelector('#run').addEventListener('click',run);
+</script></body></html>

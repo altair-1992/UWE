@@ -71,6 +71,9 @@ jobs:
       - name: Run native IndexedDB transaction and reconnect acceptance
         working-directory: uwe-r4.6
         run: node tests/phase-i4-indexeddb-browser-check.mjs "$UWE_CHROME_BIN" tests/phase-i4-increment-7-indexeddb-acceptance.html
+      - name: Run multi-context IndexedDB upgrade and recovery acceptance
+        working-directory: uwe-r4.6
+        run: node tests/phase-i4-indexeddb-browser-check.mjs "$UWE_CHROME_BIN" tests/phase-i4-multicontext-upgrade-acceptance.html
       - name: Package standalone application
         working-directory: uwe-r4.6
         run: |
