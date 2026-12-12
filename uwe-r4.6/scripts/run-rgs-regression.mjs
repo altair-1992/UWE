@@ -54,7 +54,8 @@ console.log('UWE RGS regression baseline');
 console.log('Project root:', root);
 console.log('Discovered RGS tests:', testFiles.length);
 
-// No accepted baseline exceptions: every discovered RGS test failure is blocking.\nconst acceptedBaselineExceptions = new Map();
+// No accepted baseline exceptions: every discovered RGS test failure is blocking.
+const acceptedBaselineExceptions = new Map();
 
 const results = [];
 for (const name of testFiles) {
