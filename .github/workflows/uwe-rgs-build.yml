@@ -25,11 +25,11 @@ jobs:
         working-directory: uwe-r4.6
         shell: bash
         run: |
-          set +e
+          set -o pipefail
           node scripts/run-rgs-regression.mjs --no-build 2>&1 | tee rgs-regression.log
           test_status=${PIPESTATUS[0]}
           echo "exit_code=${test_status}" > rgs-regression-status.txt
-          exit 0
+          exit "${test_status}"
       - name: Build standalone application HTML
         working-directory: uwe-r4.6
         run: node build.mjs
