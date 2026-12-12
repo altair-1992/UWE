@@ -334,13 +334,28 @@ try {
   await rollbackPage.locator('.uwe-foundation-card').first().click();
   await rollbackCard.locator('input[placeholder="Character name"]').fill('Playwright Rollback Hero');
   await rollbackCard.locator('input[type="number"]').fill('31');
-  const rollbackBefore = await rollbackPage.evaluate(async () => ({
-    name: app.state.char?.name,
-    worldName: app.state.worldConfig?.name,
-    turns: (await all('turns')).map(item => item.id).sort(),
-    entities: (await all('ents')).map(item => item.id).sort(),
-    codex: (await all('codex')).map(item => item.id).sort()
-  }));
+  const rollbackBefore = await rollbackPage.evaluate(async () => {
+    const db = await new Promise((resolve, reject) => {
+      const request = indexedDB.open('uwe_v15_db', 2);
+      request.onsuccess = () => resolve(request.result);
+      request.onerror = () => reject(request.error);
+    });
+    const read = store => new Promise((resolve, reject) => {
+      const transaction = db.transaction(store, 'readonly');
+      const request = transaction.objectStore(store).getAll();
+      request.onsuccess = () => resolve(request.result);
+      request.onerror = () => reject(request.error);
+    });
+    const result = {
+      name: app.state.char?.name,
+      worldName: app.state.worldConfig?.name,
+      turns: (await read('turns')).map(item => item.id).sort(),
+      entities: (await read('ents')).map(item => item.id).sort(),
+      codex: (await read('codex')).map(item => item.id).sort()
+    };
+    db.close();
+    return result;
+  });
   await rollbackPage.evaluate(() => {
     app.__rollbackPlayCalled = false;
     app.play = async () => { app.__rollbackPlayCalled = true; };
@@ -352,15 +367,30 @@ try {
     null,
     { timeout: 20000 }
   );
-  const rollbackAfter = await rollbackPage.evaluate(async () => ({
-    name: app.state.char?.name,
-    worldName: app.state.worldConfig?.name,
-    turns: (await all('turns')).map(item => item.id).sort(),
-    entities: (await all('ents')).map(item => item.id).sort(),
-    codex: (await all('codex')).map(item => item.id).sort(),
-    quickStartActive: app._quickStartActive,
-    playCalled: app.__rollbackPlayCalled
-  }));
+  const rollbackAfter = await rollbackPage.evaluate(async () => {
+    const db = await new Promise((resolve, reject) => {
+      const request = indexedDB.open('uwe_v15_db', 2);
+      request.onsuccess = () => resolve(request.result);
+      request.onerror = () => reject(request.error);
+    });
+    const read = store => new Promise((resolve, reject) => {
+      const transaction = db.transaction(store, 'readonly');
+      const request = transaction.objectStore(store).getAll();
+      request.onsuccess = () => resolve(request.result);
+      request.onerror = () => reject(request.error);
+    });
+    const result = {
+      name: app.state.char?.name,
+      worldName: app.state.worldConfig?.name,
+      turns: (await read('turns')).map(item => item.id).sort(),
+      entities: (await read('ents')).map(item => item.id).sort(),
+      codex: (await read('codex')).map(item => item.id).sort(),
+      quickStartActive: app._quickStartActive,
+      playCalled: app.__rollbackPlayCalled
+    };
+    db.close();
+    return result;
+  });
   assert.equal(rollbackAfter.name, rollbackBefore.name, 'failed campaign save restores the previous in-memory character');
   assert.equal(rollbackAfter.worldName, rollbackBefore.worldName, 'failed campaign save restores the previous world configuration');
   assert.deepEqual(rollbackAfter.turns, rollbackBefore.turns, 'failed campaign save restores previous turn records');
