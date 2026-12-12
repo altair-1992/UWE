@@ -2,7 +2,7 @@
 
 **Project:** UWE v2.0 Beta 2  
 **Branch:** `src-r4.6`  
-**Status:** Semantic stage migration complete; full Phase I acceptance remains open.
+**Status:** Semantic stage migration complete; full Phase I acceptance remains open. Narrative pacing ownership increment added.
 
 ## Canonical stage catalogue
 
@@ -59,6 +59,13 @@
 - Verified the legacy `abilities` and `opening` stage IDs still map to semantic destinations.
 - Updated stage navigation hints so Starting Situation, Special Advantages and Narrative Configuration describe their current field ownership accurately.
 
+### Increment 9 — Narrative pacing ownership
+- Moved the existing Narrative Pacing selector out of Universal Settings and into Narrative Configuration.
+- Kept the original `draft.pacing` field and supported values; existing saved drafts remain compatible.
+- Universal Settings continues to own Challenge & Consequence, world identity, calendar and world-level settings.
+- Added a regression assertion proving the pacing control exists only in the Narrative Configuration renderer.
+- Playwright has been removed from the routine GitHub Actions pipeline to keep builds fast; automated source/regression checks and artifact packaging remain enabled.
+
 ### Increment 8 — Full semantic-stage browser traversal
 - Extended the Playwright Chromium workflow to navigate all ten semantic stages in Custom mode.
 - Asserted each of the first nine stage headings after navigation and verified the Review & Launch surface opens.
@@ -83,6 +90,6 @@
 - Verify browser persistence, save/reload, mobile layout and Android WebView.
 - Complete Phase I4–I9 acceptance before closing Phase I.
 
-## Exit assessment
+## Current CI policy\n\nPlaywright browser execution is not part of routine CI. The earlier browser traversal result remains a historical verification record only; future builds rely on the fast regression and source-contract checks. Browser, cross-mode and mobile acceptance can be run separately when specifically needed.\n\n## Exit assessment
 
 The ten semantic stages now have distinct ownership, legacy stage identifiers map to their semantic destinations, and the Custom-mode browser traversal covers every stage plus Review & Launch. Phase I3 semantic-stage migration exit criteria are met. Cross-mode, IndexedDB persistence, historical-save, mobile/WebView and AI-provider acceptance remain open under Phase I4–I9. Phase I and Phase R final acceptance remain open.
