@@ -8,6 +8,8 @@ function rgsRecordEvidence(S, input = {}, options = {}) {
   const r = rgsEnsureState(S);
   if (!r) return { ok: false, reason: 'invalid_state' };
   const id = String(input.id || `rgs_evidence_${rgsCreateEventId()}`).trim().slice(0, 180);
+  const eventId = String(options.eventId || input.eventId || `evt_${id}`).slice(0, 180);
+  if (r.eventJournal.some(event => event.id === eventId)) return { ok: true, duplicate: true, eventId, evidence: r.evidenceById[id] || null };
   if (!id || r.evidenceById[id]) return { ok: false, reason: r.evidenceById[id] ? 'evidence_id_conflict' : 'invalid_evidence_id' };
   const factId = String(input.factId || '').trim().slice(0, 180);
   const description = String(input.description || '').trim().slice(0, 1200);
@@ -19,8 +21,6 @@ function rgsRecordEvidence(S, input = {}, options = {}) {
   const actor = options.actorCharacterId || input.recordedByCharacterId || source.id || '';
   const actorResolved = actor ? rgsResolveCharacterId(S, actor) : { ok: true, id: '' };
   if (!actorResolved.ok) return { ok: false, reason: `actor_${actorResolved.reason}` };
-  const eventId = String(options.eventId || input.eventId || `evt_${id}`).slice(0, 180);
-  if (r.eventJournal.some(event => event.id === eventId)) return { ok: true, duplicate: true, eventId, evidence: r.evidenceById[id] || null };
   const evidence = {
     id, factId, type, description,
     sourceCharacterId: source.id,
@@ -66,6 +66,8 @@ function rgsCreateRumour(S, input = {}, options = {}) {
   const r = rgsEnsureState(S);
   if (!r) return { ok: false, reason: 'invalid_state' };
   const id = String(input.id || `rgs_rumour_${rgsCreateEventId()}`).trim().slice(0, 180);
+  const eventId = String(options.eventId || input.eventId || `evt_${id}`).slice(0, 180);
+  if (r.eventJournal.some(event => event.id === eventId)) return { ok: true, duplicate: true, eventId, rumour: r.rumoursById[id] || null };
   if (!id || r.rumoursById[id]) return { ok: false, reason: r.rumoursById[id] ? 'rumour_id_conflict' : 'invalid_rumour_id' };
   const factId = String(input.factId || '').trim().slice(0, 180);
   const claim = String(input.claim || input.text || '').trim().slice(0, 1200);
@@ -82,8 +84,6 @@ function rgsCreateRumour(S, input = {}, options = {}) {
     if (!recipient.ok) return { ok: false, reason: `recipient_${recipient.reason}` };
     if (!recipients.includes(recipient.id)) recipients.push(recipient.id);
   }
-  const eventId = String(options.eventId || input.eventId || `evt_${id}`).slice(0, 180);
-  if (r.eventJournal.some(event => event.id === eventId)) return { ok: true, duplicate: true, eventId, rumour: r.rumoursById[id] || null };
   const rumour = {
     id, factId, claim, createdByCharacterId: creator.id, originCharacterId: origin.id,
     evidenceIds, credibility: Math.max(0, Math.min(100, Number(input.credibility ?? 30) || 0)),
@@ -107,7 +107,7 @@ function rgsTransmitRumour(S, input = {}, options = {}) {
   const sender = rgsResolveCharacterId(S, input.senderCharacterId);
   if (!sender.ok) return { ok: false, reason: `sender_${sender.reason}` };
   const senderKnowledge = rgsGetKnowledge(S, sender.id, `rumour:${rumourId}`);
-  if (!senderKnowledge || !['known', 'believed', 'suspected'].includes(senderKnowledge.state)) return { ok: false, reason: 'sender_unaware_of_rumour' };
+  if (!senderKnowledge || !['known', 'believed', 'suspected', 'disputed'].includes(senderKnowledge.state)) return { ok: false, reason: 'sender_unaware_of_rumour' };
   const rawRecipients = Array.isArray(input.recipientCharacterIds) ? input.recipientCharacterIds : [];
   if (!rawRecipients.length) return { ok: false, reason: 'recipients_required' };
   const recipients = [];
@@ -122,13 +122,14 @@ function rgsTransmitRumour(S, input = {}, options = {}) {
   const eventId = String(options.eventId || input.eventId || rgsCreateEventId()).slice(0, 180);
   if (r.eventJournal.some(event => event.id === eventId)) return { ok: true, duplicate: true, eventId };
   const timestamp = String(options.timestamp ?? S.t ?? 0).slice(0, 100), records = [];
+  const transmissionConfidence = Math.max(0, Math.min(100, Number(input.confidence ?? Math.round(rumour.credibility * 0.7)) || 0));
   for (const characterId of recipients) {
     const prior = rgsGetKnowledge(S, characterId, `rumour:${rumourId}`);
-    const result = rgsSetKnowledge(S, { characterId, factId: `rumour:${rumourId}`, state, confidence: input.confidence ?? Math.max(0, Math.min(100, Math.round(rumour.credibility * 0.7))), source: `transmitted_by:${sender.id}`, evidence: [rumour.claim], discoveredAt: timestamp }, { timestamp });
+    const result = rgsSetKnowledge(S, { characterId, factId: `rumour:${rumourId}`, state, confidence: transmissionConfidence, source: `transmitted_by:${sender.id}`, evidence: [rumour.claim], discoveredAt: timestamp }, { timestamp });
     if (!result.ok) return result;
     records.push({ ...result.record, wasKnown: !!prior });
   }
-  const transmission = { eventId, senderCharacterId: sender.id, recipientCharacterIds: recipients, timestamp, recipientState: state, confidence: input.confidence ?? Math.max(0, Math.min(100, Math.round(rumour.credibility * 0.7))) };
+  const transmission = { eventId, senderCharacterId: sender.id, recipientCharacterIds: recipients, timestamp, recipientState: state, confidence: transmissionConfidence };
   rumour.transmissions.push(transmission); rumour.transmissions = rumour.transmissions.slice(-200);
   rumour.transmissionCount += recipients.length; rumour.updatedAt = timestamp;
   const event = rgsAppendDomainEvent(S, { id: eventId, type: 'relationship.rumour.transmitted', timestamp, actorCharacterId: sender.id, payload: { rumourId, recipientCharacterIds: recipients, recipientState: state }, visibility: rumour.secrecy });
