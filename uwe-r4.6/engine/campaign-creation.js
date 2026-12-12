@@ -296,6 +296,11 @@ function buildCampaignCandidateFromDraft(rawDraft, basePreset, setupMode = 'basi
       }
 
 
+  // The initial normalizeState call runs before the wizard party is assembled.
+  // Re-run RGS normalization now so Stage 7 party-profile links become canonical
+  // campaign relationship/parentage facts before the candidate is persisted.
+  if (typeof rgsNormalizeState === 'function') rgsNormalizeState(freshState);
+
   const keepLore = clone(Array.isArray(existingLore) ? existingLore : []);
   const draftLore = Array.isArray(draft.importedLore) ? clone(draft.importedLore) : [];
   freshState.lorebook = [...keepLore, ...draftLore.filter(e => !keepLore.some(old => old.id === e.id))];
