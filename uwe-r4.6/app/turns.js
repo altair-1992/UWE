@@ -89,8 +89,8 @@
             trainTechniques(this.state, cleanInput, outLog);
             if (typeof recordUweGameplaySkillPractice === 'function') {
               const progressionEvents = recordUweGameplaySkillPractice(this.state, cleanInput, outLog);
-              for (const event of progressionEvents.filter(item => item?.type === 'stage_advanced')) {
-                if (typeof notify === 'function') notify(event.description || 'A skill mastery stage advanced.', 'success');
+              for (const event of progressionEvents.filter(item => item?.type === 'stage_advanced' || item?.metadata?.abilityId)) {
+                if (typeof notify === 'function') notify(event.description || (event.metadata?.abilityId ? 'A new ability has been unlocked.' : 'A skill mastery stage advanced.'), 'success');
               }
             }
           }
