@@ -70,7 +70,8 @@ const rendered = document.body.children[0].textContent;
 for (const label of ['Emotional history', 'Trust, affection & respect history', 'NPC reaction history', 'Recorded event history']) {
   assert.ok(rendered.includes(label), `dossier includes ${label}`);
 }
-assert.ok(rendered.includes('event:known-secret'), 'known secret event is visible');\nassert.ok(rendered.includes('event:private-known'), 'private event involving the character is visible');
+assert.ok(rendered.includes('event:known-secret'), 'known secret event is visible');
+assert.ok(rendered.includes('event:private-known'), 'private event involving the character is visible');
 assert.ok(!rendered.includes('event:hidden-secret'), 'unknown secret event is hidden');
 assert.ok(rendered.includes('secret-known'), 'known secret relationship is visible');
 assert.ok(!rendered.includes('secret-hidden'), 'unknown secret relationship is hidden');
