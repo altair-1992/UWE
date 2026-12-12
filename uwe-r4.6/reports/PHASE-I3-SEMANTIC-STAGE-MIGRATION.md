@@ -1,56 +1,69 @@
-# Phase I3 — Semantic Creation Stage Migration (Increment 1)
+# Phase I3 — Semantic Creation Stage Migration
 
-## Implemented
+**Project:** UWE v2.0 Beta 2  
+**Branch:** `src-r4.6`  
+**Status:** Increment 5 implemented; automated acceptance in progress. Phase I remains open.
+
+## Canonical stage catalogue
+
+1. World Foundation
+2. World Modifiers
+3. Story Premise
+4. Protagonist Archetype
+5. Character Identity & Background
+6. Progression & Abilities
+7. Starting Situation & Affiliations
+8. Special Advantages
+9. Narrative Configuration
+10. Review & Launch
+
+## Implemented increments
+
+### Increment 1 — Navigation and first independent renderers
+- Replaced the legacy eight-stage navigation catalogue with ten canonical semantic stage IDs.
+- World Foundation owns foundation selection, universal world settings and genre/foundation details.
+- World Modifiers owns the modifier picker.
+- Story Premise owns premise selection, objectives, custom world premise, preset canon, world rules and document import.
+- Legacy in-memory stage identifiers continue to map to their semantic destinations.
+
+### Increment 2 — Archetype and identity
+- Protagonist Archetype and Character Identity & Background have distinct semantic destinations and render paths.
+- The shared CreationDraft remains the data contract across creation modes.
+- Archetype catalogue parity and final field ownership remain acceptance work.
+
+### Increment 3 — Special Advantages and Starting Situation
+- Moved adaptive world/character detail fields and the custom advantage/secret inheritance editor into Special Advantages.
+- Moved family/house, spouse/partner, ally/mentor/rival and starting assets into Starting Situation & Affiliations.
+- Starting Situation retains location, origin, faction/rank, companions and starting-party relationship configuration.
 
 ### Increment 4 — Progression & Abilities boundary cleanup
-- Removed the duplicate legacy profession selector from the Progression & Abilities renderer; profession selection remains in the dedicated character architecture/profile controls.
-- Moved starting equipment selection out of Progression & Abilities into Starting Situation & Affiliations, alongside other starting assets and affiliations.
-- Kept primary, secondary and social progression framework selection, starting attributes/aptitudes, traits and starting technique in Progression & Abilities.
-- Added regression assertions for this ownership boundary.
+- Removed the duplicate profession selector from Progression & Abilities; profession selection remains with character profile/archetype controls.
+- Moved starting equipment selection into Starting Situation & Affiliations.
+- Progression & Abilities retains advancement frameworks, attributes/aptitudes, traits and starting technique.
 
-
-### Increment 3 — Special Advantages and Starting Situation ownership
-- Moved adaptive world/character detail fields, the unrestricted custom advantage editor, and secret inheritance editor out of the mixed Identity renderer into the dedicated Special Advantages stage.
-- Moved the legacy family/house, spouse/partner, ally/mentor/rival and starting asset controls into Starting Situation & Affiliations, alongside location, origin, faction and rank.
-- Kept the new unified party relationship editor and companion configuration under Starting Situation.
-- Added regression assertions to prevent advantage controls from leaking back into Identity and to verify the stage ownership boundary.
-
-- Replaced the eight-stage legacy navigation catalogue with the ten canonical semantic stage IDs: `foundation`, `modifiers`, `premise`, `archetype`, `identity`, `progression`, `starting_situation`, `advantages`, `narrative`, and `review`.
-- Implemented independent renderers for World Foundation, World Modifiers, and Story Premise.
-- World Foundation owns the foundation picker, universal world settings, and genre/foundation detail controls.
-- World Modifiers owns the modifier picker.
-- Story Premise owns premise selection, campaign objectives, custom world premise, preset canon, world rules, and document import.
-- Preserved the shared creation draft and existing control callbacks. Existing mixed legacy renderers remain reachable through semantic mappings: identity; progression/abilities; location plus origin; bonds; and opening/narrative.
-- Added an explicit archetype-stage placeholder explaining that the dedicated archetype catalogue has not yet been migrated. No duplicate controls are presented as a completed archetype implementation.
-- Review stage opens the existing campaign review flow.
-- Updated legacy stage migration so old in-memory stage identifiers route to the corresponding semantic stage.
+### Increment 5 — Narrative Configuration separation
+- Narrative Configuration now has its own renderer for narrative profiles/styles and their fine-tuning controls.
+- Narrative style selections and control values continue to use the existing `draft.worldComposition.narrativeStyles` and `draft.worldComposition.narrativeControls` fields; no duplicate draft fields were introduced.
+- Starting Situation now explicitly includes the existing opening renderer: starting scenario, opening event and custom opening hook/scene.
+- The opening renderer no longer owns narrative-style controls.
+- Regression assertions cover both sides of this ownership boundary.
 
 ## Verification
 
-- Latest integrated run: [48954349164](https://github.com/altair-1992/UWE/actions/runs/48954349164) — 35/35 RGS tests passed, Phase I3 semantic-stage checks passed, modifier preset checks passed, standalone HTML and source ZIP packaging passed.
+- RGS regression suite: 35 passed in the latest previously successful integrated build.
+- Creation Studio and modifier preset contract checks: passed in the latest previously successful integrated build.
+- Phase I3 semantic stage checks now include Increment 5 and are wired into GitHub Actions.
+- Playwright Chromium smoke testing has been added to the build workflow. The initial runner attempts were cancelled during browser startup/navigation; a follow-up changed the test to serve the standalone HTML over local HTTP. A successful Playwright run is still required before treating browser verification as passed.
+- Standalone HTML and source ZIP packaging remain part of the workflow after the browser test.
 
-- Increment 3 adds explicit assertions for Special Advantages ownership and Starting Situation ownership. These run in the CI workflow with the existing Phase I3 migration test.
+## Remaining Phase I work
 
-- `node --check main.js`: passed.
-- `node --check data/creation-draft.js`: passed.
-- Full recursive `tests/**/*.mjs` suite: 0 failures.
-- Build via `node build.mjs`: passed.
-- Added `tests/phase-i3-semantic-stage-migration-check.mjs` to verify the ten-stage catalogue, first three independent renderers, and preservation mappings.
-
-## Remaining work / limitations
-- Progression & Abilities has had its obvious profession/equipment leakage removed, but its remaining controls still need a full parity and data-flow audit.
-
-- Progression & Abilities still needs its own dedicated renderer; it currently reuses the former abilities renderer and has not yet been audited for mixed identity/advantage fields.
-- Narrative Configuration still maps to the former opening renderer and requires a focused ownership audit.
-
-- This is the first renderer migration increment, not completion of all ten stages.
-- Protagonist Archetype is currently an explicit placeholder; a dedicated archetype selector and its data contract remain to be implemented.
-- Progression & Abilities still uses the former combined abilities renderer, including some character build controls; these need semantic separation.
-- Starting Situation & Affiliations currently combines the former location and origin renderers.
-- Special Advantages currently maps to the former bonds renderer; advantage-specific controls need their own ownership and separation.
-- Narrative Configuration currently maps to the former opening renderer; narrative-style configuration must be moved into it from its current mixed ownership.
-- Review & Launch opens the existing review flow, but final launch validation and the rest of Phase I migration remain outstanding.
-- Legacy renderers and identifiers are intentionally retained until each replacement is complete and parity/regression checks pass. No premature deletion was performed.
+- Complete field ownership and data-flow audits for Archetype, Identity, Progression, Starting Situation and Special Advantages.
+- Finish Review & Launch validation and campaign handoff.
+- Verify Guided, Custom, AI-assisted and Quick Start creation paths end-to-end.
+- Verify browser persistence, save/reload, mobile layout and Android WebView.
+- Complete Phase I4–I9 acceptance before closing Phase I.
 
 ## Exit assessment
-The ten-stage navigation framework and the first three stage boundaries are in place. Phase I is still in progress; the legacy system has not been fully removed.
+
+Increment 5 is implemented in source and regression assertions have been added. The latest successful CI build has not yet validated this increment or the Playwright smoke test. Phase I3 remains open pending a successful integrated run and end-to-end acceptance. Phase I and Phase R final acceptance remain open.
