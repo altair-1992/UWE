@@ -28,7 +28,9 @@ const browser = await chromium.launch({
 const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
 page.setDefaultTimeout(10000);
 const pageErrors = [];
-page.on('pageerror', error => pageErrors.push(error.message));
+const consoleErrors = [];
+page.on('pageerror', error => pageErrors.push(error.stack || error.message));
+page.on('console', message => { if (message.type() === 'error') consoleErrors.push(message.text()); });
 
 try {
   const response = await page.goto(`http://127.0.0.1:${address.port}/`, {
@@ -54,12 +56,14 @@ try {
       }
     })()
   }));
+  console.log('Playwright diagnostics:', JSON.stringify({ title: result.title, bodyText: result.bodyText.slice(0, 1200), pageErrors, consoleErrors }, null, 2));
   assert.match(result.title, /Universal World Engine|UWE/i, 'application title is present');
   assert.ok(result.bodyText.trim().length > 40, 'application rendered visible body content');
   assert.match(result.bodyText, /Universal World Engine|Creation|World|Campaign|UWE/i, 'recognizable application shell rendered');
   assert.ok(result.bodyChildren > 0, 'document body has rendered children');
   assert.equal(result.storageAvailable, true, 'browser storage is available');
   assert.deepEqual(pageErrors, [], 'no uncaught JavaScript page errors');
+  assert.deepEqual(consoleErrors, [], 'no browser console errors');
 
   console.log('PASS Playwright standalone browser smoke test');
   console.log(JSON.stringify({ title: result.title, readyState: result.readyState, bodyChildren: result.bodyChildren, storageAvailable: result.storageAvailable, pageErrors }, null, 2));
