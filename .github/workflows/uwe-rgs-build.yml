@@ -30,12 +30,15 @@ jobs:
           test_status=${PIPESTATUS[0]}
           echo "exit_code=${test_status}" > rgs-regression-status.txt
           exit "${test_status}"
-      - name: Run Creation Studio and modifier preset contract checks
+      - name: Run Creation Studio architecture and semantic migration checks
         working-directory: uwe-r4.6
         run: |
+          node tests/creation-studio-architecture-check.mjs
           node tests/creation-composition-ui-check.mjs
           node tests/world-modifier-presets-check.mjs
+          node tests/phase-i2-draft-envelope-check.mjs
           node tests/phase-i3-semantic-stage-migration-check.mjs
+          node tests/phase-i3-increment-2-archetype-identity-check.mjs
       - name: Run Phase I4 CreationDraft and persistence acceptance contracts
         working-directory: uwe-r4.6
         run: |
