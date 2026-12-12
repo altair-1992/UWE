@@ -17,3 +17,9 @@ assert.match(source,/stageRenderers\.starting_situation\s*=\s*\(\)\s*=>\s*\{\s*s
 const identityRenderer=source.slice(source.indexOf('identity: () => {'),source.indexOf('origin: () => {'));
 assert.doesNotMatch(identityRenderer,/renderAdaptiveCreationFields\(draft,preset\)|renderCheatCard\(draft,preset\)/,'Identity no longer renders special advantage controls');
 console.log('Phase I3 increment 3 checks passed: Special Advantages and Starting Situation have independent semantic ownership.');
+
+const progressionRenderer=source.slice(source.indexOf('abilities: () => {'),source.indexOf('location: () => {'));
+assert.doesNotMatch(progressionRenderer,/profCombo|itemCombo|L\.profession|L\.gear/,'Progression & Abilities no longer owns profession or starting equipment controls');
+assert.match(source,/const startingGear = makeDropdownWithTextInput\(schema\.gear,[\s\S]*?h\('label',\{\},L\.gear\),startingGear\.element/,'Starting Situation owns the starting equipment selector');
+assert.match(source,/stageRenderers\.progression = stageRenderers\.abilities/,'Progression & Abilities remains a dedicated semantic stage mapping');
+console.log('Phase I3 increment 4 checks passed: progression owns advancement and abilities; profession and starting gear belong to their semantic stages.');
