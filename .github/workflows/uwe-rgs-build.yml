@@ -30,6 +30,11 @@ jobs:
           test_status=${PIPESTATUS[0]}
           echo "exit_code=${test_status}" > rgs-regression-status.txt
           exit "${test_status}"
+      - name: Run Creation Studio and modifier preset contract checks
+        working-directory: uwe-r4.6
+        run: |
+          node tests/creation-composition-ui-check.mjs
+          node tests/world-modifier-presets-check.mjs
       - name: Build standalone application HTML
         working-directory: uwe-r4.6
         run: node build.mjs
@@ -38,15 +43,15 @@ jobs:
         run: |
           test -s dist/UWE-v2.0-beta2-phase-H5.6l-content-integration.html
           mkdir -p release
-          cp dist/UWE-v2.0-beta2-phase-H5.6l-content-integration.html release/UWE-v2.0-beta2-Phase-R8.html
+          cp dist/UWE-v2.0-beta2-phase-H5.6l-content-integration.html release/UWE-v2.0-beta2-Phase-I4-Modifier-Presets.html
       - name: Package complete source tree
         run: |
-          zip -qr UWE-v2.0-beta2-Phase-R8-source.zip uwe-r4.6 \
+          zip -qr UWE-v2.0-beta2-Phase-I4-Modifier-Presets-source.zip uwe-r4.6 \
             -x 'uwe-r4.6/.git/*' 'uwe-r4.6/node_modules/*' 'uwe-r4.6/dist/*'
       - name: Upload standalone app, source archive and test log
         uses: actions/upload-artifact@v4
         with:
-          name: UWE-v2.0-beta2-Phase-R8-build
+          name: UWE-v2.0-beta2-Phase-I4-Modifier-Presets-build
           path: |
             uwe-r4.6/release/UWE-v2.0-beta2-Phase-R8.html
             uwe-r4.6/rgs-regression.log
