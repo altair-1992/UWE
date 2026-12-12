@@ -77,7 +77,7 @@ async function seedOriginal(){
       return idbHandlePromise;
     }
 
-    async function replaceCampaignData(next, nextState, previous = {}) {
+    async function replaceCampaignData(next, nextState, previous = {}, expectedRevision) {
       const backend = getStorageSystem();
       if (backend !== 'indexeddb' && backend !== 'indexeddb_only') return false;
       const db = await openIDB();
@@ -85,21 +85,40 @@ async function seedOriginal(){
         if (backend === 'indexeddb_only') throw new Error('IndexedDB is unavailable; campaign replacement was not started.');
         return false;
       }
-      const stores = ['turns', 'ents', 'codex', 'kv'];
+      const expected = Math.max(0, Number(expectedRevision ?? previous.campaignRevision?.v) || 0);
+      let nextRevision = expected + 1;
       await new Promise((resolve, reject) => {
-        let tx;
+        let tx, conflict = false;
         try {
-          tx = db.transaction(stores, 'readwrite');
-          for (const store of ['turns', 'ents', 'codex']) {
-            const objectStore = tx.objectStore(store);
-            objectStore.clear();
-            for (const row of (next[store] || [])) objectStore.put(clone(row));
-          }
-          if (nextState === undefined || nextState === null) tx.objectStore('kv').delete('state');
-          else tx.objectStore('kv').put({ k: 'state', v: clone(nextState) });
+          tx = db.transaction(['turns', 'ents', 'codex', 'kv'], 'readwrite');
+          const kv = tx.objectStore('kv');
+          const revisionRequest = kv.get('campaignRevision');
+          revisionRequest.onsuccess = () => {
+            const current = Math.max(0, Number(revisionRequest.result?.v) || 0);
+            if (current !== expected) {
+              conflict = true;
+              try { tx.abort(); } catch (_) {}
+              return;
+            }
+            nextRevision = current + 1;
+            for (const store of ['turns', 'ents', 'codex']) {
+              const objectStore = tx.objectStore(store);
+              objectStore.clear();
+              for (const row of (next[store] || [])) objectStore.put(clone(row));
+            }
+            if (nextState === undefined || nextState === null) kv.delete('state');
+            else kv.put({ k: 'state', v: clone(nextState) });
+            kv.put({ k: 'campaignRevision', v: nextRevision });
+          };
+          revisionRequest.onerror = () => { try { tx.abort(); } catch (_) {} };
           tx.oncomplete = () => resolve(true);
-          tx.onerror = () => reject(tx.error || new Error('Atomic campaign replacement failed.'));
-          tx.onabort = () => reject(tx.error || new Error('Atomic campaign replacement was aborted.'));
+          tx.onerror = tx.onabort = () => {
+            if (conflict) {
+              const error = new Error('This campaign was changed in another UWE tab. Reload the campaign before replacing or importing it.');
+              error.code = 'UWE_SAVE_CONFLICT';
+              reject(error);
+            } else reject(tx.error || new Error('Atomic campaign replacement failed.'));
+          };
         } catch (err) {
           try { tx?.abort(); } catch (_) {}
           reject(err);
@@ -107,16 +126,12 @@ async function seedOriginal(){
       });
       for (const store of ['turns', 'ents', 'codex']) {
         memStore[store].clear();
-        for (const row of (next[store] || [])) {
-          memStore[store].set(row.id, clone(row));
-        }
+        for (const row of (next[store] || [])) memStore[store].set(row.id, clone(row));
         if (backend !== 'indexeddb_only') {
           for (const row of (previous[store] || [])) {
             try { localStorage.removeItem(`uwe15_${store}_${row.id}`); localStorage.removeItem(`uwe14a_${store}_${row.id}`); localStorage.removeItem(`uwe13c_${store}_${row.id}`); } catch (_) {}
           }
-          for (const row of (next[store] || [])) {
-            safeLocalStorageSet(`uwe15_${store}_${row.id}`, JSON.stringify(localMirrorValue(store, row)));
-          }
+          for (const row of (next[store] || [])) safeLocalStorageSet(`uwe15_${store}_${row.id}`, JSON.stringify(localMirrorValue(store, row)));
         }
       }
       if (nextState === undefined || nextState === null) {
@@ -129,8 +144,11 @@ async function seedOriginal(){
         memStore.kv.set('state', stateRecord);
         if (backend !== 'indexeddb_only') safeLocalStorageSet('uwe15_kv_state', JSON.stringify(localMirrorValue('kv', stateRecord)));
       }
+      const revisionRecord = { k: 'campaignRevision', v: nextRevision };
+      memStore.kv.set('campaignRevision', revisionRecord);
+      if (backend !== 'indexeddb_only') safeLocalStorageSet('uwe15_kv_campaignRevision', JSON.stringify(revisionRecord));
       invalidateStoreReadCache();
-      return true;
+      return nextRevision;
     }
 
 async function run(){
@@ -143,21 +161,25 @@ async function run(){
   assert((await readAll('turns')).some(x=>x.id==='turn-before'),'Initial campaign fixture was persisted.');
   let failed=false;
   try{
-   await replaceCampaignData({turns:[{id:'turn-after'}],ents:[{name:'invalid row without keyPath id'}],codex:[{id:'lore-after'}]},{campaign:'after'});
+   await replaceCampaignData({turns:[{id:'turn-after'}],ents:[{name:'invalid row without keyPath id'}],codex:[{id:'lore-after'}]},{campaign:'after'}, {}, 0);
   }catch(error){failed=true;log('EXPECTED ABORT: '+(error?.message||String(error)));}
   assert(failed,'Invalid candidate caused the replacement transaction to fail.');
   assert((await readAll('turns')).some(x=>x.id==='turn-before'),'Failed replacement preserved original turns.');
   assert((await readAll('ents')).some(x=>x.id==='npc-before'),'Failed replacement preserved original entities.');
   assert((await readAll('codex')).some(x=>x.id==='lore-before'),'Failed replacement preserved original codex.');
   assert((await readAll('kv')).find(x=>x.k==='state')?.v?.campaign==='before','Failed replacement preserved original campaign state.');
-  const committed=await replaceCampaignData({turns:[{id:'turn-after',text:'new turn'}],ents:[{id:'npc-after',name:'New NPC'}],codex:[{id:'lore-after',title:'New lore'}]},{campaign:'after'});
-  assert(committed===true,'Valid campaign replacement committed successfully.');
+  const committed=await replaceCampaignData({turns:[{id:'turn-after',text:'new turn'}],ents:[{id:'npc-after',name:'New NPC'}],codex:[{id:'lore-after',title:'New lore'}]},{campaign:'after'}, {}, 0);
+  assert(committed===1,'Valid campaign replacement committed and advanced campaign revision to 1.');
   assert((await readAll('turns')).length===1 && (await readAll('turns'))[0].id==='turn-after','Successful replacement replaced turns.');
   assert((await readAll('ents')).length===1 && (await readAll('ents'))[0].id==='npc-after','Successful replacement replaced entities.');
   assert((await readAll('codex')).length===1 && (await readAll('codex'))[0].id==='lore-after','Successful replacement replaced codex.');
   const kv=await readAll('kv');
   assert(kv.find(x=>x.k==='state')?.v?.campaign==='after','Successful replacement updated campaign state.');
   assert(kv.find(x=>x.k==='cfg')?.v?.theme==='dark','Unrelated settings key was preserved.');
+  assert(kv.find(x=>x.k==='campaignRevision')?.v===1,'Campaign replacement revision advanced atomically.');
+  let staleRejected=false;try{await replaceCampaignData({turns:[{id:'stale'}],ents:[],codex:[]},{campaign:'stale'}, {}, 0);}catch(error){staleRejected=error?.code==='UWE_SAVE_CONFLICT';}
+  assert(staleRejected,'Stale replacement revision is rejected without overwriting the committed campaign.');
+  assert((await readAll('turns'))[0]?.id==='turn-after','Stale replacement leaves committed campaign records unchanged.');
   const db=await openIDB();db.close();idbHandlePromise=null;
   memStore.kv.clear();memStore.turns.clear();memStore.ents.clear();memStore.codex.clear();
   const turnsAfterRestart=await readAll('turns');const stateAfterRestart=(await readAll('kv')).find(x=>x.k==='state');
