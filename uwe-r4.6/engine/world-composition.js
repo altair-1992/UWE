@@ -385,8 +385,11 @@ function resolveUweWorldComposition(selection = {}) {
   const premiseInteractions = (typeof UWE_PREMISE_INTERACTIONS !== 'undefined' ? UWE_PREMISE_INTERACTIONS : [])
     .filter(rule => selected.premises.includes(rule.a) && selected.premises.includes(rule.b));
   for (const rule of premiseInteractions) issues.push({severity:'warning',code:'premise_interaction',optionId:rule.a,relatedId:rule.b,message:rule.message});
-  const mechanics = [...new Set(resolved.flatMap(x=>x.addsMechanics || []))];
-  const rules = [...new Set(resolved.flatMap(x=>x.ruleDirectives || []).concat(selected.modifiers.filter(id=>modifierRegistry[id]?.source==='user'||selected.modifierParameters[id]).map(id=>{const option=modifierRegistry[id];if(!option)return '';const params=selected.modifierParameters[id]||option.parameters||{};return `Modifier “${option.name}” applies at ${params.intensity||'moderate'} intensity and ${params.scope||'global'} scope.`;})).filter(Boolean))];
+  // Overridden options remain in the selection for transparency, but must not
+  // contribute active mechanics or rule directives to the resolved world.
+  const effectiveResolved = resolved.filter(option => !overriddenIds.has(option.id));
+  const mechanics = [...new Set(effectiveResolved.flatMap(x=>x.addsMechanics || []))];
+  const rules = [...new Set(effectiveResolved.flatMap(x=>x.ruleDirectives || []).concat(selected.modifiers.filter(id=>!overriddenIds.has(id) && (modifierRegistry[id]?.source==='user'||selected.modifierParameters[id])).map(id=>{const option=modifierRegistry[id];if(!option)return '';const params=selected.modifierParameters[id]||option.parameters||{};return `Modifier “${option.name}” applies at ${params.intensity||'moderate'} intensity and ${params.scope||'global'} scope.`;})).filter(Boolean))];
   const compatibilityNotes = issues.filter(x=>x.severity==='warning').map(x=>x.message);
   return {valid:!issues.some(x=>x.severity==='error'),worldId,foundation,selection:selected,options:resolved,overriddenIds:[...overriddenIds],mechanics,rules,issues,warnings:issues.filter(x=>x.severity==='warning'),compatibilityNotes};
 }
