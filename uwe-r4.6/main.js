@@ -2091,10 +2091,20 @@
       return payload;
     }
 
+    function updateCreationDraftAutosaveStatus(message, state = app.state) {
+      if (state) state._creationDraftAutosaveStatus = message;
+      const node = document.querySelector('[data-uwe-draft-autosave-status]');
+      if (node) node.textContent = message;
+    }
+
     async function persistCurrentCreationDraft(draft, mode, quiet = true) {
       const state = app.state;
       const snapshot = JSON.stringify(draft);
-      if (state._creationDraftAutosaveSnapshot === snapshot) return false;
+      if (state._creationDraftAutosaveSnapshot === snapshot) {
+        updateCreationDraftAutosaveStatus(state._creationDraftAutosaveAt ? `Saved · ${new Date(state._creationDraftAutosaveAt).toLocaleTimeString()}` : 'No unsaved changes', state);
+        return false;
+      }
+      updateCreationDraftAutosaveStatus('Saving…', state);
       let envelope = syncCreationDraftEnvelope(state, draft, mode);
       envelope = reviseCreationDraftEnvelope(envelope, { payload: draft }, { now: new Date().toISOString() });
       envelope.payload = draft;
@@ -2103,15 +2113,18 @@
       state._creationDraftAutosaveSnapshot = snapshot;
       state._creationDraftAutosaveError = null;
       state._creationDraftAutosaveAt = envelope.updatedAt;
+      updateCreationDraftAutosaveStatus(`Saved · ${new Date(envelope.updatedAt).toLocaleTimeString()}`, state);
       if (!quiet) notify('Creation draft saved.');
       return true;
     }
     function scheduleCreationDraftAutosave(draft, mode) {
       if (app._creationDraftAutosaveTimer) clearTimeout(app._creationDraftAutosaveTimer);
+      updateCreationDraftAutosaveStatus('Unsaved changes · saving shortly');
       app._creationDraftAutosaveTimer = setTimeout(async () => {
         try { await persistCurrentCreationDraft(draft, mode, true); }
         catch (error) {
           app.state._creationDraftAutosaveError = error?.message || String(error);
+          updateCreationDraftAutosaveStatus('Save failed · use Save draft to retry');
           console.warn('[CreationDraft] Autosave failed:', error);
         }
       }, 900);
@@ -2123,6 +2136,9 @@
         h('div', { class: 'hdr-kicker' }, 'DRAFT MANAGEMENT'),
         h('h3', {}, 'Save, restore and reuse your creation'),
         h('p', { class: 'm' }, 'Drafts and checkpoints are stored in browser storage. Templates preserve a reusable copy without changing your current draft.'),
+        h('p', { class: 'm uwe-draft-autosave-status', 'data-uwe-draft-autosave-status': 'true', role: 'status', 'aria-live': 'polite' },
+          app.state._creationDraftAutosaveError ? 'Save failed · use Save draft to retry' :
+          app.state._creationDraftAutosaveAt ? `Saved · ${new Date(app.state._creationDraftAutosaveAt).toLocaleTimeString()}` : 'Autosave is ready'),
         h('div', { class: 'uw-toolbar uwe-draft-lifecycle-actions' },
           h('button', { type: 'button', class: 'btn g', onclick: async event => {
             const button = event.currentTarget; button.disabled = true;
