@@ -54,6 +54,34 @@
       }
     }
 
+    // Records mastery only when the player explicitly names a skill in a productive action.
+    function recordUweGameplaySkillPractice(S, input, log = []) {
+      if (typeof recordUweSkillPractice !== 'function') return [];
+      const text = String(input || '').trim();
+      if (!text || /^\\[BEGIN\\]/i.test(text)) return [];
+      const low = text.toLowerCase();
+      const focused = /\\b(train|practice|meditat|cultivat|study|research|learn)\\b/.test(low);
+      const applied = /\\b(fight|spar|duel|attack|strike|cast|channel|craft|forge|brew|negotiate|bargain|heal|hunt|track|sneak|pickpocket)\\b/.test(low);
+      if (!focused && !applied) return [];
+      const skills = Array.isArray(S?.char?.characterProfile?.skills) ? S.char.characterProfile.skills : [];
+      const matches = skills.filter(skill => {
+        const id = String(skill?.id || '').trim();
+        const name = String(skill?.name || '').trim();
+        const acquisition = skill?.acquisitionState;
+        if (!id || !name || !['starting', undefined, null, ''].includes(acquisition)) return false;
+        return text.includes('[skill:' + id + ']') || low.includes(name.toLowerCase());
+      });
+      const events = [];
+      for (const skill of matches) {
+        const result = recordUweSkillPractice(S, { ...skill, acquisitionState: skill.acquisitionState || 'starting' }, {
+          amount: focused ? 5 : 2, source: 'player_gameplay_action'
+        });
+        if (result?.event) events.push(result.event);
+        if (result?.advanced) log.push('skill-mastery:' + String(skill.name || skill.id));
+      }
+      return events;
+    }
+
     // Parses SSE streams (OpenAI/Anthropic). A stalled stream, provider error,
     // malformed event, refusal, or empty final body is a failed request, never a turn.
     async function readStreamed(res, prov, onDelta, idleTimeoutMs = 90000) {
