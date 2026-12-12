@@ -30,6 +30,7 @@ const UWE_CUSTOM_WORLD_MODIFIER_PRESETS = loadUweCustomWorldModifierPresets();
 function validateUweWorldModifierPreset(raw,{allowBuiltinIds=true}={}) {
   const errors=[];
   if(!raw||typeof raw!=='object'||Array.isArray(raw))return {valid:false,errors:['Preset must be an object.']};
+  if(raw.schemaVersion!==undefined&&raw.schemaVersion!==UWE_WORLD_MODIFIER_PRESET_SCHEMA_VERSION)errors.push('Unsupported preset schema version: '+raw.schemaVersion+'.');
   const id=String(raw.id||'').trim().toLowerCase();
   const name=String(raw.name||'').trim().slice(0,100);
   const description=String(raw.description||'').trim().slice(0,1200);
