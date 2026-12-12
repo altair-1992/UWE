@@ -29,15 +29,33 @@ Object.assign(app, {
     const profile = member ? normalizeUweCharacter(member, { id, entityId: member.entityId || id, control: member.control || 'ai' }) : npc.characterProfile || null;
     const identity = profile?.identity || {};
     const name = identity.name || npc.name || rgsDossierCharacterName(S, id);
-    const direct = rgsListRelationships(S, { characterId: id, status: 'all', includeSecret: true });
-    const parentage = Object.values(rgs.parentageById || {}).filter(edge => edge.parentCharacterId === id || edge.childCharacterId === id);
-    const kinship = rgsGetKinshipNetwork(S, id, { limit: 500, maxDepth: 32, includeSecret: true });
     const knowledge = rgsGetKnowledge(S, id) || [];
+    const knownFactIds = new Set(knowledge.filter(item => ['known','believed','suspected'].includes(item.state)).map(item => String(item.factId)));
+    const knowsFact = factId => !!factId && knownFactIds.has(String(factId));
+    const direct = rgsListRelationships(S, { characterId: id, status: 'all', includeSecret: true })
+      .filter(edge => edge.secrecy?.level !== 'secret' || knowsFact(edge.factId) || knowsFact(`relationship:${edge.id}`) || knowsFact(edge.id));
+    const parentage = Object.values(rgs.parentageById || {}).filter(edge =>
+      (edge.parentCharacterId === id || edge.childCharacterId === id) &&
+      (edge.secrecy?.level !== 'secret' || knowsFact(edge.factId) || knowsFact(`parentage:${edge.id}`) || knowsFact(edge.id)));
+    const kinship = rgsGetKinshipNetwork(S, id, { limit: 500, maxDepth: 32, includeSecret: false });
     const rumours = Object.values(rgs.rumoursById || {}).filter(item => item.characterId === id || item.subjectCharacterId === id || item.aboutCharacterId === id || item.ownerCharacterId === id);
     const evidence = Object.values(rgs.evidenceById || {}).filter(item => item.characterId === id || item.subjectCharacterId === id || item.ownerCharacterId === id || String(item.factId || '').includes(id));
-    const events = (rgs.eventJournal || []).filter(event => event.actorCharacterId === id || Object.values(event.payload || {}).some(value => value === id));
+    const allEvents = (rgs.eventJournal || []).filter(event => event.actorCharacterId === id || Object.values(event.payload || {}).some(value => value === id));
+    const events = allEvents.filter(event => {
+      if (event.visibility !== 'secret') return true;
+      const factId = event.payload?.factId || event.payload?.relationshipFactId || event.payload?.parentageFactId ||
+        (event.payload?.relationshipId ? `relationship:${event.payload.relationshipId}` : '') ||
+        (event.payload?.parentageId ? `parentage:${event.payload.parentageId}` : '');
+      return knowsFact(factId);
+    });
     const emotional = rgs.emotionalStateByCharacterId?.[id] || null;
-    const dynamics = Object.values(rgs.socialDynamicsById || {}).filter(item => item.characterId === id || item.fromCharacterId === id || item.toCharacterId === id || item.subjectCharacterId === id);
+    const emotionalHistory = Object.values(rgs.emotionalEffectJournal || {}).filter(item => item.characterId === id)
+      .sort((a,b) => String(a.timestamp || '').localeCompare(String(b.timestamp || '')));
+    const dynamics = Object.values(rgs.socialDynamicsById || {}).filter(item => item.fromCharacterId === id || item.toCharacterId === id);
+    const socialHistory = Object.values(rgs.socialEffectJournal || {}).filter(item => item.fromCharacterId === id || item.toCharacterId === id)
+      .sort((a,b) => String(a.timestamp || '').localeCompare(String(b.timestamp || '')));
+    const reactions = Object.values(rgs.reactionsById || {}).filter(item => item.characterId === id)
+      .sort((a,b) => String(a.createdAt || '').localeCompare(String(b.createdAt || '')));
     const sections = [
       ['Identity & roles', [
         ['Name', name], ['Age', identity.age ?? npc.age], ['Gender', identity.gender || npc.gender],
@@ -64,8 +82,11 @@ Object.assign(app, {
       ['Rumours (separate from established facts)', rumours.map(item => [item.id || 'Rumour', rgsDossierText(item.text || item.content || item.claim || item.summary || item, 'No description')])],
       ['Evidence & provenance (not automatic truth)', evidence.map(item => [item.id || 'Evidence', [item.factId, item.type, item.source, item.custody?.holderCharacterId ? `Custody: ${item.custody.holderCharacterId}` : '', item.description || item.summary].filter(Boolean).join(' · ') || rgsDossierText(item)])],
       ['Emotional state (not partnership status)', emotional ? Object.entries(emotional).map(([key, value]) => [key, rgsDossierText(value)]) : []],
-      ['Social dynamics', dynamics.map(item => [item.id || 'Social dynamic', rgsDossierText(item)])],
-      ['Recorded event history', events.slice(-100).reverse().map(event => [event.type, `${event.timestamp || 'Undated'} · ${rgsDossierText(event.payload)}`])]
+      ['Emotional history', emotionalHistory.slice(-100).reverse().map(item => [item.timestamp || 'Undated', `Source: ${item.sourceEventId} · ${rgsDossierText(item.effects)}`])],
+      ['Social dynamics', dynamics.map(item => [`${rgsDossierCharacterName(S, item.fromCharacterId)} → ${rgsDossierCharacterName(S, item.toCharacterId)}`, rgsDossierText(item)])],
+      ['Trust, affection & respect history', socialHistory.slice(-150).reverse().map(item => [`${item.timestamp || 'Undated'} · ${rgsDossierCharacterName(S, item.fromCharacterId)} → ${rgsDossierCharacterName(S, item.toCharacterId)}`, `Source: ${item.sourceEventId} · ${rgsDossierText(item.effects)}`])],
+      ['NPC reaction history', reactions.slice(-100).reverse().map(item => [item.reactionType || item.id, `${item.status} · ${item.createdAt || 'Undated'} · ${item.outcome || item.intent?.summary || 'No outcome recorded'} · Source event: ${item.sourceEventId}`])],
+      ['Recorded event history', events.slice(-100).reverse().map(event => [event.type, `${event.timestamp || 'Undated'} · ${rgsDossierText(event.payload)}`])
     ];
     const overlay = document.createElement('div');
     overlay.setAttribute('role', 'presentation');
