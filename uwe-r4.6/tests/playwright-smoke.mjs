@@ -125,24 +125,12 @@ try {
 
   assert.equal(await identityPanel.locator('textarea[placeholder^="Describe appearance"]').inputValue(), 'Silver eyes, weathered travel coat and a distinctive scar.',
     'appearance input accepts text before navigation');
-  console.log('Identity draft before navigation:', JSON.stringify(await page.evaluate(() => ({
-    name: app.state._setupDraft?.name,
-    age: app.state._setupDraft?.age,
-    appearance: app.state._setupDraft?.appearance,
-    backgroundNotes: app.state._setupDraft?.backgroundNotes
-  }))));
 
   await page.locator('.uwe-stage-link').filter({ hasText: 'World Foundation' }).click();
   await page.waitForFunction(() => document.querySelector('.uwe-stage-heading h2')?.textContent.trim() === 'World Foundation');
   await page.locator('.uwe-stage-link').filter({ hasText: 'Character Identity & Background' }).click();
   await page.waitForFunction(() => document.querySelector('.uwe-stage-heading h2')?.textContent.trim() === 'Character Identity & Background');
   const identityReloaded = page.locator('.uwe-character-stage-identity');
-  console.log('Identity draft after navigation:', JSON.stringify(await page.evaluate(() => ({
-    name: app.state._setupDraft?.name,
-    age: app.state._setupDraft?.age,
-    appearance: app.state._setupDraft?.appearance,
-    backgroundNotes: app.state._setupDraft?.backgroundNotes
-  }))));
   assert.equal(await identityReloaded.locator('input[placeholder="Character name"]').inputValue(), 'Playwright Acceptance Hero',
     'identity name survives semantic stage navigation');
   assert.equal(await identityReloaded.locator('input[type="number"]').first().inputValue(), '25',
