@@ -36,6 +36,23 @@ jobs:
           node tests/creation-composition-ui-check.mjs
           node tests/world-modifier-presets-check.mjs
           node tests/phase-i3-semantic-stage-migration-check.mjs
+      - name: Run Phase I4 CreationDraft and persistence acceptance contracts
+        working-directory: uwe-r4.6
+        run: |
+          node tests/creation-draft-check.mjs
+          node tests/phase-i4-identity-background-contract-check.mjs
+          node tests/phase-i4-increment-2-background-integrity-check.mjs
+          node tests/phase-i4-increment-3-profile-record-roundtrip-check.mjs
+          node tests/phase-i4-increment-4-quickstart-parity-check.mjs
+          node tests/phase-i4-increment-5-legacy-character-migration-check.mjs
+          node tests/phase-i4-increment-6-acceptance-contract-check.mjs
+          node tests/phase-i4-increment-7-harness-sync-check.mjs
+          node tests/phase-i4-increment-8-runtime-acceptance-check.mjs
+          node tests/phase-i4-increment-9-creation-studio-acceptance-check.mjs
+          node tests/campaign-builder-check.mjs
+          node tests/campaign-launch-check.mjs
+          node tests/campaign-launch-fault-check.mjs
+          node tests/storage-runtime-check.mjs
       - name: Build standalone application HTML
         working-directory: uwe-r4.6
         run: node build.mjs
