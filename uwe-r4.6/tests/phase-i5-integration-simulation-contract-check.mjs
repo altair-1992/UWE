@@ -47,4 +47,11 @@ assert.match(composition, /compatibilityNotes/, 'composition exposes compatibili
 assert.match(composition, /warnings:/, 'composition exposes non-blocking warnings');
 assert.match(saveIO, /Never import API credentials or provider routing\/model settings/, 'campaign import does not take ownership of provider credentials');
 console.log('PASS I5.3 composition boundary contracts: typed declarations and compatibility feedback remain explicit');
+
+const campaignCreation = read('engine/campaign-creation.js');
+assert.match(campaignCreation, /mechanics:\[\.\.\.worldComposition\.mechanics\]/, 'resolved mechanic declarations are snapshotted into campaign composition');
+assert.match(campaignCreation, /rules:\[\.\.\.worldComposition\.rules\]/, 'composition rules are snapshotted into campaign composition');
+assert.match(campaignCreation, /compatibilityNotes:\[\.\.\.\(worldComposition\.compatibilityNotes \|\| \[\]\)\]/, 'compatibility guidance survives campaign construction');
+assert.match(campaignCreation, /not proof that a matching executable system is active/, 'AI prompt distinguishes authored guidance from executable runtime effects');
+assert.match(campaignCreation, /Do not claim a mechanic has changed campaign state unless a supported engine system performs and validates that transition/, 'AI prompt prohibits unsupported claims of state mutation');
 console.log('NOTE: these source contracts do not prove all modifier combinations, deterministic runtime outcomes, live providers, or physical-device behavior.');
