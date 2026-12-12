@@ -92,6 +92,22 @@
           if (result?.advanced) {
             const ownerName = String(owner.profile.name || owner.profile.identity?.name || owner.id);
             log.push('skill-mastery:' + ownerName + ':' + String(skill.name || skill.id));
+            // A mastery threshold is a deterministic gameplay achievement. Its
+            // stable ID can satisfy explicitly authored ability unlock gates.
+            if (typeof awardUweProgressionAchievement === 'function' && result.track?.level > 0) {
+              const achievementId = 'skill_mastery:' + String(skill.id) + ':' + String(result.track.level);
+              const award = awardUweProgressionAchievement(S, achievementId, {
+                ownerId: owner.id,
+                source: 'skill_mastery_threshold',
+                description: ownerName + ' reached mastery stage ' + result.track.level + ' in ' + String(skill.name || skill.id) + '.'
+              });
+              if (award?.event) events.push(award.event);
+              for (const ability of award?.unlocked || []) {
+                const unlockEvent = S?.progressionState?.events?.find(event => event.type === 'achievement' && event.ownerId === owner.id && event.metadata?.abilityId === ability.id);
+                if (unlockEvent) events.push(unlockEvent);
+                log.push('ability-unlocked:' + ownerName + ':' + String(ability.name || ability.id));
+              }
+            }
           }
         }
       }
