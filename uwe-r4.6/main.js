@@ -2985,6 +2985,8 @@
     //@include app/character-relationship-dossier.js
 
     //@include app/family-tree.js
+
+    //@include app/dynasty-management.js
     //@include app/dynasty-overview.js
 
     //@include app/memory-recap.js
