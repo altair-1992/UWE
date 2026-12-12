@@ -1,6 +1,13 @@
 # Phase I3 — Semantic Creation Stage Migration (Increment 1)
 
 ## Implemented
+
+### Increment 3 — Special Advantages and Starting Situation ownership
+- Moved adaptive world/character detail fields, the unrestricted custom advantage editor, and secret inheritance editor out of the mixed Identity renderer into the dedicated Special Advantages stage.
+- Moved the legacy family/house, spouse/partner, ally/mentor/rival and starting asset controls into Starting Situation & Affiliations, alongside location, origin, faction and rank.
+- Kept the new unified party relationship editor and companion configuration under Starting Situation.
+- Added regression assertions to prevent advantage controls from leaking back into Identity and to verify the stage ownership boundary.
+
 - Replaced the eight-stage legacy navigation catalogue with the ten canonical semantic stage IDs: `foundation`, `modifiers`, `premise`, `archetype`, `identity`, `progression`, `starting_situation`, `advantages`, `narrative`, and `review`.
 - Implemented independent renderers for World Foundation, World Modifiers, and Story Premise.
 - World Foundation owns the foundation picker, universal world settings, and genre/foundation detail controls.
@@ -12,6 +19,9 @@
 - Updated legacy stage migration so old in-memory stage identifiers route to the corresponding semantic stage.
 
 ## Verification
+
+- Increment 3 adds explicit assertions for Special Advantages ownership and Starting Situation ownership. These run in the CI workflow with the existing Phase I3 migration test.
+
 - `node --check main.js`: passed.
 - `node --check data/creation-draft.js`: passed.
 - Full recursive `tests/**/*.mjs` suite: 0 failures.
@@ -19,6 +29,9 @@
 - Added `tests/phase-i3-semantic-stage-migration-check.mjs` to verify the ten-stage catalogue, first three independent renderers, and preservation mappings.
 
 ## Remaining work / limitations
+- Progression & Abilities still needs its own dedicated renderer; it currently reuses the former abilities renderer and has not yet been audited for mixed identity/advantage fields.
+- Narrative Configuration still maps to the former opening renderer and requires a focused ownership audit.
+
 - This is the first renderer migration increment, not completion of all ten stages.
 - Protagonist Archetype is currently an explicit placeholder; a dedicated archetype selector and its data contract remain to be implemented.
 - Progression & Abilities still uses the former combined abilities renderer, including some character build controls; these need semantic separation.
