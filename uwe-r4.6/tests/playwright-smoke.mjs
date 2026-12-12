@@ -7,14 +7,18 @@ import { chromium } from 'playwright';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const appPath = path.join(root, 'dist', 'UWE-v2.0-beta2-phase-H5.6l-content-integration.html');
+const idbHarnessPath = path.join(root, 'tests', 'phase-i4-increment-7-indexeddb-acceptance.html');
 assert.ok(fs.existsSync(appPath), `standalone build exists: ${appPath}`);
+assert.ok(fs.existsSync(idbHarnessPath), `IndexedDB acceptance harness exists: ${idbHarnessPath}`);
 
-const server = http.createServer((_request, response) => {
+const server = http.createServer((request, response) => {
+  const pathname = String(request.url || '/').split('?')[0];
+  const filePath = pathname === '/phase-i4-increment-7-indexeddb-acceptance.html' ? idbHarnessPath : appPath;
   response.writeHead(200, {
     'content-type': 'text/html; charset=utf-8',
     'cache-control': 'no-store'
   });
-  fs.createReadStream(appPath).pipe(response);
+  fs.createReadStream(filePath).pipe(response);
 });
 await new Promise((resolve, reject) => {
   server.once('error', reject);
@@ -300,6 +304,28 @@ try {
   assert.equal(rejectedProposal.proposalCleared, true, 'rejected AI proposal is cleared');
   assert.deepEqual(aiPageErrors, [], 'AI-assisted proposal review has no uncaught JavaScript errors');
   await aiPage.close();
+
+  const idbPage = await browser.newPage({ viewport: { width: 1200, height: 900 } });
+  const idbErrors = [];
+  idbPage.on('pageerror', error => idbErrors.push(error.stack || error.message));
+  await idbPage.goto(`http://127.0.0.1:${address.port}/phase-i4-increment-7-indexeddb-acceptance.html`, {
+    waitUntil: 'domcontentloaded',
+    timeout: 20000
+  });
+  await idbPage.getByRole('button', { name: 'Run IndexedDB acceptance tests' }).click();
+  await idbPage.waitForFunction(
+    () => document.querySelector('#status')?.textContent.includes('All browser IndexedDB acceptance checks passed.'),
+    null,
+    { timeout: 15000 }
+  );
+  const idbLog = await idbPage.locator('#log').innerText();
+  assert.match(idbLog, /Invalid candidate caused the replacement transaction to fail/);
+  assert.match(idbLog, /Failed replacement preserved original campaign state/);
+  assert.match(idbLog, /Successful replacement committed successfully/);
+  assert.match(idbLog, /Committed campaign survives closing and reopening the database connection/);
+  assert.deepEqual(idbErrors, [], 'native IndexedDB acceptance harness has no uncaught JavaScript errors');
+  await idbPage.close();
+
 
 
 
