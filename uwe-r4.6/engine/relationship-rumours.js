@@ -1,0 +1,169 @@
+// RGS R5.1 evidence and rumour domain.
+// Rumours are claims about facts, never authoritative world truth. Knowledge is
+// granted only to explicitly named characters; transmission is never automatic.
+const RGS_RUMOUR_STATES = Object.freeze(['active', 'withdrawn', 'discredited', 'resolved']);
+const RGS_EVIDENCE_TYPES = Object.freeze(['document', 'testimony', 'physical', 'record', 'observation', 'inference', 'other']);
+
+function rgsRecordEvidence(S, input = {}, options = {}) {
+  const r = rgsEnsureState(S);
+  if (!r) return { ok: false, reason: 'invalid_state' };
+  const id = String(input.id || `rgs_evidence_${rgsCreateEventId()}`).trim().slice(0, 180);
+  if (!id || r.evidenceById[id]) return { ok: false, reason: r.evidenceById[id] ? 'evidence_id_conflict' : 'invalid_evidence_id' };
+  const factId = String(input.factId || '').trim().slice(0, 180);
+  const description = String(input.description || '').trim().slice(0, 1200);
+  if (!factId || !description) return { ok: false, reason: 'fact_and_description_required' };
+  const type = String(input.type || 'other').toLowerCase();
+  if (!RGS_EVIDENCE_TYPES.includes(type)) return { ok: false, reason: 'invalid_evidence_type' };
+  const source = input.sourceCharacterId ? rgsResolveCharacterId(S, input.sourceCharacterId) : { ok: true, id: '' };
+  if (!source.ok) return { ok: false, reason: `source_${source.reason}` };
+  const actor = options.actorCharacterId || input.recordedByCharacterId || source.id || '';
+  const actorResolved = actor ? rgsResolveCharacterId(S, actor) : { ok: true, id: '' };
+  if (!actorResolved.ok) return { ok: false, reason: `actor_${actorResolved.reason}` };
+  const eventId = String(options.eventId || input.eventId || `evt_${id}`).slice(0, 180);
+  if (r.eventJournal.some(event => event.id === eventId)) return { ok: true, duplicate: true, eventId, evidence: r.evidenceById[id] || null };
+  const evidence = {
+    id, factId, type, description,
+    sourceCharacterId: source.id,
+    reliability: Math.max(0, Math.min(100, Number(input.reliability ?? 50) || 0)),
+    authenticity: ['unverified', 'authentic', 'forged', 'contested', 'unknown'].includes(String(input.authenticity || '').toLowerCase()) ? String(input.authenticity).toLowerCase() : 'unverified',
+    secrecy: ['public', 'private', 'secret', 'unknown'].includes(String(input.secrecy || 'private').toLowerCase()) ? String(input.secrecy || 'private').toLowerCase() : 'private',
+    provenance: String(input.provenance || '').slice(0, 800),
+    observedAt: String(input.observedAt ?? options.timestamp ?? S.t ?? 0).slice(0, 100),
+    recordedAt: String(options.timestamp ?? S.t ?? 0).slice(0, 100),
+    recordedByCharacterId: actorResolved.id,
+    tags: Array.isArray(input.tags) ? [...new Set(input.tags.slice(0, 20).map(x => String(x).slice(0, 60)))] : []
+  };
+  r.evidenceById[id] = evidence;
+  const event = rgsAppendDomainEvent(S, { id: eventId, type: 'relationship.evidence.recorded', timestamp: options.timestamp ?? S.t ?? 0, actorCharacterId: actorResolved.id, payload: { evidenceId: id, factId, type }, visibility: evidence.secrecy === 'public' ? 'public' : evidence.secrecy === 'secret' ? 'secret' : 'private' });
+  return { ok: true, evidence, eventId, revision: event.revision };
+}
+
+function rgsRecordEvidenceDiscovery(S, input = {}, options = {}) {
+  const r = rgsEnsureState(S), evidenceId = String(input.evidenceId || '').trim();
+  const evidence = r?.evidenceById?.[evidenceId];
+  if (!evidence) return { ok: false, reason: 'evidence_not_found' };
+  const recipients = Array.isArray(input.characterIds) ? input.characterIds : [];
+  if (!recipients.length) return { ok: false, reason: 'recipients_required' };
+  const resolved = [];
+  for (const raw of recipients) {
+    const owner = rgsResolveCharacterId(S, raw);
+    if (!owner.ok) return { ok: false, reason: `recipient_${owner.reason}` };
+    if (!resolved.includes(owner.id)) resolved.push(owner.id);
+  }
+  const eventId = String(options.eventId || input.eventId || rgsCreateEventId()).slice(0, 180);
+  if (r.eventJournal.some(event => event.id === eventId)) return { ok: true, duplicate: true, eventId };
+  const records = [];
+  for (const characterId of resolved) {
+    const result = rgsSetKnowledge(S, { characterId, factId: `evidence:${evidenceId}`, state: 'known', confidence: 100, source: input.source || 'direct_evidence_discovery', evidence: [evidence.description], discoveredAt: options.timestamp ?? S.t ?? 0 }, { timestamp: options.timestamp ?? S.t ?? 0 });
+    if (!result.ok) return result;
+    records.push(result.record);
+  }
+  const event = rgsAppendDomainEvent(S, { id: eventId, type: 'relationship.evidence.discovered', timestamp: options.timestamp ?? S.t ?? 0, actorCharacterId: options.actorCharacterId || '', payload: { evidenceId, factId: evidence.factId, characterIds: resolved }, visibility: 'private' });
+  return { ok: true, records, eventId, revision: event.revision };
+}
+
+function rgsCreateRumour(S, input = {}, options = {}) {
+  const r = rgsEnsureState(S);
+  if (!r) return { ok: false, reason: 'invalid_state' };
+  const id = String(input.id || `rgs_rumour_${rgsCreateEventId()}`).trim().slice(0, 180);
+  if (!id || r.rumoursById[id]) return { ok: false, reason: r.rumoursById[id] ? 'rumour_id_conflict' : 'invalid_rumour_id' };
+  const factId = String(input.factId || '').trim().slice(0, 180);
+  const claim = String(input.claim || input.text || '').trim().slice(0, 1200);
+  if (!factId || !claim) return { ok: false, reason: 'fact_and_claim_required' };
+  const creator = rgsResolveCharacterId(S, input.createdByCharacterId || options.actorCharacterId);
+  if (!creator.ok) return { ok: false, reason: `creator_${creator.reason}` };
+  const origin = input.originCharacterId ? rgsResolveCharacterId(S, input.originCharacterId) : { ok: true, id: '' };
+  if (!origin.ok) return { ok: false, reason: `origin_${origin.reason}` };
+  const evidenceIds = Array.isArray(input.evidenceIds) ? [...new Set(input.evidenceIds.map(x => String(x).slice(0, 180)))].slice(0, 30) : [];
+  if (evidenceIds.some(evidenceId => !r.evidenceById[evidenceId] || r.evidenceById[evidenceId].factId !== factId)) return { ok: false, reason: 'invalid_or_mismatched_evidence' };
+  const recipients = [creator.id];
+  for (const raw of (Array.isArray(input.characterIds) ? input.characterIds : [])) {
+    const recipient = rgsResolveCharacterId(S, raw);
+    if (!recipient.ok) return { ok: false, reason: `recipient_${recipient.reason}` };
+    if (!recipients.includes(recipient.id)) recipients.push(recipient.id);
+  }
+  const eventId = String(options.eventId || input.eventId || `evt_${id}`).slice(0, 180);
+  if (r.eventJournal.some(event => event.id === eventId)) return { ok: true, duplicate: true, eventId, rumour: r.rumoursById[id] || null };
+  const rumour = {
+    id, factId, claim, createdByCharacterId: creator.id, originCharacterId: origin.id,
+    evidenceIds, credibility: Math.max(0, Math.min(100, Number(input.credibility ?? 30) || 0)),
+    status: 'active', secrecy: ['public', 'private', 'secret'].includes(String(input.secrecy || 'private').toLowerCase()) ? String(input.secrecy || 'private').toLowerCase() : 'private',
+    createdAt: String(options.timestamp ?? S.t ?? 0).slice(0, 100), updatedAt: String(options.timestamp ?? S.t ?? 0).slice(0, 100),
+    transmissionCount: 0, transmissions: []
+  };
+  r.rumoursById[id] = rumour;
+  for (const characterId of recipients) {
+    const known = rgsSetKnowledge(S, { characterId, factId: `rumour:${id}`, state: 'known', confidence: 100, source: 'rumour_origin', evidence: [claim], discoveredAt: rumour.createdAt }, { timestamp: rumour.createdAt });
+    if (!known.ok) { delete r.rumoursById[id]; return known; }
+  }
+  const event = rgsAppendDomainEvent(S, { id: eventId, type: 'relationship.rumour.created', timestamp: rumour.createdAt, actorCharacterId: creator.id, payload: { rumourId: id, factId, characterIds: recipients }, visibility: rumour.secrecy });
+  return { ok: true, rumour, recipients, eventId, revision: event.revision };
+}
+
+function rgsTransmitRumour(S, input = {}, options = {}) {
+  const r = rgsEnsureState(S), rumourId = String(input.rumourId || '').trim();
+  const rumour = r?.rumoursById?.[rumourId];
+  if (!rumour || rumour.status !== 'active') return { ok: false, reason: 'active_rumour_not_found' };
+  const sender = rgsResolveCharacterId(S, input.senderCharacterId);
+  if (!sender.ok) return { ok: false, reason: `sender_${sender.reason}` };
+  const senderKnowledge = rgsGetKnowledge(S, sender.id, `rumour:${rumourId}`);
+  if (!senderKnowledge || !['known', 'believed', 'suspected'].includes(senderKnowledge.state)) return { ok: false, reason: 'sender_unaware_of_rumour' };
+  const rawRecipients = Array.isArray(input.recipientCharacterIds) ? input.recipientCharacterIds : [];
+  if (!rawRecipients.length) return { ok: false, reason: 'recipients_required' };
+  const recipients = [];
+  for (const raw of rawRecipients) {
+    const recipient = rgsResolveCharacterId(S, raw);
+    if (!recipient.ok) return { ok: false, reason: `recipient_${recipient.reason}` };
+    if (recipient.id !== sender.id && !recipients.includes(recipient.id)) recipients.push(recipient.id);
+  }
+  if (!recipients.length) return { ok: false, reason: 'distinct_recipients_required' };
+  const state = String(input.recipientState || 'suspected').toLowerCase();
+  if (!['known', 'believed', 'suspected', 'disputed'].includes(state)) return { ok: false, reason: 'invalid_recipient_state' };
+  const eventId = String(options.eventId || input.eventId || rgsCreateEventId()).slice(0, 180);
+  if (r.eventJournal.some(event => event.id === eventId)) return { ok: true, duplicate: true, eventId };
+  const timestamp = String(options.timestamp ?? S.t ?? 0).slice(0, 100), records = [];
+  for (const characterId of recipients) {
+    const prior = rgsGetKnowledge(S, characterId, `rumour:${rumourId}`);
+    const result = rgsSetKnowledge(S, { characterId, factId: `rumour:${rumourId}`, state, confidence: input.confidence ?? Math.max(0, Math.min(100, Math.round(rumour.credibility * 0.7))), source: `transmitted_by:${sender.id}`, evidence: [rumour.claim], discoveredAt: timestamp }, { timestamp });
+    if (!result.ok) return result;
+    records.push({ ...result.record, wasKnown: !!prior });
+  }
+  const transmission = { eventId, senderCharacterId: sender.id, recipientCharacterIds: recipients, timestamp, recipientState: state, confidence: input.confidence ?? Math.max(0, Math.min(100, Math.round(rumour.credibility * 0.7))) };
+  rumour.transmissions.push(transmission); rumour.transmissions = rumour.transmissions.slice(-200);
+  rumour.transmissionCount += recipients.length; rumour.updatedAt = timestamp;
+  const event = rgsAppendDomainEvent(S, { id: eventId, type: 'relationship.rumour.transmitted', timestamp, actorCharacterId: sender.id, payload: { rumourId, recipientCharacterIds: recipients, recipientState: state }, visibility: rumour.secrecy });
+  return { ok: true, rumour, records, eventId, revision: event.revision };
+}
+
+function rgsUpdateRumourStatus(S, rumourId, status, options = {}) {
+  const r = rgsEnsureState(S), rumour = r?.rumoursById?.[String(rumourId || '')];
+  const next = String(status || '').toLowerCase();
+  if (!rumour) return { ok: false, reason: 'rumour_not_found' };
+  if (!RGS_RUMOUR_STATES.includes(next)) return { ok: false, reason: 'invalid_rumour_status' };
+  const eventId = String(options.eventId || rgsCreateEventId()).slice(0, 180);
+  if (r.eventJournal.some(event => event.id === eventId)) return { ok: true, duplicate: true, eventId, rumour };
+  const prior = rumour.status, timestamp = String(options.timestamp ?? S.t ?? 0).slice(0, 100);
+  rumour.status = next; rumour.updatedAt = timestamp;
+  rumour.resolutionNote = String(options.reason || '').slice(0, 800);
+  const event = rgsAppendDomainEvent(S, { id: eventId, type: 'relationship.rumour.status_changed', timestamp, actorCharacterId: options.actorCharacterId || '', payload: { rumourId: rumour.id, previousStatus: prior, status: next, reason: rumour.resolutionNote }, visibility: rumour.secrecy });
+  return { ok: true, rumour, eventId, revision: event.revision };
+}
+
+function rgsGetRumour(S, rumourId) {
+  const r = rgsEnsureState(S);
+  return r?.rumoursById?.[String(rumourId || '')] || null;
+}
+
+function rgsListRumours(S, options = {}) {
+  const r = rgsEnsureState(S);
+  if (!r) return [];
+  const character = options.characterId ? rgsResolveCharacterId(S, options.characterId) : null;
+  if (options.characterId && !character?.ok) return [];
+  return Object.values(r.rumoursById).filter(item => {
+    if (options.status && options.status !== 'all' && item.status !== options.status) return false;
+    if (options.factId && item.factId !== options.factId) return false;
+    if (options.includeSecret !== true && item.secrecy === 'secret') return false;
+    if (character && !rgsGetKnowledge(S, character.id, `rumour:${item.id}`)) return false;
+    return true;
+  }).sort((a, b) => String(a.createdAt).localeCompare(String(b.createdAt)) || a.id.localeCompare(b.id));
+}
