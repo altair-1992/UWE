@@ -54,6 +54,27 @@ Object.assign(app, {
     const inputStyle='padding:8px;border-radius:7px;border:1px solid var(--line,#526273);background:var(--bg,#101820);color:inherit';
     const button=(label,fn,kind='btn')=>{const b=rgsManagerNode('button',label);b.type='button';b.className=kind;b.addEventListener('click',fn);return b;};
     const select=(vals,selected)=>rgsManagerSelect(vals,selected);
+    // RGS domain events mutate the in-memory campaign. Persist each successful
+    // edit before reporting success or closing the editor. Restore the complete
+    // prior state if persistence fails, so the UI cannot claim an unsaved edit.
+    const commitMutation=async(mutate,successMessage,failureLabel)=>{
+      const snapshot=clone(S);
+      try{
+        const result=mutate();
+        if(!result?.ok){
+          this.state=snapshot;
+          notify(`${failureLabel}: ${result?.reason||'operation_rejected'}`,'error');
+          return;
+        }
+        await this.save();
+        notify(successMessage,'success');
+        overlay.remove();
+        this.openRgsRelationshipManager(focusId);
+      }catch(error){
+        this.state=snapshot;
+        notify(`${failureLabel}: ${error?.message||error}. The unsaved change was rolled back.`,'error');
+      }
+    };
     const section=(label)=>{const box=rgsManagerNode('section');box.style.cssText='border-top:1px solid var(--line,#526273);padding:12px 0';const h=rgsManagerNode('h3',label);h.style.margin='0 0 10px';box.append(h);panel.append(box);return box;};
     const grid=(...items)=>{const g=rgsManagerNode('div');g.style.cssText='display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:9px;margin:8px 0';g.append(...items);return g;};
     const refresh=()=>this.openRgsRelationshipManager(focusId) && overlay.remove();
@@ -77,17 +98,13 @@ Object.assign(app, {
         const save=button('Save relationship changes',()=>{
           const changes={notes:notes.value,subtype:subtype.value,secrecy:{...(edge.secrecy||{}),level:visibility.value},publicRecognition:{...(edge.publicRecognition||{}),status:recognition.value}};
           if(partnershipStatus){changes.status=partnershipStatus.value==='former'?'ended':partnershipStatus.value==='annulled'?'annulled':'active';changes.partnership={...edge.partnership,status:partnershipStatus.value};}
-          const result=rgsUpdateRelationship(S,edge.id,changes,{timestamp:S.t,actorCharacterId:focusId});
-          if(!result.ok){notify(`Relationship update failed: ${result.reason}`,'error');return;}
-          notify('Relationship updated.','success');overlay.remove();this.openRgsRelationshipManager(focusId);
+          await commitMutation(()=>rgsUpdateRelationship(S,edge.id,changes,{timestamp:S.t,actorCharacterId:focusId}),'Relationship updated.','Relationship update failed');
         });
         edit.append(grid(rgsManagerField('Subtype',subtype),rgsManagerField('Visibility',visibility),rgsManagerField('Public recognition',recognition),...(partnershipStatus?[rgsManagerField('Partnership status',partnershipStatus)]:[]),rgsManagerField('Notes',notes)),save);
         edit.scrollIntoView?.({block:'nearest'});
       }),button('End',()=>{
         if(typeof confirm==='function'&&!confirm(`End relationship with ${rgsDossierCharacterName(S,other)}?`))return;
-        const result=rgsEndRelationship(S,edge.id,{timestamp:S.t,actorCharacterId:focusId});
-        if(!result.ok){notify(`Could not end relationship: ${result.reason}`,'error');return;}
-        notify('Relationship ended.','success');overlay.remove();this.openRgsRelationshipManager(focusId);
+        await commitMutation(()=>rgsEndRelationship(S,edge.id,{timestamp:S.t,actorCharacterId:focusId}),'Relationship ended.','Could not end relationship');
       },'btn danger'));
       row.append(heading,detail,actions);relationshipSection.append(row);
     }
@@ -99,9 +116,7 @@ Object.assign(app, {
     const notes=rgsManagerInput('','Context / notes');
     const add=button('Create relationship',()=>{
       if(from.value===to.value){notify('Choose two different characters.','error');return;}
-      const result=rgsCreateRelationship(S,{fromCharacterId:from.value,toCharacterId:to.value,type:type.value,subtype:subtype.value,notes:notes.value,secrecy:{level:visibility.value}},{timestamp:S.t,actorCharacterId:focusId,visibility:visibility.value});
-      if(!result.ok){notify(`Relationship was not created: ${result.reason}`,'error');return;}
-      notify('Relationship created.','success');overlay.remove();this.openRgsRelationshipManager(focusId);
+      await commitMutation(()=>rgsCreateRelationship(S,{fromCharacterId:from.value,toCharacterId:to.value,type:type.value,subtype:subtype.value,notes:notes.value,secrecy:{level:visibility.value}},{timestamp:S.t,actorCharacterId:focusId,visibility:visibility.value}),'Relationship created.','Relationship was not created');
     });
     addRelationship.append(grid(rgsManagerField('From',from),rgsManagerField('To',to),rgsManagerField('Type',type),rgsManagerField('Subtype',subtype),rgsManagerField('Visibility',visibility),rgsManagerField('Notes',notes)),add);
     const parentageSection=section('Parentage records');
@@ -119,15 +134,11 @@ Object.assign(app, {
         const v=select([['public','Public'],['private','Private'],['secret','Secret'],['unknown','Unknown']],edge.secrecy?.level||'public');
         const certainty=select([['confirmed','Confirmed'],['probable','Probable'],['suspected','Suspected'],['disputed','Disputed'],['unknown','Unknown']],edge.certainty||'confirmed');
         edit.append(grid(rgsManagerField('Notes',n),rgsManagerField('Visibility',v),rgsManagerField('Certainty',certainty)),button('Save parentage changes',()=>{
-          const result=rgsUpdateParentage(S,edge.id,{notes:n.value,secrecy:{...(edge.secrecy||{}),level:v.value},certainty:certainty.value},{timestamp:S.t,actorCharacterId:focusId});
-          if(!result.ok){notify(`Parentage update failed: ${result.reason}`,'error');return;}
-          notify('Parentage updated.','success');overlay.remove();this.openRgsRelationshipManager(focusId);
+          await commitMutation(()=>rgsUpdateParentage(S,edge.id,{notes:n.value,secrecy:{...(edge.secrecy||{}),level:v.value},certainty:certainty.value},{timestamp:S.t,actorCharacterId:focusId}),'Parentage updated.','Parentage update failed');
         }));
       }),button('End',()=>{
         if(typeof confirm==='function'&&!confirm('End this parentage record?'))return;
-        const result=rgsEndParentage(S,edge.id,{timestamp:S.t,actorCharacterId:focusId});
-        if(!result.ok){notify(`Could not end parentage: ${result.reason}`,'error');return;}
-        notify('Parentage record ended.','success');overlay.remove();this.openRgsRelationshipManager(focusId);
+        await commitMutation(()=>rgsEndParentage(S,edge.id,{timestamp:S.t,actorCharacterId:focusId}),'Parentage record ended.','Could not end parentage');
       },'btn danger'));
       row.append(actions);parentageSection.append(row);
     }
@@ -139,9 +150,7 @@ Object.assign(app, {
     const pnotes=rgsManagerInput('','Parentage context / notes');
     const createParentage=button('Create parentage',()=>{
       if(parent.value===child.value){notify('Choose different parent and child characters.','error');return;}
-      const result=rgsCreateParentage(S,{parentCharacterId:parent.value,childCharacterId:child.value,type:ptype.value,certainty:certainty.value,secrecy:{level:pvisibility.value},notes:pnotes.value},{timestamp:S.t,actorCharacterId:focusId,visibility:pvisibility.value});
-      if(!result.ok){notify(`Parentage was not created: ${result.reason}`,'error');return;}
-      notify('Parentage recorded.','success');overlay.remove();this.openRgsRelationshipManager(focusId);
+      await commitMutation(()=>rgsCreateParentage(S,{parentCharacterId:parent.value,childCharacterId:child.value,type:ptype.value,certainty:certainty.value,secrecy:{level:pvisibility.value},notes:pnotes.value},{timestamp:S.t,actorCharacterId:focusId,visibility:pvisibility.value}),'Parentage recorded.','Parentage was not created');
     });
     addParentage.append(grid(rgsManagerField('Parent',parent),rgsManagerField('Child',child),rgsManagerField('Parentage type',ptype),rgsManagerField('Certainty',certainty),rgsManagerField('Visibility',pvisibility),rgsManagerField('Notes',pnotes)),createParentage);
     const footer=rgsManagerNode('p','This manager edits direct RGS records only. Uncertain parentage assertions should remain claims, not be entered as confirmed genealogy facts.');footer.style.cssText='font-size:12px;opacity:.72;border-top:1px solid var(--line,#526273);padding-top:10px';panel.append(footer);
