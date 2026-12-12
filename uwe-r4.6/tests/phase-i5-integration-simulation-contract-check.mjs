@@ -59,11 +59,11 @@ assert.match(campaignCreation, /Do not claim a mechanic has changed campaign sta
 const mechanics = read('engine/mechanics.js');
 const turns = read('app/turns.js');
 const prompt = read('app/prompt-and-patch.js');
-assert.match(mechanics, /function recordUweGameplaySkillPractice\\(S, input, log = \\[\\]\\)/, 'mechanics exposes a gameplay-to-skill-practice adapter');
-assert.match(mechanics, /text\\.includes\\('\\[skill:' \\+ id \\+ '\\]'\\) \\|\\| low\\.includes\\(name\\.toLowerCase\\(\\)\\)/, 'skill practice requires an explicit skill ID or exact skill name');
-assert.match(mechanics, /if \\(!focused && !applied\\) return \\[\\]/, 'non-productive turns cannot award skill practice');
-assert.match(turns, /recordUweGameplaySkillPractice\\(this\\.state, cleanInput, outLog\\)/, 'completed player turns invoke the gameplay skill-practice adapter');
-assert.match(prompt, /canUweCharacterUseAbility\\(c\\.characterProfile, a\\.id\\)/, 'narration receives authoritative ability availability');
-assert.match(prompt, /Only use abilities marked AVAILABLE/, 'locked abilities are explicitly prohibited in narration');
+assert.ok(mechanics.includes('function recordUweGameplaySkillPractice('), 'mechanics exposes a gameplay-to-skill-practice adapter');
+assert.ok(mechanics.includes("text.includes('[skill:' + id + ']') || low.includes(name.toLowerCase())"), 'skill practice requires an explicit skill ID or exact skill name');
+assert.ok(mechanics.includes('if (!focused && !applied) return [];'), 'non-productive turns cannot award skill practice');
+assert.ok(turns.includes('recordUweGameplaySkillPractice(this.state, cleanInput, outLog)'), 'completed player turns invoke the gameplay skill-practice adapter');
+assert.ok(prompt.includes('canUweCharacterUseAbility(c.characterProfile, a.id)'), 'narration receives authoritative ability availability');
+assert.ok(prompt.includes('Only use abilities marked AVAILABLE'), 'locked abilities are explicitly prohibited in narration');
 console.log('PASS I5.4 gameplay progression: explicit skill attribution and completed-turn integration');
 console.log('NOTE: these source contracts do not prove all modifier combinations, deterministic runtime outcomes, live providers, or physical-device behavior.');
