@@ -19,6 +19,9 @@ function rgsEmptyState() {
     knowledgeById: {},
     evidenceById: {},
     rumoursById: {},
+    reactionRulesById: {},
+    reactionsById: {},
+    socialSimulation: { eventCursor: 0, lastCycleAt: '', cycles: 0 },
     housesById: {},
     inheritanceClaimsById: {},
     legitimacyAssessmentsById: {},
@@ -120,9 +123,13 @@ function rgsEnsureState(S) {
   const defaults = rgsEmptyState();
   r.schemaVersion = RGS_SCHEMA_VERSION;
   r.revision = Math.max(0, Math.floor(Number(r.revision) || 0));
-  for (const key of ['relationshipsById', 'parentageById', 'parentageClaimsById', 'knowledgeById', 'evidenceById', 'rumoursById', 'housesById', 'inheritanceClaimsById', 'legitimacyAssessmentsById', 'successionTitlesById', 'successionAssessmentsById', 'successionRulingsById', 'conceptionsById', 'pregnanciesById', 'birthsById', 'adoptionsById']) {
+  for (const key of ['relationshipsById', 'parentageById', 'parentageClaimsById', 'knowledgeById', 'evidenceById', 'rumoursById', 'reactionRulesById', 'reactionsById', 'housesById', 'inheritanceClaimsById', 'legitimacyAssessmentsById', 'successionTitlesById', 'successionAssessmentsById', 'successionRulingsById', 'conceptionsById', 'pregnanciesById', 'birthsById', 'adoptionsById']) {
     if (!r[key] || typeof r[key] !== 'object' || Array.isArray(r[key])) r[key] = {};
   }
+  if (!r.socialSimulation || typeof r.socialSimulation !== 'object') r.socialSimulation = { eventCursor: 0, lastCycleAt: '', cycles: 0 };
+  r.socialSimulation.eventCursor = Math.max(0, Math.floor(Number(r.socialSimulation.eventCursor) || 0));
+  r.socialSimulation.lastCycleAt = rgsCleanText(r.socialSimulation.lastCycleAt, 100);
+  r.socialSimulation.cycles = Math.max(0, Math.floor(Number(r.socialSimulation.cycles) || 0));
   if (!Array.isArray(r.eventJournal)) r.eventJournal = [];
   if (!Array.isArray(r.pendingEvents)) r.pendingEvents = [];
   if (!r.projectionMetadata || typeof r.projectionMetadata !== 'object') r.projectionMetadata = { ...defaults.projectionMetadata };
