@@ -2340,12 +2340,6 @@
             (val) => { draft.aptitude = val; },
             'Custom starting aptitude...'
           );
-          const profCombo = makeDropdownWithTextInput(
-            pool.professions,
-            () => draft.profession,
-            (val) => { draft.profession = val; },
-            'Custom starting profession...'
-          );
           const techCombo = makeDropdownWithTextInput(
             pool.techniques,
             () => draft.startingTechnique,
@@ -2364,14 +2358,6 @@
             () => draft.traitB,
             (val) => { draft.traitB = val; },
             `Custom ${preset.traits?.labelB || 'secondary trait'}...`
-          );
-
-          const gearOptions = schema.gear;
-          const itemCombo = makeDropdownWithTextInput(
-            gearOptions,
-            () => draft.startingItem,
-            (val) => { draft.startingItem = val; },
-            'Custom starting gear / relic...'
           );
 
           // Phase F: progression is selected as independent primary, secondary and social frameworks.
@@ -2414,7 +2400,6 @@
               h('div', {}, h('label', {}, L.aptitude), aptCombo.element)
             ),
             h('div', { class: 'row' },
-              h('div', {}, h('label', {}, L.profession), profCombo.element),
               h('div', {}, h('label', {}, L.technique), techCombo.element)
             ),
             h('label', {}, `${preset.traits?.labelA || 'Primary Trait'}`),
@@ -2434,8 +2419,6 @@
                 notify('Rolled random body, aptitude & traits');
               }
             }, '🎲 Roll Random Body & Aptitudes'),
-            h('label', {}, L.gear),
-            itemCombo.element,
             renderSchemaExtras(draft, preset, '03')
             ),'Body, aptitude, profession, techniques and starting gear','✦',true)
           );
@@ -2567,6 +2550,7 @@
           );
           const assetIn = h('input', { value: draft.startingAsset, placeholder: 'Type starting estate, workshop, ship, or venture (custom)...' });
           assetIn.oninput = () => { draft.startingAsset = assetIn.value; };
+          const startingGear = makeDropdownWithTextInput(schema.gear, () => draft.startingItem, val => { draft.startingItem = val; }, 'Custom starting gear / relic...');
 
           const rollSpouseBtn = h('button', { class: 'btn g sm', type: 'button', onclick: () => { spIn.value = randomDraftName(draft, draft.startingSpouse); draft.startingSpouse = spIn.value; } }, '🎲 Random name');
           const rollBondBtn = h('button', { class: 'btn g sm', type: 'button', onclick: () => { bondIn.value = randomDraftName(draft, draft.startingBondName); draft.startingBondName = bondIn.value; } }, '🎲 Random name');
@@ -2574,7 +2558,7 @@
             wrapCreationSection('relationships-assets','Relationships & Assets',h('div',{},
               h('label', {}, L.house),houseIn,h('label', {}, 'Starting Spouse / Partner (Custom)'),spIn,rollSpouseBtn,
               h('div', { class: 'row' },h('div', {}, h('label', {}, L.bond), bondIn, rollBondBtn),h('div', {}, h('label', {}, 'Bond Type'), roleCombo.element)),
-              h('label', {}, L.venture),assetIn,renderSchemaExtras(draft, preset, '07')
+              h('label', {}, L.venture),assetIn,h('label',{},L.gear),startingGear.element,renderSchemaExtras(draft, preset, '07')
             ),'Family, partners, allies, mentors, rivals and holdings','🤝',true)
           );
         
