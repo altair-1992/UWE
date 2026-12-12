@@ -28,8 +28,10 @@ const S={
   rgs:{relationshipsById:{},parentageById:{},eventJournal:[],revision:0}
 };
 const calls=[];
+const app={state:S,async save(){return true;}};
 const context={
-  app:{state:S},
+  app,
+  clone:value=>structuredClone(value),
   document,
   notify(){},
   rgsEnsureState:state=>state.rgs,
