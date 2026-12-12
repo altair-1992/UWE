@@ -196,7 +196,18 @@ try {
   assert.equal(quickResult.age, 23, 'Quick Start commits the entered protagonist age');
   assert.ok(quickResult.foundationId, 'Quick Start commits a selected world foundation');
   assert.equal(quickResult.quickStartActive, false, 'Quick Start exits its setup route after launch');
-  assert.deepEqual(quickPageErrors, [], 'Quick Start launch has no uncaught JavaScript errors');
+
+  await quickPage.reload({ waitUntil: 'domcontentloaded', timeout: 20000 });
+  await quickPage.waitForFunction(() => typeof app !== 'undefined' && app.state.char?.name === 'Playwright QuickStart Hero', null, { timeout: 20000 });
+  const quickReloaded = await quickPage.evaluate(() => ({
+    name: app.state.char?.name,
+    age: app.state.char?.age0,
+    foundationId: app.state.worldComposition?.foundationId
+  }));
+  assert.equal(quickReloaded.name, 'Playwright QuickStart Hero', 'launched campaign protagonist survives a fresh browser page reload');
+  assert.equal(quickReloaded.age, 23, 'launched campaign age survives a fresh browser page reload');
+  assert.ok(quickReloaded.foundationId, 'launched campaign foundation survives a fresh browser page reload');
+  assert.deepEqual(quickPageErrors, [], 'Quick Start launch and reload have no uncaught JavaScript errors');
   await quickPage.close();
 
   const aiPage = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
