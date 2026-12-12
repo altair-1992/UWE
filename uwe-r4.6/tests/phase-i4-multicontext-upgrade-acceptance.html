@@ -29,7 +29,8 @@ async function run(){
   let blocked=false,upgraded=false;
   parentDb.onversionchange=()=>parentDb.close();
   const upgradePromise=new Promise((resolve,reject)=>{const req=indexedDB.open(DB,3);req.onblocked=()=>{blocked=true;log('NOTICE upgrade was blocked while the older context held its connection');};req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains('upgrade3'))req.result.createObjectStore('upgrade3');};req.onsuccess=()=>{upgraded=true;resolve(req.result);};req.onerror=()=>reject(req.error||new Error('Version 3 upgrade failed'));});
-  await new Promise(resolve=>setTimeout(resolve,150));
+  const blockedDeadline=Date.now()+2000;
+  while(!blocked&&Date.now()<blockedDeadline) await new Promise(resolve=>setTimeout(resolve,25));
   assert(blocked,'A live older browsing context blocks the version upgrade.');
   frame.contentWindow.postMessage({type:'close-passive'},'*');
   await waitMessage(frame,'passive-closed');
