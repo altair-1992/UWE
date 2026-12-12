@@ -11,7 +11,7 @@ function log(s){document.querySelector('#log').textContent+=s+'\\n';}
 function assert(ok,msg){if(!ok)throw new Error(msg);log('PASS '+msg);}
 function openDb(version,upgrade){return new Promise((resolve,reject)=>{const req=indexedDB.open(DB,version);req.onupgradeneeded=()=>{if(upgrade)upgrade(req.result);};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error||new Error('open failed'));});}
 function deleteDb(){return new Promise((resolve,reject)=>{const req=indexedDB.deleteDatabase(DB);req.onsuccess=resolve;req.onerror=()=>reject(req.error);req.onblocked=()=>reject(new Error('Cleanup blocked by a leftover test connection'));});}
-function makeFrame(script){const frame=document.createElement('iframe');frame.style.display='none';frame.srcdoc='<script>'+script+'<\\/script>';document.body.append(frame);return frame;}
+function makeFrame(script){const frame=document.createElement('iframe');frame.style.display='none';frame.srcdoc='<script>'+script+'</scr'+'ipt>';document.body.append(frame);return frame;}
 function waitMessage(frame,type,timeout=5000){return new Promise((resolve,reject)=>{const timer=setTimeout(()=>{window.removeEventListener('message',handler);reject(new Error('Timed out waiting for context message: '+type));},timeout);function handler(event){if(event.source!==frame.contentWindow||event.data?.type!==type)return;clearTimeout(timer);window.removeEventListener('message',handler);resolve(event.data); }window.addEventListener('message',handler);});}
 async function run(){
  const button=document.querySelector('#run'),status=document.querySelector('#status');button.disabled=true;document.querySelector('#log').textContent='';
