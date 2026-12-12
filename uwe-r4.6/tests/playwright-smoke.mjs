@@ -199,6 +199,83 @@ try {
   assert.deepEqual(quickPageErrors, [], 'Quick Start launch has no uncaught JavaScript errors');
   await quickPage.close();
 
+  const aiPage = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
+  const aiPageErrors = [];
+  aiPage.on('pageerror', error => aiPageErrors.push(error.stack || error.message));
+  await aiPage.goto(`http://127.0.0.1:${address.port}/`, { waitUntil: 'domcontentloaded', timeout: 20000 });
+  await aiPage.locator('.uwe-studio-mode').filter({ hasText: 'AI-assisted' }).click();
+  await aiPage.locator('textarea[placeholder^="Type your custom campaign outline"]').fill('A frontier world with ancient observatories and competing city-states.');
+  const aiInitial = await aiPage.evaluate(() => ({
+    genre: app.state.worldConfig.genre,
+    defaultRules: app.state.worldConfig.defaultRules
+  }));
+  await aiPage.evaluate(() => {
+    app.state._setupDraft.name = 'AI Proposal Test Hero';
+    app._creationProposal = {
+      preset: {
+        name: 'Playwright Proposed World',
+        genre: 'Proposed Genre',
+        description: 'A proposed world description.',
+        defaultRules: 'Proposed world rules.',
+        narrationDirective: 'Proposed narration direction.',
+        calendar: { minutesPerDay: 1440, daysPerYear: 365, startYear: 1000 },
+        progression: { name: 'Proposed Progression', baseNeed: 100, stages: [{ id: 'novice', name: 'Novice' }] },
+        attributes: [{ id: 'strength', name: 'Strength', base: 10 }],
+        resources: [{ id: 'energy', name: 'Energy', start: 10 }],
+        factionRanks: ['Novice'],
+        origins: [{ name: 'Outsider', stage: 0, resources: {} }]
+      },
+      selected: {
+        name: true, genre: false, description: true, defaultRules: false,
+        narrationDirective: false, calendar: false, progression: false,
+        attributes: false, resources: false, factionRanks: false, origins: false
+      }
+    };
+    app._creationReviewOpen = true;
+    app.paint();
+  });
+  const proposalCard = aiPage.locator('.uw-creation-review');
+  await proposalCard.waitFor({ state: 'visible' });
+  const proposalChecks = proposalCard.locator('input[type="checkbox"]');
+  assert.equal(await proposalChecks.nth(0).isChecked(), true, 'AI proposal world name is selected by default');
+  assert.equal(await proposalChecks.nth(1).isChecked(), false, 'AI proposal genre can remain unchecked');
+  await proposalCard.getByRole('button', { name: 'Accept selected fields' }).click();
+  const acceptedProposal = await aiPage.evaluate(() => ({
+    worldName: app.state.worldConfig.name,
+    genre: app.state.worldConfig.genre,
+    description: app.state.worldConfig.description,
+    defaultRules: app.state.worldConfig.defaultRules,
+    protagonistName: app.state._setupDraft.name,
+    draftWorldName: app.state._setupDraft.worldName,
+    proposalCleared: app._creationProposal === null
+  }));
+  assert.equal(acceptedProposal.worldName, 'Playwright Proposed World', 'selected AI world name is applied');
+  assert.equal(acceptedProposal.genre, aiInitial.genre, 'unchecked AI genre remains unchanged');
+  assert.equal(acceptedProposal.description, 'A proposed world description.', 'selected AI description is applied');
+  assert.equal(acceptedProposal.defaultRules, aiInitial.defaultRules, 'unchecked AI world rules remain unchanged');
+  assert.equal(acceptedProposal.protagonistName, 'AI Proposal Test Hero', 'AI proposal application preserves protagonist identity');
+  assert.equal(acceptedProposal.draftWorldName, 'Playwright Proposed World', 'accepted world name is synchronized to the shared draft');
+  assert.equal(acceptedProposal.proposalCleared, true, 'accepted AI proposal is cleared');
+
+  await aiPage.evaluate(() => {
+    app._creationProposal = {
+      preset: { name: 'Rejected World' },
+      selected: { name: true }
+    };
+    app._creationReviewOpen = true;
+    app.paint();
+  });
+  await aiPage.locator('.uw-creation-review').getByRole('button', { name: 'Reject proposal' }).click();
+  const rejectedProposal = await aiPage.evaluate(() => ({
+    worldName: app.state.worldConfig.name,
+    proposalCleared: app._creationProposal === null
+  }));
+  assert.equal(rejectedProposal.worldName, 'Playwright Proposed World', 'rejecting an AI proposal does not change the accepted world');
+  assert.equal(rejectedProposal.proposalCleared, true, 'rejected AI proposal is cleared');
+  assert.deepEqual(aiPageErrors, [], 'AI-assisted proposal review has no uncaught JavaScript errors');
+  await aiPage.close();
+
+
 
 
   console.log('PASS Playwright standalone browser smoke test');
