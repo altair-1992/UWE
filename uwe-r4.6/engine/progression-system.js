@@ -278,6 +278,10 @@ function syncUweLegacyPrimaryProgression(S,eventType='',amount=0,fromStageIndex=
   if(!record.primary)record.primary=createUweProgressionTrack(frameworkId,{id:`track:${ownerId}:primary`,ownerId,stageIndex,xp:S.char.xp||0});
   record.primary.frameworkId=frameworkId;record.primary.trackType='primary';record.primary.stageIndex=stageIndex;record.primary.currentStageId=framework.stages[stageIndex]?.id||'';record.primary.level=stageIndex;record.primary.xp=Math.max(0,Number(S.char.xp)||0);record.primary.updatedAt=new Date().toISOString();
   if(eventType)appendUweProgressionEvent(S,{type:eventType,trackId:record.primary.id,ownerId,frameworkId,amount,fromStageId:fromStageIndex===null?'':framework.stages[Math.max(0,Math.min(framework.stages.length-1,fromStageIndex))]?.id||'',toStageId:framework.stages[stageIndex]?.id||'',description:eventType==='stage_advanced'?'Primary progression advanced.':'Legacy primary progression synchronized.',source:'legacy_runtime_adapter'});
+  if(eventType==='stage_advanced'&&typeof awardUweProgressionAchievement==='function'){
+    const achievementId='primary_stage:'+frameworkId+':'+stageIndex;
+    awardUweProgressionAchievement(S,achievementId,{ownerId,source:'primary_progression_threshold',description:'Reached '+String(framework.stages[stageIndex]?.name||('stage '+stageIndex))+'.'});
+  }
   return record.primary;
 }
 
@@ -341,11 +345,11 @@ function awardUweProgressionAchievement(S,achievementId,options={}) {
   if(!id)throw new Error('A stable achievement ID is required.');
   const ownerId=String(options.ownerId||'character:protagonist');
   const profiles=[
-    {id:'character:protagonist',profile:S?.char?.characterProfile},
+    {id:'character:protagonist',profile:S?.char?.characterProfile||{id:'character:protagonist',abilities:[]}},
     ...[...(S?.party?.playerControlled||[]),...(S?.party?.companions||[])]
       .filter(profile=>profile?.id&&profile.id!=='character:protagonist')
       .map(profile=>({id:String(profile.id),profile}))
-  ].filter(item=>item.profile);
+  ];
   const target=profiles.find(item=>item.id===ownerId);
   if(!target)throw new Error(`No character profile found for ${ownerId}.`);
   const existing=(S?.progressionState?.events||[]).find(item=>item.type==='achievement'&&item.ownerId===ownerId&&item.metadata?.achievementId===id);
