@@ -1,5 +1,27 @@
 // RGS R7.2 — interactive multi-generation family tree.
 // This is a read-only projection of canonical parentage records; it never writes genealogy.
+function rgsFamilyTreeRecordVisibleTo(S, viewerId, record, kind = 'parentage') {
+  const r = S?.rgs || S?.relationshipGraph || {};
+  const ids = kind === 'parentage' ? [`parentage:${record?.id}`, `parentage:${record?.parentCharacterId}:${record?.childCharacterId}`] : [`parentage-claim:${record?.id}`, `parentage:${record?.childCharacterId}`];
+  const knowledge = ids.map(id => typeof rgsGetKnowledge === 'function' ? rgsGetKnowledge(S, viewerId, id) : null).find(Boolean);
+  if (knowledge?.state === 'unaware') return false;
+  if (knowledge && ['known','believed','suspected','disputed'].includes(knowledge.state)) return true;
+  if (kind === 'claim' && record?.assertedByCharacterId === viewerId) return true;
+  const events = Array.isArray(r.eventJournal) ? r.eventJournal : [];
+  const event = events.find(item => item?.id === record?.originEventId || item?.payload?.parentageId === record?.id || item?.payload?.claimId === record?.id);
+  const secrecy = String(record?.secrecy?.level || record?.visibility || 'public').toLowerCase();
+  if (secrecy === 'secret') return false;
+  if (secrecy === 'private') return !!event && event.actorCharacterId === viewerId;
+  return secrecy === 'public' || event?.visibility === 'public';
+}
+function rgsFamilyTreeTraverse(edges, focusId, direction, maxDepth) {
+  const result = [], visited = new Set([focusId]); let frontier = [{ id: focusId, generation: 0 }];
+  while (frontier.length) { const next = []; for (const node of frontier) { if (node.generation >= maxDepth) continue; for (const edge of edges) {
+    const match = direction === 'ancestors' ? edge.childCharacterId === node.id : edge.parentCharacterId === node.id;
+    if (!match) continue; const id = direction === 'ancestors' ? edge.parentCharacterId : edge.childCharacterId; if (!id || visited.has(id)) continue;
+    visited.add(id); const item = { characterId:id, generation:node.generation+1, viaParentageId:edge.id, type:edge.type }; result.push(item); next.push({id,generation:item.generation});
+  }} frontier = next; } return result;
+}
 function rgsFamilyTreeName(S, id) {
   if (!id) return 'Unknown / unrecorded';
   if (typeof rgsDossierCharacterName === 'function') return rgsDossierCharacterName(S, id);
@@ -16,10 +38,10 @@ Object.assign(app, {
     const focusId = resolved.id;
     const maxDepth = Math.max(1, Math.min(8, Number(options.maxDepth) || 3));
     const rgs = rgsEnsureState(S);
-    const parentage = Object.values(rgs.parentageById || {}).filter(edge => edge?.secrecy?.level !== 'secret');
+    const parentage = Object.values(rgs.parentageById || {}).filter(edge => rgsFamilyTreeRecordVisibleTo(S, focusId, edge, 'parentage'));
     const active = parentage.filter(e => e && e.status === 'active');
-    const ancestors = rgsGetAncestors(S, focusId, { maxDepth }).filter(x => x.generation <= maxDepth);
-    const descendants = rgsGetDescendants(S, focusId, { maxDepth }).filter(x => x.generation <= maxDepth);
+    const ancestors = rgsFamilyTreeTraverse(active, focusId, 'ancestors', maxDepth);
+    const descendants = rgsFamilyTreeTraverse(active, focusId, 'descendants', maxDepth);
     const byGeneration = (items, direction) => {
       const groups = new Map();
       for (const item of items) {
@@ -66,7 +88,7 @@ Object.assign(app, {
     const incomplete=parentage.filter(e=>e.status==='active'&&(e.parentCharacterId===focusId||e.childCharacterId===focusId)&&(!e.parentCharacterId||!e.childCharacterId));
     // Canonical RGS claim records use childCharacterId / parentCharacterId and state.
     // Keep claims visible even when the asserted parent is unknown (empty parentCharacterId).
-    const claims=Object.values(rgs.parentageClaimsById||{}).filter(x=>x.secrecy?.level!=='secret'&&(x.parentCharacterId===focusId||x.childCharacterId===focusId));
+    const claims=Object.values(rgs.parentageClaimsById||{}).filter(x=>rgsFamilyTreeRecordVisibleTo(S,focusId,x,'claim')&&(x.parentCharacterId===focusId||x.childCharacterId===focusId));
     if(!nonActive.length&&!incomplete.length&&!claims.length)make('p','No disputed, ended, incomplete or unknown parentage records directly attached to this person.',extra,'opacity:.65');
     for(const edge of nonActive){const other=edge.parentCharacterId===focusId?edge.childCharacterId:edge.parentCharacterId;make('div',rgsFamilyTreeName(S,other)+' · '+edge.type+' · '+edge.status+' · certainty '+(edge.certainty||'unknown')+' · recognition '+(edge.legalRecognition||'unknown'),extra,'padding:6px 0;border-bottom:1px solid rgba(127,145,165,.16);font-size:12px');}
     for(const edge of incomplete){const role=edge.childCharacterId===focusId?'Parent not recorded':'Child not recorded';make('div',role+' · '+(edge.type||'parentage')+' · certainty '+(edge.certainty||'unknown')+' · record '+(edge.id||'unidentified'),extra,'padding:6px 0;border-bottom:1px solid rgba(127,145,165,.16);font-size:12px');}
