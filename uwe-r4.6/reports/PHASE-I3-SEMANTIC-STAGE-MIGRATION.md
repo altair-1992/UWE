@@ -2,7 +2,7 @@
 
 **Project:** UWE v2.0 Beta 2  
 **Branch:** `src-r4.6`  
-**Status:** Increment 5 implemented; automated acceptance in progress. Phase I remains open.
+**Status:** Semantic stage migration complete; full Phase I acceptance remains open.
 
 ## Canonical stage catalogue
 
@@ -67,11 +67,11 @@
 
 ## Verification
 
-**Successful integrated run:** [48957650769](https://github.com/altair-1992/UWE/actions/runs/48957650769).
+**Successful integrated run:** [48958325185](https://github.com/altair-1992/UWE/actions/runs/48958325185).
 
 - RGS regression: 35 passed, 0 accepted baseline exceptions, 0 unaccepted failures.
 - Creation Studio and modifier preset contract checks passed.
-- Phase I3 Increment 3 through 7 semantic ownership checks passed.
+- Phase I3 Increment 3 through 7 semantic ownership checks passed; Playwright traversed all ten semantic stage destinations and opened Review & Launch.
 - Playwright Chromium loaded the standalone HTML over local HTTP; application boot, local storage, all ten semantic stage destinations, Review & Launch, Narrative Configuration/Starting Situation ownership and modifier preset dropdown checks passed.
 - Standalone HTML and complete source ZIP packaging passed; artifact upload succeeded.
 
@@ -85,4 +85,4 @@
 
 ## Exit assessment
 
-Increments 5–8 and the Playwright browser smoke checks passed in the integrated run above. Phase I3 remains open pending broader end-to-end acceptance across creation modes, persistence and mobile/WebView. Phase I and Phase R final acceptance remain open.
+The ten semantic stages now have distinct ownership, legacy stage identifiers map to their semantic destinations, and the Custom-mode browser traversal covers every stage plus Review & Launch. Phase I3 semantic-stage migration exit criteria are met. Cross-mode, IndexedDB persistence, historical-save, mobile/WebView and AI-provider acceptance remain open under Phase I4–I9. Phase I and Phase R final acceptance remain open.
