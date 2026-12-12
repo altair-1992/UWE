@@ -1,0 +1,54 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const source = fs.readFileSync(path.join(root, 'app/character-relationship-dossier.js'), 'utf8');
+
+function element(tag) {
+  return {
+    tag, children: [], style: {}, attributes: {}, listeners: {},
+    setAttribute(key, value) { this.attributes[key] = value; },
+    addEventListener(key, fn) { this.listeners[key] = fn; },
+    append(...items) { this.children.push(...items); },
+    focus() {},
+    set textContent(value) { this._text = String(value); },
+    get textContent() { return this._text || this.children.map(item => item?.textContent || '').join(' '); }
+  };
+}
+const document = { body: element('body'), createElement: element };
+const S = {
+  t: 42, char: { name: 'Ari' },
+  party: { playerControlled: [{ id: 'character:protagonist', identity: { name: 'Ari', age: 27, gender: 'Unspecified' } }], companions: [] },
+  npcRecords: {}, rel: {},
+  rgs: {
+    relationshipsById: {}, parentageById: {}, knowledgeById: {}, rumoursById: {}, evidenceById: {},
+    emotionalStateByCharacterId: { 'character:protagonist': { mood: 'guarded' } },
+    socialDynamicsById: {}, eventJournal: []
+  }
+};
+const original = JSON.stringify(S);
+const app = { state: S };
+const resolve = (_state, id) => id === 'character:protagonist' ? { ok: true, id } : { ok: false };
+const context = {
+  app, document, notify() {},
+  rgsEnsureState: state => state.rgs,
+  rgsResolveCharacterId: resolve,
+  rgsListRelationships: () => [{ id: 'rel-1', fromCharacterId: 'character:protagonist', toCharacterId: 'npc:friend', type: 'friend', status: 'active', secrecy: { level: 'public' }, publicRecognition: { status: 'recognised' } }],
+  rgsGetKinshipNetwork: () => ({ ok: true, members: [{ characterId: 'npc:friend', relations: [{ label: 'Friend' }] }] }),
+  rgsGetKnowledge: () => [{ factId: 'secret:origin', state: 'suspected', confidence: 45, source: 'Witness' }],
+  normalizeUweCharacter: value => value,
+};
+new Function(...Object.keys(context), source)(...Object.values(context));
+app.openCharacterRelationshipDossier('character:protagonist');
+assert.equal(document.body.children.length, 1, 'dossier overlay opens');
+const overlay = document.body.children[0];
+const rendered = overlay.textContent;
+for (const label of ['Ari', 'Direct relationships & history', 'Parentage facts', 'Derived kinship', 'Character knowledge', 'Rumours (separate from established facts)', 'Evidence & provenance (not automatic truth)', 'Emotional state (not partnership status)', 'Social dynamics', 'Recorded event history']) {
+  assert.ok(rendered.includes(label), `dossier includes ${label}`);
+}
+assert.ok(rendered.includes('secret:origin'), 'character knowledge is shown separately');
+assert.ok(rendered.includes('mood'), 'emotional state is displayed separately from partnership');
+assert.equal(JSON.stringify(S), original, 'dossier is read-only and does not mutate campaign state');
+console.log('RGS R7.1 dossier check: PASS');
