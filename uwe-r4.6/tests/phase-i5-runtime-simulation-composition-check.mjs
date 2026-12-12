@@ -72,6 +72,16 @@ if (conflictPair) {
   console.log('NOTE no reciprocal in-registry conflict pair found; conflict fixture skipped');
 }
 console.log('PASS I5.3 runtime composition: valid baseline, unknown option, prerequisite and conflict resolution');
+{
+  const guided = Object.entries(composition.modifiers).find(([id]) => {
+    const result = composition.resolveUweWorldComposition({ worldId: 'cultivation', modifiers: [id] });
+    return result.issues.some(issue => issue.code === 'guided_compatibility' && issue.severity === 'warning');
+  });
+  assert.ok(guided, 'modifier registry contains a guided compatibility example');
+  const result = composition.resolveUweWorldComposition({ worldId: 'cultivation', modifiers: [guided[0]] });
+  assert.equal(result.valid, true, 'guided compatibility remains allowed');
+  assert.ok(result.warnings.length > 0, 'guided compatibility is surfaced as a warning');
+}
 
 const simApi = loadSimulation();
 const makeState = () => ({
@@ -165,6 +175,67 @@ const makeState = () => ({
   assert.deepEqual(JSON.parse(JSON.stringify(a)), JSON.parse(JSON.stringify(b)));
   assert.deepEqual(JSON.parse(JSON.stringify(first.worldSim)), JSON.parse(JSON.stringify(second.worldSim)));
   console.log('PASS I5.2 runtime determinism: identical seeded worlds produce identical simulation records and state');
+}
+
+// Trade-route transfer is bounded by available stock and is idempotent per processed minute.
+{
+  const state = makeState();
+  state.worldSim.settlements.other = {
+    id: 'other', name: 'Other Town', region: 'Test region', population: 500,
+    prosperity: 50, security: 50, updatedMinute: 0,
+    economy: { treasury: 0, infrastructure: 0, lastEconomyMinute: 0, resources: {
+      grain: { stock: 0, productionPerDay: 0, consumptionPerDay: 0, basePrice: 2, price: 2 }
+    } }
+  };
+  state.worldSim.settlements.town.economy.resources.grain.productionPerDay = 0;
+  state.worldSim.settlements.town.economy.resources.grain.consumptionPerDay = 0;
+  state.worldSim.tradeRoutes = [{
+    id: 'grain-route', fromId: 'town', toId: 'other', resourceId: 'grain',
+    quantityPerDay: 20, active: true, lastTradeMinute: 0
+  }];
+  simApi.simulateWorldElapsed(state, 1440, { backgroundSimRate: 24 });
+  assert.equal(state.worldSim.settlements.town.economy.resources.grain.stock, 80);
+  assert.equal(state.worldSim.settlements.other.economy.resources.grain.stock, 20);
+  simApi.simulateWorldElapsed(state, 1440, { backgroundSimRate: 24 });
+  assert.equal(state.worldSim.settlements.town.economy.resources.grain.stock, 80);
+  assert.equal(state.worldSim.settlements.other.economy.resources.grain.stock, 20);
+  console.log('PASS I5.2 runtime trade route: transfers only available stock and does not repeat for an already processed minute');
+}
+
+// Resource depletion emits a confirmed shortage record and never makes stock negative.
+{
+  const state = makeState();
+  const grain = state.worldSim.settlements.town.economy.resources.grain;
+  grain.stock = 5;
+  grain.productionPerDay = 0;
+  grain.consumptionPerDay = 12;
+  const generated = simApi.simulateWorldElapsed(state, 1440, { backgroundSimRate: 24 });
+  assert.equal(grain.stock, 0);
+  assert.ok(generated.some(event => event.kind === 'economic_shortage' && event.canonStatus === 'confirmed'));
+  console.log('PASS I5.2 runtime resource depletion: shortage is recorded and stock is clamped at zero');
+}
+
+// Opted-in NPC development advances only along the configured progression order.
+{
+  const state = makeState();
+  state.worldConfig.progression = { stages: [
+    { id: 'novice', name: 'Novice' },
+    { id: 'adept', name: 'Adept' },
+    { id: 'master', name: 'Master' }
+  ] };
+  state.npcRecords.npc1 = {
+    id: 'npc1', name: 'Training NPC', status: 'Active', ageBase: 20, ageAnchorMinute: 0,
+    development: {
+      enabled: true, stageId: 'novice', trainingHoursPerDay: 16,
+      requiredHoursPerStage: 10, aptitude: 100, discipline: 100,
+      progress: 0, lastTickMinute: 0
+    }
+  };
+  const generated = simApi.simulateWorldElapsed(state, 1440, { backgroundSimRate: 24 });
+  assert.equal(state.npcRecords.npc1.development.stageId, 'adept');
+  assert.equal(state.npcRecords.npc1.progression, 'Adept');
+  assert.ok(generated.some(event => event.kind === 'npc_breakthrough' && event.actorId === 'npc1'));
+  console.log('PASS I5.2 runtime NPC development: enabled training advances to the next configured stage and records provenance');
 }
 
 console.log('I5 runtime simulation and composition checks complete.');
