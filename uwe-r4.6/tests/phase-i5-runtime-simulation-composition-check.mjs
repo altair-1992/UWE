@@ -87,6 +87,60 @@ console.log('PASS I5.3 runtime composition: valid baseline, unknown option, prer
   assert.ok(result.warnings.length > 0, 'guided compatibility is surfaced as a warning');
 }
 
+// I5.3 — full foundation/modifier compatibility matrix. Every registered pair
+// must produce the compatibility severity declared by the modifier metadata.
+{
+  let checked = 0;
+  for (const [worldId] of Object.entries(composition.foundations)) {
+    for (const [modifierId, modifier] of Object.entries(composition.modifiers)) {
+      const result = composition.resolveUweWorldComposition({ worldId, modifiers: [modifierId] });
+      const compatible = modifier.compatibleWorlds === '*' ||
+        (Array.isArray(modifier.compatibleWorlds) && modifier.compatibleWorlds.includes(worldId));
+      const issue = result.issues.find(item => item.optionId === modifierId &&
+        ['guided_compatibility','blocked_compatibility'].includes(item.code));
+      if (compatible) {
+        assert.equal(issue, undefined, `compatible pair ${worldId}/${modifierId} has no compatibility warning`);
+      } else if (modifier.compatibilityMode === 'blocked') {
+        assert.equal(issue?.code, 'blocked_compatibility', `blocked pair ${worldId}/${modifierId} is an error`);
+        assert.equal(result.valid, false, `blocked pair ${worldId}/${modifierId} cannot resolve`);
+      } else {
+        assert.equal(issue?.code, 'guided_compatibility', `guided pair ${worldId}/${modifierId} is a warning`);
+        assert.equal(result.valid, true, `guided pair ${worldId}/${modifierId} remains selectable unless another rule blocks it`);
+      }
+      checked += 1;
+    }
+  }
+  assert.ok(checked >= 100, 'compatibility matrix covers a broad set of foundation/modifier pairs');
+  console.log(`PASS I5.3 compatibility matrix: ${checked} foundation/modifier pairs checked against declared policy`);
+}
+
+// Overrides suppress the overridden option's active mechanics and directives;
+// both selected IDs remain visible so the UI can explain the composition.
+{
+  composition.modifiers.i5_override_base = {
+    id: 'i5_override_base', name: 'Base Rule', compatibleWorlds: '*',
+    addsMechanics: ['base_rule_active'], ruleDirectives: ['Base rule directive.']
+  };
+  composition.modifiers.i5_override_replacement = {
+    id: 'i5_override_replacement', name: 'Replacement Rule', compatibleWorlds: '*',
+    overrides: ['i5_override_base'], addsMechanics: ['replacement_rule_active'],
+    ruleDirectives: ['Replacement rule directive.']
+  };
+  const result = composition.resolveUweWorldComposition({
+    worldId: 'custom', modifiers: ['i5_override_base', 'i5_override_replacement']
+  });
+  assert.equal(result.valid, true, 'an explicit override resolves without a false conflict');
+  assert.ok(result.selection.modifiers.includes('i5_override_base'), 'original selection remains inspectable');
+  assert.ok(result.overriddenIds.includes('i5_override_base'), 'overridden ID is reported');
+  assert.ok(result.mechanics.includes('replacement_rule_active'));
+  assert.ok(!result.mechanics.includes('base_rule_active'), 'overridden mechanics are inactive');
+  assert.ok(result.rules.includes('Replacement rule directive.'));
+  assert.ok(!result.rules.includes('Base rule directive.'), 'overridden directives are inactive');
+  delete composition.modifiers.i5_override_base;
+  delete composition.modifiers.i5_override_replacement;
+  console.log('PASS I5.3 override semantics: overridden options remain inspectable but contribute no active mechanics or directives');
+}
+
 const simApi = loadSimulation();
 const makeState = () => ({
   t: 0,
