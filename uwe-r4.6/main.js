@@ -622,6 +622,7 @@
     //@include engine/relationship-knowledge.js
 
     //@include engine/relationship-rumours.js
+    //@include engine/relationship-audit.js
 
     //@include engine/relationship-reactions.js
 
@@ -2985,6 +2986,7 @@
     //@include app/character-relationship-dossier.js
     //@include app/rgs-relationship-manager.js
     //@include app/rgs-knowledge-evidence-manager.js
+    //@include app/rgs-integrity-audit-panel.js
 
     //@include app/family-tree.js
 
