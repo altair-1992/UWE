@@ -43,7 +43,7 @@ const S = {
     eventJournal: [
       { id: 'event:trust', type: 'relationship.trust.changed', timestamp: '91', actorCharacterId: 'character:protagonist', payload: { participantCharacterIds: ['character:protagonist'] }, visibility: 'public' },
       { id: 'event:known-secret', type: 'relationship.secret.discovered', timestamp: '92', actorCharacterId: 'character:protagonist', payload: { factId: 'fact:known-secret-event', participantCharacterIds: ['character:protagonist'] }, visibility: 'secret' },
-      { id: 'event:hidden-secret', type: 'relationship.secret.discovered', timestamp: '93', actorCharacterId: 'character:protagonist', payload: { factId: 'fact:unknown-secret', participantCharacterIds: ['character:protagonist'] }, visibility: 'secret' }
+      { id: 'event:hidden-secret', type: 'relationship.secret.discovered', timestamp: '93', actorCharacterId: 'character:protagonist', payload: { factId: 'fact:unknown-secret', participantCharacterIds: ['character:protagonist'] }, visibility: 'secret' },\n      { id: 'event:private-known', type: 'relationship.private.disclosed', timestamp: '94', actorCharacterId: 'npc:friend', payload: { subjectCharacterId: 'character:protagonist' }, visibility: 'private' }
     ]
   }
 };
@@ -69,7 +69,7 @@ const rendered = document.body.children[0].textContent;
 for (const label of ['Emotional history', 'Trust, affection & respect history', 'NPC reaction history', 'Recorded event history']) {
   assert.ok(rendered.includes(label), `dossier includes ${label}`);
 }
-assert.ok(rendered.includes('event:known-secret'), 'known secret event is visible');
+assert.ok(rendered.includes('event:known-secret'), 'known secret event is visible');\nassert.ok(rendered.includes('event:private-known'), 'private event involving the character is visible');
 assert.ok(!rendered.includes('event:hidden-secret'), 'unknown secret event is hidden');
 assert.ok(rendered.includes('secret-known'), 'known secret relationship is visible');
 assert.ok(!rendered.includes('secret-hidden'), 'unknown secret relationship is hidden');
