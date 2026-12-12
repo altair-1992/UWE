@@ -555,6 +555,12 @@
           const events = [...sim.events].reverse();
           const knownNPCs = Object.values(S.rel || {}).filter(r => r && r.name);
           const factionName = String(S.options?.faction || '').trim() || 'Unaffiliated';
+          const rgsPendingEvents = Array.isArray(S.rgs?.pendingEvents) ? S.rgs.pendingEvents.length : 0;
+          const rgsSocialSummary = S.rgs?.socialSimulation?.lastCycleSummary || S.rgs?.socialSimulation?.lastWorldCycleSummary || null;
+          const simulationLagMinutes = Math.max(0, (Number(S.t) || 0) - (Number(sim.lastSimulatedMinute) || 0));
+          const simulationLagLabel = simulationLagMinutes >= 1440
+            ? `${(simulationLagMinutes / 1440).toFixed(1)} in-world days`
+            : `${Math.round(simulationLagMinutes / 60)} in-world hours`;
           appendNonNull(main,
             h('div', { class: 'hdr-banner' },
               h('div', { class: 'hdr-kicker' }, 'WORLD SIMULATION'),
@@ -575,6 +581,21 @@
               )
             ),
             h('div', { class: 'card' },
+            h('div', { class: 'card' },
+              h('div', { class: 'hdr-kicker', style: 'margin-bottom:8px' }, 'SIMULATION DIAGNOSTICS'),
+              h('div', { class: 'row' },
+                h('div', {}, h('div', { class: 'm' }, 'Processed ticks'), h('strong', {}, String(sim.totalTicks || 0))),
+                h('div', {}, h('div', { class: 'm' }, 'Pending relationship events'), h('strong', {}, String(rgsPendingEvents))),
+                h('div', {}, h('div', { class: 'm' }, 'Simulation cursor lag'), h('strong', {}, simulationLagLabel))
+              ),
+              h('div', { class: 'm', style: 'margin-top:7px' }, `World time: ${formatClock(S, Number(S.t) || 0)} · Simulation cursor: ${formatClock(S, sim.lastSimulatedMinute)}`),
+              rgsSocialSummary
+                ? h('div', { class: 'm', style: 'margin-top:5px' }, `Last relationship cycle: ${Number(rgsSocialSummary.processedEvents) || 0} events · ${Number(rgsSocialSummary.reactionsCreated) || 0} reactions · ${Number(rgsSocialSummary.cycles) || 0} cycles`)
+                : h('div', { class: 'm', style: 'margin-top:5px' }, 'No relationship simulation cycle summary has been recorded yet.'),
+              h('div', { class: 'm', style: 'margin-top:5px' }, rgsPendingEvents
+                ? 'Relationship events are queued for the next enabled social-simulation cycle. Secret and private event payloads are not displayed in this summary.'
+                : 'No relationship events are waiting in the processing queue.')
+            ),
               h('div', { class: 'hdr-kicker', style: 'margin-bottom:8px' }, 'WORLD HISTORY & CAUSAL TIMELINE'),
               h('div', { class: 'm', style: 'margin-bottom:8px' }, 'Confirmed events are retained here independently of the short activity feed. Proposed or dismissed reports do not enter the chronicle. Related earlier events are linked when the simulation can identify a shared faction, settlement or location.'),
               h('div', { class: 'row', style: 'margin-bottom:8px' },
