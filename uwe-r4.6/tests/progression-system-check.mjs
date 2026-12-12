@@ -96,6 +96,8 @@ assert.equal(practice.track.metadata.skillId,'sword');assert.equal(practice.trac
 const masteryRuntime={worldConfig:{id:'cultivation'},char:{stage:0,xp:0,characterProfile:{id:'character:protagonist',skills:[{id:'sword',name:'Swordsmanship',acquisitionState:'starting'}]}},party:{playerControlled:[],companions:[]},n:5};
 const mastery=api.recordUweSkillPractice(masteryRuntime,{id:'sword',name:'Swordsmanship',acquisitionState:'starting'},{amount:120,source:'training'});
 assert.equal(mastery.advanced,true,'practice points must advance a skill only after its threshold is met');assert.equal(mastery.track.level,1);assert.equal(mastery.track.progress,20,'practice overflow must carry into the next mastery stage');
+assert.equal(mastery.advancementEvent.type,'stage_advanced','mastery threshold crossings must create a separate progression notification event');
+assert.ok(api.getUweProgressionHistory(masteryRuntime,{ownerId:'character:protagonist'}).some(event=>event.type==='stage_advanced'),'progression history must expose mastery advancement events');
 assert.equal(api.getUweProgressionRequirement('skill_mastery',0),100,'practice frameworks must expose a finite first-stage threshold');
 assert.throws(()=>api.recordUweSkillPractice(skillRuntime,{id:'hidden',name:'Hidden Art',acquisitionState:'locked'},{amount:5}),/cannot gain active practice/);
 assert.equal(api.canUweCharacterUseAbility(skillRuntime.char.characterProfile,'aura'),false);
