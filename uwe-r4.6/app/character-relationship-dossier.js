@@ -60,17 +60,32 @@ Object.assign(app, {
       if (String(sourceEventId || '').startsWith('reaction:')) {
         const reaction = rgs.reactionsById?.[String(sourceEventId).slice('reaction:'.length)];
         const reactionEvent = reaction && (rgs.eventJournal || []).find(event => event.id === reaction.sourceEventId);
-        return !reactionEvent || eventVisible(reactionEvent);
+        return !!reaction && !!reactionEvent && eventVisible(reactionEvent);
       }
-      return true;
+      return false;
     };
     const events = allEvents.filter(eventVisible);
-    const emotional = rgs.emotionalStateByCharacterId?.[id] || null;
+    // Rebuild character-facing aggregates from provenance-checked journal entries.
+    // The stored aggregate maps are administrative/world state and may include effects
+    // from private or secret events the focused character has not learned about.
     const emotionalHistory = Object.values(rgs.emotionalEffectJournal || {}).filter(item => item.characterId === id && sourceVisible(item.sourceEventId))
       .sort((a,b) => String(a.timestamp || '').localeCompare(String(b.timestamp || '')));
-    const dynamics = Object.values(rgs.socialDynamicsById || {}).filter(item => item.fromCharacterId === id || item.toCharacterId === id);
+    const emotional = emotionalHistory.length ? { characterId:id, stress:0, anger:0, fear:0, grief:0, joy:0, hope:0, updatedAt:'' } : null;
+    if (emotional) for (const item of emotionalHistory) {
+      for (const [key, delta] of Object.entries(item.effects || {})) if (['stress','anger','fear','grief','joy','hope'].includes(key)) emotional[key] = Math.max(0,Math.min(100,emotional[key] + (Number(delta) || 0)));
+      emotional.updatedAt = String(item.timestamp || emotional.updatedAt);
+    }
     const socialHistory = Object.values(rgs.socialEffectJournal || {}).filter(item => (item.fromCharacterId === id || item.toCharacterId === id) && sourceVisible(item.sourceEventId))
       .sort((a,b) => String(a.timestamp || '').localeCompare(String(b.timestamp || '')));
+    const dynamicsByPair = new Map();
+    for (const item of socialHistory) {
+      const pairId = `${item.fromCharacterId}|${item.toCharacterId}`;
+      const current = dynamicsByPair.get(pairId) || { id:pairId, fromCharacterId:item.fromCharacterId, toCharacterId:item.toCharacterId, affectionDelta:0, trustDelta:0, respectDelta:0, resentmentDelta:0, fearDelta:0, updatedAt:'' };
+      for (const [key, delta] of Object.entries(item.effects || {})) if (['affectionDelta','trustDelta','respectDelta','resentmentDelta','fearDelta'].includes(key)) current[key] = Math.max(-100,Math.min(100,current[key] + (Number(delta) || 0)));
+      current.updatedAt = String(item.timestamp || current.updatedAt);
+      dynamicsByPair.set(pairId,current);
+    }
+    const dynamics = [...dynamicsByPair.values()];
     const reactions = Object.values(rgs.reactionsById || {}).filter(item => item.characterId === id && sourceVisible(item.sourceEventId))
       .sort((a,b) => String(a.createdAt || '').localeCompare(String(b.createdAt || '')));
     const sections = [
