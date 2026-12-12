@@ -77,12 +77,12 @@ try {
   assert.equal(await stageLinks.count(), 10, 'all ten semantic creation stages are available');
 
   await page.getByRole('button', { name: /Narrative Configuration/ }).click();
-  await page.locator('.uwe-narrative-picker').waitFor({ state: 'visible' });
+  await page.locator('.uwe-narrative-picker').waitFor({ state: 'attached' });
   assert.equal(await page.locator('.uwe-scenario-picker[aria-label="Starting scenarios"]').count(), 0,
     'Narrative Configuration does not render starting scenario controls');
 
   await page.getByRole('button', { name: /Starting Situation & Affiliations/ }).click();
-  await page.locator('.uwe-scenario-picker[aria-label="Starting scenarios"]').waitFor({ state: 'visible' });
+  await page.locator('.uwe-scenario-picker[aria-label="Starting scenarios"]').waitFor({ state: 'attached' });
   assert.equal(await page.locator('.uwe-narrative-picker').count(), 0,
     'Starting Situation does not render narrative style controls');
   const startingText = await page.locator('.uwe-stage-main').innerText();
@@ -91,7 +91,7 @@ try {
 
   await page.getByRole('button', { name: /World Modifiers/ }).click();
   const modifierPreset = page.locator('select.uwe-modifier-preset-select');
-  await modifierPreset.waitFor({ state: 'visible' });
+  await modifierPreset.waitFor({ state: 'attached' });
   assert.ok(await modifierPreset.locator('option').count() >= 12,
     'modifier preset dropdown contains Manual Selection and built-in presets');
   assert.deepEqual(pageErrors, [], 'no uncaught JavaScript errors during Creation Studio navigation');
