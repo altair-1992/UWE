@@ -1029,7 +1029,7 @@
       );
     }
 
-    // UNIVERSAL settings card: identical for every preset (world name, naming, pacing, difficulty, calendar, multipliers, toggles)
+    // UNIVERSAL settings card: world identity, naming, challenge, calendar, multipliers and world toggles.
     function renderUniversalSettingsCard(draft, preset, presetSel, withRules = false, flat = false) {
       const progressionSourceId=basePresetIdOf(preset)||preset.uiBase||preset.id||'blank';
       const selectedPrimaryId=draft.worldComposition?.progression?.primary||UWE_LEGACY_PROGRESSION_SOURCE_MAP[progressionSourceId]||UWE_LEGACY_PROGRESSION_SOURCE_MAP.blank;
@@ -1047,14 +1047,6 @@
         () => draft.namingConvention || pool.namingConvention || 'English',
         (val) => { draft.namingConvention = val; },
         'Naming style (Chinese, Korean, Japanese, English, Fantasy, All, Mixed...)'
-      );
-
-      const paceOptions = ['Brisk & Action-Driven', 'Balanced', 'Slow-Burn & Intrigue', 'High-Stakes Survival'];
-      const paceCombo = makeDropdownWithTextInput(
-        paceOptions,
-        () => draft.pacing || 'Balanced',
-        (val) => { draft.pacing = val; },
-        'Custom pacing...'
       );
 
       const diffOptions = ['Story / Narrative', 'Standard', 'Hardcore / High Risk'];
@@ -1147,7 +1139,6 @@
           flat ? null : h('div', {}, h('label', {}, 'Naming Convention'), namingCombo.element)
         ),
                         h('div', { class: 'row' },
-          h('div', {}, h('label', {}, 'Narrative Pacing'), paceCombo.element),
           h('div', {}, h('label', {}, 'Challenge & Consequence'), diffCombo.element)
         ),
         h('div', { class: 'row' },
@@ -2633,6 +2624,13 @@
           renderCheatCard(draft,preset)
         );
         stageRenderers.narrative = () => {
+            const paceOptions = ['Brisk & Action-Driven', 'Balanced', 'Slow-Burn & Intrigue', 'High-Stakes Survival'];
+            const paceCombo = makeDropdownWithTextInput(
+              paceOptions,
+              () => draft.pacing || 'Balanced',
+              (val) => { draft.pacing = val; },
+              'Custom pacing...'
+            );
             const narrativeState = draft.worldComposition || {};
             const selectedNarrativeIds = Array.isArray(narrativeState.narrativeStyles) ? narrativeState.narrativeStyles : [];
             const narrativeProfiles = Object.values(UWE_NARRATIVE_PROFILES || {}).sort((a,b)=>a.name.localeCompare(b.name));
@@ -2650,6 +2648,10 @@
             });
             const narrativeSection = h('section',{class:'uwe-scenario-picker uwe-narrative-picker','aria-label':'Narrative style'},h('div',{class:'hdr-kicker'},'NARRATIVE STYLE'),h('h3',{},'How should the story be told?'),h('p',{},'Select one or more presentation styles. These guide prose, pacing and scene emphasis; they do not alter simulation rules or outcomes.'),selectedNarrativeIds.length?h('div',{class:'uwe-catalogue-selected'},h('strong',{},'Selected styles'),h('span',{},selectedNarrativeIds.map(id=>UWE_NARRATIVE_PROFILES?.[id]?.name||id).join(' · ')),h('button',{type:'button',class:'btn sm',onclick:()=>{draft.worldComposition={...(draft.worldComposition||{}),narrativeStyles:[],narrativeControls:{}};app.paint();}},'Clear')):h('div',{class:'uwe-catalogue-empty'},'No style selected; balanced default will be used.'),h('div',{class:'uwe-scenario-grid'},...narrativeCards),narrativeControlInputs.length?h('div',{class:'uwe-narrative-controls'},h('strong',{},'Fine-tune selected styles'),...narrativeControlInputs):null);
             appendNonNull(panel,
+              wrapCreationSection('narrative-pacing','Narrative Pacing',h('div',{},
+                h('p',{class:'m'},'Set the overall tempo of story progression. This affects narrative delivery, not simulation speed or world time.'),
+                h('label',{},'Pacing Profile'),paceCombo.element
+              ),draft.pacing||'Balanced','⏱️',true),
               wrapCreationSection('narrative-style','Narrative Style',narrativeSection,`${selectedNarrativeIds.length} selected`,'✍️',selectedNarrativeIds.length>0)
             );
         };
