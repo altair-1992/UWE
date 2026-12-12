@@ -133,6 +133,54 @@ function rgsGetLegitimacyAssessment(S, assessmentId) {
   return r?.legitimacyAssessmentsById?.[String(assessmentId || '')] || null;
 }
 
+function rgsLegitimacyAssessmentKnownTo(S, viewerId, assessment) {
+  const r = rgsEnsureState(S);
+  if (!r || !viewerId || !assessment) return false;
+  const factId = `legitimacy-assessment:${assessment.id}`;
+  const knowledge = typeof rgsGetKnowledge === 'function' ? rgsGetKnowledge(S, viewerId, factId) : null;
+  if (knowledge?.state === 'unaware') return false;
+  if (knowledge && ['known','believed','suspected','disputed'].includes(knowledge.state)) return true;
+  const event = (r.eventJournal || []).find(item => item.id === assessment.originEventId);
+  if (!event) return false;
+  if (event.visibility === 'public') return true;
+  if (event.visibility === 'private') {
+    const payload = event.payload || {};
+    return event.actorCharacterId === viewerId || payload.childCharacterId === viewerId ||
+      (Array.isArray(payload.participantCharacterIds) && payload.participantCharacterIds.includes(viewerId));
+  }
+  return false;
+}
+function rgsGetLegitimacyAssessmentForViewer(S, assessmentId, viewerCharacterId) {
+  const record = rgsGetLegitimacyAssessment(S, assessmentId);
+  if (!record || !rgsLegitimacyAssessmentKnownTo(S, viewerCharacterId, record)) return null;
+  const r = rgsEnsureState(S), facts = record.factsSnapshot || {};
+  const visibleParentage = (facts.parentage || []).filter(edge => {
+    const current = r.parentageById?.[edge.id] || edge;
+    const level = String(current.secrecy?.level || edge.secrecy || 'public').toLowerCase();
+    if (level === 'public') return true;
+    if (level === 'secret') return false;
+    return current.parentCharacterId === viewerCharacterId || current.childCharacterId === viewerCharacterId;
+  });
+  const visibleParentageIds = new Set(visibleParentage.map(edge => edge.id));
+  const visibleClaims = (facts.parentageClaims || []).filter(claim => {
+    const knowledge = typeof rgsGetKnowledge === 'function' ? rgsGetKnowledge(S, viewerCharacterId, `parentage-claim:${claim.id}`) : null;
+    if (knowledge?.state === 'unaware') return false;
+    return !!knowledge && ['known','believed','suspected','disputed'].includes(knowledge.state);
+  });
+  const visiblePartnerships = (facts.partnerships || []).filter(partnership => {
+    const parentIds = visibleParentage.filter(edge => edge.parentCharacterId).map(edge => edge.parentCharacterId);
+    return parentIds.includes(partnership.fromCharacterId) && parentIds.includes(partnership.toCharacterId);
+  });
+  const hiddenFacts = visibleParentage.length !== (facts.parentage || []).length ||
+    visibleClaims.length !== (facts.parentageClaims || []).length ||
+    visiblePartnerships.length !== (facts.partnerships || []).length;
+  const snapshot = { ...facts, parentage: visibleParentage, parentageClaims: visibleClaims, partnerships: visiblePartnerships,
+    parentageTypes: [...new Set(visibleParentage.map(edge => edge.type))].sort(),
+    recognizedParentageCount: visibleParentage.filter(edge => edge.status === 'active' && (edge.legalRecognition === 'recognised' || edge.socialRecognition === 'recognised')).length,
+    disputedParentageCount: visibleParentage.filter(edge => edge.status === 'disputed' || edge.certainty === 'disputed').length + visibleClaims.length };
+  if (!hiddenFacts) return { ...record, factsSnapshot: snapshot };
+  return { ...record, status: 'unknown', matchedRuleId: '', reasons: ['Some underlying parentage or partnership facts are not known to this character; the full legitimacy outcome is withheld.'], factsSnapshot: snapshot, partiallyRedacted: true };
+}
 function rgsGetLatestLegitimacyAssessment(S, childCharacterId, context = {}) {
   const r = rgsEnsureState(S), child = rgsResolveCharacterId(S, childCharacterId);
   if (!child.ok) return null;
