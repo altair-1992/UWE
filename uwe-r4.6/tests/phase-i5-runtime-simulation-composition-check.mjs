@@ -122,7 +122,7 @@ const makeState = () => ({
 // Background simulation off still advances calendar aging and cursor, but does not process economy.
 {
   const state = makeState();
-  state.npcRecords.npc1 = { id: 'npc1', name: 'Test NPC', age: 20 };
+  state.npcRecords.npc1 = { id: 'npc1', name: 'Test NPC', age: 20, ageBase: 20, ageAnchorMinute: 0 };
   simApi.simulateWorldElapsed(state, 1440 * 365, { backgroundSim: false });
   assert.equal(state.npcRecords.npc1.age, 21, 'NPC age advances on the world calendar');
   assert.equal(state.worldSim.lastSimulatedMinute, 1440 * 365);
