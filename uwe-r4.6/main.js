@@ -2517,7 +2517,6 @@
                 h('label',{},'Appearance Notes (Custom)'),appIn,
                 renderSchemaExtras(draft,preset,'05')
               ),'Name, age, gender, personality and appearance','👤',true),
-              renderAdaptiveCreationFields(draft,preset),renderCheatCard(draft,preset),
               wrapCreationSection('character-architecture','Character Structure & Party',renderCharacterArchitectureControls(draft),'Protagonist and party configuration','👥',false)
             );
           }
@@ -2653,13 +2652,18 @@
         );
         stageRenderers.progression = stageRenderers.abilities;
         stageRenderers.starting_situation = () => {
-          stageRenderers.location(); stageRenderers.origin();
+          stageRenderers.location(); stageRenderers.origin(); stageRenderers.bonds();
           appendNonNull(panel,
             wrapCreationSection('starting-companions','Starting Companions',renderCharacterArchitectureControls(draft,'companions'),'Optional AI-controlled companions who begin with the party','👥',true),
             wrapCreationSection('starting-relationships','Starting Relationships',renderCharacterArchitectureControls(draft,'relationships'),'One unified editor for relationships among player characters and companions','💞',true)
           );
         };
-        stageRenderers.advantages = stageRenderers.bonds;
+        // Special advantages have their own semantic owner. Starting family,
+        // social bonds and holdings remain with the starting situation.
+        stageRenderers.advantages = () => appendNonNull(panel,
+          renderAdaptiveCreationFields(draft,preset),
+          renderCheatCard(draft,preset)
+        );
         stageRenderers.narrative = stageRenderers.opening;
         stageRenderers.review = () => { openCreationReview(); };
         const renderActiveStage = stageRenderers[app.setupStep];
