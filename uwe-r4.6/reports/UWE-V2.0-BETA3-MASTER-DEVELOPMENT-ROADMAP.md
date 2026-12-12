@@ -29,7 +29,7 @@ The following is a working status assessment based on the latest project handoff
 | Area | Working status | Remaining gate |
 |---|---|---|
 | Phase H — modular content/library migration | H5.6 work substantially progressed | Final catalog activation, parity, dependency, provenance and integration acceptance |
-| Phase I — Creation Studio redesign | In progress; I1/I2 substantially implemented, I3 semantic migration partial, I4 acceptance open | Finish semantic stage ownership and user-facing integration; complete I4–I9 |
+| Phase I — Creation Studio redesign | I1–I4 implementation substantially complete; I2 lifecycle and I4 automated acceptance closed; I3 semantic-stage checks passing | Proceed to I5 — Progression & Abilities; retain external device/provider acceptance as release gates |
 | Phase R — relationship systems | Core implementation substantially complete | Full acceptance, end-to-end integration and regression sign-off |
 | Beta 2 integration | Not release-ready until H, I and R gates close | Integrated campaign creation, persistence, compatibility and release candidate validation |
 | Beta 3 gameplay redesign | Proposed; not yet an implementation claim | Confirm architecture and implement phases J–U in dependency order |
@@ -75,10 +75,14 @@ Complete the ten semantic stages and shared CreationDraft lifecycle.
 - Keep stage definitions, field ownership, validation and navigation independent of presentation.
 - Ensure each mode writes to the same canonical draft model.
 
-#### I2 — CreationDraft lifecycle
-- Complete draft creation, update, checkpoint, restore, template and campaign-candidate flows.
-- Validate versioned serialization and migration.
-- Ensure cancelled or incomplete creation does not partially mutate an active campaign.
+#### I2 — CreationDraft lifecycle — CLOSED
+- Shared versioned draft envelope, revision tracking, persistence, checkpoints, restore and reusable templates.
+- Debounced and monitored autosave with visible status and retry handling.
+- Interrupted-session recovery prompt with explicit restore/keep-current choices.
+- Saved-draft, checkpoint and template management.
+- Three-way AI proposal rebase with field-by-field conflict choices; local edits are preserved by default.
+- Automated cold-restart, lifecycle, AI proposal, browser persistence and standalone build acceptance passed in workflow #312.
+- Remaining physical-device/WebView, storage-eviction and live-provider checks are release/field acceptance gates, not open I2 implementation tasks.
 
 #### I3 — Semantic stage migration
 - Finish moving fields to their owning semantic stages.
