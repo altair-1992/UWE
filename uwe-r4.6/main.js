@@ -2179,12 +2179,48 @@
       }, 900);
     }
 
+    function scheduleCreationDraftRecoveryCheck() {
+      const state = app.state;
+      if (state._creationDraftRecoveryChecked) return;
+      state._creationDraftRecoveryChecked = true;
+      Promise.resolve().then(async () => {
+        try {
+          const currentId = state._creationDraftEnvelope?.draftId;
+          const saved = await listCreationDraftEnvelopes();
+          const recoverable = saved.filter(item => item.draftId !== currentId).slice(0, 5);
+          if (!recoverable.length || app.state !== state) return;
+          state._creationDraftRecovery = recoverable;
+          app.paint();
+        } catch (error) {
+          state._creationDraftRecoveryError = error?.message || String(error);
+          console.warn('[CreationDraft] Recovery scan failed:', error);
+        }
+      });
+    }
+
     function renderCreationDraftLifecycleTools(draft) {
       const mode = app.setupMode === 'advanced' ? 'custom' : app.setupMode === 'ai' ? 'ai_assisted' : 'guided';
       const section = h('section', { class: 'card uwe-draft-lifecycle-tools' },
         h('div', { class: 'hdr-kicker' }, 'DRAFT MANAGEMENT'),
         h('h3', {}, 'Save, restore and reuse your creation'),
         h('p', { class: 'm' }, 'Drafts and checkpoints are stored in browser storage. Templates preserve a reusable copy without changing your current draft.'),
+        app.state._creationDraftRecovery?.length ? h('section', { class: 'card uwe-draft-recovery', role: 'region', 'aria-label': 'Recover saved creation draft', style: 'margin:10px 0;border:1px solid var(--accent)' },
+          h('div', { class: 'hdr-kicker' }, 'RECOVER A PREVIOUS SESSION'),
+          h('strong', {}, 'Saved creation drafts are available'),
+          h('p', { class: 'm' }, 'Choose a saved draft to continue from an earlier session, or dismiss this notice to keep the current draft.'),
+          ...app.state._creationDraftRecovery.map(item => h('div', { class: 'uw-toolbar', style: 'justify-content:space-between;border-top:1px solid var(--bd);padding:8px 0' },
+            h('span', {}, `${item.payload?.worldName || item.payload?.name || 'Untitled draft'} · ${new Date(item.updatedAt).toLocaleString()} · revision ${item.revision}`),
+            h('button', { type: 'button', class: 'btn sm', onclick: () => {
+              applyLoadedCreationDraftEnvelope(item);
+              app.state._creationDraftAutosaveSnapshot = JSON.stringify(app.state._setupDraft);
+              app.state._creationDraftAutosaveAt = item.updatedAt;
+              app.state._creationDraftRecovery = null;
+              app.paint();
+              notify('Previous creation session restored.');
+            } }, 'Restore')
+          )),
+          h('button', { type: 'button', class: 'btn g sm', onclick: () => { app.state._creationDraftRecovery = null; app.paint(); } }, 'Keep current draft')
+        ) : null,
         h('p', { class: 'm uwe-draft-autosave-status', 'data-uwe-draft-autosave-status': 'true', role: 'status', 'aria-live': 'polite' },
           app.state._creationDraftAutosaveError ? 'Save failed · use Save draft to retry' :
           app.state._creationDraftAutosaveAt ? `Saved · ${new Date(app.state._creationDraftAutosaveAt).toLocaleTimeString()}` : 'Autosave is ready'),
@@ -2369,6 +2405,7 @@
       );
 
       box.append(renderCreationDraftLifecycleTools(draft));
+      scheduleCreationDraftRecoveryCheck();
 
       const _listed = new Set(PRESET_CATEGORIES.flatMap(c => c.ids));
       const _groups = [...PRESET_CATEGORIES, { label: 'Other', ids: Object.keys(PRESETS).filter(id => !_listed.has(id)) }].filter(c => c.ids.some(id => PRESETS[id]));
