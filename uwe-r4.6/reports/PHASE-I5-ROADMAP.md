@@ -56,3 +56,15 @@ Make the existing UWE systems behave as one coherent engine before expanding gam
 - I4's multi-context IndexedDB browser harness received a stability correction and passed in the same workflow.
 - Latest automated acceptance: [workflow run #263](https://github.com/altair-1992/UWE/actions/runs/48983758169), tested commit `1de6b764720c80c6551e500884cda030ebaf5c4c`. Standalone HTML and source ZIP packaging passed.
 - Remaining: broader long-duration scenario profiles, manual Android/WebView and mobile performance acceptance, then I5.7 final beta integration acceptance. Owner-supplied historical saves and live provider credentials remain external acceptance inputs.
+
+
+## Final automated acceptance update — Batch 7
+
+**Status: I5 implementation and automated CI acceptance complete.**
+
+- I5.6 extended the synthetic large-world profile to a ten-year elapsed-time request with a 90-day catch-up cap: 400 NPCs, 30 settlements, 90 resource stocks, 100 trade routes and 360 bounded ticks. The run completed in 554 ms on the GitHub Actions runner; the two-day profile completed in 23 ms.
+- I5.7 full automated beta integration gate passed in [workflow run #267](https://github.com/altair-1992/UWE/actions/runs/48984016145), including RGS, I3/I4/I5 contracts, standalone build, lightweight Chromium smoke, IndexedDB transaction/reconnect, multi-context upgrade/recovery, cross-tab conflict and packaging.
+- Artifact: [UWE-v2.0-beta2-Phase-I5-Integration-build](https://github.com/altair-1992/UWE/actions/runs/48984016145/artifacts/16620926450), artifact ID `16620926450`.
+- The multi-context IndexedDB acceptance harness now verifies a live older connection receives `versionchange`, holds the upgrade pending, and permits the upgrade to resume after explicit close.
+- Phase I5 is closed for source implementation and automated CI acceptance. Physical Android/WebView, real-device performance, live-provider and owner-supplied historical-save-corpus checks remain external release gates; they are not represented as passed.
+- Full evidence: `reports/PHASE-I5-BATCH-7-ACCEPTANCE-REPORT.md`.
