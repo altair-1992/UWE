@@ -140,6 +140,9 @@ function normalizeCreationDraft(raw, preset) {
   out.attributeSystem.scaleMax = Number.isFinite(Number(out.attributeSystem.scaleMax)) ? Math.max(out.attributeSystem.scaleMin,Math.min(100000,Number(out.attributeSystem.scaleMax))) : 10;
   out.attributeSystem.scaleLabel = String(out.attributeSystem.scaleLabel||'').slice(0,80);
   out.attributeSystem.notes = String(out.attributeSystem.notes||'').slice(0,2000);
+  out.attributeSystem.allocationEnabled = out.attributeSystem.allocationEnabled === true;
+  out.attributeSystem.pointBudget = Number.isFinite(Number(out.attributeSystem.pointBudget)) ? Math.max(0,Math.min(100000,Math.floor(Number(out.attributeSystem.pointBudget)))) : 20;
+  if (out.attributeSystem.allocationEnabled) out.attributeSystem.model = 'numeric';
   out.characterAttributes = Array.isArray(input.characterAttributes) ? input.characterAttributes.slice(0,100).map((a,i)=>({id:String(a?.id||`attribute_${i+1}`).slice(0,100),name:String(a?.name||'').slice(0,120),category:String(a?.category||'Custom').slice(0,80),value:a?.value===undefined?'':String(a.value).slice(0,120),unit:String(a?.unit||'').slice(0,40),description:String(a?.description||'').slice(0,500)})).filter(a=>a.name) : [];
   out.characterSkills = Array.isArray(input.characterSkills) ? input.characterSkills.slice(0,200).map((skill,i)=>({id:String(skill?.id||`skill_${i+1}`).slice(0,120),name:String(skill?.name||'').slice(0,120),category:String(skill?.category||'Custom').slice(0,80),proficiency:['Untrained','Novice','Competent','Skilled','Expert','Master'].includes(skill?.proficiency)?skill.proficiency:'Untrained',experience:String(skill?.experience||'').slice(0,120),specialization:String(skill?.specialization||'').slice(0,200),linkedAttributes:Array.isArray(skill?.linkedAttributes)?[...new Set(skill.linkedAttributes.map(String))].slice(0,20):[],notes:String(skill?.notes||'').slice(0,1000)})).filter(skill=>skill.name) : [];
   out.characterRelationships = Array.isArray(input.characterRelationships) ? input.characterRelationships.slice(0,200).map((r,i)=>({id:String(r?.id||`relationship_${i+1}`).slice(0,120),name:String(r?.name||'').slice(0,120),type:String(r?.type||'Other').slice(0,80),role:String(r?.role||'').slice(0,120),strength:Math.max(0,Math.min(100,Number(r?.strength)||0)),trust:String(r?.trust||'').slice(0,80),history:String(r?.history||'').slice(0,1500),obligations:String(r?.obligations||'').slice(0,1000),notes:String(r?.notes||'').slice(0,1000)})) : [];
@@ -342,6 +345,24 @@ function validateCreationDraft(draft, preset) {
   if (Array.isArray(draft.characterProfessions)) for (const item of draft.characterProfessions) {
     const id = typeof item === 'string' ? item : item?.id;
     if (id && typeof UWE_PROFESSION_LIBRARY !== 'undefined' && !UWE_PROFESSION_LIBRARY[id] && id !== 'legacy_custom_profession') issues.push({level:'error',code:'character.unknown_profession',message:`Unknown profession: ${id}`});
+  }
+  const attributeSystem = draft.attributeSystem && typeof draft.attributeSystem === 'object' ? draft.attributeSystem : {};
+  if (attributeSystem.allocationEnabled === true) {
+    const min = Number(attributeSystem.scaleMin ?? 0), max = Number(attributeSystem.scaleMax ?? 10);
+    const budget = Number(attributeSystem.pointBudget ?? 20);
+    if (attributeSystem.model !== 'numeric') issues.push({level:'error',code:'attributes.allocation_model',message:'Point allocation requires a numeric attribute model.'});
+    if (!Number.isFinite(min) || !Number.isFinite(max) || max < min) issues.push({level:'error',code:'attributes.allocation_scale',message:'Attribute allocation requires a valid numeric scale.'});
+    if (!Number.isFinite(budget) || budget < 0 || budget > 100000) issues.push({level:'error',code:'attributes.allocation_budget',message:'Starting attribute point budget must be between 0 and 100,000.'});
+    let spent = 0;
+    for (const attribute of Array.isArray(draft.characterAttributes) ? draft.characterAttributes : []) {
+      const value = Number(attribute?.value);
+      if (!Number.isFinite(value) || value < min || value > max || !Number.isInteger(value)) {
+        issues.push({level:'error',code:'attributes.allocation_value',message:'Starting value for '+(attribute?.name || 'an attribute')+' must be a whole number between '+min+' and '+max+'.'});
+        continue;
+      }
+      spent += value - min;
+    }
+    if (spent > budget) issues.push({level:'error',code:'attributes.allocation_over_budget',message:'Starting attributes use '+spent+' points, exceeding the '+budget+'-point budget by '+(spent-budget)+'.'});
   }
   const extras = draft.extras;
   if (extras !== undefined && (!extras || typeof extras !== 'object' || Array.isArray(extras))) {
