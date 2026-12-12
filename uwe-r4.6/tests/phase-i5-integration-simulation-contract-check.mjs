@@ -55,4 +55,12 @@ assert.match(campaignCreation, /rgsNormalizeState\(freshState\)/, 'new campaign 
 assert.match(campaignCreation, /compatibilityNotes:\[\.\.\.\(worldComposition\.compatibilityNotes \|\| \[\]\)\]/, 'compatibility guidance survives campaign construction');
 assert.match(campaignCreation, /not proof that a matching executable system is active/, 'AI prompt distinguishes authored guidance from executable runtime effects');
 assert.match(campaignCreation, /Do not claim a mechanic has changed campaign state unless a supported engine system performs and validates that transition/, 'AI prompt prohibits unsupported claims of state mutation');
+// I5.4 — gameplay skill practice is explicit, transactional and attached to successful turns.
+const mechanics = read('engine/mechanics.js');
+const turns = read('app/turns.js');
+assert.match(mechanics, /function recordUweGameplaySkillPractice\\(S, input, log = \\[\\]\\)/, 'mechanics exposes a gameplay-to-skill-practice adapter');
+assert.match(mechanics, /text\\.includes\\('\\[skill:' \\+ id \\+ '\\]'\\) \\|\\| low\\.includes\\(name\\.toLowerCase\\(\\)\\)/, 'skill practice requires an explicit skill ID or exact skill name');
+assert.match(mechanics, /if \\(!focused && !applied\\) return \\[\\]/, 'non-productive turns cannot award skill practice');
+assert.match(turns, /recordUweGameplaySkillPractice\\(this\\.state, cleanInput, outLog\\)/, 'completed player turns invoke the gameplay skill-practice adapter');
+console.log('PASS I5.4 gameplay progression: explicit skill attribution and completed-turn integration');
 console.log('NOTE: these source contracts do not prove all modifier combinations, deterministic runtime outcomes, live providers, or physical-device behavior.');
