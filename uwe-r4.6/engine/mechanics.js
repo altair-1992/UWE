@@ -58,10 +58,10 @@
     function recordUweGameplaySkillPractice(S, input, log = []) {
       if (typeof recordUweSkillPractice !== 'function') return [];
       const text = String(input || '').trim();
-      if (!text || /^\\[BEGIN\\]/i.test(text)) return [];
+      if (!text || /^\[BEGIN\]/i.test(text)) return [];
       const low = text.toLowerCase();
-      const focused = /\\b(train|practice|meditat|cultivat|study|research|learn)\\b/.test(low);
-      const applied = /\\b(fight|spar|duel|attack|strike|cast|channel|craft|forge|brew|negotiate|bargain|heal|hunt|track|sneak|pickpocket)\\b/.test(low);
+      const focused = /\b(train|practice|meditat|cultivat|study|research|learn)\b/.test(low);
+      const applied = /\b(fight|spar|duel|attack|strike|cast|channel|craft|forge|brew|negotiate|bargain|heal|hunt|track|sneak|pickpocket)\b/.test(low);
       if (!focused && !applied) return [];
       const skills = Array.isArray(S?.char?.characterProfile?.skills) ? S.char.characterProfile.skills : [];
       const matches = skills.filter(skill => {
