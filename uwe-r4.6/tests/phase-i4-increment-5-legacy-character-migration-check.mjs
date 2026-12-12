@@ -64,3 +64,48 @@ const state=read('engine/state.js');
 assert.match(state,/migrateLegacyUweCharacterRecord\(s\.char/,'legacy state normalization uses the explicit adapter');
 assert.match(state,/s\.char\.characterProfile\s*\?/,'existing canonical profiles take precedence over legacy migration');
 console.log('PASS I4 Increment 5 legacy character migration: classic, enriched and sparse profiles; source immutability; provenance; idempotent normalization; unmapped-field review flags; state-loader integration');
+
+
+// I4 migration corpus expansion: canonical-in-legacy precedence and hostile/sparse input boundaries.
+const canonicalSource={
+  id:'wrapper-record',
+  name:'Obsolete wrapper name',
+  characterProfile:{
+    schemaVersion:1,
+    identity:{name:'Canonical Name',age:31,gender:'Unspecified'},
+    archetypes:['strategist'],
+    legacyMigration:{source:'prior-import',sourceSchema:'v0.8',reviewRequired:true,unmappedFields:['customToken']}
+  },
+  untrustedExtra:{nested:true}
+};
+const canonical=vm.runInContext(`migrateLegacyUweCharacterRecord(${JSON.stringify(canonicalSource)})`,context);
+assert.equal(canonical.identity.name,'Canonical Name','canonical profile must win over stale wrapper fields');
+assert.equal(canonical.identity.age,31);
+assert.equal(canonical.legacyMigration.source,'prior-import','existing migration provenance must survive normalization');
+assert.deepEqual(Array.from(canonical.legacyMigration.unmappedFields),['customToken']);
+assert.equal(canonical.legacyMigration.reviewRequired,true);
+
+const malformedInputs=[null,[], 'not-a-record', 17, false];
+for(const input of malformedInputs){
+  const migrated=vm.runInContext(`migrateLegacyUweCharacterRecord(${JSON.stringify(input)})`,context);
+  assert.equal(migrated.schemaVersion,1,'non-object legacy inputs must normalize to a valid profile');
+  assert.equal(typeof migrated.identity,'object');
+  assert.equal(migrated.identity.name,'');
+}
+
+const nested={
+  name:'Tarin',
+  background:{notes:'Found in the old quarter',familyHistory:{guardian:'Aunt Sera'},previousOccupations:['Courier','Guide']},
+  extras:{token:{value:'kept as text',metadata:{source:'old-save'}}},
+  relationships:[{id:'r1',name:'Sela',type:'Sibling',notes:'Trusted'}],
+  opaqueLegacyPayload:{version:4,flags:['a','b']}
+};
+const nestedBefore=JSON.stringify(nested);
+const nestedProfile=vm.runInContext(`migrateLegacyUweCharacterRecord(${JSON.stringify(nested)})`,context);
+assert.equal(nestedProfile.background.familyHistory.guardian,'Aunt Sera');
+assert.deepEqual(Array.from(nestedProfile.background.previousOccupations),['Courier','Guide']);
+assert.equal(nestedProfile.customFields.find(x=>x.id==='token').value,'kept as text');
+assert.ok(nestedProfile.legacyMigration.unmappedFields.includes('opaqueLegacyPayload'));
+assert.equal(JSON.stringify(nested),nestedBefore,'nested legacy data must not be mutated');
+
+console.log('PASS I4 migration edge corpus: canonical-profile precedence, retained provenance, malformed inputs, nested history/custom fields and immutable source payload');
