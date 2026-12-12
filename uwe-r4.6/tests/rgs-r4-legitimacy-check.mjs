@@ -85,4 +85,11 @@ assert.equal(S.rgs.legitimacyAssessmentsById['legitimacy-1'].status, 'legitimate
 assert.equal(S.rgs.legitimacyAssessmentsById['legitimacy-4'].status, 'contested');
 assert.equal(S.rgs.eventJournal.some(event => event.id === 'evt-legitimacy-1'), true);
 assert.equal(S.rgs.schemaVersion, 4);
+const persisted = JSON.parse(JSON.stringify(S));
+api.rgsNormalizeState(persisted);
+const persistedProjection = api.rgsGetLegitimacyAssessmentForViewer(persisted, 'legitimacy-1', 'child');
+assert.equal(persistedProjection.status, 'unknown', 'viewer-scoped redaction survives JSON save/reload normalization');
+assert.equal(persistedProjection.partiallyRedacted, true);
+assert.equal(api.rgsGetLegitimacyAssessmentForViewer(persisted, 'legitimacy-1', 'unknown-parent').partiallyRedacted, true,
+  'explicit knowledge and hidden underlying facts survive save/reload normalization');
 console.log('PASS RGS R4.4: jurisdiction/culture/house-specific legitimacy, explainable policy rules, historical assessments, adoption recognition, disputed parentage, unknown fallback, idempotency, and separation from biology/inheritance.');
