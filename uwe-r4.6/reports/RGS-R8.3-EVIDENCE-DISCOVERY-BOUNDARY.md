@@ -1,7 +1,7 @@
 # RGS R8.3 — Evidence and Parentage Discovery Boundary Audit
 
 **Branch:** `src-r4.6`  
-**Status:** Focused source fix committed; CI verification pending.  
+**Status:** Focused source fix committed and regression verified. Latest complete CI suite: 31 passed, 2 accepted baseline exceptions, 0 unaccepted failures (33 total).  
 **Scope:** Evidence visibility, custody, sharing, assessment, parentage discovery and knowledge projection.
 
 ## Confirmed behaviour
