@@ -139,7 +139,7 @@ function makeHarness({ failOperation = null } = {}) {
 // Exercise replaceCampaignData's transaction orchestration with a deterministic IndexedDB transaction double.
 {
   const storageSource = fs.readFileSync(path.join(root, 'core/storage.js'), 'utf8');
-  const a = storageSource.indexOf('    async function replaceCampaignData(next, nextState, previous = {}) {');
+  const a = storageSource.indexOf('    async function replaceCampaignData(next, nextState, previous = {}, expectedRevision) {');
   const b = storageSource.indexOf('    // backend-agnostic bulk write', a);
   assert.ok(a >= 0 && b > a, 'IndexedDB campaign replacement helper is present');
   const helperSource = storageSource.slice(a, b);
@@ -149,7 +149,7 @@ function makeHarness({ failOperation = null } = {}) {
       turns: new Map([['turn-old', { id: 'turn-old' }]]),
       ents: new Map([['npc-old', { id: 'npc-old' }]]),
       codex: new Map([['codex-old', { id: 'codex-old' }]]),
-      kv: new Map([['state', { k: 'state', v: { campaign: 'old' } }]])
+      kv: new Map([['state', { k: 'state', v: { campaign: 'old' } }], ['campaignRevision', { k: 'campaignRevision', v: 0 }]])
     };
     const db = {
       transaction(names) {
@@ -157,11 +157,20 @@ function makeHarness({ failOperation = null } = {}) {
         const tx = { error: null, aborted: false };
         tx.objectStore = store => ({
           clear() { staged[store].clear(); },
+          get(key) {
+            const request = { result: undefined, onsuccess: null, onerror: null };
+            queueMicrotask(() => { request.result = staged[store].get(key); request.onsuccess?.(); queueMicrotask(() => {
+              if (tx.aborted) { tx.onabort?.(); return; }
+              for (const name of names) data[name] = staged[name];
+              tx.oncomplete?.();
+            }); });
+            return request;
+          },
           put(value) {
             if (store === failStore) {
               tx.error = new Error(`Injected IndexedDB request failure in ${store}`);
               queueMicrotask(() => { tx.aborted = true; tx.onabort?.(); });
-              throw tx.error;
+              return;
             }
             const key = store === 'kv' ? value.k : value.id;
             staged[store].set(key, structuredClone(value));
@@ -169,11 +178,6 @@ function makeHarness({ failOperation = null } = {}) {
           delete(key) { staged[store].delete(key); }
         });
         tx.abort = () => { tx.aborted = true; };
-        queueMicrotask(() => {
-          if (tx.aborted) return;
-          for (const name of names) data[name] = staged[name];
-          tx.oncomplete?.();
-        });
         return tx;
       }
     };
@@ -208,12 +212,15 @@ function makeHarness({ failOperation = null } = {}) {
     }, { campaign: 'new' }, {
       turns: [{ id: 'turn-old' }], ents: [{ id: 'npc-old' }], codex: [{ id: 'codex-old' }]
     });
-    assert.equal(committed, true);
+    assert.equal(committed, 1, 'successful replacement advances revision');
     assert.deepEqual([...h.data.turns.keys()], ['turn-new']);
     assert.deepEqual([...h.data.ents.keys()], ['npc-new']);
     assert.deepEqual(h.data.codex.get('codex-old'), { id: 'codex-old', title: 'Preserved lore' });
     assert.deepEqual(h.data.kv.get('state').v, { campaign: 'new' });
-    console.log('PASS IndexedDB replacement commits turns, entities, codex and state together');
+    assert.equal(h.data.kv.get('campaignRevision').v, 1);
+    await assert.rejects(h.replace({ turns: [{ id: 'stale' }], ents: [], codex: [] }, { campaign: 'stale' }, {}, 0), error => error?.code === 'UWE_SAVE_CONFLICT');
+    assert.deepEqual([...h.data.turns.keys()], ['turn-new'], 'stale replacement cannot overwrite the committed campaign');
+    console.log('PASS IndexedDB replacement commits turns, entities, codex, state and revision together; stale revision is rejected');
   }
 
   {
@@ -225,6 +232,7 @@ function makeHarness({ failOperation = null } = {}) {
     assert.deepEqual([...h.data.ents.keys()], ['npc-old']);
     assert.deepEqual([...h.data.codex.keys()], ['codex-old']);
     assert.deepEqual(h.data.kv.get('state').v, { campaign: 'old' });
+    assert.equal(h.data.kv.get('campaignRevision').v, 0);
     console.log('PASS injected IndexedDB transaction failure leaves every original store unchanged');
   }
 }
