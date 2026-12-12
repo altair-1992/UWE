@@ -1576,8 +1576,27 @@
           ));
           proposalBox.append(row);
         }
+        if (proposal.conflictReviewOpen && proposal.rebasePreview?.conflicts?.length) {
+          proposalBox.append(
+            h('div', { class: 'hdr-kicker', style: 'margin-top:14px' }, 'FIELD CONFLICT REVIEW'),
+            h('p', { class: 'm' }, 'These fields were edited locally after the AI proposal began. Choose which value to keep for each field. The default is to keep your local edit.')
+          );
+          for (const conflict of proposal.rebasePreview.conflicts) {
+            const choice = h('select', { 'aria-label': 'Resolve conflict for ' + conflict.path, onchange: event => { proposal.conflictChoices[conflict.path] = event.target.value; } },
+              h('option', { value: 'local' }, 'Keep my current value'),
+              h('option', { value: 'proposed' }, 'Use AI proposal'));
+            choice.value = proposal.conflictChoices?.[conflict.path] || 'local';
+            const previewValue = value => value === undefined ? '(removed)' : typeof value === 'string' ? value : JSON.stringify(value, null, 2);
+            proposalBox.append(h('div', { class: 'card', style: 'padding:10px;margin-top:8px' },
+              h('strong', {}, conflict.path),
+              h('div', { class: 'm', style: 'white-space:pre-wrap;overflow-wrap:anywhere' }, 'Your value: ' + previewValue(conflict.local)),
+              h('div', { class: 'm', style: 'white-space:pre-wrap;overflow-wrap:anywhere' }, 'AI value: ' + previewValue(conflict.proposed)),
+              choice
+            ));
+          }
+        }
         proposalBox.append(h('div', { class: 'uw-toolbar', style: 'margin-top:10px' },
-          h('button', { class: 'btn sm', type: 'button', onclick: () => applyCreationProposal() }, 'Accept selected fields'),
+          h('button', { class: 'btn sm', type: 'button', onclick: () => applyCreationProposal() }, proposal.conflictReviewOpen ? 'Apply reviewed proposal' : 'Accept selected fields'),
           h('button', { class: 'btn g sm', type: 'button', onclick: () => { app._creationProposal = null; app.paint(); } }, 'Reject proposal')
         ));
         card.append(proposalBox);
