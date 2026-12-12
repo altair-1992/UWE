@@ -62,6 +62,9 @@ jobs:
       - name: Run I5 runtime simulation and composition fixtures
         working-directory: uwe-r4.6
         run: node tests/phase-i5-runtime-simulation-composition-check.mjs
+      - name: Run I5 relationship event continuity fixtures
+        working-directory: uwe-r4.6
+        run: node tests/phase-i5-relationship-event-continuity-check.mjs
       - name: Build standalone application HTML
         working-directory: uwe-r4.6
         run: node build.mjs
