@@ -621,6 +621,8 @@
 
     //@include engine/relationship-knowledge.js
 
+    //@include engine/relationship-rumours.js
+
     //@include engine/relationship-reproduction.js
 
     //@include engine/relationship-culture.js
