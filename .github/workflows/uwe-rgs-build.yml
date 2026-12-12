@@ -58,6 +58,15 @@ jobs:
       - name: Build standalone application HTML
         working-directory: uwe-r4.6
         run: node build.mjs
+      - name: Install lightweight headless Chromium
+        run: |
+          npx --yes @puppeteer/browsers install chrome-headless-shell@stable --path "$RUNNER_TEMP/uwe-chrome"
+          CHROME_BIN="$(find "$RUNNER_TEMP/uwe-chrome" -type f -name chrome-headless-shell -perm -111 -print -quit)"
+          test -n "$CHROME_BIN"
+          echo "UWE_CHROME_BIN=$CHROME_BIN" >> "$GITHUB_ENV"
+      - name: Smoke-test standalone app in headless Chromium
+        working-directory: uwe-r4.6
+        run: node tests/headless-smoke-check.mjs "$UWE_CHROME_BIN" dist/UWE-v2.0-beta2-phase-H5.6l-content-integration.html
       - name: Package standalone application
         working-directory: uwe-r4.6
         run: |
