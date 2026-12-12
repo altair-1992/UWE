@@ -2198,6 +2198,34 @@
           h('button', { type: 'button', class: 'btn g', onclick: async event => {
             const button = event.currentTarget; button.disabled = true;
             try {
+              const envelope = syncCreationDraftEnvelope(app.state, draft, mode);
+              const checkpoints = envelope.checkpoints || [];
+              if (!checkpoints.length) { notify('This draft has no checkpoints yet.'); return; }
+              const choice = prompt('Manage which checkpoint? Enter its number:\\n' + checkpoints.map((item, index) => `${index + 1}. ${item.label}`).join('\\n'));
+              if (choice === null) return;
+              const selected = checkpoints[Number(choice) - 1];
+              if (!selected) { notify('That checkpoint number is not valid.', 'error'); return; }
+              const action = prompt('Enter R to rename or D to delete this checkpoint:', 'R');
+              if (action === null) return;
+              if (action.trim().toLowerCase() === 'r') {
+                const label = prompt('New checkpoint name:', selected.label);
+                if (label === null) return;
+                selected.label = String(label).trim().slice(0, 100) || selected.label;
+              } else if (action.trim().toLowerCase() === 'd') {
+                if (!confirm(`Delete checkpoint \"${selected.label}\"?`)) return;
+                envelope.checkpoints = checkpoints.filter(item => item.checkpointId !== selected.checkpointId);
+              } else { notify('Choose R to rename or D to delete.', 'error'); return; }
+              envelope.updatedAt = new Date().toISOString();
+              app.state._creationDraftEnvelope = envelope;
+              await persistCreationDraftEnvelope(envelope);
+              notify('Checkpoint changes saved.');
+              app.paint();
+            } catch (error) { notify(error?.message || String(error), 'error'); }
+            finally { button.disabled = false; }
+          } }, 'Manage checkpoints'),
+          h('button', { type: 'button', class: 'btn g', onclick: async event => {
+            const button = event.currentTarget; button.disabled = true;
+            try {
               const name = prompt('Template name:', draft.worldName || draft.name || 'My campaign template');
               if (name === null) return;
               const envelope = syncCreationDraftEnvelope(app.state, draft, mode);
@@ -2223,7 +2251,22 @@
               notify('Campaign template loaded into a new draft.');
             } catch (error) { notify(error?.message || String(error), 'error'); }
             finally { button.disabled = false; }
-          } }, 'Load template')
+          } }, 'Load template'),
+          h('button', { type: 'button', class: 'btn g', onclick: async event => {
+            const button = event.currentTarget; button.disabled = true;
+            try {
+              const templates = await listCampaignCreationTemplates();
+              if (!templates.length) { notify('No saved campaign templates found.'); return; }
+              const choice = prompt('Delete which template? Enter its number:\\n' + templates.map((item, index) => `${index + 1}. ${item.name}`).join('\\n'));
+              if (choice === null) return;
+              const selected = templates[Number(choice) - 1];
+              if (!selected) { notify('That template number is not valid.', 'error'); return; }
+              if (!confirm(`Delete template \"${selected.name}\"?`)) return;
+              await deleteCampaignCreationTemplate(selected.templateId);
+              notify('Campaign template deleted.');
+            } catch (error) { notify(error?.message || String(error), 'error'); }
+            finally { button.disabled = false; }
+          } }, 'Delete template')
         )
       );
       return section;
