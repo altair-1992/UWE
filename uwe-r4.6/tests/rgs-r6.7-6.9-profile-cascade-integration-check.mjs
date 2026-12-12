@@ -41,7 +41,7 @@ a.rgsNormalizeState(saved);
 assert.equal(a.rgsGetSocialDynamics(saved,'npc-observer','npc-a').trustDelta,8);
 assert.equal(JSON.stringify({relationships:saved.rgs.relationshipsById,parentage:saved.rgs.parentageById}),before);
 const worldSim=fs.readFileSync(path.join(root,'engine/world-sim.js'),'utf8');
-assert.match(worldSim,/rgsRunSocialSimulationCycle\\(S,\\s*\\{/);
+assert.match(worldSim,/rgsRunSocialSimulationCycle\(S,\s*\{/);
 assert.match(worldSim,/relationshipSocialSimulation !== false/);
 assert.match(worldSim,/rgsMaxEventsPerCycle/);
 context.cl=(value,min,max)=>Math.max(min,Math.min(max,Number(value)||0));
