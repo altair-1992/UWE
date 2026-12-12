@@ -1,0 +1,48 @@
+# Phase I5 — Integration, Simulation Reliability and Gameplay Readiness
+
+**Branch:** `src-r4.6`  
+**Baseline:** Phase I4 completion commit `bea052fb1ed385317e10d5ec99899f5d38dfa328`  
+**Execution model:** grouped implementation batches; standalone HTML and source ZIP remain required build outputs.  
+**Browser testing:** retain lightweight Node + Chromium DevTools Protocol smoke tests; do not add Playwright.
+
+## Objective
+
+Make the existing UWE systems behave as one coherent engine before expanding gameplay scope. I5 prioritizes integration correctness, deterministic simulation, modifier/composition validation, campaign continuity, diagnostics, and release confidence. It must not imply that narration directives are executable mechanics unless a real state model and consumer exist.
+
+## Stage plan
+
+| Stage | Scope | Exit evidence |
+|---|---|---|
+| I5.1 Integration baseline | Map runtime entry points and data contracts across composition, simulation, campaign persistence, save import, and relationship systems. Identify duplicate owners and unconsumed declarations. | Source-backed integration matrix and executable contract checks. |
+| I5.2 Simulation correctness | Verify elapsed-time bounds, repeat-call behavior, catch-up caps, aging, settlement economy, and deterministic outcomes. Fix demonstrated defects only. | Deterministic fixtures, boundary tests, and regression evidence. |
+| I5.3 Composition and modifier integrity | Verify foundation/modifier identity, prerequisite/conflict severity, parameter handling, override transparency, and effect-consumer boundaries. | Compatibility matrix and pairwise/negative tests. |
+| I5.4 Campaign/relationship continuity | Trace authoritative relationship state through campaign turns, events, save/load, and historical records. | Round-trip and transition tests preserving stable IDs and lifecycle state. |
+| I5.5 Diagnostics and player feedback | Surface validation issues, simulation summaries, event provenance, and actionable recovery messages without exposing secrets. | UI contracts and representative scenario walkthroughs. |
+| I5.6 Performance and device stability | Profile large worlds and long sessions; check memory growth, render churn, mobile layout and target WebView behavior. | Repeatable performance baselines plus explicitly recorded manual device results. |
+| I5.7 Beta integration acceptance | Run full regression, standalone build, source packaging, smoke test, persistence checks, and final limitations report. | Green automated workflow and downloadable build/source artifacts. |
+
+## First grouped implementation batch
+
+### I5.1 — integration contracts
+- Pin the existing canonical composition resolver, elapsed-world simulation entry point, save import preflight, and IndexedDB campaign transaction boundary.
+- Assert that source files retain these boundaries and that save import validates state and record collections before replacing campaign data.
+- Keep narration/provider configuration separate from authoritative simulation state.
+
+### I5.2 — simulation boundary audit
+- Verify that elapsed simulation clamps target time and catch-up intervals.
+- Verify that background simulation can be disabled without skipping calendar aging.
+- Verify that settlement economy uses bounded stock values and avoids reapplying an already processed minute.
+- Treat these as source contracts until deterministic runtime fixtures exercise real state.
+
+### I5.3 — composition integrity audit
+- Verify unique foundation/modifier IDs and resolver presence.
+- Verify prerequisite/conflict metadata remains available to the resolver.
+- Verify warning and compatibility outputs remain distinguishable.
+- Do not invent executable mechanics for declarations without a consumer.
+
+## Acceptance policy
+- Every fix must include a regression test and preserve existing save compatibility.
+- Source-pattern checks are structural evidence, not proof of runtime correctness.
+- Do not claim physical Android/WebView, live-provider, or owner-supplied historical-save corpus acceptance unless those tests actually run.
+- Build standalone HTML and source ZIP after each completed batch.
+- Do not introduce Playwright.
