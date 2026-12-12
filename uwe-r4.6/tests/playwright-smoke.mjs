@@ -171,6 +171,35 @@ try {
   assert.deepEqual(pageErrors, [], 'no uncaught JavaScript errors during Creation Studio navigation');
   assert.deepEqual(consoleErrors, [], 'no browser console errors during Creation Studio navigation');
 
+  const quickPage = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
+  const quickPageErrors = [];
+  quickPage.on('pageerror', error => quickPageErrors.push(error.stack || error.message));
+  await quickPage.goto(`http://127.0.0.1:${address.port}/`, { waitUntil: 'domcontentloaded', timeout: 20000 });
+  await quickPage.getByRole('button', { name: 'Start with Quick Start' }).click();
+  const quickCard = quickPage.locator('.uwe-quick-start-card');
+  await quickCard.waitFor({ state: 'visible' });
+  await quickPage.locator('.uwe-foundation-card').first().click();
+  await quickCard.locator('input[placeholder="Character name"]').fill('Playwright QuickStart Hero');
+  await quickCard.locator('input[type="number"]').fill('23');
+  await quickPage.evaluate(() => {
+    app.play = async () => { app.__quickStartPlayed = true; };
+  });
+  await quickCard.getByRole('button', { name: 'Start Campaign' }).click();
+  await quickPage.waitForFunction(() => app.__quickStartPlayed === true, null, { timeout: 20000 });
+  const quickResult = await quickPage.evaluate(() => ({
+    name: app.state.char?.name,
+    age: app.state.char?.age0,
+    foundationId: app.state._setupDraft?.worldFoundationId,
+    quickStartActive: app._quickStartActive === true
+  }));
+  assert.equal(quickResult.name, 'Playwright QuickStart Hero', 'Quick Start commits the entered protagonist name');
+  assert.equal(quickResult.age, 23, 'Quick Start commits the entered protagonist age');
+  assert.ok(quickResult.foundationId, 'Quick Start commits a selected world foundation');
+  assert.equal(quickResult.quickStartActive, false, 'Quick Start exits its setup route after launch');
+  assert.deepEqual(quickPageErrors, [], 'Quick Start launch has no uncaught JavaScript errors');
+  await quickPage.close();
+
+
 
   console.log('PASS Playwright standalone browser smoke test');
   console.log('PASS Playwright Creation Studio semantic navigation and modifier preset UI checks');
