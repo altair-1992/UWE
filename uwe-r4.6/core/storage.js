@@ -254,6 +254,49 @@
       return true;
     }
 
+    // Atomic optimistic compare-and-write for the primary campaign snapshot.
+    async function putCampaignSnapshot(records, expectedRevision = 0) {
+      const backend = getStorageSystem();
+      const expected = Math.max(0, Number(expectedRevision) || 0);
+      if (backend === 'indexeddb' || backend === 'indexeddb_only') {
+        const db = await openIDB();
+        if (db) return new Promise((resolve, reject) => {
+          let tx, conflict = false, nextRevision = expected + 1;
+          try {
+            tx = db.transaction('kv', 'readwrite');
+            const store = tx.objectStore('kv');
+            const request = store.get('campaignRevision');
+            request.onsuccess = () => {
+              const current = Math.max(0, Number(request.result?.v) || 0);
+              if (current !== expected) { conflict = true; try { tx.abort(); } catch (_) {} return; }
+              nextRevision = current + 1;
+              for (const record of records) store.put(scrubPlaceholderData(clone(record)));
+              store.put({ k: 'campaignRevision', v: nextRevision });
+            };
+            request.onerror = () => { try { tx.abort(); } catch (_) {} };
+            tx.oncomplete = () => {
+              for (const record of records) memStore.kv.set(record.k, clone(record));
+              memStore.kv.set('campaignRevision', { k: 'campaignRevision', v: nextRevision });
+              invalidateStoreReadCache('kv'); resolve(nextRevision);
+            };
+            tx.onerror = tx.onabort = () => {
+              if (conflict) { const error = new Error('This campaign was changed in another UWE tab. Reload the campaign before saving again.'); error.code = 'UWE_SAVE_CONFLICT'; reject(error); }
+              else reject(tx.error || new Error('Campaign snapshot transaction failed.'));
+            };
+          } catch (error) { reject(error); }
+        });
+        if (backend === 'indexeddb_only') throw new Error('IndexedDB is unavailable; campaign save was not written.');
+      }
+      // Compatibility path: revision check is best-effort outside IndexedDB.
+      const currentRecord = await get('kv', 'campaignRevision');
+      const current = Math.max(0, Number(currentRecord?.v) || 0);
+      if (current !== expected) { const error = new Error('This campaign was changed in another UWE tab. Reload the campaign before saving again.'); error.code = 'UWE_SAVE_CONFLICT'; throw error; }
+      await putMany('kv', records);
+      const nextRevision = current + 1;
+      await put('kv', { k: 'campaignRevision', v: nextRevision });
+      return nextRevision;
+    }
+
     // backend-agnostic bulk write (falls back if IDB fails)
     async function putMany(store, values) {
       const valid = (Array.isArray(values) ? values : []).filter(v => v && typeof v === 'object')

@@ -16,6 +16,8 @@
         ensureStyleRules(this.cfg);   // v1.4: fill Style & Rules defaults for old saves
         const savedProf = await get('kv', 'profile');
         if (savedProf?.v) Object.assign(this.profile, savedProf.v);
+        const savedRevision = await get('kv', 'campaignRevision');
+        this._campaignRevision = Math.max(0, Number(savedRevision?.v) || 0);
         const savedState = await get('kv', 'state');
         if (savedState?.v) {
           try { this.state = normalizeState(savedState.v); }
@@ -96,7 +98,16 @@
         ];
         // IndexedDB commits all three primary campaign records in one transaction.
         // The individual LocalStorage mirrors remain for backward compatibility.
-        await putMany('kv', records);
+        try {
+          this._campaignRevision = await putCampaignSnapshot(records, this._campaignRevision ?? 0);
+          this._saveConflict = false;
+        } catch (error) {
+          if (error?.code === 'UWE_SAVE_CONFLICT') {
+            this._saveConflict = true;
+            notify('This campaign was changed in another UWE tab. Reload the campaign before saving again.', 'error');
+          }
+          throw error;
+        }
         if (this._recoveryMode && this._recoveryBackupExported) {
           this._recoveryMode = false;
           this._recoveryBackupExported = false;
