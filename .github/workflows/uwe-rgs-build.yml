@@ -1,0 +1,45 @@
+name: UWE RGS source build
+on:
+  push:
+    branches:
+      - src-r4.6
+    paths:
+      - 'uwe-r4.6/**'
+      - '.github/workflows/uwe-rgs-build.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source branch
+        uses: actions/checkout@v4
+        with:
+          ref: src-r4.6
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run RGS regression suite and application build
+        working-directory: uwe-r4.6
+        run: node scripts/run-rgs-regression.mjs
+      - name: Package standalone application
+        working-directory: uwe-r4.6
+        run: |
+          test -s dist/UWE-v2.0-beta2-phase-H5.6l-content-integration.html
+          mkdir -p release
+          cp dist/UWE-v2.0-beta2-phase-H5.6l-content-integration.html release/UWE-v2.0-beta2-standalone.html
+      - name: Package complete source tree
+        run: |
+          zip -qr UWE-v2.0-beta2-src-r4.6-source.zip uwe-r4.6 \
+            -x 'uwe-r4.6/.git/*' 'uwe-r4.6/node_modules/*' 'uwe-r4.6/dist/*'
+      - name: Upload standalone app and source archive
+        uses: actions/upload-artifact@v4
+        with:
+          name: UWE-v2.0-beta2-src-r4.6-build
+          path: |
+            uwe-r4.6/release/UWE-v2.0-beta2-standalone.html
+            UWE-v2.0-beta2-src-r4.6-source.zip
+          if-no-files-found: error
+          retention-days: 30
