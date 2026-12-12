@@ -40,4 +40,4 @@ assert.match(main,/@include app\/dynasty-overview\.js/);
 const dossier=fs.readFileSync(path.join(root,'app/character-relationship-dossier.js'),'utf8');
 assert.match(dossier,/Houses & Dynasty/);
 assert.match(dossier,/openRgsDynastyOverview/);
-console.log('RGS R7.3 house and dynasty overview, succession records, dossier navigation and read-only checks passed.');
+console.log('RGS dynasty overview knowledge boundary, explicit secrecy precedence, public ruling visibility, dossier navigation and read-only checks passed.');
