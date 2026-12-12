@@ -103,7 +103,7 @@ const makeState = () => ({
     },
     tradeRoutes: []
   }
-};
+});
 
 // A 24-hour interval processes exactly one settlement economy day.
 {
