@@ -69,6 +69,9 @@ assert.ok(turns.includes('recordUweGameplaySkillPractice(this.state, cleanInput,
 assert.ok(mechanics.includes('result?.advancementEvent'), 'skill adapter returns mastery advancement events to the turn layer');
 assert.ok(mechanics.includes("'skill_mastery:' + String(skill.id) + ':' + String(result.track.level)"), 'mastery thresholds award deterministic skill-specific achievement IDs');
 assert.ok(mechanics.includes('awardUweProgressionAchievement(S, achievementId'), 'gameplay mastery events invoke the explicit achievement adapter');
+assert.ok(mechanics.includes("const practiceMilestones = [1, 10, 25, 50]"), 'repeat practice awards bounded deterministic milestones');
+assert.ok(mechanics.includes("'skill_practice:' + String(skill.id) + ':sessions_' + threshold"), 'practice milestones use stable skill-specific achievement IDs');
+assert.ok(mechanics.includes("event?.type === 'practice' && event.ownerId === owner.id"), 'practice milestones count persisted events for the correct owner');
 assert.ok(turns.includes("item?.type === 'stage_advanced'"), 'completed turns detect mastery advancement events');
 assert.ok(turns.includes("notify(event.description || (event.metadata?.abilityId ? 'A new ability has been unlocked.' : 'A skill mastery stage advanced.'), 'success')"), 'mastery advancement and ability unlocks produce in-game success notifications');
 assert.ok(turns.includes("item?.metadata?.abilityId"), 'newly unlocked abilities are surfaced through gameplay notifications');
