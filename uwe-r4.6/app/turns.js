@@ -85,7 +85,10 @@
             outLog = localRes.log;
           }
 
-          if (!cleanInput.startsWith('[BEGIN]')) trainTechniques(this.state, cleanInput, outLog);
+          if (!cleanInput.startsWith('[BEGIN]')) {
+            trainTechniques(this.state, cleanInput, outLog);
+            if (typeof recordUweGameplaySkillPractice === 'function') recordUweGameplaySkillPractice(this.state, cleanInput, outLog);
+          }
           checkPromotion(this.state, outLog);
           scanStyleCooldown(this.state, outText, this.cfg);   // S16: record watched words used this turn
 
