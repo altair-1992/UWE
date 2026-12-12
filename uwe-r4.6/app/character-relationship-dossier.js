@@ -41,20 +41,31 @@ Object.assign(app, {
     const rumours = Object.values(rgs.rumoursById || {}).filter(item => item.characterId === id || item.subjectCharacterId === id || item.aboutCharacterId === id || item.ownerCharacterId === id);
     const evidence = Object.values(rgs.evidenceById || {}).filter(item => item.characterId === id || item.subjectCharacterId === id || item.ownerCharacterId === id || String(item.factId || '').includes(id));
     const allEvents = (rgs.eventJournal || []).filter(event => event.actorCharacterId === id || Object.values(event.payload || {}).some(value => value === id));
-    const events = allEvents.filter(event => {
-      if (event.visibility !== 'secret') return true;
+    const eventVisible = event => {
+      if (!event || event.visibility !== 'secret') return true;
       const factId = event.payload?.factId || event.payload?.relationshipFactId || event.payload?.parentageFactId ||
         (event.payload?.relationshipId ? `relationship:${event.payload.relationshipId}` : '') ||
         (event.payload?.parentageId ? `parentage:${event.payload.parentageId}` : '');
       return knowsFact(factId);
-    });
+    };
+    const sourceVisible = sourceEventId => {
+      const source = (rgs.eventJournal || []).find(event => event.id === sourceEventId);
+      if (source) return eventVisible(source);
+      if (String(sourceEventId || '').startsWith('reaction:')) {
+        const reaction = rgs.reactionsById?.[String(sourceEventId).slice('reaction:'.length)];
+        const reactionEvent = reaction && (rgs.eventJournal || []).find(event => event.id === reaction.sourceEventId);
+        return !reactionEvent || eventVisible(reactionEvent);
+      }
+      return true;
+    };
+    const events = allEvents.filter(eventVisible);
     const emotional = rgs.emotionalStateByCharacterId?.[id] || null;
-    const emotionalHistory = Object.values(rgs.emotionalEffectJournal || {}).filter(item => item.characterId === id)
+    const emotionalHistory = Object.values(rgs.emotionalEffectJournal || {}).filter(item => item.characterId === id && sourceVisible(item.sourceEventId))
       .sort((a,b) => String(a.timestamp || '').localeCompare(String(b.timestamp || '')));
     const dynamics = Object.values(rgs.socialDynamicsById || {}).filter(item => item.fromCharacterId === id || item.toCharacterId === id);
-    const socialHistory = Object.values(rgs.socialEffectJournal || {}).filter(item => item.fromCharacterId === id || item.toCharacterId === id)
+    const socialHistory = Object.values(rgs.socialEffectJournal || {}).filter(item => (item.fromCharacterId === id || item.toCharacterId === id) && sourceVisible(item.sourceEventId))
       .sort((a,b) => String(a.timestamp || '').localeCompare(String(b.timestamp || '')));
-    const reactions = Object.values(rgs.reactionsById || {}).filter(item => item.characterId === id)
+    const reactions = Object.values(rgs.reactionsById || {}).filter(item => item.characterId === id && sourceVisible(item.sourceEventId))
       .sort((a,b) => String(a.createdAt || '').localeCompare(String(b.createdAt || '')));
     const sections = [
       ['Identity & roles', [
