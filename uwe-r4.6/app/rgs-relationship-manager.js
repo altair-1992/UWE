@@ -90,7 +90,7 @@ Object.assign(app, {
     }
     const addRelationship=section('Add a relationship');
     const from=select(personOptions,focusId),to=select(personOptions,personOptions.find(x=>x[0]!==focusId)?.[0]||focusId);
-    const type=select(['friend','rival','enemy','ally','mentor','student','guardian','ward','spouse','romantic','betrothed','other'].map(x=>[x,x.replaceAll('_',' ')]),'friend');
+    const type=select(['spouse','sibling','family','friend','ally','mentor','master_servant','master_disciple','lord_vassal','guardian_ward','employer_employee','commander_subordinate','romantic','business_partner','betrothed','rival','enemy','colleague','other'].map(x=>[x,x.replaceAll('_',' ')]),'friend');
     const subtype=rgsManagerInput('','Optional subtype');
     const visibility=select([['public','Public'],['private','Private'],['secret','Secret'],['unknown','Unknown']],'public');
     const notes=rgsManagerInput('','Context / notes');
