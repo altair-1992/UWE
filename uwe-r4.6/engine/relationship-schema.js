@@ -21,6 +21,10 @@ function rgsEmptyState() {
     rumoursById: {},
     reactionRulesById: {},
     reactionsById: {},
+    emotionalStateByCharacterId: {},
+    emotionalEffectJournal: {},
+    socialDynamicsById: {},
+    socialEffectJournal: {},
     socialSimulation: { eventCursor: 0, lastCycleAt: '', cycles: 0 },
     housesById: {},
     inheritanceClaimsById: {},
@@ -123,7 +127,7 @@ function rgsEnsureState(S) {
   const defaults = rgsEmptyState();
   r.schemaVersion = RGS_SCHEMA_VERSION;
   r.revision = Math.max(0, Math.floor(Number(r.revision) || 0));
-  for (const key of ['relationshipsById', 'parentageById', 'parentageClaimsById', 'knowledgeById', 'evidenceById', 'rumoursById', 'reactionRulesById', 'reactionsById', 'housesById', 'inheritanceClaimsById', 'legitimacyAssessmentsById', 'successionTitlesById', 'successionAssessmentsById', 'successionRulingsById', 'conceptionsById', 'pregnanciesById', 'birthsById', 'adoptionsById']) {
+  for (const key of ['relationshipsById', 'parentageById', 'parentageClaimsById', 'knowledgeById', 'evidenceById', 'rumoursById', 'reactionRulesById', 'reactionsById', 'emotionalStateByCharacterId', 'emotionalEffectJournal', 'socialDynamicsById', 'socialEffectJournal', 'housesById', 'inheritanceClaimsById', 'legitimacyAssessmentsById', 'successionTitlesById', 'successionAssessmentsById', 'successionRulingsById', 'conceptionsById', 'pregnanciesById', 'birthsById', 'adoptionsById']) {
     if (!r[key] || typeof r[key] !== 'object' || Array.isArray(r[key])) r[key] = {};
   }
   if (!r.socialSimulation || typeof r.socialSimulation !== 'object') r.socialSimulation = { eventCursor: 0, lastCycleAt: '', cycles: 0 };
