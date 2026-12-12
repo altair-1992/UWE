@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>UWE RGS R8.2 Audit Report</title>
+<style>
+:root{color-scheme:dark;font:16px/1.6 system-ui,sans-serif;background:#101820;color:#e8eef5}
+body{max-width:900px;margin:0 auto;padding:32px 20px}header,section{background:#192633;border:1px solid #34485b;border-radius:12px;padding:22px;margin:18px 0}
+h1,h2{line-height:1.2}h1{font-size:2rem}h2{font-size:1.25rem;color:#9bd3ff}
+code{background:#0d141b;padding:2px 5px;border-radius:4px}li{margin:7px 0}.status{display:inline-block;padding:4px 9px;border-radius:6px;background:#6b4b16;color:#ffe0a0;font-weight:700}
+small{color:#aab8c6}
+</style></head><body>
+<header><small>UNIVERSAL WORLD ENGINE · RGS · PHASE R8</small><h1>R8.2 — Rumour Listing Knowledge-Boundary Audit</h1><p><span class="status">SOURCE FIX COMMITTED · RUNTIME TEST PENDING</span></p><p>Branch: <code>src-r4.6</code></p></header>
+<section><h2>Finding</h2><p><code>rgsListRumours</code> allowed <code>includeSecret: true</code> to bypass the character-specific knowledge check. The Knowledge &amp; Evidence Manager supplies both a character ID and this override, so a selected character could see secret rumours they had never learned.</p><p>This contradicted the core rule that character knowledge is distinct from world truth.</p></section>
+<section><h2>Production change</h2><p>Character-scoped rumour listings now always require a matching knowledge record. <code>includeSecret</code> changes only the secrecy filter; it never grants knowledge. Explicit unscoped internal inspection can still include secret rumours.</p><p>Changed: <code>engine/relationship-rumours.js</code></p></section>
+<section><h2>Regression coverage</h2><ul><li>Uninformed character hidden in default and secret-inclusive views.</li><li>Custodian and explicitly informed recipient can see the rumour.</li><li>Unscoped query hides secrets by default and includes them only with explicit override.</li><li>Listing does not create a knowledge record.</li></ul><p>Test: <code>tests/rgs-r8.2-rumour-knowledge-boundary-check.mjs</code></p></section>
+<section><h2>Verification limits</h2><p>The source change and regression test are committed. The Node test runner, full application build, browser interaction and Android WebView have not been executed in this environment. Runtime acceptance remains pending.</p></section>
+<section><h2>Next audit areas</h2><p>Evidence disclosure and assessment; event/history projections; NPC reactions and social consequences; dynasty and succession summaries.</p></section>
+</body></html>
