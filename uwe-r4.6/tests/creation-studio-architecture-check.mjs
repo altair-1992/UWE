@@ -15,12 +15,12 @@ const checks = [
   ['High Fantasy variant is explicitly featured in the medieval variant selector', main.includes("getVariants(variantBaseId).slice().sort") && main.includes("a.id === 'high_fantasy' ? -1") && main.includes('FEATURED · ')],
   ['legacy numeric setupStep identifiers are not used by the new wizard', !wizard.includes("app.setupStep === '01'") && !wizard.includes("app.setupStep === '08'")],
 ];
+let failed = false;
 const lifecycleChecks = [
-  ['Creation Studio exposes saved draft, checkpoint and template actions', /function renderCreationDraftLifecycleTools[\\s\\S]*?Save draft[\\s\\S]*?Load draft[\\s\\S]*?Save checkpoint[\\s\\S]*?Restore checkpoint[\\s\\S]*?Save template[\\s\\S]*?Load template/.test(main)],
-  ['loading a draft or template restores its preset and variant configuration', /function applyLoadedCreationDraftEnvelope[\\s\\S]*?PRESETS\\[payload\\.presetId\\][\\s\\S]*?resolveVariantPreset/.test(main)],
+  ['Creation Studio exposes saved draft, checkpoint and template actions', /function renderCreationDraftLifecycleTools[\s\S]*?Save draft[\s\S]*?Load draft[\s\S]*?Save checkpoint[\s\S]*?Restore checkpoint[\s\S]*?Save template[\s\S]*?Load template/.test(main)],
+  ['loading a draft or template restores its preset and variant configuration', /function applyLoadedCreationDraftEnvelope[\s\S]*?PRESETS\\[payload\\.presetId\\][\s\S]*?resolveVariantPreset/.test(main)],
 ];
 for (const [label, ok] of lifecycleChecks) { console.log(`${ok?'PASS':'FAIL'} ${label}`); if (!ok) failed = true; }
-let failed = false;
 for (const [label, ok] of checks) { console.log(`${ok?'PASS':'FAIL'} ${label}`); if (!ok) failed = true; }
 // Execute the actual preset data files and verify every main preset is assigned to a visible picker category.
 const context = { console, Math, Object, Array, Set, Map, String, Number, Boolean, JSON };
