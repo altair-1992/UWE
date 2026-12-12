@@ -292,6 +292,9 @@ function rgsListRumours(S, options = {}) {
     if (options.status && options.status !== 'all' && item.status !== options.status) return false;
     if (options.factId && item.factId !== options.factId) return false;
     if (options.includeSecret !== true && item.secrecy === 'secret') return false;
+    // A character-scoped projection must always respect that character's
+    // knowledge. includeSecret is an internal visibility override, not a
+    // licence to reveal secrets to a character who has never learned them.
     if (character && !rgsGetKnowledge(S, character.id, `rumour:${item.id}`)) return false;
     return true;
   }).sort((a, b) => String(a.createdAt).localeCompare(String(b.createdAt)) || a.id.localeCompare(b.id));
