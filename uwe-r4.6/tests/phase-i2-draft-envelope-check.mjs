@@ -46,6 +46,14 @@ const persisted = await storageContext.persistCreationDraftEnvelope(env);
 assert.equal(persisted.draftId, env.draftId);
 const reloaded = await storageContext.loadCreationDraftEnvelope(env.draftId);
 assert.equal(reloaded.payload.name, env.payload.name);
+const restartedContext = {
+  console, Date, Math, JSON,
+  put: storageContext.put, get: storageContext.get, all: storageContext.all, del: storageContext.del
+};
+vm.createContext(restartedContext);
+vm.runInContext(source, restartedContext);
+const afterRestart = await restartedContext.loadCreationDraftEnvelope(env.draftId);
+assert.equal(afterRestart.payload.name, env.payload.name);
 const savedCheckpoint = await storageContext.saveCreationDraftCheckpoint(reloaded, 'Before next edit');
 assert.equal(savedCheckpoint.envelope.checkpoints.length, reloaded.checkpoints.length + 1);
 assert.equal((await storageContext.loadCreationDraftEnvelope(env.draftId)).checkpoints.length, 1);
