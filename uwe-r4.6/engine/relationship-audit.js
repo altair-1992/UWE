@@ -68,6 +68,36 @@ function rgsRunIntegrityAudit(S, options = {}) {
       for (const id of t.recipientCharacterIds || []) if (!exists(id)) add('warning','rumour_recipient_missing','rumour',x.id,`Unknown transmission recipient ${id}.`);
     }
   }
+  for (const x of Object.values(r.inheritanceClaimsById || {})) {
+    if (!exists(x.claimantCharacterId)) add('error','inheritance_claimant_missing','inheritanceClaim',x.id,`Unknown claimant ${x.claimantCharacterId || '(empty)'}.`);
+    if (!exists(x.subjectCharacterId)) add('error','inheritance_subject_missing','inheritanceClaim',x.id,`Unknown inheritance subject ${x.subjectCharacterId || '(empty)'}.`);
+    if (x.houseId && !r.housesById?.[x.houseId]) add('error','inheritance_house_missing','inheritanceClaim',x.id,`Unknown house ${x.houseId}.`);
+    if (x.titleId && !r.successionTitlesById?.[x.titleId]) add('error','inheritance_title_missing','inheritanceClaim',x.id,`Unknown title ${x.titleId}.`);
+  }
+  for (const x of Object.values(r.successionTitlesById || {})) {
+    if (!r.housesById?.[x.houseId]) add('error','succession_title_house_missing','successionTitle',x.id,`Unknown title house ${x.houseId}.`);
+    if (x.currentHolderCharacterId && !exists(x.currentHolderCharacterId)) add('error','succession_holder_missing','successionTitle',x.id,`Unknown current title holder ${x.currentHolderCharacterId}.`);
+    for (const h of x.history || []) for (const id of [h.previousHolderCharacterId,h.successorCharacterId]) if (id && !exists(id)) add('warning','succession_history_character_missing','successionTitle',x.id,`Unknown historical title holder ${id}.`);
+  }
+  for (const x of Object.values(r.successionAssessmentsById || {})) {
+    if (!r.housesById?.[x.houseId]) add('error','succession_assessment_house_missing','successionAssessment',x.id,`Unknown assessment house ${x.houseId}.`);
+    if (x.titleId && !r.successionTitlesById?.[x.titleId]) add('error','succession_assessment_title_missing','successionAssessment',x.id,`Unknown assessment title ${x.titleId}.`);
+    if (!exists(x.subjectCharacterId)) add('error','succession_assessment_subject_missing','successionAssessment',x.id,`Unknown assessment subject ${x.subjectCharacterId}.`);
+    for (const candidate of x.candidates || []) {
+      if (!exists(candidate.claimantCharacterId)) add('error','succession_candidate_missing','successionAssessment',x.id,`Unknown succession candidate ${candidate.claimantCharacterId}.`);
+      if (candidate.claimId && !r.inheritanceClaimsById?.[candidate.claimId]) add('warning','succession_candidate_claim_missing','successionAssessment',x.id,`Missing inheritance claim ${candidate.claimId}.`);
+    }
+  }
+  for (const x of Object.values(r.successionRulingsById || {})) {
+    if (!r.successionAssessmentsById?.[x.assessmentId]) add('error','succession_ruling_assessment_missing','successionRuling',x.id,`Unknown succession assessment ${x.assessmentId}.`);
+    if (x.titleId && !r.successionTitlesById?.[x.titleId]) add('error','succession_ruling_title_missing','successionRuling',x.id,`Unknown succession title ${x.titleId}.`);
+    if (!exists(x.subjectCharacterId)) add('error','succession_ruling_subject_missing','successionRuling',x.id,`Unknown succession subject ${x.subjectCharacterId}.`);
+    if (x.successorCharacterId && !exists(x.successorCharacterId)) add('error','succession_ruling_successor_missing','successionRuling',x.id,`Unknown succession successor ${x.successorCharacterId}.`);
+  }
+  for (const x of Object.values(r.legitimacyAssessmentsById || {})) {
+    if (x.characterId && !exists(x.characterId)) add('warning','legitimacy_character_missing','legitimacyAssessment',x.id,`Unknown legitimacy subject ${x.characterId}.`);
+    if (x.houseId && !r.housesById?.[x.houseId]) add('warning','legitimacy_house_missing','legitimacyAssessment',x.id,`Unknown legitimacy house ${x.houseId}.`);
+  }
   const eventIds = new Set();
   for (const event of r.eventJournal || []) {
     if (eventIds.has(event.id)) add('error','duplicate_event_id','event',event.id,'Event journal contains a duplicate event ID.');
