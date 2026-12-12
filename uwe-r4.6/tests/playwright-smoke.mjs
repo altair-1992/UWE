@@ -321,7 +321,7 @@ try {
   const idbLog = await idbPage.locator('#log').innerText();
   assert.match(idbLog, /Invalid candidate caused the replacement transaction to fail/);
   assert.match(idbLog, /Failed replacement preserved original campaign state/);
-  assert.match(idbLog, /Successful replacement committed successfully/);
+  assert.match(idbLog, /Valid campaign replacement committed successfully/);
   assert.match(idbLog, /Committed campaign survives closing and reopening the database connection/);
   assert.deepEqual(idbErrors, [], 'native IndexedDB acceptance harness has no uncaught JavaScript errors');
   await idbPage.close();
