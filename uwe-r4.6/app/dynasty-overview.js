@@ -3,9 +3,14 @@
 // Claims and assessments are character-scoped: world truth is not automatically known.
 function rgsDynastyRecordKnownTo(S, characterId, factId, record, eventType, eventRecordIdKey) {
   const visibility = String(record?.visibility || '');
-  if (visibility === 'public') return true;
   const knowledge = typeof rgsGetKnowledge === 'function' ? rgsGetKnowledge(S, characterId, factId) : null;
+  // An explicit unaware state is stronger than general public availability.
+  if (knowledge?.state === 'unaware') return false;
   if (knowledge && ['known', 'suspected', 'believed', 'disputed'].includes(knowledge.state)) return true;
+  // Public means publicly accessible/recorded, not proof that this character
+  // has personally learned the fact. A character-specific unaware record above
+  // suppresses it until a later discovery updates that record.
+  if (visibility === 'public') return true;
   const r = S?.rgs || S?.relationshipGraph || {};
   const events = Array.isArray(r.eventJournal) ? r.eventJournal : [];
   const event = events.find(item => item?.type === eventType && item?.payload?.[eventRecordIdKey] === record?.id);
