@@ -23,7 +23,7 @@ async function run(){
   parentDb=await openDb(2,db=>db.createObjectStore('records',{keyPath:'id'}));
   parentDb.transaction('records','readwrite').objectStore('records').put({id:'persisted',value:'kept'});
   await new Promise((resolve,reject)=>{const tx=parentDb.transaction('records','readonly');const req=tx.objectStore('records').get('persisted');req.onsuccess=()=>{try{assert(req.result?.value==='kept','Initial database and fixture are ready.');resolve();}catch(e){reject(e);}};req.onerror=()=>reject(req.error);});
-  const passiveScript="let db; indexedDB.open('"+DB+"',2).onsuccess=e=>{db=e.target.result;parent.postMessage({type:'passive-open'},'*')}; addEventListener('message',e=>{if(e.data?.type==='close-passive'){db?.close();parent.postMessage({type:'passive-closed'},'*')}});";
+  const passiveScript="let db; indexedDB.open('"+DB+"',2).onsuccess=e=>{db=e.target.result;db.onversionchange=()=>parent.postMessage({type:'passive-versionchange'},'*');parent.postMessage({type:'passive-open'},'*')}; addEventListener('message',e=>{if(e.data?.type==='close-passive'){db?.close();parent.postMessage({type:'passive-closed'},'*')}});";
   frame=makeFrame(passiveScript);
   await waitMessage(frame,'passive-open');
   let blocked=false,upgraded=false,parentVersionchange=false;
