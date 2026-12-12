@@ -44,8 +44,15 @@ try{
  ws.addEventListener('message',event=>{let m;try{m=JSON.parse(event.data);}catch{return;}if(m.method==='Runtime.exceptionThrown')errors.push(m.params.exceptionDetails?.text||'Uncaught browser exception');if(m.id&&pending.has(m.id)){const p=pending.get(m.id);pending.delete(m.id);clearTimeout(p.timer);m.error?p.reject(new Error(m.error.message)):p.resolve(m.result||{});}});
  await send('Runtime.enable');await send('Page.enable');
  const evaluation=await send('Runtime.evaluate',{expression:`(async()=>{
-  const button=document.querySelector('#run'),status=document.querySelector('#status');
-  if(!button||!status)return {error:'Acceptance controls are missing.'};
+  const controlsDeadline=Date.now()+10000;
+  let button,status;
+  while(Date.now()<controlsDeadline){
+   button=document.querySelector('#run');
+   status=document.querySelector('#status');
+   if(button&&status)break;
+   await new Promise(resolve=>setTimeout(resolve,50));
+  }
+  if(!button||!status)return {error:'Acceptance controls did not appear before the page readiness deadline.'};
   button.click();
   const deadline=Date.now()+20000;
   while(Date.now()<deadline){
