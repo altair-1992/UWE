@@ -131,6 +131,23 @@ const makeState = () => ({
   console.log('PASS I5.2 runtime background toggle: aging continues while economy/background ticks remain disabled');
 }
 
+// A stale/backward time request must not rewind the simulation cursor or NPC age.
+{
+  const state = makeState();
+  state.npcRecords.npc1 = { id: 'npc1', name: 'Test NPC', age: 20, ageBase: 20, ageAnchorMinute: 0 };
+  simApi.simulateWorldElapsed(state, 1440 * 365, { backgroundSimRate: 24, maxCatchupDays: 1 });
+  const cursor = state.worldSim.lastSimulatedMinute;
+  const ticks = state.worldSim.totalTicks;
+  const stock = state.worldSim.settlements.town.economy.resources.grain.stock;
+  assert.equal(state.npcRecords.npc1.age, 21);
+  simApi.simulateWorldElapsed(state, 0, { backgroundSimRate: 24, maxCatchupDays: 1 });
+  assert.equal(state.worldSim.lastSimulatedMinute, cursor, 'backward request cannot rewind simulation cursor');
+  assert.equal(state.worldSim.totalTicks, ticks, 'backward request cannot make processed ticks eligible again');
+  assert.equal(state.worldSim.settlements.town.economy.resources.grain.stock, stock, 'backward request cannot reverse or duplicate economy');
+  assert.equal(state.npcRecords.npc1.age, 21, 'backward request cannot reduce NPC age');
+  console.log('PASS I5.2 runtime monotonicity: stale target cannot rewind cursor, NPC age or settlement economy');
+}
+
 // Catch-up cap bounds work even when the requested elapsed interval is much larger.
 {
   const state = makeState();
