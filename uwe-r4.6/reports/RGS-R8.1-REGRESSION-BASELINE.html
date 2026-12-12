@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>UWE RGS R8.1 — Regression Baseline</title>
+<style>
+:root{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6;color-scheme:light dark}
+body{margin:0;background:Canvas;color:CanvasText}main{max-width:940px;margin:auto;padding:clamp(1rem,4vw,3rem)}
+header{border-bottom:1px solid color-mix(in srgb,CanvasText 20%,transparent);padding-bottom:1.3rem;margin-bottom:1.7rem}
+.kicker{text-transform:uppercase;letter-spacing:.12em;font-size:.78rem;font-weight:700;opacity:.7}
+h1{font-size:clamp(2rem,5vw,3rem);line-height:1.12;margin:.35rem 0}
+h2{margin-top:2rem;border-bottom:1px solid color-mix(in srgb,CanvasText 18%,transparent);padding-bottom:.35rem}
+.badges{display:flex;flex-wrap:wrap;gap:.5rem}.badge{border:1px solid color-mix(in srgb,CanvasText 25%,transparent);border-radius:99px;padding:.2rem .7rem;font-size:.85rem}
+.notice{padding:1rem 1.2rem;border-left:4px solid #c28a32;background:color-mix(in srgb,#c28a32 12%,Canvas);border-radius:.35rem}
+pre{padding:1rem;overflow:auto;background:color-mix(in srgb,CanvasText 7%,Canvas);border-radius:.4rem}
+code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+li{margin:.35rem 0}footer{margin-top:2.5rem;border-top:1px solid color-mix(in srgb,CanvasText 20%,transparent);padding-top:1rem;opacity:.7;font-size:.9rem}
+@media print{body{background:white;color:black}main{max-width:none;padding:0}}
+</style>
+</head>
+<body><main>
+<header><div class="kicker">Universal World Engine · v2.0 Beta 2</div>
+<h1>R8.1 — Automated RGS Regression Baseline</h1>
+<p>Repeatable regression execution and application HTML build.</p>
+<div class="badges"><span class="badge">Branch: src-r4.6</span><span class="badge">Runner: added</span><span class="badge">Execution: pending</span></div></header>
+<div class="notice"><strong>Verification status:</strong> The runner has been added to the repository, but it has not been executed in a Node.js runtime. No test or build pass is claimed.</div>
+<h2>Repository findings</h2>
+<ul><li>RGS regression scripts are stored in <code>tests/</code> and follow the <code>rgs-*.mjs</code> naming pattern.</li><li>The application HTML builder is <code>build.mjs</code>.</li><li>The inspected project directory has no <code>package.json</code>.</li><li>No <code>.github/workflows</code> directory was found at the repository root on this branch.</li></ul>
+<h2>Run the complete baseline</h2>
+<pre><code>node scripts/run-rgs-regression.mjs</code></pre>
+<p>The runner discovers the RGS scripts, executes each in a separate sequential Node process, prints results, and then invokes the application HTML builder.</p>
+<h2>Test-only run</h2>
+<pre><code>node scripts/run-rgs-regression.mjs --no-build</code></pre>
+<p>Use this only when intentionally skipping the distributable HTML build. The default command always includes the build step.</p>
+<h2>Builder outputs</h2>
+<ul><li><code>dist/UWE-v2.0-beta2-phase-H5.6l-content-integration.html</code></li><li><code>dist/UWE-v2.0-beta2-RGS-R2.1.html</code></li><li><code>dist/UWE-v2.0-beta2-RGS-R3.html</code></li></ul>
+<h2>Acceptance limits</h2>
+<p>A passing automated run is necessary but insufficient. R8 still requires real-browser interaction, actual IndexedDB save/reload, Android WebView, historical campaign compatibility and large-graph performance validation.</p>
+<h2>Execution record</h2>
+<p>Pending a Node.js runtime. The available GitHub connector can read and commit source but cannot execute Node. A direct repository clone was also blocked by unavailable outbound network/DNS in the container. The next report must record Node version, command, test totals, failures and build result.</p>
+<footer>UWE v2.0 Beta 2 · RGS R8.1 · Automation harness only; not a test pass certificate.</footer>
+</main></body></html>
