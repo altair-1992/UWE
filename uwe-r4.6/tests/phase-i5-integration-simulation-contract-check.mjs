@@ -51,6 +51,7 @@ console.log('PASS I5.3 composition boundary contracts: typed declarations and co
 const campaignCreation = read('engine/campaign-creation.js');
 assert.match(campaignCreation, /mechanics:\[\.\.\.worldComposition\.mechanics\]/, 'resolved mechanic declarations are snapshotted into campaign composition');
 assert.match(campaignCreation, /rules:\[\.\.\.worldComposition\.rules\]/, 'composition rules are snapshotted into campaign composition');
+assert.match(campaignCreation, /rgsNormalizeState\(freshState\)/, 'new campaign candidate is normalized through the relationship graph system');
 assert.match(campaignCreation, /compatibilityNotes:\[\.\.\.\(worldComposition\.compatibilityNotes \|\| \[\]\)\]/, 'compatibility guidance survives campaign construction');
 assert.match(campaignCreation, /not proof that a matching executable system is active/, 'AI prompt distinguishes authored guidance from executable runtime effects');
 assert.match(campaignCreation, /Do not claim a mechanic has changed campaign state unless a supported engine system performs and validates that transition/, 'AI prompt prohibits unsupported claims of state mutation');
