@@ -8,11 +8,11 @@ const document={body:element('body'),createElement:element};
 const S={char:{name:'Ari'},party:{playerControlled:[{id:'character:protagonist',identity:{name:'Ari'}}],companions:[]},npcRecords:{'npc:heir':{name:'Mira'},'npc:monarch':{name:'Tarin'}},rel:{},rgs:{
  housesById:{house1:{id:'house1',name:'House Vale',houseType:'dynasty',motto:'Hold the Dawn',seat:'North Keep',notes:'A founding house.'}},
  successionTitlesById:{title1:{id:'title1',houseId:'house1',name:'High Crown',titleType:'sovereign',status:'active',currentHolderCharacterId:'npc:monarch'}},
- inheritanceClaimsById:{claim1:{id:'claim1',houseId:'house1',titleId:'title1',claimantCharacterId:'npc:heir',subjectCharacterId:'npc:monarch',basis:'descent',status:'contested',notes:'Two competing accounts.'},hiddenClaim:{id:'hiddenClaim',houseId:'house1',claimantCharacterId:'npc:hidden-heir',subjectCharacterId:'npc:monarch',basis:'secret descent',status:'active',notes:'Hidden succession claimant evidence.'}},
+ inheritanceClaimsById:{claim1:{id:'claim1',houseId:'house1',titleId:'title1',claimantCharacterId:'npc:heir',subjectCharacterId:'npc:monarch',basis:'descent',status:'contested',notes:'Two competing accounts.'},hiddenClaim:{id:'hiddenClaim',houseId:'house1',claimantCharacterId:'npc:hidden-heir',subjectCharacterId:'npc:monarch',basis:'secret descent',status:'active',notes:'Hidden succession claimant evidence.'},secretClaim:{id:'secretClaim',houseId:'house1',claimantCharacterId:'npc:hidden-heir',subjectCharacterId:'npc:monarch',basis:'sealed descent',status:'active',visibility:'secret',notes:'Explicit secret claim must not leak from public event.'}},
  successionAssessmentsById:{assessment1:{id:'assessment1',houseId:'house1',titleId:'title1',subjectCharacterId:'npc:monarch',outcome:'contested',candidates:[{claimantCharacterId:'npc:heir',outcome:'contested',reasons:['Conflicting evidence.']}] },hiddenAssessment:{id:'hiddenAssessment',houseId:'house1',subjectCharacterId:'npc:monarch',outcome:'unknown',candidates:[{claimantCharacterId:'npc:hidden-heir',outcome:'unknown',reasons:['Secret council evidence.']}] }},
  successionRulingsById:{ruling1:{id:'ruling1',houseId:'house1',titleId:'title1',successorCharacterId:'npc:heir',decision:'appointed',authority:'Council',reason:'Recorded settlement.'}},
  knowledgeById:{'character:protagonist|inheritance-claim:claim1':{characterId:'character:protagonist',factId:'inheritance-claim:claim1',state:'known'},'character:protagonist|succession-assessment:assessment1':{characterId:'character:protagonist',factId:'succession-assessment:assessment1',state:'believed'}},
- eventJournal:[{id:'evt-ruling1',type:'dynasty.succession.ruled',visibility:'public',actorCharacterId:'npc:monarch',payload:{rulingId:'ruling1'}}]
+ eventJournal:[{id:'evt-ruling1',type:'dynasty.succession.ruled',visibility:'public',actorCharacterId:'npc:monarch',payload:{rulingId:'ruling1'}},{id:'evt-secret-claim',type:'dynasty.inheritance.claim.created',visibility:'public',actorCharacterId:'npc:monarch',payload:{claimId:'secretClaim'}}]
 }};
 const app={state:S,openCharacterRelationshipDossier(id){this.opened=id;}};
 const context={app,document,notify(){},rgsEnsureState:s=>s.rgs,rgsGetKnowledge:(s,characterId,factId)=>s.rgs.knowledgeById?.[`${characterId}|${factId}`]||null,rgsDossierCharacterName:(s,id)=>s.npcRecords[id]?.name||id};
@@ -27,6 +27,7 @@ assert.equal(overlay.children[0].attributes.role,'dialog');
 assert.ok(rendered.includes('Open dossier'));
 assert.equal(JSON.stringify(S),before,'overview does not mutate canonical dynasty records');
 assert.ok(!rendered.includes('Hidden succession claimant evidence.'));
+assert.ok(!rendered.includes('Explicit secret claim must not leak from public event.'),'explicit secret record overrides a public event');
 assert.ok(!rendered.includes('Secret council evidence.'));
 overlay.remove();
 app.openRgsDynastyOverview({characterId:'npc:heir'});
