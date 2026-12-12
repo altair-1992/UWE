@@ -2253,7 +2253,7 @@
             try {
               const drafts = await listCreationDraftEnvelopes();
               if (!drafts.length) { notify('No saved creation drafts found.'); return; }
-              const choice = prompt('Manage which saved draft? Enter its number:\\n' + drafts.map((item, index) => `${index + 1}. ${item.payload?.worldName || item.payload?.name || 'Untitled'}`).join('\\n'));
+              const choice = prompt('Manage which saved draft? Enter its number:\n' + drafts.map((item, index) => `${index + 1}. ${item.payload?.worldName || item.payload?.name || 'Untitled'}`).join('\n'));
               if (choice === null) return;
               const selected = drafts[Number(choice) - 1];
               if (!selected) { notify('That draft number is not valid.', 'error'); return; }
@@ -2312,7 +2312,7 @@
               const envelope = syncCreationDraftEnvelope(app.state, draft, mode);
               const checkpoints = envelope.checkpoints || [];
               if (!checkpoints.length) { notify('This draft has no checkpoints yet.'); return; }
-              const choice = prompt('Manage which checkpoint? Enter its number:\\n' + checkpoints.map((item, index) => `${index + 1}. ${item.label}`).join('\\n'));
+              const choice = prompt('Manage which checkpoint? Enter its number:\n' + checkpoints.map((item, index) => `${index + 1}. ${item.label}`).join('\n'));
               if (choice === null) return;
               const selected = checkpoints[Number(choice) - 1];
               if (!selected) { notify('That checkpoint number is not valid.', 'error'); return; }
@@ -2368,7 +2368,7 @@
             try {
               const templates = await listCampaignCreationTemplates();
               if (!templates.length) { notify('No saved campaign templates found.'); return; }
-              const choice = prompt('Delete which template? Enter its number:\\n' + templates.map((item, index) => `${index + 1}. ${item.name}`).join('\\n'));
+              const choice = prompt('Delete which template? Enter its number:\n' + templates.map((item, index) => `${index + 1}. ${item.name}`).join('\n'));
               if (choice === null) return;
               const selected = templates[Number(choice) - 1];
               if (!selected) { notify('That template number is not valid.', 'error'); return; }
