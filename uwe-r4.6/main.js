@@ -2078,6 +2078,19 @@
 
     // draws the whole setup/wizard screen
 
+    function applyLoadedCreationDraftEnvelope(envelope) {
+      const payload = uweCreationClone(envelope.payload);
+      const basePreset = clone(PRESETS[payload.presetId] || PRESETS.blank);
+      const variantId = String(payload.variantId || 'Standard');
+      app.state.worldConfig = variantId !== 'Standard' ? resolveVariantPreset(basePreset, variantId) : basePreset;
+      app.state._setupDraft = payload;
+      envelope.payload = payload;
+      app.state._creationDraftEnvelope = envelope;
+      app.setupMode = envelope.mode === 'custom' ? 'advanced' : envelope.mode === 'ai_assisted' ? 'ai' : 'basic';
+      app._keepDraft = null;
+      return payload;
+    }
+
     function renderCreationDraftLifecycleTools(draft) {
       const mode = app.setupMode === 'advanced' ? 'custom' : app.setupMode === 'ai' ? 'ai_assisted' : 'guided';
       const section = h('section', { class: 'card uwe-draft-lifecycle-tools' },
@@ -2103,11 +2116,8 @@
               if (choice === null) return;
               const selected = drafts[Number(choice) - 1];
               if (!selected) { notify('That draft number is not valid.', 'error'); return; }
-              app.state._setupDraft = uweCreationClone(selected.payload);
-              selected.payload = app.state._setupDraft;
-              app.state._creationDraftEnvelope = selected;
-              app.setupMode = selected.mode === 'custom' ? 'advanced' : selected.mode === 'ai_assisted' ? 'ai' : 'basic';
-              app._keepDraft = null; app.paint();
+              applyLoadedCreationDraftEnvelope(selected);
+              app.paint();
               notify('Saved creation draft loaded.');
             } catch (error) { notify(error?.message || String(error), 'error'); }
             finally { button.disabled = false; }
@@ -2137,11 +2147,8 @@
               const selected = checkpoints[Number(choice) - 1];
               if (!selected) { notify('That checkpoint number is not valid.', 'error'); return; }
               const restored = restoreCreationDraftCheckpoint(envelope, selected.checkpointId);
-              app.state._setupDraft = restored.payload;
-              restored.payload = app.state._setupDraft;
-              app.state._creationDraftEnvelope = restored;
-              app.setupMode = restored.mode === 'custom' ? 'advanced' : restored.mode === 'ai_assisted' ? 'ai' : 'basic';
-              app._keepDraft = null; app.paint();
+              applyLoadedCreationDraftEnvelope(restored);
+              app.paint();
               notify('Checkpoint restored.');
             } catch (error) { notify(error?.message || String(error), 'error'); }
             finally { button.disabled = false; }
@@ -2168,10 +2175,8 @@
               const selected = templates[Number(choice) - 1];
               if (!selected) { notify('That template number is not valid.', 'error'); return; }
               const loaded = instantiateCampaignCreationTemplate(selected, { mode });
-              app.state._setupDraft = loaded.payload;
-              loaded.payload = app.state._setupDraft;
-              app.state._creationDraftEnvelope = loaded;
-              app._keepDraft = null; app.paint();
+              applyLoadedCreationDraftEnvelope(loaded);
+              app.paint();
               notify('Campaign template loaded into a new draft.');
             } catch (error) { notify(error?.message || String(error), 'error'); }
             finally { button.disabled = false; }
