@@ -1,0 +1,98 @@
+// RGS R7.1 — unified, read-only character relationship dossier.
+// This view is a projection over canonical character profiles and S.rgs; it owns no records.
+function rgsDossierCharacterName(S, id) {
+  if (!id) return 'Unknown character';
+  if (id === 'character:protagonist') return S?.char?.name || S?.char?.characterProfile?.identity?.name || 'Protagonist';
+  const party = [...(S?.party?.playerControlled || []), ...(S?.party?.companions || [])];
+  const profile = party.find(item => item?.id === id || item?.entityId === id);
+  if (profile) return profile.identity?.name || profile.name || id;
+  const npc = S?.npcRecords?.[id];
+  if (npc) return npc.name || id;
+  return S?.rel?.[id]?.name || id;
+}
+function rgsDossierText(value, fallback = 'Not recorded') {
+  if (value === null || value === undefined || value === '') return fallback;
+  if (Array.isArray(value)) return value.map(item => typeof item === 'string' ? item : item?.name || item?.id || '').filter(Boolean).join(', ') || fallback;
+  if (typeof value === 'object') return Object.entries(value).map(([key, val]) => `${key}: ${rgsDossierText(val)}`).join(' · ') || fallback;
+  return String(value);
+}
+Object.assign(app, {
+  openCharacterRelationshipDossier(characterId) {
+    const S = this.state;
+    if (typeof rgsEnsureState !== 'function') { notify('Relationship system is unavailable.', 'error'); return; }
+    const resolved = rgsResolveCharacterId(S, characterId);
+    if (!resolved.ok) { notify('Character could not be resolved by stable ID.', 'error'); return; }
+    const id = resolved.id, rgs = rgsEnsureState(S);
+    const party = [...(S.party?.playerControlled || []), ...(S.party?.companions || [])];
+    const member = party.find(item => item?.id === id);
+    const npc = S.npcRecords?.[id] || {};
+    const profile = member ? normalizeUweCharacter(member, { id, entityId: member.entityId || id, control: member.control || 'ai' }) : npc.characterProfile || null;
+    const identity = profile?.identity || {};
+    const name = identity.name || npc.name || rgsDossierCharacterName(S, id);
+    const direct = rgsListRelationships(S, { characterId: id, status: 'all', includeSecret: true });
+    const parentage = Object.values(rgs.parentageById || {}).filter(edge => edge.parentCharacterId === id || edge.childCharacterId === id);
+    const kinship = rgsGetKinshipNetwork(S, id, { limit: 500, maxDepth: 32, includeSecret: true });
+    const knowledge = rgsGetKnowledge(S, id) || [];
+    const rumours = Object.values(rgs.rumoursById || {}).filter(item => item.characterId === id || item.subjectCharacterId === id || item.aboutCharacterId === id || item.ownerCharacterId === id);
+    const evidence = Object.values(rgs.evidenceById || {}).filter(item => item.characterId === id || item.subjectCharacterId === id || item.ownerCharacterId === id || String(item.factId || '').includes(id));
+    const events = (rgs.eventJournal || []).filter(event => event.actorCharacterId === id || Object.values(event.payload || {}).some(value => value === id));
+    const emotional = rgs.emotionalStateByCharacterId?.[id] || null;
+    const dynamics = Object.values(rgs.socialDynamicsById || {}).filter(item => item.characterId === id || item.fromCharacterId === id || item.toCharacterId === id || item.subjectCharacterId === id);
+    const sections = [
+      ['Identity & roles', [
+        ['Name', name], ['Age', identity.age ?? npc.age], ['Gender', identity.gender || npc.gender],
+        ['Species / lineage', [identity.species || npc.species, identity.lineage].filter(Boolean).join(' · ')],
+        ['Archetypes', profile?.archetypes], ['Professions', profile?.professions],
+        ['Social standing', profile?.socialProfile?.standing], ['Social title', profile?.socialProfile?.title],
+        ['Affiliations', profile?.affiliations], ['Party / narrative roles', [profile?.partyRoles, profile?.narrativeRoles].flat()]
+      ]],
+      ['Direct relationships & history', direct.map(edge => [`${rgsDossierCharacterName(S, edge.fromCharacterId === id ? edge.toCharacterId : edge.fromCharacterId)} · ${edge.type}`, [
+        `Direction: ${edge.fromCharacterId === id ? 'Character → other' : 'Other → character'}`,
+        `Status: ${edge.status}`, edge.subtype ? `Subtype: ${edge.subtype}` : '',
+        edge.partnership ? `Partnership: ${edge.partnership.kind} / ${edge.partnership.status}` : '',
+        `Recognition: ${edge.publicRecognition?.status || 'unknown'}`,
+        `Visibility: ${edge.secrecy?.level || 'unknown'}`, edge.start ? `Since: ${edge.start}` : '',
+        edge.end ? `Ended: ${edge.end}` : '', edge.notes || ''
+      ].filter(Boolean).join(' · ')])],
+      ['Parentage facts', parentage.map(edge => [`${edge.type} · ${edge.parentCharacterId === id ? 'Parent of' : 'Child of'} ${rgsDossierCharacterName(S, edge.parentCharacterId === id ? edge.childCharacterId : edge.parentCharacterId)}`, [
+        `Status: ${edge.status}`, `Certainty: ${edge.certainty}`, `Legal recognition: ${edge.legalRecognition}`,
+        `Legitimacy: ${edge.legitimacy}`, `Inheritance eligible: ${edge.inheritanceEligible ? 'Yes' : 'No'}`,
+        `Visibility: ${edge.secrecy?.level || 'unknown'}`, edge.notes || ''
+      ].filter(Boolean).join(' · ')])],
+      ['Derived kinship', (kinship.members || []).map(item => [rgsDossierCharacterName(S, item.characterId), item.relations.map(relation => relation.label).join(', ')])],
+      ['Character knowledge', knowledge.map(item => [item.factId, `${item.state} · confidence ${item.confidence}% · source: ${item.source || 'not recorded'}`])],
+      ['Rumours (separate from established facts)', rumours.map(item => [item.id || 'Rumour', rgsDossierText(item.text || item.content || item.claim || item.summary || item, 'No description')])],
+      ['Evidence & provenance (not automatic truth)', evidence.map(item => [item.id || 'Evidence', [item.factId, item.type, item.source, item.custody?.holderCharacterId ? `Custody: ${item.custody.holderCharacterId}` : '', item.description || item.summary].filter(Boolean).join(' · ') || rgsDossierText(item)])],
+      ['Emotional state (not partnership status)', emotional ? Object.entries(emotional).map(([key, value]) => [key, rgsDossierText(value)]) : []],
+      ['Social dynamics', dynamics.map(item => [item.id || 'Social dynamic', rgsDossierText(item)])],
+      ['Recorded event history', events.slice(-100).reverse().map(event => [event.type, `${event.timestamp || 'Undated'} · ${rgsDossierText(event.payload)}`])]
+    ];
+    const overlay = document.createElement('div');
+    overlay.setAttribute('role', 'presentation');
+    Object.assign(overlay.style, { position:'fixed', inset:'0', zIndex:'10000', background:'rgba(0,0,0,.72)', display:'flex', alignItems:'center', justifyContent:'center', padding:'12px' });
+    const panel = document.createElement('section');
+    panel.setAttribute('role','dialog'); panel.setAttribute('aria-modal','true'); panel.setAttribute('aria-label', `${name} relationship dossier`);
+    Object.assign(panel.style, { width:'min(900px,100%)', maxHeight:'min(88vh,900px)', overflow:'auto', background:'var(--panel, #17212d)', color:'var(--text, #eef3f8)', border:'1px solid var(--line, #526273)', borderRadius:'14px', padding:'16px', boxShadow:'0 18px 60px rgba(0,0,0,.5)' });
+    const heading = document.createElement('div');
+    Object.assign(heading.style,{display:'flex',justifyContent:'space-between',alignItems:'center',gap:'12px',position:'sticky',top:'-16px',background:'var(--panel, #17212d)',padding:'4px 0 12px',zIndex:'1'});
+    const title = document.createElement('div'); const h = document.createElement('h2'); h.textContent = name; h.style.margin='0';
+    const sub = document.createElement('div'); sub.textContent = `Unified relationship dossier · ${id}`; sub.style.cssText='font-size:12px;opacity:.72;margin-top:4px'; title.append(h,sub);
+    const close = document.createElement('button'); close.type='button'; close.className='btn'; close.textContent='Close'; close.addEventListener('click',()=>overlay.remove()); heading.append(title,close); panel.append(heading);
+    for (const [sectionTitle, rows] of sections) {
+      const section = document.createElement('section'); section.style.cssText='border-top:1px solid var(--line, #526273);padding:12px 0';
+      const sh = document.createElement('h3'); sh.textContent = `${sectionTitle} · ${rows.length}`; sh.style.margin='0 0 8px'; section.append(sh);
+      if (!rows.length) { const empty=document.createElement('p'); empty.textContent='No records.'; empty.style.opacity='.65'; section.append(empty); }
+      for (const row of rows) {
+        const item=document.createElement('div'); item.style.cssText='padding:7px 0;border-bottom:1px solid rgba(127,145,165,.18)';
+        const label=document.createElement('strong'); label.textContent=String(row[0] || 'Record');
+        const detail=document.createElement('div'); detail.textContent=String(row[1] ?? ''); detail.style.cssText='font-size:13px;opacity:.82;white-space:pre-wrap;margin-top:3px';
+        item.append(label,detail); section.append(item);
+      }
+      panel.append(section);
+    }
+    const footer=document.createElement('p'); footer.textContent='Read-only projection. Edit relationship, parentage, knowledge, evidence or rumour records in their existing domain editors; this dossier does not create duplicate data.'; footer.style.cssText='font-size:12px;opacity:.7;border-top:1px solid var(--line, #526273);padding-top:10px'; panel.append(footer);
+    overlay.addEventListener('click',event=>{if(event.target===overlay)overlay.remove();});
+    overlay.addEventListener('keydown',event=>{if(event.key==='Escape')overlay.remove();});
+    overlay.append(panel); document.body.append(overlay); close.focus();
+  }
+});
