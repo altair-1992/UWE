@@ -3,8 +3,8 @@
 // facts. This module never writes inferred family links back into S.rgs.
 const RGS_KINSHIP_QUERY_CACHE = new WeakMap();
 
-function rgsKinshipAncestorDistances(S, characterId, maxDepth = 12) {
-  const index = rgsGetGenealogyIndex(S), result = new Map();
+function rgsKinshipAncestorDistances(S, characterId, maxDepth = 12, options = {}) {
+  const index = rgsGetGenealogyIndex(S, options), result = new Map();
   let frontier = [characterId], depth = 0;
   const visited = new Set([characterId]);
   while (frontier.length && depth < Math.max(1, Math.min(24, Number(maxDepth) || 12))) {
@@ -48,7 +48,7 @@ function rgsGetKinshipBetween(S, characterId, otherCharacterId, options = {}) {
   const cacheKey = `${revision}|${focal.id}|${other.id}|${maxDepth}|${options.includeSecret === true ? 1 : 0}`;
   if (cache.has(cacheKey)) return { ok: true, ...cache.get(cacheKey) };
 
-  const index = rgsGetGenealogyIndex(S), relations = [], add = (code, label, category, details = {}) => {
+  const index = rgsGetGenealogyIndex(S, options), relations = [], add = (code, label, category, details = {}) => {
     if (!relations.some(item => item.code === code)) relations.push({ code, label, category, ...details });
   };
   const parents = index.parentsByChild.get(focal.id) || [];
@@ -56,8 +56,8 @@ function rgsGetKinshipBetween(S, characterId, otherCharacterId, options = {}) {
   for (const edge of parents) if (edge.parentCharacterId === other.id) add('parent', rgsKinshipParentLabel(edge.type, false), 'family', { parentageType: edge.type, parentageId: edge.id });
   for (const edge of children) if (edge.childCharacterId === other.id) add('child', rgsKinshipParentLabel(edge.type, true), 'family', { parentageType: edge.type, parentageId: edge.id });
 
-  const ancestorMap = rgsKinshipAncestorDistances(S, focal.id, maxDepth);
-  const descendantMap = new Map(rgsGetDescendants(S, focal.id, { maxDepth }).map(item => [item.characterId, item]));
+  const ancestorMap = rgsKinshipAncestorDistances(S, focal.id, maxDepth, options);
+  const descendantMap = new Map(rgsGetDescendants(S, focal.id, { maxDepth, includeSecret: options.includeSecret === true }).map(item => [item.characterId, item]));
   if (ancestorMap.has(other.id)) {
     const generation = ancestorMap.get(other.id).generation;
     if (generation >= 2) add('grandparent', generation === 2 ? 'Grandparent' : `${'Great-'.repeat(generation - 2)}Grandparent`, 'family', { generation, parentageType: ancestorMap.get(other.id).type });
@@ -67,17 +67,17 @@ function rgsGetKinshipBetween(S, characterId, otherCharacterId, options = {}) {
     if (generation >= 2) add('grandchild', generation === 2 ? 'Grandchild' : `${'Great-'.repeat(generation - 2)}Grandchild`, 'family', { generation, parentageType: descendantMap.get(other.id).type });
   }
 
-  const sibling = rgsGetSiblings(S, focal.id).find(item => item.characterId === other.id);
+  const sibling = rgsGetSiblings(S, focal.id, options).find(item => item.characterId === other.id);
   if (sibling) add('sibling', sibling.kind === 'full' ? 'Full sibling' : sibling.kind === 'half' ? 'Half-sibling' : sibling.kind === 'declared_half' ? 'Declared half-sibling' : 'Sibling', 'family', { siblingKind: sibling.kind, sharedParentCount: sibling.sharedParentCount || 0, declared: sibling.declared === true });
 
   const parentIds = parents.map(edge => edge.parentCharacterId);
   let auntUncle = false;
-  for (const parentId of parentIds) if (rgsGetSiblings(S, parentId).some(item => item.characterId === other.id)) auntUncle = true;
+  for (const parentId of parentIds) if (rgsGetSiblings(S, parentId, options).some(item => item.characterId === other.id)) auntUncle = true;
   if (auntUncle) add('aunt_uncle', 'Aunt / uncle', 'family');
   const siblingIds = rgsGetSiblings(S, focal.id).map(item => item.characterId);
   if (siblingIds.some(siblingId => (index.childrenByParent.get(siblingId) || []).some(edge => edge.childCharacterId === other.id))) add('niece_nephew', 'Niece / nephew', 'family');
 
-  const otherAncestors = rgsKinshipAncestorDistances(S, other.id, maxDepth);
+  const otherAncestors = rgsKinshipAncestorDistances(S, other.id, maxDepth, options);
   let cousinCandidate = null;
   for (const [ancestorId, ownPath] of ancestorMap) {
     const otherPath = otherAncestors.get(ancestorId);
@@ -105,7 +105,7 @@ function rgsGetKinshipBetween(S, characterId, otherCharacterId, options = {}) {
     }
   }
 
-  const step = rgsGetStepRelations(S, focal.id);
+  const step = rgsGetStepRelations(S, focal.id, options);
   if (step.stepParents.includes(other.id)) add('step_parent', 'Step-parent', 'step-family', { derived: true });
   if (step.stepChildren.includes(other.id)) add('step_child', 'Step-child', 'step-family', { derived: true });
   if (step.stepSiblings.includes(other.id)) add('step_sibling', 'Step-sibling', 'step-family', { derived: true });
@@ -114,7 +114,7 @@ function rgsGetKinshipBetween(S, characterId, otherCharacterId, options = {}) {
   const spouseIds = index.spousesByCharacter.get(focal.id) || [];
   for (const spouseId of spouseIds) {
     if ((index.parentsByChild.get(spouseId) || []).some(edge => edge.parentCharacterId === other.id)) add('parent_in_law', 'Parent-in-law', 'in-law', { viaCharacterId: spouseId });
-    if (rgsGetSiblings(S, spouseId).some(item => item.characterId === other.id)) add('sibling_in_law', 'Sibling-in-law', 'in-law', { viaCharacterId: spouseId });
+    if (rgsGetSiblings(S, spouseId, options).some(item => item.characterId === other.id)) add('sibling_in_law', 'Sibling-in-law', 'in-law', { viaCharacterId: spouseId });
   }
   for (const siblingId of siblingIds) if ((index.spousesByCharacter.get(siblingId) || []).includes(other.id)) add('sibling_in_law', 'Sibling-in-law', 'in-law', { viaCharacterId: siblingId });
   for (const childEdge of children) if ((index.spousesByCharacter.get(childEdge.childCharacterId) || []).includes(other.id)) add('child_in_law', 'Child-in-law', 'in-law', { viaCharacterId: childEdge.childCharacterId });
