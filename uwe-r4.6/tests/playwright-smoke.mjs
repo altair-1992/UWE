@@ -29,6 +29,10 @@ const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
 page.setDefaultTimeout(10000);
 const pageErrors = [];
 const consoleErrors = [];
+await page.addInitScript(() => {
+  window.__uweBrowserErrors = [];
+  window.addEventListener('error', event => window.__uweBrowserErrors.push({ message: event.message, filename: event.filename, line: event.lineno, column: event.colno }));
+});
 page.on('pageerror', error => pageErrors.push(error.stack || error.message));
 page.on('console', message => { if (message.type() === 'error') consoleErrors.push(message.text()); });
 
@@ -45,6 +49,7 @@ try {
     title: document.title,
     readyState: document.readyState,
     bodyText: document.body.innerText,
+    browserErrors: window.__uweBrowserErrors || [],
     bodyChildren: document.body.children.length,
     storageAvailable: (() => {
       try {
@@ -56,7 +61,7 @@ try {
       }
     })()
   }));
-  console.log('Playwright diagnostics:', JSON.stringify({ title: result.title, bodyText: result.bodyText.slice(0, 1200), pageErrors, consoleErrors }, null, 2));
+  console.log('Playwright diagnostics:', JSON.stringify({ title: result.title, bodyText: result.bodyText.slice(0, 1200), browserErrors: result.browserErrors, pageErrors, consoleErrors }, null, 2));
   assert.match(result.title, /Universal World Engine|UWE/i, 'application title is present');
   assert.ok(result.bodyText.trim().length > 40, 'application rendered visible body content');
   assert.match(result.bodyText, /Universal World Engine|Creation|World|Campaign|UWE/i, 'recognizable application shell rendered');
