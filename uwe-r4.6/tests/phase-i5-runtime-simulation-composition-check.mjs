@@ -105,7 +105,7 @@ console.log('PASS I5.3 runtime composition: valid baseline, unknown option, prer
         assert.equal(result.valid, false, `blocked pair ${worldId}/${modifierId} cannot resolve`);
       } else {
         assert.equal(issue?.code, 'guided_compatibility', `guided pair ${worldId}/${modifierId} is a warning`);
-        assert.equal(result.valid, true, `guided pair ${worldId}/${modifierId} remains selectable unless another rule blocks it`);
+        assert.ok(!result.issues.some(item => item.optionId === modifierId && item.code === 'blocked_compatibility'), `guided pair ${worldId}/${modifierId} is not blocked by compatibility`);
       }
       checked += 1;
     }
