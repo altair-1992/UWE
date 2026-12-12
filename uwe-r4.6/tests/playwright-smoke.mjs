@@ -37,8 +37,6 @@ page.on('pageerror', error => pageErrors.push(error.stack || error.message));
 page.on('console', message => { if (message.type() === 'error') consoleErrors.push(message.text()); });
 
 try {
-  const sourceLines = fs.readFileSync(appPath, 'utf8').split('\n');
-  console.log('Standalone HTML source around reported line:', JSON.stringify(sourceLines.slice(26537, 26545).map((line, index) => ({ line: 26538 + index, text: line.slice(0, 700) })), null, 2));
   const response = await page.goto(`http://127.0.0.1:${address.port}/`, {
     waitUntil: 'domcontentloaded',
     timeout: 20000
@@ -64,7 +62,7 @@ try {
       }
     })()
   }));
-  console.log('Playwright diagnostics:', JSON.stringify({ title: result.title, bodyText: result.bodyText.slice(0, 1200), browserErrors: result.browserErrors, failingSourceLines: result.failingSourceLines, pageErrors, consoleErrors }, null, 2));
+  console.log('Playwright diagnostics:', JSON.stringify({ title: result.title, readyState: result.readyState, bodyChildren: result.bodyChildren, storageAvailable: result.storageAvailable, browserErrors: result.browserErrors, pageErrors, consoleErrors }, null, 2));
   assert.match(result.title, /Universal World Engine|UWE/i, 'application title is present');
   assert.ok(result.bodyText.trim().length > 40, 'application rendered visible body content');
   assert.match(result.bodyText, /Universal World Engine|Creation|World|Campaign|UWE/i, 'recognizable application shell rendered');
@@ -73,8 +71,33 @@ try {
   assert.deepEqual(pageErrors, [], 'no uncaught JavaScript page errors');
   assert.deepEqual(consoleErrors, [], 'no browser console errors');
 
+  await page.locator('.uwe-studio-mode').filter({ hasText: 'Custom' }).click();
+  const stageLinks = page.locator('.uwe-stage-link');
+  await stageLinks.first().waitFor({ state: 'visible' });
+  assert.equal(await stageLinks.count(), 10, 'all ten semantic creation stages are available');
+
+  await page.getByRole('button', { name: /Narrative Configuration/ }).click();
+  await page.locator('.uwe-narrative-picker').waitFor({ state: 'visible' });
+  assert.equal(await page.locator('.uwe-scenario-picker[aria-label="Starting scenarios"]').count(), 0,
+    'Narrative Configuration does not render starting scenario controls');
+
+  await page.getByRole('button', { name: /Starting Situation & Affiliations/ }).click();
+  await page.locator('.uwe-scenario-picker[aria-label="Starting scenarios"]').waitFor({ state: 'visible' });
+  assert.equal(await page.locator('.uwe-narrative-picker').count(), 0,
+    'Starting Situation does not render narrative style controls');
+  const startingText = await page.locator('.uwe-stage-main').innerText();
+  assert.match(startingText, /Opening Event|Custom Opening Hook|Starting Scenario/,
+    'Starting Situation retains opening circumstances');
+
+  await page.getByRole('button', { name: /World Modifiers/ }).click();
+  const modifierPreset = page.locator('select.uwe-modifier-preset-select');
+  await modifierPreset.waitFor({ state: 'visible' });
+  assert.ok(await modifierPreset.locator('option').count() >= 12,
+    'modifier preset dropdown contains Manual Selection and built-in presets');
+
+
   console.log('PASS Playwright standalone browser smoke test');
-  console.log(JSON.stringify({ title: result.title, readyState: result.readyState, bodyChildren: result.bodyChildren, storageAvailable: result.storageAvailable, pageErrors }, null, 2));
+  console.log('PASS Playwright Creation Studio semantic navigation and modifier preset UI checks');
 } finally {
   await browser.close();
   await new Promise(resolve => server.close(resolve));
