@@ -45,7 +45,6 @@ const context={
   rgsEndParentage:(state,id,options)=>{calls.push({kind:'endParentage',id,options});return{ok:true};}
 };
 new Function(...Object.keys(context),source)(...Object.values(context));
-const app=context.app;
 app.openRgsRelationshipManager('character:protagonist');
 function findButton(root,label){if(root.tag==='button'&&root.textContent===label)return root;for(const child of root.children){const hit=findButton(child,label);if(hit)return hit;}return null;}
 let button=findButton(document.body,'Create relationship');
