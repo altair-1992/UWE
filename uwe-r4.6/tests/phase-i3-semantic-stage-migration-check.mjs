@@ -42,13 +42,13 @@ assert.match(block,/name:'Narrative Configuration',\s*hint:'Set narrative style,
 console.log('Phase I3 increment 7 checks passed: archetype, identity and review destinations are explicit; all semantic stage guidance matches field ownership.');
 
 const universalStart=source.indexOf('function renderUniversalSettingsCard');
-const universalEnd=source.indexOf('\\n    function ',universalStart+1);
+const universalEnd=source.indexOf('\n    function ',universalStart+1);
 const universalRenderer=source.slice(universalStart,universalEnd);
 const narrativeStart=source.indexOf('stageRenderers.narrative = () => {');
 const narrativeEnd=source.indexOf('stageRenderers.review =',narrativeStart);
 const narrativeRenderer=source.slice(narrativeStart,narrativeEnd);
 assert.doesNotMatch(universalRenderer,/paceCombo|Narrative Pacing/,'Universal Settings no longer owns narrative pacing');
-assert.match(narrativeRenderer,/paceCombo[\\s\\S]*?draft\\.pacing[\\s\\S]*?narrative-pacing/,'Narrative Configuration owns the existing pacing field and selector');
-assert.match(narrativeRenderer,/\\(val\\) => \\{ draft\\.pacing = val; \\}/,'Pacing changes continue writing to the existing CreationDraft field');
+assert.match(narrativeRenderer,/paceCombo[\s\S]*?draft\.pacing[\s\S]*?narrative-pacing/,'Narrative Configuration owns the existing pacing field and selector');
+assert.match(narrativeRenderer,/\(val\) => \{ draft\.pacing = val; \}/,'Pacing changes continue writing to the existing CreationDraft field');
 console.log('Phase I3 increment 9 checks passed: narrative pacing is owned by Narrative Configuration; Universal Settings retains challenge difficulty and preserves the existing draft field.');
 
