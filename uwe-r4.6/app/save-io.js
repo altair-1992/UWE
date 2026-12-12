@@ -82,6 +82,15 @@
         if (atomic !== false) {
           if (owner) owner._campaignRevision = atomic;
         } else {
+          // LocalStorage/memory backends cannot make the record replacement atomic,
+          // but reject an already-stale tab before touching any campaign records.
+          const revisionRecord = await get('kv', 'campaignRevision');
+          const currentRevision = Math.max(0, Number(revisionRecord?.v) || 0);
+          if (currentRevision !== expectedRevision) {
+            const conflict = new Error('This campaign was changed in another UWE tab. Reload the campaign before importing or replacing it.');
+            conflict.code = 'UWE_SAVE_CONFLICT';
+            throw conflict;
+          }
           for (const store of ['turns', 'ents', 'codex']) {
             for (const row of previous[store]) await del(store, row.id);
             for (const row of prepared[store]) await put(store, row);
