@@ -1,0 +1,211 @@
+{
+  "id": "content.advantages.legacy_cheat_cl10",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Future Knowledge (Knows the Plot)",
+  "description": "Knowledge of future events, a known story or a possible timeline gives the protagonist foreknowledge.",
+  "tags": [
+    "legacy-migrated",
+    "advantages"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/advantages/legacy_cheat_cl10.json",
+    "legacyIds": [
+      "advantages:legacy_cheat_cl10"
+    ],
+    "legacyCategory": "special-advantage",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "advantage",
+      "name": "Future Knowledge (Knows the Plot)",
+      "description": "Knowledge of future events, a known story or a possible timeline gives the protagonist foreknowledge.",
+      "customFields": {
+        "legacyPayload": {
+          "id": "legacy_cheat_cl10",
+          "name": "Future Knowledge (Knows the Plot)",
+          "category": "knowledge",
+          "description": "Knowledge of future events, a known story or a possible timeline gives the protagonist foreknowledge.",
+          "details": {
+            "overview": "Knowledge of future events, a known story or a possible timeline gives the protagonist foreknowledge.",
+            "capabilities": "Recall likely events, identify people or turning points, anticipate dangers and exploit known opportunities.",
+            "activation": "Define the remembered timeline, memory accuracy and how far into the future knowledge extends.",
+            "progression": "Improve recall, recognise branching outcomes and learn to reason under uncertainty.",
+            "resources": "No automatic resource is required, but acting on knowledge consumes time and may require evidence.",
+            "risks": "Divergence, butterfly effects, misinformation, other foreknowers and overconfidence.",
+            "hooks": "Treat foreknowledge as conditional information, not an immutable script."
+          },
+          "suggestedLimits": "Every change breaks your foreknowledge; others may also be reborn",
+          "growthStages": [
+            "Intact Plot",
+            "First Deviations",
+            "Blind Spots",
+            "Off-Script",
+            "Unwritten"
+          ],
+          "compatibleWorlds": "*",
+          "conflictsWith": [],
+          "requires": [],
+          "effects": [],
+          "source": {
+            "type": "legacy_cheat_library",
+            "id": "cl10",
+            "index": 10
+          },
+          "custom": false
+        },
+        "sourceCollection": "advantages"
+      },
+      "mechanicalProfile": {
+        "domain": "advantage",
+        "operationalLifecycle": [
+          "validate-content-contract",
+          "resolve-context",
+          "expose-content-to-caller",
+          "record-use"
+        ],
+        "candidateEffectFamilies": [
+          "temporal"
+        ],
+        "completionStatus": "definition_ready_handler_required",
+        "assumptionsRequireReview": false
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "legacy_cheat_cl10",
+      "kind": "special-advantage",
+      "payload": {
+        "id": "legacy_cheat_cl10",
+        "name": "Future Knowledge (Knows the Plot)",
+        "category": "knowledge",
+        "description": "Knowledge of future events, a known story or a possible timeline gives the protagonist foreknowledge.",
+        "details": {
+          "overview": "Knowledge of future events, a known story or a possible timeline gives the protagonist foreknowledge.",
+          "capabilities": "Recall likely events, identify people or turning points, anticipate dangers and exploit known opportunities.",
+          "activation": "Define the remembered timeline, memory accuracy and how far into the future knowledge extends.",
+          "progression": "Improve recall, recognise branching outcomes and learn to reason under uncertainty.",
+          "resources": "No automatic resource is required, but acting on knowledge consumes time and may require evidence.",
+          "risks": "Divergence, butterfly effects, misinformation, other foreknowers and overconfidence.",
+          "hooks": "Treat foreknowledge as conditional information, not an immutable script."
+        },
+        "suggestedLimits": "Every change breaks your foreknowledge; others may also be reborn",
+        "growthStages": [
+          "Intact Plot",
+          "First Deviations",
+          "Blind Spots",
+          "Off-Script",
+          "Unwritten"
+        ],
+        "compatibleWorlds": "*",
+        "conflictsWith": [],
+        "requires": [],
+        "effects": [],
+        "source": {
+          "type": "legacy_cheat_library",
+          "id": "cl10",
+          "index": 10
+        },
+        "custom": false
+      },
+      "provenance": {
+        "legacyId": "legacy_cheat_cl10",
+        "legacyCategory": "special-advantage",
+        "sourceFile": "engine/creation-extension-system.js",
+        "snapshotFile": "advantages/legacy_cheat_cl10.json",
+        "sourcePath": "",
+        "sourceHash": "4cada9cbeeaf4677918af5878f403a2191e2ae3c3fe83a8706cfe4280747c2b8"
+      }
+    },
+    "sourceHash": "7b3b33d245f4c7a4117a254a4fe914876646df9ec84ca0770370d88155537614",
+    "sourcePayloadHash": "4cada9cbeeaf4677918af5878f403a2191e2ae3c3fe83a8706cfe4280747c2b8",
+    "legacyAliases": [
+      "legacy_cheat_cl10"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "advantages",
+      "sourceFile": "legacy_cheat_cl10.json",
+      "sourceFields": [
+        "category",
+        "compatibleWorlds",
+        "conflictsWith",
+        "custom",
+        "description",
+        "details",
+        "effects",
+        "growthStages",
+        "id",
+        "name",
+        "requires",
+        "source",
+        "suggestedLimits"
+      ],
+      "unmappedPayloadFields": [
+        "category",
+        "compatibleWorlds",
+        "conflictsWith",
+        "custom",
+        "details",
+        "effects",
+        "growthStages",
+        "requires",
+        "source",
+        "suggestedLimits"
+      ]
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "advantage",
+      "subtype": "advantage",
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "effects"
+        ],
+        "keywordCandidates": {
+          "tags": [
+            "temporal"
+          ],
+          "candidateEffectFamilies": [
+            "temporal"
+          ],
+          "evidence": "name-description-and-preserved-payload-keyword-match"
+        }
+      },
+      "executionLifecycle": [
+        "validate-content-contract",
+        "resolve-context",
+        "expose-content-to-caller",
+        "record-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "b5f229d5e63c4079c7b0b67ecb852390848774927fd8448e0384ca9866e20236"
+  }
+}

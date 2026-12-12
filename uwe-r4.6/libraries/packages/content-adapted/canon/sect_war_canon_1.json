@@ -1,0 +1,103 @@
+{
+  "id": "content.canon.sect_war_canon_1",
+  "type": "canon-entry",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "sect_war_canon_1",
+  "description": "",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/canon/sect_war_canon_1.json",
+    "legacyIds": [
+      "canon:sect_war_canon_1"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5a-direct-text-semantic-adapter-v1",
+    "notes": [
+      "Original source record retained without field loss in extensions.migrationRecord.",
+      "Authority/domain/category defaults are explicitly marked as migration classifications, not asserted source facts."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Legacy compatibility was not inferred where no explicit structured references existed."
+    ]
+  },
+  "contributions": {
+    "entry": {
+      "key": "sect_war_canon_1",
+      "statement": "Sect armies march on each other's territories.",
+      "authority": "provisional",
+      "scope": "variant",
+      "source": {
+        "type": "legacy-migration",
+        "id": "sect_war"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "sect_war_canon_1",
+      "kind": "definition",
+      "payload": {
+        "text": "Sect armies march on each other's territories.",
+        "scope": "variant"
+      },
+      "provenance": {
+        "legacyId": "sect_war",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/sect_war.json",
+        "sourcePath": "lore.canon.items[0]",
+        "sourceHash": "7d689ccfb319a85c934fed3c5e0290dc98def1eb55d782c738bf782d2cee60ec"
+      }
+    },
+    "sourceHash": "24623609ff038159a6f20295c44cf501599edc3bcc167cb216a3c0a8598da11a",
+    "sourcePayloadHash": "cfcc4b0efd91cec7d2d95e99cb9ac583b39c3f633d228f139b83bd449cd0638b",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "canon",
+      "contributionKey": "entry",
+      "classification": "direct-text-field"
+    },
+    "rawLegacyAliases": [
+      "sect_war_canon_1"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "knowledge",
+      "subtype": null,
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "scope"
+        ],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-authority-and-scope",
+        "retrieve-context",
+        "apply-canon-or-lore-constraint",
+        "record-knowledge-reference"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "8c344dea76b1a73d36e2a0f1d629638b88e58f21050270b82c5ca83ea9614772"
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "id": "content.character-traits.hunters_academy_aptitudes_2",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Gate Tactics",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "character-traits"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/character-traits/hunters_academy_aptitudes_2.json",
+    "legacyIds": [
+      "character-traits:hunters_academy_aptitudes_2"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "aptitude",
+      "name": "Gate Tactics",
+      "customFields": {
+        "legacyPayload": {
+          "name": "Gate Tactics",
+          "sourceField": "aptitudes"
+        },
+        "sourceCollection": "character-traits",
+        "sourceField": "aptitudes"
+      },
+      "mechanicalProfile": {
+        "domain": "aptitude",
+        "operationalLifecycle": [
+          "validate-content-contract",
+          "resolve-context",
+          "expose-content-to-caller",
+          "record-use"
+        ],
+        "candidateEffectFamilies": [],
+        "completionStatus": "definition_ready_handler_required",
+        "assumptionsRequireReview": true
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "hunters_academy_aptitudes_2",
+      "kind": "definition",
+      "payload": {
+        "name": "Gate Tactics",
+        "sourceField": "aptitudes"
+      },
+      "provenance": {
+        "legacyId": "hunters_academy",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/hunters_academy.json",
+        "sourcePath": "pool.aptitudes[1]",
+        "sourceHash": "1b2ebc95da0cc6e5f0d3a3d119708c636aab36525fb95d593e5e3ff91ff72305"
+      }
+    },
+    "sourceHash": "31fd80aa25018fcb8cb4e6a15e4d60e4ba4f2552fdfb882e29d48c74b6052de1",
+    "sourcePayloadHash": "b2d4ac4958568a0cd751ee2443f756b7ed9d1d534fef8a5410052a3dc9824140",
+    "legacyAliases": [
+      "hunters_academy_aptitudes_2"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "character-traits",
+      "sourceFile": "hunters_academy_aptitudes_2.json",
+      "sourceFields": [
+        "name",
+        "sourceField"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "aptitude",
+      "subtype": "aptitude",
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-content-contract",
+        "resolve-context",
+        "expose-content-to-caller",
+        "record-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "b2d4ac4958568a0cd751ee2443f756b7ed9d1d534fef8a5410052a3dc9824140"
+  }
+}

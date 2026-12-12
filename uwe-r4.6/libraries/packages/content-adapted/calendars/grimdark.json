@@ -1,0 +1,109 @@
+{
+  "id": "content.calendars.grimdark",
+  "type": "calendar-model",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "grimdark calendar",
+  "description": "Calendar parameters migrated from the legacy preset bundle.",
+  "tags": [
+    "legacy-migrated",
+    "calendar"
+  ],
+  "provenance": {
+    "origin": "legacy-field-preservation",
+    "sourceFile": "libraries/content/legacy-field-preservation/grimdark_calendar.json",
+    "legacyIds": [
+      "legacy-field-preservation:grimdark_calendar"
+    ],
+    "legacyCategory": "legacy-preset-calendar",
+    "transformation": "h5.5g-calendar-model-adapter-v1",
+    "notes": [
+      "Only explicit calendar values are mapped. No leap-year, month, weekday, timezone or time-advancement rules are inferred.",
+      "The original preservation record is retained in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Associated legacy preset: grimdark. This association does not imply an active foundation dependency."
+    ]
+  },
+  "contributions": {
+    "calendar": {
+      "presetId": "grimdark",
+      "minutesPerDay": 1440,
+      "daysPerYear": 365,
+      "startYear": 666,
+      "sourceSemanticNote": "Calendar model retained intact; canonical calendar schema not yet introduced."
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "grimdark_calendar",
+      "kind": "preserved-structured-field",
+      "payload": {
+        "value": {
+          "minutesPerDay": 1440,
+          "daysPerYear": 365,
+          "startYear": 666
+        },
+        "semanticNote": "Calendar model retained intact; canonical calendar schema not yet introduced."
+      },
+      "provenance": {
+        "legacyId": "grimdark",
+        "legacyCategory": "legacy-preset",
+        "sourceFile": "data/presets.js",
+        "snapshotFile": "legacy-presets/grimdark.json",
+        "sourcePath": "calendar",
+        "sourceHash": "cd02e5204b1e38508ba8da42edab36e36fac7b56d4b69bb7b5a5526b1db56a5e"
+      }
+    },
+    "sourceHash": "76eb65822fd6242796cdf3ac70996c68bd632a5d7d17367f1ed8271a5ae150ec",
+    "sourcePayloadHash": "a03025fc778360a1d6e4c6cda59859bcd0b74cc312fb04f6a0bf531d669f614d",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "legacy-field-preservation",
+      "sourceFile": "grimdark_calendar.json",
+      "sourceFields": [
+        "semanticNote",
+        "value"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "rawLegacyAliases": [
+      "grimdark_calendar"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "timekeeping",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-calendar-and-time-zone",
+        "advance-world-clock",
+        "evaluate-scheduled-events",
+        "record-time-transition"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "8239bdc4a3fbf5113fe174dd8e7db42d4ec09444fd5b297cd7533198358e939b"
+  }
+}

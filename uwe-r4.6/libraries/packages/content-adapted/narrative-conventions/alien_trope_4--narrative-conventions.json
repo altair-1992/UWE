@@ -1,0 +1,108 @@
+{
+  "id": "content.narrative-conventions.alien_trope_4",
+  "type": "narrative-convention",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Xenotech artifact",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "narrative-conventions"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/narrative-conventions/alien_trope_4.json",
+    "legacyIds": [
+      "narrative-conventions:alien_trope_4"
+    ],
+    "legacyCategory": "narrative-conventions",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Narrative convention is narration-only; no simulation or character mechanics are inferred.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "convention": {
+      "kind": "trope",
+      "value": "Xenotech artifact",
+      "label": "Xenotech artifact",
+      "application": "narrative-only",
+      "customFields": {
+        "type": "trope",
+        "value": "Xenotech artifact"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "alien_trope_4",
+      "kind": "definition",
+      "payload": {
+        "type": "trope",
+        "value": "Xenotech artifact"
+      },
+      "provenance": {
+        "legacyId": "alien",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/alien.json",
+        "sourcePath": "lore.tropes.items[3]",
+        "sourceHash": "7b950713b9b815d4035d2473d425755e243475cd99360d4ca1835c49f9521d26"
+      }
+    },
+    "sourceHash": "4b2f9f8ced7a5862949621fbe4ecb16274aa0f4f5d32092e8091e0040f9ab6dd",
+    "sourcePayloadHash": "a5cfb32e08c39d57930ae5d55d4a2872df0733c3c262f286e17775d813414e70",
+    "legacyAliases": [
+      "alien"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "narrative-conventions",
+      "sourceFile": "alien_trope_4.json",
+      "sourceFields": [
+        "type",
+        "value"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "a5cfb32e08c39d57930ae5d55d4a2872df0733c3c262f286e17775d813414e70"
+  }
+}

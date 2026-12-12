@@ -1,0 +1,227 @@
+{
+  "id": "content.abilities.merchant_reincarnation_techniques_1",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Appraise Goods",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "abilities"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/abilities/merchant_reincarnation_techniques_1.json",
+    "legacyIds": [
+      "abilities:merchant_reincarnation_techniques_1"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "ability",
+      "name": "Appraise Goods",
+      "customFields": {
+        "legacyPayload": {
+          "name": "Appraise Goods",
+          "sourceField": "techniques"
+        },
+        "sourceCollection": "abilities",
+        "sourceField": "techniques"
+      },
+      "mechanicalProfile": {
+        "domain": "ability",
+        "operationalLifecycle": [
+          "validate-activation",
+          "check-requirements",
+          "resolve-cost-policy",
+          "dispatch-effects",
+          "record-use-and-cooldown"
+        ],
+        "candidateEffectFamilies": [],
+        "completionStatus": "proposal_complete_semantics_pending",
+        "assumptionsRequireReview": true
+      },
+      "mechanicalCompletionRef": "extensions.mechanicalCompletion"
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "merchant_reincarnation_techniques_1",
+      "kind": "definition",
+      "payload": {
+        "name": "Appraise Goods",
+        "sourceField": "techniques"
+      },
+      "provenance": {
+        "legacyId": "merchant_reincarnation",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/merchant_reincarnation.json",
+        "sourcePath": "pool.techniques[0]",
+        "sourceHash": "70cdabf0f9d6ec33317e371c42d0ee3c2de8e0c04c338987135d111758c10dad"
+      }
+    },
+    "sourceHash": "cced55316536805cf73d8fc1116d3227804d1ccb5610242ed487615b5716be04",
+    "sourcePayloadHash": "77b14472dc729f9bd6c1e2b06d802db38ec217da2159c31b674e6cc912ab4060",
+    "legacyAliases": [
+      "merchant_reincarnation_techniques_1"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "abilities",
+      "sourceFile": "merchant_reincarnation_techniques_1.json",
+      "sourceFields": [
+        "name",
+        "sourceField"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "ability",
+      "subtype": "ability",
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-activation",
+        "check-requirements",
+        "resolve-cost-policy",
+        "dispatch-effects",
+        "record-use-and-cooldown"
+      ],
+      "executionReadiness": "mechanically_complete_assumption_bounded",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true,
+      "resolvedDesignDecisions": [
+        "activation-mode",
+        "targeting",
+        "resource-cost",
+        "effect-magnitude",
+        "range-duration-cooldown",
+        "scaling-curve"
+      ]
+    },
+    "mechanizationSourceHash": "77b14472dc729f9bd6c1e2b06d802db38ec217da2159c31b674e6cc912ab4060",
+    "mechanicalCompletion": {
+      "completionVersion": "1.0.0",
+      "completionPhase": "H5.6k.1",
+      "completionMethod": "bounded_designed_completion",
+      "sourceFactsChanged": false,
+      "originalPayloadRetained": true,
+      "resolvedDecisions": [
+        {
+          "decision": "activation-mode",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        },
+        {
+          "decision": "targeting",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        },
+        {
+          "decision": "resource-cost",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        },
+        {
+          "decision": "effect-magnitude",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        },
+        {
+          "decision": "range-duration-cooldown",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        },
+        {
+          "decision": "scaling-curve",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        }
+      ],
+      "assumptions": [
+        "Generated behavior is a proposed standardized baseline, not recovered authorial intent.",
+        "No absent source fact, numerical resource pool, prerequisite, location coordinate, population or ownership is represented as source-defined.",
+        "Campaign-specific overrides may specialize this definition without changing the preserved legacy payload."
+      ],
+      "reviewStatus": "mechanically_complete_balance_or_context_review_required",
+      "requiresReview": true,
+      "mechanicalDefinition": {
+        "id": "content.abilities.merchant_reincarnation_techniques_1",
+        "activation": {
+          "mode": "active",
+          "trigger": null
+        },
+        "targeting": {
+          "mode": "self_or_scene",
+          "range": 5,
+          "area": null,
+          "lineOfSight": "required_for_hostile_targets"
+        },
+        "requirements": [],
+        "costs": [],
+        "effects": [
+          {
+            "type": "knowledge_reveal",
+            "informationScope": "relevant_context",
+            "fact": {
+              "id": "context.selected_relevant_fact",
+              "value": "resolved_by_information_engine",
+              "source": "validated_scene_context"
+            }
+          }
+        ],
+        "duration": null,
+        "cooldown": {
+          "ticks": 1
+        },
+        "restrictions": [
+          "Resolve through the deterministic effect transaction engine.",
+          "Reject unsupported targets and missing recipe/entity references."
+        ],
+        "balanceProfile": {
+          "tier": "baseline",
+          "magnitudePolicy": "standardized_baseline_10",
+          "requiresTuning": true
+        }
+      },
+      "runtimeContract": "effect-system-v1",
+      "balanceStatus": "baseline_values_require_campaign_tuning"
+    }
+  }
+}

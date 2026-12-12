@@ -1,0 +1,135 @@
+{
+  "id": "content.foundations.wuxia",
+  "type": "foundation",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Wuxia",
+  "description": "Jianghu, martial lineages, rivalries and human-scale mastery.",
+  "tags": [
+    "martial",
+    "jianghu",
+    "eastern"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/foundations/wuxia.json",
+    "legacyIds": [
+      "foundations:wuxia"
+    ],
+    "legacyCategory": "foundation",
+    "transformation": "h5.5b-foundation-adapter-v1",
+    "notes": [
+      "Legacy source does not define an explicit world-model classification; model=custom is a conservative schema-required migration classification.",
+      "Legacy source does not define a structured capability list; capabilities is intentionally empty rather than inferred.",
+      "Original record is retained in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No compatibility constraints were inferred from descriptive tags."
+    ]
+  },
+  "contributions": {
+    "worldModel": {
+      "model": "custom",
+      "description": "Jianghu, martial lineages, rivalries and human-scale mastery.",
+      "assumptions": []
+    },
+    "capabilities": [],
+    "defaultProgression": [
+      {
+        "id": "content.progression-frameworks.wuxia",
+        "role": "foundation-default-framework",
+        "notes": "Legacy reference 'martial_mastery' retained as an alias; bound to this foundation's extracted framework. This is a framework-level binding, not semantic equivalence of track labels."
+      }
+    ]
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "wuxia",
+      "kind": "foundation",
+      "payload": {
+        "id": "wuxia",
+        "name": "Wuxia",
+        "description": "Jianghu, martial lineages, rivalries and human-scale mastery.",
+        "legacyPresetId": "wuxia",
+        "tags": [
+          "martial",
+          "jianghu",
+          "eastern"
+        ],
+        "progression": [
+          "martial_mastery"
+        ],
+        "status": "active"
+      },
+      "provenance": {
+        "legacyId": "wuxia",
+        "legacyCategory": "active-foundation",
+        "sourceFile": "engine/world-composition.js",
+        "snapshotFile": "foundations/wuxia.json",
+        "sourcePath": "",
+        "sourceHash": "285f5c736db0d762d6ec952e8b2f90989093fd01af72625b8a2bc488a801fe58"
+      }
+    },
+    "sourceHash": "4a1d1d5817a96846fd0120eb677c11e290e48833b2128c81ed7d9d9c6213b668",
+    "sourcePayloadHash": "285f5c736db0d762d6ec952e8b2f90989093fd01af72625b8a2bc488a801fe58",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "foundations",
+      "classification": "conservative-foundation-envelope",
+      "unclassifiedFields": [
+        "worldModel.model",
+        "worldModel.assumptions",
+        "capabilities"
+      ]
+    },
+    "legacyStatus": "active",
+    "rawLegacyAliases": [
+      "wuxia"
+    ],
+    "h5_6a": {
+      "progressionReferenceBindings": [
+        {
+          "legacyReference": "martial_mastery",
+          "canonicalFramework": "content.progression-frameworks.wuxia",
+          "semanticEquivalence": false
+        }
+      ]
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "world-foundation",
+      "subtype": null,
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "progression"
+        ],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-foundation-capabilities",
+        "compose-world-model",
+        "expose-foundation-rules"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "61124552cdbff3aee24a09cc86e184ffad6ee084e61f969767c0278785daccb7"
+  }
+}

@@ -1,0 +1,224 @@
+{
+  "id": "content.modifiers.city_state_network",
+  "type": "world-modifier",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "City-State Network",
+  "description": "Independent cities maintain shifting alliances, rivalries and trade relations.",
+  "tags": [
+    "cities",
+    "politics"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/modifiers/city_state_network.json",
+    "legacyIds": [
+      "modifiers:city_state_network"
+    ],
+    "legacyCategory": "world-modifier",
+    "transformation": "h5.4a-safe-modifier-envelope-v1",
+    "notes": [
+      "Original record is preserved byte-semantically in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "foundations": [],
+    "notes": [
+      "Compatibility values retained as source values; identifier resolution is deferred to H5.4b."
+    ]
+  },
+  "contributions": {
+    "modifier": {
+      "scope": "mixed",
+      "contributions": {
+        "legacyPayload": {
+          "id": "city_state_network",
+          "name": "City-State Network",
+          "description": "Independent cities maintain shifting alliances, rivalries and trade relations.",
+          "category": "politics",
+          "compatibleWorlds": "*",
+          "addsMechanics": [
+            "city_state_diplomacy",
+            "urban_trade"
+          ],
+          "ruleDirectives": [
+            "Independent cities negotiate alliances, trade, defense and disputes without assuming a universal central ruler."
+          ],
+          "tags": [
+            "cities",
+            "politics"
+          ],
+          "type": "creation_option",
+          "conflictsWith": [],
+          "requires": [],
+          "overrides": [],
+          "creationFields": [],
+          "categoryGroup": "political_economic",
+          "compatibilityMode": "warning",
+          "parameters": {
+            "intensity": "moderate",
+            "scope": "global"
+          }
+        }
+      },
+      "compatibility": {
+        "mode": "warning",
+        "foundations": []
+      },
+      "conflicts": [],
+      "requirements": [],
+      "mergePolicy": {
+        "legacy": "add"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "city_state_network",
+      "kind": "world-modifier",
+      "payload": {
+        "id": "city_state_network",
+        "name": "City-State Network",
+        "description": "Independent cities maintain shifting alliances, rivalries and trade relations.",
+        "category": "politics",
+        "compatibleWorlds": "*",
+        "addsMechanics": [
+          "city_state_diplomacy",
+          "urban_trade"
+        ],
+        "ruleDirectives": [
+          "Independent cities negotiate alliances, trade, defense and disputes without assuming a universal central ruler."
+        ],
+        "tags": [
+          "cities",
+          "politics"
+        ],
+        "type": "creation_option",
+        "conflictsWith": [],
+        "requires": [],
+        "overrides": [],
+        "creationFields": [],
+        "categoryGroup": "political_economic",
+        "compatibilityMode": "warning",
+        "parameters": {
+          "intensity": "moderate",
+          "scope": "global"
+        }
+      },
+      "provenance": {
+        "legacyId": "city_state_network",
+        "legacyCategory": "world-modifier",
+        "sourceFile": "engine/world-composition.js",
+        "snapshotFile": "modifiers/city_state_network.json",
+        "sourcePath": "",
+        "sourceHash": "124ccb2ecbb98ae581d0fbe119783b2e646185889009430a3f58b6900c4bdca0"
+      }
+    },
+    "sourceHash": "f3bfcb94e738d9019358318573609449586df75dae4a4536ec437e8dac997e72",
+    "sourcePayloadHash": "124ccb2ecbb98ae581d0fbe119783b2e646185889009430a3f58b6900c4bdca0",
+    "rawLegacyAliases": [
+      "city_state_network"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "world-system",
+      "subtype": null,
+      "method": "context_inferred",
+      "confidence": "medium",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [
+            "commerce"
+          ],
+          "candidateEffectFamilies": [
+            "commerce"
+          ],
+          "evidence": "name-description-and-preserved-payload-keyword-match"
+        }
+      },
+      "executionLifecycle": [
+        "validate-compatibility",
+        "apply-modifier-policy",
+        "recompute-derived-world-capabilities",
+        "record-world-system-change"
+      ],
+      "executionReadiness": "mechanically_complete_assumption_bounded",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true,
+      "resolvedDesignDecisions": [
+        "runtime-transition-values",
+        "priority-or-conflict-policy"
+      ]
+    },
+    "mechanizationSourceHash": "61cf42ab4d781666513f670feff80255c2cbf1dcaf8985c9b87d3a0859c62251",
+    "mechanicalCompletion": {
+      "completionVersion": "1.0.0",
+      "completionPhase": "H5.6k.1",
+      "completionMethod": "bounded_designed_completion",
+      "sourceFactsChanged": false,
+      "originalPayloadRetained": true,
+      "resolvedDecisions": [
+        {
+          "decision": "runtime-transition-values",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        },
+        {
+          "decision": "priority-or-conflict-policy",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        }
+      ],
+      "assumptions": [
+        "Generated behavior is a proposed standardized baseline, not recovered authorial intent.",
+        "No absent source fact, numerical resource pool, prerequisite, location coordinate, population or ownership is represented as source-defined.",
+        "Campaign-specific overrides may specialize this definition without changing the preserved legacy payload."
+      ],
+      "reviewStatus": "mechanically_complete_balance_or_context_review_required",
+      "requiresReview": true,
+      "transitionDefinition": {
+        "id": "content.modifiers.city_state_network",
+        "domain": "world-system",
+        "stateModel": "campaign-scoped-authoritative-state",
+        "transactional": true,
+        "aiPolicy": "may_propose_and_narrate_but_engine_validates_and_commits",
+        "idempotency": "same_event_id_applied_once",
+        "activation": {
+          "mode": "campaign_configuration_toggle",
+          "default": "inactive_unless_selected_or_explicitly_enabled",
+          "stateField": "worldSystems.city_state_network.active"
+        },
+        "transitions": [
+          {
+            "event": "enable",
+            "from": [
+              false
+            ],
+            "to": true
+          },
+          {
+            "event": "disable",
+            "from": [
+              true
+            ],
+            "to": false
+          }
+        ],
+        "effects": "only declared feature contributions; no implied numeric effects",
+        "conflictPolicy": "merge_non_conflicting; same-key conflict resolved by campaign override > modifier > variant > foundation > global; equal-priority conflict blocks commit and emits diagnostic"
+      },
+      "runtimeContract": "campaign-transition-v1"
+    }
+  }
+}

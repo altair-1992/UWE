@@ -1,0 +1,179 @@
+{
+  "id": "content.resources.tower_trials_karma",
+  "type": "resource-model",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Spire Karma",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "resource"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/resources/tower_trials_karma.json",
+    "legacyIds": [
+      "resources:tower_trials_karma"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Resource kind is numeric only when the source start value is numeric; otherwise custom.",
+      "Legacy start is retained as storage.initialValue without inferring regeneration, caps or consumption semantics.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No character, foundation or progression dependency is inferred from the source record."
+    ]
+  },
+  "contributions": {
+    "resourceModel": {
+      "resourceKind": "numeric",
+      "name": "Spire Karma",
+      "storage": {
+        "initialValue": 10,
+        "initialValueInterpretation": "legacy-start-value-preserved"
+      },
+      "customFields": {
+        "legacyPayload": {
+          "id": "karma",
+          "name": "Spire Karma",
+          "start": 10
+        }
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "tower_trials_karma",
+      "kind": "definition",
+      "payload": {
+        "id": "karma",
+        "name": "Spire Karma",
+        "start": 10
+      },
+      "provenance": {
+        "legacyId": "tower_trials",
+        "legacyCategory": "legacy-preset",
+        "sourceFile": "data/presets.js",
+        "snapshotFile": "legacy-presets/tower_trials.json",
+        "sourcePath": "resources[1]",
+        "sourceHash": "ef61bb362c3fa8aac2b1a004febda72435ffb9ecd159edad1d0f62d14cde629e"
+      }
+    },
+    "sourceHash": "ecf1c006352570538e57215361a9b3e7903b21ff5342ce88969f8013c600b0e4",
+    "sourcePayloadHash": "12b4eae7d38a9fd8b23b4399c04fcf3b17d0f81ac2d6e3d0dcdf5bcb82d9e920",
+    "legacyAliases": [
+      "tower_trials_karma"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "resources",
+      "sourceFile": "tower_trials_karma.json",
+      "sourceFields": [
+        "id",
+        "name",
+        "start"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "resources",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-resource-definition",
+        "resolve-generation-and-consumption",
+        "enforce-capacity-and-recovery",
+        "record-resource-transaction"
+      ],
+      "executionReadiness": "mechanically_complete_assumption_bounded",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true,
+      "resolvedDesignDecisions": [
+        "runtime-transition-values",
+        "priority-or-conflict-policy"
+      ]
+    },
+    "mechanizationSourceHash": "12b4eae7d38a9fd8b23b4399c04fcf3b17d0f81ac2d6e3d0dcdf5bcb82d9e920",
+    "mechanicalCompletion": {
+      "completionVersion": "1.0.0",
+      "completionPhase": "H5.6k.1",
+      "completionMethod": "bounded_designed_completion",
+      "sourceFactsChanged": false,
+      "originalPayloadRetained": true,
+      "resolvedDecisions": [
+        {
+          "decision": "runtime-transition-values",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        },
+        {
+          "decision": "priority-or-conflict-policy",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        }
+      ],
+      "assumptions": [
+        "Generated behavior is a proposed standardized baseline, not recovered authorial intent.",
+        "No absent source fact, numerical resource pool, prerequisite, location coordinate, population or ownership is represented as source-defined.",
+        "Campaign-specific overrides may specialize this definition without changing the preserved legacy payload."
+      ],
+      "reviewStatus": "mechanically_complete_balance_or_context_review_required",
+      "requiresReview": true,
+      "transitionDefinition": {
+        "id": "content.resources.tower_trials_karma",
+        "domain": "resources",
+        "stateModel": "campaign-scoped-authoritative-state",
+        "transactional": true,
+        "aiPolicy": "may_propose_and_narrate_but_engine_validates_and_commits",
+        "idempotency": "same_event_id_applied_once",
+        "resourceValue": {
+          "numeric": "finite_non_negative_decimal",
+          "minimum": 0,
+          "maximum": "source_defined_or_unbounded",
+          "defaultInitialValue": 0,
+          "defaultMaximum": null
+        },
+        "operations": [
+          "grant",
+          "consume",
+          "transfer",
+          "reserve",
+          "release",
+          "set_with_authorized_override"
+        ],
+        "guards": [
+          "sufficient_balance_for_consume_or_transfer",
+          "valid_recipient",
+          "finite_amount_greater_than_or_equal_to_zero"
+        ],
+        "atomicity": "all-or-nothing",
+        "generation": "only explicit effect, event, production rule or scenario may grant resources"
+      },
+      "runtimeContract": "campaign-transition-v1"
+    }
+  }
+}

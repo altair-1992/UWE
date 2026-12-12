@@ -1,0 +1,103 @@
+{
+  "id": "content.canon.loop_breaker_canon_2",
+  "type": "canon-entry",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "loop_breaker_canon_2",
+  "description": "",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/canon/loop_breaker_canon_2.json",
+    "legacyIds": [
+      "canon:loop_breaker_canon_2"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5a-direct-text-semantic-adapter-v1",
+    "notes": [
+      "Original source record retained without field loss in extensions.migrationRecord.",
+      "Authority/domain/category defaults are explicitly marked as migration classifications, not asserted source facts."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Legacy compatibility was not inferred where no explicit structured references existed."
+    ]
+  },
+  "contributions": {
+    "entry": {
+      "key": "loop_breaker_canon_2",
+      "statement": "Memories persist across loops; physical items do not.",
+      "authority": "provisional",
+      "scope": "variant",
+      "source": {
+        "type": "legacy-migration",
+        "id": "loop_breaker"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "loop_breaker_canon_2",
+      "kind": "definition",
+      "payload": {
+        "text": "Memories persist across loops; physical items do not.",
+        "scope": "variant"
+      },
+      "provenance": {
+        "legacyId": "loop_breaker",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/loop_breaker.json",
+        "sourcePath": "lore.canon.items[1]",
+        "sourceHash": "a1d0a3255f5c50889bf4e4a90a7cd2abd2988fa7b8d48de056946759f85ef5bf"
+      }
+    },
+    "sourceHash": "a618178dd9850519e4e3878cfc2dd24205b239eb6da98354c53e4f297210d22a",
+    "sourcePayloadHash": "d563856ed0099d689969bd11f8635e6e0b4789171c6bf224962a48bfefe85902",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "canon",
+      "contributionKey": "entry",
+      "classification": "direct-text-field"
+    },
+    "rawLegacyAliases": [
+      "loop_breaker_canon_2"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "knowledge",
+      "subtype": null,
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "scope"
+        ],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-authority-and-scope",
+        "retrieve-context",
+        "apply-canon-or-lore-constraint",
+        "record-knowledge-reference"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "ac9ba0c4baba25f770a541d2b083940ded7e24d28fc6a0f5dc521a9b8eeec787"
+  }
+}

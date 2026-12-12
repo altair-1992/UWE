@@ -1,0 +1,136 @@
+{
+  "id": "court_spymaster",
+  "kind": "variant-package-contribution",
+  "payload": {
+    "id": "court_spymaster",
+    "name": "Court Spymaster",
+    "tagline": "Whispers are your weapon; secrets are your currency.",
+    "worldName": "Thornmarch Kingdoms — Court Spymaster",
+    "lore": {
+      "premise": "You move in high chambers and low cellars alike, buying secrets and selling silence for the great houses. No one sees you coming — and fewer live long enough to tell.",
+      "canon": {
+        "mode": "append",
+        "items": [
+          "Court spymasters trade in sealed letters, intercepted missives, and pillow talk.",
+          "A spymaster's value is their network — burn it and you are expendable.",
+          "Nobles employ spymasters openly while denying they ever did."
+        ]
+      },
+      "rules": {
+        "mode": "append",
+        "items": [
+          "Uncovered espionage means the dungeon, the block, or a quiet disappearance.",
+          "Information costs coin or leverage — never both at once."
+        ]
+      },
+      "tone": "Court intrigue, whispered secrets, shadow politics.",
+      "tropes": {
+        "mode": "append",
+        "items": [
+          "Spymaster network",
+          "Sealed letter cipher",
+          "Court whisper campaign"
+        ]
+      }
+    },
+    "traits": {
+      "labelA": "Spycraft Method",
+      "labelB": "Information Source",
+      "optionsA": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "cipher_key",
+            "name": "Cipher & Code Master",
+            "mult": 1.25,
+            "weight": 6
+          },
+          {
+            "id": "dead_drop",
+            "name": "Dead Drop Courier",
+            "mult": 1.15,
+            "weight": 8
+          }
+        ]
+      },
+      "optionsB": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "pillow_talk",
+            "name": "Pillow Talk Informant",
+            "mult": 1.2,
+            "weight": 7
+          },
+          {
+            "id": "master_of_whispers",
+            "name": "Master of Whispers",
+            "mult": 1.15,
+            "weight": 9
+          }
+        ]
+      }
+    },
+    "origins": {
+      "mode": "append",
+      "items": [
+        {
+          "name": "Disgraced Page",
+          "stage": 0,
+          "resources": {
+            "silver": 30
+          }
+        },
+        {
+          "name": "Exiled Court Agent",
+          "stage": 1,
+          "resources": {
+            "silver": 200,
+            "gold_florins": 4
+          }
+        }
+      ]
+    },
+    "pool": {
+      "bodies": [
+        "Court-Trained Frame",
+        "Quick-Fingered Build"
+      ],
+      "aptitudes": [
+        "Cipher & Secret Writing",
+        "Etiquette & Ballroom Manners"
+      ],
+      "techniques": [
+        "Hidden Blade Draw",
+        "Intercept & Forge Letter"
+      ],
+      "professions": [
+        "Court Spymaster",
+        "Masked Reveler"
+      ],
+      "regions": [
+        "Royal Capital Keep",
+        "Noble Salon District"
+      ],
+      "places": [
+        "Whispering Gallery",
+        "Midnight Embassy"
+      ]
+    },
+    "skin": {
+      "badge": "🕵️",
+      "titles": {
+        "start": "Court Spymaster"
+      }
+    },
+    "mainId": "medieval"
+  },
+  "provenance": {
+    "legacyId": "court_spymaster",
+    "legacyCategory": "legacy-variant",
+    "sourceFile": "data/preset-variants.js",
+    "snapshotFile": "variants/court_spymaster.json",
+    "sourcePath": "",
+    "sourceHash": "505a17f2d75918c911b513f478d4c2f328dc5865a0a2b2f91e474e0b465d6d5e"
+  }
+}

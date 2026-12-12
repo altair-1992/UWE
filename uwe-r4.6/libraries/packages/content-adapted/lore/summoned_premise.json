@@ -1,0 +1,109 @@
+{
+  "id": "content.lore.summoned_premise",
+  "type": "lore-entry",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Summoned Hero",
+  "description": "",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/lore/summoned_premise.json",
+    "legacyIds": [
+      "lore:summoned_premise"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5a-direct-text-semantic-adapter-v1",
+    "notes": [
+      "Original source record retained without field loss in extensions.migrationRecord.",
+      "Authority/domain/category defaults are explicitly marked as migration classifications, not asserted source facts."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Legacy compatibility was not inferred where no explicit structured references existed."
+    ]
+  },
+  "contributions": {
+    "entry": {
+      "key": "summoned_premise",
+      "title": "Summoned Hero",
+      "body": "You were summoned by a magic circle into a fantasy realm that needs a hero. Nobles and priests watch your every move.",
+      "category": "variant",
+      "tags": [],
+      "visibility": "known",
+      "retrievalHints": [
+        "variant"
+      ]
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "summoned_premise",
+      "kind": "definition",
+      "payload": {
+        "title": "Summoned Hero",
+        "text": "You were summoned by a magic circle into a fantasy realm that needs a hero. Nobles and priests watch your every move.",
+        "scope": "variant"
+      },
+      "provenance": {
+        "legacyId": "summoned",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/summoned.json",
+        "sourcePath": "lore.premise",
+        "sourceHash": "c46f8250b4bf04f1d2adcf231d85913102eecb3bcce389a646ce8eaa234df1c7"
+      }
+    },
+    "sourceHash": "ee90161bc3db77028dda1488fa23364333590867ace8e8bd0cd89cb1fe9f0cbb",
+    "sourcePayloadHash": "35814bac9ccfad0f7a8199fd4fd001524dc8d10a882817ded43057c7ec5de013",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "lore",
+      "contributionKey": "entry",
+      "classification": "direct-text-field"
+    },
+    "rawLegacyAliases": [
+      "summoned_premise"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "knowledge",
+      "subtype": null,
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "scope"
+        ],
+        "keywordCandidates": {
+          "tags": [
+            "summoning"
+          ],
+          "candidateEffectFamilies": [
+            "summoning"
+          ],
+          "evidence": "name-description-and-preserved-payload-keyword-match"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-authority-and-scope",
+        "retrieve-context",
+        "apply-canon-or-lore-constraint",
+        "record-knowledge-reference"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "4b81502afd91a374d7a588284d22ad3c2811ba4dc1285db5bfc467289d072717"
+  }
+}

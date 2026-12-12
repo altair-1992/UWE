@@ -1,0 +1,13 @@
+import fs from 'node:fs';import path from 'node:path';import assert from 'node:assert/strict';import crypto from 'node:crypto';import {fileURLToPath} from 'node:url';import {createRequire} from 'node:module';
+const require=createRequire(import.meta.url),root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../..');
+const {UWELibraryRegistry,UWESchemaValidator}=require('../../engine/library-registry.js');
+const idx=JSON.parse(fs.readFileSync(path.join(root,'schemas/schema-index.json'),'utf8'));const schemas={};
+for(const f of ['content-package.schema.json','common-definitions.schema.json','cross-reference.schema.json'])schemas[f]=JSON.parse(fs.readFileSync(path.join(root,'schemas',f),'utf8'));
+for(const [k,v] of Object.entries(idx.categories)){const s=JSON.parse(fs.readFileSync(path.join(root,'schemas',v.schema),'utf8'));schemas[v.schema]=s;schemas[path.basename(v.schema)]=s;}
+const registry=new UWELibraryRegistry({validator:new UWESchemaValidator(schemas),schemaIndex:idx});
+const dirs=['lore','canon','world-rules'];let count=0;const ids=new Set();const hash=v=>crypto.createHash('sha256').update(JSON.stringify(v)).digest('hex');
+for(const d of dirs){const dir=path.join(root,'libraries/packages/content-adapted',d);const files=fs.readdirSync(dir).filter(f=>f.endsWith('.json')).sort();assert.ok(files.length>0,`${d} adapters exist`);for(const f of files){const p=JSON.parse(fs.readFileSync(path.join(dir,f),'utf8'));assert.ok(!ids.has(p.id),`unique canonical ID ${p.id}`);ids.add(p.id);const r=registry.validatePackage(p,{requireSchema:true});assert.equal(r.valid,true,`${p.id}: ${JSON.stringify(r.errors)}`);assert.equal(p.extensions.sourceHash,hash(p.extensions.migrationRecord),'source payload preserved');assert.equal(p.extensions.sourceHash,hash(JSON.parse(fs.readFileSync(path.join(root,p.provenance.sourceFile),'utf8'))),'source hash matches library record');assert.ok(p.contributions[d==='world-rules'?'rule':'entry']);count++;}}
+const report=JSON.parse(fs.readFileSync(path.join(root,'libraries/migration/h5.5a/SEMANTIC-ADAPTER-REPORT.json'),'utf8'));assert.equal(report.adapted,count);assert.equal(count,694);
+// Rejection fixture: required statement/body must not be omitted.
+const sample=JSON.parse(fs.readFileSync(path.join(root,'libraries/packages/content-adapted/lore',fs.readdirSync(path.join(root,'libraries/packages/content-adapted/lore')).find(f=>f.endsWith('.json'))),'utf8'));delete sample.contributions.entry.body;assert.equal(registry.validatePackage(sample,{requireSchema:true}).valid,false);
+console.log(`H5.5a semantic adapters: PASS — ${count} schema-valid packages, unique canonical IDs, source hashes and lossless migration records verified; invalid fixture rejected.`);

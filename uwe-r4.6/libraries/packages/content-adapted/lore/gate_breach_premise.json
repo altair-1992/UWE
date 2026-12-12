@@ -1,0 +1,105 @@
+{
+  "id": "content.lore.gate_breach_premise",
+  "type": "lore-entry",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Gate Breach",
+  "description": "",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/lore/gate_breach_premise.json",
+    "legacyIds": [
+      "lore:gate_breach_premise"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5a-direct-text-semantic-adapter-v1",
+    "notes": [
+      "Original source record retained without field loss in extensions.migrationRecord.",
+      "Authority/domain/category defaults are explicitly marked as migration classifications, not asserted source facts."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Legacy compatibility was not inferred where no explicit structured references existed."
+    ]
+  },
+  "contributions": {
+    "entry": {
+      "key": "gate_breach_premise",
+      "title": "Gate Breach",
+      "body": "A Gate Breach occurred and monsters flooded into the urban zone. Hunters scramble to contain the breach before it becomes a full-scale dungeon outbreak.",
+      "category": "variant",
+      "tags": [],
+      "visibility": "known",
+      "retrievalHints": [
+        "variant"
+      ]
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "gate_breach_premise",
+      "kind": "definition",
+      "payload": {
+        "title": "Gate Breach",
+        "text": "A Gate Breach occurred and monsters flooded into the urban zone. Hunters scramble to contain the breach before it becomes a full-scale dungeon outbreak.",
+        "scope": "variant"
+      },
+      "provenance": {
+        "legacyId": "gate_breach",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/gate_breach.json",
+        "sourcePath": "lore.premise",
+        "sourceHash": "72bbac7d770b9ee88380e0878b08a6b3f6bd0aa07325201cae9379b2f28dee3b"
+      }
+    },
+    "sourceHash": "d77e3a1d1fdf71976f351ff6ff2277a722a48bdab78ca0e49b679e78a1d3f8c6",
+    "sourcePayloadHash": "4b30b69b9f4623ec05356d18484e5b0668fc92dc33b30f77df199de7a9c49bae",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "lore",
+      "contributionKey": "entry",
+      "classification": "direct-text-field"
+    },
+    "rawLegacyAliases": [
+      "gate_breach_premise"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "knowledge",
+      "subtype": null,
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "scope"
+        ],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-authority-and-scope",
+        "retrieve-context",
+        "apply-canon-or-lore-constraint",
+        "record-knowledge-reference"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "0f199074ab0f902e7942e42ad34ab1c6b34f771476a045a223ddeb5eecf32f78"
+  }
+}

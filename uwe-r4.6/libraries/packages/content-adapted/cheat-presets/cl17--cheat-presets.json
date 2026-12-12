@@ -1,0 +1,162 @@
+{
+  "id": "content.cheat-presets.cl17",
+  "type": "cheat-preset",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Growing Relic / Living Weapon",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "cheat-presets"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/cheat-presets/cl17.json",
+    "legacyIds": [
+      "cheat-presets:cl17"
+    ],
+    "legacyCategory": "cheat-presets",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "No geographic structure or spatial mechanics are inferred beyond source fields.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "cheatPreset": {
+      "name": "Growing Relic / Living Weapon",
+      "category": "Items & Spaces",
+      "limits": "Feeds on specific resources; has a will that may disagree with yours",
+      "stages": [
+        "Dull",
+        "Awake",
+        "Bonded",
+        "Evolved",
+        "Divine"
+      ],
+      "details": {
+        "overview": "An item or weapon develops alongside its wielder and may possess instincts, memory or a will.",
+        "capabilities": "Change form, store techniques, communicate, adapt to opponents, protect its bearer or unlock special attacks.",
+        "activation": "Define bonding, wielding requirements, consent and whether anyone else can use it.",
+        "progression": "Awaken its will, evolve forms, restore functions or develop new abilities through use and materials.",
+        "resources": "May consume materials, energy, maintenance, memories or the wielder’s vitality.",
+        "risks": "Conflicting will, dependency, theft, damage, corruption or attracting collectors and enemies.",
+        "hooks": "Clarify whether the relic is sentient and what autonomy it has."
+      },
+      "customFields": {
+        "id": "cl17",
+        "cat": "Items & Spaces",
+        "name": "Growing Relic / Living Weapon",
+        "limits": "Feeds on specific resources; has a will that may disagree with yours",
+        "stages": [
+          "Dull",
+          "Awake",
+          "Bonded",
+          "Evolved",
+          "Divine"
+        ],
+        "details": {
+          "overview": "An item or weapon develops alongside its wielder and may possess instincts, memory or a will.",
+          "capabilities": "Change form, store techniques, communicate, adapt to opponents, protect its bearer or unlock special attacks.",
+          "activation": "Define bonding, wielding requirements, consent and whether anyone else can use it.",
+          "progression": "Awaken its will, evolve forms, restore functions or develop new abilities through use and materials.",
+          "resources": "May consume materials, energy, maintenance, memories or the wielder’s vitality.",
+          "risks": "Conflicting will, dependency, theft, damage, corruption or attracting collectors and enemies.",
+          "hooks": "Clarify whether the relic is sentient and what autonomy it has."
+        }
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "cl17",
+      "kind": "cheat-template",
+      "payload": {
+        "id": "cl17",
+        "cat": "Items & Spaces",
+        "name": "Growing Relic / Living Weapon",
+        "limits": "Feeds on specific resources; has a will that may disagree with yours",
+        "stages": [
+          "Dull",
+          "Awake",
+          "Bonded",
+          "Evolved",
+          "Divine"
+        ],
+        "details": {
+          "overview": "An item or weapon develops alongside its wielder and may possess instincts, memory or a will.",
+          "capabilities": "Change form, store techniques, communicate, adapt to opponents, protect its bearer or unlock special attacks.",
+          "activation": "Define bonding, wielding requirements, consent and whether anyone else can use it.",
+          "progression": "Awaken its will, evolve forms, restore functions or develop new abilities through use and materials.",
+          "resources": "May consume materials, energy, maintenance, memories or the wielder’s vitality.",
+          "risks": "Conflicting will, dependency, theft, damage, corruption or attracting collectors and enemies.",
+          "hooks": "Clarify whether the relic is sentient and what autonomy it has."
+        }
+      },
+      "provenance": {
+        "legacyId": "17",
+        "legacyCategory": "legacy-cheat-template",
+        "sourceFile": "data/cheat-library.js",
+        "snapshotFile": "cheats/17.json",
+        "sourcePath": "",
+        "sourceHash": "7043e89d0bef3febc0c9ab00a227d9cddc91e13becebc82737479feca24593a8"
+      }
+    },
+    "sourceHash": "e34e8088b860ebb71654fc839c60944d2b3bc2022faf094efa6d93b1a32a762c",
+    "sourcePayloadHash": "7043e89d0bef3febc0c9ab00a227d9cddc91e13becebc82737479feca24593a8",
+    "legacyAliases": [
+      "17"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "cheat-presets",
+      "sourceFile": "cl17.json",
+      "sourceFields": [
+        "cat",
+        "details",
+        "id",
+        "limits",
+        "name",
+        "stages"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "player-modifier",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-permission-and-scope",
+        "apply-bounded-modifier",
+        "record-modifier-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "8f4735767d272927b850e5cf1094b74d24be6d53cc32286083b782206b650096"
+  }
+}

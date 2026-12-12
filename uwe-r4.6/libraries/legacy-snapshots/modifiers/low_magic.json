@@ -1,0 +1,41 @@
+{
+  "legacyId": "low_magic",
+  "category": "world-modifier",
+  "sourceFile": "engine/world-composition.js",
+  "owners": [],
+  "payload": {
+    "id": "low_magic",
+    "name": "Low Magic",
+    "description": "Supernatural events and powers are rare or difficult to access.",
+    "type": "world_modifier",
+    "compatibleWorlds": [
+      "low_fantasy",
+      "high_fantasy",
+      "urban_fantasy",
+      "custom"
+    ],
+    "conflictsWith": [
+      "high_magic",
+      "magic_absent"
+    ],
+    "addsMechanics": [
+      "rare_supernatural_events"
+    ],
+    "ruleDirectives": [
+      "Magic is uncommon; supernatural events should remain rare, costly or difficult to verify."
+    ],
+    "tags": [
+      "magic"
+    ],
+    "requires": [],
+    "overrides": [],
+    "creationFields": [],
+    "category": "magic",
+    "categoryGroup": "metaphysical",
+    "compatibilityMode": "warning",
+    "parameters": {
+      "intensity": "moderate",
+      "scope": "global"
+    }
+  }
+}

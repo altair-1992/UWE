@@ -1,0 +1,112 @@
+{
+  "id": "content.narrative-conventions.paradox_self_trope_4",
+  "type": "narrative-convention",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Timeline correction",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "narrative-conventions"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/narrative-conventions/paradox_self_trope_4.json",
+    "legacyIds": [
+      "narrative-conventions:paradox_self_trope_4"
+    ],
+    "legacyCategory": "narrative-conventions",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Narrative convention is narration-only; no simulation or character mechanics are inferred.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "convention": {
+      "kind": "trope",
+      "value": "Timeline correction",
+      "label": "Timeline correction",
+      "application": "narrative-only",
+      "customFields": {
+        "type": "trope",
+        "value": "Timeline correction"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "paradox_self_trope_4",
+      "kind": "definition",
+      "payload": {
+        "type": "trope",
+        "value": "Timeline correction"
+      },
+      "provenance": {
+        "legacyId": "paradox_self",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/paradox_self.json",
+        "sourcePath": "lore.tropes.items[3]",
+        "sourceHash": "fad804ba78581140f35fb3fbe1bc4d92c2031d1917bf35679a88cb02c860deeb"
+      }
+    },
+    "sourceHash": "0936d8c888e82264a6d83c54d0ac1f1c7524e535d29d4e27009cf09381830b2b",
+    "sourcePayloadHash": "72b6e2a6ca9c1b7f5bc44a66061c21dc25e99880347069e34dabdd887b433efa",
+    "legacyAliases": [
+      "paradox_self"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "narrative-conventions",
+      "sourceFile": "paradox_self_trope_4.json",
+      "sourceFields": [
+        "type",
+        "value"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "context_inferred",
+      "confidence": "medium",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [
+            "temporal"
+          ],
+          "candidateEffectFamilies": [
+            "temporal"
+          ],
+          "evidence": "name-description-and-preserved-payload-keyword-match"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "72b6e2a6ca9c1b7f5bc44a66061c21dc25e99880347069e34dabdd887b433efa"
+  }
+}

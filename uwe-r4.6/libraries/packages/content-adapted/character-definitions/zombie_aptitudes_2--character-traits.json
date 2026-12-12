@@ -1,0 +1,123 @@
+{
+  "id": "content.character-traits.zombie_aptitudes_2",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Close Combat",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "character-traits"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/character-traits/zombie_aptitudes_2.json",
+    "legacyIds": [
+      "character-traits:zombie_aptitudes_2"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "aptitude",
+      "name": "Close Combat",
+      "customFields": {
+        "legacyPayload": {
+          "name": "Close Combat",
+          "sourceField": "aptitudes"
+        },
+        "sourceCollection": "character-traits",
+        "sourceField": "aptitudes"
+      },
+      "mechanicalProfile": {
+        "domain": "aptitude",
+        "operationalLifecycle": [
+          "validate-content-contract",
+          "resolve-context",
+          "expose-content-to-caller",
+          "record-use"
+        ],
+        "candidateEffectFamilies": [],
+        "completionStatus": "definition_ready_handler_required",
+        "assumptionsRequireReview": true
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "zombie_aptitudes_2",
+      "kind": "definition",
+      "payload": {
+        "name": "Close Combat",
+        "sourceField": "aptitudes"
+      },
+      "provenance": {
+        "legacyId": "zombie",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/zombie.json",
+        "sourcePath": "pool.aptitudes[1]",
+        "sourceHash": "478217e597b35ff285d856c49d668c8c9b3e33137cfbda7fd64eb36ed1e0ad0a"
+      }
+    },
+    "sourceHash": "368802c10074e0f1be6624e585457fcfef100abd44c2c99584655d4ae095dcaa",
+    "sourcePayloadHash": "778e9259af947c14dfb3fd52c097d638dad54e79399cd03838792b540cd8ad31",
+    "legacyAliases": [
+      "zombie_aptitudes_2"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "character-traits",
+      "sourceFile": "zombie_aptitudes_2.json",
+      "sourceFields": [
+        "name",
+        "sourceField"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "aptitude",
+      "subtype": "aptitude",
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-content-contract",
+        "resolve-context",
+        "expose-content-to-caller",
+        "record-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "778e9259af947c14dfb3fd52c097d638dad54e79399cd03838792b540cd8ad31"
+  }
+}

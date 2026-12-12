@@ -1,0 +1,105 @@
+{
+  "id": "content.lore.zombie_premise",
+  "type": "lore-entry",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Zombie Outbreak",
+  "description": "",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/lore/zombie_premise.json",
+    "legacyIds": [
+      "lore:zombie_premise"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5a-direct-text-semantic-adapter-v1",
+    "notes": [
+      "Original source record retained without field loss in extensions.migrationRecord.",
+      "Authority/domain/category defaults are explicitly marked as migration classifications, not asserted source facts."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Legacy compatibility was not inferred where no explicit structured references existed."
+    ]
+  },
+  "contributions": {
+    "entry": {
+      "key": "zombie_premise",
+      "title": "Zombie Outbreak",
+      "body": "A fast-spreading plague turned most of humanity into aggressive undead. You are a survivor in a quarantined wasteland.",
+      "category": "variant",
+      "tags": [],
+      "visibility": "known",
+      "retrievalHints": [
+        "variant"
+      ]
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "zombie_premise",
+      "kind": "definition",
+      "payload": {
+        "title": "Zombie Outbreak",
+        "text": "A fast-spreading plague turned most of humanity into aggressive undead. You are a survivor in a quarantined wasteland.",
+        "scope": "variant"
+      },
+      "provenance": {
+        "legacyId": "zombie",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/zombie.json",
+        "sourcePath": "lore.premise",
+        "sourceHash": "478217e597b35ff285d856c49d668c8c9b3e33137cfbda7fd64eb36ed1e0ad0a"
+      }
+    },
+    "sourceHash": "7276cbda67f76b6a0cab23f19d54a24f8ec85e6fe242247c2053d4667f7fcc62",
+    "sourcePayloadHash": "6656db1dcd466dbdb67a96a6b66e21f4a18bc865790b79d656a426059428139c",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "lore",
+      "contributionKey": "entry",
+      "classification": "direct-text-field"
+    },
+    "rawLegacyAliases": [
+      "zombie_premise"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "knowledge",
+      "subtype": null,
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "scope"
+        ],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-authority-and-scope",
+        "retrieve-context",
+        "apply-canon-or-lore-constraint",
+        "record-knowledge-reference"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "07ba2fe9b66629659cb2894ddbe1df90847e4bc3619b8a9ff0969541a95454a0"
+  }
+}

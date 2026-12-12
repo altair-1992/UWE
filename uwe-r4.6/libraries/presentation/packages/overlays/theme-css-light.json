@@ -1,0 +1,62 @@
+{
+  "id": "theme-css.light",
+  "type": "presentation-overlay",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "light CSS theme override",
+  "description": "Migrated Beta 2 presentation package: light CSS theme override.",
+  "provenance": {
+    "origin": "UWE Beta 2 legacy presentation",
+    "sourceFile": "styles.css",
+    "legacyIds": [
+      "data-theme:light"
+    ],
+    "notes": "H5.3 semantic presentation migration. Original source snapshots remain immutable; CSS/runtime authority is not switched in this phase."
+  },
+  "dependencies": [],
+  "compatibility": {},
+  "status": "legacy-preserved",
+  "tags": [
+    "presentation",
+    "legacy-migrated",
+    "presentation-overlay"
+  ],
+  "definition": {
+    "layers": [
+      {
+        "sourceId": "theme-css.light",
+        "layerType": "global",
+        "priority": 10,
+        "enabled": true
+      }
+    ],
+    "compositionVersion": 1,
+    "themeId": "light",
+    "cssSelector": ":root[data-theme=\"light\"]",
+    "tokens": {
+      "colors": {
+        "background": "#F4EFE6",
+        "surface": "#ECE5D8",
+        "card": "#FFFDF9",
+        "cardElevated": "#F7F1E5",
+        "border": "#DFD6C7",
+        "borderStrong": "#C5B8A2",
+        "accent": "#8C5E1A",
+        "text": "#1F2421",
+        "muted": "#5E6862"
+      }
+    },
+    "cssDeclarations": {
+      "--bg": "#F4EFE6",
+      "--surface": "#ECE5D8",
+      "--card": "#FFFDF9",
+      "--card-elev": "#F7F1E5",
+      "--bd": "#DFD6C7",
+      "--bd-strong": "#C5B8A2",
+      "--ac": "#8C5E1A",
+      "--fg": "#1F2421",
+      "--mut": "#5E6862"
+    },
+    "rawCss": "\n      --bg: #F4EFE6;\n      --surface: #ECE5D8;\n      --card: #FFFDF9;\n      --card-elev: #F7F1E5;\n      --bd: #DFD6C7;\n      --bd-strong: #C5B8A2;\n      --ac: #8C5E1A;\n      --fg: #1F2421;\n      --mut: #5E6862;\n    "
+  }
+}

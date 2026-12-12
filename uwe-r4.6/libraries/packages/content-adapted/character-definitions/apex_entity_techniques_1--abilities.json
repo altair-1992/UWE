@@ -1,0 +1,240 @@
+{
+  "id": "content.abilities.apex_entity_techniques_1",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Apex Strike",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "abilities"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/abilities/apex_entity_techniques_1.json",
+    "legacyIds": [
+      "abilities:apex_entity_techniques_1"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "ability",
+      "name": "Apex Strike",
+      "customFields": {
+        "legacyPayload": {
+          "name": "Apex Strike",
+          "sourceField": "techniques"
+        },
+        "sourceCollection": "abilities",
+        "sourceField": "techniques"
+      },
+      "mechanicalProfile": {
+        "domain": "ability",
+        "operationalLifecycle": [
+          "validate-activation",
+          "check-requirements",
+          "resolve-cost-policy",
+          "dispatch-effects",
+          "record-use-and-cooldown"
+        ],
+        "candidateEffectFamilies": [
+          "attack"
+        ],
+        "completionStatus": "proposal_complete_semantics_pending",
+        "assumptionsRequireReview": true
+      },
+      "mechanicalCompletionRef": "extensions.mechanicalCompletion"
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "apex_entity_techniques_1",
+      "kind": "definition",
+      "payload": {
+        "name": "Apex Strike",
+        "sourceField": "techniques"
+      },
+      "provenance": {
+        "legacyId": "apex_entity",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/apex_entity.json",
+        "sourcePath": "pool.techniques[0]",
+        "sourceHash": "e8b2175f03001ec3f1de9009c1d0ba3f45cc92990b76ee5d44becef5b152d2bf"
+      }
+    },
+    "sourceHash": "cc8e36edc89efcc1e3b482c3a226141318395c3b482e141d42ac9f4619ea81bd",
+    "sourcePayloadHash": "eccdc4b4a5a8554c64ee1dcfdb1ea0973fc54d9c5f4b4aed24dd7814271be91c",
+    "legacyAliases": [
+      "apex_entity_techniques_1"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "abilities",
+      "sourceFile": "apex_entity_techniques_1.json",
+      "sourceFields": [
+        "name",
+        "sourceField"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "ability",
+      "subtype": "ability",
+      "method": "context_inferred",
+      "confidence": "medium",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [
+            "attack"
+          ],
+          "candidateEffectFamilies": [
+            "attack"
+          ],
+          "evidence": "name-description-and-preserved-payload-keyword-match"
+        }
+      },
+      "executionLifecycle": [
+        "validate-activation",
+        "check-requirements",
+        "resolve-cost-policy",
+        "dispatch-effects",
+        "record-use-and-cooldown"
+      ],
+      "executionReadiness": "mechanically_complete_assumption_bounded",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true,
+      "resolvedDesignDecisions": [
+        "activation-mode",
+        "targeting",
+        "resource-cost",
+        "effect-magnitude",
+        "range-duration-cooldown",
+        "scaling-curve"
+      ]
+    },
+    "mechanizationSourceHash": "eccdc4b4a5a8554c64ee1dcfdb1ea0973fc54d9c5f4b4aed24dd7814271be91c",
+    "mechanicalCompletion": {
+      "completionVersion": "1.0.0",
+      "completionPhase": "H5.6k.1",
+      "completionMethod": "bounded_designed_completion",
+      "sourceFactsChanged": false,
+      "originalPayloadRetained": true,
+      "resolvedDecisions": [
+        {
+          "decision": "activation-mode",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        },
+        {
+          "decision": "targeting",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        },
+        {
+          "decision": "resource-cost",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        },
+        {
+          "decision": "effect-magnitude",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        },
+        {
+          "decision": "range-duration-cooldown",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        },
+        {
+          "decision": "scaling-curve",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        }
+      ],
+      "assumptions": [
+        "Generated behavior is a proposed standardized baseline, not recovered authorial intent.",
+        "No absent source fact, numerical resource pool, prerequisite, location coordinate, population or ownership is represented as source-defined.",
+        "Campaign-specific overrides may specialize this definition without changing the preserved legacy payload."
+      ],
+      "reviewStatus": "mechanically_complete_balance_or_context_review_required",
+      "requiresReview": true,
+      "mechanicalDefinition": {
+        "id": "content.abilities.apex_entity_techniques_1",
+        "activation": {
+          "mode": "active",
+          "trigger": null
+        },
+        "targeting": {
+          "mode": "single-entity",
+          "range": 5,
+          "area": null,
+          "lineOfSight": "required_for_hostile_targets",
+          "targetRole": "enemy"
+        },
+        "requirements": [],
+        "costs": [
+          {
+            "resource": "stamina",
+            "amount": 2
+          }
+        ],
+        "effects": [
+          {
+            "type": "damage",
+            "magnitude": 10,
+            "damageType": "physical",
+            "scaling": {
+              "input": "attribute",
+              "key": "might",
+              "coefficient": 0.5
+            }
+          }
+        ],
+        "duration": null,
+        "cooldown": {
+          "ticks": 1
+        },
+        "restrictions": [
+          "Resolve through the deterministic effect transaction engine.",
+          "Reject unsupported targets and missing recipe/entity references."
+        ],
+        "balanceProfile": {
+          "tier": "baseline",
+          "magnitudePolicy": "standardized_baseline_10",
+          "requiresTuning": true
+        }
+      },
+      "runtimeContract": "effect-system-v1",
+      "balanceStatus": "baseline_values_require_campaign_tuning"
+    }
+  }
+}

@@ -1,0 +1,186 @@
+{
+  "id": "content.locations.awakening_prodigy_places_2",
+  "type": "world-location",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Observation Deck",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "locations"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/locations/awakening_prodigy_places_2.json",
+    "legacyIds": [
+      "locations:awakening_prodigy_places_2"
+    ],
+    "legacyCategory": "locations",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "No geographic structure or spatial mechanics are inferred beyond source fields.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "location": {
+      "name": "Observation Deck",
+      "sourceCollection": "locations",
+      "sourceField": "places",
+      "customFields": {
+        "name": "Observation Deck",
+        "sourceField": "places"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "awakening_prodigy_places_2",
+      "kind": "definition",
+      "payload": {
+        "name": "Observation Deck",
+        "sourceField": "places"
+      },
+      "provenance": {
+        "legacyId": "awakening_prodigy",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/awakening_prodigy.json",
+        "sourcePath": "pool.places[1]",
+        "sourceHash": "b7be8be75ca5fcc9e452c6b66e102a065e4bd22d1ca73083dfc86fd6ae19db0f"
+      }
+    },
+    "sourceHash": "c9d9725005e7d11b859e07fda98e616e6ed2d426a963d4d8672d759e281b4b9f",
+    "sourcePayloadHash": "70667f113822b58885189d4c5946599c98ecb60ce9bfd95dc62ecd9859b91efd",
+    "legacyAliases": [
+      "awakening_prodigy"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "locations",
+      "sourceFile": "awakening_prodigy_places_2.json",
+      "sourceFields": [
+        "name",
+        "sourceField"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "geography",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-spatial-identity",
+        "resolve-connections-and-access",
+        "read-campaign-control-state",
+        "emit-location-context"
+      ],
+      "executionReadiness": "mechanically_complete_assumption_bounded",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true,
+      "resolvedDesignDecisions": [
+        "runtime-transition-values",
+        "priority-or-conflict-policy"
+      ]
+    },
+    "mechanizationSourceHash": "70667f113822b58885189d4c5946599c98ecb60ce9bfd95dc62ecd9859b91efd",
+    "mechanicalCompletion": {
+      "completionVersion": "1.0.0",
+      "completionPhase": "H5.6k.1",
+      "completionMethod": "bounded_designed_completion",
+      "sourceFactsChanged": false,
+      "originalPayloadRetained": true,
+      "resolvedDecisions": [
+        {
+          "decision": "runtime-transition-values",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        },
+        {
+          "decision": "priority-or-conflict-policy",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        }
+      ],
+      "assumptions": [
+        "Generated behavior is a proposed standardized baseline, not recovered authorial intent.",
+        "No absent source fact, numerical resource pool, prerequisite, location coordinate, population or ownership is represented as source-defined.",
+        "Campaign-specific overrides may specialize this definition without changing the preserved legacy payload."
+      ],
+      "reviewStatus": "mechanically_complete_balance_or_context_review_required",
+      "requiresReview": true,
+      "transitionDefinition": {
+        "id": "content.locations.awakening_prodigy_places_2",
+        "domain": "geography",
+        "stateModel": "campaign-scoped-authoritative-state",
+        "transactional": true,
+        "aiPolicy": "may_propose_and_narrate_but_engine_validates_and_commits",
+        "idempotency": "same_event_id_applied_once",
+        "stateFields": [
+          "discovered",
+          "visited",
+          "currentOccupants",
+          "controllerId",
+          "condition",
+          "connectedLocationIds"
+        ],
+        "transitions": [
+          {
+            "event": "discover",
+            "guard": "location_exists",
+            "mutation": {
+              "discovered": true
+            }
+          },
+          {
+            "event": "enter",
+            "guard": "access_rules_pass_and_route_exists",
+            "mutation": "add_actor_to_currentOccupants"
+          },
+          {
+            "event": "leave",
+            "guard": "actor_present",
+            "mutation": "remove_actor_from_currentOccupants"
+          },
+          {
+            "event": "change_control",
+            "guard": "authorized_event_and_valid_controller",
+            "mutation": "set_controllerId"
+          },
+          {
+            "event": "change_condition",
+            "guard": "validated_world_event",
+            "mutation": "set_condition"
+          }
+        ],
+        "geographyPolicy": "coordinates_population_and_resources_are_source_defined_or_campaign_generated; never fabricate during transition"
+      },
+      "runtimeContract": "campaign-transition-v1"
+    }
+  }
+}

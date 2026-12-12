@@ -1,0 +1,134 @@
+{
+  "id": "content.attributes.time_timelines_instinct",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Instinct & Timing",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "attributes"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/attributes/time_timelines_instinct.json",
+    "legacyIds": [
+      "attributes:time_timelines_instinct"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "attribute",
+      "name": "Instinct & Timing",
+      "customFields": {
+        "legacyPayload": {
+          "id": "instinct",
+          "name": "Instinct & Timing",
+          "base": 10
+        },
+        "sourceCollection": "attributes"
+      },
+      "attributes": [
+        {
+          "id": "instinct",
+          "name": "Instinct & Timing",
+          "base": 10
+        }
+      ],
+      "mechanicalProfile": {
+        "domain": "attribute",
+        "operationalLifecycle": [
+          "validate-content-contract",
+          "resolve-context",
+          "expose-content-to-caller",
+          "record-use"
+        ],
+        "candidateEffectFamilies": [],
+        "completionStatus": "definition_ready_handler_required",
+        "assumptionsRequireReview": false
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "time_timelines_instinct",
+      "kind": "definition",
+      "payload": {
+        "id": "instinct",
+        "name": "Instinct & Timing",
+        "base": 10
+      },
+      "provenance": {
+        "legacyId": "time_timelines",
+        "legacyCategory": "legacy-preset",
+        "sourceFile": "data/presets.js",
+        "snapshotFile": "legacy-presets/time_timelines.json",
+        "sourcePath": "attributes[1]",
+        "sourceHash": "fe33b819bbf1cd87c9a80581502abbae45edc22ec84518839db41f78c7187c82"
+      }
+    },
+    "sourceHash": "605461cf6997727d1e847d78787a4b774fa0b34d7b599678b4a08d25e30ae519",
+    "sourcePayloadHash": "7dba8690f8ca6724d04305924d5ebe0675f7cac3d2e61015c9a95de67ae90026",
+    "legacyAliases": [
+      "time_timelines_instinct"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "attributes",
+      "sourceFile": "time_timelines_instinct.json",
+      "sourceFields": [
+        "base",
+        "id",
+        "name"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "attribute",
+      "subtype": "attribute",
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "adapted.attributes"
+        ],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-content-contract",
+        "resolve-context",
+        "expose-content-to-caller",
+        "record-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "9f644961eb8ab087aa182e31cb48b59fb860f80359885b96c634fcf7421abe54"
+  }
+}

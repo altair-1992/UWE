@@ -1,0 +1,112 @@
+{
+  "id": "content.narrative-conventions.crafting_focused_tone",
+  "type": "narrative-convention",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Progress-focused crafting fantasy.",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "narrative-conventions"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/narrative-conventions/crafting_focused_tone.json",
+    "legacyIds": [
+      "narrative-conventions:crafting_focused_tone"
+    ],
+    "legacyCategory": "narrative-conventions",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Narrative convention is narration-only; no simulation or character mechanics are inferred.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "convention": {
+      "kind": "tone",
+      "value": "Progress-focused crafting fantasy.",
+      "text": "Progress-focused crafting fantasy.",
+      "application": "narrative-only",
+      "customFields": {
+        "type": "tone",
+        "text": "Progress-focused crafting fantasy."
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "crafting_focused_tone",
+      "kind": "definition",
+      "payload": {
+        "type": "tone",
+        "text": "Progress-focused crafting fantasy."
+      },
+      "provenance": {
+        "legacyId": "crafting_focused",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/crafting_focused.json",
+        "sourcePath": "lore.tone",
+        "sourceHash": "dcac48f8eee9d0e47251787cd800007a3d88baadb793994fce2614e0a65141d0"
+      }
+    },
+    "sourceHash": "e874f74e6d3af89450b341ef442d756295b367c3ceb911cc54aada75f824cd46",
+    "sourcePayloadHash": "9d810c78866557ed9c0916cfcd33de2b92e579d2792b6bb311d092d63b4554bf",
+    "legacyAliases": [
+      "crafting_focused"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "narrative-conventions",
+      "sourceFile": "crafting_focused_tone.json",
+      "sourceFields": [
+        "text",
+        "type"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "context_inferred",
+      "confidence": "medium",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [
+            "crafting"
+          ],
+          "candidateEffectFamilies": [
+            "crafting"
+          ],
+          "evidence": "name-description-and-preserved-payload-keyword-match"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "dead33dde38683b4013ce5824cd9804911827500f977084bd3110ec4503eeb46"
+  }
+}

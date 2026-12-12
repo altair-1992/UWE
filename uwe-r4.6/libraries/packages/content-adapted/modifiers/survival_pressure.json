@@ -1,0 +1,220 @@
+{
+  "id": "content.modifiers.survival_pressure",
+  "type": "world-modifier",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Constant Survival Pressure",
+  "description": "Environmental, social or resource threats keep survival an ongoing concern.",
+  "tags": [
+    "survival",
+    "pressure"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/modifiers/survival_pressure.json",
+    "legacyIds": [
+      "modifiers:survival_pressure"
+    ],
+    "legacyCategory": "world-modifier",
+    "transformation": "h5.4a-safe-modifier-envelope-v1",
+    "notes": [
+      "Original record is preserved byte-semantically in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "foundations": [],
+    "notes": [
+      "Compatibility values retained as source values; identifier resolution is deferred to H5.4b."
+    ]
+  },
+  "contributions": {
+    "modifier": {
+      "scope": "mixed",
+      "contributions": {
+        "legacyPayload": {
+          "id": "survival_pressure",
+          "name": "Constant Survival Pressure",
+          "description": "Environmental, social or resource threats keep survival an ongoing concern.",
+          "category": "conflict",
+          "compatibleWorlds": "*",
+          "addsMechanics": [
+            "survival_needs",
+            "threat_escalation"
+          ],
+          "ruleDirectives": [
+            "Survival pressure emerges from specific needs and threats; safe periods and effective preparation remain possible."
+          ],
+          "tags": [
+            "survival",
+            "pressure"
+          ],
+          "type": "creation_option",
+          "conflictsWith": [],
+          "requires": [],
+          "overrides": [],
+          "creationFields": [],
+          "categoryGroup": "conflict_threats",
+          "compatibilityMode": "warning",
+          "parameters": {
+            "intensity": "moderate",
+            "scope": "global"
+          }
+        }
+      },
+      "compatibility": {
+        "mode": "warning",
+        "foundations": []
+      },
+      "conflicts": [],
+      "requirements": [],
+      "mergePolicy": {
+        "legacy": "add"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "survival_pressure",
+      "kind": "world-modifier",
+      "payload": {
+        "id": "survival_pressure",
+        "name": "Constant Survival Pressure",
+        "description": "Environmental, social or resource threats keep survival an ongoing concern.",
+        "category": "conflict",
+        "compatibleWorlds": "*",
+        "addsMechanics": [
+          "survival_needs",
+          "threat_escalation"
+        ],
+        "ruleDirectives": [
+          "Survival pressure emerges from specific needs and threats; safe periods and effective preparation remain possible."
+        ],
+        "tags": [
+          "survival",
+          "pressure"
+        ],
+        "type": "creation_option",
+        "conflictsWith": [],
+        "requires": [],
+        "overrides": [],
+        "creationFields": [],
+        "categoryGroup": "conflict_threats",
+        "compatibilityMode": "warning",
+        "parameters": {
+          "intensity": "moderate",
+          "scope": "global"
+        }
+      },
+      "provenance": {
+        "legacyId": "survival_pressure",
+        "legacyCategory": "world-modifier",
+        "sourceFile": "engine/world-composition.js",
+        "snapshotFile": "modifiers/survival_pressure.json",
+        "sourcePath": "",
+        "sourceHash": "181ff5f9e36045234f3bd70c0c655dcf16a43e214595b388a3a127ff5189ac3c"
+      }
+    },
+    "sourceHash": "33aa7be009437d2f20c1e04300e2bd51b3219c826c412551d48b2871d848292f",
+    "sourcePayloadHash": "181ff5f9e36045234f3bd70c0c655dcf16a43e214595b388a3a127ff5189ac3c",
+    "rawLegacyAliases": [
+      "survival_pressure"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "world-system",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-compatibility",
+        "apply-modifier-policy",
+        "recompute-derived-world-capabilities",
+        "record-world-system-change"
+      ],
+      "executionReadiness": "mechanically_complete_assumption_bounded",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true,
+      "resolvedDesignDecisions": [
+        "runtime-transition-values",
+        "priority-or-conflict-policy"
+      ]
+    },
+    "mechanizationSourceHash": "1af327b5c17da581c61868e1b3f35aa5aa9c04d4052fd5edf9266d7fa6de9a03",
+    "mechanicalCompletion": {
+      "completionVersion": "1.0.0",
+      "completionPhase": "H5.6k.1",
+      "completionMethod": "bounded_designed_completion",
+      "sourceFactsChanged": false,
+      "originalPayloadRetained": true,
+      "resolvedDecisions": [
+        {
+          "decision": "runtime-transition-values",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        },
+        {
+          "decision": "priority-or-conflict-policy",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        }
+      ],
+      "assumptions": [
+        "Generated behavior is a proposed standardized baseline, not recovered authorial intent.",
+        "No absent source fact, numerical resource pool, prerequisite, location coordinate, population or ownership is represented as source-defined.",
+        "Campaign-specific overrides may specialize this definition without changing the preserved legacy payload."
+      ],
+      "reviewStatus": "mechanically_complete_balance_or_context_review_required",
+      "requiresReview": true,
+      "transitionDefinition": {
+        "id": "content.modifiers.survival_pressure",
+        "domain": "world-system",
+        "stateModel": "campaign-scoped-authoritative-state",
+        "transactional": true,
+        "aiPolicy": "may_propose_and_narrate_but_engine_validates_and_commits",
+        "idempotency": "same_event_id_applied_once",
+        "activation": {
+          "mode": "campaign_configuration_toggle",
+          "default": "inactive_unless_selected_or_explicitly_enabled",
+          "stateField": "worldSystems.constant_survival_pressure.active"
+        },
+        "transitions": [
+          {
+            "event": "enable",
+            "from": [
+              false
+            ],
+            "to": true
+          },
+          {
+            "event": "disable",
+            "from": [
+              true
+            ],
+            "to": false
+          }
+        ],
+        "effects": "only declared feature contributions; no implied numeric effects",
+        "conflictPolicy": "merge_non_conflicting; same-key conflict resolved by campaign override > modifier > variant > foundation > global; equal-priority conflict blocks commit and emits diagnostic"
+      },
+      "runtimeContract": "campaign-transition-v1"
+    }
+  }
+}

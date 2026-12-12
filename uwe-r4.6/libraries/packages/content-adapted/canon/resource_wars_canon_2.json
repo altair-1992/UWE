@@ -1,0 +1,103 @@
+{
+  "id": "content.canon.resource_wars_canon_2",
+  "type": "canon-entry",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "resource_wars_canon_2",
+  "description": "",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/canon/resource_wars_canon_2.json",
+    "legacyIds": [
+      "canon:resource_wars_canon_2"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5a-direct-text-semantic-adapter-v1",
+    "notes": [
+      "Original source record retained without field loss in extensions.migrationRecord.",
+      "Authority/domain/category defaults are explicitly marked as migration classifications, not asserted source facts."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Legacy compatibility was not inferred where no explicit structured references existed."
+    ]
+  },
+  "contributions": {
+    "entry": {
+      "key": "resource_wars_canon_2",
+      "statement": "Warlord armies patrol the resource corridors.",
+      "authority": "provisional",
+      "scope": "variant",
+      "source": {
+        "type": "legacy-migration",
+        "id": "resource_wars"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "resource_wars_canon_2",
+      "kind": "definition",
+      "payload": {
+        "text": "Warlord armies patrol the resource corridors.",
+        "scope": "variant"
+      },
+      "provenance": {
+        "legacyId": "resource_wars",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/resource_wars.json",
+        "sourcePath": "lore.canon.items[1]",
+        "sourceHash": "3ae2274709e4b1cf249da589591e4560ae8af85f2c5df57ce8a26713f8de58d7"
+      }
+    },
+    "sourceHash": "43afb30998b83859a810433c79055bc9b899a74f62917aa382a8d6d1c6e9c8ce",
+    "sourcePayloadHash": "57ce07b4d01d74923752d1ddcd959a76dc8ce567f4144295087989ba48830a3f",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "canon",
+      "contributionKey": "entry",
+      "classification": "direct-text-field"
+    },
+    "rawLegacyAliases": [
+      "resource_wars_canon_2"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "knowledge",
+      "subtype": null,
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "scope"
+        ],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-authority-and-scope",
+        "retrieve-context",
+        "apply-canon-or-lore-constraint",
+        "record-knowledge-reference"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "5438709a59a58b22c81597c0b7016e8b7b46082ddc71372cc9be823944b0419e"
+  }
+}

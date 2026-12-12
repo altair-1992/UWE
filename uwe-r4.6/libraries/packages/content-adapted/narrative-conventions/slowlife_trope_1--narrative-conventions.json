@@ -1,0 +1,108 @@
+{
+  "id": "content.narrative-conventions.slowlife_trope_1",
+  "type": "narrative-convention",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Countryside village",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "narrative-conventions"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/narrative-conventions/slowlife_trope_1.json",
+    "legacyIds": [
+      "narrative-conventions:slowlife_trope_1"
+    ],
+    "legacyCategory": "narrative-conventions",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Narrative convention is narration-only; no simulation or character mechanics are inferred.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "convention": {
+      "kind": "trope",
+      "value": "Countryside village",
+      "label": "Countryside village",
+      "application": "narrative-only",
+      "customFields": {
+        "type": "trope",
+        "value": "Countryside village"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "slowlife_trope_1",
+      "kind": "definition",
+      "payload": {
+        "type": "trope",
+        "value": "Countryside village"
+      },
+      "provenance": {
+        "legacyId": "slowlife",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/slowlife.json",
+        "sourcePath": "lore.tropes.items[0]",
+        "sourceHash": "82376ecee34d3b020858ef4ff297c1d8c1afa846d310ddfdf12176690f136263"
+      }
+    },
+    "sourceHash": "b4e4e0ca7151164d44e6475722b3c2b2453bea15fe287758c6cadc6584d4f00c",
+    "sourcePayloadHash": "3910c3391b396d5b6daf08aba38971d3a78f77f588340949f56382524c16cee2",
+    "legacyAliases": [
+      "slowlife"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "narrative-conventions",
+      "sourceFile": "slowlife_trope_1.json",
+      "sourceFields": [
+        "type",
+        "value"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "3910c3391b396d5b6daf08aba38971d3a78f77f588340949f56382524c16cee2"
+  }
+}

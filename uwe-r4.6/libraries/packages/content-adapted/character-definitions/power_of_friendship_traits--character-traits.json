@@ -1,0 +1,197 @@
+{
+  "id": "content.character-traits.power_of_friendship_traits",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "power_of_friendship_traits",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "character-traits"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/character-traits/power_of_friendship_traits.json",
+    "legacyIds": [
+      "character-traits:power_of_friendship_traits"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "trait",
+      "name": "power_of_friendship_traits",
+      "customFields": {
+        "legacyPayload": {
+          "labelA": "Bond Type",
+          "labelB": "Resolve Form",
+          "optionsA": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "childhood_friend",
+                "name": "Childhood Friend",
+                "mult": 1.2,
+                "weight": 8
+              },
+              {
+                "id": "rivals_friends",
+                "name": "Rivals Turned Friends",
+                "mult": 1.25,
+                "weight": 6
+              }
+            ]
+          },
+          "optionsB": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "unbreakable",
+                "name": "Unbreakable Resolve",
+                "mult": 1.15,
+                "weight": 10
+              },
+              {
+                "id": "shared_pain",
+                "name": "Shared Pain",
+                "mult": 1.2,
+                "weight": 7
+              }
+            ]
+          }
+        },
+        "sourceCollection": "character-traits"
+      },
+      "mechanicalProfile": {
+        "domain": "trait",
+        "operationalLifecycle": [
+          "validate-content-contract",
+          "resolve-context",
+          "expose-content-to-caller",
+          "record-use"
+        ],
+        "candidateEffectFamilies": [],
+        "completionStatus": "definition_ready_handler_required",
+        "assumptionsRequireReview": true
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "power_of_friendship_traits",
+      "kind": "definition",
+      "payload": {
+        "labelA": "Bond Type",
+        "labelB": "Resolve Form",
+        "optionsA": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "childhood_friend",
+              "name": "Childhood Friend",
+              "mult": 1.2,
+              "weight": 8
+            },
+            {
+              "id": "rivals_friends",
+              "name": "Rivals Turned Friends",
+              "mult": 1.25,
+              "weight": 6
+            }
+          ]
+        },
+        "optionsB": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "unbreakable",
+              "name": "Unbreakable Resolve",
+              "mult": 1.15,
+              "weight": 10
+            },
+            {
+              "id": "shared_pain",
+              "name": "Shared Pain",
+              "mult": 1.2,
+              "weight": 7
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "legacyId": "power_of_friendship",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/power_of_friendship.json",
+        "sourcePath": "traits",
+        "sourceHash": "05da03f71ce1759b88c5a33271370bad7612cb04113a59f7e714f3bba04cfb37"
+      }
+    },
+    "sourceHash": "baf3bc83b8f046b499bcc0ddd5e3843c89ba32d0bf8bdc6cb458188e60c7cfe0",
+    "sourcePayloadHash": "d7e4c6fbdeee1a6aa332e577d66346a5779fb5417a2e2ff3cef366580e0bc7cd",
+    "legacyAliases": [
+      "power_of_friendship_traits"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "character-traits",
+      "sourceFile": "power_of_friendship_traits.json",
+      "sourceFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ],
+      "unmappedPayloadFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ]
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "trait",
+      "subtype": "trait",
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-content-contract",
+        "resolve-context",
+        "expose-content-to-caller",
+        "record-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "16ab2482bacaf5e227e36070d14e1e154998679b9c1d2d74729e9349509ea0c8"
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "id": "content.narrative-conventions.beast_tamer_tone",
+  "type": "narrative-convention",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Companion-focused adventure.",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "narrative-conventions"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/narrative-conventions/beast_tamer_tone.json",
+    "legacyIds": [
+      "narrative-conventions:beast_tamer_tone"
+    ],
+    "legacyCategory": "narrative-conventions",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Narrative convention is narration-only; no simulation or character mechanics are inferred.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "convention": {
+      "kind": "tone",
+      "value": "Companion-focused adventure.",
+      "text": "Companion-focused adventure.",
+      "application": "narrative-only",
+      "customFields": {
+        "type": "tone",
+        "text": "Companion-focused adventure."
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "beast_tamer_tone",
+      "kind": "definition",
+      "payload": {
+        "type": "tone",
+        "text": "Companion-focused adventure."
+      },
+      "provenance": {
+        "legacyId": "beast_tamer",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/beast_tamer.json",
+        "sourcePath": "lore.tone",
+        "sourceHash": "fa50d54d904c6906f606b0e4fe731799289cc64236fe9f31e7a31c322a23d38e"
+      }
+    },
+    "sourceHash": "f41600ede9af8352e98acf9b224c22828bd6273b583678a04421224efca8dbbc",
+    "sourcePayloadHash": "4b14861f0e5eb025db09d5bcf3394d7eba4ce17cbfa6c6d12527a83936539c05",
+    "legacyAliases": [
+      "beast_tamer"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "narrative-conventions",
+      "sourceFile": "beast_tamer_tone.json",
+      "sourceFields": [
+        "text",
+        "type"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "8edfa3590b4e7f53dcb07e293ebcab085549c4263758bde17ab75cd9e778fde2"
+  }
+}

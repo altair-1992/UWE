@@ -1,0 +1,134 @@
+{
+  "id": "content.attributes.time_timelines_memory",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Memory & Recall",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "attributes"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/attributes/time_timelines_memory.json",
+    "legacyIds": [
+      "attributes:time_timelines_memory"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "attribute",
+      "name": "Memory & Recall",
+      "customFields": {
+        "legacyPayload": {
+          "id": "memory",
+          "name": "Memory & Recall",
+          "base": 12
+        },
+        "sourceCollection": "attributes"
+      },
+      "attributes": [
+        {
+          "id": "memory",
+          "name": "Memory & Recall",
+          "base": 12
+        }
+      ],
+      "mechanicalProfile": {
+        "domain": "attribute",
+        "operationalLifecycle": [
+          "validate-content-contract",
+          "resolve-context",
+          "expose-content-to-caller",
+          "record-use"
+        ],
+        "candidateEffectFamilies": [],
+        "completionStatus": "definition_ready_handler_required",
+        "assumptionsRequireReview": false
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "time_timelines_memory",
+      "kind": "definition",
+      "payload": {
+        "id": "memory",
+        "name": "Memory & Recall",
+        "base": 12
+      },
+      "provenance": {
+        "legacyId": "time_timelines",
+        "legacyCategory": "legacy-preset",
+        "sourceFile": "data/presets.js",
+        "snapshotFile": "legacy-presets/time_timelines.json",
+        "sourcePath": "attributes[0]",
+        "sourceHash": "fe33b819bbf1cd87c9a80581502abbae45edc22ec84518839db41f78c7187c82"
+      }
+    },
+    "sourceHash": "f314b4650b6f1c6fdaa576a3cd3036db404bde03763e8a9967678d787bd8e572",
+    "sourcePayloadHash": "5e31a0288efd8ef5a6138d4d981ae79e4af4c10c5ed4342953a0b7847be57642",
+    "legacyAliases": [
+      "time_timelines_memory"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "attributes",
+      "sourceFile": "time_timelines_memory.json",
+      "sourceFields": [
+        "base",
+        "id",
+        "name"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "attribute",
+      "subtype": "attribute",
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "adapted.attributes"
+        ],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-content-contract",
+        "resolve-context",
+        "expose-content-to-caller",
+        "record-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "b94f42662042eae778798272561cbe6b00f9d3da6b9f19c324ab6619a07496fd"
+  }
+}

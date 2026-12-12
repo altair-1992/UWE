@@ -1,0 +1,139 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "uwe://schemas/categories/profession.schema.json",
+  "title": "UWE Profession Package",
+  "description": "Structured reusable profession definition.",
+  "allOf": [
+    {
+      "$ref": "uwe://schemas/content-package.schema.json"
+    }
+  ],
+  "properties": {
+    "type": {
+      "const": "profession"
+    },
+    "contributions": {
+      "type": "object",
+      "required": [
+        "definition"
+      ],
+      "properties": {
+        "definition": {
+          "type": "object",
+          "required": [
+            "kind",
+            "name",
+            "description",
+            "career"
+          ],
+          "properties": {
+            "kind": {
+              "const": "profession"
+            },
+            "name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "description": {
+              "type": "string",
+              "minLength": 1
+            },
+            "tags": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "traits": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            },
+            "attributes": {
+              "type": "object"
+            },
+            "capabilities": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            },
+            "limitations": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            },
+            "requirements": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            },
+            "effects": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            },
+            "progression": {
+              "type": "object"
+            },
+            "mechanics": {
+              "type": "object"
+            },
+            "references": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            },
+            "customFields": {
+              "type": "object"
+            },
+            "career": {
+              "type": "object",
+              "required": [
+                "role",
+                "advancement",
+                "skillModel"
+              ],
+              "properties": {
+                "role": {
+                  "type": "string"
+                },
+                "advancement": {
+                  "type": "string"
+                },
+                "skillModel": {
+                  "type": "string"
+                },
+                "specializations": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "equipmentPolicy": {
+                  "type": "string"
+                },
+                "incomePolicy": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": true
+            }
+          },
+          "additionalProperties": true
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "required": [
+    "type",
+    "contributions"
+  ],
+  "unevaluatedProperties": false
+}

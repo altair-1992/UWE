@@ -1,0 +1,451 @@
+{
+  "id": "navigation.medieval",
+  "type": "navigation",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "medieval navigation",
+  "description": "Migrated Beta 2 presentation package: medieval navigation.",
+  "provenance": {
+    "origin": "UWE Beta 2 legacy presentation",
+    "sourceFile": "data/genre-ui-dictionary.js",
+    "legacyIds": [
+      "genre-ui:medieval:navigation"
+    ],
+    "notes": "H5.3 semantic presentation migration. Original source snapshots remain immutable; CSS/runtime authority is not switched in this phase."
+  },
+  "dependencies": [],
+  "compatibility": {},
+  "status": "legacy-preserved",
+  "tags": [
+    "presentation",
+    "legacy-migrated",
+    "navigation"
+  ],
+  "definition": {
+    "menus": {
+      "primary": [
+        {
+          "id": "story",
+          "labelKey": "nav.story",
+          "order": 0,
+          "icon": {
+            "assetId": "icon.medieval.nav.story",
+            "glyphFallback": "⚔️",
+            "alt": "medieval Story",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:medieval"
+          }
+        },
+        {
+          "id": "status",
+          "labelKey": "nav.status",
+          "order": 1,
+          "icon": {
+            "assetId": "icon.medieval.nav.status",
+            "glyphFallback": "🛡️",
+            "alt": "medieval Status",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:medieval"
+          }
+        },
+        {
+          "id": "atlas",
+          "labelKey": "nav.atlas",
+          "order": 2,
+          "icon": {
+            "assetId": "icon.medieval.nav.atlas",
+            "glyphFallback": "🗺️",
+            "alt": "medieval Atlas",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:medieval"
+          }
+        },
+        {
+          "id": "codex",
+          "labelKey": "nav.codex",
+          "order": 3,
+          "icon": {
+            "assetId": "icon.medieval.nav.codex",
+            "glyphFallback": "⚜️",
+            "alt": "medieval Codex",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:medieval"
+          }
+        },
+        {
+          "id": "archive",
+          "labelKey": "nav.archive",
+          "order": 4,
+          "icon": {
+            "assetId": "icon.medieval.nav.archive",
+            "glyphFallback": "📜",
+            "alt": "medieval Archive",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:medieval"
+          }
+        }
+      ],
+      "status": [
+        {
+          "id": "OVERVIEW",
+          "labelKey": "tab.status.overview",
+          "order": 0,
+          "icon": {
+            "assetId": "icon.medieval.status.overview",
+            "glyphFallback": "🛡️",
+            "alt": "medieval Lordship",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:medieval"
+          },
+          "enabled": true
+        },
+        {
+          "id": "DETAILS",
+          "labelKey": "tab.status.details",
+          "order": 1,
+          "icon": {
+            "assetId": "icon.medieval.status.details",
+            "glyphFallback": "⚔️",
+            "alt": "medieval Arms & Retinue",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:medieval"
+          },
+          "enabled": true
+        },
+        {
+          "id": "RELATIONSHIPS",
+          "labelKey": "tab.status.relationships",
+          "order": 2,
+          "icon": {
+            "assetId": "icon.medieval.status.relationships",
+            "glyphFallback": "💞",
+            "alt": "medieval Consorts & Kin",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:medieval"
+          },
+          "enabled": true
+        },
+        {
+          "id": "HOUSE",
+          "labelKey": "tab.status.house",
+          "order": 3,
+          "icon": {
+            "assetId": "icon.medieval.status.house",
+            "glyphFallback": "🏰",
+            "alt": "medieval Keep & Levies",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:medieval"
+          },
+          "enabled": true
+        },
+        {
+          "id": "TRIBULATION",
+          "labelKey": "tab.status.tribulation",
+          "order": 4,
+          "icon": {
+            "assetId": "icon.medieval.status.tribulation",
+            "glyphFallback": "📜",
+            "alt": "medieval Oaths & Honor",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:medieval"
+          },
+          "enabled": true
+        },
+        {
+          "id": "CHRONICLE",
+          "labelKey": "tab.status.chronicle",
+          "order": 5,
+          "icon": {
+            "assetId": "icon.medieval.status.chronicle",
+            "glyphFallback": "⚜️",
+            "alt": "medieval Battle Deeds",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:medieval"
+          },
+          "enabled": true
+        },
+        {
+          "id": "GARRISON_SUPPLY",
+          "labelKey": "tab.status.garrison.supply",
+          "order": 6,
+          "icon": {
+            "assetId": "icon.medieval.status.garrison.supply",
+            "glyphFallback": "🌾",
+            "alt": "medieval Levies & Supply",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:medieval"
+          },
+          "enabled": true
+        },
+        {
+          "id": "FEALTY_OATHS",
+          "labelKey": "tab.status.fealty.oaths",
+          "order": 7,
+          "icon": {
+            "assetId": "icon.medieval.status.fealty.oaths",
+            "glyphFallback": "🤝",
+            "alt": "medieval Fealty & Treaties",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:medieval"
+          },
+          "enabled": true
+        }
+      ],
+      "codex": [
+        {
+          "id": "HOUSES",
+          "labelKey": "tab.codex.houses",
+          "order": 0,
+          "icon": {
+            "assetId": "icon.medieval.codex.houses",
+            "glyphFallback": "⚜️",
+            "alt": "medieval Houses & Lords",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:medieval"
+          },
+          "enabled": true
+        },
+        {
+          "id": "ARMS",
+          "labelKey": "tab.codex.arms",
+          "order": 1,
+          "icon": {
+            "assetId": "icon.medieval.codex.arms",
+            "glyphFallback": "🗡️",
+            "alt": "medieval Arms & Guilds",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:medieval"
+          },
+          "enabled": true
+        },
+        {
+          "id": "ROADS",
+          "labelKey": "tab.codex.roads",
+          "order": 2,
+          "icon": {
+            "assetId": "icon.medieval.codex.roads",
+            "glyphFallback": "🛤️",
+            "alt": "medieval Keeps & Roads",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:medieval"
+          },
+          "enabled": true
+        },
+        {
+          "id": "OATHS",
+          "labelKey": "tab.codex.oaths",
+          "order": 3,
+          "icon": {
+            "assetId": "icon.medieval.codex.oaths",
+            "glyphFallback": "📜",
+            "alt": "medieval Retinue & Kin",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:medieval"
+          },
+          "enabled": true
+        },
+        {
+          "id": "ORDERS",
+          "labelKey": "tab.codex.orders",
+          "order": 4,
+          "icon": {
+            "assetId": "icon.medieval.codex.orders",
+            "glyphFallback": "🛡️",
+            "alt": "medieval Knightly Orders",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:medieval"
+          },
+          "enabled": true
+        },
+        {
+          "id": "CHRONICLES_BOOK",
+          "labelKey": "tab.codex.chronicles.book",
+          "order": 5,
+          "icon": {
+            "assetId": "icon.medieval.codex.chronicles.book",
+            "glyphFallback": "✒️",
+            "alt": "medieval Realm Chronicles",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:medieval"
+          },
+          "enabled": true
+        }
+      ],
+      "atlas": [
+        {
+          "id": "CHART",
+          "labelKey": "tab.atlas.chart",
+          "order": 0,
+          "icon": {
+            "assetId": "icon.medieval.atlas.chart",
+            "glyphFallback": "🗺️",
+            "alt": "medieval Realm Map",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:medieval"
+          },
+          "enabled": true
+        },
+        {
+          "id": "MAP",
+          "labelKey": "tab.atlas.map",
+          "order": 1,
+          "icon": {
+            "assetId": "icon.medieval.atlas.map",
+            "glyphFallback": "🗺️",
+            "alt": "medieval Realm Map",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:medieval"
+          },
+          "enabled": true
+        },
+        {
+          "id": "GEOGRAPHY",
+          "labelKey": "tab.atlas.geography",
+          "order": 2,
+          "icon": {
+            "assetId": "icon.medieval.atlas.geography",
+            "glyphFallback": "🌍",
+            "alt": "medieval Realm Geography",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:medieval"
+          },
+          "enabled": true
+        },
+        {
+          "id": "ROUTES",
+          "labelKey": "tab.atlas.routes",
+          "order": 3,
+          "icon": {
+            "assetId": "icon.medieval.atlas.routes",
+            "glyphFallback": "🛤️",
+            "alt": "medieval March & Trade Roads",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:medieval"
+          },
+          "enabled": true
+        },
+        {
+          "id": "DOMAINS",
+          "labelKey": "tab.atlas.domains",
+          "order": 4,
+          "icon": {
+            "assetId": "icon.medieval.atlas.domains",
+            "glyphFallback": "🏰",
+            "alt": "medieval Lordships & Keeps",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:medieval"
+          },
+          "enabled": true
+        },
+        {
+          "id": "LOG_PLACE",
+          "labelKey": "tab.atlas.log.place",
+          "order": 5,
+          "icon": {
+            "assetId": "icon.medieval.atlas.log.place",
+            "glyphFallback": "➕",
+            "alt": "medieval Log Keep / Town",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:medieval"
+          },
+          "enabled": true
+        }
+      ],
+      "archive": [
+        {
+          "id": "ANNALS",
+          "labelKey": "tab.archive.annals",
+          "order": 0,
+          "icon": {
+            "assetId": "icon.medieval.archive.annals",
+            "glyphFallback": "📜",
+            "alt": "medieval Annals",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:medieval"
+          },
+          "enabled": true
+        },
+        {
+          "id": "DEEDS",
+          "labelKey": "tab.archive.deeds",
+          "order": 1,
+          "icon": {
+            "assetId": "icon.medieval.archive.deeds",
+            "glyphFallback": "⚔️",
+            "alt": "medieval Deeds & Oaths",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:medieval"
+          },
+          "enabled": true
+        },
+        {
+          "id": "PLACES",
+          "labelKey": "tab.archive.places",
+          "order": 2,
+          "icon": {
+            "assetId": "icon.medieval.archive.places",
+            "glyphFallback": "🗺️",
+            "alt": "medieval March Map",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:medieval"
+          },
+          "enabled": true
+        },
+        {
+          "id": "CHRONICLE_STATS",
+          "labelKey": "tab.archive.chronicle.stats",
+          "order": 3,
+          "icon": {
+            "assetId": "icon.medieval.archive.chronicle.stats",
+            "glyphFallback": "🛡️",
+            "alt": "medieval Realm Ledger",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:medieval"
+          },
+          "enabled": true
+        },
+        {
+          "id": "BONDS_LOG",
+          "labelKey": "tab.archive.bonds.log",
+          "order": 4,
+          "icon": {
+            "assetId": "icon.medieval.archive.bonds.log",
+            "glyphFallback": "⚜️",
+            "alt": "medieval Houses & Kin",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:medieval"
+          },
+          "enabled": true
+        },
+        {
+          "id": "MEMORY_RECAPS",
+          "labelKey": "tab.archive.memory.recaps",
+          "order": 5,
+          "icon": {
+            "assetId": "icon.medieval.archive.memory.recaps",
+            "glyphFallback": "📜",
+            "alt": "medieval Annals Recaps",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:medieval"
+          },
+          "enabled": true
+        }
+      ]
+    },
+    "defaultMenuId": "primary",
+    "legacyLabels": {
+      "Story": "Campaign",
+      "Status": "House",
+      "Atlas": "Map",
+      "Codex": "Heraldry",
+      "Archive": "Annals"
+    },
+    "legacyIcons": {
+      "Story": "⚔️",
+      "Status": "🛡️",
+      "Atlas": "🗺️",
+      "Codex": "⚜️",
+      "Archive": "📜"
+    }
+  }
+}

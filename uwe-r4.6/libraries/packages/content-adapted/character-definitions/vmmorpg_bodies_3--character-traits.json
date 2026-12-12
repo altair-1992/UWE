@@ -1,0 +1,123 @@
+{
+  "id": "content.character-traits.vmmorpg_bodies_3",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "NPC-Model Physique",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "character-traits"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/character-traits/vmmorpg_bodies_3.json",
+    "legacyIds": [
+      "character-traits:vmmorpg_bodies_3"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "body-template",
+      "name": "NPC-Model Physique",
+      "customFields": {
+        "legacyPayload": {
+          "name": "NPC-Model Physique",
+          "sourceField": "bodies"
+        },
+        "sourceCollection": "character-traits",
+        "sourceField": "bodies"
+      },
+      "mechanicalProfile": {
+        "domain": "body-template",
+        "operationalLifecycle": [
+          "validate-content-contract",
+          "resolve-context",
+          "expose-content-to-caller",
+          "record-use"
+        ],
+        "candidateEffectFamilies": [],
+        "completionStatus": "definition_ready_handler_required",
+        "assumptionsRequireReview": true
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "vmmorpg_bodies_3",
+      "kind": "definition",
+      "payload": {
+        "name": "NPC-Model Physique",
+        "sourceField": "bodies"
+      },
+      "provenance": {
+        "legacyId": "vmmorpg",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/vmmorpg.json",
+        "sourcePath": "pool.bodies[2]",
+        "sourceHash": "8e316b4566cbff55d472cb3374d9ee713e57e2574a1014964e8f3990542d4f7c"
+      }
+    },
+    "sourceHash": "cd8709cfcdd4a195a03cbcc6603ce92f64497de8c265ad99355e2b088fb2bc39",
+    "sourcePayloadHash": "2864ea059a38b95fc0bf4e77f0f671241d231938829614b353d0f50612fca0fe",
+    "legacyAliases": [
+      "vmmorpg_bodies_3"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "character-traits",
+      "sourceFile": "vmmorpg_bodies_3.json",
+      "sourceFields": [
+        "name",
+        "sourceField"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "body-template",
+      "subtype": "body-template",
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-content-contract",
+        "resolve-context",
+        "expose-content-to-caller",
+        "record-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "2864ea059a38b95fc0bf4e77f0f671241d231938829614b353d0f50612fca0fe"
+  }
+}

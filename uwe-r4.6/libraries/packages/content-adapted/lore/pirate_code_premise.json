@@ -1,0 +1,105 @@
+{
+  "id": "content.lore.pirate_code_premise",
+  "type": "lore-entry",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Pirate Code",
+  "description": "",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/lore/pirate_code_premise.json",
+    "legacyIds": [
+      "lore:pirate_code_premise"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5a-direct-text-semantic-adapter-v1",
+    "notes": [
+      "Original source record retained without field loss in extensions.migrationRecord.",
+      "Authority/domain/category defaults are explicitly marked as migration classifications, not asserted source facts."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Legacy compatibility was not inferred where no explicit structured references existed."
+    ]
+  },
+  "contributions": {
+    "entry": {
+      "key": "pirate_code_premise",
+      "title": "Pirate Code",
+      "body": "You sail under the pirate code: equal shares, no stealing from crew, and disputes settled by duel. The navy hunts you, but the sea is your home.",
+      "category": "variant",
+      "tags": [],
+      "visibility": "known",
+      "retrievalHints": [
+        "variant"
+      ]
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "pirate_code_premise",
+      "kind": "definition",
+      "payload": {
+        "title": "Pirate Code",
+        "text": "You sail under the pirate code: equal shares, no stealing from crew, and disputes settled by duel. The navy hunts you, but the sea is your home.",
+        "scope": "variant"
+      },
+      "provenance": {
+        "legacyId": "pirate_code",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/pirate_code.json",
+        "sourcePath": "lore.premise",
+        "sourceHash": "b0764541078b54adffbe27113fb6ea96a79b83e85c2b90d515eaff803e9df544"
+      }
+    },
+    "sourceHash": "80428e0e7f54cc19b7a86d3a59cea1638bafbc18fb5cbc9802e08f616ee3d6a5",
+    "sourcePayloadHash": "e55f8d0f5a13a8a491dd6d4dec02dc43326969ae29c6de2109782362607e6376",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "lore",
+      "contributionKey": "entry",
+      "classification": "direct-text-field"
+    },
+    "rawLegacyAliases": [
+      "pirate_code_premise"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "knowledge",
+      "subtype": null,
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "scope"
+        ],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-authority-and-scope",
+        "retrieve-context",
+        "apply-canon-or-lore-constraint",
+        "record-knowledge-reference"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "7466680943bee29eb9130a420fba4426719aea5a9d6256234dd3fb867b5ad331"
+  }
+}

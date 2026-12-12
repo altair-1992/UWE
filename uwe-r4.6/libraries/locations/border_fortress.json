@@ -1,0 +1,70 @@
+{
+  "id": "content.locations.border_fortress",
+  "type": "world-location",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Border Fortress",
+  "description": "A defended crossing and military logistics point.",
+  "tags": [
+    "h5.6-authored",
+    "starter-library",
+    "locations",
+    "h5.6f-location"
+  ],
+  "provenance": {
+    "origin": "uwe-authored-starter-library",
+    "sourceFile": "libraries/locations/border_fortress.json",
+    "transformation": "h5.6f-location-curated-definition-v1",
+    "notes": [
+      "New authored baseline definition; not inferred from legacy name-only records.",
+      "System-neutral template; campaign rules and engines determine concrete mechanics."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Cross-foundation by default; campaigns may add explicit compatibility constraints."
+    ]
+  },
+  "contributions": {
+    "location": {
+      "name": "Border Fortress",
+      "kind": "fortification",
+      "description": "A defended crossing and military logistics point.",
+      "sourceCollection": "locations",
+      "sourceField": "authored-template",
+      "geography": {
+        "coordinates": "campaign-defined",
+        "elevation": "campaign-defined",
+        "environment": "campaign-defined",
+        "climate": "campaign-defined"
+      },
+      "access": {
+        "entryPolicy": "campaign-defined",
+        "knownEntrances": [],
+        "travelConnections": []
+      },
+      "settlementState": {
+        "population": "campaign-state",
+        "services": [],
+        "infrastructure": "campaign-state"
+      },
+      "control": {
+        "claims": "campaign-state",
+        "actualController": "campaign-state",
+        "contested": false
+      },
+      "resources": {
+        "naturalResources": [],
+        "economicOutputs": []
+      },
+      "hazards": [],
+      "customFields": {}
+    }
+  },
+  "status": "experimental",
+  "extensions": {
+    "completeness": "gameplay-ready-baseline",
+    "runtimeActivation": "catalogued-experimental-h5.6l"
+  }
+}

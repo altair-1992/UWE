@@ -1,0 +1,197 @@
+{
+  "id": "content.character-traits.relic_inquisitor_traits",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "relic_inquisitor_traits",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "character-traits"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/character-traits/relic_inquisitor_traits.json",
+    "legacyIds": [
+      "character-traits:relic_inquisitor_traits"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "trait",
+      "name": "relic_inquisitor_traits",
+      "customFields": {
+        "legacyPayload": {
+          "labelA": "Relic Lore",
+          "labelB": "Containment Method",
+          "optionsA": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "forbidden_lore",
+                "name": "Forbidden Relic Lore",
+                "mult": 1.3,
+                "weight": 5
+              },
+              {
+                "id": "ash_ward",
+                "name": "Ash Ward Specialist",
+                "mult": 1.2,
+                "weight": 7
+              }
+            ]
+          },
+          "optionsB": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "iron_seal",
+                "name": "Iron Seal Technique",
+                "mult": 1.15,
+                "weight": 9
+              },
+              {
+                "id": "sacrifice_ready",
+                "name": "Willing to Sacrifice",
+                "mult": 1.1,
+                "weight": 11
+              }
+            ]
+          }
+        },
+        "sourceCollection": "character-traits"
+      },
+      "mechanicalProfile": {
+        "domain": "trait",
+        "operationalLifecycle": [
+          "validate-content-contract",
+          "resolve-context",
+          "expose-content-to-caller",
+          "record-use"
+        ],
+        "candidateEffectFamilies": [],
+        "completionStatus": "definition_ready_handler_required",
+        "assumptionsRequireReview": true
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "relic_inquisitor_traits",
+      "kind": "definition",
+      "payload": {
+        "labelA": "Relic Lore",
+        "labelB": "Containment Method",
+        "optionsA": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "forbidden_lore",
+              "name": "Forbidden Relic Lore",
+              "mult": 1.3,
+              "weight": 5
+            },
+            {
+              "id": "ash_ward",
+              "name": "Ash Ward Specialist",
+              "mult": 1.2,
+              "weight": 7
+            }
+          ]
+        },
+        "optionsB": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "iron_seal",
+              "name": "Iron Seal Technique",
+              "mult": 1.15,
+              "weight": 9
+            },
+            {
+              "id": "sacrifice_ready",
+              "name": "Willing to Sacrifice",
+              "mult": 1.1,
+              "weight": 11
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "legacyId": "relic_inquisitor",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/relic_inquisitor.json",
+        "sourcePath": "traits",
+        "sourceHash": "c3977f8249742384109f434249ac5d437e4f2e031cee3e651ddd8dfdab438c60"
+      }
+    },
+    "sourceHash": "0ed00486958ce6e3f3a39c7d5f58980e681ebeaa7ed622d662313e48e853ab1d",
+    "sourcePayloadHash": "fc16ef6884400ae7a3c7a3eb1e727db1a5e38904788b21881e55f1465ed5307c",
+    "legacyAliases": [
+      "relic_inquisitor_traits"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "character-traits",
+      "sourceFile": "relic_inquisitor_traits.json",
+      "sourceFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ],
+      "unmappedPayloadFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ]
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "trait",
+      "subtype": "trait",
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-content-contract",
+        "resolve-context",
+        "expose-content-to-caller",
+        "record-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "e681f5b703e254a1807563f87115b5f83fffa55384b080ca83ffee59b3a1b571"
+  }
+}

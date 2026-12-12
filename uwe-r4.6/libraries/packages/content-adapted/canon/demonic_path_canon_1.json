@@ -1,0 +1,107 @@
+{
+  "id": "content.canon.demonic_path_canon_1",
+  "type": "canon-entry",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "demonic_path_canon_1",
+  "description": "",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/canon/demonic_path_canon_1.json",
+    "legacyIds": [
+      "canon:demonic_path_canon_1"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5a-direct-text-semantic-adapter-v1",
+    "notes": [
+      "Original source record retained without field loss in extensions.migrationRecord.",
+      "Authority/domain/category defaults are explicitly marked as migration classifications, not asserted source facts."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Legacy compatibility was not inferred where no explicit structured references existed."
+    ]
+  },
+  "contributions": {
+    "entry": {
+      "key": "demonic_path_canon_1",
+      "statement": "Demonic arts cultivate faster but accrue karmic debt.",
+      "authority": "provisional",
+      "scope": "variant",
+      "source": {
+        "type": "legacy-migration",
+        "id": "demonic_path"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "demonic_path_canon_1",
+      "kind": "definition",
+      "payload": {
+        "text": "Demonic arts cultivate faster but accrue karmic debt.",
+        "scope": "variant"
+      },
+      "provenance": {
+        "legacyId": "demonic_path",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/demonic_path.json",
+        "sourcePath": "lore.canon.items[0]",
+        "sourceHash": "17d68498338ffecb57f53904eda6c016f46a046e6ac4f36e3e7ab8269ce675ce"
+      }
+    },
+    "sourceHash": "b1748a9f12000cdf4466f63ab39248be02128eb2df2eb68b217d028801e815d0",
+    "sourcePayloadHash": "5351e74263f81540c35d25f5727f468e5c56ef088e23e4293283c796b27ead9a",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "canon",
+      "contributionKey": "entry",
+      "classification": "direct-text-field"
+    },
+    "rawLegacyAliases": [
+      "demonic_path_canon_1"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "knowledge",
+      "subtype": null,
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "scope"
+        ],
+        "keywordCandidates": {
+          "tags": [
+            "cultivation"
+          ],
+          "candidateEffectFamilies": [
+            "cultivation"
+          ],
+          "evidence": "name-description-and-preserved-payload-keyword-match"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-authority-and-scope",
+        "retrieve-context",
+        "apply-canon-or-lore-constraint",
+        "record-knowledge-reference"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "f163790d9aaadc45a3edabfda8705ab2d4a72eeed3920ef65dd4a5e66368b494"
+  }
+}

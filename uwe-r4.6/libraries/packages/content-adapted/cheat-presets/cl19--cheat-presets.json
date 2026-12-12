@@ -1,0 +1,166 @@
+{
+  "id": "content.cheat-presets.cl19",
+  "type": "cheat-preset",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Time Loop / Rewind",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "cheat-presets"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/cheat-presets/cl19.json",
+    "legacyIds": [
+      "cheat-presets:cl19"
+    ],
+    "legacyCategory": "cheat-presets",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "No geographic structure or spatial mechanics are inferred beyond source fields.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "cheatPreset": {
+      "name": "Time Loop / Rewind",
+      "category": "Time & Fate",
+      "limits": "Limited rewinds; only you remember; every loop costs something",
+      "stages": [
+        "One Rewind",
+        "Few Rewinds",
+        "Choice Points",
+        "Anchor Points",
+        "Master of Time"
+      ],
+      "details": {
+        "overview": "The protagonist can rewind, loop or anchor a limited portion of time.",
+        "capabilities": "Retry events, preserve selected memories, establish checkpoints or rewind a bounded interval.",
+        "activation": "Define trigger, rewind window, anchor rules, retained information and whether others can remember.",
+        "progression": "Increase reliability, precision, anchor count or control over what is retained.",
+        "resources": "Each use may cost energy, lifespan, memory, stability or a scarce charge.",
+        "risks": "Temporal instability, accumulating anomalies, altered relationships, duplicate selves or external observers.",
+        "hooks": "Define what is restored and what persists; avoid vague universal time control."
+      },
+      "customFields": {
+        "id": "cl19",
+        "cat": "Time & Fate",
+        "name": "Time Loop / Rewind",
+        "limits": "Limited rewinds; only you remember; every loop costs something",
+        "stages": [
+          "One Rewind",
+          "Few Rewinds",
+          "Choice Points",
+          "Anchor Points",
+          "Master of Time"
+        ],
+        "details": {
+          "overview": "The protagonist can rewind, loop or anchor a limited portion of time.",
+          "capabilities": "Retry events, preserve selected memories, establish checkpoints or rewind a bounded interval.",
+          "activation": "Define trigger, rewind window, anchor rules, retained information and whether others can remember.",
+          "progression": "Increase reliability, precision, anchor count or control over what is retained.",
+          "resources": "Each use may cost energy, lifespan, memory, stability or a scarce charge.",
+          "risks": "Temporal instability, accumulating anomalies, altered relationships, duplicate selves or external observers.",
+          "hooks": "Define what is restored and what persists; avoid vague universal time control."
+        }
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "cl19",
+      "kind": "cheat-template",
+      "payload": {
+        "id": "cl19",
+        "cat": "Time & Fate",
+        "name": "Time Loop / Rewind",
+        "limits": "Limited rewinds; only you remember; every loop costs something",
+        "stages": [
+          "One Rewind",
+          "Few Rewinds",
+          "Choice Points",
+          "Anchor Points",
+          "Master of Time"
+        ],
+        "details": {
+          "overview": "The protagonist can rewind, loop or anchor a limited portion of time.",
+          "capabilities": "Retry events, preserve selected memories, establish checkpoints or rewind a bounded interval.",
+          "activation": "Define trigger, rewind window, anchor rules, retained information and whether others can remember.",
+          "progression": "Increase reliability, precision, anchor count or control over what is retained.",
+          "resources": "Each use may cost energy, lifespan, memory, stability or a scarce charge.",
+          "risks": "Temporal instability, accumulating anomalies, altered relationships, duplicate selves or external observers.",
+          "hooks": "Define what is restored and what persists; avoid vague universal time control."
+        }
+      },
+      "provenance": {
+        "legacyId": "19",
+        "legacyCategory": "legacy-cheat-template",
+        "sourceFile": "data/cheat-library.js",
+        "snapshotFile": "cheats/19.json",
+        "sourcePath": "",
+        "sourceHash": "fdc367d87d755d13d0f0e3391148aac1387d480b0a8670b07c244bafb996a235"
+      }
+    },
+    "sourceHash": "6646cc7218c47ae746af8d14a918ef9d6bbef4d072ea30ee630105440ec0d496",
+    "sourcePayloadHash": "fdc367d87d755d13d0f0e3391148aac1387d480b0a8670b07c244bafb996a235",
+    "legacyAliases": [
+      "19"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "cheat-presets",
+      "sourceFile": "cl19.json",
+      "sourceFields": [
+        "cat",
+        "details",
+        "id",
+        "limits",
+        "name",
+        "stages"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "player-modifier",
+      "subtype": null,
+      "method": "context_inferred",
+      "confidence": "medium",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [
+            "temporal"
+          ],
+          "candidateEffectFamilies": [
+            "temporal"
+          ],
+          "evidence": "name-description-and-preserved-payload-keyword-match"
+        }
+      },
+      "executionLifecycle": [
+        "validate-permission-and-scope",
+        "apply-bounded-modifier",
+        "record-modifier-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "d0cd92bc54571a16b49f778a280ec60c00cfaa65a6aeaac0b4ed5c0cdcb728b2"
+  }
+}

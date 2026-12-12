@@ -1,0 +1,162 @@
+{
+  "id": "content.world-rules.eco_collapse_rule_1",
+  "type": "world-rule",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "eco_collapse_rule_1",
+  "description": "",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/world-rules/eco_collapse_rule_1.json",
+    "legacyIds": [
+      "world-rules:eco_collapse_rule_1"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5a-direct-text-semantic-adapter-v1",
+    "notes": [
+      "Original source record retained without field loss in extensions.migrationRecord.",
+      "Authority/domain/category defaults are explicitly marked as migration classifications, not asserted source facts."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Legacy compatibility was not inferred where no explicit structured references existed."
+    ]
+  },
+  "contributions": {
+    "rule": {
+      "key": "eco_collapse_rule_1",
+      "statement": "Clean soil and seeds are priceless.",
+      "domain": "custom",
+      "source": {
+        "type": "legacy-migration",
+        "id": "eco_collapse"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "eco_collapse_rule_1",
+      "kind": "definition",
+      "payload": {
+        "text": "Clean soil and seeds are priceless.",
+        "scope": "variant"
+      },
+      "provenance": {
+        "legacyId": "eco_collapse",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/eco_collapse.json",
+        "sourcePath": "lore.rules.items[0]",
+        "sourceHash": "f847f00b83774292258af381f4537c5c4dad663b47d697ff1c44f64c3cff6cde"
+      }
+    },
+    "sourceHash": "0425abd394e4829e1a3948290a1f37d016a6717df410ae73a5e5e54e64361466",
+    "sourcePayloadHash": "faeba837ba3f36b58b089cb3d7b4259b1ab203afc463a30bff604a430126a76b",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "world-rules",
+      "contributionKey": "rule",
+      "classification": "direct-text-field"
+    },
+    "rawLegacyAliases": [
+      "eco_collapse_rule_1"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "rules",
+      "subtype": null,
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "scope"
+        ],
+        "keywordCandidates": {
+          "tags": [
+            "elemental-ice"
+          ],
+          "candidateEffectFamilies": [
+            "elemental-ice"
+          ],
+          "evidence": "name-description-and-preserved-payload-keyword-match"
+        }
+      },
+      "executionLifecycle": [
+        "match-rule-scope",
+        "evaluate-conditions",
+        "resolve-priority-and-conflicts",
+        "emit-rule-result"
+      ],
+      "executionReadiness": "mechanically_complete_assumption_bounded",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true,
+      "resolvedDesignDecisions": [
+        "runtime-transition-values",
+        "priority-or-conflict-policy"
+      ]
+    },
+    "mechanizationSourceHash": "4de335e453a90eed302c5d0dd1ca09f1fa7868e28af7c0f9f0e65e910c9dc2d5",
+    "mechanicalCompletion": {
+      "completionVersion": "1.0.0",
+      "completionPhase": "H5.6k.1",
+      "completionMethod": "bounded_designed_completion",
+      "sourceFactsChanged": false,
+      "originalPayloadRetained": true,
+      "resolvedDecisions": [
+        {
+          "decision": "runtime-transition-values",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        },
+        {
+          "decision": "priority-or-conflict-policy",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        }
+      ],
+      "assumptions": [
+        "Generated behavior is a proposed standardized baseline, not recovered authorial intent.",
+        "No absent source fact, numerical resource pool, prerequisite, location coordinate, population or ownership is represented as source-defined.",
+        "Campaign-specific overrides may specialize this definition without changing the preserved legacy payload."
+      ],
+      "reviewStatus": "mechanically_complete_balance_or_context_review_required",
+      "requiresReview": true,
+      "transitionDefinition": {
+        "id": "content.world-rules.eco_collapse_rule_1",
+        "domain": "rules",
+        "stateModel": "campaign-scoped-authoritative-state",
+        "transactional": true,
+        "aiPolicy": "may_propose_and_narrate_but_engine_validates_and_commits",
+        "idempotency": "same_event_id_applied_once",
+        "evaluation": {
+          "trigger": "explicit_event_or_state_query_only",
+          "condition": "all_declared_conditions_must_pass",
+          "unknownCondition": "fail_closed_with_diagnostic",
+          "effect": "apply_only_declared_effects",
+          "noEffect": "evaluate_as_constraint_or_annotation_without_state_mutation"
+        },
+        "conflictPolicy": "explicit_priority_then_composition_precedence_then_stable_id; mutually_exclusive_conflict_blocks_both_and_emits_diagnostic",
+        "compositionPrecedence": [
+          "campaign_override",
+          "modifier",
+          "variant",
+          "foundation",
+          "global_default"
+        ]
+      },
+      "runtimeContract": "campaign-transition-v1"
+    }
+  }
+}

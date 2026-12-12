@@ -1,0 +1,140 @@
+{
+  "id": "content.attributes.urban_fantasy_agility",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Evasion & Stealth",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "attributes"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/attributes/urban_fantasy_agility.json",
+    "legacyIds": [
+      "attributes:urban_fantasy_agility"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "attribute",
+      "name": "Evasion & Stealth",
+      "customFields": {
+        "legacyPayload": {
+          "id": "agility",
+          "name": "Evasion & Stealth",
+          "base": 10
+        },
+        "sourceCollection": "attributes"
+      },
+      "attributes": [
+        {
+          "id": "agility",
+          "name": "Evasion & Stealth",
+          "base": 10
+        }
+      ],
+      "mechanicalProfile": {
+        "domain": "attribute",
+        "operationalLifecycle": [
+          "validate-content-contract",
+          "resolve-context",
+          "expose-content-to-caller",
+          "record-use"
+        ],
+        "candidateEffectFamilies": [
+          "stealth"
+        ],
+        "completionStatus": "definition_ready_handler_required",
+        "assumptionsRequireReview": false
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "urban_fantasy_agility",
+      "kind": "definition",
+      "payload": {
+        "id": "agility",
+        "name": "Evasion & Stealth",
+        "base": 10
+      },
+      "provenance": {
+        "legacyId": "urban_fantasy",
+        "legacyCategory": "legacy-preset",
+        "sourceFile": "data/presets.js",
+        "snapshotFile": "legacy-presets/urban_fantasy.json",
+        "sourcePath": "attributes[1]",
+        "sourceHash": "d39b0a478d76381498bfc71306b58aabb29648448cdce794a66f3f14669fd157"
+      }
+    },
+    "sourceHash": "20214b6bee6d37a500245c68cfd12f8f318d3bded0ca8add6ebc0dc507410736",
+    "sourcePayloadHash": "df860e2179e44eebc9e1df648194f6e85554da3d5248a292c801703fa7f82237",
+    "legacyAliases": [
+      "urban_fantasy_agility"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "attributes",
+      "sourceFile": "urban_fantasy_agility.json",
+      "sourceFields": [
+        "base",
+        "id",
+        "name"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "attribute",
+      "subtype": "attribute",
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "adapted.attributes"
+        ],
+        "keywordCandidates": {
+          "tags": [
+            "stealth"
+          ],
+          "candidateEffectFamilies": [
+            "stealth"
+          ],
+          "evidence": "name-description-and-preserved-payload-keyword-match"
+        }
+      },
+      "executionLifecycle": [
+        "validate-content-contract",
+        "resolve-context",
+        "expose-content-to-caller",
+        "record-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "3ff579d9512f58721c15543677c6503568a83cc210760d1e50c03124b5f2ffbc"
+  }
+}

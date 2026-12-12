@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+const root=new URL('../',import.meta.url);
+const read=p=>fs.readFileSync(new URL(p,root),'utf8');
+const ui=read('main.js'),campaign=read('engine/campaign-creation.js'),draft=read('data/creation-draft.js'),composition=read('engine/world-composition.js');
+assert.match(ui,/NARRATIVE STYLE/);assert.match(ui,/How should the story be told\?/);assert.match(ui,/selectedNarrativeIds/);assert.match(ui,/Fine-tune selected styles/);
+assert.match(draft,/out\.worldComposition\.narrativeStyles/);assert.match(draft,/narrativeControls/);
+assert.match(composition,/narrativeControls:/);
+assert.match(campaign,/narrativeStyles:\[\.\.\.\(worldComposition\.selection\.narrativeStyles/);
+assert.match(campaign,/Narrative direction \(presentation only; never changes world mechanics or outcomes\)/);
+assert.match(campaign,/narrativeControls \|\| \{\}/);
+console.log('PASS Phase G2 narrative integration: selectable profiles, bounded overrides, draft persistence, campaign snapshot and presentation-only prompt directive.');

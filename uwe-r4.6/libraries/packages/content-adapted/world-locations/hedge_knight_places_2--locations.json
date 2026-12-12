@@ -1,0 +1,186 @@
+{
+  "id": "content.locations.hedge_knight_places_2",
+  "type": "world-location",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Wayfarer Arms Inn",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "locations"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/locations/hedge_knight_places_2.json",
+    "legacyIds": [
+      "locations:hedge_knight_places_2"
+    ],
+    "legacyCategory": "locations",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "No geographic structure or spatial mechanics are inferred beyond source fields.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "location": {
+      "name": "Wayfarer Arms Inn",
+      "sourceCollection": "locations",
+      "sourceField": "places",
+      "customFields": {
+        "name": "Wayfarer Arms Inn",
+        "sourceField": "places"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "hedge_knight_places_2",
+      "kind": "definition",
+      "payload": {
+        "name": "Wayfarer Arms Inn",
+        "sourceField": "places"
+      },
+      "provenance": {
+        "legacyId": "hedge_knight",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/hedge_knight.json",
+        "sourcePath": "pool.places[1]",
+        "sourceHash": "68e32175863b415ed0a0097bc100ada8f639cdfd38b088f9503db9f5be07066e"
+      }
+    },
+    "sourceHash": "75c9598e672a4e806fa4bea47a38b66114371fc3a9fc655a86cbf933311e7c1b",
+    "sourcePayloadHash": "ad5e547268885d4597c836f2eacddb58fb615f81d948888f983a5782d888fcdb",
+    "legacyAliases": [
+      "hedge_knight"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "locations",
+      "sourceFile": "hedge_knight_places_2.json",
+      "sourceFields": [
+        "name",
+        "sourceField"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "geography",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-spatial-identity",
+        "resolve-connections-and-access",
+        "read-campaign-control-state",
+        "emit-location-context"
+      ],
+      "executionReadiness": "mechanically_complete_assumption_bounded",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true,
+      "resolvedDesignDecisions": [
+        "runtime-transition-values",
+        "priority-or-conflict-policy"
+      ]
+    },
+    "mechanizationSourceHash": "ad5e547268885d4597c836f2eacddb58fb615f81d948888f983a5782d888fcdb",
+    "mechanicalCompletion": {
+      "completionVersion": "1.0.0",
+      "completionPhase": "H5.6k.1",
+      "completionMethod": "bounded_designed_completion",
+      "sourceFactsChanged": false,
+      "originalPayloadRetained": true,
+      "resolvedDecisions": [
+        {
+          "decision": "runtime-transition-values",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        },
+        {
+          "decision": "priority-or-conflict-policy",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        }
+      ],
+      "assumptions": [
+        "Generated behavior is a proposed standardized baseline, not recovered authorial intent.",
+        "No absent source fact, numerical resource pool, prerequisite, location coordinate, population or ownership is represented as source-defined.",
+        "Campaign-specific overrides may specialize this definition without changing the preserved legacy payload."
+      ],
+      "reviewStatus": "mechanically_complete_balance_or_context_review_required",
+      "requiresReview": true,
+      "transitionDefinition": {
+        "id": "content.locations.hedge_knight_places_2",
+        "domain": "geography",
+        "stateModel": "campaign-scoped-authoritative-state",
+        "transactional": true,
+        "aiPolicy": "may_propose_and_narrate_but_engine_validates_and_commits",
+        "idempotency": "same_event_id_applied_once",
+        "stateFields": [
+          "discovered",
+          "visited",
+          "currentOccupants",
+          "controllerId",
+          "condition",
+          "connectedLocationIds"
+        ],
+        "transitions": [
+          {
+            "event": "discover",
+            "guard": "location_exists",
+            "mutation": {
+              "discovered": true
+            }
+          },
+          {
+            "event": "enter",
+            "guard": "access_rules_pass_and_route_exists",
+            "mutation": "add_actor_to_currentOccupants"
+          },
+          {
+            "event": "leave",
+            "guard": "actor_present",
+            "mutation": "remove_actor_from_currentOccupants"
+          },
+          {
+            "event": "change_control",
+            "guard": "authorized_event_and_valid_controller",
+            "mutation": "set_controllerId"
+          },
+          {
+            "event": "change_condition",
+            "guard": "validated_world_event",
+            "mutation": "set_condition"
+          }
+        ],
+        "geographyPolicy": "coordinates_population_and_resources_are_source_defined_or_campaign_generated; never fabricate during transition"
+      },
+      "runtimeContract": "campaign-transition-v1"
+    }
+  }
+}

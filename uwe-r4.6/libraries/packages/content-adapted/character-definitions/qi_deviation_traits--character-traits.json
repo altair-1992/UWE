@@ -1,0 +1,203 @@
+{
+  "id": "content.character-traits.qi_deviation_traits",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "qi_deviation_traits",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "character-traits"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/character-traits/qi_deviation_traits.json",
+    "legacyIds": [
+      "character-traits:qi_deviation_traits"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "trait",
+      "name": "qi_deviation_traits",
+      "customFields": {
+        "legacyPayload": {
+          "labelA": "Deviation Type",
+          "labelB": "Meridian State",
+          "optionsA": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "volatile_qi",
+                "name": "Volatile Qi Core",
+                "mult": 1.35,
+                "weight": 5
+              },
+              {
+                "id": "blocked_meridian",
+                "name": "Blocked Meridian Path",
+                "mult": 0.9,
+                "weight": 15
+              }
+            ]
+          },
+          "optionsB": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "wild_surge",
+                "name": "Wild Power Surge",
+                "mult": 1.25,
+                "weight": 10
+              },
+              {
+                "id": "fragile_core",
+                "name": "Fragile Core",
+                "mult": 0.95,
+                "weight": 12
+              }
+            ]
+          }
+        },
+        "sourceCollection": "character-traits"
+      },
+      "mechanicalProfile": {
+        "domain": "trait",
+        "operationalLifecycle": [
+          "validate-content-contract",
+          "resolve-context",
+          "expose-content-to-caller",
+          "record-use"
+        ],
+        "candidateEffectFamilies": [
+          "resource-cultivation"
+        ],
+        "completionStatus": "definition_ready_handler_required",
+        "assumptionsRequireReview": false
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "qi_deviation_traits",
+      "kind": "definition",
+      "payload": {
+        "labelA": "Deviation Type",
+        "labelB": "Meridian State",
+        "optionsA": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "volatile_qi",
+              "name": "Volatile Qi Core",
+              "mult": 1.35,
+              "weight": 5
+            },
+            {
+              "id": "blocked_meridian",
+              "name": "Blocked Meridian Path",
+              "mult": 0.9,
+              "weight": 15
+            }
+          ]
+        },
+        "optionsB": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "wild_surge",
+              "name": "Wild Power Surge",
+              "mult": 1.25,
+              "weight": 10
+            },
+            {
+              "id": "fragile_core",
+              "name": "Fragile Core",
+              "mult": 0.95,
+              "weight": 12
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "legacyId": "qi_deviation",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/qi_deviation.json",
+        "sourcePath": "traits",
+        "sourceHash": "4f25a248e91a7ccbb2edf048e4275e5b166eedc6352eba784ccfb2fd13da059a"
+      }
+    },
+    "sourceHash": "8c747c2e52daf67094a7eb0da66da82f700110e04f5f37f69453b3202598b845",
+    "sourcePayloadHash": "ed945025209f180a00b8cdc9891fdb8ea1a84669f4c026c01c401207fbcc1ccb",
+    "legacyAliases": [
+      "qi_deviation_traits"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "character-traits",
+      "sourceFile": "qi_deviation_traits.json",
+      "sourceFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ],
+      "unmappedPayloadFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ]
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "trait",
+      "subtype": "trait",
+      "method": "context_inferred",
+      "confidence": "medium",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [
+            "resource-cultivation"
+          ],
+          "candidateEffectFamilies": [
+            "resource-cultivation"
+          ],
+          "evidence": "name-description-and-preserved-payload-keyword-match"
+        }
+      },
+      "executionLifecycle": [
+        "validate-content-contract",
+        "resolve-context",
+        "expose-content-to-caller",
+        "record-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "4f4294e63c0c00b8c7625c7881eee0f22df8ec3b5f3f35c2991685b32a081a5a"
+  }
+}

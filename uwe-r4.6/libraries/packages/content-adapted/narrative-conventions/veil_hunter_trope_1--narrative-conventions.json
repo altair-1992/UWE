@@ -1,0 +1,108 @@
+{
+  "id": "content.narrative-conventions.veil_hunter_trope_1",
+  "type": "narrative-convention",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Rogue spirit hunt",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "narrative-conventions"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/narrative-conventions/veil_hunter_trope_1.json",
+    "legacyIds": [
+      "narrative-conventions:veil_hunter_trope_1"
+    ],
+    "legacyCategory": "narrative-conventions",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Narrative convention is narration-only; no simulation or character mechanics are inferred.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "convention": {
+      "kind": "trope",
+      "value": "Rogue spirit hunt",
+      "label": "Rogue spirit hunt",
+      "application": "narrative-only",
+      "customFields": {
+        "type": "trope",
+        "value": "Rogue spirit hunt"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "veil_hunter_trope_1",
+      "kind": "definition",
+      "payload": {
+        "type": "trope",
+        "value": "Rogue spirit hunt"
+      },
+      "provenance": {
+        "legacyId": "veil_hunter",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/veil_hunter.json",
+        "sourcePath": "lore.tropes.items[0]",
+        "sourceHash": "ee220a117fece7d5cb5b81cdd121bd3502870f85ca589e55c6e73e841d175c60"
+      }
+    },
+    "sourceHash": "b06111a1431f7d187637973c9b1754cddf3dcabd53cd07e132d9d23188688e49",
+    "sourcePayloadHash": "6fd7d8f44a94c2ffd2d36a61dfbb0ca99da7f51b17e1c15273b0298c08d2c3af",
+    "legacyAliases": [
+      "veil_hunter"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "narrative-conventions",
+      "sourceFile": "veil_hunter_trope_1.json",
+      "sourceFields": [
+        "type",
+        "value"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "6fd7d8f44a94c2ffd2d36a61dfbb0ca99da7f51b17e1c15273b0298c08d2c3af"
+  }
+}

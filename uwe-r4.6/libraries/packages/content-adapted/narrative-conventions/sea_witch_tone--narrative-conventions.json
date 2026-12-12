@@ -1,0 +1,108 @@
+{
+  "id": "content.narrative-conventions.sea_witch_tone",
+  "type": "narrative-convention",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Tide magic, drowned bargains, coastal fear.",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "narrative-conventions"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/narrative-conventions/sea_witch_tone.json",
+    "legacyIds": [
+      "narrative-conventions:sea_witch_tone"
+    ],
+    "legacyCategory": "narrative-conventions",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Narrative convention is narration-only; no simulation or character mechanics are inferred.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "convention": {
+      "kind": "tone",
+      "value": "Tide magic, drowned bargains, coastal fear.",
+      "text": "Tide magic, drowned bargains, coastal fear.",
+      "application": "narrative-only",
+      "customFields": {
+        "type": "tone",
+        "text": "Tide magic, drowned bargains, coastal fear."
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "sea_witch_tone",
+      "kind": "definition",
+      "payload": {
+        "type": "tone",
+        "text": "Tide magic, drowned bargains, coastal fear."
+      },
+      "provenance": {
+        "legacyId": "sea_witch",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/sea_witch.json",
+        "sourcePath": "lore.tone",
+        "sourceHash": "599ed76633c9671cad57b4de5fe9b2c2354974d65623c2848a342db8c40994ab"
+      }
+    },
+    "sourceHash": "cea380ef7bc5449b2591ab6086283f1e6e1310fa46e6e2bd13d97583ff53c085",
+    "sourcePayloadHash": "feb8b4f56eaeb7c4a7e6b9ffcb8adb572c4c25b9b1b8dd4f4f73890276393b18",
+    "legacyAliases": [
+      "sea_witch"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "narrative-conventions",
+      "sourceFile": "sea_witch_tone.json",
+      "sourceFields": [
+        "text",
+        "type"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "ee43e387afb0ab94b4c12b0643216244c0674de3ff8e59a2c351d05152c10b9b"
+  }
+}

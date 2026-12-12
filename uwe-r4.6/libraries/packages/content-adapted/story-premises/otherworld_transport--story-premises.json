@@ -1,0 +1,179 @@
+{
+  "id": "content.story-premises.otherworld_transport",
+  "type": "story-premise",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Otherworld Transportation",
+  "description": "The protagonist is displaced into a different world through an unexplained or accidental transition.",
+  "tags": [
+    "arrival",
+    "legacy-migrated",
+    "story-premises"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/story-premises/otherworld_transport.json",
+    "legacyIds": [
+      "story-premises:otherworld_transport"
+    ],
+    "legacyCategory": "story-premises",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Story premise remains distinct from a starting scenario; source composition directives are preserved.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "premise": {
+      "name": "Otherworld Transportation",
+      "description": "The protagonist is displaced into a different world through an unexplained or accidental transition.",
+      "category": "arrival",
+      "categoryGroup": "special_conditions",
+      "compatibleWorlds": "*",
+      "requires": [],
+      "addsMechanics": [
+        "premise_otherworld_transport"
+      ],
+      "conflictsWith": [],
+      "overrides": [],
+      "ruleDirectives": [],
+      "creationFields": [],
+      "compatibilityMode": "warning",
+      "parameters": {
+        "intensity": "moderate",
+        "scope": "global"
+      },
+      "legacyPayload": {
+        "id": "otherworld_transport",
+        "name": "Otherworld Transportation",
+        "description": "The protagonist is displaced into a different world through an unexplained or accidental transition.",
+        "type": "story_premise",
+        "category": "arrival",
+        "compatibleWorlds": "*",
+        "addsMechanics": [
+          "premise_otherworld_transport"
+        ],
+        "tags": [
+          "arrival"
+        ],
+        "conflictsWith": [],
+        "requires": [],
+        "overrides": [],
+        "ruleDirectives": [],
+        "creationFields": [],
+        "categoryGroup": "special_conditions",
+        "compatibilityMode": "warning",
+        "parameters": {
+          "intensity": "moderate",
+          "scope": "global"
+        }
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "otherworld_transport",
+      "kind": "story-premise",
+      "payload": {
+        "id": "otherworld_transport",
+        "name": "Otherworld Transportation",
+        "description": "The protagonist is displaced into a different world through an unexplained or accidental transition.",
+        "type": "story_premise",
+        "category": "arrival",
+        "compatibleWorlds": "*",
+        "addsMechanics": [
+          "premise_otherworld_transport"
+        ],
+        "tags": [
+          "arrival"
+        ],
+        "conflictsWith": [],
+        "requires": [],
+        "overrides": [],
+        "ruleDirectives": [],
+        "creationFields": [],
+        "categoryGroup": "special_conditions",
+        "compatibilityMode": "warning",
+        "parameters": {
+          "intensity": "moderate",
+          "scope": "global"
+        }
+      },
+      "provenance": {
+        "legacyId": "otherworld_transport",
+        "legacyCategory": "story-premise",
+        "sourceFile": "engine/world-composition.js",
+        "snapshotFile": "story-premises/otherworld_transport.json",
+        "sourcePath": "",
+        "sourceHash": "2aec5d8f088a4c145aeb324e64accd300495e6493ee816be866d15701ad86630"
+      }
+    },
+    "sourceHash": "6155597f00e708f017554bca11eba4fe9af0b5d589528b69e08d9c491337f609",
+    "sourcePayloadHash": "2aec5d8f088a4c145aeb324e64accd300495e6493ee816be866d15701ad86630",
+    "legacyAliases": [
+      "otherworld_transport"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "story-premises",
+      "sourceFile": "otherworld_transport.json",
+      "sourceFields": [
+        "addsMechanics",
+        "category",
+        "categoryGroup",
+        "compatibilityMode",
+        "compatibleWorlds",
+        "conflictsWith",
+        "creationFields",
+        "description",
+        "id",
+        "name",
+        "overrides",
+        "parameters",
+        "requires",
+        "ruleDirectives",
+        "tags",
+        "type"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "b003384df2aae07b7ec71e740239318cfe1aec2999cf0abe76d395cd549724b0"
+  }
+}

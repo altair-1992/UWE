@@ -1,0 +1,132 @@
+{
+  "id": "source_legacy_variant_whaling_voyage",
+  "kind": "source-record-preservation",
+  "payload": {
+    "id": "whaling_voyage",
+    "name": "Whaling Voyage",
+    "tagline": "Harpoon the leviathan. Render the oil. Pray you return.",
+    "worldName": "Azure Reach — Whaling Voyage",
+    "lore": {
+      "premise": "You crew a whaling ship hunting leviathans for oil, bone, and ambergris. The voyage lasts years, the seas are cruel, and the leviathans fight back.",
+      "canon": {
+        "mode": "append",
+        "items": [
+          "Whaling ships are floating factories — blubber is rendered into oil on deck.",
+          "Leviathans are intelligent, vengeful, and dangerous to harpoon.",
+          "Whale oil lights every city lamp in the civilized world."
+        ]
+      },
+      "rules": {
+        "mode": "append",
+        "items": [
+          "A harpooned leviathan can drag a ship under in minutes.",
+          "Long voyages mean scurvy, mutiny, and madness."
+        ]
+      },
+      "tone": "Leviathan hunting, long voyages, Ahabian obsession.",
+      "tropes": {
+        "mode": "replace",
+        "items": [
+          "Harpoon gun",
+          "Leviathan chase",
+          "Try-works render",
+          "White whale obsession"
+        ]
+      }
+    },
+    "traits": {
+      "labelA": "Boat Role",
+      "labelB": "Voyage Stage",
+      "optionsA": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "harpooner",
+            "name": "Harpooner",
+            "mult": 1.25,
+            "weight": 7
+          },
+          {
+            "id": "line_coiler",
+            "name": "Line Coiler",
+            "mult": 1.1,
+            "weight": 12
+          }
+        ]
+      },
+      "optionsB": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "oil_render",
+            "name": "Oil Renderer",
+            "mult": 1.05,
+            "weight": 15
+          },
+          {
+            "id": "lookout",
+            "name": "Crow's Nest Lookout",
+            "mult": 1.15,
+            "weight": 9
+          }
+        ]
+      }
+    },
+    "origins": {
+      "mode": "append",
+      "items": [
+        {
+          "name": "Green Hand",
+          "stage": 0,
+          "resources": {}
+        },
+        {
+          "name": "Voyage Veteran",
+          "stage": 1,
+          "resources": {}
+        }
+      ]
+    },
+    "pool": {
+      "bodies": [
+        "Salt-Sprayed Frame",
+        "Whaler Build"
+      ],
+      "aptitudes": [
+        "Harpooning",
+        "Cutting-In"
+      ],
+      "techniques": [
+        "Harpoon Throw",
+        "Blubber Strip"
+      ],
+      "professions": [
+        "Whaler",
+        "Boatsteerer"
+      ],
+      "regions": [
+        "Whaling Grounds",
+        "Arctic Ice"
+      ],
+      "places": [
+        "Try-Works Deck",
+        "Sperm Whale Ground"
+      ]
+    },
+    "skin": {
+      "badge": "🐋",
+      "titles": {
+        "start": "Whaler"
+      }
+    },
+    "mainId": "seafaring"
+  },
+  "provenance": {
+    "legacyId": "whaling_voyage",
+    "legacyCategory": "legacy-variant",
+    "sourceFile": "data/preset-variants.js",
+    "snapshotFile": "variants/whaling_voyage.json",
+    "sourcePath": "",
+    "sourceHash": "339c1b0b5bc12e134ff1a46a61deba9151ee78444f64392b6a1c1dfef6608563"
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "id": "content.character-traits.veil_hunter_aptitudes_1",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Spirit & Shadow Bargains",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "character-traits"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/character-traits/veil_hunter_aptitudes_1.json",
+    "legacyIds": [
+      "character-traits:veil_hunter_aptitudes_1"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "aptitude",
+      "name": "Spirit & Shadow Bargains",
+      "customFields": {
+        "legacyPayload": {
+          "name": "Spirit & Shadow Bargains",
+          "sourceField": "aptitudes"
+        },
+        "sourceCollection": "character-traits",
+        "sourceField": "aptitudes"
+      },
+      "mechanicalProfile": {
+        "domain": "aptitude",
+        "operationalLifecycle": [
+          "validate-content-contract",
+          "resolve-context",
+          "expose-content-to-caller",
+          "record-use"
+        ],
+        "candidateEffectFamilies": [],
+        "completionStatus": "definition_ready_handler_required",
+        "assumptionsRequireReview": true
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "veil_hunter_aptitudes_1",
+      "kind": "definition",
+      "payload": {
+        "name": "Spirit & Shadow Bargains",
+        "sourceField": "aptitudes"
+      },
+      "provenance": {
+        "legacyId": "veil_hunter",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/veil_hunter.json",
+        "sourcePath": "pool.aptitudes[0]",
+        "sourceHash": "ee220a117fece7d5cb5b81cdd121bd3502870f85ca589e55c6e73e841d175c60"
+      }
+    },
+    "sourceHash": "ff74233dc91fbf6b6bcd6a8d108c779a67680bac27bac285b7b412e02a1d24a2",
+    "sourcePayloadHash": "634674aff8a8bd0d4267b3b51d548f8cd48efc34bd83ad238e0e45e042a9409a",
+    "legacyAliases": [
+      "veil_hunter_aptitudes_1"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "character-traits",
+      "sourceFile": "veil_hunter_aptitudes_1.json",
+      "sourceFields": [
+        "name",
+        "sourceField"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "aptitude",
+      "subtype": "aptitude",
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-content-contract",
+        "resolve-context",
+        "expose-content-to-caller",
+        "record-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "634674aff8a8bd0d4267b3b51d548f8cd48efc34bd83ad238e0e45e042a9409a"
+  }
+}

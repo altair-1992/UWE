@@ -1,0 +1,129 @@
+{
+  "id": "content.character-traits.modern_cultivation_aptitudes_1",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Urban Qi Sense",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "character-traits"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/character-traits/modern_cultivation_aptitudes_1.json",
+    "legacyIds": [
+      "character-traits:modern_cultivation_aptitudes_1"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "aptitude",
+      "name": "Urban Qi Sense",
+      "customFields": {
+        "legacyPayload": {
+          "name": "Urban Qi Sense",
+          "sourceField": "aptitudes"
+        },
+        "sourceCollection": "character-traits",
+        "sourceField": "aptitudes"
+      },
+      "mechanicalProfile": {
+        "domain": "aptitude",
+        "operationalLifecycle": [
+          "validate-content-contract",
+          "resolve-context",
+          "expose-content-to-caller",
+          "record-use"
+        ],
+        "candidateEffectFamilies": [
+          "resource-cultivation"
+        ],
+        "completionStatus": "definition_ready_handler_required",
+        "assumptionsRequireReview": false
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "modern_cultivation_aptitudes_1",
+      "kind": "definition",
+      "payload": {
+        "name": "Urban Qi Sense",
+        "sourceField": "aptitudes"
+      },
+      "provenance": {
+        "legacyId": "modern_cultivation",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/modern_cultivation.json",
+        "sourcePath": "pool.aptitudes[0]",
+        "sourceHash": "6a1cf9278f30ebc5b3414a8a4edaf566094ff1d5a8caea4b92ade48ffc3ac30b"
+      }
+    },
+    "sourceHash": "db5f341c9a8abc64e06b84278f269a7fa270054d3d65fdd95c97be6cac8d1e3d",
+    "sourcePayloadHash": "c0dcf4fc209250b80725494a1c6323fc65ddf962a52f5378c849fa77ea21a2b4",
+    "legacyAliases": [
+      "modern_cultivation_aptitudes_1"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "character-traits",
+      "sourceFile": "modern_cultivation_aptitudes_1.json",
+      "sourceFields": [
+        "name",
+        "sourceField"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "aptitude",
+      "subtype": "aptitude",
+      "method": "context_inferred",
+      "confidence": "medium",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [
+            "resource-cultivation"
+          ],
+          "candidateEffectFamilies": [
+            "resource-cultivation"
+          ],
+          "evidence": "name-description-and-preserved-payload-keyword-match"
+        }
+      },
+      "executionLifecycle": [
+        "validate-content-contract",
+        "resolve-context",
+        "expose-content-to-caller",
+        "record-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "c0dcf4fc209250b80725494a1c6323fc65ddf962a52f5378c849fa77ea21a2b4"
+  }
+}

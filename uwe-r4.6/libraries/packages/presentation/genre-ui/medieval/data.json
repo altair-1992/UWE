@@ -1,0 +1,272 @@
+{
+  "id": "genre-ui.medieval",
+  "type": "presentation-overlay",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "medieval presentation profile",
+  "description": "Migrated Beta 2 presentation package: medieval presentation profile.",
+  "provenance": {
+    "origin": "UWE Beta 2 legacy presentation",
+    "sourceFile": "data/genre-ui-dictionary.js",
+    "legacyIds": [
+      "genre-ui:medieval"
+    ],
+    "notes": "H5.3 semantic presentation migration. Original source snapshots remain immutable; CSS/runtime authority is not switched in this phase."
+  },
+  "dependencies": [],
+  "compatibility": {},
+  "status": "legacy-preserved",
+  "tags": [
+    "presentation",
+    "legacy-migrated",
+    "presentation-overlay"
+  ],
+  "definition": {
+    "layers": [
+      {
+        "sourceId": "genre-ui.medieval",
+        "layerType": "global",
+        "priority": 40,
+        "enabled": true
+      }
+    ],
+    "compositionVersion": 1,
+    "profileId": "medieval",
+    "legacyPayload": {
+      "skinBadge": "IRON & CROWN // REALM",
+      "emblem": "🛡️",
+      "setupTitle": "Swear Oath & Take the Field",
+      "setupSub": "Shape your birthright, lordship or guild, border holding, and campaign oath.",
+      "statusTitle": "Lordship, Martial & House Status",
+      "statusSub": "Standing, levies, coin, honor, and holding deeds.",
+      "atlasTitle": "Realm Map & Trade Roads",
+      "atlasSub": "Keeps, towns, marches, and supply routes.",
+      "codexTitle": "Heraldry Codex & Houses",
+      "codexSub": "Lords, knights, guilds, and notable holdings.",
+      "archiveTitle": "Campaign Annals & Deeds",
+      "archiveSub": "Recorded days, battles, treaties, and milestones.",
+      "navIcons": {
+        "Story": "⚔️",
+        "Status": "🛡️",
+        "Atlas": "🗺️",
+        "Codex": "⚜️",
+        "Archive": "📜"
+      },
+      "navLabels": {
+        "Story": "Campaign",
+        "Status": "House",
+        "Atlas": "Map",
+        "Codex": "Heraldry",
+        "Archive": "Annals"
+      },
+      "statusLabels": {
+        "identityHeading": "⚜️ BIRTHRIGHT, OATH & TEMPER",
+        "vitalsHeading": "⚜️ PROWESS, LEVIES & COIN",
+        "detailsHeading": "⚜️ ARMS, OATHS & RETINUE",
+        "xpLabel": "Renown",
+        "locLabel": "Holding"
+      },
+      "statusTabs": [
+        {
+          "id": "OVERVIEW",
+          "icon": "🛡️",
+          "label": "Lordship"
+        },
+        {
+          "id": "DETAILS",
+          "icon": "⚔️",
+          "label": "Arms & Retinue"
+        },
+        {
+          "id": "RELATIONSHIPS",
+          "icon": "💞",
+          "label": "Consorts & Kin"
+        },
+        {
+          "id": "HOUSE",
+          "icon": "🏰",
+          "label": "Keep & Levies"
+        },
+        {
+          "id": "TRIBULATION",
+          "icon": "📜",
+          "label": "Oaths & Honor"
+        },
+        {
+          "id": "CHRONICLE",
+          "icon": "⚜️",
+          "label": "Battle Deeds"
+        },
+        {
+          "id": "GARRISON_SUPPLY",
+          "icon": "🌾",
+          "label": "Levies & Supply"
+        },
+        {
+          "id": "FEALTY_OATHS",
+          "icon": "🤝",
+          "label": "Fealty & Treaties"
+        }
+      ],
+      "codexTabs": [
+        {
+          "id": "HOUSES",
+          "icon": "⚜️",
+          "label": "Houses & Lords"
+        },
+        {
+          "id": "ARMS",
+          "icon": "🗡️",
+          "label": "Arms & Guilds"
+        },
+        {
+          "id": "ROADS",
+          "icon": "🛤️",
+          "label": "Keeps & Roads"
+        },
+        {
+          "id": "OATHS",
+          "icon": "📜",
+          "label": "Retinue & Kin"
+        },
+        {
+          "id": "ORDERS",
+          "icon": "🛡️",
+          "label": "Knightly Orders"
+        },
+        {
+          "id": "CHRONICLES_BOOK",
+          "icon": "✒️",
+          "label": "Realm Chronicles"
+        }
+      ],
+      "atlasTabs": [
+        {
+          "id": "CHART",
+          "icon": "🗺️",
+          "label": "Realm Map"
+        },
+        {
+          "id": "MAP",
+          "icon": "🗺️",
+          "label": "Realm Map"
+        },
+        {
+          "id": "GEOGRAPHY",
+          "icon": "🌍",
+          "label": "Realm Geography"
+        },
+        {
+          "id": "ROUTES",
+          "icon": "🛤️",
+          "label": "March & Trade Roads"
+        },
+        {
+          "id": "DOMAINS",
+          "icon": "🏰",
+          "label": "Lordships & Keeps"
+        },
+        {
+          "id": "LOG_PLACE",
+          "icon": "➕",
+          "label": "Log Keep / Town"
+        }
+      ],
+      "archiveTabs": [
+        {
+          "id": "ANNALS",
+          "icon": "📜",
+          "label": "Annals"
+        },
+        {
+          "id": "DEEDS",
+          "icon": "⚔️",
+          "label": "Deeds & Oaths"
+        },
+        {
+          "id": "PLACES",
+          "icon": "🗺️",
+          "label": "March Map"
+        },
+        {
+          "id": "CHRONICLE_STATS",
+          "icon": "🛡️",
+          "label": "Realm Ledger"
+        },
+        {
+          "id": "BONDS_LOG",
+          "icon": "⚜️",
+          "label": "Houses & Kin"
+        },
+        {
+          "id": "MEMORY_RECAPS",
+          "icon": "📜",
+          "label": "Annals Recaps"
+        }
+      ],
+      "archiveLabels": {
+        "turnPrefix": "DAY",
+        "beginLabel": "Taking the Field",
+        "categoryHeading": "Deeds & Campaign Milestones"
+      },
+      "gridTopics": [
+        {
+          "id": "01",
+          "icon": "🌐",
+          "alias": "Preset",
+          "name": "Genre & Pacing",
+          "hint": "Choose world ruleset and story cadence."
+        },
+        {
+          "id": "02",
+          "icon": "⚖️",
+          "alias": "Canon",
+          "name": "World Rules",
+          "hint": "Core laws, faction dynamics, and world canon."
+        },
+        {
+          "id": "03",
+          "icon": "✨",
+          "alias": "Aptitude",
+          "name": "Body, Aptitude & Arts",
+          "hint": "Starting body, aptitude, personality, profession, and arts."
+        },
+        {
+          "id": "04",
+          "icon": "🧭",
+          "alias": "Atlas",
+          "name": "Starting Locale",
+          "hint": "Initial region, city, or sector."
+        },
+        {
+          "id": "05",
+          "icon": "🎭",
+          "alias": "Hero",
+          "name": "Identity & Persona",
+          "hint": "Name, age, archetype, and ambition."
+        },
+        {
+          "id": "06",
+          "icon": "🏷️",
+          "alias": "Origin",
+          "name": "Origin & Faction",
+          "hint": "Starting background and faction rank."
+        },
+        {
+          "id": "07",
+          "icon": "🏛️",
+          "alias": "Lineage",
+          "name": "House & Bonds",
+          "hint": "Clan/crew name, companions, and ventures."
+        },
+        {
+          "id": "08",
+          "icon": "🎬",
+          "alias": "Hook",
+          "name": "Opening Scene",
+          "hint": "Initial situation and lore notes."
+        }
+      ]
+    }
+  }
+}

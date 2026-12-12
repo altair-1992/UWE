@@ -1,0 +1,62 @@
+{
+  "id": "content.scenarios.refugee_crossing",
+  "type": "starting-scenario",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Refugee Crossing",
+  "description": "The character travels with a displaced group seeking safety.",
+  "tags": [
+    "h5.6-authored",
+    "starter-library",
+    "scenarios",
+    "h5.6g-scenario"
+  ],
+  "provenance": {
+    "origin": "uwe-authored-starter-library",
+    "sourceFile": "libraries/scenarios/refugee_crossing.json",
+    "transformation": "h5.6g-scenario-curated-definition-v1",
+    "notes": [
+      "New authored baseline definition; not inferred from legacy name-only records.",
+      "System-neutral template; campaign rules and engines determine concrete mechanics."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Cross-foundation by default; campaigns may add explicit compatibility constraints."
+    ]
+  },
+  "contributions": {
+    "scenario": {
+      "name": "Refugee Crossing",
+      "premise": "The character travels with a displaced group seeking safety.",
+      "openingState": {
+        "entryMode": "migration",
+        "threatLevel": "high",
+        "time": "campaign-defined",
+        "location": "selected-or-generated",
+        "playerAgency": "unrestricted-within-world-rules",
+        "initialEvents": [],
+        "startingResources": "character-and-campaign-defined"
+      },
+      "locationRefs": [],
+      "characterRequirements": [],
+      "factionRefs": [],
+      "eventRefs": [],
+      "tags": [
+        "refugees",
+        "migration"
+      ],
+      "continuity": {
+        "worldStateMustBeGeneratedOrImported": true,
+        "noUntrackedStateMutation": true
+      },
+      "customization": "all-opening-details-editable-before-campaign-start"
+    }
+  },
+  "status": "experimental",
+  "extensions": {
+    "completeness": "gameplay-ready-baseline",
+    "runtimeActivation": "catalogued-experimental-h5.6l"
+  }
+}

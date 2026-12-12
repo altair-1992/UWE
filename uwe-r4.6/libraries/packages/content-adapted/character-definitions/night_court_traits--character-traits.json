@@ -1,0 +1,197 @@
+{
+  "id": "content.character-traits.night_court_traits",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "night_court_traits",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "character-traits"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/character-traits/night_court_traits.json",
+    "legacyIds": [
+      "character-traits:night_court_traits"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "trait",
+      "name": "night_court_traits",
+      "customFields": {
+        "legacyPayload": {
+          "labelA": "Court Affiliation",
+          "labelB": "Veil Gift",
+          "optionsA": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "unseelie",
+                "name": "Unseelie Emissary",
+                "mult": 1.25,
+                "weight": 6
+              },
+              {
+                "id": "seelie",
+                "name": "Seelie Envoy",
+                "mult": 1.15,
+                "weight": 8
+              }
+            ]
+          },
+          "optionsB": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "veil_sight",
+                "name": "True Veil Sight",
+                "mult": 1.1,
+                "weight": 10
+              },
+              {
+                "id": "glamour",
+                "name": "Minor Glamour",
+                "mult": 1.05,
+                "weight": 12
+              }
+            ]
+          }
+        },
+        "sourceCollection": "character-traits"
+      },
+      "mechanicalProfile": {
+        "domain": "trait",
+        "operationalLifecycle": [
+          "validate-content-contract",
+          "resolve-context",
+          "expose-content-to-caller",
+          "record-use"
+        ],
+        "candidateEffectFamilies": [],
+        "completionStatus": "definition_ready_handler_required",
+        "assumptionsRequireReview": true
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "night_court_traits",
+      "kind": "definition",
+      "payload": {
+        "labelA": "Court Affiliation",
+        "labelB": "Veil Gift",
+        "optionsA": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "unseelie",
+              "name": "Unseelie Emissary",
+              "mult": 1.25,
+              "weight": 6
+            },
+            {
+              "id": "seelie",
+              "name": "Seelie Envoy",
+              "mult": 1.15,
+              "weight": 8
+            }
+          ]
+        },
+        "optionsB": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "veil_sight",
+              "name": "True Veil Sight",
+              "mult": 1.1,
+              "weight": 10
+            },
+            {
+              "id": "glamour",
+              "name": "Minor Glamour",
+              "mult": 1.05,
+              "weight": 12
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "legacyId": "night_court",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/night_court.json",
+        "sourcePath": "traits",
+        "sourceHash": "ba7b8f50a083f89c1c434a80353a07ae20bea69e749846aec1a8c0c09624032d"
+      }
+    },
+    "sourceHash": "2e11bce3282daed88ad94bf125a45529de6e0e8da867f014785ff7e479cee438",
+    "sourcePayloadHash": "213d7789e1885fab9f51997e923b09a578084edab7c73e42e0c64907e1c2403e",
+    "legacyAliases": [
+      "night_court_traits"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "character-traits",
+      "sourceFile": "night_court_traits.json",
+      "sourceFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ],
+      "unmappedPayloadFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ]
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "trait",
+      "subtype": "trait",
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-content-contract",
+        "resolve-context",
+        "expose-content-to-caller",
+        "record-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "d154ed1b203fb8a3ca20c1db2cadf126d4cecd13b19360227b9dcff33b5794d9"
+  }
+}

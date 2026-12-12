@@ -1,0 +1,140 @@
+{
+  "id": "content.attributes.medieval_diplomacy",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Diplomacy & Rhetoric",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "attributes"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/attributes/medieval_diplomacy.json",
+    "legacyIds": [
+      "attributes:medieval_diplomacy"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "attribute",
+      "name": "Diplomacy & Rhetoric",
+      "customFields": {
+        "legacyPayload": {
+          "id": "diplomacy",
+          "name": "Diplomacy & Rhetoric",
+          "base": 10
+        },
+        "sourceCollection": "attributes"
+      },
+      "attributes": [
+        {
+          "id": "diplomacy",
+          "name": "Diplomacy & Rhetoric",
+          "base": 10
+        }
+      ],
+      "mechanicalProfile": {
+        "domain": "attribute",
+        "operationalLifecycle": [
+          "validate-content-contract",
+          "resolve-context",
+          "expose-content-to-caller",
+          "record-use"
+        ],
+        "candidateEffectFamilies": [
+          "diplomacy"
+        ],
+        "completionStatus": "definition_ready_handler_required",
+        "assumptionsRequireReview": false
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "medieval_diplomacy",
+      "kind": "definition",
+      "payload": {
+        "id": "diplomacy",
+        "name": "Diplomacy & Rhetoric",
+        "base": 10
+      },
+      "provenance": {
+        "legacyId": "medieval",
+        "legacyCategory": "legacy-preset",
+        "sourceFile": "data/presets.js",
+        "snapshotFile": "legacy-presets/medieval.json",
+        "sourcePath": "attributes[2]",
+        "sourceHash": "1b43726595ca61e2f479464df0a24c220992e9709b17a33e00945ff71ecfee93"
+      }
+    },
+    "sourceHash": "c3fca6452f0cfb7cc128b62490de536343f6b45ef9a084b5043100587632a20e",
+    "sourcePayloadHash": "e19d6f745846430ebb256b4d081c5f60f070092bb4abba98b29ba7fcf05ecb51",
+    "legacyAliases": [
+      "medieval_diplomacy"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "attributes",
+      "sourceFile": "medieval_diplomacy.json",
+      "sourceFields": [
+        "base",
+        "id",
+        "name"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "attribute",
+      "subtype": "attribute",
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "adapted.attributes"
+        ],
+        "keywordCandidates": {
+          "tags": [
+            "diplomacy"
+          ],
+          "candidateEffectFamilies": [
+            "diplomacy"
+          ],
+          "evidence": "name-description-and-preserved-payload-keyword-match"
+        }
+      },
+      "executionLifecycle": [
+        "validate-content-contract",
+        "resolve-context",
+        "expose-content-to-caller",
+        "record-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "4d44089e9e9c411c3869ac640c873c13fd4021e5dc68348e5f010a84cb101496"
+  }
+}

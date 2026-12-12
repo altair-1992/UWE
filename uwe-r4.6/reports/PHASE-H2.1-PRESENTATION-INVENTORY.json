@@ -1,0 +1,962 @@
+{
+  "milestone": "H2.1",
+  "source_baseline": "UWE-v2.0-beta2-phase-H1.3-registry-engine-source.zip",
+  "themes": {
+    "selectable_theme_options": [
+      {
+        "id": "dark",
+        "label": "Emerald Dark (Default)"
+      },
+      {
+        "id": "light",
+        "label": "Parchment Light"
+      },
+      {
+        "id": "cyber-neon",
+        "label": "Cyber Neon"
+      },
+      {
+        "id": "crimson-dark",
+        "label": "Crimson Dark"
+      },
+      {
+        "id": "obsidian-slate",
+        "label": "Obsidian Slate"
+      },
+      {
+        "id": "midnight-blue",
+        "label": "Midnight Blue"
+      },
+      {
+        "id": "royal-purple",
+        "label": "Royal Purple"
+      },
+      {
+        "id": "forest-moss",
+        "label": "Forest Moss"
+      },
+      {
+        "id": "ocean-teal",
+        "label": "Ocean Teal"
+      },
+      {
+        "id": "amoled-black",
+        "label": "AMOLED Black"
+      },
+      {
+        "id": "nord-frost",
+        "label": "Nord Frost"
+      },
+      {
+        "id": "sepia-paper",
+        "label": "Sepia Paper (Light)"
+      },
+      {
+        "id": "rose-quartz",
+        "label": "Rose Quartz (Light)"
+      }
+    ],
+    "selectable_theme_option_count": 13,
+    "css_named_theme_overrides": [
+      {
+        "id": "light",
+        "tokens": {
+          "--bg": "#F4EFE6",
+          "--surface": "#ECE5D8",
+          "--card": "#FFFDF9",
+          "--card-elev": "#F7F1E5",
+          "--bd": "#DFD6C7",
+          "--bd-strong": "#C5B8A2",
+          "--ac": "#8C5E1A",
+          "--fg": "#1F2421",
+          "--mut": "#5E6862"
+        },
+        "source": "styles.css"
+      },
+      {
+        "id": "cyber-neon",
+        "tokens": {
+          "--bg": "#050814",
+          "--surface": "#090F24",
+          "--card": "#101936",
+          "--card-elev": "#16234A",
+          "--bd": "#152245",
+          "--bd-strong": "#22376E",
+          "--ac": "#00E5FF",
+          "--fg": "#E0F7FC",
+          "--mut": "#78A0C0"
+        },
+        "source": "styles.css"
+      },
+      {
+        "id": "crimson-dark",
+        "tokens": {
+          "--bg": "#14080A",
+          "--surface": "#1F0C10",
+          "--card": "#2B1217",
+          "--card-elev": "#3A171E",
+          "--bd": "#36141B",
+          "--bd-strong": "#54202A",
+          "--ac": "#E63946",
+          "--fg": "#FCE8EA",
+          "--mut": "#B87D86"
+        },
+        "source": "styles.css"
+      },
+      {
+        "id": "obsidian-slate",
+        "tokens": {
+          "--bg": "#121212",
+          "--surface": "#1A1A1A",
+          "--card": "#252525",
+          "--card-elev": "#2F2F2F",
+          "--bd": "#2C2C2C",
+          "--bd-strong": "#424242",
+          "--ac": "#E5C158",
+          "--fg": "#F0F0F0",
+          "--mut": "#A0A0A0"
+        },
+        "source": "styles.css"
+      },
+      {
+        "id": "midnight-blue",
+        "tokens": {
+          "--bg": "#070B1A",
+          "--surface": "#0C1226",
+          "--card": "#111A33",
+          "--card-elev": "#17234A",
+          "--bd": "#1C2A52",
+          "--bd-strong": "#2C4180",
+          "--ac": "#6EA8FF",
+          "--fg": "#E6ECFA",
+          "--mut": "#8D9BBF"
+        },
+        "source": "styles.css"
+      },
+      {
+        "id": "royal-purple",
+        "tokens": {
+          "--bg": "#0F0818",
+          "--surface": "#170D26",
+          "--card": "#1F1233",
+          "--card-elev": "#2B1A47",
+          "--bd": "#2D1B4A",
+          "--bd-strong": "#46286F",
+          "--ac": "#C792FF",
+          "--fg": "#F1E8FC",
+          "--mut": "#A58BC4"
+        },
+        "source": "styles.css"
+      },
+      {
+        "id": "forest-moss",
+        "tokens": {
+          "--bg": "#0A120A",
+          "--surface": "#101C10",
+          "--card": "#152615",
+          "--card-elev": "#1C331C",
+          "--bd": "#1F361F",
+          "--bd-strong": "#2F5330",
+          "--ac": "#8BC46A",
+          "--fg": "#E8F2E3",
+          "--mut": "#92AA8B"
+        },
+        "source": "styles.css"
+      },
+      {
+        "id": "ocean-teal",
+        "tokens": {
+          "--bg": "#06161A",
+          "--surface": "#0A2128",
+          "--card": "#0E2B34",
+          "--card-elev": "#143A45",
+          "--bd": "#17404B",
+          "--bd-strong": "#226272",
+          "--ac": "#3CCFCF",
+          "--fg": "#E3F6F6",
+          "--mut": "#86B3B8"
+        },
+        "source": "styles.css"
+      },
+      {
+        "id": "amoled-black",
+        "tokens": {
+          "--bg": "#000000",
+          "--surface": "#0A0A0A",
+          "--card": "#111111",
+          "--card-elev": "#1A1A1A",
+          "--bd": "#1E1E1E",
+          "--bd-strong": "#333333",
+          "--ac": "#FFB300",
+          "--fg": "#F5F5F5",
+          "--mut": "#9A9A9A"
+        },
+        "source": "styles.css"
+      },
+      {
+        "id": "nord-frost",
+        "tokens": {
+          "--bg": "#1E2430",
+          "--surface": "#252C3A",
+          "--card": "#2B3344",
+          "--card-elev": "#343E54",
+          "--bd": "#36405A",
+          "--bd-strong": "#4C5A7D",
+          "--ac": "#88C0D0",
+          "--fg": "#ECEFF4",
+          "--mut": "#9AA7BF"
+        },
+        "source": "styles.css"
+      },
+      {
+        "id": "sepia-paper",
+        "tokens": {
+          "--bg": "#F1E4C8",
+          "--surface": "#E8D8B6",
+          "--card": "#FAF0DA",
+          "--card-elev": "#F4E6C6",
+          "--bd": "#D6C39A",
+          "--bd-strong": "#B89F6E",
+          "--ac": "#7A4A12",
+          "--fg": "#2B2114",
+          "--mut": "#6B5A3E"
+        },
+        "source": "styles.css"
+      },
+      {
+        "id": "rose-quartz",
+        "tokens": {
+          "--bg": "#FBEFF1",
+          "--surface": "#F4DFE3",
+          "--card": "#FFF8F9",
+          "--card-elev": "#FBE9ED",
+          "--bd": "#EBCCD3",
+          "--bd-strong": "#D6A5B0",
+          "--ac": "#A8324F",
+          "--fg": "#2A1A1E",
+          "--mut": "#7A5A62"
+        },
+        "source": "styles.css"
+      }
+    ],
+    "css_named_theme_override_count": 12,
+    "default_dark_palette_tokens": {
+      "--bg": "#07110E",
+      "--surface": "#0B1915",
+      "--card": "#0E201A",
+      "--card-elev": "#132A22",
+      "--bd": "#173027",
+      "--bd-strong": "#23473A",
+      "--ac": "#C9A24B",
+      "--fg": "#E6EFEA",
+      "--mut": "#8FA89E"
+    },
+    "theme_token_names": [
+      "--ac",
+      "--bd",
+      "--bd-strong",
+      "--bg",
+      "--card",
+      "--card-elev",
+      "--fg",
+      "--mut",
+      "--surface"
+    ],
+    "genre_accent_overrides": [
+      "cultivation",
+      "curse_sorcery",
+      "dungeon_core",
+      "game_system",
+      "grimdark",
+      "hunter_gate",
+      "isekai",
+      "magic_academy",
+      "medieval",
+      "murim",
+      "post_apocalyptic",
+      "regression",
+      "scifi",
+      "seafaring",
+      "shonen",
+      "steampunk_mystery",
+      "tower_climbing",
+      "urban_fantasy",
+      "villainess",
+      "wuxia",
+      "xuanhuan"
+    ],
+    "genre_accent_override_count": 21,
+    "genre_theme_sync_setting": "cfg.genreThemeSync; appearance settings can sync accent with selected genre"
+  },
+  "narrative_presentation": {
+    "text_styles": [
+      {
+        "id": "classic",
+        "label": "Classic (Default)"
+      },
+      {
+        "id": "novel",
+        "label": "Novel (indented, justified serif)"
+      },
+      {
+        "id": "webnovel",
+        "label": "Web Novel (airy paragraphs)"
+      },
+      {
+        "id": "screenplay",
+        "label": "Screenplay (mono, indented dialogue)"
+      },
+      {
+        "id": "terminal",
+        "label": "Terminal (mono, accent text)"
+      },
+      {
+        "id": "manuscript",
+        "label": "Manuscript (drop cap)"
+      },
+      {
+        "id": "minimal",
+        "label": "Minimal (no colored dialogue)"
+      },
+      {
+        "id": "compact",
+        "label": "Compact"
+      },
+      {
+        "id": "bold",
+        "label": "Bold Dialogue"
+      }
+    ],
+    "text_style_count": 9,
+    "css_text_style_selectors": [
+      "bold",
+      "compact",
+      "manuscript",
+      "minimal",
+      "novel",
+      "screenplay",
+      "terminal",
+      "webnovel"
+    ],
+    "chat_layout_options": [
+      "classic",
+      "bubbles",
+      "terminal",
+      "novel"
+    ],
+    "system_message_display_options": [
+      "window",
+      "banner",
+      "plain"
+    ],
+    "font_family_options": [
+      "sans",
+      "serif",
+      "mono"
+    ],
+    "font_size_range": [
+      12,
+      22
+    ]
+  },
+  "genre_ui_dictionary": {
+    "profile_count": 26,
+    "profiles": {
+      "generic": {
+        "skinBadge": "SANDBOX // CORE",
+        "emblem": "❖",
+        "primary_navigation_count": 5,
+        "navigation_ids": [
+          "Story",
+          "Status",
+          "Atlas",
+          "Codex",
+          "Archive"
+        ],
+        "status_tab_count": 8,
+        "codex_tab_count": 6,
+        "atlas_tab_count": 6,
+        "archive_tab_count": 6,
+        "creation_topic_count": 8
+      },
+      "cultivation": {
+        "skinBadge": "HEAVENLY DAO // XIANXIA",
+        "emblem": "☯",
+        "primary_navigation_count": 5,
+        "navigation_ids": [
+          "Story",
+          "Status",
+          "Atlas",
+          "Codex",
+          "Archive"
+        ],
+        "status_tab_count": 8,
+        "codex_tab_count": 6,
+        "atlas_tab_count": 6,
+        "archive_tab_count": 6,
+        "creation_topic_count": 8
+      },
+      "hunter_gate": {
+        "skinBadge": "MANA GATE // AWAKENED",
+        "emblem": "⚔",
+        "primary_navigation_count": 5,
+        "navigation_ids": [
+          "Story",
+          "Status",
+          "Atlas",
+          "Codex",
+          "Archive"
+        ],
+        "status_tab_count": 8,
+        "codex_tab_count": 6,
+        "atlas_tab_count": 6,
+        "archive_tab_count": 6,
+        "creation_topic_count": 8
+      },
+      "tower_climbing": {
+        "skinBadge": "SPIRE ASCENT // TRIALS",
+        "emblem": "🗼",
+        "primary_navigation_count": 5,
+        "navigation_ids": [
+          "Story",
+          "Status",
+          "Atlas",
+          "Codex",
+          "Archive"
+        ],
+        "status_tab_count": 8,
+        "codex_tab_count": 6,
+        "atlas_tab_count": 6,
+        "archive_tab_count": 6,
+        "creation_topic_count": 8
+      },
+      "isekai": {
+        "skinBadge": "ROYAL ARCANA // OTHERWORLD",
+        "emblem": "👑",
+        "primary_navigation_count": 5,
+        "navigation_ids": [
+          "Story",
+          "Status",
+          "Atlas",
+          "Codex",
+          "Archive"
+        ],
+        "status_tab_count": 8,
+        "codex_tab_count": 6,
+        "atlas_tab_count": 6,
+        "archive_tab_count": 6,
+        "creation_topic_count": 8
+      },
+      "medieval": {
+        "skinBadge": "IRON & CROWN // REALM",
+        "emblem": "🛡️",
+        "primary_navigation_count": 5,
+        "navigation_ids": [
+          "Story",
+          "Status",
+          "Atlas",
+          "Codex",
+          "Archive"
+        ],
+        "status_tab_count": 8,
+        "codex_tab_count": 6,
+        "atlas_tab_count": 6,
+        "archive_tab_count": 6,
+        "creation_topic_count": 8
+      },
+      "scifi": {
+        "skinBadge": "FRONTIER TELEMETRY // CYBER",
+        "emblem": "🛰",
+        "primary_navigation_count": 5,
+        "navigation_ids": [
+          "Story",
+          "Status",
+          "Atlas",
+          "Codex",
+          "Archive"
+        ],
+        "status_tab_count": 8,
+        "codex_tab_count": 6,
+        "atlas_tab_count": 6,
+        "archive_tab_count": 6,
+        "creation_topic_count": 8
+      },
+      "murim": {
+        "skinBadge": "JIANGHU // MURIM",
+        "emblem": "🥋",
+        "primary_navigation_count": 5,
+        "navigation_ids": [
+          "Story",
+          "Status",
+          "Atlas",
+          "Codex",
+          "Archive"
+        ],
+        "status_tab_count": 6,
+        "codex_tab_count": 6,
+        "atlas_tab_count": 6,
+        "archive_tab_count": 6,
+        "creation_topic_count": 8
+      },
+      "wuxia": {
+        "skinBadge": "CHIVALRY // WUXIA",
+        "emblem": "🏮",
+        "primary_navigation_count": 5,
+        "navigation_ids": [
+          "Story",
+          "Status",
+          "Atlas",
+          "Codex",
+          "Archive"
+        ],
+        "status_tab_count": 6,
+        "codex_tab_count": 6,
+        "atlas_tab_count": 6,
+        "archive_tab_count": 6,
+        "creation_topic_count": 8
+      },
+      "post_apocalyptic": {
+        "skinBadge": "WASTELAND // SURVIVAL",
+        "emblem": "☢",
+        "primary_navigation_count": 5,
+        "navigation_ids": [
+          "Story",
+          "Status",
+          "Atlas",
+          "Codex",
+          "Archive"
+        ],
+        "status_tab_count": 6,
+        "codex_tab_count": 6,
+        "atlas_tab_count": 6,
+        "archive_tab_count": 6,
+        "creation_topic_count": 8
+      },
+      "grimdark": {
+        "skinBadge": "ASH & IRON // GRIMDARK",
+        "emblem": "🕯",
+        "primary_navigation_count": 5,
+        "navigation_ids": [
+          "Story",
+          "Status",
+          "Atlas",
+          "Codex",
+          "Archive"
+        ],
+        "status_tab_count": 6,
+        "codex_tab_count": 6,
+        "atlas_tab_count": 6,
+        "archive_tab_count": 6,
+        "creation_topic_count": 8
+      },
+      "urban_fantasy": {
+        "skinBadge": "VEIL & NIGHT // URBAN ARCANA",
+        "emblem": "🌙",
+        "primary_navigation_count": 5,
+        "navigation_ids": [
+          "Story",
+          "Status",
+          "Atlas",
+          "Codex",
+          "Archive"
+        ],
+        "status_tab_count": 6,
+        "codex_tab_count": 6,
+        "atlas_tab_count": 6,
+        "archive_tab_count": 6,
+        "creation_topic_count": 8
+      },
+      "xuanhuan": {
+        "skinBadge": "SKYREND // XUANHUAN",
+        "emblem": "🐉",
+        "primary_navigation_count": 5,
+        "navigation_ids": [
+          "Story",
+          "Status",
+          "Atlas",
+          "Codex",
+          "Archive"
+        ],
+        "status_tab_count": 8,
+        "codex_tab_count": 6,
+        "atlas_tab_count": 6,
+        "archive_tab_count": 6,
+        "creation_topic_count": 8
+      },
+      "steampunk_mystery": {
+        "skinBadge": "BRASS & FOG // OCCULT MYSTERY",
+        "emblem": "⚙️",
+        "primary_navigation_count": 5,
+        "navigation_ids": [
+          "Story",
+          "Status",
+          "Atlas",
+          "Codex",
+          "Archive"
+        ],
+        "status_tab_count": 6,
+        "codex_tab_count": 6,
+        "atlas_tab_count": 6,
+        "archive_tab_count": 6,
+        "creation_topic_count": 8
+      },
+      "regression": {
+        "skinBadge": "REVERSE TIMELINE // RETURNER",
+        "emblem": "⏳",
+        "primary_navigation_count": 5,
+        "navigation_ids": [
+          "Story",
+          "Status",
+          "Atlas",
+          "Codex",
+          "Archive"
+        ],
+        "status_tab_count": 8,
+        "codex_tab_count": 6,
+        "atlas_tab_count": 6,
+        "archive_tab_count": 6,
+        "creation_topic_count": 8
+      },
+      "game_system": {
+        "skinBadge": "QUEST LOG // SYSTEM",
+        "emblem": "🧾",
+        "primary_navigation_count": 5,
+        "navigation_ids": [
+          "Story",
+          "Status",
+          "Atlas",
+          "Codex",
+          "Archive"
+        ],
+        "status_tab_count": 8,
+        "codex_tab_count": 6,
+        "atlas_tab_count": 6,
+        "archive_tab_count": 6,
+        "creation_topic_count": 8
+      },
+      "villainess": {
+        "skinBadge": "THORN CROWN // COURT",
+        "emblem": "🌹",
+        "primary_navigation_count": 5,
+        "navigation_ids": [
+          "Story",
+          "Status",
+          "Atlas",
+          "Codex",
+          "Archive"
+        ],
+        "status_tab_count": 8,
+        "codex_tab_count": 6,
+        "atlas_tab_count": 6,
+        "archive_tab_count": 6,
+        "creation_topic_count": 8
+      },
+      "magic_academy": {
+        "skinBadge": "RUNEBOUND // ACADEMY",
+        "emblem": "🎓",
+        "primary_navigation_count": 5,
+        "navigation_ids": [
+          "Story",
+          "Status",
+          "Atlas",
+          "Codex",
+          "Archive"
+        ],
+        "status_tab_count": 8,
+        "codex_tab_count": 6,
+        "atlas_tab_count": 6,
+        "archive_tab_count": 6,
+        "creation_topic_count": 8
+      },
+      "shonen": {
+        "skinBadge": "EMBER WILL // BATTLE ARTS",
+        "emblem": "🔥",
+        "primary_navigation_count": 5,
+        "navigation_ids": [
+          "Story",
+          "Status",
+          "Atlas",
+          "Codex",
+          "Archive"
+        ],
+        "status_tab_count": 6,
+        "codex_tab_count": 6,
+        "atlas_tab_count": 6,
+        "archive_tab_count": 6,
+        "creation_topic_count": 8
+      },
+      "curse_sorcery": {
+        "skinBadge": "HOLLOW DUSK // EXORCISM",
+        "emblem": "🌒",
+        "primary_navigation_count": 5,
+        "navigation_ids": [
+          "Story",
+          "Status",
+          "Atlas",
+          "Codex",
+          "Archive"
+        ],
+        "status_tab_count": 6,
+        "codex_tab_count": 6,
+        "atlas_tab_count": 6,
+        "archive_tab_count": 6,
+        "creation_topic_count": 8
+      },
+      "dungeon_core": {
+        "skinBadge": "DUNGEON HEART // EVOLUTION",
+        "emblem": "🕳️",
+        "primary_navigation_count": 5,
+        "navigation_ids": [
+          "Story",
+          "Status",
+          "Atlas",
+          "Codex",
+          "Archive"
+        ],
+        "status_tab_count": 8,
+        "codex_tab_count": 6,
+        "atlas_tab_count": 6,
+        "archive_tab_count": 6,
+        "creation_topic_count": 8
+      },
+      "seafaring": {
+        "skinBadge": "TIDEBORN // SEAFARING",
+        "emblem": "⚓",
+        "primary_navigation_count": 5,
+        "navigation_ids": [
+          "Story",
+          "Status",
+          "Atlas",
+          "Codex",
+          "Archive"
+        ],
+        "status_tab_count": 8,
+        "codex_tab_count": 6,
+        "atlas_tab_count": 6,
+        "archive_tab_count": 6,
+        "creation_topic_count": 8
+      },
+      "system_gates": {
+        "skinBadge": "AWAKENED // SYSTEM GATES",
+        "emblem": "🚪",
+        "primary_navigation_count": 5,
+        "navigation_ids": [
+          "Story",
+          "Status",
+          "Atlas",
+          "Codex",
+          "Archive"
+        ],
+        "status_tab_count": 8,
+        "codex_tab_count": 6,
+        "atlas_tab_count": 6,
+        "archive_tab_count": 6,
+        "creation_topic_count": 8
+      },
+      "tower_trials": {
+        "skinBadge": "ASCENDANT // TOWER TRIALS",
+        "emblem": "🗼",
+        "primary_navigation_count": 5,
+        "navigation_ids": [
+          "Story",
+          "Status",
+          "Atlas",
+          "Codex",
+          "Archive"
+        ],
+        "status_tab_count": 8,
+        "codex_tab_count": 6,
+        "atlas_tab_count": 6,
+        "archive_tab_count": 6,
+        "creation_topic_count": 8
+      },
+      "time_timelines": {
+        "skinBadge": "CHRONICLE // TIME & TIMELINES",
+        "emblem": "⌛",
+        "primary_navigation_count": 5,
+        "navigation_ids": [
+          "Story",
+          "Status",
+          "Atlas",
+          "Codex",
+          "Archive"
+        ],
+        "status_tab_count": 8,
+        "codex_tab_count": 6,
+        "atlas_tab_count": 6,
+        "archive_tab_count": 6,
+        "creation_topic_count": 8
+      },
+      "shounen": {
+        "skinBadge": "RISING SPIRIT // SHOUNEN",
+        "emblem": "🔥",
+        "primary_navigation_count": 5,
+        "navigation_ids": [
+          "Story",
+          "Status",
+          "Atlas",
+          "Codex",
+          "Archive"
+        ],
+        "status_tab_count": 8,
+        "codex_tab_count": 6,
+        "atlas_tab_count": 6,
+        "archive_tab_count": 6,
+        "creation_topic_count": 8
+      }
+    },
+    "all_profiles_have_five_primary_navigation_entries": true,
+    "active_foundation_profiles_need_mapping_review": [
+      "generic",
+      "cultivation",
+      "wuxia",
+      "medieval",
+      "post_apocalyptic",
+      "grimdark",
+      "urban_fantasy",
+      "scifi",
+      "hunter_gate",
+      "tower_climbing",
+      "seafaring",
+      "isekai"
+    ],
+    "legacy_or_alias_profiles_present": [
+      "murim",
+      "xuanhuan",
+      "steampunk_mystery",
+      "regression",
+      "game_system",
+      "villainess",
+      "magic_academy",
+      "shonen",
+      "curse_sorcery",
+      "dungeon_core",
+      "system_gates",
+      "tower_trials",
+      "time_timelines",
+      "shounen"
+    ]
+  },
+  "variant_presentation": {
+    "variant_skin_badge_count": 88,
+    "badges": [
+      "🧟",
+      "👽",
+      "☢️",
+      "🌱",
+      "❄️",
+      "🛢️",
+      "📜",
+      "🌿",
+      "🌹",
+      "😈",
+      "🐺",
+      "🛠️",
+      "💰",
+      "🕳️",
+      "📚",
+      "🏡",
+      "✨",
+      "🩸",
+      "🕳️",
+      "⚡",
+      "⛈️",
+      "🏙️",
+      "⚔️",
+      "🧪",
+      "🐉",
+      "📐",
+      "⚔️",
+      "🥣",
+      "🗡️",
+      "🏛️",
+      "🔮",
+      "🏢",
+      "🚀",
+      "⚔️",
+      "⚜️",
+      "🕵️",
+      "📖",
+      "🎵",
+      "⚒️",
+      "🏹",
+      "✝️",
+      "🌿",
+      "💰",
+      "🪦",
+      "🏰",
+      "🩸",
+      "🕯️",
+      "🏚️",
+      "⚔️",
+      "🩺",
+      "👥",
+      "🚪",
+      "🏫",
+      "🛡️",
+      "🚨",
+      "👁️",
+      "🗼",
+      "✨",
+      "🛡️",
+      "👥",
+      "👑",
+      "🏴‍☠️",
+      "🤿",
+      "🐋",
+      "⚓",
+      "🧙‍♀️",
+      "⏳",
+      "🪞",
+      "🔄",
+      "🌿",
+      "⭐",
+      "🏫",
+      "🤝",
+      "🏆",
+      "⚡",
+      "🎮",
+      "🏔️",
+      "⚔️",
+      "📜",
+      "🔮",
+      "🕯️",
+      "🕵️",
+      "👁️",
+      "📓",
+      "✝️",
+      "🛰️",
+      "🤖",
+      "🚀"
+    ],
+    "source": "data/preset-variants.js"
+  },
+  "emoji_glyph_usage": {
+    "data/genre-ui-dictionary.js": {
+      "unicode_codepoint_occurrences": 719,
+      "unique_codepoints": 135
+    },
+    "data/preset-variants.js": {
+      "unicode_codepoint_occurrences": 88,
+      "unique_codepoints": 67
+    },
+    "data/creation-options.js": {
+      "unicode_codepoint_occurrences": 12,
+      "unique_codepoints": 12
+    }
+  },
+  "standalone_asset_files": [],
+  "standalone_asset_file_count": 0,
+  "presentation_directory_files": [
+    "presentation/README.md"
+  ],
+  "presentation_directory_has_only_readme": true,
+  "known_gaps": [
+    "Presentation folders exist but contain no migrated theme, icon, emblem, badge, terminology, navigation, status, progression-display, resource-display or archive package files.",
+    "Most visual symbols are Unicode emoji or text glyphs embedded in JavaScript data rather than stable icon asset IDs.",
+    "Theme palettes and genre accent overrides are embedded in styles.css rather than independent presentation packages.",
+    "Genre UI dictionary contains 26 profiles including generic and legacy/alias profiles; mapping to the 12 active foundations must be explicitly reconciled before migration.",
+    "Variant badge values are stored in the legacy variant skin field; no formal badge registry or stable asset IDs exist yet.",
+    "Status, progression and resource presentation currently mixes labels, icons and UI rendering conventions; no independent presentation package inventory is present."
+  ]
+}

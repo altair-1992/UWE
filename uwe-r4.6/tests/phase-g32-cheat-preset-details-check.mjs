@@ -1,0 +1,23 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import vm from 'node:vm';
+const read=p=>fs.readFileSync(new URL(`../${p}`,import.meta.url),'utf8');
+const context={console,Date,Math,structuredClone};vm.createContext(context);
+vm.runInContext(read('data/cheat-library.js'),context);
+vm.runInContext(read('data/preset-creation-schema.js'),context);
+vm.runInContext(read('engine/world-composition.js'),context);
+vm.runInContext(read('engine/creation-extension-system.js'),context);
+const lib=vm.runInContext('CHEAT_LIBRARY',context);
+assert.equal(lib.length,26);
+for(const item of lib){assert.ok(item.details?.overview,`${item.name} missing overview`);assert.ok(item.details?.capabilities,`${item.name} missing capabilities`);assert.ok(item.details?.progression,`${item.name} missing progression`);}
+const api=vm.runInContext('({emptyCheat,normalizeCheat,describeCheat})',context);
+const c=api.normalizeCheat({...api.emptyCheat(),enabled:true,advantageId:'legacy_cheat_cl12',name:'Hidden Bloodline',type:'Hidden Bloodline',description:'A latent lineage.',capabilities:'Enhanced senses',activation:'Awakens under pressure',resources:'Spiritual energy',sideEffects:'Instability',unlocks:'Awakened stage',discoveryRisks:'Lineage hunters',limits:'Requires recovery',trigger:'Survive a near-death event',stages:['Dormant','Stirring','Awakened'],stage:'Dormant'});
+assert.equal(c.capabilities,'Enhanced senses');assert.equal(c.resources,'Spiritual energy');
+const prompt=api.describeCheat(c,{maxTokens:3000});
+for(const term of ['Capabilities:','Activation:','Resources:','Side effects:','Unlocks:','Discovery risks:'])assert.match(prompt,new RegExp(term));
+const ui=read('main.js'),draft=read('data/creation-draft.js'),build=read('build.mjs');
+assert.match(ui,/PRESET CHEAT \/ SYSTEM · OPTIONAL TEMPLATE/);assert.match(ui,/SELECTED PRESET DETAILS/);assert.match(ui,/World-specific suggestions/);assert.match(ui,/Cheat type \/ classification/);assert.doesNotMatch(ui,/makeDropdownWithTextInput\(schema\.cheatTypes/);assert.match(ui,/Capabilities and functions/);assert.match(ui,/Activation and operation/);assert.match(ui,/Resources and usage costs/);assert.match(ui,/Side effects and drawbacks/);assert.match(ui,/Development and unlocks/);assert.match(ui,/Secrecy, detection and story consequences/);
+assert.match(draft,/presetId:String\(c\.presetId/);
+for(const field of ['capabilities','activation','resources','sideEffects','unlocks','discoveryRisks'])assert.match(draft,new RegExp(`${field}:String\\(c\\.${field}`));
+assert.match(build,/phase-H5.6l-content-integration/);
+console.log('PASS Phase G3.2: 26 cheat presets have rich details; dropdown selection shows details; extended cheat fields persist and enter narration context.');

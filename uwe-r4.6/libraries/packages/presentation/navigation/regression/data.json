@@ -1,0 +1,451 @@
+{
+  "id": "navigation.regression",
+  "type": "navigation",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "regression navigation",
+  "description": "Migrated Beta 2 presentation package: regression navigation.",
+  "provenance": {
+    "origin": "UWE Beta 2 legacy presentation",
+    "sourceFile": "data/genre-ui-dictionary.js",
+    "legacyIds": [
+      "genre-ui:regression:navigation"
+    ],
+    "notes": "H5.3 semantic presentation migration. Original source snapshots remain immutable; CSS/runtime authority is not switched in this phase."
+  },
+  "dependencies": [],
+  "compatibility": {},
+  "status": "legacy-preserved",
+  "tags": [
+    "presentation",
+    "legacy-migrated",
+    "navigation"
+  ],
+  "definition": {
+    "menus": {
+      "primary": [
+        {
+          "id": "story",
+          "labelKey": "nav.story",
+          "order": 0,
+          "icon": {
+            "assetId": "icon.regression.nav.story",
+            "glyphFallback": "⏳",
+            "alt": "regression Story",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:regression"
+          }
+        },
+        {
+          "id": "status",
+          "labelKey": "nav.status",
+          "order": 1,
+          "icon": {
+            "assetId": "icon.regression.nav.status",
+            "glyphFallback": "📒",
+            "alt": "regression Status",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:regression"
+          }
+        },
+        {
+          "id": "atlas",
+          "labelKey": "nav.atlas",
+          "order": 2,
+          "icon": {
+            "assetId": "icon.regression.nav.atlas",
+            "glyphFallback": "🧭",
+            "alt": "regression Atlas",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:regression"
+          }
+        },
+        {
+          "id": "codex",
+          "labelKey": "nav.codex",
+          "order": 3,
+          "icon": {
+            "assetId": "icon.regression.nav.codex",
+            "glyphFallback": "📖",
+            "alt": "regression Codex",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:regression"
+          }
+        },
+        {
+          "id": "archive",
+          "labelKey": "nav.archive",
+          "order": 4,
+          "icon": {
+            "assetId": "icon.regression.nav.archive",
+            "glyphFallback": "📚",
+            "alt": "regression Archive",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:regression"
+          }
+        }
+      ],
+      "status": [
+        {
+          "id": "OVERVIEW",
+          "labelKey": "tab.status.overview",
+          "order": 0,
+          "icon": {
+            "assetId": "icon.regression.status.overview",
+            "glyphFallback": "⏳",
+            "alt": "regression Returner Card",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:regression"
+          },
+          "enabled": true
+        },
+        {
+          "id": "DETAILS",
+          "labelKey": "tab.status.details",
+          "order": 1,
+          "icon": {
+            "assetId": "icon.regression.status.details",
+            "glyphFallback": "🎒",
+            "alt": "regression Gear & Bonds",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:regression"
+          },
+          "enabled": true
+        },
+        {
+          "id": "RELATIONSHIPS",
+          "labelKey": "tab.status.relationships",
+          "order": 2,
+          "icon": {
+            "assetId": "icon.regression.status.relationships",
+            "glyphFallback": "💞",
+            "alt": "regression People Saved & Lost",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:regression"
+          },
+          "enabled": true
+        },
+        {
+          "id": "HOUSE",
+          "labelKey": "tab.status.house",
+          "order": 3,
+          "icon": {
+            "assetId": "icon.regression.status.house",
+            "glyphFallback": "🏠",
+            "alt": "regression House & Assets",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:regression"
+          },
+          "enabled": true
+        },
+        {
+          "id": "TRIBULATION",
+          "labelKey": "tab.status.tribulation",
+          "order": 4,
+          "icon": {
+            "assetId": "icon.regression.status.tribulation",
+            "glyphFallback": "📜",
+            "alt": "regression Canon & Divergence",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:regression"
+          },
+          "enabled": true
+        },
+        {
+          "id": "CHRONICLE",
+          "labelKey": "tab.status.chronicle",
+          "order": 5,
+          "icon": {
+            "assetId": "icon.regression.status.chronicle",
+            "glyphFallback": "🏁",
+            "alt": "regression Changed Events",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:regression"
+          },
+          "enabled": true
+        },
+        {
+          "id": "SKILLS_GEAR",
+          "labelKey": "tab.status.skills.gear",
+          "order": 6,
+          "icon": {
+            "assetId": "icon.regression.status.skills.gear",
+            "glyphFallback": "⚔️",
+            "alt": "regression Remembered Arts",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:regression"
+          },
+          "enabled": true
+        },
+        {
+          "id": "CONTRACTS",
+          "labelKey": "tab.status.contracts",
+          "order": 7,
+          "icon": {
+            "assetId": "icon.regression.status.contracts",
+            "glyphFallback": "🎯",
+            "alt": "regression Goals & Vows",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:regression"
+          },
+          "enabled": true
+        }
+      ],
+      "codex": [
+        {
+          "id": "LIBRARY",
+          "labelKey": "tab.codex.library",
+          "order": 0,
+          "icon": {
+            "assetId": "icon.regression.codex.library",
+            "glyphFallback": "📘",
+            "alt": "regression Entities",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:regression"
+          },
+          "enabled": true
+        },
+        {
+          "id": "GALLERY",
+          "labelKey": "tab.codex.gallery",
+          "order": 1,
+          "icon": {
+            "assetId": "icon.regression.codex.gallery",
+            "glyphFallback": "🤝",
+            "alt": "regression Bonds & Kin",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:regression"
+          },
+          "enabled": true
+        },
+        {
+          "id": "LEDGER",
+          "labelKey": "tab.codex.ledger",
+          "order": 2,
+          "icon": {
+            "assetId": "icon.regression.codex.ledger",
+            "glyphFallback": "📦",
+            "alt": "regression Gear & Arts",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:regression"
+          },
+          "enabled": true
+        },
+        {
+          "id": "LOCATIONS",
+          "labelKey": "tab.codex.locations",
+          "order": 3,
+          "icon": {
+            "assetId": "icon.regression.codex.locations",
+            "glyphFallback": "🧭",
+            "alt": "regression Places",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:regression"
+          },
+          "enabled": true
+        },
+        {
+          "id": "FACTIONS",
+          "labelKey": "tab.codex.factions",
+          "order": 4,
+          "icon": {
+            "assetId": "icon.regression.codex.factions",
+            "glyphFallback": "🏛️",
+            "alt": "regression Factions",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:regression"
+          },
+          "enabled": true
+        },
+        {
+          "id": "RUMORS",
+          "labelKey": "tab.codex.rumors",
+          "order": 5,
+          "icon": {
+            "assetId": "icon.regression.codex.rumors",
+            "glyphFallback": "🗝️",
+            "alt": "regression Secrets & Lore",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:regression"
+          },
+          "enabled": true
+        }
+      ],
+      "atlas": [
+        {
+          "id": "CHART",
+          "labelKey": "tab.atlas.chart",
+          "order": 0,
+          "icon": {
+            "assetId": "icon.regression.atlas.chart",
+            "glyphFallback": "🧭",
+            "alt": "regression Survey Chart",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:regression"
+          },
+          "enabled": true
+        },
+        {
+          "id": "MAP",
+          "labelKey": "tab.atlas.map",
+          "order": 1,
+          "icon": {
+            "assetId": "icon.regression.atlas.map",
+            "glyphFallback": "🗺️",
+            "alt": "regression Map View",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:regression"
+          },
+          "enabled": true
+        },
+        {
+          "id": "GEOGRAPHY",
+          "labelKey": "tab.atlas.geography",
+          "order": 2,
+          "icon": {
+            "assetId": "icon.regression.atlas.geography",
+            "glyphFallback": "🌍",
+            "alt": "regression Geography",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:regression"
+          },
+          "enabled": true
+        },
+        {
+          "id": "ROUTES",
+          "labelKey": "tab.atlas.routes",
+          "order": 3,
+          "icon": {
+            "assetId": "icon.regression.atlas.routes",
+            "glyphFallback": "🛤️",
+            "alt": "regression Travel Routes",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:regression"
+          },
+          "enabled": true
+        },
+        {
+          "id": "DOMAINS",
+          "labelKey": "tab.atlas.domains",
+          "order": 4,
+          "icon": {
+            "assetId": "icon.regression.atlas.domains",
+            "glyphFallback": "🏴",
+            "alt": "regression Controllers",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:regression"
+          },
+          "enabled": true
+        },
+        {
+          "id": "LOG_PLACE",
+          "labelKey": "tab.atlas.log.place",
+          "order": 5,
+          "icon": {
+            "assetId": "icon.regression.atlas.log.place",
+            "glyphFallback": "➕",
+            "alt": "regression Log Locale",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:regression"
+          },
+          "enabled": true
+        }
+      ],
+      "archive": [
+        {
+          "id": "TIMELINE",
+          "labelKey": "tab.archive.timeline",
+          "order": 0,
+          "icon": {
+            "assetId": "icon.regression.archive.timeline",
+            "glyphFallback": "🕒",
+            "alt": "regression Timeline",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:regression"
+          },
+          "enabled": true
+        },
+        {
+          "id": "CATEGORIES",
+          "labelKey": "tab.archive.categories",
+          "order": 1,
+          "icon": {
+            "assetId": "icon.regression.archive.categories",
+            "glyphFallback": "🏅",
+            "alt": "regression Milestones",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:regression"
+          },
+          "enabled": true
+        },
+        {
+          "id": "PLACES",
+          "labelKey": "tab.archive.places",
+          "order": 2,
+          "icon": {
+            "assetId": "icon.regression.archive.places",
+            "glyphFallback": "🗺️",
+            "alt": "regression Atlas Log",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:regression"
+          },
+          "enabled": true
+        },
+        {
+          "id": "CHRONICLE_STATS",
+          "labelKey": "tab.archive.chronicle.stats",
+          "order": 3,
+          "icon": {
+            "assetId": "icon.regression.archive.chronicle.stats",
+            "glyphFallback": "📈",
+            "alt": "regression World Pulse",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:regression"
+          },
+          "enabled": true
+        },
+        {
+          "id": "BONDS_LOG",
+          "labelKey": "tab.archive.bonds.log",
+          "order": 4,
+          "icon": {
+            "assetId": "icon.regression.archive.bonds.log",
+            "glyphFallback": "💞",
+            "alt": "regression Bond Ledger",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:regression"
+          },
+          "enabled": true
+        },
+        {
+          "id": "MEMORY_RECAPS",
+          "labelKey": "tab.archive.memory.recaps",
+          "order": 5,
+          "icon": {
+            "assetId": "icon.regression.archive.memory.recaps",
+            "glyphFallback": "🧠",
+            "alt": "regression Memory & Recaps",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:regression"
+          },
+          "enabled": true
+        }
+      ]
+    },
+    "defaultMenuId": "primary",
+    "legacyLabels": {
+      "Story": "Timeline",
+      "Status": "Returner",
+      "Atlas": "Atlas",
+      "Codex": "Memories",
+      "Archive": "Ledger"
+    },
+    "legacyIcons": {
+      "Story": "⏳",
+      "Status": "📒",
+      "Atlas": "🧭",
+      "Codex": "📖",
+      "Archive": "📚"
+    }
+  }
+}

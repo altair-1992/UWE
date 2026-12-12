@@ -1,0 +1,158 @@
+{
+  "id": "content.world-rules.rim_smuggler_rule_2",
+  "type": "world-rule",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "rim_smuggler_rule_2",
+  "description": "",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/world-rules/rim_smuggler_rule_2.json",
+    "legacyIds": [
+      "world-rules:rim_smuggler_rule_2"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5a-direct-text-semantic-adapter-v1",
+    "notes": [
+      "Original source record retained without field loss in extensions.migrationRecord.",
+      "Authority/domain/category defaults are explicitly marked as migration classifications, not asserted source facts."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Legacy compatibility was not inferred where no explicit structured references existed."
+    ]
+  },
+  "contributions": {
+    "rule": {
+      "key": "rim_smuggler_rule_2",
+      "statement": "Getting boarded by sector patrol means impound and a black mark.",
+      "domain": "custom",
+      "source": {
+        "type": "legacy-migration",
+        "id": "rim_smuggler"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "rim_smuggler_rule_2",
+      "kind": "definition",
+      "payload": {
+        "text": "Getting boarded by sector patrol means impound and a black mark.",
+        "scope": "variant"
+      },
+      "provenance": {
+        "legacyId": "rim_smuggler",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/rim_smuggler.json",
+        "sourcePath": "lore.rules.items[1]",
+        "sourceHash": "75a6c194fd09a7eceb55ef1ac56c36e48258f63df5f1685855f0c8327ce25a95"
+      }
+    },
+    "sourceHash": "9965dbd68e23e3bc4f65adc51a1df8de33888aa242a2ca2b8bc6631cdf9aa25e",
+    "sourcePayloadHash": "e6e99cbc8410e458d88cfd562247b71cb4da550ca36b9c038067c02692b51077",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "world-rules",
+      "contributionKey": "rule",
+      "classification": "direct-text-field"
+    },
+    "rawLegacyAliases": [
+      "rim_smuggler_rule_2"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "rules",
+      "subtype": null,
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "scope"
+        ],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "match-rule-scope",
+        "evaluate-conditions",
+        "resolve-priority-and-conflicts",
+        "emit-rule-result"
+      ],
+      "executionReadiness": "mechanically_complete_assumption_bounded",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true,
+      "resolvedDesignDecisions": [
+        "runtime-transition-values",
+        "priority-or-conflict-policy"
+      ]
+    },
+    "mechanizationSourceHash": "e09ec67613b9ab9e3a266b3cd8eff027a444a179eb18d1054d9fd74a82e6a2e3",
+    "mechanicalCompletion": {
+      "completionVersion": "1.0.0",
+      "completionPhase": "H5.6k.1",
+      "completionMethod": "bounded_designed_completion",
+      "sourceFactsChanged": false,
+      "originalPayloadRetained": true,
+      "resolvedDecisions": [
+        {
+          "decision": "runtime-transition-values",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        },
+        {
+          "decision": "priority-or-conflict-policy",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        }
+      ],
+      "assumptions": [
+        "Generated behavior is a proposed standardized baseline, not recovered authorial intent.",
+        "No absent source fact, numerical resource pool, prerequisite, location coordinate, population or ownership is represented as source-defined.",
+        "Campaign-specific overrides may specialize this definition without changing the preserved legacy payload."
+      ],
+      "reviewStatus": "mechanically_complete_balance_or_context_review_required",
+      "requiresReview": true,
+      "transitionDefinition": {
+        "id": "content.world-rules.rim_smuggler_rule_2",
+        "domain": "rules",
+        "stateModel": "campaign-scoped-authoritative-state",
+        "transactional": true,
+        "aiPolicy": "may_propose_and_narrate_but_engine_validates_and_commits",
+        "idempotency": "same_event_id_applied_once",
+        "evaluation": {
+          "trigger": "explicit_event_or_state_query_only",
+          "condition": "all_declared_conditions_must_pass",
+          "unknownCondition": "fail_closed_with_diagnostic",
+          "effect": "apply_only_declared_effects",
+          "noEffect": "evaluate_as_constraint_or_annotation_without_state_mutation"
+        },
+        "conflictPolicy": "explicit_priority_then_composition_precedence_then_stable_id; mutually_exclusive_conflict_blocks_both_and_emits_diagnostic",
+        "compositionPrecedence": [
+          "campaign_override",
+          "modifier",
+          "variant",
+          "foundation",
+          "global_default"
+        ]
+      },
+      "runtimeContract": "campaign-transition-v1"
+    }
+  }
+}

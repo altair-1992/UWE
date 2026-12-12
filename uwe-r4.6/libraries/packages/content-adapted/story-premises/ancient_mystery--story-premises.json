@@ -1,0 +1,179 @@
+{
+  "id": "content.story-premises.ancient_mystery",
+  "type": "story-premise",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Ancient Mystery",
+  "description": "An unresolved event or phenomenon from the distant past drives investigation.",
+  "tags": [
+    "exploration",
+    "legacy-migrated",
+    "story-premises"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/story-premises/ancient_mystery.json",
+    "legacyIds": [
+      "story-premises:ancient_mystery"
+    ],
+    "legacyCategory": "story-premises",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Story premise remains distinct from a starting scenario; source composition directives are preserved.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "premise": {
+      "name": "Ancient Mystery",
+      "description": "An unresolved event or phenomenon from the distant past drives investigation.",
+      "category": "exploration",
+      "categoryGroup": "special_conditions",
+      "compatibleWorlds": "*",
+      "requires": [],
+      "addsMechanics": [
+        "premise_ancient_mystery"
+      ],
+      "conflictsWith": [],
+      "overrides": [],
+      "ruleDirectives": [],
+      "creationFields": [],
+      "compatibilityMode": "warning",
+      "parameters": {
+        "intensity": "moderate",
+        "scope": "global"
+      },
+      "legacyPayload": {
+        "id": "ancient_mystery",
+        "name": "Ancient Mystery",
+        "description": "An unresolved event or phenomenon from the distant past drives investigation.",
+        "type": "story_premise",
+        "category": "exploration",
+        "compatibleWorlds": "*",
+        "addsMechanics": [
+          "premise_ancient_mystery"
+        ],
+        "tags": [
+          "exploration"
+        ],
+        "conflictsWith": [],
+        "requires": [],
+        "overrides": [],
+        "ruleDirectives": [],
+        "creationFields": [],
+        "categoryGroup": "special_conditions",
+        "compatibilityMode": "warning",
+        "parameters": {
+          "intensity": "moderate",
+          "scope": "global"
+        }
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "ancient_mystery",
+      "kind": "story-premise",
+      "payload": {
+        "id": "ancient_mystery",
+        "name": "Ancient Mystery",
+        "description": "An unresolved event or phenomenon from the distant past drives investigation.",
+        "type": "story_premise",
+        "category": "exploration",
+        "compatibleWorlds": "*",
+        "addsMechanics": [
+          "premise_ancient_mystery"
+        ],
+        "tags": [
+          "exploration"
+        ],
+        "conflictsWith": [],
+        "requires": [],
+        "overrides": [],
+        "ruleDirectives": [],
+        "creationFields": [],
+        "categoryGroup": "special_conditions",
+        "compatibilityMode": "warning",
+        "parameters": {
+          "intensity": "moderate",
+          "scope": "global"
+        }
+      },
+      "provenance": {
+        "legacyId": "ancient_mystery",
+        "legacyCategory": "story-premise",
+        "sourceFile": "engine/world-composition.js",
+        "snapshotFile": "story-premises/ancient_mystery.json",
+        "sourcePath": "",
+        "sourceHash": "1e8deaf850346f9776e15f13b13bc8e19cac766035687a5e38a81aa36fa14b73"
+      }
+    },
+    "sourceHash": "14136c3faf7d9b575013992082e6b022c968706ea1dc36083919895b217e3bcd",
+    "sourcePayloadHash": "1e8deaf850346f9776e15f13b13bc8e19cac766035687a5e38a81aa36fa14b73",
+    "legacyAliases": [
+      "ancient_mystery"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "story-premises",
+      "sourceFile": "ancient_mystery.json",
+      "sourceFields": [
+        "addsMechanics",
+        "category",
+        "categoryGroup",
+        "compatibilityMode",
+        "compatibleWorlds",
+        "conflictsWith",
+        "creationFields",
+        "description",
+        "id",
+        "name",
+        "overrides",
+        "parameters",
+        "requires",
+        "ruleDirectives",
+        "tags",
+        "type"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "feca8a142e6749c7b4e94f71cda414332571c47932e514595b4fc19dda2312c5"
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "id": "content.lore.resource_wars_premise",
+  "type": "lore-entry",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Resource Wars",
+  "description": "",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/lore/resource_wars_premise.json",
+    "legacyIds": [
+      "lore:resource_wars_premise"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5a-direct-text-semantic-adapter-v1",
+    "notes": [
+      "Original source record retained without field loss in extensions.migrationRecord.",
+      "Authority/domain/category defaults are explicitly marked as migration classifications, not asserted source facts."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Legacy compatibility was not inferred where no explicit structured references existed."
+    ]
+  },
+  "contributions": {
+    "entry": {
+      "key": "resource_wars_premise",
+      "title": "Resource Wars",
+      "body": "Society collapsed fighting over the last remaining resources. Warlords control aquifers and refineries while free settlements scrounge in between.",
+      "category": "variant",
+      "tags": [],
+      "visibility": "known",
+      "retrievalHints": [
+        "variant"
+      ]
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "resource_wars_premise",
+      "kind": "definition",
+      "payload": {
+        "title": "Resource Wars",
+        "text": "Society collapsed fighting over the last remaining resources. Warlords control aquifers and refineries while free settlements scrounge in between.",
+        "scope": "variant"
+      },
+      "provenance": {
+        "legacyId": "resource_wars",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/resource_wars.json",
+        "sourcePath": "lore.premise",
+        "sourceHash": "3ae2274709e4b1cf249da589591e4560ae8af85f2c5df57ce8a26713f8de58d7"
+      }
+    },
+    "sourceHash": "1b1d614dab3ff9954e45b7a649ca12905a8858081c48b6501ea90c8703b4442d",
+    "sourcePayloadHash": "8ccfb14c46a0140fca7bcb90ee041bf57c6735c51939be183684713ffb441a97",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "lore",
+      "contributionKey": "entry",
+      "classification": "direct-text-field"
+    },
+    "rawLegacyAliases": [
+      "resource_wars_premise"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "knowledge",
+      "subtype": null,
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "scope"
+        ],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-authority-and-scope",
+        "retrieve-context",
+        "apply-canon-or-lore-constraint",
+        "record-knowledge-reference"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "2cdbcc0e3ea98867c6ad72c6162cacf3f4020b989c8bc1a41c146c8037bcdc6c"
+  }
+}

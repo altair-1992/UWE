@@ -1,0 +1,108 @@
+{
+  "id": "content.narrative-conventions.double_gate_trope_4",
+  "type": "narrative-convention",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Elite survivor mark",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "narrative-conventions"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/narrative-conventions/double_gate_trope_4.json",
+    "legacyIds": [
+      "narrative-conventions:double_gate_trope_4"
+    ],
+    "legacyCategory": "narrative-conventions",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Narrative convention is narration-only; no simulation or character mechanics are inferred.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "convention": {
+      "kind": "trope",
+      "value": "Elite survivor mark",
+      "label": "Elite survivor mark",
+      "application": "narrative-only",
+      "customFields": {
+        "type": "trope",
+        "value": "Elite survivor mark"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "double_gate_trope_4",
+      "kind": "definition",
+      "payload": {
+        "type": "trope",
+        "value": "Elite survivor mark"
+      },
+      "provenance": {
+        "legacyId": "double_gate",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/double_gate.json",
+        "sourcePath": "lore.tropes.items[3]",
+        "sourceHash": "31af0b67a3f9b55042a50f93f44380ff7f8b838a8ab684e32d5f0689a154be3f"
+      }
+    },
+    "sourceHash": "01b160b6289ccd6666a3f858af973de115f6ef7be2517da35c812e1b8ccf85d0",
+    "sourcePayloadHash": "b96724052379bc6a54a3d336bd067160fce9e541785b425952d734e2ea5a93e3",
+    "legacyAliases": [
+      "double_gate"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "narrative-conventions",
+      "sourceFile": "double_gate_trope_4.json",
+      "sourceFields": [
+        "type",
+        "value"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "b96724052379bc6a54a3d336bd067160fce9e541785b425952d734e2ea5a93e3"
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "legacyId": "beggar_gang",
+  "category": "legacy-variant",
+  "sourceFile": "data/preset-variants.js",
+  "owners": [
+    "wuxia"
+  ],
+  "payload": {
+    "id": "beggar_gang",
+    "name": "Beggar Gang Disciple",
+    "tagline": "Lowest in the jianghu, but the dog-beat staff is no joke.",
+    "worldName": "Lanterns of River and Lake — Beggar Gang Disciple",
+    "lore": {
+      "premise": "You joined the Beggar Gang — jianghu outcasts who know every secret the streets carry. Respect is earned with a staff, not a name.",
+      "canon": {
+        "mode": "append",
+        "items": [
+          "Beggar Gang members are invisible to the powerful and everywhere at once.",
+          "The Dog-Beat Staff style is crude but devastating.",
+          "Information flows through beggar networks faster than imperial edicts."
+        ]
+      },
+      "rules": {
+        "mode": "append",
+        "items": [
+          "No sect backing means no easy allies; every favor costs.",
+          "High sects look down on you — until they need your information."
+        ]
+      },
+      "tone": "Street-level jianghu, underdog rising, information economy.",
+      "tropes": {
+        "mode": "append",
+        "items": [
+          "Dog-Beat Staff style",
+          "Street informant network",
+          "Underdog tournament upset"
+        ]
+      }
+    },
+    "traits": {
+      "labelA": "Street Art",
+      "labelB": "Gang Role",
+      "optionsA": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "staff_style",
+            "name": "Dog-Beat Staff",
+            "mult": 1.15,
+            "weight": 10
+          },
+          {
+            "id": "beggar_qigong",
+            "name": "Beggar Qigong",
+            "mult": 1.1,
+            "weight": 12
+          }
+        ]
+      },
+      "optionsB": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "info_broker",
+            "name": "Information Runner",
+            "mult": 1,
+            "weight": 14
+          },
+          {
+            "id": "gang_elder",
+            "name": "Gang Elder's Disciple",
+            "mult": 1.1,
+            "weight": 8
+          }
+        ]
+      }
+    },
+    "origins": {
+      "mode": "append",
+      "items": [
+        {
+          "name": "Street Orphan",
+          "stage": 0,
+          "resources": {}
+        },
+        {
+          "name": "Disgraced Scholar Turned Beggar",
+          "stage": 1,
+          "resources": {}
+        }
+      ]
+    },
+    "pool": {
+      "bodies": [
+        "Hardened Street Frame",
+        "Lightfoot Beggar Build"
+      ],
+      "aptitudes": [
+        "Street Wisdom",
+        "Lightness & Concealment"
+      ],
+      "techniques": [
+        "Dog-Beat Staff Strike",
+        "Beggar Smoke Throw"
+      ],
+      "professions": [
+        "Beggar Gang Member",
+        "Street Informant"
+      ],
+      "regions": [
+        "Beggar Gang Territory",
+        "River Market Slums"
+      ],
+      "places": [
+        "Gang Safe House",
+        "River Ferry Dock"
+      ]
+    },
+    "skin": {
+      "badge": "🥣",
+      "titles": {
+        "start": "Gang Disciple"
+      }
+    },
+    "mainId": "wuxia"
+  }
+}

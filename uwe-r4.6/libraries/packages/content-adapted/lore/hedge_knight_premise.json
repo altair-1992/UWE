@@ -1,0 +1,105 @@
+{
+  "id": "content.lore.hedge_knight_premise",
+  "type": "lore-entry",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Hedge Knight",
+  "description": "",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/lore/hedge_knight_premise.json",
+    "legacyIds": [
+      "lore:hedge_knight_premise"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5a-direct-text-semantic-adapter-v1",
+    "notes": [
+      "Original source record retained without field loss in extensions.migrationRecord.",
+      "Authority/domain/category defaults are explicitly marked as migration classifications, not asserted source facts."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Legacy compatibility was not inferred where no explicit structured references existed."
+    ]
+  },
+  "contributions": {
+    "entry": {
+      "key": "hedge_knight_premise",
+      "title": "Hedge Knight",
+      "body": "You are a landless knight without a lord, selling your blade to whoever can pay. Honor is your only inheritance, and the road is your home.",
+      "category": "variant",
+      "tags": [],
+      "visibility": "known",
+      "retrievalHints": [
+        "variant"
+      ]
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "hedge_knight_premise",
+      "kind": "definition",
+      "payload": {
+        "title": "Hedge Knight",
+        "text": "You are a landless knight without a lord, selling your blade to whoever can pay. Honor is your only inheritance, and the road is your home.",
+        "scope": "variant"
+      },
+      "provenance": {
+        "legacyId": "hedge_knight",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/hedge_knight.json",
+        "sourcePath": "lore.premise",
+        "sourceHash": "68e32175863b415ed0a0097bc100ada8f639cdfd38b088f9503db9f5be07066e"
+      }
+    },
+    "sourceHash": "bf9c3015909445474d62cd720531e06cfce00214a0cf0928b480bdb8b235f6bb",
+    "sourcePayloadHash": "ae23aaa3c178fcb8f21aadf310a3a46cd17bc1fb12dbf2878038e2a93743767c",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "lore",
+      "contributionKey": "entry",
+      "classification": "direct-text-field"
+    },
+    "rawLegacyAliases": [
+      "hedge_knight_premise"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "knowledge",
+      "subtype": null,
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "scope"
+        ],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-authority-and-scope",
+        "retrieve-context",
+        "apply-canon-or-lore-constraint",
+        "record-knowledge-reference"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "3c3e471514185c255fc290d67fcdfea52d97d75dbfb7c7961ee3fc6088fb57a3"
+  }
+}

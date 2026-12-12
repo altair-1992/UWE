@@ -1,0 +1,191 @@
+{
+  "id": "shounen",
+  "kind": "legacy-bundle",
+  "payload": {
+    "id": "shounen",
+    "name": "Rising Star Academy",
+    "genre": "Shounen / Action-Adventure",
+    "description": "Young protagonists with rapid growth potential, team bonds, tournament arcs, and ever-rising stakes in a world where effort and determination override natural talent.",
+    "defaultRules": "Growth through effort and battle is rapid; teamwork, resolve, and never-giving-up attitudes are the real power source. Rank is earned, not inherited.",
+    "narrationDirective": "Write with shounen energy: highlight training arcs, team camaraderie, determination-fueled comebacks, tournament hype, and rivals who become friends. Keep the tone earnest, hot-blooded, and forward-moving.",
+    "lore": {
+      "premise": "In a world where awakened abilities are ranked by academies and guilds, a new generation of students and rookies strives to climb from unknown to legend. Train hard, bond with teammates, face ever-stronger rivals, and never back down.",
+      "canon": [
+        "Awakened abilities are ranked from lowest to highest; anyone can grow with training and determination.",
+        "Academies, guilds and teams are the main social units; teamwork multiplies effectiveness.",
+        "Tournaments, rank exams and boss raids are the proving grounds where reputations are made.",
+        "Rivals push each other past their limits; today’s enemy may be tomorrow’s ally.",
+        "A hidden final threat looms beyond the known ranks, waiting for the next generation to rise."
+      ],
+      "rules": [
+        "Power grows through effort, training and combat experience — not just innate talent.",
+        "Team bonds matter; a coordinated team beats a lone strong fighter.",
+        "Ranks and exams gate progress; you must prove yourself to advance.",
+        "Determination in a pinch can unlock a new level of ability (but has limits).",
+        "Rivals and mentors both shape growth; respect them even in competition."
+      ],
+      "tone": "Hot-blooded, earnest, fast-paced with rising stakes",
+      "tropes": [
+        "Training arc",
+        "Tournament arc",
+        "Rival becomes friend",
+        "Hidden potential awakens",
+        "Never give up"
+      ]
+    },
+    "calendar": {
+      "minutesPerDay": 1440,
+      "daysPerYear": 365,
+      "startYear": 2026
+    },
+    "progression": {
+      "name": "Rank",
+      "baseNeed": 100,
+      "stages": [
+        {
+          "name": "Rank F"
+        },
+        {
+          "name": "Rank E"
+        },
+        {
+          "name": "Rank D"
+        },
+        {
+          "name": "Rank C"
+        },
+        {
+          "name": "Rank B"
+        },
+        {
+          "name": "Rank A"
+        },
+        {
+          "name": "Rank S"
+        },
+        {
+          "name": "Transcendent"
+        }
+      ]
+    },
+    "traits": {
+      "labelA": "Awakened Gift",
+      "labelB": "Fighter Spirit",
+      "optionsA": [
+        {
+          "id": "combat_instinct",
+          "name": "Combat Instinct",
+          "mult": 1.2,
+          "weight": 10
+        },
+        {
+          "id": "spirit_sense",
+          "name": "Spirit Sensing",
+          "mult": 1.15,
+          "weight": 9
+        },
+        {
+          "id": "rapid_growth",
+          "name": "Rapid Growth Potential",
+          "mult": 1.25,
+          "weight": 8
+        }
+      ],
+      "optionsB": [
+        {
+          "id": "teamwork",
+          "name": "Team Coordination",
+          "mult": 1.15,
+          "weight": 10
+        },
+        {
+          "id": "willpower",
+          "name": "Unbreakable Will",
+          "mult": 1.2,
+          "weight": 9
+        },
+        {
+          "id": "rival_drive",
+          "name": "Rivalry Spark",
+          "mult": 1.1,
+          "weight": 10
+        }
+      ]
+    },
+    "attributes": [
+      {
+        "id": "strength",
+        "name": "Strength",
+        "base": 10
+      },
+      {
+        "id": "agility",
+        "name": "Agility",
+        "base": 10
+      },
+      {
+        "id": "stamina",
+        "name": "Stamina",
+        "base": 10
+      },
+      {
+        "id": "spirit",
+        "name": "Spirit",
+        "base": 10
+      }
+    ],
+    "resources": [
+      {
+        "id": "spirit_points",
+        "name": "Spirit Points",
+        "start": 100
+      },
+      {
+        "id": "team_bond",
+        "name": "Team Bond",
+        "start": 10
+      }
+    ],
+    "factionRanks": [
+      "Rookie",
+      "Trainee",
+      "Member",
+      "Elite",
+      "Captain",
+      "Legend"
+    ],
+    "origins": [
+      {
+        "name": "Late Bloomer Student",
+        "stage": 0,
+        "resources": {
+          "spirit_points": 80,
+          "team_bond": 5
+        }
+      },
+      {
+        "name": "Prodigy Transfer",
+        "stage": 1,
+        "resources": {
+          "spirit_points": 150,
+          "team_bond": 8
+        }
+      },
+      {
+        "name": "Orphan with Hidden Gift",
+        "stage": 1,
+        "resources": {
+          "spirit_points": 200
+        }
+      }
+    ]
+  },
+  "provenance": {
+    "legacyId": "shounen",
+    "legacyCategory": "legacy-preset",
+    "sourceFile": "data/presets.js",
+    "snapshotFile": "legacy-presets/shounen.json",
+    "sourcePath": "",
+    "sourceHash": "d44e3b789f94d0eb635d92c73863f894213525bcbd52b54547f1acc99e7b906e"
+  }
+}

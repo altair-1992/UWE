@@ -1,0 +1,179 @@
+{
+  "id": "content.story-premises.family_restoration",
+  "type": "story-premise",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Family Restoration",
+  "description": "The protagonist seeks to reunite, protect or rebuild a fractured family.",
+  "tags": [
+    "relationships",
+    "legacy-migrated",
+    "story-premises"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/story-premises/family_restoration.json",
+    "legacyIds": [
+      "story-premises:family_restoration"
+    ],
+    "legacyCategory": "story-premises",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Story premise remains distinct from a starting scenario; source composition directives are preserved.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "premise": {
+      "name": "Family Restoration",
+      "description": "The protagonist seeks to reunite, protect or rebuild a fractured family.",
+      "category": "relationships",
+      "categoryGroup": "special_conditions",
+      "compatibleWorlds": "*",
+      "requires": [],
+      "addsMechanics": [
+        "premise_family_restoration"
+      ],
+      "conflictsWith": [],
+      "overrides": [],
+      "ruleDirectives": [],
+      "creationFields": [],
+      "compatibilityMode": "warning",
+      "parameters": {
+        "intensity": "moderate",
+        "scope": "global"
+      },
+      "legacyPayload": {
+        "id": "family_restoration",
+        "name": "Family Restoration",
+        "description": "The protagonist seeks to reunite, protect or rebuild a fractured family.",
+        "type": "story_premise",
+        "category": "relationships",
+        "compatibleWorlds": "*",
+        "addsMechanics": [
+          "premise_family_restoration"
+        ],
+        "tags": [
+          "relationships"
+        ],
+        "conflictsWith": [],
+        "requires": [],
+        "overrides": [],
+        "ruleDirectives": [],
+        "creationFields": [],
+        "categoryGroup": "special_conditions",
+        "compatibilityMode": "warning",
+        "parameters": {
+          "intensity": "moderate",
+          "scope": "global"
+        }
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "family_restoration",
+      "kind": "story-premise",
+      "payload": {
+        "id": "family_restoration",
+        "name": "Family Restoration",
+        "description": "The protagonist seeks to reunite, protect or rebuild a fractured family.",
+        "type": "story_premise",
+        "category": "relationships",
+        "compatibleWorlds": "*",
+        "addsMechanics": [
+          "premise_family_restoration"
+        ],
+        "tags": [
+          "relationships"
+        ],
+        "conflictsWith": [],
+        "requires": [],
+        "overrides": [],
+        "ruleDirectives": [],
+        "creationFields": [],
+        "categoryGroup": "special_conditions",
+        "compatibilityMode": "warning",
+        "parameters": {
+          "intensity": "moderate",
+          "scope": "global"
+        }
+      },
+      "provenance": {
+        "legacyId": "family_restoration",
+        "legacyCategory": "story-premise",
+        "sourceFile": "engine/world-composition.js",
+        "snapshotFile": "story-premises/family_restoration.json",
+        "sourcePath": "",
+        "sourceHash": "28f6dac153f857879761066e7fbd7c52bbe4de50b147e112719319e8ec2612ff"
+      }
+    },
+    "sourceHash": "dac3d1ecbd101a868500b58f40d4f7b631b467464d1db24e7e5f1e146567f8c6",
+    "sourcePayloadHash": "28f6dac153f857879761066e7fbd7c52bbe4de50b147e112719319e8ec2612ff",
+    "legacyAliases": [
+      "family_restoration"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "story-premises",
+      "sourceFile": "family_restoration.json",
+      "sourceFields": [
+        "addsMechanics",
+        "category",
+        "categoryGroup",
+        "compatibilityMode",
+        "compatibleWorlds",
+        "conflictsWith",
+        "creationFields",
+        "description",
+        "id",
+        "name",
+        "overrides",
+        "parameters",
+        "requires",
+        "ruleDirectives",
+        "tags",
+        "type"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "087f2ca78151de7c134d7c7c39780907eb1394b50727350435f3a5858a7349e0"
+  }
+}

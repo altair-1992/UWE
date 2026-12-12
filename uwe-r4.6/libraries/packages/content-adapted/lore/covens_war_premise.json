@@ -1,0 +1,105 @@
+{
+  "id": "content.lore.covens_war_premise",
+  "type": "lore-entry",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Coven War",
+  "description": "",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/lore/covens_war_premise.json",
+    "legacyIds": [
+      "lore:covens_war_premise"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5a-direct-text-semantic-adapter-v1",
+    "notes": [
+      "Original source record retained without field loss in extensions.migrationRecord.",
+      "Authority/domain/category defaults are explicitly marked as migration classifications, not asserted source facts."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Legacy compatibility was not inferred where no explicit structured references existed."
+    ]
+  },
+  "contributions": {
+    "entry": {
+      "key": "covens_war_premise",
+      "title": "Coven War",
+      "body": "Rival witch covens battle for control of the city's ley lines. You are caught in the middle, casting for one side or playing both.",
+      "category": "variant",
+      "tags": [],
+      "visibility": "known",
+      "retrievalHints": [
+        "variant"
+      ]
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "covens_war_premise",
+      "kind": "definition",
+      "payload": {
+        "title": "Coven War",
+        "text": "Rival witch covens battle for control of the city's ley lines. You are caught in the middle, casting for one side or playing both.",
+        "scope": "variant"
+      },
+      "provenance": {
+        "legacyId": "covens_war",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/covens_war.json",
+        "sourcePath": "lore.premise",
+        "sourceHash": "c28ff2e5a1350666018221531bc6ac97bd2d98e7ee7b8ed2f15da9998295145f"
+      }
+    },
+    "sourceHash": "b236b34109de8db949228edb278e95e42af3263ccd3953734c8f7ff08b4ef449",
+    "sourcePayloadHash": "904028258f91c0d8de727af86229ceca0b7b44639c8c4601f96b3678b647e610",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "lore",
+      "contributionKey": "entry",
+      "classification": "direct-text-field"
+    },
+    "rawLegacyAliases": [
+      "covens_war_premise"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "knowledge",
+      "subtype": null,
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "scope"
+        ],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-authority-and-scope",
+        "retrieve-context",
+        "apply-canon-or-lore-constraint",
+        "record-knowledge-reference"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "59cf5df3e44e8c050f703e9f3c19b3761becc89c9473da4c873ff5735d286acc"
+  }
+}

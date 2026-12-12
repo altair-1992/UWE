@@ -1,0 +1,103 @@
+{
+  "id": "content.canon.hedge_knight_canon_1",
+  "type": "canon-entry",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "hedge_knight_canon_1",
+  "description": "",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/canon/hedge_knight_canon_1.json",
+    "legacyIds": [
+      "canon:hedge_knight_canon_1"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5a-direct-text-semantic-adapter-v1",
+    "notes": [
+      "Original source record retained without field loss in extensions.migrationRecord.",
+      "Authority/domain/category defaults are explicitly marked as migration classifications, not asserted source facts."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Legacy compatibility was not inferred where no explicit structured references existed."
+    ]
+  },
+  "contributions": {
+    "entry": {
+      "key": "hedge_knight_canon_1",
+      "statement": "Hedge knights answer to no liege but are trusted by no one either.",
+      "authority": "provisional",
+      "scope": "variant",
+      "source": {
+        "type": "legacy-migration",
+        "id": "hedge_knight"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "hedge_knight_canon_1",
+      "kind": "definition",
+      "payload": {
+        "text": "Hedge knights answer to no liege but are trusted by no one either.",
+        "scope": "variant"
+      },
+      "provenance": {
+        "legacyId": "hedge_knight",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/hedge_knight.json",
+        "sourcePath": "lore.canon.items[0]",
+        "sourceHash": "68e32175863b415ed0a0097bc100ada8f639cdfd38b088f9503db9f5be07066e"
+      }
+    },
+    "sourceHash": "fc9cf79ee36075d7a96462b778b5b07b5f391bdc5ccf75ac1e36110ed797beec",
+    "sourcePayloadHash": "9d189e6e3e9adc9b73d999a290269581771271b8ff481e20ff4c4d92ab7494cb",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "canon",
+      "contributionKey": "entry",
+      "classification": "direct-text-field"
+    },
+    "rawLegacyAliases": [
+      "hedge_knight_canon_1"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "knowledge",
+      "subtype": null,
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "scope"
+        ],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-authority-and-scope",
+        "retrieve-context",
+        "apply-canon-or-lore-constraint",
+        "record-knowledge-reference"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "5355580d422a1460abfe85de0912a68aed2be7448a7540bbd38b0b0d552b1eb8"
+  }
+}

@@ -1,0 +1,205 @@
+{
+  "id": "content.advantages.legacy_cheat_cl15",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Reverse Growth (Weak Becomes Strong)",
+  "description": "A power grows stronger under conditions that appear to weaken or constrain the protagonist.",
+  "tags": [
+    "legacy-migrated",
+    "advantages"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/advantages/legacy_cheat_cl15.json",
+    "legacyIds": [
+      "advantages:legacy_cheat_cl15"
+    ],
+    "legacyCategory": "special-advantage",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "advantage",
+      "name": "Reverse Growth (Weak Becomes Strong)",
+      "description": "A power grows stronger under conditions that appear to weaken or constrain the protagonist.",
+      "customFields": {
+        "legacyPayload": {
+          "id": "legacy_cheat_cl15",
+          "name": "Reverse Growth (Weak Becomes Strong)",
+          "category": "physiology",
+          "description": "A power grows stronger under conditions that appear to weaken or constrain the protagonist.",
+          "details": {
+            "overview": "A power grows stronger under conditions that appear to weaken or constrain the protagonist.",
+            "capabilities": "Invert a defined relationship such as damage into resilience, suppression into stored power or disadvantage into adaptation.",
+            "activation": "State the exact inversion rule, trigger threshold and what counts as a genuine disadvantage.",
+            "progression": "Improve conversion efficiency, control, range or the number of eligible inversions.",
+            "resources": "May require exposure to the triggering condition and time to convert the resulting energy.",
+            "risks": "False triggers, runaway feedback, hidden thresholds or vulnerability when the inversion is unavailable.",
+            "hooks": "Define the boundary carefully so the ability does not negate every consequence."
+          },
+          "suggestedLimits": "Power appears only under strict inversion conditions; looks like weakness",
+          "growthStages": [
+            "Disguised",
+            "Inverted",
+            "Rising",
+            "Overturn",
+            "Paradox"
+          ],
+          "compatibleWorlds": "*",
+          "conflictsWith": [],
+          "requires": [],
+          "effects": [],
+          "source": {
+            "type": "legacy_cheat_library",
+            "id": "cl15",
+            "index": 15
+          },
+          "custom": false
+        },
+        "sourceCollection": "advantages"
+      },
+      "mechanicalProfile": {
+        "domain": "advantage",
+        "operationalLifecycle": [
+          "validate-content-contract",
+          "resolve-context",
+          "expose-content-to-caller",
+          "record-use"
+        ],
+        "candidateEffectFamilies": [],
+        "completionStatus": "definition_ready_handler_required",
+        "assumptionsRequireReview": false
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "legacy_cheat_cl15",
+      "kind": "special-advantage",
+      "payload": {
+        "id": "legacy_cheat_cl15",
+        "name": "Reverse Growth (Weak Becomes Strong)",
+        "category": "physiology",
+        "description": "A power grows stronger under conditions that appear to weaken or constrain the protagonist.",
+        "details": {
+          "overview": "A power grows stronger under conditions that appear to weaken or constrain the protagonist.",
+          "capabilities": "Invert a defined relationship such as damage into resilience, suppression into stored power or disadvantage into adaptation.",
+          "activation": "State the exact inversion rule, trigger threshold and what counts as a genuine disadvantage.",
+          "progression": "Improve conversion efficiency, control, range or the number of eligible inversions.",
+          "resources": "May require exposure to the triggering condition and time to convert the resulting energy.",
+          "risks": "False triggers, runaway feedback, hidden thresholds or vulnerability when the inversion is unavailable.",
+          "hooks": "Define the boundary carefully so the ability does not negate every consequence."
+        },
+        "suggestedLimits": "Power appears only under strict inversion conditions; looks like weakness",
+        "growthStages": [
+          "Disguised",
+          "Inverted",
+          "Rising",
+          "Overturn",
+          "Paradox"
+        ],
+        "compatibleWorlds": "*",
+        "conflictsWith": [],
+        "requires": [],
+        "effects": [],
+        "source": {
+          "type": "legacy_cheat_library",
+          "id": "cl15",
+          "index": 15
+        },
+        "custom": false
+      },
+      "provenance": {
+        "legacyId": "legacy_cheat_cl15",
+        "legacyCategory": "special-advantage",
+        "sourceFile": "engine/creation-extension-system.js",
+        "snapshotFile": "advantages/legacy_cheat_cl15.json",
+        "sourcePath": "",
+        "sourceHash": "48e345f3d4ff1a0bd814dfdbbfb12677827b3cc10e0ce760ef488e1446288709"
+      }
+    },
+    "sourceHash": "ea5d433615593b71d3cba58af9aaa95dfa126bb53ca80c97bd7646bda89b9458",
+    "sourcePayloadHash": "48e345f3d4ff1a0bd814dfdbbfb12677827b3cc10e0ce760ef488e1446288709",
+    "legacyAliases": [
+      "legacy_cheat_cl15"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "advantages",
+      "sourceFile": "legacy_cheat_cl15.json",
+      "sourceFields": [
+        "category",
+        "compatibleWorlds",
+        "conflictsWith",
+        "custom",
+        "description",
+        "details",
+        "effects",
+        "growthStages",
+        "id",
+        "name",
+        "requires",
+        "source",
+        "suggestedLimits"
+      ],
+      "unmappedPayloadFields": [
+        "category",
+        "compatibleWorlds",
+        "conflictsWith",
+        "custom",
+        "details",
+        "effects",
+        "growthStages",
+        "requires",
+        "source",
+        "suggestedLimits"
+      ]
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "advantage",
+      "subtype": "advantage",
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "effects"
+        ],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-content-contract",
+        "resolve-context",
+        "expose-content-to-caller",
+        "record-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "c718ce7372af8061507ce0ba05e8246a2b1d14fe472eac09ca8921f53f9ba5d4"
+  }
+}

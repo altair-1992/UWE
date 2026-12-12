@@ -1,0 +1,35 @@
+{
+  "legacyId": "corrupted_regions",
+  "category": "world-modifier",
+  "sourceFile": "engine/world-composition.js",
+  "owners": [],
+  "payload": {
+    "id": "corrupted_regions",
+    "name": "Corrupted Regions",
+    "description": "Persistent contamination changes landscapes, creatures and settlement viability.",
+    "category": "geography",
+    "compatibleWorlds": "*",
+    "addsMechanics": [
+      "corruption_zones",
+      "environmental_decay"
+    ],
+    "ruleDirectives": [
+      "Corrupted regions have sources, spread conditions, resistance methods and measurable effects on inhabitants."
+    ],
+    "tags": [
+      "corruption",
+      "environment"
+    ],
+    "type": "creation_option",
+    "conflictsWith": [],
+    "requires": [],
+    "overrides": [],
+    "creationFields": [],
+    "categoryGroup": "geography_environment",
+    "compatibilityMode": "warning",
+    "parameters": {
+      "intensity": "moderate",
+      "scope": "global"
+    }
+  }
+}

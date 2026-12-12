@@ -1,0 +1,179 @@
+{
+  "id": "content.story-premises.social_climbing",
+  "type": "story-premise",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Social Climbing",
+  "description": "The protagonist navigates status, reputation and access within a structured society.",
+  "tags": [
+    "political",
+    "legacy-migrated",
+    "story-premises"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/story-premises/social_climbing.json",
+    "legacyIds": [
+      "story-premises:social_climbing"
+    ],
+    "legacyCategory": "story-premises",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Story premise remains distinct from a starting scenario; source composition directives are preserved.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "premise": {
+      "name": "Social Climbing",
+      "description": "The protagonist navigates status, reputation and access within a structured society.",
+      "category": "political",
+      "categoryGroup": "special_conditions",
+      "compatibleWorlds": "*",
+      "requires": [],
+      "addsMechanics": [
+        "premise_social_climbing"
+      ],
+      "conflictsWith": [],
+      "overrides": [],
+      "ruleDirectives": [],
+      "creationFields": [],
+      "compatibilityMode": "warning",
+      "parameters": {
+        "intensity": "moderate",
+        "scope": "global"
+      },
+      "legacyPayload": {
+        "id": "social_climbing",
+        "name": "Social Climbing",
+        "description": "The protagonist navigates status, reputation and access within a structured society.",
+        "type": "story_premise",
+        "category": "political",
+        "compatibleWorlds": "*",
+        "addsMechanics": [
+          "premise_social_climbing"
+        ],
+        "tags": [
+          "political"
+        ],
+        "conflictsWith": [],
+        "requires": [],
+        "overrides": [],
+        "ruleDirectives": [],
+        "creationFields": [],
+        "categoryGroup": "special_conditions",
+        "compatibilityMode": "warning",
+        "parameters": {
+          "intensity": "moderate",
+          "scope": "global"
+        }
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "social_climbing",
+      "kind": "story-premise",
+      "payload": {
+        "id": "social_climbing",
+        "name": "Social Climbing",
+        "description": "The protagonist navigates status, reputation and access within a structured society.",
+        "type": "story_premise",
+        "category": "political",
+        "compatibleWorlds": "*",
+        "addsMechanics": [
+          "premise_social_climbing"
+        ],
+        "tags": [
+          "political"
+        ],
+        "conflictsWith": [],
+        "requires": [],
+        "overrides": [],
+        "ruleDirectives": [],
+        "creationFields": [],
+        "categoryGroup": "special_conditions",
+        "compatibilityMode": "warning",
+        "parameters": {
+          "intensity": "moderate",
+          "scope": "global"
+        }
+      },
+      "provenance": {
+        "legacyId": "social_climbing",
+        "legacyCategory": "story-premise",
+        "sourceFile": "engine/world-composition.js",
+        "snapshotFile": "story-premises/social_climbing.json",
+        "sourcePath": "",
+        "sourceHash": "d936192665bc2451b3c2346d78d614c8b5b8d6baa0e377a5127cfe5a2d40534a"
+      }
+    },
+    "sourceHash": "93be21fc1b2ef11ceb49451b86f3cca24eace6de4bb3211c3b2afea7b8fa5ca6",
+    "sourcePayloadHash": "d936192665bc2451b3c2346d78d614c8b5b8d6baa0e377a5127cfe5a2d40534a",
+    "legacyAliases": [
+      "social_climbing"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "story-premises",
+      "sourceFile": "social_climbing.json",
+      "sourceFields": [
+        "addsMechanics",
+        "category",
+        "categoryGroup",
+        "compatibilityMode",
+        "compatibleWorlds",
+        "conflictsWith",
+        "creationFields",
+        "description",
+        "id",
+        "name",
+        "overrides",
+        "parameters",
+        "requires",
+        "ruleDirectives",
+        "tags",
+        "type"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "e2f864472f1c77c11da408909f638395a2a11c035076355014335c584a2b6c8d"
+  }
+}

@@ -1,0 +1,178 @@
+{
+  "id": "presentation.narrative-text-styles",
+  "type": "presentation-overlay",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Narrative text style catalogue",
+  "description": "Migrated Beta 2 presentation package: Narrative text style catalogue.",
+  "provenance": {
+    "origin": "UWE Beta 2 legacy presentation",
+    "sourceFile": "ui/story-text.js",
+    "legacyIds": [
+      "text-style:classic",
+      "text-style:novel",
+      "text-style:webnovel",
+      "text-style:screenplay",
+      "text-style:terminal",
+      "text-style:manuscript",
+      "text-style:minimal",
+      "text-style:compact",
+      "text-style:bold"
+    ],
+    "notes": "H5.3 semantic presentation migration. Original source snapshots remain immutable; CSS/runtime authority is not switched in this phase."
+  },
+  "dependencies": [],
+  "compatibility": {},
+  "status": "legacy-preserved",
+  "tags": [
+    "presentation",
+    "legacy-migrated",
+    "presentation-overlay"
+  ],
+  "definition": {
+    "layers": [
+      {
+        "sourceId": "presentation.narrative-text-styles",
+        "layerType": "global",
+        "priority": 30,
+        "enabled": true
+      }
+    ],
+    "compositionVersion": 1,
+    "textStyles": [
+      {
+        "id": "classic",
+        "label": "Classic (Default)",
+        "default": true,
+        "rules": []
+      },
+      {
+        "id": "novel",
+        "label": "Novel (indented, justified serif)",
+        "default": false,
+        "rules": [
+          {
+            "selector": ":root[data-tstyle=\"novel\"] .t p",
+            "declarations": {},
+            "rawCss": "font-family:Georgia,\"Times New Roman\",serif;text-indent:1.4em;text-align:justify;margin:0 0 4px"
+          },
+          {
+            "selector": ":root[data-tstyle=\"novel\"] .fx-dialogue",
+            "declarations": {},
+            "rawCss": "color:inherit"
+          }
+        ]
+      },
+      {
+        "id": "webnovel",
+        "label": "Web Novel (airy paragraphs)",
+        "default": false,
+        "rules": [
+          {
+            "selector": ":root[data-tstyle=\"webnovel\"] .t p",
+            "declarations": {},
+            "rawCss": "margin:0 0 20px;line-height:1.95"
+          }
+        ]
+      },
+      {
+        "id": "screenplay",
+        "label": "Screenplay (mono, indented dialogue)",
+        "default": false,
+        "rules": [
+          {
+            "selector": ":root[data-tstyle=\"screenplay\"] .t p",
+            "declarations": {},
+            "rawCss": "font-family:ui-monospace,Menlo,monospace;font-size:.92em;margin:0 0 12px"
+          },
+          {
+            "selector": ":root[data-tstyle=\"screenplay\"] .fx-dialogue",
+            "declarations": {},
+            "rawCss": "display:block;margin:4px 0 4px 2.2em;color:var(--fg)"
+          }
+        ]
+      },
+      {
+        "id": "terminal",
+        "label": "Terminal (mono, accent text)",
+        "default": false,
+        "rules": [
+          {
+            "selector": ":root[data-tstyle=\"terminal\"] .t",
+            "declarations": {},
+            "rawCss": "font-family:ui-monospace,Menlo,monospace;color:var(--ac)"
+          },
+          {
+            "selector": ":root[data-tstyle=\"terminal\"] .fx-dialogue",
+            "declarations": {},
+            "rawCss": "color:var(--fg)"
+          }
+        ]
+      },
+      {
+        "id": "manuscript",
+        "label": "Manuscript (drop cap)",
+        "default": false,
+        "rules": [
+          {
+            "selector": ":root[data-tstyle=\"manuscript\"] .t",
+            "declarations": {},
+            "rawCss": "font-family:Georgia,serif"
+          },
+          {
+            "selector": ":root[data-tstyle=\"manuscript\"] .t .story-stream>p:first-of-type::first-letter",
+            "declarations": {},
+            "rawCss": "float:left;font-size:3em;line-height:.9;padding-right:6px;color:var(--ac);font-weight:700"
+          }
+        ]
+      },
+      {
+        "id": "minimal",
+        "label": "Minimal (no colored dialogue)",
+        "default": false,
+        "rules": [
+          {
+            "selector": ":root[data-tstyle=\"minimal\"] .fx-dialogue,:root[data-tstyle=\"minimal\"] .fx-thought",
+            "declarations": {},
+            "rawCss": "color:inherit"
+          }
+        ]
+      },
+      {
+        "id": "compact",
+        "label": "Compact",
+        "default": false,
+        "rules": [
+          {
+            "selector": ":root[data-tstyle=\"compact\"] .t p",
+            "declarations": {},
+            "rawCss": "margin:0 0 4px;font-size:.95em;line-height:1.4"
+          }
+        ]
+      },
+      {
+        "id": "bold",
+        "label": "Bold Dialogue",
+        "default": false,
+        "rules": [
+          {
+            "selector": ":root[data-tstyle=\"bold\"] .fx-dialogue",
+            "declarations": {},
+            "rawCss": "font-weight:700"
+          }
+        ]
+      }
+    ],
+    "renderer": {
+      "sourceFile": "ui/story-text.js",
+      "functionName": "formatStoryText",
+      "classes": [
+        "story-stream",
+        "fx-dialogue",
+        "fx-thought",
+        "fx-system",
+        "fx-realm"
+      ]
+    }
+  }
+}

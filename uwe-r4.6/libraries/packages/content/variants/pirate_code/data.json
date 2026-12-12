@@ -1,0 +1,132 @@
+{
+  "id": "pirate_code",
+  "kind": "variant-package-contribution",
+  "payload": {
+    "id": "pirate_code",
+    "name": "Pirate Code",
+    "tagline": "The code keeps the crew honest — mostly.",
+    "worldName": "Azure Reach — Pirate Code",
+    "lore": {
+      "premise": "You sail under the pirate code: equal shares, no stealing from crew, and disputes settled by duel. The navy hunts you, but the sea is your home.",
+      "canon": {
+        "mode": "append",
+        "items": [
+          "The pirate code governs every crew — break it and you are marooned.",
+          "Pirate votes decide the captain and the course.",
+          "Every pirate keeps a share of the plunder; the quartermaster keeps the books."
+        ]
+      },
+      "rules": {
+        "mode": "append",
+        "items": [
+          "Stealing from the crew earns a flogging or marooning.",
+          "Disputes are settled by pistol duel or blade at dawn."
+        ]
+      },
+      "tone": "High-seas piracy, crew democracy, navy pursuit.",
+      "tropes": {
+        "mode": "replace",
+        "items": [
+          "Pirate code articles",
+          "Quartermaster ledger",
+          "Duel at dawn",
+          "Navy pursuit"
+        ]
+      }
+    },
+    "traits": {
+      "labelA": "Crew Role",
+      "labelB": "Code Stance",
+      "optionsA": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "quartermaster",
+            "name": "Quartermaster",
+            "mult": 1.2,
+            "weight": 8
+          },
+          {
+            "id": "boatswain",
+            "name": "Boatswain",
+            "mult": 1.15,
+            "weight": 9
+          }
+        ]
+      },
+      "optionsB": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "code_keeper",
+            "name": "Code Keeper",
+            "mult": 1.1,
+            "weight": 11
+          },
+          {
+            "id": "breaker",
+            "name": "Code Breaker",
+            "mult": 1.25,
+            "weight": 6
+          }
+        ]
+      }
+    },
+    "origins": {
+      "mode": "append",
+      "items": [
+        {
+          "name": "Pressed Sailor",
+          "stage": 0,
+          "resources": {}
+        },
+        {
+          "name": "Mutineer",
+          "stage": 1,
+          "resources": {}
+        }
+      ]
+    },
+    "pool": {
+      "bodies": [
+        "Salt-Cured Frame",
+        "Deck-Hardened Build"
+      ],
+      "aptitudes": [
+        "Ship Handling",
+        "Cutlass Fighting"
+      ],
+      "techniques": [
+        "Boarding Leap",
+        "Broadside Volley"
+      ],
+      "professions": [
+        "Pirate",
+        "Quartermaster"
+      ],
+      "regions": [
+        "Pirate Haven",
+        "Trade Lane"
+      ],
+      "places": [
+        "Captain's Cabin",
+        "Crow's Nest"
+      ]
+    },
+    "skin": {
+      "badge": "🏴‍☠️",
+      "titles": {
+        "start": "Pirate"
+      }
+    },
+    "mainId": "seafaring"
+  },
+  "provenance": {
+    "legacyId": "pirate_code",
+    "legacyCategory": "legacy-variant",
+    "sourceFile": "data/preset-variants.js",
+    "snapshotFile": "variants/pirate_code.json",
+    "sourcePath": "",
+    "sourceHash": "b0764541078b54adffbe27113fb6ea96a79b83e85c2b90d515eaff803e9df544"
+  }
+}

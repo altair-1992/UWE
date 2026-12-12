@@ -1,0 +1,103 @@
+{
+  "id": "content.canon.wandering_minstrel_canon_1",
+  "type": "canon-entry",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "wandering_minstrel_canon_1",
+  "description": "",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/canon/wandering_minstrel_canon_1.json",
+    "legacyIds": [
+      "canon:wandering_minstrel_canon_1"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5a-direct-text-semantic-adapter-v1",
+    "notes": [
+      "Original source record retained without field loss in extensions.migrationRecord.",
+      "Authority/domain/category defaults are explicitly marked as migration classifications, not asserted source facts."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Legacy compatibility was not inferred where no explicit structured references existed."
+    ]
+  },
+  "contributions": {
+    "entry": {
+      "key": "wandering_minstrel_canon_1",
+      "statement": "Minstrels are welcomed at feast tables but trusted nowhere entirely.",
+      "authority": "provisional",
+      "scope": "variant",
+      "source": {
+        "type": "legacy-migration",
+        "id": "wandering_minstrel"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "wandering_minstrel_canon_1",
+      "kind": "definition",
+      "payload": {
+        "text": "Minstrels are welcomed at feast tables but trusted nowhere entirely.",
+        "scope": "variant"
+      },
+      "provenance": {
+        "legacyId": "wandering_minstrel",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/wandering_minstrel.json",
+        "sourcePath": "lore.canon.items[0]",
+        "sourceHash": "02ed0958e8e5ab324880dc52f1ea65ebdd78d3abc818fc43258811e0e088dfd6"
+      }
+    },
+    "sourceHash": "ef1877b4f59b4ac4384114dd8ce1e6ee63ef83a44e3b4f9a282cba1f9ce1794b",
+    "sourcePayloadHash": "7ee65e9c80d8043b1aac73dbd34cb63e2d9f0d5dfe413a46bbe20451a6571bd4",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "canon",
+      "contributionKey": "entry",
+      "classification": "direct-text-field"
+    },
+    "rawLegacyAliases": [
+      "wandering_minstrel_canon_1"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "knowledge",
+      "subtype": null,
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "scope"
+        ],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-authority-and-scope",
+        "retrieve-context",
+        "apply-canon-or-lore-constraint",
+        "record-knowledge-reference"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "4e207b40a909fedcf8f72a0289019106f588dbb8a2c56d19124185bd57e2552e"
+  }
+}

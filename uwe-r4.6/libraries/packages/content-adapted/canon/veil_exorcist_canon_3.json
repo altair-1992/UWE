@@ -1,0 +1,103 @@
+{
+  "id": "content.canon.veil_exorcist_canon_3",
+  "type": "canon-entry",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "veil_exorcist_canon_3",
+  "description": "",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/canon/veil_exorcist_canon_3.json",
+    "legacyIds": [
+      "canon:veil_exorcist_canon_3"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5a-direct-text-semantic-adapter-v1",
+    "notes": [
+      "Original source record retained without field loss in extensions.migrationRecord.",
+      "Authority/domain/category defaults are explicitly marked as migration classifications, not asserted source facts."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Legacy compatibility was not inferred where no explicit structured references existed."
+    ]
+  },
+  "contributions": {
+    "entry": {
+      "key": "veil_exorcist_canon_3",
+      "statement": "Each exorcism leaves a stain on the exorcist — some never fully wash it off.",
+      "authority": "provisional",
+      "scope": "variant",
+      "source": {
+        "type": "legacy-migration",
+        "id": "veil_exorcist"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "veil_exorcist_canon_3",
+      "kind": "definition",
+      "payload": {
+        "text": "Each exorcism leaves a stain on the exorcist — some never fully wash it off.",
+        "scope": "variant"
+      },
+      "provenance": {
+        "legacyId": "veil_exorcist",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/veil_exorcist.json",
+        "sourcePath": "lore.canon.items[2]",
+        "sourceHash": "4bfdfdea9f7ac09875b50344914ea08dd12e9a29c4126bca0c1b5149f88d458e"
+      }
+    },
+    "sourceHash": "182b331e9ad4f7286e16f2fc5a3eeec1dbdd24de601c55df6e1ec4e33971806f",
+    "sourcePayloadHash": "77e04373ba1a87e5c2af3ea36e03ff27563b5462a3f279417bb53d2c28e0fdee",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "canon",
+      "contributionKey": "entry",
+      "classification": "direct-text-field"
+    },
+    "rawLegacyAliases": [
+      "veil_exorcist_canon_3"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "knowledge",
+      "subtype": null,
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "scope"
+        ],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-authority-and-scope",
+        "retrieve-context",
+        "apply-canon-or-lore-constraint",
+        "record-knowledge-reference"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "ac8a728b80363d35dcead1a2ca301891916fddf01140bc4634241c7268c2f353"
+  }
+}

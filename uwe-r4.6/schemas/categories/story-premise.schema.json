@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "uwe://schemas/categories/story-premise.schema.json",
+  "title": "UWE Story Premise Package",
+  "description": "Canonical story-premise content package.",
+  "allOf": [
+    {
+      "$ref": "uwe://schemas/content-package.schema.json"
+    }
+  ],
+  "properties": {
+    "type": {
+      "const": "story-premise"
+    },
+    "contributions": {
+      "type": "object",
+      "required": [
+        "premise"
+      ],
+      "properties": {
+        "premise": {
+          "type": "object",
+          "required": [
+            "name"
+          ],
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "description": {
+              "type": "string"
+            },
+            "category": {
+              "type": "string"
+            },
+            "categoryGroup": {
+              "type": "string"
+            },
+            "compatibleWorlds": {},
+            "requires": {
+              "type": "array"
+            },
+            "addsMechanics": {
+              "type": "array"
+            },
+            "conflictsWith": {
+              "type": "array"
+            },
+            "overrides": {
+              "type": "array"
+            },
+            "ruleDirectives": {
+              "type": "array"
+            },
+            "creationFields": {
+              "type": "array"
+            },
+            "compatibilityMode": {
+              "type": "string"
+            },
+            "parameters": {
+              "type": "object"
+            },
+            "legacyPayload": {
+              "type": "object"
+            }
+          },
+          "additionalProperties": true
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "required": [
+    "type",
+    "contributions"
+  ],
+  "unevaluatedProperties": false
+}

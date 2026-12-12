@@ -1,0 +1,134 @@
+{
+  "id": "content.attributes.post_apocalyptic_aim",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Marksmanship & Reflex",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "attributes"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/attributes/post_apocalyptic_aim.json",
+    "legacyIds": [
+      "attributes:post_apocalyptic_aim"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "attribute",
+      "name": "Marksmanship & Reflex",
+      "customFields": {
+        "legacyPayload": {
+          "id": "aim",
+          "name": "Marksmanship & Reflex",
+          "base": 10
+        },
+        "sourceCollection": "attributes"
+      },
+      "attributes": [
+        {
+          "id": "aim",
+          "name": "Marksmanship & Reflex",
+          "base": 10
+        }
+      ],
+      "mechanicalProfile": {
+        "domain": "attribute",
+        "operationalLifecycle": [
+          "validate-content-contract",
+          "resolve-context",
+          "expose-content-to-caller",
+          "record-use"
+        ],
+        "candidateEffectFamilies": [],
+        "completionStatus": "definition_ready_handler_required",
+        "assumptionsRequireReview": false
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "post_apocalyptic_aim",
+      "kind": "definition",
+      "payload": {
+        "id": "aim",
+        "name": "Marksmanship & Reflex",
+        "base": 10
+      },
+      "provenance": {
+        "legacyId": "post_apocalyptic",
+        "legacyCategory": "legacy-preset",
+        "sourceFile": "data/presets.js",
+        "snapshotFile": "legacy-presets/post_apocalyptic.json",
+        "sourcePath": "attributes[2]",
+        "sourceHash": "9971a4f3a6689de3aace9fa1c0f31e64e7f6ec9d3b686ddc6cdefa60834d5022"
+      }
+    },
+    "sourceHash": "40ae70817bd016cae680c27a1c0d95355e114cc08a68c120b1c707cb10142031",
+    "sourcePayloadHash": "56dba6daa70035eeb0c1f5eed68ac8b196b58c98753d5695b68b833191018561",
+    "legacyAliases": [
+      "post_apocalyptic_aim"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "attributes",
+      "sourceFile": "post_apocalyptic_aim.json",
+      "sourceFields": [
+        "base",
+        "id",
+        "name"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "attribute",
+      "subtype": "attribute",
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "adapted.attributes"
+        ],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-content-contract",
+        "resolve-context",
+        "expose-content-to-caller",
+        "record-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "64d1b43dcdf8b2e58462a5c708eea522e05746ba5c7335a67a58b9037fb7e3b3"
+  }
+}

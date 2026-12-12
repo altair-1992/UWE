@@ -1,0 +1,162 @@
+{
+  "id": "content.world-rules.tower_trials_rule_2",
+  "type": "world-rule",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "tower_trials_rule_2",
+  "description": "",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/world-rules/tower_trials_rule_2.json",
+    "legacyIds": [
+      "world-rules:tower_trials_rule_2"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5a-direct-text-semantic-adapter-v1",
+    "notes": [
+      "Original source record retained without field loss in extensions.migrationRecord.",
+      "Authority/domain/category defaults are explicitly marked as migration classifications, not asserted source facts."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Legacy compatibility was not inferred where no explicit structured references existed."
+    ]
+  },
+  "contributions": {
+    "rule": {
+      "key": "tower_trials_rule_2",
+      "statement": "Team roles (vanguard, controller, tactician, scout, ranged) matter; solo climbers are rare and fragile.",
+      "domain": "custom",
+      "source": {
+        "type": "legacy-migration",
+        "id": "tower_trials"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "tower_trials_rule_2",
+      "kind": "definition",
+      "payload": {
+        "text": "Team roles (vanguard, controller, tactician, scout, ranged) matter; solo climbers are rare and fragile.",
+        "scope": "legacy-preset"
+      },
+      "provenance": {
+        "legacyId": "tower_trials",
+        "legacyCategory": "legacy-preset",
+        "sourceFile": "data/presets.js",
+        "snapshotFile": "legacy-presets/tower_trials.json",
+        "sourcePath": "lore.rules[1]",
+        "sourceHash": "ef61bb362c3fa8aac2b1a004febda72435ffb9ecd159edad1d0f62d14cde629e"
+      }
+    },
+    "sourceHash": "20e8aa29c453c2f09ab756d0ae129c07479eafb9d838457c858aad2a5d382b59",
+    "sourcePayloadHash": "34ee91c378780a1ac9813c2136ba17f4b60f0eb0429053f571cfd02a62f15120",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "world-rules",
+      "contributionKey": "rule",
+      "classification": "direct-text-field"
+    },
+    "rawLegacyAliases": [
+      "tower_trials_rule_2"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "rules",
+      "subtype": null,
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "scope"
+        ],
+        "keywordCandidates": {
+          "tags": [
+            "reconnaissance"
+          ],
+          "candidateEffectFamilies": [
+            "reconnaissance"
+          ],
+          "evidence": "name-description-and-preserved-payload-keyword-match"
+        }
+      },
+      "executionLifecycle": [
+        "match-rule-scope",
+        "evaluate-conditions",
+        "resolve-priority-and-conflicts",
+        "emit-rule-result"
+      ],
+      "executionReadiness": "mechanically_complete_assumption_bounded",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true,
+      "resolvedDesignDecisions": [
+        "runtime-transition-values",
+        "priority-or-conflict-policy"
+      ]
+    },
+    "mechanizationSourceHash": "776b1b59397e40b4e70a942fa3a13a7ed8a1f45df1b9148497446e2921e612dc",
+    "mechanicalCompletion": {
+      "completionVersion": "1.0.0",
+      "completionPhase": "H5.6k.1",
+      "completionMethod": "bounded_designed_completion",
+      "sourceFactsChanged": false,
+      "originalPayloadRetained": true,
+      "resolvedDecisions": [
+        {
+          "decision": "runtime-transition-values",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        },
+        {
+          "decision": "priority-or-conflict-policy",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        }
+      ],
+      "assumptions": [
+        "Generated behavior is a proposed standardized baseline, not recovered authorial intent.",
+        "No absent source fact, numerical resource pool, prerequisite, location coordinate, population or ownership is represented as source-defined.",
+        "Campaign-specific overrides may specialize this definition without changing the preserved legacy payload."
+      ],
+      "reviewStatus": "mechanically_complete_balance_or_context_review_required",
+      "requiresReview": true,
+      "transitionDefinition": {
+        "id": "content.world-rules.tower_trials_rule_2",
+        "domain": "rules",
+        "stateModel": "campaign-scoped-authoritative-state",
+        "transactional": true,
+        "aiPolicy": "may_propose_and_narrate_but_engine_validates_and_commits",
+        "idempotency": "same_event_id_applied_once",
+        "evaluation": {
+          "trigger": "explicit_event_or_state_query_only",
+          "condition": "all_declared_conditions_must_pass",
+          "unknownCondition": "fail_closed_with_diagnostic",
+          "effect": "apply_only_declared_effects",
+          "noEffect": "evaluate_as_constraint_or_annotation_without_state_mutation"
+        },
+        "conflictPolicy": "explicit_priority_then_composition_precedence_then_stable_id; mutually_exclusive_conflict_blocks_both_and_emits_diagnostic",
+        "compositionPrecedence": [
+          "campaign_override",
+          "modifier",
+          "variant",
+          "foundation",
+          "global_default"
+        ]
+      },
+      "runtimeContract": "campaign-transition-v1"
+    }
+  }
+}

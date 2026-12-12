@@ -1,0 +1,390 @@
+{
+  "id": "content.variants.rising_star",
+  "type": "variant",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Rising Star",
+  "description": "New talent, big dreams, and a long road to the top.",
+  "tags": [
+    "h5.6a-reconciled",
+    "narrative-style-overlay",
+    "legacy-parent:shounen"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/variants/rising_star.json",
+    "legacyIds": [
+      "variants:rising_star",
+      "rising_star"
+    ],
+    "legacyCategory": "variant-package-contribution",
+    "transformation": "h5.6a-cross-foundation-taxonomy-adapter-v1",
+    "notes": [
+      "Shounen is a narrative-style/story-structure layer, not a world foundation. The full original contribution—including lore, rules, traits, origins and character pools—is retained rather than reduced to narrative text.",
+      "Full original source record retained in extensions.migrationRecord.",
+      "Cross-foundation compatibility is permissive; campaign composition must validate conflicts before activation."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "foundations": [
+      "content.foundations.cultivation",
+      "content.foundations.custom",
+      "content.foundations.grimdark",
+      "content.foundations.high_fantasy",
+      "content.foundations.low_fantasy",
+      "content.foundations.post_apocalyptic",
+      "content.foundations.scifi",
+      "content.foundations.seafaring",
+      "content.foundations.system_gates",
+      "content.foundations.tower_trials",
+      "content.foundations.urban_fantasy",
+      "content.foundations.wuxia"
+    ],
+    "notes": [
+      "Shounen is a narrative-style/story-structure layer, not a world foundation. The full original contribution—including lore, rules, traits, origins and character pools—is retained rather than reduced to narrative text.",
+      "No foundation is silently selected as the sole parent."
+    ]
+  },
+  "contributions": {
+    "parentFoundations": [
+      "content.foundations.cultivation",
+      "content.foundations.custom",
+      "content.foundations.grimdark",
+      "content.foundations.high_fantasy",
+      "content.foundations.low_fantasy",
+      "content.foundations.post_apocalyptic",
+      "content.foundations.scifi",
+      "content.foundations.seafaring",
+      "content.foundations.system_gates",
+      "content.foundations.tower_trials",
+      "content.foundations.urban_fantasy",
+      "content.foundations.wuxia"
+    ],
+    "mergePolicy": {
+      "content/lore/tropes": "replace",
+      "content/canon": "add",
+      "content/worldRules": "add",
+      "content/traits/optionsA": "add",
+      "content/traits/optionsB": "add",
+      "content/origins": "add",
+      "content/characterPools": "extend"
+    },
+    "content": {
+      "lore": {
+        "premise": "You are a new student with raw potential and big dreams. The academy is competitive, the seniors are strong, and everyone is watching the rookie.",
+        "tone": "Coming-of-age, academy competition, rival growth.",
+        "tropes": {
+          "mode": "replace",
+          "items": [
+            "Rookie protagonist",
+            "Academy tournament",
+            "Rival arc",
+            "Training montage"
+          ]
+        }
+      },
+      "canon": {
+        "mode": "append",
+        "items": [
+          "Academy rankings shift with every tournament and exam.",
+          "Raw talent matters, but hard work and rivals push you further.",
+          "Teachers see potential — seniors see competition."
+        ]
+      },
+      "worldRules": {
+        "mode": "append",
+        "items": [
+          "Falling below rank risks demotion or expulsion.",
+          "Rival duels are encouraged and settle disputes."
+        ]
+      },
+      "traits": {
+        "labelA": "Talent Type",
+        "labelB": "Rival Role",
+        "optionsA": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "genius",
+              "name": "Natural Genius",
+              "mult": 1.25,
+              "weight": 6
+            },
+            {
+              "id": "hard_worker",
+              "name": "Hard Worker",
+              "mult": 1.15,
+              "weight": 10
+            }
+          ]
+        },
+        "optionsB": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "childhood_rival",
+              "name": "Childhood Rival",
+              "mult": 1.2,
+              "weight": 8
+            },
+            {
+              "id": "senior_rival",
+              "name": "Senior Rival",
+              "mult": 1.25,
+              "weight": 5
+            }
+          ]
+        }
+      },
+      "origins": {
+        "mode": "append",
+        "items": [
+          {
+            "name": "Transfer Student",
+            "stage": 0,
+            "resources": {}
+          },
+          {
+            "name": "Scholarship Rookie",
+            "stage": 1,
+            "resources": {}
+          }
+        ]
+      },
+      "characterPools": {
+        "bodies": [
+          "Student Frame",
+          "Athletic Build"
+        ],
+        "aptitudes": [
+          "Basic Combat",
+          "Academy Study"
+        ],
+        "techniques": [
+          "Basic Strike",
+          "Focus Training"
+        ],
+        "professions": [
+          "Student",
+          "Rival"
+        ],
+        "regions": [
+          "Academy Grounds",
+          "Dormitory"
+        ],
+        "places": [
+          "Training Ground",
+          "Ranking Board"
+        ]
+      },
+      "scenarioContext": {
+        "tagline": "New talent, big dreams, and a long road to the top.",
+        "worldName": "Rising Star Academy — Rising Star"
+      }
+    },
+    "presentation": {
+      "skin": {
+        "badge": "⭐",
+        "titles": {
+          "start": "Rising Star"
+        }
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "rising_star",
+      "kind": "variant-package-contribution",
+      "payload": {
+        "id": "rising_star",
+        "name": "Rising Star",
+        "tagline": "New talent, big dreams, and a long road to the top.",
+        "worldName": "Rising Star Academy — Rising Star",
+        "lore": {
+          "premise": "You are a new student with raw potential and big dreams. The academy is competitive, the seniors are strong, and everyone is watching the rookie.",
+          "canon": {
+            "mode": "append",
+            "items": [
+              "Academy rankings shift with every tournament and exam.",
+              "Raw talent matters, but hard work and rivals push you further.",
+              "Teachers see potential — seniors see competition."
+            ]
+          },
+          "rules": {
+            "mode": "append",
+            "items": [
+              "Falling below rank risks demotion or expulsion.",
+              "Rival duels are encouraged and settle disputes."
+            ]
+          },
+          "tone": "Coming-of-age, academy competition, rival growth.",
+          "tropes": {
+            "mode": "replace",
+            "items": [
+              "Rookie protagonist",
+              "Academy tournament",
+              "Rival arc",
+              "Training montage"
+            ]
+          }
+        },
+        "traits": {
+          "labelA": "Talent Type",
+          "labelB": "Rival Role",
+          "optionsA": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "genius",
+                "name": "Natural Genius",
+                "mult": 1.25,
+                "weight": 6
+              },
+              {
+                "id": "hard_worker",
+                "name": "Hard Worker",
+                "mult": 1.15,
+                "weight": 10
+              }
+            ]
+          },
+          "optionsB": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "childhood_rival",
+                "name": "Childhood Rival",
+                "mult": 1.2,
+                "weight": 8
+              },
+              {
+                "id": "senior_rival",
+                "name": "Senior Rival",
+                "mult": 1.25,
+                "weight": 5
+              }
+            ]
+          }
+        },
+        "origins": {
+          "mode": "append",
+          "items": [
+            {
+              "name": "Transfer Student",
+              "stage": 0,
+              "resources": {}
+            },
+            {
+              "name": "Scholarship Rookie",
+              "stage": 1,
+              "resources": {}
+            }
+          ]
+        },
+        "pool": {
+          "bodies": [
+            "Student Frame",
+            "Athletic Build"
+          ],
+          "aptitudes": [
+            "Basic Combat",
+            "Academy Study"
+          ],
+          "techniques": [
+            "Basic Strike",
+            "Focus Training"
+          ],
+          "professions": [
+            "Student",
+            "Rival"
+          ],
+          "regions": [
+            "Academy Grounds",
+            "Dormitory"
+          ],
+          "places": [
+            "Training Ground",
+            "Ranking Board"
+          ]
+        },
+        "skin": {
+          "badge": "⭐",
+          "titles": {
+            "start": "Rising Star"
+          }
+        },
+        "mainId": "shounen"
+      },
+      "provenance": {
+        "legacyId": "rising_star",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/rising_star.json",
+        "sourcePath": "",
+        "sourceHash": "4885f71a32ed4f4cb3920414f25d48064d0bdf549f4259e96e39a60f1597846b"
+      }
+    },
+    "sourceHash": "37ab4ce13c119b12035e2babc906db8c4210a63db2c2eddc4864c831ebe04765",
+    "sourcePayloadHash": "4885f71a32ed4f4cb3920414f25d48064d0bdf549f4259e96e39a60f1597846b",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "variants",
+      "legacyParent": "shounen",
+      "classification": "narrative-style-overlay",
+      "mappedKeys": [
+        "lore",
+        "canon",
+        "worldRules",
+        "traits",
+        "origins",
+        "characterPools",
+        "scenarioContext"
+      ],
+      "mergePolicyCoverage": [
+        "content/lore/tropes",
+        "content/canon",
+        "content/worldRules",
+        "content/traits/optionsA",
+        "content/traits/optionsB",
+        "content/origins",
+        "content/characterPools"
+      ],
+      "h5_6a": {
+        "taxonomyReason": "Shounen is a narrative-style/story-structure layer, not a world foundation. The full original contribution—including lore, rules, traits, origins and character pools—is retained rather than reduced to narrative text.",
+        "runtimeActivation": "deferred-to-H5.6h"
+      }
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "world-variant",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-parent-and-compatibility",
+        "compose-variant-contributions",
+        "resolve-merge-policy"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "43fc93ab7b0211b52e55e3867a42334b39a38c9f711971e35b37ac0974fea5b1"
+  }
+}

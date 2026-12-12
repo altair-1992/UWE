@@ -1,0 +1,103 @@
+{
+  "id": "content.canon.tribulation_breakthrough_canon_2",
+  "type": "canon-entry",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "tribulation_breakthrough_canon_2",
+  "description": "",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/canon/tribulation_breakthrough_canon_2.json",
+    "legacyIds": [
+      "canon:tribulation_breakthrough_canon_2"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5a-direct-text-semantic-adapter-v1",
+    "notes": [
+      "Original source record retained without field loss in extensions.migrationRecord.",
+      "Authority/domain/category defaults are explicitly marked as migration classifications, not asserted source facts."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Legacy compatibility was not inferred where no explicit structured references existed."
+    ]
+  },
+  "contributions": {
+    "entry": {
+      "key": "tribulation_breakthrough_canon_2",
+      "statement": "Tribulation lightning can destroy or empower — there is no middle ground.",
+      "authority": "provisional",
+      "scope": "variant",
+      "source": {
+        "type": "legacy-migration",
+        "id": "tribulation_breakthrough"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "tribulation_breakthrough_canon_2",
+      "kind": "definition",
+      "payload": {
+        "text": "Tribulation lightning can destroy or empower — there is no middle ground.",
+        "scope": "variant"
+      },
+      "provenance": {
+        "legacyId": "tribulation_breakthrough",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/tribulation_breakthrough.json",
+        "sourcePath": "lore.canon.items[1]",
+        "sourceHash": "eb13772a451e704eb45333aaf8e01d020c53259eb003a60882a570f4cf495891"
+      }
+    },
+    "sourceHash": "61c92a0c463073c1bd567ebc5a9b0318b6d4a8c251a8587616dfe5b0c43800f9",
+    "sourcePayloadHash": "274eb10ba82946a6246260197a6a223d4206902397a7aecb87a935e4536d0e6e",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "canon",
+      "contributionKey": "entry",
+      "classification": "direct-text-field"
+    },
+    "rawLegacyAliases": [
+      "tribulation_breakthrough_canon_2"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "knowledge",
+      "subtype": null,
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "scope"
+        ],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-authority-and-scope",
+        "retrieve-context",
+        "apply-canon-or-lore-constraint",
+        "record-knowledge-reference"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "1f293e2776d5e0d6364e9fa24eb0266cccd6baeb346f13208bffba93c5d7ffed"
+  }
+}

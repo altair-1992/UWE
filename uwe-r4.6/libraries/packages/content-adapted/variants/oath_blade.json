@@ -1,0 +1,365 @@
+{
+  "id": "content.variants.oath_blade",
+  "type": "variant",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Blade of Oaths",
+  "description": "Bound by a sworn oath — your blade answers to it alone.",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/variants/oath_blade.json",
+    "legacyIds": [
+      "variants:oath_blade"
+    ],
+    "legacyCategory": "variant-package-contribution",
+    "transformation": "h5.5b-variant-multi-registry-adapter-v1",
+    "notes": [
+      "Legacy mainId was resolved by exact match to one foundation legacyPresetId.",
+      "Legacy append/replace modes were translated to explicit merge policies where present; unspecified merge behavior defaults to conflict.",
+      "Skin data is retained as presentation; original record remains in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [
+    {
+      "id": "content.foundations.wuxia",
+      "optional": false,
+      "reason": "Resolved legacy mainId parent foundation."
+    }
+  ],
+  "compatibility": {
+    "foundations": [
+      "content.foundations.wuxia"
+    ],
+    "notes": [
+      "Resolved from legacy mainId 'wuxia'."
+    ]
+  },
+  "contributions": {
+    "parentFoundations": [
+      "content.foundations.wuxia"
+    ],
+    "mergePolicy": {
+      "content/lore/tropes": "add",
+      "content/canon": "add",
+      "content/worldRules": "add",
+      "content/traits/optionsA": "add",
+      "content/traits/optionsB": "add",
+      "content/origins": "add",
+      "content/characterPools": "extend"
+    },
+    "content": {
+      "lore": {
+        "premise": "You swore a life oath to a person, a cause, or a vengeance. Your blade moves only for that oath, and the jianghu recognizes no other master.",
+        "tone": "Honor-bound, tragic, single-minded pursuit.",
+        "tropes": {
+          "mode": "append",
+          "items": [
+            "Unbreakable life oath",
+            "Oath-bound sword art",
+            "Martial heart deviation"
+          ]
+        }
+      },
+      "canon": {
+        "mode": "append",
+        "items": [
+          "A wuxia oath cannot be broken without losing your martial heart.",
+          "Oath-bound duelists are feared for their absolute resolve.",
+          "Your oath may conflict with sect law, love, or survival."
+        ]
+      },
+      "worldRules": {
+        "mode": "append",
+        "items": [
+          "Breaking your oath causes a heart-demon-like martial deviation.",
+          "Fulfilling a major oath milestone grants a breakthrough window."
+        ]
+      },
+      "traits": {
+        "labelA": "Oath Type",
+        "labelB": "Blade Vow",
+        "optionsA": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "vengeance",
+              "name": "Blood Vengeance Oath",
+              "mult": 1.25,
+              "weight": 8
+            },
+            {
+              "id": "protection",
+              "name": "Protector's Oath",
+              "mult": 1.15,
+              "weight": 10
+            }
+          ]
+        },
+        "optionsB": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "oath_blade",
+              "name": "Oath-Bound Blade",
+              "mult": 1.2,
+              "weight": 9
+            },
+            {
+              "id": "silent_vow",
+              "name": "Silent Vow Style",
+              "mult": 1.1,
+              "weight": 11
+            }
+          ]
+        }
+      },
+      "origins": {
+        "mode": "append",
+        "items": [
+          {
+            "name": "Oath-Bound Wanderer",
+            "stage": 0,
+            "resources": {}
+          },
+          {
+            "name": "Disgraced Sworn Sibling",
+            "stage": 1,
+            "resources": {}
+          }
+        ]
+      },
+      "characterPools": {
+        "bodies": [
+          "Oath-Tempered Frame",
+          "Vow-Bound Swordsman Build"
+        ],
+        "aptitudes": [
+          "Oath Focus",
+          "Unswerving Resolve"
+        ],
+        "techniques": [
+          "Oath Edge Strike",
+          "Vow-Bound Riposte"
+        ],
+        "professions": [
+          "Oath-Bound Swordsman",
+          "Vow Wanderer"
+        ],
+        "regions": [
+          "Oath-Bound Road",
+          "Sworn Sibling Mountain"
+        ],
+        "places": [
+          "Oath Stone Shrine",
+          "Vow-Bound Inn"
+        ]
+      },
+      "scenarioContext": {
+        "tagline": "Bound by a sworn oath — your blade answers to it alone.",
+        "worldName": "Lanterns of River and Lake — Blade of Oaths"
+      }
+    }
+  },
+  "presentation": {
+    "skin": {
+      "badge": "🗡️",
+      "titles": {
+        "start": "Oath-Bound"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "oath_blade",
+      "kind": "variant-package-contribution",
+      "payload": {
+        "id": "oath_blade",
+        "name": "Blade of Oaths",
+        "tagline": "Bound by a sworn oath — your blade answers to it alone.",
+        "worldName": "Lanterns of River and Lake — Blade of Oaths",
+        "lore": {
+          "premise": "You swore a life oath to a person, a cause, or a vengeance. Your blade moves only for that oath, and the jianghu recognizes no other master.",
+          "canon": {
+            "mode": "append",
+            "items": [
+              "A wuxia oath cannot be broken without losing your martial heart.",
+              "Oath-bound duelists are feared for their absolute resolve.",
+              "Your oath may conflict with sect law, love, or survival."
+            ]
+          },
+          "rules": {
+            "mode": "append",
+            "items": [
+              "Breaking your oath causes a heart-demon-like martial deviation.",
+              "Fulfilling a major oath milestone grants a breakthrough window."
+            ]
+          },
+          "tone": "Honor-bound, tragic, single-minded pursuit.",
+          "tropes": {
+            "mode": "append",
+            "items": [
+              "Unbreakable life oath",
+              "Oath-bound sword art",
+              "Martial heart deviation"
+            ]
+          }
+        },
+        "traits": {
+          "labelA": "Oath Type",
+          "labelB": "Blade Vow",
+          "optionsA": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "vengeance",
+                "name": "Blood Vengeance Oath",
+                "mult": 1.25,
+                "weight": 8
+              },
+              {
+                "id": "protection",
+                "name": "Protector's Oath",
+                "mult": 1.15,
+                "weight": 10
+              }
+            ]
+          },
+          "optionsB": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "oath_blade",
+                "name": "Oath-Bound Blade",
+                "mult": 1.2,
+                "weight": 9
+              },
+              {
+                "id": "silent_vow",
+                "name": "Silent Vow Style",
+                "mult": 1.1,
+                "weight": 11
+              }
+            ]
+          }
+        },
+        "origins": {
+          "mode": "append",
+          "items": [
+            {
+              "name": "Oath-Bound Wanderer",
+              "stage": 0,
+              "resources": {}
+            },
+            {
+              "name": "Disgraced Sworn Sibling",
+              "stage": 1,
+              "resources": {}
+            }
+          ]
+        },
+        "pool": {
+          "bodies": [
+            "Oath-Tempered Frame",
+            "Vow-Bound Swordsman Build"
+          ],
+          "aptitudes": [
+            "Oath Focus",
+            "Unswerving Resolve"
+          ],
+          "techniques": [
+            "Oath Edge Strike",
+            "Vow-Bound Riposte"
+          ],
+          "professions": [
+            "Oath-Bound Swordsman",
+            "Vow Wanderer"
+          ],
+          "regions": [
+            "Oath-Bound Road",
+            "Sworn Sibling Mountain"
+          ],
+          "places": [
+            "Oath Stone Shrine",
+            "Vow-Bound Inn"
+          ]
+        },
+        "skin": {
+          "badge": "🗡️",
+          "titles": {
+            "start": "Oath-Bound"
+          }
+        },
+        "mainId": "wuxia"
+      },
+      "provenance": {
+        "legacyId": "oath_blade",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/oath_blade.json",
+        "sourcePath": "",
+        "sourceHash": "8f30d74ae4fbc6dd1cf595a8144c63c0285b79f37a032062a2d8d2c904e69b99"
+      }
+    },
+    "sourceHash": "e477ebbbe1a3c9bd898a3eae34b81c90345bbb49b246f0f34b58927abacd84df",
+    "sourcePayloadHash": "8f30d74ae4fbc6dd1cf595a8144c63c0285b79f37a032062a2d8d2c904e69b99",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "variants",
+      "legacyParent": "wuxia",
+      "classification": "multi-registry-contribution",
+      "mappedKeys": [
+        "lore",
+        "canon",
+        "worldRules",
+        "traits",
+        "origins",
+        "characterPools",
+        "scenarioContext"
+      ],
+      "mergePolicyCoverage": [
+        "content/lore/tropes",
+        "content/canon",
+        "content/worldRules",
+        "content/traits/optionsA",
+        "content/traits/optionsB",
+        "content/origins",
+        "content/characterPools"
+      ]
+    },
+    "rawLegacyAliases": [
+      "oath_blade"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "world-variant",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-parent-and-compatibility",
+        "compose-variant-contributions",
+        "resolve-merge-policy"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "440660015cd1fec0670daddb054614a53e774dbe610d29edfc691c6e5234014e"
+  }
+}

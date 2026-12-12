@@ -1,0 +1,103 @@
+{
+  "id": "content.canon.station_commander_canon_3",
+  "type": "canon-entry",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "station_commander_canon_3",
+  "description": "",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/canon/station_commander_canon_3.json",
+    "legacyIds": [
+      "canon:station_commander_canon_3"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5a-direct-text-semantic-adapter-v1",
+    "notes": [
+      "Original source record retained without field loss in extensions.migrationRecord.",
+      "Authority/domain/category defaults are explicitly marked as migration classifications, not asserted source facts."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Legacy compatibility was not inferred where no explicit structured references existed."
+    ]
+  },
+  "contributions": {
+    "entry": {
+      "key": "station_commander_canon_3",
+      "statement": "Visiting captains respect your authority — or face lockdown.",
+      "authority": "provisional",
+      "scope": "variant",
+      "source": {
+        "type": "legacy-migration",
+        "id": "station_commander"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "station_commander_canon_3",
+      "kind": "definition",
+      "payload": {
+        "text": "Visiting captains respect your authority — or face lockdown.",
+        "scope": "variant"
+      },
+      "provenance": {
+        "legacyId": "station_commander",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/station_commander.json",
+        "sourcePath": "lore.canon.items[2]",
+        "sourceHash": "a166fa8d4d40f65f8ff63a876fc7461e73a50a9bcdac5d2e85ca5056b7913373"
+      }
+    },
+    "sourceHash": "6480cbcc795af9fd86cf9632097b599bc3bd822bc5dc2e2c46f71551b1256592",
+    "sourcePayloadHash": "8bd1bda5e3eafacbb841e7dfbed878f736463bc296cbc4876907a2d85207f147",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "canon",
+      "contributionKey": "entry",
+      "classification": "direct-text-field"
+    },
+    "rawLegacyAliases": [
+      "station_commander_canon_3"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "knowledge",
+      "subtype": null,
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "scope"
+        ],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-authority-and-scope",
+        "retrieve-context",
+        "apply-canon-or-lore-constraint",
+        "record-knowledge-reference"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "b6305f80dfb6ae58eee95324d93d9efb37cad3c8e660630a43052418bc6e289f"
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "id": "content.canon.deep_diver_canon_1",
+  "type": "canon-entry",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "deep_diver_canon_1",
+  "description": "",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/canon/deep_diver_canon_1.json",
+    "legacyIds": [
+      "canon:deep_diver_canon_1"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5a-direct-text-semantic-adapter-v1",
+    "notes": [
+      "Original source record retained without field loss in extensions.migrationRecord.",
+      "Authority/domain/category defaults are explicitly marked as migration classifications, not asserted source facts."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Legacy compatibility was not inferred where no explicit structured references existed."
+    ]
+  },
+  "contributions": {
+    "entry": {
+      "key": "deep_diver_canon_1",
+      "statement": "Deep diving requires brass suits, air hoses, and endless patience.",
+      "authority": "provisional",
+      "scope": "variant",
+      "source": {
+        "type": "legacy-migration",
+        "id": "deep_diver"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "deep_diver_canon_1",
+      "kind": "definition",
+      "payload": {
+        "text": "Deep diving requires brass suits, air hoses, and endless patience.",
+        "scope": "variant"
+      },
+      "provenance": {
+        "legacyId": "deep_diver",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/deep_diver.json",
+        "sourcePath": "lore.canon.items[0]",
+        "sourceHash": "779535e1c06175ec8fd4363afe0ed3e135178ccd0d6dc246f88a25387d71a97e"
+      }
+    },
+    "sourceHash": "d234d9e4cf128b121075baf20b2a660688d4af96f4827ef75cb07b5a7d790d35",
+    "sourcePayloadHash": "8b323aab1c9ecb00ba3cf44d90263fd6867e1a4a6fddb99f5289fcdc3c8ed801",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "canon",
+      "contributionKey": "entry",
+      "classification": "direct-text-field"
+    },
+    "rawLegacyAliases": [
+      "deep_diver_canon_1"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "knowledge",
+      "subtype": null,
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "scope"
+        ],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-authority-and-scope",
+        "retrieve-context",
+        "apply-canon-or-lore-constraint",
+        "record-knowledge-reference"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "54524dbec7ccdd327b6ec6385a6a15591e88c4fa0ff6db15a61bd30c15712e18"
+  }
+}

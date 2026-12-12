@@ -1,0 +1,240 @@
+{
+  "id": "content.modifiers.genetic_engineering",
+  "type": "world-modifier",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Genetic Engineering",
+  "description": "Heritable traits can be deliberately altered through advanced biological methods.",
+  "tags": [
+    "genetics",
+    "biology"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/modifiers/genetic_engineering.json",
+    "legacyIds": [
+      "modifiers:genetic_engineering"
+    ],
+    "legacyCategory": "world-modifier",
+    "transformation": "h5.4a-safe-modifier-envelope-v1",
+    "notes": [
+      "Original record is preserved byte-semantically in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "foundations": [
+      "scifi",
+      "post_apocalyptic",
+      "urban_fantasy",
+      "custom"
+    ],
+    "notes": [
+      "Compatibility values retained as source values; identifier resolution is deferred to H5.4b."
+    ]
+  },
+  "contributions": {
+    "modifier": {
+      "scope": "mixed",
+      "contributions": {
+        "legacyPayload": {
+          "id": "genetic_engineering",
+          "name": "Genetic Engineering",
+          "description": "Heritable traits can be deliberately altered through advanced biological methods.",
+          "category": "technology",
+          "compatibleWorlds": [
+            "scifi",
+            "post_apocalyptic",
+            "urban_fantasy",
+            "custom"
+          ],
+          "addsMechanics": [
+            "genetic_design",
+            "hereditary_modification"
+          ],
+          "ruleDirectives": [
+            "Genetic engineering has technical limits, access inequalities, unintended effects and long-term consequences."
+          ],
+          "tags": [
+            "genetics",
+            "biology"
+          ],
+          "type": "creation_option",
+          "conflictsWith": [],
+          "requires": [],
+          "overrides": [],
+          "creationFields": [],
+          "categoryGroup": "technology",
+          "compatibilityMode": "warning",
+          "parameters": {
+            "intensity": "moderate",
+            "scope": "global"
+          }
+        }
+      },
+      "compatibility": {
+        "mode": "warning",
+        "foundations": [
+          "scifi",
+          "post_apocalyptic",
+          "urban_fantasy",
+          "custom"
+        ]
+      },
+      "conflicts": [],
+      "requirements": [],
+      "mergePolicy": {
+        "legacy": "add"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "genetic_engineering",
+      "kind": "world-modifier",
+      "payload": {
+        "id": "genetic_engineering",
+        "name": "Genetic Engineering",
+        "description": "Heritable traits can be deliberately altered through advanced biological methods.",
+        "category": "technology",
+        "compatibleWorlds": [
+          "scifi",
+          "post_apocalyptic",
+          "urban_fantasy",
+          "custom"
+        ],
+        "addsMechanics": [
+          "genetic_design",
+          "hereditary_modification"
+        ],
+        "ruleDirectives": [
+          "Genetic engineering has technical limits, access inequalities, unintended effects and long-term consequences."
+        ],
+        "tags": [
+          "genetics",
+          "biology"
+        ],
+        "type": "creation_option",
+        "conflictsWith": [],
+        "requires": [],
+        "overrides": [],
+        "creationFields": [],
+        "categoryGroup": "technology",
+        "compatibilityMode": "warning",
+        "parameters": {
+          "intensity": "moderate",
+          "scope": "global"
+        }
+      },
+      "provenance": {
+        "legacyId": "genetic_engineering",
+        "legacyCategory": "world-modifier",
+        "sourceFile": "engine/world-composition.js",
+        "snapshotFile": "modifiers/genetic_engineering.json",
+        "sourcePath": "",
+        "sourceHash": "138fb55a17da533ebcac208e4dee59f42b8a331b165b666743880d8217c00c24"
+      }
+    },
+    "sourceHash": "913144db80e5ccb8579383be2b90bad4a608fd4f4a30d02ba75b52d78e5308fa",
+    "sourcePayloadHash": "138fb55a17da533ebcac208e4dee59f42b8a331b165b666743880d8217c00c24",
+    "rawLegacyAliases": [
+      "genetic_engineering"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "world-system",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-compatibility",
+        "apply-modifier-policy",
+        "recompute-derived-world-capabilities",
+        "record-world-system-change"
+      ],
+      "executionReadiness": "mechanically_complete_assumption_bounded",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true,
+      "resolvedDesignDecisions": [
+        "runtime-transition-values",
+        "priority-or-conflict-policy"
+      ]
+    },
+    "mechanizationSourceHash": "dd9f3b8fb6d03be23e031be2518443a8b6755a04cc55e8bc306529f0808d6ce4",
+    "mechanicalCompletion": {
+      "completionVersion": "1.0.0",
+      "completionPhase": "H5.6k.1",
+      "completionMethod": "bounded_designed_completion",
+      "sourceFactsChanged": false,
+      "originalPayloadRetained": true,
+      "resolvedDecisions": [
+        {
+          "decision": "runtime-transition-values",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        },
+        {
+          "decision": "priority-or-conflict-policy",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        }
+      ],
+      "assumptions": [
+        "Generated behavior is a proposed standardized baseline, not recovered authorial intent.",
+        "No absent source fact, numerical resource pool, prerequisite, location coordinate, population or ownership is represented as source-defined.",
+        "Campaign-specific overrides may specialize this definition without changing the preserved legacy payload."
+      ],
+      "reviewStatus": "mechanically_complete_balance_or_context_review_required",
+      "requiresReview": true,
+      "transitionDefinition": {
+        "id": "content.modifiers.genetic_engineering",
+        "domain": "world-system",
+        "stateModel": "campaign-scoped-authoritative-state",
+        "transactional": true,
+        "aiPolicy": "may_propose_and_narrate_but_engine_validates_and_commits",
+        "idempotency": "same_event_id_applied_once",
+        "activation": {
+          "mode": "campaign_configuration_toggle",
+          "default": "inactive_unless_selected_or_explicitly_enabled",
+          "stateField": "worldSystems.genetic_engineering.active"
+        },
+        "transitions": [
+          {
+            "event": "enable",
+            "from": [
+              false
+            ],
+            "to": true
+          },
+          {
+            "event": "disable",
+            "from": [
+              true
+            ],
+            "to": false
+          }
+        ],
+        "effects": "only declared feature contributions; no implied numeric effects",
+        "conflictPolicy": "merge_non_conflicting; same-key conflict resolved by campaign override > modifier > variant > foundation > global; equal-priority conflict blocks commit and emits diagnostic"
+      },
+      "runtimeContract": "campaign-transition-v1"
+    }
+  }
+}

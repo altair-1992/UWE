@@ -1,0 +1,108 @@
+{
+  "id": "content.narrative-conventions.alien_trope_3",
+  "type": "narrative-convention",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Underground resistance",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "narrative-conventions"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/narrative-conventions/alien_trope_3.json",
+    "legacyIds": [
+      "narrative-conventions:alien_trope_3"
+    ],
+    "legacyCategory": "narrative-conventions",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Narrative convention is narration-only; no simulation or character mechanics are inferred.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "convention": {
+      "kind": "trope",
+      "value": "Underground resistance",
+      "label": "Underground resistance",
+      "application": "narrative-only",
+      "customFields": {
+        "type": "trope",
+        "value": "Underground resistance"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "alien_trope_3",
+      "kind": "definition",
+      "payload": {
+        "type": "trope",
+        "value": "Underground resistance"
+      },
+      "provenance": {
+        "legacyId": "alien",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/alien.json",
+        "sourcePath": "lore.tropes.items[2]",
+        "sourceHash": "7b950713b9b815d4035d2473d425755e243475cd99360d4ca1835c49f9521d26"
+      }
+    },
+    "sourceHash": "e4fdefb5001f0020015050648a9a1e924763f9202e7ab5ae55abfb41d32ff8db",
+    "sourcePayloadHash": "0eefa0b480ed92a3d73524a7d9e80feb479a5f01459b94929b37d9513c19df76",
+    "legacyAliases": [
+      "alien"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "narrative-conventions",
+      "sourceFile": "alien_trope_3.json",
+      "sourceFields": [
+        "type",
+        "value"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "0eefa0b480ed92a3d73524a7d9e80feb479a5f01459b94929b37d9513c19df76"
+  }
+}

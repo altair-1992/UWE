@@ -1,0 +1,108 @@
+{
+  "id": "content.narrative-conventions.hunters_academy_tone",
+  "type": "narrative-convention",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Academy life, hunter training, Gate raid drills, guild recruitment.",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "narrative-conventions"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/narrative-conventions/hunters_academy_tone.json",
+    "legacyIds": [
+      "narrative-conventions:hunters_academy_tone"
+    ],
+    "legacyCategory": "narrative-conventions",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Narrative convention is narration-only; no simulation or character mechanics are inferred.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "convention": {
+      "kind": "tone",
+      "value": "Academy life, hunter training, Gate raid drills, guild recruitment.",
+      "text": "Academy life, hunter training, Gate raid drills, guild recruitment.",
+      "application": "narrative-only",
+      "customFields": {
+        "type": "tone",
+        "text": "Academy life, hunter training, Gate raid drills, guild recruitment."
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "hunters_academy_tone",
+      "kind": "definition",
+      "payload": {
+        "type": "tone",
+        "text": "Academy life, hunter training, Gate raid drills, guild recruitment."
+      },
+      "provenance": {
+        "legacyId": "hunters_academy",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/hunters_academy.json",
+        "sourcePath": "lore.tone",
+        "sourceHash": "1b2ebc95da0cc6e5f0d3a3d119708c636aab36525fb95d593e5e3ff91ff72305"
+      }
+    },
+    "sourceHash": "ab6bd05884e030ec86644a69652a97c04c53a097b31586d39671ca2a9bedf548",
+    "sourcePayloadHash": "5b00135a2d8c92a09e94e867d3f861725facbd84a37e8170d85dd37876f64b3f",
+    "legacyAliases": [
+      "hunters_academy"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "narrative-conventions",
+      "sourceFile": "hunters_academy_tone.json",
+      "sourceFields": [
+        "text",
+        "type"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "56a7278632c1cebae88014d18e55c063f1a4d681c84f200f83acb4b38b103d4e"
+  }
+}

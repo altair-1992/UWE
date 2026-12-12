@@ -1,0 +1,209 @@
+{
+  "id": "content.character-traits.scifi_traits",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "scifi_traits",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "character-traits"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/character-traits/scifi_traits.json",
+    "legacyIds": [
+      "character-traits:scifi_traits"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "trait",
+      "name": "scifi_traits",
+      "customFields": {
+        "legacyPayload": {
+          "labelA": "Neural / Bio Baseline",
+          "labelB": "Field Specialty",
+          "optionsA": [
+            {
+              "id": "synapse_link",
+              "name": "Low-Latency Synapse",
+              "mult": 1.2,
+              "weight": 9
+            },
+            {
+              "id": "subdermal_weave",
+              "name": "Subdermal Mesh",
+              "mult": 1.15,
+              "weight": 10
+            },
+            {
+              "id": "optic_suite",
+              "name": "Tactical Ballistic Optics",
+              "mult": 1.15,
+              "weight": 9
+            }
+          ],
+          "optionsB": [
+            {
+              "id": "netrunner",
+              "name": "Netrunner Instinct",
+              "mult": 1.15,
+              "weight": 9
+            },
+            {
+              "id": "marksman",
+              "name": "Ballistic Precision",
+              "mult": 1.1,
+              "weight": 10
+            },
+            {
+              "id": "smuggler",
+              "name": "Smuggler & Pilot",
+              "mult": 1.15,
+              "weight": 8
+            }
+          ]
+        },
+        "sourceCollection": "character-traits"
+      },
+      "mechanicalProfile": {
+        "domain": "trait",
+        "operationalLifecycle": [
+          "validate-content-contract",
+          "resolve-context",
+          "expose-content-to-caller",
+          "record-use"
+        ],
+        "candidateEffectFamilies": [],
+        "completionStatus": "definition_ready_handler_required",
+        "assumptionsRequireReview": true
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "scifi_traits",
+      "kind": "definition",
+      "payload": {
+        "labelA": "Neural / Bio Baseline",
+        "labelB": "Field Specialty",
+        "optionsA": [
+          {
+            "id": "synapse_link",
+            "name": "Low-Latency Synapse",
+            "mult": 1.2,
+            "weight": 9
+          },
+          {
+            "id": "subdermal_weave",
+            "name": "Subdermal Mesh",
+            "mult": 1.15,
+            "weight": 10
+          },
+          {
+            "id": "optic_suite",
+            "name": "Tactical Ballistic Optics",
+            "mult": 1.15,
+            "weight": 9
+          }
+        ],
+        "optionsB": [
+          {
+            "id": "netrunner",
+            "name": "Netrunner Instinct",
+            "mult": 1.15,
+            "weight": 9
+          },
+          {
+            "id": "marksman",
+            "name": "Ballistic Precision",
+            "mult": 1.1,
+            "weight": 10
+          },
+          {
+            "id": "smuggler",
+            "name": "Smuggler & Pilot",
+            "mult": 1.15,
+            "weight": 8
+          }
+        ]
+      },
+      "provenance": {
+        "legacyId": "scifi",
+        "legacyCategory": "legacy-preset",
+        "sourceFile": "data/presets.js",
+        "snapshotFile": "legacy-presets/scifi.json",
+        "sourcePath": "traits",
+        "sourceHash": "c137a1d61ba25d8078050a25891e05aaf14abb500096a823ff7cf22640676207"
+      }
+    },
+    "sourceHash": "2c2b9c502f13ba439c933afaa93166676f9f33d314e68559dd54f7aa3007d346",
+    "sourcePayloadHash": "1fba8c2485f4ae12900aa4ad3908707831995c6e3a3446d2f0e1e78475a5955b",
+    "legacyAliases": [
+      "scifi_traits"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "character-traits",
+      "sourceFile": "scifi_traits.json",
+      "sourceFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ],
+      "unmappedPayloadFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ]
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "trait",
+      "subtype": "trait",
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-content-contract",
+        "resolve-context",
+        "expose-content-to-caller",
+        "record-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "e84433444fd390ebf89514829818e4e0fb0dde9d4e0f98f158b8e923acdc1c0a"
+  }
+}

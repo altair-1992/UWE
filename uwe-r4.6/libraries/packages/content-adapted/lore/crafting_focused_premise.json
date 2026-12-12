@@ -1,0 +1,109 @@
+{
+  "id": "content.lore.crafting_focused_premise",
+  "type": "lore-entry",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Master Crafter",
+  "description": "",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/lore/crafting_focused_premise.json",
+    "legacyIds": [
+      "lore:crafting_focused_premise"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5a-direct-text-semantic-adapter-v1",
+    "notes": [
+      "Original source record retained without field loss in extensions.migrationRecord.",
+      "Authority/domain/category defaults are explicitly marked as migration classifications, not asserted source facts."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Legacy compatibility was not inferred where no explicit structured references existed."
+    ]
+  },
+  "contributions": {
+    "entry": {
+      "key": "crafting_focused_premise",
+      "title": "Master Crafter",
+      "body": "You reincarnated with a crafting gift and knowledge of lost techniques. Adventurers will pay fortunes for your gear — if you protect the recipes.",
+      "category": "variant",
+      "tags": [],
+      "visibility": "known",
+      "retrievalHints": [
+        "variant"
+      ]
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "crafting_focused_premise",
+      "kind": "definition",
+      "payload": {
+        "title": "Master Crafter",
+        "text": "You reincarnated with a crafting gift and knowledge of lost techniques. Adventurers will pay fortunes for your gear — if you protect the recipes.",
+        "scope": "variant"
+      },
+      "provenance": {
+        "legacyId": "crafting_focused",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/crafting_focused.json",
+        "sourcePath": "lore.premise",
+        "sourceHash": "dcac48f8eee9d0e47251787cd800007a3d88baadb793994fce2614e0a65141d0"
+      }
+    },
+    "sourceHash": "ca5a2176b791d469fc17eb40ce72a38e74a905b2399c4df38dde2d1665b4883c",
+    "sourcePayloadHash": "804de8bf6d32843f1255276758dfc7da614757fe9215a67ebec007ce065aaaa2",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "lore",
+      "contributionKey": "entry",
+      "classification": "direct-text-field"
+    },
+    "rawLegacyAliases": [
+      "crafting_focused_premise"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "knowledge",
+      "subtype": null,
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "scope"
+        ],
+        "keywordCandidates": {
+          "tags": [
+            "crafting"
+          ],
+          "candidateEffectFamilies": [
+            "crafting"
+          ],
+          "evidence": "name-description-and-preserved-payload-keyword-match"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-authority-and-scope",
+        "retrieve-context",
+        "apply-canon-or-lore-constraint",
+        "record-knowledge-reference"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "92b35838b20dfe83a356a6dbef35a9aaeb32c7e5fe96da4d9d9cec5a700a3647"
+  }
+}

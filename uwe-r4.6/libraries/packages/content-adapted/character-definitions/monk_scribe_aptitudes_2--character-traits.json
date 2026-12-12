@@ -1,0 +1,123 @@
+{
+  "id": "content.character-traits.monk_scribe_aptitudes_2",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Herbal Apothecary Basics",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "character-traits"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/character-traits/monk_scribe_aptitudes_2.json",
+    "legacyIds": [
+      "character-traits:monk_scribe_aptitudes_2"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "aptitude",
+      "name": "Herbal Apothecary Basics",
+      "customFields": {
+        "legacyPayload": {
+          "name": "Herbal Apothecary Basics",
+          "sourceField": "aptitudes"
+        },
+        "sourceCollection": "character-traits",
+        "sourceField": "aptitudes"
+      },
+      "mechanicalProfile": {
+        "domain": "aptitude",
+        "operationalLifecycle": [
+          "validate-content-contract",
+          "resolve-context",
+          "expose-content-to-caller",
+          "record-use"
+        ],
+        "candidateEffectFamilies": [],
+        "completionStatus": "definition_ready_handler_required",
+        "assumptionsRequireReview": true
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "monk_scribe_aptitudes_2",
+      "kind": "definition",
+      "payload": {
+        "name": "Herbal Apothecary Basics",
+        "sourceField": "aptitudes"
+      },
+      "provenance": {
+        "legacyId": "monk_scribe",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/monk_scribe.json",
+        "sourcePath": "pool.aptitudes[1]",
+        "sourceHash": "b9d8aa7a5ed62554275029965e451b7bd99024ed0a6fc77de99fd595bc2bec43"
+      }
+    },
+    "sourceHash": "0e326a9f666e7e5aa52d77404121c1a6c64d88f06baa4835868a15a5bd06037c",
+    "sourcePayloadHash": "d2a8ab70b2e4bcee45df2c29d37ea8bbe362873cc4694f09c99a7520b7afe808",
+    "legacyAliases": [
+      "monk_scribe_aptitudes_2"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "character-traits",
+      "sourceFile": "monk_scribe_aptitudes_2.json",
+      "sourceFields": [
+        "name",
+        "sourceField"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "aptitude",
+      "subtype": "aptitude",
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-content-contract",
+        "resolve-context",
+        "expose-content-to-caller",
+        "record-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "d2a8ab70b2e4bcee45df2c29d37ea8bbe362873cc4694f09c99a7520b7afe808"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "legacyId": "world_corruption",
+  "category": "world-modifier",
+  "sourceFile": "engine/world-composition.js",
+  "owners": [],
+  "payload": {
+    "id": "world_corruption",
+    "name": "Spreading World Corruption",
+    "description": "A persistent force degrades regions, institutions or living systems over time.",
+    "category": "conflict",
+    "compatibleWorlds": "*",
+    "addsMechanics": [
+      "corruption_spread",
+      "containment_efforts"
+    ],
+    "ruleDirectives": [
+      "Corruption has a source, transmission rules, resistance and consequences; it does not spread without a causal pathway."
+    ],
+    "tags": [
+      "corruption",
+      "threat"
+    ],
+    "type": "creation_option",
+    "conflictsWith": [],
+    "requires": [],
+    "overrides": [],
+    "creationFields": [],
+    "categoryGroup": "conflict_threats",
+    "compatibilityMode": "warning",
+    "parameters": {
+      "intensity": "moderate",
+      "scope": "global"
+    }
+  }
+}

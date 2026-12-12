@@ -1,0 +1,203 @@
+{
+  "id": "content.character-traits.village_healer_traits",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "village_healer_traits",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "character-traits"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/character-traits/village_healer_traits.json",
+    "legacyIds": [
+      "character-traits:village_healer_traits"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "trait",
+      "name": "village_healer_traits",
+      "customFields": {
+        "legacyPayload": {
+          "labelA": "Healing Craft",
+          "labelB": "Village Standing",
+          "optionsA": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "herb_wife",
+                "name": "Herb-Wife & Poultice Craft",
+                "mult": 1.2,
+                "weight": 7
+              },
+              {
+                "id": "leechcraft",
+                "name": "Barber-Surgeon Leechcraft",
+                "mult": 1.15,
+                "weight": 8
+              }
+            ]
+          },
+          "optionsB": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "wise_woman",
+                "name": "Village Wise Woman",
+                "mult": 1.1,
+                "weight": 13
+              },
+              {
+                "id": "midwife_craft",
+                "name": "Village Midwife",
+                "mult": 1.15,
+                "weight": 10
+              }
+            ]
+          }
+        },
+        "sourceCollection": "character-traits"
+      },
+      "mechanicalProfile": {
+        "domain": "trait",
+        "operationalLifecycle": [
+          "validate-content-contract",
+          "resolve-context",
+          "expose-content-to-caller",
+          "record-use"
+        ],
+        "candidateEffectFamilies": [
+          "healing"
+        ],
+        "completionStatus": "definition_ready_handler_required",
+        "assumptionsRequireReview": false
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "village_healer_traits",
+      "kind": "definition",
+      "payload": {
+        "labelA": "Healing Craft",
+        "labelB": "Village Standing",
+        "optionsA": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "herb_wife",
+              "name": "Herb-Wife & Poultice Craft",
+              "mult": 1.2,
+              "weight": 7
+            },
+            {
+              "id": "leechcraft",
+              "name": "Barber-Surgeon Leechcraft",
+              "mult": 1.15,
+              "weight": 8
+            }
+          ]
+        },
+        "optionsB": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "wise_woman",
+              "name": "Village Wise Woman",
+              "mult": 1.1,
+              "weight": 13
+            },
+            {
+              "id": "midwife_craft",
+              "name": "Village Midwife",
+              "mult": 1.15,
+              "weight": 10
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "legacyId": "village_healer",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/village_healer.json",
+        "sourcePath": "traits",
+        "sourceHash": "5ef8f2a3ae09062fa8f0a9f2c92a4d3ea78dd006f6ee6d8c0518a98ef697ad27"
+      }
+    },
+    "sourceHash": "5a42b3a4278b69f395bd25bccea5b50e98267b40edb21c70d3576d7b5092510d",
+    "sourcePayloadHash": "a93ce7c7f0798f3ac147dce5dea68941ed79b474f371246112bbb577a9e88242",
+    "legacyAliases": [
+      "village_healer_traits"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "character-traits",
+      "sourceFile": "village_healer_traits.json",
+      "sourceFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ],
+      "unmappedPayloadFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ]
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "trait",
+      "subtype": "trait",
+      "method": "context_inferred",
+      "confidence": "medium",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [
+            "healing"
+          ],
+          "candidateEffectFamilies": [
+            "healing"
+          ],
+          "evidence": "name-description-and-preserved-payload-keyword-match"
+        }
+      },
+      "executionLifecycle": [
+        "validate-content-contract",
+        "resolve-context",
+        "expose-content-to-caller",
+        "record-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "b63ecef6cd1be2abc8569d8ca5d2c217e75080776785dbfb5cdf3bc34830ff69"
+  }
+}

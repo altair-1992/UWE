@@ -1,0 +1,108 @@
+{
+  "id": "content.narrative-conventions.team_synergy_trope_4",
+  "type": "narrative-convention",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Shared loot",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "narrative-conventions"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/narrative-conventions/team_synergy_trope_4.json",
+    "legacyIds": [
+      "narrative-conventions:team_synergy_trope_4"
+    ],
+    "legacyCategory": "narrative-conventions",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Narrative convention is narration-only; no simulation or character mechanics are inferred.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "convention": {
+      "kind": "trope",
+      "value": "Shared loot",
+      "label": "Shared loot",
+      "application": "narrative-only",
+      "customFields": {
+        "type": "trope",
+        "value": "Shared loot"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "team_synergy_trope_4",
+      "kind": "definition",
+      "payload": {
+        "type": "trope",
+        "value": "Shared loot"
+      },
+      "provenance": {
+        "legacyId": "team_synergy",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/team_synergy.json",
+        "sourcePath": "lore.tropes.items[3]",
+        "sourceHash": "69b8aa662fbbaef0a5c486885b37df8aa7ffb5253b6e374f8d14ec31524e6ecc"
+      }
+    },
+    "sourceHash": "e1c1e1599bf3b5fa68de5b3d6a4ee9e0a43cfd15abb7b6a9387c7f9c9d847815",
+    "sourcePayloadHash": "4b8fc2f9697355d3279c4debec33fcc3e175721cfc714cee6c709e4893d8d3cb",
+    "legacyAliases": [
+      "team_synergy"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "narrative-conventions",
+      "sourceFile": "team_synergy_trope_4.json",
+      "sourceFields": [
+        "type",
+        "value"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "4b8fc2f9697355d3279c4debec33fcc3e175721cfc714cee6c709e4893d8d3cb"
+  }
+}

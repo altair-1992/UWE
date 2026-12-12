@@ -1,0 +1,425 @@
+{
+  "id": "navigation.murim",
+  "type": "navigation",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "murim navigation",
+  "description": "Migrated Beta 2 presentation package: murim navigation.",
+  "provenance": {
+    "origin": "UWE Beta 2 legacy presentation",
+    "sourceFile": "data/genre-ui-dictionary.js",
+    "legacyIds": [
+      "genre-ui:murim:navigation"
+    ],
+    "notes": "H5.3 semantic presentation migration. Original source snapshots remain immutable; CSS/runtime authority is not switched in this phase."
+  },
+  "dependencies": [],
+  "compatibility": {},
+  "status": "legacy-preserved",
+  "tags": [
+    "presentation",
+    "legacy-migrated",
+    "navigation"
+  ],
+  "definition": {
+    "menus": {
+      "primary": [
+        {
+          "id": "story",
+          "labelKey": "nav.story",
+          "order": 0,
+          "icon": {
+            "assetId": "icon.murim.nav.story",
+            "glyphFallback": "⚔️",
+            "alt": "murim Story",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:murim"
+          }
+        },
+        {
+          "id": "status",
+          "labelKey": "nav.status",
+          "order": 1,
+          "icon": {
+            "assetId": "icon.murim.nav.status",
+            "glyphFallback": "🥋",
+            "alt": "murim Status",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:murim"
+          }
+        },
+        {
+          "id": "atlas",
+          "labelKey": "nav.atlas",
+          "order": 2,
+          "icon": {
+            "assetId": "icon.murim.nav.atlas",
+            "glyphFallback": "⛰️",
+            "alt": "murim Atlas",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:murim"
+          }
+        },
+        {
+          "id": "codex",
+          "labelKey": "nav.codex",
+          "order": 3,
+          "icon": {
+            "assetId": "icon.murim.nav.codex",
+            "glyphFallback": "📜",
+            "alt": "murim Codex",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:murim"
+          }
+        },
+        {
+          "id": "archive",
+          "labelKey": "nav.archive",
+          "order": 4,
+          "icon": {
+            "assetId": "icon.murim.nav.archive",
+            "glyphFallback": "🏆",
+            "alt": "murim Archive",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:murim"
+          }
+        }
+      ],
+      "status": [
+        {
+          "id": "OVERVIEW",
+          "labelKey": "tab.status.overview",
+          "order": 0,
+          "icon": {
+            "assetId": "icon.murim.status.overview",
+            "glyphFallback": "🥋",
+            "alt": "murim Martial Card",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:murim"
+          },
+          "enabled": true
+        },
+        {
+          "id": "DETAILS",
+          "labelKey": "tab.status.details",
+          "order": 1,
+          "icon": {
+            "assetId": "icon.murim.status.details",
+            "glyphFallback": "⚔️",
+            "alt": "murim Arts & Blades",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:murim"
+          },
+          "enabled": true
+        },
+        {
+          "id": "RELATIONSHIPS",
+          "labelKey": "tab.status.relationships",
+          "order": 2,
+          "icon": {
+            "assetId": "icon.murim.status.relationships",
+            "glyphFallback": "💞",
+            "alt": "murim Companions & Rivals",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:murim"
+          },
+          "enabled": true
+        },
+        {
+          "id": "HOUSE",
+          "labelKey": "tab.status.house",
+          "order": 3,
+          "icon": {
+            "assetId": "icon.murim.status.house",
+            "glyphFallback": "🏯",
+            "alt": "murim Sect & Manor",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:murim"
+          },
+          "enabled": true
+        },
+        {
+          "id": "TRIBULATION",
+          "labelKey": "tab.status.tribulation",
+          "order": 4,
+          "icon": {
+            "assetId": "icon.murim.status.tribulation",
+            "glyphFallback": "⚖️",
+            "alt": "murim Jianghu Code",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:murim"
+          },
+          "enabled": true
+        },
+        {
+          "id": "CHRONICLE",
+          "labelKey": "tab.status.chronicle",
+          "order": 5,
+          "icon": {
+            "assetId": "icon.murim.status.chronicle",
+            "glyphFallback": "🏆",
+            "alt": "murim Duels & Deeds",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:murim"
+          },
+          "enabled": true
+        }
+      ],
+      "codex": [
+        {
+          "id": "SWORDSMEN",
+          "labelKey": "tab.codex.swordsmen",
+          "order": 0,
+          "icon": {
+            "assetId": "icon.murim.codex.swordsmen",
+            "glyphFallback": "⚔️",
+            "alt": "murim Masters & Rivals",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:murim"
+          },
+          "enabled": true
+        },
+        {
+          "id": "MANUALS",
+          "labelKey": "tab.codex.manuals",
+          "order": 1,
+          "icon": {
+            "assetId": "icon.murim.codex.manuals",
+            "glyphFallback": "📜",
+            "alt": "murim Martial Manuals",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:murim"
+          },
+          "enabled": true
+        },
+        {
+          "id": "SECTS",
+          "labelKey": "tab.codex.sects",
+          "order": 2,
+          "icon": {
+            "assetId": "icon.murim.codex.sects",
+            "glyphFallback": "🏯",
+            "alt": "murim Sects & Cults",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:murim"
+          },
+          "enabled": true
+        },
+        {
+          "id": "PLACES",
+          "labelKey": "tab.codex.places",
+          "order": 3,
+          "icon": {
+            "assetId": "icon.murim.codex.places",
+            "glyphFallback": "⛰️",
+            "alt": "murim Jianghu Locales",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:murim"
+          },
+          "enabled": true
+        },
+        {
+          "id": "WEAPONS",
+          "labelKey": "tab.codex.weapons",
+          "order": 4,
+          "icon": {
+            "assetId": "icon.murim.codex.weapons",
+            "glyphFallback": "🗡️",
+            "alt": "murim Divine Weapons",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:murim"
+          },
+          "enabled": true
+        },
+        {
+          "id": "RUMORS",
+          "labelKey": "tab.codex.rumors",
+          "order": 5,
+          "icon": {
+            "assetId": "icon.murim.codex.rumors",
+            "glyphFallback": "🗝️",
+            "alt": "murim Jianghu Rumors",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:murim"
+          },
+          "enabled": true
+        }
+      ],
+      "atlas": [
+        {
+          "id": "CHART",
+          "labelKey": "tab.atlas.chart",
+          "order": 0,
+          "icon": {
+            "assetId": "icon.murim.atlas.chart",
+            "glyphFallback": "⛰️",
+            "alt": "murim Jianghu Map",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:murim"
+          },
+          "enabled": true
+        },
+        {
+          "id": "MAP",
+          "labelKey": "tab.atlas.map",
+          "order": 1,
+          "icon": {
+            "assetId": "icon.murim.atlas.map",
+            "glyphFallback": "🗺️",
+            "alt": "murim Jianghu Map",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:murim"
+          },
+          "enabled": true
+        },
+        {
+          "id": "GEOGRAPHY",
+          "labelKey": "tab.atlas.geography",
+          "order": 2,
+          "icon": {
+            "assetId": "icon.murim.atlas.geography",
+            "glyphFallback": "🌍",
+            "alt": "murim Jianghu Geography",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:murim"
+          },
+          "enabled": true
+        },
+        {
+          "id": "ROUTES",
+          "labelKey": "tab.atlas.routes",
+          "order": 3,
+          "icon": {
+            "assetId": "icon.murim.atlas.routes",
+            "glyphFallback": "🛤️",
+            "alt": "murim Mountain Roads",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:murim"
+          },
+          "enabled": true
+        },
+        {
+          "id": "DOMAINS",
+          "labelKey": "tab.atlas.domains",
+          "order": 4,
+          "icon": {
+            "assetId": "icon.murim.atlas.domains",
+            "glyphFallback": "🏯",
+            "alt": "murim Sect Territories",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:murim"
+          },
+          "enabled": true
+        },
+        {
+          "id": "LOG_PLACE",
+          "labelKey": "tab.atlas.log.place",
+          "order": 5,
+          "icon": {
+            "assetId": "icon.murim.atlas.log.place",
+            "glyphFallback": "➕",
+            "alt": "murim Log Peak / Town",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:murim"
+          },
+          "enabled": true
+        }
+      ],
+      "archive": [
+        {
+          "id": "ANNALS",
+          "labelKey": "tab.archive.annals",
+          "order": 0,
+          "icon": {
+            "assetId": "icon.murim.archive.annals",
+            "glyphFallback": "📜",
+            "alt": "murim Jianghu Log",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:murim"
+          },
+          "enabled": true
+        },
+        {
+          "id": "MILESTONES",
+          "labelKey": "tab.archive.milestones",
+          "order": 1,
+          "icon": {
+            "assetId": "icon.murim.archive.milestones",
+            "glyphFallback": "🏆",
+            "alt": "murim Duels & Milestones",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:murim"
+          },
+          "enabled": true
+        },
+        {
+          "id": "PLACES",
+          "labelKey": "tab.archive.places",
+          "order": 2,
+          "icon": {
+            "assetId": "icon.murim.archive.places",
+            "glyphFallback": "⛰️",
+            "alt": "murim Mapped Peaks",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:murim"
+          },
+          "enabled": true
+        },
+        {
+          "id": "CHRONICLE_STATS",
+          "labelKey": "tab.archive.chronicle.stats",
+          "order": 3,
+          "icon": {
+            "assetId": "icon.murim.archive.chronicle.stats",
+            "glyphFallback": "🥋",
+            "alt": "murim Reputation Ledger",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:murim"
+          },
+          "enabled": true
+        },
+        {
+          "id": "BONDS_LOG",
+          "labelKey": "tab.archive.bonds.log",
+          "order": 4,
+          "icon": {
+            "assetId": "icon.murim.archive.bonds.log",
+            "glyphFallback": "💞",
+            "alt": "murim Allies & Lovers",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:murim"
+          },
+          "enabled": true
+        },
+        {
+          "id": "MEMORY_RECAPS",
+          "labelKey": "tab.archive.memory.recaps",
+          "order": 5,
+          "icon": {
+            "assetId": "icon.murim.archive.memory.recaps",
+            "glyphFallback": "🧠",
+            "alt": "murim Memory & Recaps",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:murim"
+          },
+          "enabled": true
+        }
+      ]
+    },
+    "defaultMenuId": "primary",
+    "legacyLabels": {
+      "Story": "Jianghu",
+      "Status": "Martial",
+      "Atlas": "Map",
+      "Codex": "Manuals",
+      "Archive": "Annals"
+    },
+    "legacyIcons": {
+      "Story": "⚔️",
+      "Status": "🥋",
+      "Atlas": "⛰️",
+      "Codex": "📜",
+      "Archive": "🏆"
+    }
+  }
+}

@@ -1,0 +1,367 @@
+{
+  "id": "content.variants.irregular",
+  "type": "variant",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Tower Irregular",
+  "description": "You were not chosen by the Tower — you forced your way in.",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/variants/irregular.json",
+    "legacyIds": [
+      "variants:irregular"
+    ],
+    "legacyCategory": "variant-package-contribution",
+    "transformation": "h5.5b-variant-multi-registry-adapter-v1",
+    "notes": [
+      "Legacy mainId was resolved by exact match to one foundation legacyPresetId.",
+      "Legacy append/replace modes were translated to explicit merge policies where present; unspecified merge behavior defaults to conflict.",
+      "Skin data is retained as presentation; original record remains in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [
+    {
+      "id": "content.foundations.tower_trials",
+      "optional": false,
+      "reason": "Resolved legacy mainId parent foundation."
+    }
+  ],
+  "compatibility": {
+    "foundations": [
+      "content.foundations.tower_trials"
+    ],
+    "notes": [
+      "Resolved from legacy mainId 'tower_trials'."
+    ]
+  },
+  "contributions": {
+    "parentFoundations": [
+      "content.foundations.tower_trials"
+    ],
+    "mergePolicy": {
+      "content/lore/tropes": "replace",
+      "content/canon": "add",
+      "content/worldRules": "add",
+      "content/traits/optionsA": "add",
+      "content/traits/optionsB": "add",
+      "content/origins": "add",
+      "content/characterPools": "extend"
+    },
+    "content": {
+      "lore": {
+        "premise": "You climbed the Tower without being chosen by its Guardians. Irregulars are feared and hunted — the Tower itself resists your ascent, but you keep rising floor by floor.",
+        "tone": "Forbidden ascent, defying the Tower, Guardian opposition.",
+        "tropes": {
+          "mode": "replace",
+          "items": [
+            "Forbidden Tower entry",
+            "Irregular climber",
+            "Floor Guardian",
+            "Ranker opposition"
+          ]
+        }
+      },
+      "canon": {
+        "mode": "append",
+        "items": [
+          "Irregulars bypass the Tower's selection and enter through forbidden means.",
+          "The Tower and its Guardians actively hinder irregular climbers.",
+          "Each floor cleared by an irregular draws the attention of Rankers and Guardians."
+        ]
+      },
+      "worldRules": {
+        "mode": "append",
+        "items": [
+          "Irregulars cannot form standard contracts with Guardians.",
+          "Floor guardians ignore regular contracts when facing an irregular."
+        ]
+      },
+      "traits": {
+        "labelA": "Irregular Mark",
+        "labelB": "Ascent Method",
+        "optionsA": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "door_opener",
+              "name": "Door Opener",
+              "mult": 1.25,
+              "weight": 6
+            },
+            {
+              "id": "tower_defier",
+              "name": "Tower Defier",
+              "mult": 1.3,
+              "weight": 5
+            }
+          ]
+        },
+        "optionsB": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "floor_climber",
+              "name": "Floor Climber",
+              "mult": 1.15,
+              "weight": 9
+            },
+            {
+              "id": "guardian_slayer",
+              "name": "Guardian Slayer",
+              "mult": 1.2,
+              "weight": 7
+            }
+          ]
+        }
+      },
+      "origins": {
+        "mode": "append",
+        "items": [
+          {
+            "name": "Forbidden Climber",
+            "stage": 0,
+            "resources": {}
+          },
+          {
+            "name": "Ex-Ranker Turned Irregular",
+            "stage": 1,
+            "resources": {}
+          }
+        ]
+      },
+      "characterPools": {
+        "bodies": [
+          "Irregular Frame",
+          "Tower-Defiant Build"
+        ],
+        "aptitudes": [
+          "Tower Resistance",
+          "Guardian Combat"
+        ],
+        "techniques": [
+          "Floor Breaker",
+          "Guardian Pierce"
+        ],
+        "professions": [
+          "Tower Irregular",
+          "Forbidden Climber"
+        ],
+        "regions": [
+          "Tower Entrance",
+          "Middle Floors"
+        ],
+        "places": [
+          "Forbidden Door",
+          "Guardian Chamber"
+        ]
+      },
+      "scenarioContext": {
+        "tagline": "You were not chosen by the Tower — you forced your way in.",
+        "worldName": "The Infinite Tower — Tower Irregular"
+      }
+    }
+  },
+  "presentation": {
+    "skin": {
+      "badge": "🗼",
+      "titles": {
+        "start": "Tower Irregular"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "irregular",
+      "kind": "variant-package-contribution",
+      "payload": {
+        "id": "irregular",
+        "name": "Tower Irregular",
+        "tagline": "You were not chosen by the Tower — you forced your way in.",
+        "worldName": "The Infinite Tower — Tower Irregular",
+        "lore": {
+          "premise": "You climbed the Tower without being chosen by its Guardians. Irregulars are feared and hunted — the Tower itself resists your ascent, but you keep rising floor by floor.",
+          "canon": {
+            "mode": "append",
+            "items": [
+              "Irregulars bypass the Tower's selection and enter through forbidden means.",
+              "The Tower and its Guardians actively hinder irregular climbers.",
+              "Each floor cleared by an irregular draws the attention of Rankers and Guardians."
+            ]
+          },
+          "rules": {
+            "mode": "append",
+            "items": [
+              "Irregulars cannot form standard contracts with Guardians.",
+              "Floor guardians ignore regular contracts when facing an irregular."
+            ]
+          },
+          "tone": "Forbidden ascent, defying the Tower, Guardian opposition.",
+          "tropes": {
+            "mode": "replace",
+            "items": [
+              "Forbidden Tower entry",
+              "Irregular climber",
+              "Floor Guardian",
+              "Ranker opposition"
+            ]
+          }
+        },
+        "traits": {
+          "labelA": "Irregular Mark",
+          "labelB": "Ascent Method",
+          "optionsA": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "door_opener",
+                "name": "Door Opener",
+                "mult": 1.25,
+                "weight": 6
+              },
+              {
+                "id": "tower_defier",
+                "name": "Tower Defier",
+                "mult": 1.3,
+                "weight": 5
+              }
+            ]
+          },
+          "optionsB": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "floor_climber",
+                "name": "Floor Climber",
+                "mult": 1.15,
+                "weight": 9
+              },
+              {
+                "id": "guardian_slayer",
+                "name": "Guardian Slayer",
+                "mult": 1.2,
+                "weight": 7
+              }
+            ]
+          }
+        },
+        "origins": {
+          "mode": "append",
+          "items": [
+            {
+              "name": "Forbidden Climber",
+              "stage": 0,
+              "resources": {}
+            },
+            {
+              "name": "Ex-Ranker Turned Irregular",
+              "stage": 1,
+              "resources": {}
+            }
+          ]
+        },
+        "pool": {
+          "bodies": [
+            "Irregular Frame",
+            "Tower-Defiant Build"
+          ],
+          "aptitudes": [
+            "Tower Resistance",
+            "Guardian Combat"
+          ],
+          "techniques": [
+            "Floor Breaker",
+            "Guardian Pierce"
+          ],
+          "professions": [
+            "Tower Irregular",
+            "Forbidden Climber"
+          ],
+          "regions": [
+            "Tower Entrance",
+            "Middle Floors"
+          ],
+          "places": [
+            "Forbidden Door",
+            "Guardian Chamber"
+          ]
+        },
+        "skin": {
+          "badge": "🗼",
+          "titles": {
+            "start": "Tower Irregular"
+          }
+        },
+        "mainId": "tower_trials"
+      },
+      "provenance": {
+        "legacyId": "irregular",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/irregular.json",
+        "sourcePath": "",
+        "sourceHash": "f051f15cfc172fdeb9c9267649ff16ba7e1507e04515c674aa567e90d8efccb7"
+      }
+    },
+    "sourceHash": "e03a85bb6c9d11f7e9dbc02fbf2265e2007d66b0dfe9c4b2890b261ae2767586",
+    "sourcePayloadHash": "f051f15cfc172fdeb9c9267649ff16ba7e1507e04515c674aa567e90d8efccb7",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "variants",
+      "legacyParent": "tower_trials",
+      "classification": "multi-registry-contribution",
+      "mappedKeys": [
+        "lore",
+        "canon",
+        "worldRules",
+        "traits",
+        "origins",
+        "characterPools",
+        "scenarioContext"
+      ],
+      "mergePolicyCoverage": [
+        "content/lore/tropes",
+        "content/canon",
+        "content/worldRules",
+        "content/traits/optionsA",
+        "content/traits/optionsB",
+        "content/origins",
+        "content/characterPools"
+      ]
+    },
+    "rawLegacyAliases": [
+      "irregular"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "world-variant",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-parent-and-compatibility",
+        "compose-variant-contributions",
+        "resolve-merge-policy"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "936de8203ff42d81bf65fa3133634a339e501b8ccf0fe9f08ac2cb7c754dac73"
+  }
+}

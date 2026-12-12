@@ -1,0 +1,179 @@
+{
+  "id": "content.story-premises.redemption",
+  "type": "story-premise",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Redemption",
+  "description": "The protagonist seeks to repair harm, regain trust or become someone different.",
+  "tags": [
+    "ambition",
+    "legacy-migrated",
+    "story-premises"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/story-premises/redemption.json",
+    "legacyIds": [
+      "story-premises:redemption"
+    ],
+    "legacyCategory": "story-premises",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Story premise remains distinct from a starting scenario; source composition directives are preserved.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "premise": {
+      "name": "Redemption",
+      "description": "The protagonist seeks to repair harm, regain trust or become someone different.",
+      "category": "ambition",
+      "categoryGroup": "special_conditions",
+      "compatibleWorlds": "*",
+      "requires": [],
+      "addsMechanics": [
+        "premise_redemption"
+      ],
+      "conflictsWith": [],
+      "overrides": [],
+      "ruleDirectives": [],
+      "creationFields": [],
+      "compatibilityMode": "warning",
+      "parameters": {
+        "intensity": "moderate",
+        "scope": "global"
+      },
+      "legacyPayload": {
+        "id": "redemption",
+        "name": "Redemption",
+        "description": "The protagonist seeks to repair harm, regain trust or become someone different.",
+        "type": "story_premise",
+        "category": "ambition",
+        "compatibleWorlds": "*",
+        "addsMechanics": [
+          "premise_redemption"
+        ],
+        "tags": [
+          "ambition"
+        ],
+        "conflictsWith": [],
+        "requires": [],
+        "overrides": [],
+        "ruleDirectives": [],
+        "creationFields": [],
+        "categoryGroup": "special_conditions",
+        "compatibilityMode": "warning",
+        "parameters": {
+          "intensity": "moderate",
+          "scope": "global"
+        }
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "redemption",
+      "kind": "story-premise",
+      "payload": {
+        "id": "redemption",
+        "name": "Redemption",
+        "description": "The protagonist seeks to repair harm, regain trust or become someone different.",
+        "type": "story_premise",
+        "category": "ambition",
+        "compatibleWorlds": "*",
+        "addsMechanics": [
+          "premise_redemption"
+        ],
+        "tags": [
+          "ambition"
+        ],
+        "conflictsWith": [],
+        "requires": [],
+        "overrides": [],
+        "ruleDirectives": [],
+        "creationFields": [],
+        "categoryGroup": "special_conditions",
+        "compatibilityMode": "warning",
+        "parameters": {
+          "intensity": "moderate",
+          "scope": "global"
+        }
+      },
+      "provenance": {
+        "legacyId": "redemption",
+        "legacyCategory": "story-premise",
+        "sourceFile": "engine/world-composition.js",
+        "snapshotFile": "story-premises/redemption.json",
+        "sourcePath": "",
+        "sourceHash": "e2d93ddbb3dd945063f7e0b3a165dfb8a5299bc654d5bec0b0e53ad5280ea0fb"
+      }
+    },
+    "sourceHash": "2044d1e541a1e03d551e7c4ce86e4ad4dce2df826d4ac847759e8f95f89ea662",
+    "sourcePayloadHash": "e2d93ddbb3dd945063f7e0b3a165dfb8a5299bc654d5bec0b0e53ad5280ea0fb",
+    "legacyAliases": [
+      "redemption"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "story-premises",
+      "sourceFile": "redemption.json",
+      "sourceFields": [
+        "addsMechanics",
+        "category",
+        "categoryGroup",
+        "compatibilityMode",
+        "compatibleWorlds",
+        "conflictsWith",
+        "creationFields",
+        "description",
+        "id",
+        "name",
+        "overrides",
+        "parameters",
+        "requires",
+        "ruleDirectives",
+        "tags",
+        "type"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "03d3b067547d951e9c3fb6f07b386e5093bd351708a44402602c0565cf0c74fd"
+  }
+}

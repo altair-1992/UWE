@@ -1,0 +1,105 @@
+{
+  "id": "content.lore.tower_trials_premise",
+  "type": "lore-entry",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Ascent of the Spire",
+  "description": "",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/lore/tower_trials_premise.json",
+    "legacyIds": [
+      "lore:tower_trials_premise"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5a-direct-text-semantic-adapter-v1",
+    "notes": [
+      "Original source record retained without field loss in extensions.migrationRecord.",
+      "Authority/domain/category defaults are explicitly marked as migration classifications, not asserted source facts."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Legacy compatibility was not inferred where no explicit structured references existed."
+    ]
+  },
+  "contributions": {
+    "entry": {
+      "key": "tower_trials_premise",
+      "title": "Ascent of the Spire",
+      "body": "The Spire rises beyond the clouds, floor upon floor, each with its own trial rules, enemies and rewards. Climbers enter to chase wishes, power or answers; Floor Guardians guard each floor and patron powers watch from above. Those who reach the summit are said to command anything.",
+      "category": "legacy-preset",
+      "tags": [],
+      "visibility": "known",
+      "retrievalHints": [
+        "legacy-preset"
+      ]
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "tower_trials_premise",
+      "kind": "definition",
+      "payload": {
+        "title": "Ascent of the Spire",
+        "text": "The Spire rises beyond the clouds, floor upon floor, each with its own trial rules, enemies and rewards. Climbers enter to chase wishes, power or answers; Floor Guardians guard each floor and patron powers watch from above. Those who reach the summit are said to command anything.",
+        "scope": "legacy-preset"
+      },
+      "provenance": {
+        "legacyId": "tower_trials",
+        "legacyCategory": "legacy-preset",
+        "sourceFile": "data/presets.js",
+        "snapshotFile": "legacy-presets/tower_trials.json",
+        "sourcePath": "lore.premise",
+        "sourceHash": "ef61bb362c3fa8aac2b1a004febda72435ffb9ecd159edad1d0f62d14cde629e"
+      }
+    },
+    "sourceHash": "74c183a557ac92160df1899eed2841a00c03b5c75e035dc5605eb2268016a4ef",
+    "sourcePayloadHash": "3cff0e0c456b45cb942305d7739833aa667515bb72c59a61469c43e76c6a31ff",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "lore",
+      "contributionKey": "entry",
+      "classification": "direct-text-field"
+    },
+    "rawLegacyAliases": [
+      "tower_trials_premise"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "knowledge",
+      "subtype": null,
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "scope"
+        ],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-authority-and-scope",
+        "retrieve-context",
+        "apply-canon-or-lore-constraint",
+        "record-knowledge-reference"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "ff7e24c65f07a4a50143fe4221a22821683cf05a8e744390c821e7f52bb83ae3"
+  }
+}

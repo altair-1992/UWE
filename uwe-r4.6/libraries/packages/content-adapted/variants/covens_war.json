@@ -1,0 +1,365 @@
+{
+  "id": "content.variants.covens_war",
+  "type": "variant",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Coven War",
+  "description": "The covens are at war — and you are a soldier in the shadows.",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/variants/covens_war.json",
+    "legacyIds": [
+      "variants:covens_war"
+    ],
+    "legacyCategory": "variant-package-contribution",
+    "transformation": "h5.5b-variant-multi-registry-adapter-v1",
+    "notes": [
+      "Legacy mainId was resolved by exact match to one foundation legacyPresetId.",
+      "Legacy append/replace modes were translated to explicit merge policies where present; unspecified merge behavior defaults to conflict.",
+      "Skin data is retained as presentation; original record remains in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [
+    {
+      "id": "content.foundations.urban_fantasy",
+      "optional": false,
+      "reason": "Resolved legacy mainId parent foundation."
+    }
+  ],
+  "compatibility": {
+    "foundations": [
+      "content.foundations.urban_fantasy"
+    ],
+    "notes": [
+      "Resolved from legacy mainId 'urban_fantasy'."
+    ]
+  },
+  "contributions": {
+    "parentFoundations": [
+      "content.foundations.urban_fantasy"
+    ],
+    "mergePolicy": {
+      "content/lore/tropes": "add",
+      "content/canon": "add",
+      "content/worldRules": "add",
+      "content/traits/optionsA": "add",
+      "content/traits/optionsB": "add",
+      "content/origins": "add",
+      "content/characterPools": "extend"
+    },
+    "content": {
+      "lore": {
+        "premise": "Rival witch covens battle for control of the city's ley lines. You are caught in the middle, casting for one side or playing both.",
+        "tone": "Coven warfare, hex battles, shadow conflict.",
+        "tropes": {
+          "mode": "append",
+          "items": [
+            "Coven war front",
+            "Ley line control",
+            "Midnight assassination"
+          ]
+        }
+      },
+      "canon": {
+        "mode": "append",
+        "items": [
+          "Coven wars are fought in hexes, familiars, and midnight assassinations.",
+          "Ley line control grants steady magical income to the holder.",
+          "Civilians caught in crossfire rarely survive unscathed."
+        ]
+      },
+      "worldRules": {
+        "mode": "append",
+        "items": [
+          "Coven territory is marked and defended fiercely.",
+          "Switching covens brings a death curse from the old one."
+        ]
+      },
+      "traits": {
+        "labelA": "Coven Role",
+        "labelB": "War Magic",
+        "optionsA": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "coven_warrior",
+              "name": "Coven Warrior",
+              "mult": 1.2,
+              "weight": 8
+            },
+            {
+              "id": "double_agent",
+              "name": "Double Agent",
+              "mult": 1.15,
+              "weight": 9
+            }
+          ]
+        },
+        "optionsB": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "hex_caster",
+              "name": "Hex Caster",
+              "mult": 1.25,
+              "weight": 6
+            },
+            {
+              "id": "familiar_handler",
+              "name": "Familiar Handler",
+              "mult": 1.1,
+              "weight": 11
+            }
+          ]
+        }
+      },
+      "origins": {
+        "mode": "append",
+        "items": [
+          {
+            "name": "Coven Initiate",
+            "stage": 0,
+            "resources": {}
+          },
+          {
+            "name": "Rogue Witch",
+            "stage": 1,
+            "resources": {}
+          }
+        ]
+      },
+      "characterPools": {
+        "bodies": [
+          "Coven-Touched Frame",
+          "War Mage Build"
+        ],
+        "aptitudes": [
+          "Hex Combat",
+          "Coven Politics"
+        ],
+        "techniques": [
+          "War Hex",
+          "Coven Shield"
+        ],
+        "professions": [
+          "Coven Warrior",
+          "Rogue Witch"
+        ],
+        "regions": [
+          "Coven Territory",
+          "Ley Line Nexus"
+        ],
+        "places": [
+          "Coven Hall",
+          "Hex Circle"
+        ]
+      },
+      "scenarioContext": {
+        "tagline": "The covens are at war — and you are a soldier in the shadows.",
+        "worldName": "Midnight Veil City — Coven War"
+      }
+    }
+  },
+  "presentation": {
+    "skin": {
+      "badge": "🕯️",
+      "titles": {
+        "start": "Coven Soldier"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "covens_war",
+      "kind": "variant-package-contribution",
+      "payload": {
+        "id": "covens_war",
+        "name": "Coven War",
+        "tagline": "The covens are at war — and you are a soldier in the shadows.",
+        "worldName": "Midnight Veil City — Coven War",
+        "lore": {
+          "premise": "Rival witch covens battle for control of the city's ley lines. You are caught in the middle, casting for one side or playing both.",
+          "canon": {
+            "mode": "append",
+            "items": [
+              "Coven wars are fought in hexes, familiars, and midnight assassinations.",
+              "Ley line control grants steady magical income to the holder.",
+              "Civilians caught in crossfire rarely survive unscathed."
+            ]
+          },
+          "rules": {
+            "mode": "append",
+            "items": [
+              "Coven territory is marked and defended fiercely.",
+              "Switching covens brings a death curse from the old one."
+            ]
+          },
+          "tone": "Coven warfare, hex battles, shadow conflict.",
+          "tropes": {
+            "mode": "append",
+            "items": [
+              "Coven war front",
+              "Ley line control",
+              "Midnight assassination"
+            ]
+          }
+        },
+        "traits": {
+          "labelA": "Coven Role",
+          "labelB": "War Magic",
+          "optionsA": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "coven_warrior",
+                "name": "Coven Warrior",
+                "mult": 1.2,
+                "weight": 8
+              },
+              {
+                "id": "double_agent",
+                "name": "Double Agent",
+                "mult": 1.15,
+                "weight": 9
+              }
+            ]
+          },
+          "optionsB": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "hex_caster",
+                "name": "Hex Caster",
+                "mult": 1.25,
+                "weight": 6
+              },
+              {
+                "id": "familiar_handler",
+                "name": "Familiar Handler",
+                "mult": 1.1,
+                "weight": 11
+              }
+            ]
+          }
+        },
+        "origins": {
+          "mode": "append",
+          "items": [
+            {
+              "name": "Coven Initiate",
+              "stage": 0,
+              "resources": {}
+            },
+            {
+              "name": "Rogue Witch",
+              "stage": 1,
+              "resources": {}
+            }
+          ]
+        },
+        "pool": {
+          "bodies": [
+            "Coven-Touched Frame",
+            "War Mage Build"
+          ],
+          "aptitudes": [
+            "Hex Combat",
+            "Coven Politics"
+          ],
+          "techniques": [
+            "War Hex",
+            "Coven Shield"
+          ],
+          "professions": [
+            "Coven Warrior",
+            "Rogue Witch"
+          ],
+          "regions": [
+            "Coven Territory",
+            "Ley Line Nexus"
+          ],
+          "places": [
+            "Coven Hall",
+            "Hex Circle"
+          ]
+        },
+        "skin": {
+          "badge": "🕯️",
+          "titles": {
+            "start": "Coven Soldier"
+          }
+        },
+        "mainId": "urban_fantasy"
+      },
+      "provenance": {
+        "legacyId": "covens_war",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/covens_war.json",
+        "sourcePath": "",
+        "sourceHash": "c28ff2e5a1350666018221531bc6ac97bd2d98e7ee7b8ed2f15da9998295145f"
+      }
+    },
+    "sourceHash": "36dcd9a776cfe1a90e1da31e052baab3d038e4a2bb062febc437fbaef08c3ac3",
+    "sourcePayloadHash": "c28ff2e5a1350666018221531bc6ac97bd2d98e7ee7b8ed2f15da9998295145f",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "variants",
+      "legacyParent": "urban_fantasy",
+      "classification": "multi-registry-contribution",
+      "mappedKeys": [
+        "lore",
+        "canon",
+        "worldRules",
+        "traits",
+        "origins",
+        "characterPools",
+        "scenarioContext"
+      ],
+      "mergePolicyCoverage": [
+        "content/lore/tropes",
+        "content/canon",
+        "content/worldRules",
+        "content/traits/optionsA",
+        "content/traits/optionsB",
+        "content/origins",
+        "content/characterPools"
+      ]
+    },
+    "rawLegacyAliases": [
+      "covens_war"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "world-variant",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-parent-and-compatibility",
+        "compose-variant-contributions",
+        "resolve-merge-policy"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "3749ab0b21dd646b66edfa521ea6c3392418e77c1a92c75fc8490cdc6f3d3170"
+  }
+}

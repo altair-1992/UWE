@@ -1,0 +1,127 @@
+{
+  "legacyId": "covens_war",
+  "category": "legacy-variant",
+  "sourceFile": "data/preset-variants.js",
+  "owners": [
+    "urban_fantasy"
+  ],
+  "payload": {
+    "id": "covens_war",
+    "name": "Coven War",
+    "tagline": "The covens are at war — and you are a soldier in the shadows.",
+    "worldName": "Midnight Veil City — Coven War",
+    "lore": {
+      "premise": "Rival witch covens battle for control of the city's ley lines. You are caught in the middle, casting for one side or playing both.",
+      "canon": {
+        "mode": "append",
+        "items": [
+          "Coven wars are fought in hexes, familiars, and midnight assassinations.",
+          "Ley line control grants steady magical income to the holder.",
+          "Civilians caught in crossfire rarely survive unscathed."
+        ]
+      },
+      "rules": {
+        "mode": "append",
+        "items": [
+          "Coven territory is marked and defended fiercely.",
+          "Switching covens brings a death curse from the old one."
+        ]
+      },
+      "tone": "Coven warfare, hex battles, shadow conflict.",
+      "tropes": {
+        "mode": "append",
+        "items": [
+          "Coven war front",
+          "Ley line control",
+          "Midnight assassination"
+        ]
+      }
+    },
+    "traits": {
+      "labelA": "Coven Role",
+      "labelB": "War Magic",
+      "optionsA": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "coven_warrior",
+            "name": "Coven Warrior",
+            "mult": 1.2,
+            "weight": 8
+          },
+          {
+            "id": "double_agent",
+            "name": "Double Agent",
+            "mult": 1.15,
+            "weight": 9
+          }
+        ]
+      },
+      "optionsB": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "hex_caster",
+            "name": "Hex Caster",
+            "mult": 1.25,
+            "weight": 6
+          },
+          {
+            "id": "familiar_handler",
+            "name": "Familiar Handler",
+            "mult": 1.1,
+            "weight": 11
+          }
+        ]
+      }
+    },
+    "origins": {
+      "mode": "append",
+      "items": [
+        {
+          "name": "Coven Initiate",
+          "stage": 0,
+          "resources": {}
+        },
+        {
+          "name": "Rogue Witch",
+          "stage": 1,
+          "resources": {}
+        }
+      ]
+    },
+    "pool": {
+      "bodies": [
+        "Coven-Touched Frame",
+        "War Mage Build"
+      ],
+      "aptitudes": [
+        "Hex Combat",
+        "Coven Politics"
+      ],
+      "techniques": [
+        "War Hex",
+        "Coven Shield"
+      ],
+      "professions": [
+        "Coven Warrior",
+        "Rogue Witch"
+      ],
+      "regions": [
+        "Coven Territory",
+        "Ley Line Nexus"
+      ],
+      "places": [
+        "Coven Hall",
+        "Hex Circle"
+      ]
+    },
+    "skin": {
+      "badge": "🕯️",
+      "titles": {
+        "start": "Coven Soldier"
+      }
+    },
+    "mainId": "urban_fantasy"
+  }
+}

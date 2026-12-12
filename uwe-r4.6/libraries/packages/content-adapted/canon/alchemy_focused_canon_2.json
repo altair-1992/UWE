@@ -1,0 +1,109 @@
+{
+  "id": "content.canon.alchemy_focused_canon_2",
+  "type": "canon-entry",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "alchemy_focused_canon_2",
+  "description": "",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/canon/alchemy_focused_canon_2.json",
+    "legacyIds": [
+      "canon:alchemy_focused_canon_2"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5a-direct-text-semantic-adapter-v1",
+    "notes": [
+      "Original source record retained without field loss in extensions.migrationRecord.",
+      "Authority/domain/category defaults are explicitly marked as migration classifications, not asserted source facts."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Legacy compatibility was not inferred where no explicit structured references existed."
+    ]
+  },
+  "contributions": {
+    "entry": {
+      "key": "alchemy_focused_canon_2",
+      "statement": "High-tier pills can skip cultivation realms but risk backlash.",
+      "authority": "provisional",
+      "scope": "variant",
+      "source": {
+        "type": "legacy-migration",
+        "id": "alchemy_focused"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "alchemy_focused_canon_2",
+      "kind": "definition",
+      "payload": {
+        "text": "High-tier pills can skip cultivation realms but risk backlash.",
+        "scope": "variant"
+      },
+      "provenance": {
+        "legacyId": "alchemy_focused",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/alchemy_focused.json",
+        "sourcePath": "lore.canon.items[1]",
+        "sourceHash": "a5c7043fb24467d488dabb909e228810113c310a0f9c2709b66fd4fd55c6fd56"
+      }
+    },
+    "sourceHash": "df6c25bc46a88ea516b056fbc6a89246f79bf379ed77624c60728c7bf070029d",
+    "sourcePayloadHash": "bf83ce737c740734ac7ffd2756dfc74c9354702f23fe846e30b7cc93fd66cc9f",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "canon",
+      "contributionKey": "entry",
+      "classification": "direct-text-field"
+    },
+    "rawLegacyAliases": [
+      "alchemy_focused_canon_2"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "knowledge",
+      "subtype": null,
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "scope"
+        ],
+        "keywordCandidates": {
+          "tags": [
+            "crafting-alchemy",
+            "cultivation"
+          ],
+          "candidateEffectFamilies": [
+            "crafting-alchemy",
+            "cultivation"
+          ],
+          "evidence": "name-description-and-preserved-payload-keyword-match"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-authority-and-scope",
+        "retrieve-context",
+        "apply-canon-or-lore-constraint",
+        "record-knowledge-reference"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "64279d166f77d8ffebac2d361f44d2d60bc0c89cae966cad79b17c44df1ca702"
+  }
+}

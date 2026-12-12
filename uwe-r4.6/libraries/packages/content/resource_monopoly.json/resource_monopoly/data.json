@@ -1,0 +1,41 @@
+{
+  "id": "resource_monopoly",
+  "kind": "world-modifier",
+  "payload": {
+    "id": "resource_monopoly",
+    "name": "Strategic Resource Monopoly",
+    "description": "A small number of powers control access to essential materials or energy.",
+    "category": "politics",
+    "compatibleWorlds": "*",
+    "addsMechanics": [
+      "resource_control",
+      "monopoly_rents"
+    ],
+    "ruleDirectives": [
+      "Monopolies create dependencies, black markets, substitutes and political pressure around controlled resources."
+    ],
+    "tags": [
+      "resources",
+      "economy"
+    ],
+    "type": "creation_option",
+    "conflictsWith": [],
+    "requires": [],
+    "overrides": [],
+    "creationFields": [],
+    "categoryGroup": "political_economic",
+    "compatibilityMode": "warning",
+    "parameters": {
+      "intensity": "moderate",
+      "scope": "global"
+    }
+  },
+  "provenance": {
+    "legacyId": "resource_monopoly",
+    "legacyCategory": "world-modifier",
+    "sourceFile": "engine/world-composition.js",
+    "snapshotFile": "modifiers/resource_monopoly.json",
+    "sourcePath": "",
+    "sourceHash": "b7ba544c494d71146f0545a3208020a8156cec7a9b2341fafa4571014de2c355"
+  }
+}

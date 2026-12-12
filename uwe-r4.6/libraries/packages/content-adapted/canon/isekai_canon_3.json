@@ -1,0 +1,103 @@
+{
+  "id": "content.canon.isekai_canon_3",
+  "type": "canon-entry",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "isekai_canon_3",
+  "description": "",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/canon/isekai_canon_3.json",
+    "legacyIds": [
+      "canon:isekai_canon_3"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5a-direct-text-semantic-adapter-v1",
+    "notes": [
+      "Original source record retained without field loss in extensions.migrationRecord.",
+      "Authority/domain/category defaults are explicitly marked as migration classifications, not asserted source facts."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Legacy compatibility was not inferred where no explicit structured references existed."
+    ]
+  },
+  "contributions": {
+    "entry": {
+      "key": "isekai_canon_3",
+      "statement": "Magic Academies, noble houses and the Church hold political weight; commoners can rise but face resistance.",
+      "authority": "provisional",
+      "scope": "legacy-preset",
+      "source": {
+        "type": "legacy-migration",
+        "id": "isekai"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "isekai_canon_3",
+      "kind": "definition",
+      "payload": {
+        "text": "Magic Academies, noble houses and the Church hold political weight; commoners can rise but face resistance.",
+        "scope": "legacy-preset"
+      },
+      "provenance": {
+        "legacyId": "isekai",
+        "legacyCategory": "legacy-preset",
+        "sourceFile": "data/presets.js",
+        "snapshotFile": "legacy-presets/isekai.json",
+        "sourcePath": "lore.canon[2]",
+        "sourceHash": "d07779b29f351523ffcf7093e96e86934f672602dfc72f78dfe7782dc88d9e62"
+      }
+    },
+    "sourceHash": "9453a683541385df8991158506ee79291f27f839355af2fdc35ce643454e5b71",
+    "sourcePayloadHash": "bdde6a156dc21dfdedb36bb15077eac30726806e3de74d0d63196308cba0dba7",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "canon",
+      "contributionKey": "entry",
+      "classification": "direct-text-field"
+    },
+    "rawLegacyAliases": [
+      "isekai_canon_3"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "knowledge",
+      "subtype": null,
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "scope"
+        ],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-authority-and-scope",
+        "retrieve-context",
+        "apply-canon-or-lore-constraint",
+        "record-knowledge-reference"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "cbdfe0ca663b2bda41c2bf4083976fe0c19d013777a573df6706126f7e330eda"
+  }
+}

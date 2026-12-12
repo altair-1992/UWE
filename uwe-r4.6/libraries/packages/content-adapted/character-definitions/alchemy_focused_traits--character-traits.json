@@ -1,0 +1,203 @@
+{
+  "id": "content.character-traits.alchemy_focused_traits",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "alchemy_focused_traits",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "character-traits"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/character-traits/alchemy_focused_traits.json",
+    "legacyIds": [
+      "character-traits:alchemy_focused_traits"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "trait",
+      "name": "alchemy_focused_traits",
+      "customFields": {
+        "legacyPayload": {
+          "labelA": "Pill Type",
+          "labelB": "Furnace Role",
+          "optionsA": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "healing",
+                "name": "Healing Pill",
+                "mult": 1,
+                "weight": 12
+              },
+              {
+                "id": "breakthrough",
+                "name": "Breakthrough Elixir",
+                "mult": 1.3,
+                "weight": 5
+              }
+            ]
+          },
+          "optionsB": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "master_refiner",
+                "name": "Master Refiner",
+                "mult": 1.2,
+                "weight": 8
+              },
+              {
+                "id": "apothecary",
+                "name": "Apothecary",
+                "mult": 1.1,
+                "weight": 10
+              }
+            ]
+          }
+        },
+        "sourceCollection": "character-traits"
+      },
+      "mechanicalProfile": {
+        "domain": "trait",
+        "operationalLifecycle": [
+          "validate-content-contract",
+          "resolve-context",
+          "expose-content-to-caller",
+          "record-use"
+        ],
+        "candidateEffectFamilies": [
+          "crafting-alchemy"
+        ],
+        "completionStatus": "definition_ready_handler_required",
+        "assumptionsRequireReview": false
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "alchemy_focused_traits",
+      "kind": "definition",
+      "payload": {
+        "labelA": "Pill Type",
+        "labelB": "Furnace Role",
+        "optionsA": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "healing",
+              "name": "Healing Pill",
+              "mult": 1,
+              "weight": 12
+            },
+            {
+              "id": "breakthrough",
+              "name": "Breakthrough Elixir",
+              "mult": 1.3,
+              "weight": 5
+            }
+          ]
+        },
+        "optionsB": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "master_refiner",
+              "name": "Master Refiner",
+              "mult": 1.2,
+              "weight": 8
+            },
+            {
+              "id": "apothecary",
+              "name": "Apothecary",
+              "mult": 1.1,
+              "weight": 10
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "legacyId": "alchemy_focused",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/alchemy_focused.json",
+        "sourcePath": "traits",
+        "sourceHash": "a5c7043fb24467d488dabb909e228810113c310a0f9c2709b66fd4fd55c6fd56"
+      }
+    },
+    "sourceHash": "0579bd9e9c2ed0df99c1e2298ab7f10e571ec294fc8e92cc339f3a85896f1fb4",
+    "sourcePayloadHash": "27bfd6ff1720f6b2d6451e3deb46af85cfbc261460400efc79d3d729f83eb38a",
+    "legacyAliases": [
+      "alchemy_focused_traits"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "character-traits",
+      "sourceFile": "alchemy_focused_traits.json",
+      "sourceFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ],
+      "unmappedPayloadFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ]
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "trait",
+      "subtype": "trait",
+      "method": "context_inferred",
+      "confidence": "medium",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [
+            "crafting-alchemy"
+          ],
+          "candidateEffectFamilies": [
+            "crafting-alchemy"
+          ],
+          "evidence": "name-description-and-preserved-payload-keyword-match"
+        }
+      },
+      "executionLifecycle": [
+        "validate-content-contract",
+        "resolve-context",
+        "expose-content-to-caller",
+        "record-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "eb75dacbe8d7203044c3951c9d1cd42bcb89c9c184e812bf1a2ad92e0ea76f49"
+  }
+}

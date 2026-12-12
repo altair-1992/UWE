@@ -1,0 +1,132 @@
+{
+  "id": "source_legacy_variant_modern_cultivation",
+  "kind": "source-record-preservation",
+  "payload": {
+    "id": "modern_cultivation",
+    "name": "Modern Cultivation",
+    "tagline": "Cultivators walk city streets, hiding qi among skyscrapers and subways.",
+    "worldName": "Nine Firmaments Ascent — Modern Cultivation",
+    "lore": {
+      "premise": "The cultivation world never left — it went underground in the modern age. Cultivators hide among office workers, using qi in skyscrapers and subway tunnels while hiding from mundane society.",
+      "canon": {
+        "mode": "append",
+        "items": [
+          "Modern cities conceal sect headquarters and qi nodes in plain sight.",
+          "Cultivators use smartphones and social media alongside ancient arts.",
+          "Exposing cultivation to the public invites eradication squads."
+        ]
+      },
+      "rules": {
+        "mode": "append",
+        "items": [
+          "Open cultivation in public risks exposure and mundane interference.",
+          "Qi nodes in skyscrapers make cities prime cultivation territory."
+        ]
+      },
+      "tone": "Urban cultivation, hidden sects, modern-ancient blend.",
+      "tropes": {
+        "mode": "replace",
+        "items": [
+          "Hidden sect in skyscraper",
+          "Qi-powered tech",
+          "Mundane disguise",
+          "Urban node"
+        ]
+      }
+    },
+    "traits": {
+      "labelA": "Urban Root",
+      "labelB": "Concealment",
+      "optionsA": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "city_qi",
+            "name": "City Qi Node",
+            "mult": 1.2,
+            "weight": 8
+          },
+          {
+            "id": "subway_root",
+            "name": "Subway Tunnel Root",
+            "mult": 1.1,
+            "weight": 10
+          }
+        ]
+      },
+      "optionsB": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "office_worker",
+            "name": "Office Worker Disguise",
+            "mult": 1,
+            "weight": 15
+          },
+          {
+            "id": "street_fighter",
+            "name": "Urban Brawler",
+            "mult": 1.15,
+            "weight": 8
+          }
+        ]
+      }
+    },
+    "origins": {
+      "mode": "append",
+      "items": [
+        {
+          "name": "Urban Awakener",
+          "stage": 0,
+          "resources": {}
+        },
+        {
+          "name": "Sect-Backed City Cultivator",
+          "stage": 1,
+          "resources": {}
+        }
+      ]
+    },
+    "pool": {
+      "bodies": [
+        "Modern Frame",
+        "Urban Cultivator Build"
+      ],
+      "aptitudes": [
+        "Urban Qi Sense",
+        "Concealed Arts"
+      ],
+      "techniques": [
+        "City Strike",
+        "Concealed Palm"
+      ],
+      "professions": [
+        "Office Cultivator",
+        "Urban Hermit"
+      ],
+      "regions": [
+        "Skyscraper Sect",
+        "Underground Qi Node"
+      ],
+      "places": [
+        "Rooftop Training Ground",
+        "Hidden Tea House"
+      ]
+    },
+    "skin": {
+      "badge": "🏙️",
+      "titles": {
+        "start": "Urban Cultivator"
+      }
+    },
+    "mainId": "cultivation"
+  },
+  "provenance": {
+    "legacyId": "modern_cultivation",
+    "legacyCategory": "legacy-variant",
+    "sourceFile": "data/preset-variants.js",
+    "snapshotFile": "variants/modern_cultivation.json",
+    "sourcePath": "",
+    "sourceHash": "6a1cf9278f30ebc5b3414a8a4edaf566094ff1d5a8caea4b92ade48ffc3ac30b"
+  }
+}

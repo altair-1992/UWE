@@ -1,0 +1,179 @@
+{
+  "id": "content.story-premises.transmigration",
+  "type": "story-premise",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Transmigration",
+  "description": "The protagonist awakens in another person’s body, retaining some or all prior memories.",
+  "tags": [
+    "arrival",
+    "legacy-migrated",
+    "story-premises"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/story-premises/transmigration.json",
+    "legacyIds": [
+      "story-premises:transmigration"
+    ],
+    "legacyCategory": "story-premises",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Story premise remains distinct from a starting scenario; source composition directives are preserved.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "premise": {
+      "name": "Transmigration",
+      "description": "The protagonist awakens in another person’s body, retaining some or all prior memories.",
+      "category": "arrival",
+      "categoryGroup": "special_conditions",
+      "compatibleWorlds": "*",
+      "requires": [],
+      "addsMechanics": [
+        "premise_transmigration"
+      ],
+      "conflictsWith": [],
+      "overrides": [],
+      "ruleDirectives": [],
+      "creationFields": [],
+      "compatibilityMode": "warning",
+      "parameters": {
+        "intensity": "moderate",
+        "scope": "global"
+      },
+      "legacyPayload": {
+        "id": "transmigration",
+        "name": "Transmigration",
+        "description": "The protagonist awakens in another person’s body, retaining some or all prior memories.",
+        "type": "story_premise",
+        "category": "arrival",
+        "compatibleWorlds": "*",
+        "addsMechanics": [
+          "premise_transmigration"
+        ],
+        "tags": [
+          "arrival"
+        ],
+        "conflictsWith": [],
+        "requires": [],
+        "overrides": [],
+        "ruleDirectives": [],
+        "creationFields": [],
+        "categoryGroup": "special_conditions",
+        "compatibilityMode": "warning",
+        "parameters": {
+          "intensity": "moderate",
+          "scope": "global"
+        }
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "transmigration",
+      "kind": "story-premise",
+      "payload": {
+        "id": "transmigration",
+        "name": "Transmigration",
+        "description": "The protagonist awakens in another person’s body, retaining some or all prior memories.",
+        "type": "story_premise",
+        "category": "arrival",
+        "compatibleWorlds": "*",
+        "addsMechanics": [
+          "premise_transmigration"
+        ],
+        "tags": [
+          "arrival"
+        ],
+        "conflictsWith": [],
+        "requires": [],
+        "overrides": [],
+        "ruleDirectives": [],
+        "creationFields": [],
+        "categoryGroup": "special_conditions",
+        "compatibilityMode": "warning",
+        "parameters": {
+          "intensity": "moderate",
+          "scope": "global"
+        }
+      },
+      "provenance": {
+        "legacyId": "transmigration",
+        "legacyCategory": "story-premise",
+        "sourceFile": "engine/world-composition.js",
+        "snapshotFile": "story-premises/transmigration.json",
+        "sourcePath": "",
+        "sourceHash": "89b0c25ccdda3791680f48063536d4c05180788182a22226cda82fb564baf556"
+      }
+    },
+    "sourceHash": "b4b78d76f80018aecc29c4f697ef4d51bacbeec649bc45d57ebab42ce6181608",
+    "sourcePayloadHash": "89b0c25ccdda3791680f48063536d4c05180788182a22226cda82fb564baf556",
+    "legacyAliases": [
+      "transmigration"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "story-premises",
+      "sourceFile": "transmigration.json",
+      "sourceFields": [
+        "addsMechanics",
+        "category",
+        "categoryGroup",
+        "compatibilityMode",
+        "compatibleWorlds",
+        "conflictsWith",
+        "creationFields",
+        "description",
+        "id",
+        "name",
+        "overrides",
+        "parameters",
+        "requires",
+        "ruleDirectives",
+        "tags",
+        "type"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "6d4850106d22e1b695f420b9af282a33863eaa392839d4dbfa6822bef5c3f8c6"
+  }
+}

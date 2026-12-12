@@ -1,0 +1,128 @@
+{
+  "legacyId": "sea_witch",
+  "category": "legacy-variant",
+  "sourceFile": "data/preset-variants.js",
+  "owners": [
+    "seafaring"
+  ],
+  "payload": {
+    "id": "sea_witch",
+    "name": "Sea Witch",
+    "tagline": "You bargain with tides and storms — the ocean always collects.",
+    "worldName": "Azure Reach — Sea Witch",
+    "lore": {
+      "premise": "You practice sea witchery — knot magic, tide bargains, and storm calling. Sailors seek you for fair winds and fear you for the tempests you can unleash.",
+      "canon": {
+        "mode": "append",
+        "items": [
+          "Sea witches sell wind in knotted ropes and calm in bottled fog.",
+          "Every sea bargain demands a tribute — coin, blood, or memory.",
+          "Drowned sailors whisper to witches who listen at the tide line."
+        ]
+      },
+      "rules": {
+        "mode": "append",
+        "items": [
+          "Breaking a sea oath brings the drowned curse.",
+          "Storm calling draws the eye of deep things best left asleep."
+        ]
+      },
+      "tone": "Tide magic, drowned bargains, coastal fear.",
+      "tropes": {
+        "mode": "replace",
+        "items": [
+          "Wind knot",
+          "Bottled fog",
+          "Drowned tribute",
+          "Storm call"
+        ]
+      }
+    },
+    "traits": {
+      "labelA": "Witch Craft",
+      "labelB": "Tide Pact",
+      "optionsA": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "knot_magic",
+            "name": "Knot Magic",
+            "mult": 1.15,
+            "weight": 9
+          },
+          {
+            "id": "tide_reader",
+            "name": "Tide Reader",
+            "mult": 1.1,
+            "weight": 11
+          }
+        ]
+      },
+      "optionsB": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "storm_caller",
+            "name": "Storm Caller",
+            "mult": 1.3,
+            "weight": 5
+          },
+          {
+            "id": "drowned_servant",
+            "name": "Drowned Servant",
+            "mult": 1.2,
+            "weight": 7
+          }
+        ]
+      }
+    },
+    "origins": {
+      "mode": "append",
+      "items": [
+        {
+          "name": "Coastal Cunning Woman",
+          "stage": 0,
+          "resources": {}
+        },
+        {
+          "name": "Drowned-and-Returned",
+          "stage": 1,
+          "resources": {}
+        }
+      ]
+    },
+    "pool": {
+      "bodies": [
+        "Brine-Weathered Frame",
+        "Tide-Touched Build"
+      ],
+      "aptitudes": [
+        "Sea Bargain",
+        "Storm Lore"
+      ],
+      "techniques": [
+        "Wind Knot Tie",
+        "Tide Bargain"
+      ],
+      "professions": [
+        "Sea Witch",
+        "Tide Reader"
+      ],
+      "regions": [
+        "Tide Line",
+        "Drowned Cove"
+      ],
+      "places": [
+        "Witch's Hut",
+        "Bottled Fog Cellar"
+      ]
+    },
+    "skin": {
+      "badge": "🧙‍♀️",
+      "titles": {
+        "start": "Sea Witch"
+      }
+    },
+    "mainId": "seafaring"
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "id": "content.regions.deep_frontier",
+  "type": "world-region",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Deep Frontier",
+  "description": "A sparsely mapped region with uncertain boundaries and incomplete knowledge.",
+  "tags": [
+    "h5.6-authored",
+    "starter-library",
+    "regions",
+    "h5.6f-region"
+  ],
+  "provenance": {
+    "origin": "uwe-authored-starter-library",
+    "sourceFile": "libraries/regions/deep_frontier.json",
+    "transformation": "h5.6f-region-curated-definition-v1",
+    "notes": [
+      "New authored baseline definition; not inferred from legacy name-only records.",
+      "System-neutral template; campaign rules and engines determine concrete mechanics."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Cross-foundation by default; campaigns may add explicit compatibility constraints."
+    ]
+  },
+  "contributions": {
+    "region": {
+      "name": "Deep Frontier",
+      "kind": "frontier-region",
+      "description": "A sparsely mapped region with uncertain boundaries and incomplete knowledge.",
+      "sourceCollection": "regions",
+      "sourceField": "authored-template",
+      "boundaryModel": "explicit-or-fuzzy-campaign-defined",
+      "subregionRefs": [],
+      "locationRefs": [],
+      "neighbors": [],
+      "travelNetwork": {
+        "routes": [],
+        "constraints": "campaign-defined"
+      },
+      "environment": {
+        "climate": "campaign-defined",
+        "biomes": [],
+        "hazards": []
+      },
+      "politics": {
+        "claims": "campaign-state",
+        "controllers": "campaign-state",
+        "disputes": []
+      },
+      "economy": {
+        "resources": [],
+        "tradeFlows": []
+      },
+      "knowledge": {
+        "mappingStatus": "campaign-defined",
+        "knownBy": []
+      },
+      "customFields": {}
+    }
+  },
+  "status": "experimental",
+  "extensions": {
+    "completeness": "gameplay-ready-baseline",
+    "runtimeActivation": "catalogued-experimental-h5.6l"
+  }
+}

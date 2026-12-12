@@ -1,0 +1,103 @@
+{
+  "id": "content.canon.gate_breach_canon_3",
+  "type": "canon-entry",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "gate_breach_canon_3",
+  "description": "",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/canon/gate_breach_canon_3.json",
+    "legacyIds": [
+      "canon:gate_breach_canon_3"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5a-direct-text-semantic-adapter-v1",
+    "notes": [
+      "Original source record retained without field loss in extensions.migrationRecord.",
+      "Authority/domain/category defaults are explicitly marked as migration classifications, not asserted source facts."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Legacy compatibility was not inferred where no explicit structured references existed."
+    ]
+  },
+  "contributions": {
+    "entry": {
+      "key": "gate_breach_canon_3",
+      "statement": "S-rank Breaches require Association-level response.",
+      "authority": "provisional",
+      "scope": "variant",
+      "source": {
+        "type": "legacy-migration",
+        "id": "gate_breach"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "gate_breach_canon_3",
+      "kind": "definition",
+      "payload": {
+        "text": "S-rank Breaches require Association-level response.",
+        "scope": "variant"
+      },
+      "provenance": {
+        "legacyId": "gate_breach",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/gate_breach.json",
+        "sourcePath": "lore.canon.items[2]",
+        "sourceHash": "72bbac7d770b9ee88380e0878b08a6b3f6bd0aa07325201cae9379b2f28dee3b"
+      }
+    },
+    "sourceHash": "8cb307cbcf1b3f5448fb9de7f467b60fea42ec003facf4c4ec2c147b8439cede",
+    "sourcePayloadHash": "419fc1afff4c49228fe159cd023d267c6c2bc6572dde0be569a2a0ec785867b6",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "canon",
+      "contributionKey": "entry",
+      "classification": "direct-text-field"
+    },
+    "rawLegacyAliases": [
+      "gate_breach_canon_3"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "knowledge",
+      "subtype": null,
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "scope"
+        ],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-authority-and-scope",
+        "retrieve-context",
+        "apply-canon-or-lore-constraint",
+        "record-knowledge-reference"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "4fea66b8e116b0473974f09030a0e2fb39b2c7f36729ab94458c06a40a0148d7"
+  }
+}

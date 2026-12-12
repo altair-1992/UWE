@@ -1,0 +1,103 @@
+{
+  "id": "content.canon.beggar_gang_canon_2",
+  "type": "canon-entry",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "beggar_gang_canon_2",
+  "description": "",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/canon/beggar_gang_canon_2.json",
+    "legacyIds": [
+      "canon:beggar_gang_canon_2"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5a-direct-text-semantic-adapter-v1",
+    "notes": [
+      "Original source record retained without field loss in extensions.migrationRecord.",
+      "Authority/domain/category defaults are explicitly marked as migration classifications, not asserted source facts."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Legacy compatibility was not inferred where no explicit structured references existed."
+    ]
+  },
+  "contributions": {
+    "entry": {
+      "key": "beggar_gang_canon_2",
+      "statement": "The Dog-Beat Staff style is crude but devastating.",
+      "authority": "provisional",
+      "scope": "variant",
+      "source": {
+        "type": "legacy-migration",
+        "id": "beggar_gang"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "beggar_gang_canon_2",
+      "kind": "definition",
+      "payload": {
+        "text": "The Dog-Beat Staff style is crude but devastating.",
+        "scope": "variant"
+      },
+      "provenance": {
+        "legacyId": "beggar_gang",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/beggar_gang.json",
+        "sourcePath": "lore.canon.items[1]",
+        "sourceHash": "f17a3a8e559746dbc8b0bd706d1f7652618e9b434838a1a0e18555d1fcea99de"
+      }
+    },
+    "sourceHash": "789f343cf06db74731314e198ddc2100d5887aab74942a088c6babe3bbd84cab",
+    "sourcePayloadHash": "2b8d7a33b45b309bd502829a452d4d425bedf0c40eafebf0a30036d8e5371f12",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "canon",
+      "contributionKey": "entry",
+      "classification": "direct-text-field"
+    },
+    "rawLegacyAliases": [
+      "beggar_gang_canon_2"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "knowledge",
+      "subtype": null,
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "scope"
+        ],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-authority-and-scope",
+        "retrieve-context",
+        "apply-canon-or-lore-constraint",
+        "record-knowledge-reference"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "d9112d1ce64338b311601d53352ae9fbe4d536aa1844767de2a108be62a62631"
+  }
+}

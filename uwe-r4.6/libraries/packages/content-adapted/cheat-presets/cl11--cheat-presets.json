@@ -1,0 +1,162 @@
+{
+  "id": "content.cheat-presets.cl11",
+  "type": "cheat-preset",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Prophecy Book / Fate Ledger",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "cheat-presets"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/cheat-presets/cl11.json",
+    "legacyIds": [
+      "cheat-presets:cl11"
+    ],
+    "legacyCategory": "cheat-presets",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "No geographic structure or spatial mechanics are inferred beyond source fields.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "cheatPreset": {
+      "name": "Prophecy Book / Fate Ledger",
+      "category": "Memory & Knowledge",
+      "limits": "Entries are cryptic and easy to misread; reading costs lifespan or luck",
+      "stages": [
+        "Blank Pages",
+        "Glimpses",
+        "Chapters",
+        "Margin Notes",
+        "Author"
+      ],
+      "details": {
+        "overview": "A book, ledger or record reveals fragments of fate, prophecy or possible outcomes.",
+        "capabilities": "Reveal omens, names, possible futures, causal links, debts or records that update after major events.",
+        "activation": "Define how entries appear, who can read them and what questions can be asked.",
+        "progression": "Unlock pages, interpret symbols, annotate outcomes or influence which possibilities remain open.",
+        "resources": "Reading may cost time, luck, lifespan, materials or a limited number of entries.",
+        "risks": "Ambiguous predictions, self-fulfilling prophecy, deceptive entries or entities noticing interference.",
+        "hooks": "Separate prediction, warning, historical record and deliberate manipulation."
+      },
+      "customFields": {
+        "id": "cl11",
+        "cat": "Memory & Knowledge",
+        "name": "Prophecy Book / Fate Ledger",
+        "limits": "Entries are cryptic and easy to misread; reading costs lifespan or luck",
+        "stages": [
+          "Blank Pages",
+          "Glimpses",
+          "Chapters",
+          "Margin Notes",
+          "Author"
+        ],
+        "details": {
+          "overview": "A book, ledger or record reveals fragments of fate, prophecy or possible outcomes.",
+          "capabilities": "Reveal omens, names, possible futures, causal links, debts or records that update after major events.",
+          "activation": "Define how entries appear, who can read them and what questions can be asked.",
+          "progression": "Unlock pages, interpret symbols, annotate outcomes or influence which possibilities remain open.",
+          "resources": "Reading may cost time, luck, lifespan, materials or a limited number of entries.",
+          "risks": "Ambiguous predictions, self-fulfilling prophecy, deceptive entries or entities noticing interference.",
+          "hooks": "Separate prediction, warning, historical record and deliberate manipulation."
+        }
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "cl11",
+      "kind": "cheat-template",
+      "payload": {
+        "id": "cl11",
+        "cat": "Memory & Knowledge",
+        "name": "Prophecy Book / Fate Ledger",
+        "limits": "Entries are cryptic and easy to misread; reading costs lifespan or luck",
+        "stages": [
+          "Blank Pages",
+          "Glimpses",
+          "Chapters",
+          "Margin Notes",
+          "Author"
+        ],
+        "details": {
+          "overview": "A book, ledger or record reveals fragments of fate, prophecy or possible outcomes.",
+          "capabilities": "Reveal omens, names, possible futures, causal links, debts or records that update after major events.",
+          "activation": "Define how entries appear, who can read them and what questions can be asked.",
+          "progression": "Unlock pages, interpret symbols, annotate outcomes or influence which possibilities remain open.",
+          "resources": "Reading may cost time, luck, lifespan, materials or a limited number of entries.",
+          "risks": "Ambiguous predictions, self-fulfilling prophecy, deceptive entries or entities noticing interference.",
+          "hooks": "Separate prediction, warning, historical record and deliberate manipulation."
+        }
+      },
+      "provenance": {
+        "legacyId": "11",
+        "legacyCategory": "legacy-cheat-template",
+        "sourceFile": "data/cheat-library.js",
+        "snapshotFile": "cheats/11.json",
+        "sourcePath": "",
+        "sourceHash": "cb05607e00b77413d8c4504654d047f08289717eecdc1a7cd5467a2a586fb735"
+      }
+    },
+    "sourceHash": "1eb9d8bf636e7e80b014c14833d0acb2f3aa0af1ace003d6a748c6ee1d06cae7",
+    "sourcePayloadHash": "cb05607e00b77413d8c4504654d047f08289717eecdc1a7cd5467a2a586fb735",
+    "legacyAliases": [
+      "11"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "cheat-presets",
+      "sourceFile": "cl11.json",
+      "sourceFields": [
+        "cat",
+        "details",
+        "id",
+        "limits",
+        "name",
+        "stages"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "player-modifier",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-permission-and-scope",
+        "apply-bounded-modifier",
+        "record-modifier-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "c8941feb8e3f922283896d20308b93f43706a4b11efb714a17fbbb22dc476f15"
+  }
+}

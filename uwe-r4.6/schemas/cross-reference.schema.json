@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "uwe://schemas/cross-reference.schema.json",
+  "title": "UWE Cross-Library Reference",
+  "type": "object",
+  "required": [
+    "id",
+    "targetRegistry",
+    "targetId",
+    "relation"
+  ],
+  "properties": {
+    "id": {
+      "$ref": "uwe://schemas/common-definitions.schema.json#/$defs/id"
+    },
+    "targetRegistry": {
+      "type": "string"
+    },
+    "targetId": {
+      "$ref": "uwe://schemas/common-definitions.schema.json#/$defs/id"
+    },
+    "relation": {
+      "enum": [
+        "requires",
+        "extends",
+        "uses",
+        "unlocks",
+        "modifies",
+        "replaces",
+        "conflicts-with",
+        "related-to",
+        "derived-from",
+        "presents"
+      ]
+    },
+    "optional": {
+      "type": "boolean"
+    },
+    "versionRange": {
+      "type": "string"
+    },
+    "sourcePath": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}

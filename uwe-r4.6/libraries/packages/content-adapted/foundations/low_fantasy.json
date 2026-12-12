@@ -1,0 +1,146 @@
+{
+  "id": "content.foundations.low_fantasy",
+  "type": "foundation",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Low Fantasy",
+  "description": "Grounded kingdoms, feudal politics and restrained supernatural elements.",
+  "tags": [
+    "fantasy",
+    "medieval",
+    "grounded"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/foundations/low_fantasy.json",
+    "legacyIds": [
+      "foundations:low_fantasy"
+    ],
+    "legacyCategory": "foundation",
+    "transformation": "h5.5b-foundation-adapter-v1",
+    "notes": [
+      "Legacy source does not define an explicit world-model classification; model=custom is a conservative schema-required migration classification.",
+      "Legacy source does not define a structured capability list; capabilities is intentionally empty rather than inferred.",
+      "Original record is retained in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No compatibility constraints were inferred from descriptive tags."
+    ]
+  },
+  "contributions": {
+    "worldModel": {
+      "model": "custom",
+      "description": "Grounded kingdoms, feudal politics and restrained supernatural elements.",
+      "assumptions": []
+    },
+    "capabilities": [],
+    "defaultProgression": [
+      {
+        "id": "content.progression-frameworks.medieval",
+        "role": "foundation-default-framework",
+        "notes": "Legacy reference 'martial_mastery' retained as an alias; bound to this foundation's extracted framework. This is a framework-level binding, not semantic equivalence of track labels."
+      },
+      {
+        "id": "content.progression-frameworks.medieval",
+        "role": "foundation-default-framework",
+        "notes": "Legacy reference 'social_reputation' retained as an alias; bound to this foundation's extracted framework. This is a framework-level binding, not semantic equivalence of track labels."
+      }
+    ]
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "low_fantasy",
+      "kind": "foundation",
+      "payload": {
+        "id": "low_fantasy",
+        "name": "Low Fantasy",
+        "description": "Grounded kingdoms, feudal politics and restrained supernatural elements.",
+        "legacyPresetId": "medieval",
+        "tags": [
+          "fantasy",
+          "medieval",
+          "grounded"
+        ],
+        "progression": [
+          "martial_mastery",
+          "social_reputation"
+        ],
+        "status": "active"
+      },
+      "provenance": {
+        "legacyId": "low_fantasy",
+        "legacyCategory": "active-foundation",
+        "sourceFile": "engine/world-composition.js",
+        "snapshotFile": "foundations/low_fantasy.json",
+        "sourcePath": "",
+        "sourceHash": "ea32b7afa9842bbc255cca36245334fd87a7ba66afd4f3efa2c6ef575f7ae1bb"
+      }
+    },
+    "sourceHash": "a2010f94b2ab604adc8f9ffbfaa2527e1308aefbbd5cf1e0bbc0ba9f2851f287",
+    "sourcePayloadHash": "ea32b7afa9842bbc255cca36245334fd87a7ba66afd4f3efa2c6ef575f7ae1bb",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "foundations",
+      "classification": "conservative-foundation-envelope",
+      "unclassifiedFields": [
+        "worldModel.model",
+        "worldModel.assumptions",
+        "capabilities"
+      ]
+    },
+    "legacyStatus": "active",
+    "rawLegacyAliases": [
+      "low_fantasy"
+    ],
+    "h5_6a": {
+      "progressionReferenceBindings": [
+        {
+          "legacyReference": "martial_mastery",
+          "canonicalFramework": "content.progression-frameworks.medieval",
+          "semanticEquivalence": false
+        },
+        {
+          "legacyReference": "social_reputation",
+          "canonicalFramework": "content.progression-frameworks.medieval",
+          "semanticEquivalence": false
+        }
+      ]
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "world-foundation",
+      "subtype": null,
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "progression"
+        ],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-foundation-capabilities",
+        "compose-world-model",
+        "expose-foundation-rules"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "58ef33e9b2aa875e865e69f7c3639eff03ed74ad7b72d13659fd3550ecfc4332"
+  }
+}

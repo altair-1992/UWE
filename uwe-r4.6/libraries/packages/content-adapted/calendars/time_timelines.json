@@ -1,0 +1,113 @@
+{
+  "id": "content.calendars.time_timelines",
+  "type": "calendar-model",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "time_timelines calendar",
+  "description": "Calendar parameters migrated from the legacy preset bundle.",
+  "tags": [
+    "legacy-migrated",
+    "calendar"
+  ],
+  "provenance": {
+    "origin": "legacy-field-preservation",
+    "sourceFile": "libraries/content/legacy-field-preservation/time_timelines_calendar.json",
+    "legacyIds": [
+      "legacy-field-preservation:time_timelines_calendar"
+    ],
+    "legacyCategory": "legacy-preset-calendar",
+    "transformation": "h5.5g-calendar-model-adapter-v1",
+    "notes": [
+      "Only explicit calendar values are mapped. No leap-year, month, weekday, timezone or time-advancement rules are inferred.",
+      "The original preservation record is retained in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Associated legacy preset: time_timelines. This association does not imply an active foundation dependency."
+    ]
+  },
+  "contributions": {
+    "calendar": {
+      "presetId": "time_timelines",
+      "minutesPerDay": 1440,
+      "daysPerYear": 365,
+      "startYear": 2020,
+      "sourceSemanticNote": "Calendar model retained intact; canonical calendar schema not yet introduced."
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "time_timelines_calendar",
+      "kind": "preserved-structured-field",
+      "payload": {
+        "value": {
+          "minutesPerDay": 1440,
+          "daysPerYear": 365,
+          "startYear": 2020
+        },
+        "semanticNote": "Calendar model retained intact; canonical calendar schema not yet introduced."
+      },
+      "provenance": {
+        "legacyId": "time_timelines",
+        "legacyCategory": "legacy-preset",
+        "sourceFile": "data/presets.js",
+        "snapshotFile": "legacy-presets/time_timelines.json",
+        "sourcePath": "calendar",
+        "sourceHash": "fe33b819bbf1cd87c9a80581502abbae45edc22ec84518839db41f78c7187c82"
+      }
+    },
+    "sourceHash": "f06160b5fd602d92cf4cd7e9a3702c7c8f57e16838a325d1bd03c3cb81ca04f0",
+    "sourcePayloadHash": "6dc06291a8bd4e821cbe273f8cc1de7e8f318c4279e3216930193013da41a7d4",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "legacy-field-preservation",
+      "sourceFile": "time_timelines_calendar.json",
+      "sourceFields": [
+        "semanticNote",
+        "value"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "rawLegacyAliases": [
+      "time_timelines_calendar"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "timekeeping",
+      "subtype": null,
+      "method": "context_inferred",
+      "confidence": "medium",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [
+            "temporal"
+          ],
+          "candidateEffectFamilies": [
+            "temporal"
+          ],
+          "evidence": "name-description-and-preserved-payload-keyword-match"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-calendar-and-time-zone",
+        "advance-world-clock",
+        "evaluate-scheduled-events",
+        "record-time-transition"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "7dc8978aae2fc3637a4834acb4dbf7ba3ba5dbfa0fcb78f7c40ef17e72217f2d"
+  }
+}

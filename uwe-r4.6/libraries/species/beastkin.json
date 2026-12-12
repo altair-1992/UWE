@@ -1,0 +1,94 @@
+{
+  "id": "content.species.beastkin",
+  "type": "species",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Beastkin",
+  "description": "A flexible humanoid species with variable animal-derived sensory and physical traits.",
+  "tags": [
+    "h5.6-authored",
+    "starter-library",
+    "species",
+    "playable-baseline"
+  ],
+  "provenance": {
+    "origin": "uwe-authored-starter-library",
+    "sourceFile": "libraries/species/beastkin.json",
+    "transformation": "h5.6b-c-curated-definition-v1",
+    "notes": [
+      "New authored baseline definition; not inferred from a legacy name-only record.",
+      "Mechanics are system-neutral defaults and may be extended or overridden by campaign content."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Cross-foundation by default unless explicit compatibility constraints are added."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "species",
+      "name": "Beastkin",
+      "description": "A flexible humanoid species with variable animal-derived sensory and physical traits.",
+      "traits": [
+        {
+          "id": "trait_1",
+          "name": "species-specific animal features",
+          "category": "species-trait"
+        }
+      ],
+      "attributes": {
+        "lifespanYears": [
+          50,
+          150
+        ],
+        "maturityYears": 18,
+        "sizeClass": "medium"
+      },
+      "capabilities": [
+        {
+          "id": "cap_1",
+          "name": "enhanced sense selected by subtype",
+          "scope": "baseline",
+          "rule": "Available subject to campaign rules."
+        }
+      ],
+      "limitations": [
+        {
+          "id": "limit_1",
+          "name": "traits vary by subtype",
+          "severity": "contextual"
+        }
+      ],
+      "mechanics": {
+        "bodyPlan": "configurable",
+        "biologicalNeeds": "species-and-campaign-defined",
+        "inheritance": "lineage-system",
+        "transformation": "explicit-event-or-ability"
+      },
+      "references": [],
+      "biology": {
+        "bodyPlan": "configurable",
+        "lifespan": [
+          50,
+          150
+        ],
+        "maturity": 18,
+        "needs": [
+          "food",
+          "water",
+          "rest"
+        ],
+        "reproduction": "campaign-and-species-defined",
+        "transformation": "explicit-event-or-ability"
+      }
+    }
+  },
+  "status": "experimental",
+  "extensions": {
+    "completeness": "gameplay-ready-baseline",
+    "authorship": "curated-uwe-starter-content",
+    "runtimeActivation": "catalogued-experimental-h5.6l"
+  }
+}

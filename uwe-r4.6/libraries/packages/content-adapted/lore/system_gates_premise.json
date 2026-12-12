@@ -1,0 +1,111 @@
+{
+  "id": "content.lore.system_gates_premise",
+  "type": "lore-entry",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Gate Raid Chronicles",
+  "description": "",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/lore/system_gates_premise.json",
+    "legacyIds": [
+      "lore:system_gates_premise"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5a-direct-text-semantic-adapter-v1",
+    "notes": [
+      "Original source record retained without field loss in extensions.migrationRecord.",
+      "Authority/domain/category defaults are explicitly marked as migration classifications, not asserted source facts."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Legacy compatibility was not inferred where no explicit structured references existed."
+    ]
+  },
+  "contributions": {
+    "entry": {
+      "key": "system_gates_premise",
+      "title": "Gate Raid Chronicles",
+      "body": "Two decades ago the first Gate tore open over a major city. Some people awakened mana and became Hunters, and the Hunter Association now rates Gates and Hunters, licenses guilds and regulates loot. Unclosed Gates break and release monsters, so Hunters, governments and guilds live under the same ticking clock.",
+      "category": "legacy-preset",
+      "tags": [],
+      "visibility": "known",
+      "retrievalHints": [
+        "legacy-preset"
+      ]
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "system_gates_premise",
+      "kind": "definition",
+      "payload": {
+        "title": "Gate Raid Chronicles",
+        "text": "Two decades ago the first Gate tore open over a major city. Some people awakened mana and became Hunters, and the Hunter Association now rates Gates and Hunters, licenses guilds and regulates loot. Unclosed Gates break and release monsters, so Hunters, governments and guilds live under the same ticking clock.",
+        "scope": "legacy-preset"
+      },
+      "provenance": {
+        "legacyId": "system_gates",
+        "legacyCategory": "legacy-preset",
+        "sourceFile": "data/presets.js",
+        "snapshotFile": "legacy-presets/system_gates.json",
+        "sourcePath": "lore.premise",
+        "sourceHash": "7dd86c2924363c89c82c938bddadf5604aa9cce990283b4334674a516f584062"
+      }
+    },
+    "sourceHash": "56efc1c7da4e1e5ad266edf90fcc8559e0e9a2896bc98db751a94f8c333a4c63",
+    "sourcePayloadHash": "2fba36812d17a14816aceccd719268f5bb51750fed51bc79295deeb5fb14fc4d",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "lore",
+      "contributionKey": "entry",
+      "classification": "direct-text-field"
+    },
+    "rawLegacyAliases": [
+      "system_gates_premise"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "knowledge",
+      "subtype": null,
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "scope"
+        ],
+        "keywordCandidates": {
+          "tags": [
+            "elemental-ice",
+            "resource-magic"
+          ],
+          "candidateEffectFamilies": [
+            "elemental-ice",
+            "resource-magic"
+          ],
+          "evidence": "name-description-and-preserved-payload-keyword-match"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-authority-and-scope",
+        "retrieve-context",
+        "apply-canon-or-lore-constraint",
+        "record-knowledge-reference"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "8f804a2e7c15c20d4fc416c1b6b1a868218eb0c75b47e905932bd13227d7490b"
+  }
+}

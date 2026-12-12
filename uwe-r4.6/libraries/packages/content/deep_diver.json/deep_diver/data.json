@@ -1,0 +1,132 @@
+{
+  "id": "deep_diver",
+  "kind": "variant-package-contribution",
+  "payload": {
+    "id": "deep_diver",
+    "name": "Deep Diver",
+    "tagline": "The pressure down here will crush you — if the things in the dark don't first.",
+    "worldName": "Azure Reach — Deep Diver",
+    "lore": {
+      "premise": "You dive in pressurized bells and brass suits to recover wrecks from the crushing deep. The surface world pays well for what you bring up — if you survive the return.",
+      "canon": {
+        "mode": "append",
+        "items": [
+          "Deep diving requires brass suits, air hoses, and endless patience.",
+          "The deep holds wrecks older than any nation, guarded by pressure and dark.",
+          "The bends kill more divers than sea monsters do."
+        ]
+      },
+      "rules": {
+        "mode": "append",
+        "items": [
+          "Ascending too fast causes the bends — joint pain, paralysis, death.",
+          "Deep wrecks are unstable; a shifting beam can trap you forever."
+        ]
+      },
+      "tone": "Crushing depth, salvage desperation, surface indifference.",
+      "tropes": {
+        "mode": "replace",
+        "items": [
+          "Diving bell",
+          "Brass diving suit",
+          "Wreck salvage",
+          "The bends"
+        ]
+      }
+    },
+    "traits": {
+      "labelA": "Dive Role",
+      "labelB": "Depth Tolerance",
+      "optionsA": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "bell_tender",
+            "name": "Bell Tender",
+            "mult": 1.1,
+            "weight": 10
+          },
+          {
+            "id": "suit_diver",
+            "name": "Suit Diver",
+            "mult": 1.2,
+            "weight": 8
+          }
+        ]
+      },
+      "optionsB": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "wreck_map",
+            "name": "Wreck Map Holder",
+            "mult": 1.15,
+            "weight": 9
+          },
+          {
+            "id": "bends_survivor",
+            "name": "Bends Survivor",
+            "mult": 1.05,
+            "weight": 14
+          }
+        ]
+      }
+    },
+    "origins": {
+      "mode": "append",
+      "items": [
+        {
+          "name": "Apprentice Diver",
+          "stage": 0,
+          "resources": {}
+        },
+        {
+          "name": "Salvage Captain",
+          "stage": 1,
+          "resources": {}
+        }
+      ]
+    },
+    "pool": {
+      "bodies": [
+        "Pressure-Strong Frame",
+        "Dive-Hardened Build"
+      ],
+      "aptitudes": [
+        "Deep Navigation",
+        "Wreck Appraisal"
+      ],
+      "techniques": [
+        "Air Hose Cut",
+        "Heavy Lift"
+      ],
+      "professions": [
+        "Deep Diver",
+        "Salvage Master"
+      ],
+      "regions": [
+        "Deep Trench",
+        "Wreck Field"
+      ],
+      "places": [
+        "Diving Bell Station",
+        "Decompression Chamber"
+      ]
+    },
+    "skin": {
+      "badge": "🤿",
+      "titles": {
+        "start": "Deep Diver"
+      }
+    },
+    "mainId": "seafaring"
+  },
+  "provenance": {
+    "legacyId": "deep_diver",
+    "legacyCategory": "legacy-variant",
+    "sourceFile": "data/preset-variants.js",
+    "snapshotFile": "variants/deep_diver.json",
+    "sourcePath": "",
+    "sourceHash": "779535e1c06175ec8fd4363afe0ed3e135178ccd0d6dc246f88a25387d71a97e"
+  }
+}

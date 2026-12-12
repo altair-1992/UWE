@@ -1,0 +1,263 @@
+{
+  "id": "content.progression-frameworks.blank",
+  "type": "progression-framework",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Tier",
+  "description": "",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/progression-frameworks/progression_blank.json",
+    "legacyIds": [
+      "progression-framework:blank"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5c-progression-framework-adapter-v1",
+    "notes": [
+      "Advancement model is classified as custom because the source does not explicitly declare a canonical model type.",
+      "Legacy baseNeed is preserved as an uninterpreted advancement rule; its runtime formula semantics are not inferred.",
+      "Original source record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation dependency is inferred from matching preset names; references are reconciled through a separate explicit map."
+    ]
+  },
+  "contributions": {
+    "framework": {
+      "advancementModel": "custom",
+      "tracks": [
+        {
+          "id": "blank.primary",
+          "name": "Tier",
+          "kind": "primary",
+          "stages": [
+            {
+              "id": "blank.primary.stage-01",
+              "name": "Initiate",
+              "order": 0
+            },
+            {
+              "id": "blank.primary.stage-02",
+              "name": "Adept",
+              "order": 1
+            },
+            {
+              "id": "blank.primary.stage-03",
+              "name": "Veteran",
+              "order": 2
+            },
+            {
+              "id": "blank.primary.stage-04",
+              "name": "Master",
+              "order": 3
+            },
+            {
+              "id": "blank.primary.stage-05",
+              "name": "Grandmaster",
+              "order": 4
+            },
+            {
+              "id": "blank.primary.stage-06",
+              "name": "Sovereign",
+              "order": 5
+            }
+          ]
+        }
+      ],
+      "advancementRules": [
+        {
+          "kind": "legacy-base-need",
+          "value": 100,
+          "interpretation": "preserved-uninterpreted"
+        }
+      ],
+      "customization": {
+        "legacyPresetName": "blank"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "progression_blank",
+      "kind": "definition",
+      "payload": {
+        "name": "Tier",
+        "baseNeed": 100,
+        "stages": [
+          {
+            "name": "Initiate"
+          },
+          {
+            "name": "Adept"
+          },
+          {
+            "name": "Veteran"
+          },
+          {
+            "name": "Master"
+          },
+          {
+            "name": "Grandmaster"
+          },
+          {
+            "name": "Sovereign"
+          }
+        ]
+      },
+      "provenance": {
+        "legacyId": "blank",
+        "legacyCategory": "legacy-preset",
+        "sourceFile": "data/presets.js",
+        "snapshotFile": "legacy-presets/blank.json",
+        "sourcePath": "progression",
+        "sourceHash": "797f58a03521cca6955d91934a4704da14ceb0b441dde458b948b3511aa6fff8",
+        "alternateSources": [
+          {
+            "legacyId": "blank",
+            "legacyCategory": "legacy-progression-framework",
+            "sourceFile": "data/progression-frameworks.js",
+            "snapshotFile": "progression/blank.json",
+            "sourcePath": "progression",
+            "sourceHash": "ffb57edf41e197608c42e9151bf5f7164ba8e1c619debb399cbb3f7f707ecc60"
+          }
+        ]
+      }
+    },
+    "sourceHash": "92bf811f4f53f47863a7cbe394f990bf48a5ada7fe35c24e820b8f44cb5c233d",
+    "sourcePayloadHash": "938cae19bf433302d3b56618c90d2e19774ffef0513c2051ef4df0055738e778",
+    "legacyAliases": [
+      "blank"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "progression-frameworks",
+      "stageCount": 6,
+      "baseNeedClassification": "preserved-uninterpreted",
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "progression",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-stage-transition",
+        "check-prerequisites",
+        "resolve-advancement",
+        "record-progression-event"
+      ],
+      "executionReadiness": "mechanically_complete_assumption_bounded",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true,
+      "resolvedDesignDecisions": [
+        "runtime-transition-values",
+        "priority-or-conflict-policy"
+      ]
+    },
+    "mechanizationSourceHash": "4419ce88d4e223e08cf6174c368103fa50632cfecdeffae5d915145db9b27e13",
+    "mechanicalCompletion": {
+      "completionVersion": "1.0.0",
+      "completionPhase": "H5.6k.1",
+      "completionMethod": "bounded_designed_completion",
+      "sourceFactsChanged": false,
+      "originalPayloadRetained": true,
+      "resolvedDecisions": [
+        {
+          "decision": "runtime-transition-values",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        },
+        {
+          "decision": "priority-or-conflict-policy",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        }
+      ],
+      "assumptions": [
+        "Generated behavior is a proposed standardized baseline, not recovered authorial intent.",
+        "No absent source fact, numerical resource pool, prerequisite, location coordinate, population or ownership is represented as source-defined.",
+        "Campaign-specific overrides may specialize this definition without changing the preserved legacy payload."
+      ],
+      "reviewStatus": "mechanically_complete_balance_or_context_review_required",
+      "requiresReview": true,
+      "transitionDefinition": {
+        "id": "content.progression-frameworks.blank",
+        "domain": "progression",
+        "stateModel": "campaign-scoped-authoritative-state",
+        "transactional": true,
+        "aiPolicy": "may_propose_and_narrate_but_engine_validates_and_commits",
+        "idempotency": "same_event_id_applied_once",
+        "stageTransitions": [
+          {
+            "stageId": "blank.primary.stage-01",
+            "nextStageId": "blank.primary.stage-02",
+            "order": 0,
+            "gate": "explicit_advancement_rule_or_authorized_manual_approval"
+          },
+          {
+            "stageId": "blank.primary.stage-02",
+            "nextStageId": "blank.primary.stage-03",
+            "order": 1,
+            "gate": "explicit_advancement_rule_or_authorized_manual_approval"
+          },
+          {
+            "stageId": "blank.primary.stage-03",
+            "nextStageId": "blank.primary.stage-04",
+            "order": 2,
+            "gate": "explicit_advancement_rule_or_authorized_manual_approval"
+          },
+          {
+            "stageId": "blank.primary.stage-04",
+            "nextStageId": "blank.primary.stage-05",
+            "order": 3,
+            "gate": "explicit_advancement_rule_or_authorized_manual_approval"
+          },
+          {
+            "stageId": "blank.primary.stage-05",
+            "nextStageId": "blank.primary.stage-06",
+            "order": 4,
+            "gate": "explicit_advancement_rule_or_authorized_manual_approval"
+          },
+          {
+            "stageId": "blank.primary.stage-06",
+            "nextStageId": null,
+            "order": 5,
+            "gate": "explicit_advancement_rule_or_authorized_manual_approval"
+          }
+        ],
+        "advancePolicy": {
+          "onlyNextOrderedStage": true,
+          "requirements": "evaluate_explicit_advancement_rules",
+          "uninterpretedLegacyRules": "preserve_as_data_and_do_not_execute_as_formula",
+          "missingRequirements": "authorized_manual_approval",
+          "skipStages": false,
+          "rollback": "explicit_campaign_event_only"
+        },
+        "conflictPolicy": "one progression transition per track per transaction; duplicate or competing transitions rejected"
+      },
+      "runtimeContract": "campaign-transition-v1"
+    }
+  }
+}

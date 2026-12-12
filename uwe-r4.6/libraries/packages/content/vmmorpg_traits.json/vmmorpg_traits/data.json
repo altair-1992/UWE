@@ -1,0 +1,62 @@
+{
+  "id": "vmmorpg_traits",
+  "kind": "definition",
+  "payload": {
+    "labelA": "Character Class",
+    "labelB": "Guild Role",
+    "optionsA": {
+      "mode": "append",
+      "items": [
+        {
+          "id": "tank",
+          "name": "Tank / Guardian",
+          "mult": 1.15,
+          "weight": 9
+        },
+        {
+          "id": "dps",
+          "name": "Damage Dealer",
+          "mult": 1.25,
+          "weight": 6
+        },
+        {
+          "id": "healer",
+          "name": "Healer / Support",
+          "mult": 1.1,
+          "weight": 10
+        }
+      ]
+    },
+    "optionsB": {
+      "mode": "append",
+      "items": [
+        {
+          "id": "guild_leader",
+          "name": "Guild Leader",
+          "mult": 1.1,
+          "weight": 8
+        },
+        {
+          "id": "raid_leader",
+          "name": "Raid Leader",
+          "mult": 1.15,
+          "weight": 7
+        },
+        {
+          "id": "rookie",
+          "name": "Rookie Player",
+          "mult": 1.05,
+          "weight": 12
+        }
+      ]
+    }
+  },
+  "provenance": {
+    "legacyId": "vmmorpg",
+    "legacyCategory": "legacy-variant",
+    "sourceFile": "data/preset-variants.js",
+    "snapshotFile": "variants/vmmorpg.json",
+    "sourcePath": "traits",
+    "sourceHash": "8e316b4566cbff55d472cb3374d9ee713e57e2574a1014964e8f3990542d4f7c"
+  }
+}

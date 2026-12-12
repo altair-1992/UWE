@@ -1,0 +1,108 @@
+{
+  "id": "content.narrative-conventions.power_of_friendship_trope_3",
+  "type": "narrative-convention",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Emotional breakthrough",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "narrative-conventions"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/narrative-conventions/power_of_friendship_trope_3.json",
+    "legacyIds": [
+      "narrative-conventions:power_of_friendship_trope_3"
+    ],
+    "legacyCategory": "narrative-conventions",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Narrative convention is narration-only; no simulation or character mechanics are inferred.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "convention": {
+      "kind": "trope",
+      "value": "Emotional breakthrough",
+      "label": "Emotional breakthrough",
+      "application": "narrative-only",
+      "customFields": {
+        "type": "trope",
+        "value": "Emotional breakthrough"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "power_of_friendship_trope_3",
+      "kind": "definition",
+      "payload": {
+        "type": "trope",
+        "value": "Emotional breakthrough"
+      },
+      "provenance": {
+        "legacyId": "power_of_friendship",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/power_of_friendship.json",
+        "sourcePath": "lore.tropes.items[2]",
+        "sourceHash": "05da03f71ce1759b88c5a33271370bad7612cb04113a59f7e714f3bba04cfb37"
+      }
+    },
+    "sourceHash": "1e4d9b5000e1197024ff358fe714a03d3f99904dc194179ac348ac671812ed9e",
+    "sourcePayloadHash": "782fa9fddabb7f87a92c1536e67ab6b1ba1cae2553ed684d86d14cce9c58af4c",
+    "legacyAliases": [
+      "power_of_friendship"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "narrative-conventions",
+      "sourceFile": "power_of_friendship_trope_3.json",
+      "sourceFields": [
+        "type",
+        "value"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "782fa9fddabb7f87a92c1536e67ab6b1ba1cae2553ed684d86d14cce9c58af4c"
+  }
+}

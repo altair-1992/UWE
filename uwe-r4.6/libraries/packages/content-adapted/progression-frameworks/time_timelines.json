@@ -1,0 +1,253 @@
+{
+  "id": "content.progression-frameworks.time_timelines",
+  "type": "progression-framework",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Timeline Mastery",
+  "description": "",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/progression-frameworks/progression_time_timelines.json",
+    "legacyIds": [
+      "progression-framework:time_timelines"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5c-progression-framework-adapter-v1",
+    "notes": [
+      "Advancement model is classified as custom because the source does not explicitly declare a canonical model type.",
+      "Legacy baseNeed is preserved as an uninterpreted advancement rule; its runtime formula semantics are not inferred.",
+      "Original source record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation dependency is inferred from matching preset names; references are reconciled through a separate explicit map."
+    ]
+  },
+  "contributions": {
+    "framework": {
+      "advancementModel": "custom",
+      "tracks": [
+        {
+          "id": "time_timelines.primary",
+          "name": "Timeline Mastery",
+          "kind": "primary",
+          "stages": [
+            {
+              "id": "time_timelines.primary.stage-01",
+              "name": "First Return",
+              "order": 0
+            },
+            {
+              "id": "time_timelines.primary.stage-02",
+              "name": "Anchor Stabilizer",
+              "order": 1
+            },
+            {
+              "id": "time_timelines.primary.stage-03",
+              "name": "Divergence Architect",
+              "order": 2
+            },
+            {
+              "id": "time_timelines.primary.stage-04",
+              "name": "Paradox Weaver",
+              "order": 3
+            },
+            {
+              "id": "time_timelines.primary.stage-05",
+              "name": "Timeline Sovereign",
+              "order": 4
+            }
+          ]
+        }
+      ],
+      "advancementRules": [
+        {
+          "kind": "legacy-base-need",
+          "value": 110,
+          "interpretation": "preserved-uninterpreted"
+        }
+      ],
+      "customization": {
+        "legacyPresetName": "time_timelines"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "progression_time_timelines",
+      "kind": "definition",
+      "payload": {
+        "name": "Timeline Mastery",
+        "baseNeed": 110,
+        "stages": [
+          {
+            "name": "First Return"
+          },
+          {
+            "name": "Anchor Stabilizer"
+          },
+          {
+            "name": "Divergence Architect"
+          },
+          {
+            "name": "Paradox Weaver"
+          },
+          {
+            "name": "Timeline Sovereign"
+          }
+        ]
+      },
+      "provenance": {
+        "legacyId": "time_timelines",
+        "legacyCategory": "legacy-preset",
+        "sourceFile": "data/presets.js",
+        "snapshotFile": "legacy-presets/time_timelines.json",
+        "sourcePath": "progression",
+        "sourceHash": "fe33b819bbf1cd87c9a80581502abbae45edc22ec84518839db41f78c7187c82",
+        "alternateSources": [
+          {
+            "legacyId": "time_timelines",
+            "legacyCategory": "legacy-progression-framework",
+            "sourceFile": "data/progression-frameworks.js",
+            "snapshotFile": "progression/time_timelines.json",
+            "sourcePath": "progression",
+            "sourceHash": "199731e053b9e4159eece8d249b1cac1a4ba121386e209ec3102c6c56db825db"
+          }
+        ]
+      }
+    },
+    "sourceHash": "7eff18d48435f8dff01a29ca03e394fcb9d7edaddaa5e616d10ce854b7c0c7c0",
+    "sourcePayloadHash": "d5e6d93042cfa7196dabed0a11438d55ccf09763bc7e98f9479fb56a61294360",
+    "legacyAliases": [
+      "time_timelines"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "progression-frameworks",
+      "stageCount": 5,
+      "baseNeedClassification": "preserved-uninterpreted",
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "progression",
+      "subtype": null,
+      "method": "context_inferred",
+      "confidence": "medium",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [
+            "temporal"
+          ],
+          "candidateEffectFamilies": [
+            "temporal"
+          ],
+          "evidence": "name-description-and-preserved-payload-keyword-match"
+        }
+      },
+      "executionLifecycle": [
+        "validate-stage-transition",
+        "check-prerequisites",
+        "resolve-advancement",
+        "record-progression-event"
+      ],
+      "executionReadiness": "mechanically_complete_assumption_bounded",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true,
+      "resolvedDesignDecisions": [
+        "runtime-transition-values",
+        "priority-or-conflict-policy"
+      ]
+    },
+    "mechanizationSourceHash": "78aba281acb147c5ab7430a7bd2c122c9fa6381018dfa281d56d33e1b26d085f",
+    "mechanicalCompletion": {
+      "completionVersion": "1.0.0",
+      "completionPhase": "H5.6k.1",
+      "completionMethod": "bounded_designed_completion",
+      "sourceFactsChanged": false,
+      "originalPayloadRetained": true,
+      "resolvedDecisions": [
+        {
+          "decision": "runtime-transition-values",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        },
+        {
+          "decision": "priority-or-conflict-policy",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        }
+      ],
+      "assumptions": [
+        "Generated behavior is a proposed standardized baseline, not recovered authorial intent.",
+        "No absent source fact, numerical resource pool, prerequisite, location coordinate, population or ownership is represented as source-defined.",
+        "Campaign-specific overrides may specialize this definition without changing the preserved legacy payload."
+      ],
+      "reviewStatus": "mechanically_complete_balance_or_context_review_required",
+      "requiresReview": true,
+      "transitionDefinition": {
+        "id": "content.progression-frameworks.time_timelines",
+        "domain": "progression",
+        "stateModel": "campaign-scoped-authoritative-state",
+        "transactional": true,
+        "aiPolicy": "may_propose_and_narrate_but_engine_validates_and_commits",
+        "idempotency": "same_event_id_applied_once",
+        "stageTransitions": [
+          {
+            "stageId": "time_timelines.primary.stage-01",
+            "nextStageId": "time_timelines.primary.stage-02",
+            "order": 0,
+            "gate": "explicit_advancement_rule_or_authorized_manual_approval"
+          },
+          {
+            "stageId": "time_timelines.primary.stage-02",
+            "nextStageId": "time_timelines.primary.stage-03",
+            "order": 1,
+            "gate": "explicit_advancement_rule_or_authorized_manual_approval"
+          },
+          {
+            "stageId": "time_timelines.primary.stage-03",
+            "nextStageId": "time_timelines.primary.stage-04",
+            "order": 2,
+            "gate": "explicit_advancement_rule_or_authorized_manual_approval"
+          },
+          {
+            "stageId": "time_timelines.primary.stage-04",
+            "nextStageId": "time_timelines.primary.stage-05",
+            "order": 3,
+            "gate": "explicit_advancement_rule_or_authorized_manual_approval"
+          },
+          {
+            "stageId": "time_timelines.primary.stage-05",
+            "nextStageId": null,
+            "order": 4,
+            "gate": "explicit_advancement_rule_or_authorized_manual_approval"
+          }
+        ],
+        "advancePolicy": {
+          "onlyNextOrderedStage": true,
+          "requirements": "evaluate_explicit_advancement_rules",
+          "uninterpretedLegacyRules": "preserve_as_data_and_do_not_execute_as_formula",
+          "missingRequirements": "authorized_manual_approval",
+          "skipStages": false,
+          "rollback": "explicit_campaign_event_only"
+        },
+        "conflictPolicy": "one progression transition per track per transaction; duplicate or competing transitions rejected"
+      },
+      "runtimeContract": "campaign-transition-v1"
+    }
+  }
+}

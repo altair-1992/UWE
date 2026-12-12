@@ -1,0 +1,108 @@
+{
+  "id": "content.narrative-conventions.crafting_focused_trope_4",
+  "type": "narrative-convention",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Equipment Auction",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "narrative-conventions"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/narrative-conventions/crafting_focused_trope_4.json",
+    "legacyIds": [
+      "narrative-conventions:crafting_focused_trope_4"
+    ],
+    "legacyCategory": "narrative-conventions",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Narrative convention is narration-only; no simulation or character mechanics are inferred.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "convention": {
+      "kind": "trope",
+      "value": "Equipment Auction",
+      "label": "Equipment Auction",
+      "application": "narrative-only",
+      "customFields": {
+        "type": "trope",
+        "value": "Equipment Auction"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "crafting_focused_trope_4",
+      "kind": "definition",
+      "payload": {
+        "type": "trope",
+        "value": "Equipment Auction"
+      },
+      "provenance": {
+        "legacyId": "crafting_focused",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/crafting_focused.json",
+        "sourcePath": "lore.tropes.items[3]",
+        "sourceHash": "dcac48f8eee9d0e47251787cd800007a3d88baadb793994fce2614e0a65141d0"
+      }
+    },
+    "sourceHash": "3f8d292b93eb5612aa42e28d4b1364352aa5260f84391ff29b1ac05a662366f5",
+    "sourcePayloadHash": "a078e8653101206c5fba2858f2d5d34796bb8f8e658ec49850377bc715cfc872",
+    "legacyAliases": [
+      "crafting_focused"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "narrative-conventions",
+      "sourceFile": "crafting_focused_trope_4.json",
+      "sourceFields": [
+        "type",
+        "value"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "a078e8653101206c5fba2858f2d5d34796bb8f8e658ec49850377bc715cfc872"
+  }
+}

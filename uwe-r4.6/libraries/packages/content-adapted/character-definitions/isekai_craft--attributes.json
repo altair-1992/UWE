@@ -1,0 +1,140 @@
+{
+  "id": "content.attributes.isekai_craft",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Crafting & Foreknowledge",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "attributes"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/attributes/isekai_craft.json",
+    "legacyIds": [
+      "attributes:isekai_craft"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "attribute",
+      "name": "Crafting & Foreknowledge",
+      "customFields": {
+        "legacyPayload": {
+          "id": "craft",
+          "name": "Crafting & Foreknowledge",
+          "base": 12
+        },
+        "sourceCollection": "attributes"
+      },
+      "attributes": [
+        {
+          "id": "craft",
+          "name": "Crafting & Foreknowledge",
+          "base": 12
+        }
+      ],
+      "mechanicalProfile": {
+        "domain": "attribute",
+        "operationalLifecycle": [
+          "validate-content-contract",
+          "resolve-context",
+          "expose-content-to-caller",
+          "record-use"
+        ],
+        "candidateEffectFamilies": [
+          "crafting"
+        ],
+        "completionStatus": "definition_ready_handler_required",
+        "assumptionsRequireReview": false
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "isekai_craft",
+      "kind": "definition",
+      "payload": {
+        "id": "craft",
+        "name": "Crafting & Foreknowledge",
+        "base": 12
+      },
+      "provenance": {
+        "legacyId": "isekai",
+        "legacyCategory": "legacy-preset",
+        "sourceFile": "data/presets.js",
+        "snapshotFile": "legacy-presets/isekai.json",
+        "sourcePath": "attributes[3]",
+        "sourceHash": "d07779b29f351523ffcf7093e96e86934f672602dfc72f78dfe7782dc88d9e62"
+      }
+    },
+    "sourceHash": "6a5e2ce037c27ecf5ebaaa3578824cfd4935f80d7e47dd5c5760de758c9af0fc",
+    "sourcePayloadHash": "889823a6dd10d2c600e33cb21949357b5af93fd454d6d4bc57f2ac5088b439d6",
+    "legacyAliases": [
+      "isekai_craft"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "attributes",
+      "sourceFile": "isekai_craft.json",
+      "sourceFields": [
+        "base",
+        "id",
+        "name"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "attribute",
+      "subtype": "attribute",
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "adapted.attributes"
+        ],
+        "keywordCandidates": {
+          "tags": [
+            "crafting"
+          ],
+          "candidateEffectFamilies": [
+            "crafting"
+          ],
+          "evidence": "name-description-and-preserved-payload-keyword-match"
+        }
+      },
+      "executionLifecycle": [
+        "validate-content-contract",
+        "resolve-context",
+        "expose-content-to-caller",
+        "record-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "124a7e9c0f95bb03ee9f899215240e7fdd670398bbaf456745540439e9a42be3"
+  }
+}

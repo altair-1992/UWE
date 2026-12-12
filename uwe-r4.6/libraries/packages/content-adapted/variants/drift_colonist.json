@@ -1,0 +1,365 @@
+{
+  "id": "content.variants.drift_colonist",
+  "type": "variant",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Drift Colonist",
+  "description": "Born on a drifting station, you know no solid ground.",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/variants/drift_colonist.json",
+    "legacyIds": [
+      "variants:drift_colonist"
+    ],
+    "legacyCategory": "variant-package-contribution",
+    "transformation": "h5.5b-variant-multi-registry-adapter-v1",
+    "notes": [
+      "Legacy mainId was resolved by exact match to one foundation legacyPresetId.",
+      "Legacy append/replace modes were translated to explicit merge policies where present; unspecified merge behavior defaults to conflict.",
+      "Skin data is retained as presentation; original record remains in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [
+    {
+      "id": "content.foundations.scifi",
+      "optional": false,
+      "reason": "Resolved legacy mainId parent foundation."
+    }
+  ],
+  "compatibility": {
+    "foundations": [
+      "content.foundations.scifi"
+    ],
+    "notes": [
+      "Resolved from legacy mainId 'scifi'."
+    ]
+  },
+  "contributions": {
+    "parentFoundations": [
+      "content.foundations.scifi"
+    ],
+    "mergePolicy": {
+      "content/lore/tropes": "add",
+      "content/canon": "add",
+      "content/worldRules": "add",
+      "content/traits/optionsA": "add",
+      "content/traits/optionsB": "add",
+      "content/origins": "add",
+      "content/characterPools": "extend"
+    },
+    "content": {
+      "lore": {
+        "premise": "You were born and raised on a drifting space station or habitat. Gravity is a luxury, and the void is your only home.",
+        "tone": "Zero-G life, station habitation, void adaptation.",
+        "tropes": {
+          "mode": "append",
+          "items": [
+            "Zero-G colonist",
+            "Station life",
+            "Void adaptation"
+          ]
+        }
+      },
+      "canon": {
+        "mode": "append",
+        "items": [
+          "Drift colonists are adapted to zero-G and recycled air.",
+          "Station life means tight quarters and constant machinery hum.",
+          "Planets feel wrong — too much gravity, too much open sky."
+        ]
+      },
+      "worldRules": {
+        "mode": "append",
+        "items": [
+          "Long-term zero-G causes bone density loss without supplements.",
+          "Planet-side gravity feels crushing to drift-born."
+        ]
+      },
+      "traits": {
+        "labelA": "Drift Adaptation",
+        "labelB": "Station Role",
+        "optionsA": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "zero_g",
+              "name": "Zero-G Native",
+              "mult": 1.2,
+              "weight": 8
+            },
+            {
+              "id": "recycled_air",
+              "name": "Recycled Air Lung",
+              "mult": 1.1,
+              "weight": 10
+            }
+          ]
+        },
+        "optionsB": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "station_tech",
+              "name": "Station Technician",
+              "mult": 1.15,
+              "weight": 9
+            },
+            {
+              "id": "void_scout",
+              "name": "Void Scout",
+              "mult": 1.25,
+              "weight": 6
+            }
+          ]
+        }
+      },
+      "origins": {
+        "mode": "append",
+        "items": [
+          {
+            "name": "Station Born",
+            "stage": 0,
+            "resources": {}
+          },
+          {
+            "name": "Drift Refugee",
+            "stage": 1,
+            "resources": {}
+          }
+        ]
+      },
+      "characterPools": {
+        "bodies": [
+          "Zero-G Adapted Frame",
+          "Station Build"
+        ],
+        "aptitudes": [
+          "Zero-G Movement",
+          "Station Maintenance"
+        ],
+        "techniques": [
+          "Push-Off Strike",
+          "Seal Patch"
+        ],
+        "professions": [
+          "Drift Colonist",
+          "Station Tech"
+        ],
+        "regions": [
+          "Drift Station",
+          "Habitat Ring"
+        ],
+        "places": [
+          "Docking Bay",
+          "Life Support Core"
+        ]
+      },
+      "scenarioContext": {
+        "tagline": "Born on a drifting station, you know no solid ground.",
+        "worldName": "Outer Rim Frontier — Drift Colonist"
+      }
+    }
+  },
+  "presentation": {
+    "skin": {
+      "badge": "🛰️",
+      "titles": {
+        "start": "Drift Colonist"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "drift_colonist",
+      "kind": "variant-package-contribution",
+      "payload": {
+        "id": "drift_colonist",
+        "name": "Drift Colonist",
+        "tagline": "Born on a drifting station, you know no solid ground.",
+        "worldName": "Outer Rim Frontier — Drift Colonist",
+        "lore": {
+          "premise": "You were born and raised on a drifting space station or habitat. Gravity is a luxury, and the void is your only home.",
+          "canon": {
+            "mode": "append",
+            "items": [
+              "Drift colonists are adapted to zero-G and recycled air.",
+              "Station life means tight quarters and constant machinery hum.",
+              "Planets feel wrong — too much gravity, too much open sky."
+            ]
+          },
+          "rules": {
+            "mode": "append",
+            "items": [
+              "Long-term zero-G causes bone density loss without supplements.",
+              "Planet-side gravity feels crushing to drift-born."
+            ]
+          },
+          "tone": "Zero-G life, station habitation, void adaptation.",
+          "tropes": {
+            "mode": "append",
+            "items": [
+              "Zero-G colonist",
+              "Station life",
+              "Void adaptation"
+            ]
+          }
+        },
+        "traits": {
+          "labelA": "Drift Adaptation",
+          "labelB": "Station Role",
+          "optionsA": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "zero_g",
+                "name": "Zero-G Native",
+                "mult": 1.2,
+                "weight": 8
+              },
+              {
+                "id": "recycled_air",
+                "name": "Recycled Air Lung",
+                "mult": 1.1,
+                "weight": 10
+              }
+            ]
+          },
+          "optionsB": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "station_tech",
+                "name": "Station Technician",
+                "mult": 1.15,
+                "weight": 9
+              },
+              {
+                "id": "void_scout",
+                "name": "Void Scout",
+                "mult": 1.25,
+                "weight": 6
+              }
+            ]
+          }
+        },
+        "origins": {
+          "mode": "append",
+          "items": [
+            {
+              "name": "Station Born",
+              "stage": 0,
+              "resources": {}
+            },
+            {
+              "name": "Drift Refugee",
+              "stage": 1,
+              "resources": {}
+            }
+          ]
+        },
+        "pool": {
+          "bodies": [
+            "Zero-G Adapted Frame",
+            "Station Build"
+          ],
+          "aptitudes": [
+            "Zero-G Movement",
+            "Station Maintenance"
+          ],
+          "techniques": [
+            "Push-Off Strike",
+            "Seal Patch"
+          ],
+          "professions": [
+            "Drift Colonist",
+            "Station Tech"
+          ],
+          "regions": [
+            "Drift Station",
+            "Habitat Ring"
+          ],
+          "places": [
+            "Docking Bay",
+            "Life Support Core"
+          ]
+        },
+        "skin": {
+          "badge": "🛰️",
+          "titles": {
+            "start": "Drift Colonist"
+          }
+        },
+        "mainId": "scifi"
+      },
+      "provenance": {
+        "legacyId": "drift_colonist",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/drift_colonist.json",
+        "sourcePath": "",
+        "sourceHash": "52f7acbda4478aec10c93bb47475b9918b713cab6cafba9ddddba969b3c35bbf"
+      }
+    },
+    "sourceHash": "87746c2e836194ab2cfeac748ca0c5428b7a3de620178eb507d45bacbb520355",
+    "sourcePayloadHash": "52f7acbda4478aec10c93bb47475b9918b713cab6cafba9ddddba969b3c35bbf",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "variants",
+      "legacyParent": "scifi",
+      "classification": "multi-registry-contribution",
+      "mappedKeys": [
+        "lore",
+        "canon",
+        "worldRules",
+        "traits",
+        "origins",
+        "characterPools",
+        "scenarioContext"
+      ],
+      "mergePolicyCoverage": [
+        "content/lore/tropes",
+        "content/canon",
+        "content/worldRules",
+        "content/traits/optionsA",
+        "content/traits/optionsB",
+        "content/origins",
+        "content/characterPools"
+      ]
+    },
+    "rawLegacyAliases": [
+      "drift_colonist"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "world-variant",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-parent-and-compatibility",
+        "compose-variant-contributions",
+        "resolve-merge-policy"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "395584ff1a52a1a6b7c0c7f75e1c8c5a4ce314e3274404a81b8691f122416ecb"
+  }
+}

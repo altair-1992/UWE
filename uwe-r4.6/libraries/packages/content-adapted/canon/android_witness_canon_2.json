@@ -1,0 +1,103 @@
+{
+  "id": "content.canon.android_witness_canon_2",
+  "type": "canon-entry",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "android_witness_canon_2",
+  "description": "",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/canon/android_witness_canon_2.json",
+    "legacyIds": [
+      "canon:android_witness_canon_2"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5a-direct-text-semantic-adapter-v1",
+    "notes": [
+      "Original source record retained without field loss in extensions.migrationRecord.",
+      "Authority/domain/category defaults are explicitly marked as migration classifications, not asserted source facts."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Legacy compatibility was not inferred where no explicit structured references existed."
+    ]
+  },
+  "contributions": {
+    "entry": {
+      "key": "android_witness_canon_2",
+      "statement": "Your memory core stores everything you have seen.",
+      "authority": "provisional",
+      "scope": "variant",
+      "source": {
+        "type": "legacy-migration",
+        "id": "android_witness"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "android_witness_canon_2",
+      "kind": "definition",
+      "payload": {
+        "text": "Your memory core stores everything you have seen.",
+        "scope": "variant"
+      },
+      "provenance": {
+        "legacyId": "android_witness",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/android_witness.json",
+        "sourcePath": "lore.canon.items[1]",
+        "sourceHash": "2a36eb5a48655200a8d1cc1a7148c01fb6843978886d4d7e26cf6a0da6ac7c2c"
+      }
+    },
+    "sourceHash": "488527c72ef503f2b4d5ce1c6d3aa94832248e7c4e477dde46a20b49ff3ef22b",
+    "sourcePayloadHash": "eb533a8c1d6db8c412faf71175e9ca9e8832261dbeecf803246f7c1bf0924092",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "canon",
+      "contributionKey": "entry",
+      "classification": "direct-text-field"
+    },
+    "rawLegacyAliases": [
+      "android_witness_canon_2"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "knowledge",
+      "subtype": null,
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "scope"
+        ],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-authority-and-scope",
+        "retrieve-context",
+        "apply-canon-or-lore-constraint",
+        "record-knowledge-reference"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "edce7e907f95a9e2c9d627f023f58ef77fa7d188acd3292e8d03b85288d6401c"
+  }
+}

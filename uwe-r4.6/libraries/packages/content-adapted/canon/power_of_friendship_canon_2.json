@@ -1,0 +1,103 @@
+{
+  "id": "content.canon.power_of_friendship_canon_2",
+  "type": "canon-entry",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "power_of_friendship_canon_2",
+  "description": "",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/canon/power_of_friendship_canon_2.json",
+    "legacyIds": [
+      "canon:power_of_friendship_canon_2"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5a-direct-text-semantic-adapter-v1",
+    "notes": [
+      "Original source record retained without field loss in extensions.migrationRecord.",
+      "Authority/domain/category defaults are explicitly marked as migration classifications, not asserted source facts."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Legacy compatibility was not inferred where no explicit structured references existed."
+    ]
+  },
+  "contributions": {
+    "entry": {
+      "key": "power_of_friendship_canon_2",
+      "statement": "Resolving a friend's personal crisis strengthens the whole group.",
+      "authority": "provisional",
+      "scope": "variant",
+      "source": {
+        "type": "legacy-migration",
+        "id": "power_of_friendship"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "power_of_friendship_canon_2",
+      "kind": "definition",
+      "payload": {
+        "text": "Resolving a friend's personal crisis strengthens the whole group.",
+        "scope": "variant"
+      },
+      "provenance": {
+        "legacyId": "power_of_friendship",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/power_of_friendship.json",
+        "sourcePath": "lore.canon.items[1]",
+        "sourceHash": "05da03f71ce1759b88c5a33271370bad7612cb04113a59f7e714f3bba04cfb37"
+      }
+    },
+    "sourceHash": "a8bd1426a2c7a02ee7c829ca638a7b37f328cd45e56420b22c8d8fb335adfa53",
+    "sourcePayloadHash": "b33484ec693e62c560c0b7294d86cd91433707f7951ce4e5d5f84c754afb9420",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "canon",
+      "contributionKey": "entry",
+      "classification": "direct-text-field"
+    },
+    "rawLegacyAliases": [
+      "power_of_friendship_canon_2"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "knowledge",
+      "subtype": null,
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "scope"
+        ],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-authority-and-scope",
+        "retrieve-context",
+        "apply-canon-or-lore-constraint",
+        "record-knowledge-reference"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "0eb46ca2b9e89693f93197ebfa8319b7b91a1a246d34b324e71499596cbd400d"
+  }
+}

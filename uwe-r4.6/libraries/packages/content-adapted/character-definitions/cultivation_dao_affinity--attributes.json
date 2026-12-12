@@ -1,0 +1,134 @@
+{
+  "id": "content.attributes.cultivation_dao_affinity",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Dao Affinity",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "attributes"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/attributes/cultivation_dao_affinity.json",
+    "legacyIds": [
+      "attributes:cultivation_dao_affinity"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "attribute",
+      "name": "Dao Affinity",
+      "customFields": {
+        "legacyPayload": {
+          "id": "dao_affinity",
+          "name": "Dao Affinity",
+          "base": 10
+        },
+        "sourceCollection": "attributes"
+      },
+      "attributes": [
+        {
+          "id": "dao_affinity",
+          "name": "Dao Affinity",
+          "base": 10
+        }
+      ],
+      "mechanicalProfile": {
+        "domain": "attribute",
+        "operationalLifecycle": [
+          "validate-content-contract",
+          "resolve-context",
+          "expose-content-to-caller",
+          "record-use"
+        ],
+        "candidateEffectFamilies": [],
+        "completionStatus": "definition_ready_handler_required",
+        "assumptionsRequireReview": false
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "cultivation_dao_affinity",
+      "kind": "definition",
+      "payload": {
+        "id": "dao_affinity",
+        "name": "Dao Affinity",
+        "base": 10
+      },
+      "provenance": {
+        "legacyId": "cultivation",
+        "legacyCategory": "legacy-preset",
+        "sourceFile": "data/presets.js",
+        "snapshotFile": "legacy-presets/cultivation.json",
+        "sourcePath": "attributes[3]",
+        "sourceHash": "5c1341a5acc5f29cdeb623581da3bfb91bc6024bbb0e0be9f490c265f1d0c9da"
+      }
+    },
+    "sourceHash": "7549a10dd6190a9ffb36168599eb490dd0ccafd0a412e653e72b7300b0f35143",
+    "sourcePayloadHash": "60575437f98f85222914b67952bd8803b074f3014ee93fdfaeedd88d7ef8260e",
+    "legacyAliases": [
+      "cultivation_dao_affinity"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "attributes",
+      "sourceFile": "cultivation_dao_affinity.json",
+      "sourceFields": [
+        "base",
+        "id",
+        "name"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "attribute",
+      "subtype": "attribute",
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "adapted.attributes"
+        ],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-content-contract",
+        "resolve-context",
+        "expose-content-to-caller",
+        "record-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "69b8bdfa43ea989522b82decc3e039704bf8b6cd8544731c562108e71fee94e5"
+  }
+}

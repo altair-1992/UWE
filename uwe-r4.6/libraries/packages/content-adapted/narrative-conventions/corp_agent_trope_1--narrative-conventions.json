@@ -1,0 +1,112 @@
+{
+  "id": "content.narrative-conventions.corp_agent_trope_1",
+  "type": "narrative-convention",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Neural tracker",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "narrative-conventions"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/narrative-conventions/corp_agent_trope_1.json",
+    "legacyIds": [
+      "narrative-conventions:corp_agent_trope_1"
+    ],
+    "legacyCategory": "narrative-conventions",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Narrative convention is narration-only; no simulation or character mechanics are inferred.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "convention": {
+      "kind": "trope",
+      "value": "Neural tracker",
+      "label": "Neural tracker",
+      "application": "narrative-only",
+      "customFields": {
+        "type": "trope",
+        "value": "Neural tracker"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "corp_agent_trope_1",
+      "kind": "definition",
+      "payload": {
+        "type": "trope",
+        "value": "Neural tracker"
+      },
+      "provenance": {
+        "legacyId": "corp_agent",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/corp_agent.json",
+        "sourcePath": "lore.tropes.items[0]",
+        "sourceHash": "7a09e63fc73f3efbec191580fd3abd903367a08c646bd98b753cbb51397f6eb0"
+      }
+    },
+    "sourceHash": "399b0528df7ee3b8e5cc494ceaa42b7fd29ee38ce59af33c7dd2a29dea078c18",
+    "sourcePayloadHash": "3609150348df02e624ccdacb8915ce26aa51add33babb2594a9447d4a669f65e",
+    "legacyAliases": [
+      "corp_agent"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "narrative-conventions",
+      "sourceFile": "corp_agent_trope_1.json",
+      "sourceFields": [
+        "type",
+        "value"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "context_inferred",
+      "confidence": "medium",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [
+            "tracking"
+          ],
+          "candidateEffectFamilies": [
+            "tracking"
+          ],
+          "evidence": "name-description-and-preserved-payload-keyword-match"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "3609150348df02e624ccdacb8915ce26aa51add33babb2594a9447d4a669f65e"
+  }
+}

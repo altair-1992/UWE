@@ -1,0 +1,135 @@
+{
+  "id": "content.foundations.system_gates",
+  "type": "foundation",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "System Gates",
+  "description": "Hunters, ranked threats, Gates, raids and systemic advancement.",
+  "tags": [
+    "system",
+    "hunters",
+    "dungeons"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/foundations/system_gates.json",
+    "legacyIds": [
+      "foundations:system_gates"
+    ],
+    "legacyCategory": "foundation",
+    "transformation": "h5.5b-foundation-adapter-v1",
+    "notes": [
+      "Legacy source does not define an explicit world-model classification; model=custom is a conservative schema-required migration classification.",
+      "Legacy source does not define a structured capability list; capabilities is intentionally empty rather than inferred.",
+      "Original record is retained in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No compatibility constraints were inferred from descriptive tags."
+    ]
+  },
+  "contributions": {
+    "worldModel": {
+      "model": "custom",
+      "description": "Hunters, ranked threats, Gates, raids and systemic advancement.",
+      "assumptions": []
+    },
+    "capabilities": [],
+    "defaultProgression": [
+      {
+        "id": "content.progression-frameworks.system_gates",
+        "role": "foundation-default-framework",
+        "notes": "Legacy reference 'system_rank' retained as an alias; bound to this foundation's extracted framework. This is a framework-level binding, not semantic equivalence of track labels."
+      }
+    ]
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "system_gates",
+      "kind": "foundation",
+      "payload": {
+        "id": "system_gates",
+        "name": "System Gates",
+        "description": "Hunters, ranked threats, Gates, raids and systemic advancement.",
+        "legacyPresetId": "system_gates",
+        "tags": [
+          "system",
+          "hunters",
+          "dungeons"
+        ],
+        "progression": [
+          "system_rank"
+        ],
+        "status": "active"
+      },
+      "provenance": {
+        "legacyId": "system_gates",
+        "legacyCategory": "active-foundation",
+        "sourceFile": "engine/world-composition.js",
+        "snapshotFile": "foundations/system_gates.json",
+        "sourcePath": "",
+        "sourceHash": "c93d135fdf7a4895431cf777adadc8bdc81f59ca0c182b4e0bd20eeff3cacf23"
+      }
+    },
+    "sourceHash": "87c6f3826a6dee81ec81c7e2b181c6bb1571606af0707286dc0dc79e216b19e6",
+    "sourcePayloadHash": "c93d135fdf7a4895431cf777adadc8bdc81f59ca0c182b4e0bd20eeff3cacf23",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "foundations",
+      "classification": "conservative-foundation-envelope",
+      "unclassifiedFields": [
+        "worldModel.model",
+        "worldModel.assumptions",
+        "capabilities"
+      ]
+    },
+    "legacyStatus": "active",
+    "rawLegacyAliases": [
+      "system_gates"
+    ],
+    "h5_6a": {
+      "progressionReferenceBindings": [
+        {
+          "legacyReference": "system_rank",
+          "canonicalFramework": "content.progression-frameworks.system_gates",
+          "semanticEquivalence": false
+        }
+      ]
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "world-foundation",
+      "subtype": null,
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "progression"
+        ],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-foundation-capabilities",
+        "compose-world-model",
+        "expose-foundation-rules"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "003840ff0a7bf83c431405a22361457296321a4cc263cb316021b5d09fc0a0fd"
+  }
+}

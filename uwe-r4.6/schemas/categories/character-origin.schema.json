@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "uwe://schemas/categories/character-origin.schema.json",
+  "title": "UWE Character Origin Package",
+  "description": "Reusable character origin/background definition, separate from species, lineage, profession and starting scenario.",
+  "allOf": [
+    {
+      "$ref": "uwe://schemas/content-package.schema.json"
+    }
+  ],
+  "properties": {
+    "type": {
+      "const": "character-origin"
+    },
+    "contributions": {
+      "type": "object",
+      "required": [
+        "origin"
+      ],
+      "properties": {
+        "origin": {
+          "type": "object",
+          "required": [
+            "name",
+            "originKind",
+            "background"
+          ],
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "originKind": {
+              "enum": [
+                "social",
+                "familial",
+                "institutional",
+                "regional",
+                "historical",
+                "situational",
+                "supernatural",
+                "professional",
+                "custom"
+              ]
+            },
+            "background": {
+              "type": "string"
+            },
+            "startingConnections": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "startingAssets": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "startingObligations": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "selectionConstraints": {
+              "type": "object"
+            }
+          },
+          "additionalProperties": true
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "required": [
+    "type",
+    "contributions"
+  ],
+  "unevaluatedProperties": false
+}

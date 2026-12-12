@@ -1,0 +1,179 @@
+{
+  "id": "content.story-premises.freedom_independence",
+  "type": "story-premise",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Freedom and Independence",
+  "description": "The protagonist seeks autonomy from coercive powers, obligations or systems.",
+  "tags": [
+    "ambition",
+    "legacy-migrated",
+    "story-premises"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/story-premises/freedom_independence.json",
+    "legacyIds": [
+      "story-premises:freedom_independence"
+    ],
+    "legacyCategory": "story-premises",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Story premise remains distinct from a starting scenario; source composition directives are preserved.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "premise": {
+      "name": "Freedom and Independence",
+      "description": "The protagonist seeks autonomy from coercive powers, obligations or systems.",
+      "category": "ambition",
+      "categoryGroup": "special_conditions",
+      "compatibleWorlds": "*",
+      "requires": [],
+      "addsMechanics": [
+        "premise_freedom_independence"
+      ],
+      "conflictsWith": [],
+      "overrides": [],
+      "ruleDirectives": [],
+      "creationFields": [],
+      "compatibilityMode": "warning",
+      "parameters": {
+        "intensity": "moderate",
+        "scope": "global"
+      },
+      "legacyPayload": {
+        "id": "freedom_independence",
+        "name": "Freedom and Independence",
+        "description": "The protagonist seeks autonomy from coercive powers, obligations or systems.",
+        "type": "story_premise",
+        "category": "ambition",
+        "compatibleWorlds": "*",
+        "addsMechanics": [
+          "premise_freedom_independence"
+        ],
+        "tags": [
+          "ambition"
+        ],
+        "conflictsWith": [],
+        "requires": [],
+        "overrides": [],
+        "ruleDirectives": [],
+        "creationFields": [],
+        "categoryGroup": "special_conditions",
+        "compatibilityMode": "warning",
+        "parameters": {
+          "intensity": "moderate",
+          "scope": "global"
+        }
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "freedom_independence",
+      "kind": "story-premise",
+      "payload": {
+        "id": "freedom_independence",
+        "name": "Freedom and Independence",
+        "description": "The protagonist seeks autonomy from coercive powers, obligations or systems.",
+        "type": "story_premise",
+        "category": "ambition",
+        "compatibleWorlds": "*",
+        "addsMechanics": [
+          "premise_freedom_independence"
+        ],
+        "tags": [
+          "ambition"
+        ],
+        "conflictsWith": [],
+        "requires": [],
+        "overrides": [],
+        "ruleDirectives": [],
+        "creationFields": [],
+        "categoryGroup": "special_conditions",
+        "compatibilityMode": "warning",
+        "parameters": {
+          "intensity": "moderate",
+          "scope": "global"
+        }
+      },
+      "provenance": {
+        "legacyId": "freedom_independence",
+        "legacyCategory": "story-premise",
+        "sourceFile": "engine/world-composition.js",
+        "snapshotFile": "story-premises/freedom_independence.json",
+        "sourcePath": "",
+        "sourceHash": "446f61afc775b02de715d5b589341887db976c10752ec9d8f9db7c9433a9d1f4"
+      }
+    },
+    "sourceHash": "ff3db45e84aff55796b5c55a5bd30e45b3909da53d297abc9006a8c6d0f32d4c",
+    "sourcePayloadHash": "446f61afc775b02de715d5b589341887db976c10752ec9d8f9db7c9433a9d1f4",
+    "legacyAliases": [
+      "freedom_independence"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "story-premises",
+      "sourceFile": "freedom_independence.json",
+      "sourceFields": [
+        "addsMechanics",
+        "category",
+        "categoryGroup",
+        "compatibilityMode",
+        "compatibleWorlds",
+        "conflictsWith",
+        "creationFields",
+        "description",
+        "id",
+        "name",
+        "overrides",
+        "parameters",
+        "requires",
+        "ruleDirectives",
+        "tags",
+        "type"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "0996002e865e7fa6d40d7409b06f63c1cdfee72e5842defa82f73aa7aa7c4640"
+  }
+}

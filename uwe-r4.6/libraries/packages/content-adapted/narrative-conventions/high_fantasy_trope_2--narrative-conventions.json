@@ -1,0 +1,108 @@
+{
+  "id": "content.narrative-conventions.high_fantasy_trope_2",
+  "type": "narrative-convention",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Dwarven deep-delve",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "narrative-conventions"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/narrative-conventions/high_fantasy_trope_2.json",
+    "legacyIds": [
+      "narrative-conventions:high_fantasy_trope_2"
+    ],
+    "legacyCategory": "narrative-conventions",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Narrative convention is narration-only; no simulation or character mechanics are inferred.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "convention": {
+      "kind": "trope",
+      "value": "Dwarven deep-delve",
+      "label": "Dwarven deep-delve",
+      "application": "narrative-only",
+      "customFields": {
+        "type": "trope",
+        "value": "Dwarven deep-delve"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "high_fantasy_trope_2",
+      "kind": "definition",
+      "payload": {
+        "type": "trope",
+        "value": "Dwarven deep-delve"
+      },
+      "provenance": {
+        "legacyId": "high_fantasy",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/high_fantasy.json",
+        "sourcePath": "lore.tropes.items[1]",
+        "sourceHash": "e2269b7cf2253406c961e56e55a2c71ae2914610e025e2596e4fadf16534de21"
+      }
+    },
+    "sourceHash": "b901070eac298c561bae6f8ede187fbaffa92c56e1867267feceb7517cf1a752",
+    "sourcePayloadHash": "87deb5340e298ac90cd9b6678af6190838a6d7fe3b4f467b6c6320160192fd74",
+    "legacyAliases": [
+      "high_fantasy"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "narrative-conventions",
+      "sourceFile": "high_fantasy_trope_2.json",
+      "sourceFields": [
+        "type",
+        "value"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "87deb5340e298ac90cd9b6678af6190838a6d7fe3b4f467b6c6320160192fd74"
+  }
+}

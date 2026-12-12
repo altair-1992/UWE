@@ -1,0 +1,132 @@
+{
+  "id": "irregular",
+  "kind": "variant-package-contribution",
+  "payload": {
+    "id": "irregular",
+    "name": "Tower Irregular",
+    "tagline": "You were not chosen by the Tower — you forced your way in.",
+    "worldName": "The Infinite Tower — Tower Irregular",
+    "lore": {
+      "premise": "You climbed the Tower without being chosen by its Guardians. Irregulars are feared and hunted — the Tower itself resists your ascent, but you keep rising floor by floor.",
+      "canon": {
+        "mode": "append",
+        "items": [
+          "Irregulars bypass the Tower's selection and enter through forbidden means.",
+          "The Tower and its Guardians actively hinder irregular climbers.",
+          "Each floor cleared by an irregular draws the attention of Rankers and Guardians."
+        ]
+      },
+      "rules": {
+        "mode": "append",
+        "items": [
+          "Irregulars cannot form standard contracts with Guardians.",
+          "Floor guardians ignore regular contracts when facing an irregular."
+        ]
+      },
+      "tone": "Forbidden ascent, defying the Tower, Guardian opposition.",
+      "tropes": {
+        "mode": "replace",
+        "items": [
+          "Forbidden Tower entry",
+          "Irregular climber",
+          "Floor Guardian",
+          "Ranker opposition"
+        ]
+      }
+    },
+    "traits": {
+      "labelA": "Irregular Mark",
+      "labelB": "Ascent Method",
+      "optionsA": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "door_opener",
+            "name": "Door Opener",
+            "mult": 1.25,
+            "weight": 6
+          },
+          {
+            "id": "tower_defier",
+            "name": "Tower Defier",
+            "mult": 1.3,
+            "weight": 5
+          }
+        ]
+      },
+      "optionsB": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "floor_climber",
+            "name": "Floor Climber",
+            "mult": 1.15,
+            "weight": 9
+          },
+          {
+            "id": "guardian_slayer",
+            "name": "Guardian Slayer",
+            "mult": 1.2,
+            "weight": 7
+          }
+        ]
+      }
+    },
+    "origins": {
+      "mode": "append",
+      "items": [
+        {
+          "name": "Forbidden Climber",
+          "stage": 0,
+          "resources": {}
+        },
+        {
+          "name": "Ex-Ranker Turned Irregular",
+          "stage": 1,
+          "resources": {}
+        }
+      ]
+    },
+    "pool": {
+      "bodies": [
+        "Irregular Frame",
+        "Tower-Defiant Build"
+      ],
+      "aptitudes": [
+        "Tower Resistance",
+        "Guardian Combat"
+      ],
+      "techniques": [
+        "Floor Breaker",
+        "Guardian Pierce"
+      ],
+      "professions": [
+        "Tower Irregular",
+        "Forbidden Climber"
+      ],
+      "regions": [
+        "Tower Entrance",
+        "Middle Floors"
+      ],
+      "places": [
+        "Forbidden Door",
+        "Guardian Chamber"
+      ]
+    },
+    "skin": {
+      "badge": "🗼",
+      "titles": {
+        "start": "Tower Irregular"
+      }
+    },
+    "mainId": "tower_trials"
+  },
+  "provenance": {
+    "legacyId": "irregular",
+    "legacyCategory": "legacy-variant",
+    "sourceFile": "data/preset-variants.js",
+    "snapshotFile": "variants/irregular.json",
+    "sourcePath": "",
+    "sourceHash": "f051f15cfc172fdeb9c9267649ff16ba7e1507e04515c674aa567e90d8efccb7"
+  }
+}

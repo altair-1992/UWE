@@ -1,0 +1,369 @@
+{
+  "id": "content.variants.relic_inquisitor",
+  "type": "variant",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Relic Inquisitor",
+  "description": "You hunt cursed relics — and sometimes they hunt you back.",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/variants/relic_inquisitor.json",
+    "legacyIds": [
+      "variants:relic_inquisitor"
+    ],
+    "legacyCategory": "variant-package-contribution",
+    "transformation": "h5.5b-variant-multi-registry-adapter-v1",
+    "notes": [
+      "Legacy mainId was resolved by exact match to one foundation legacyPresetId.",
+      "Legacy append/replace modes were translated to explicit merge policies where present; unspecified merge behavior defaults to conflict.",
+      "Skin data is retained as presentation; original record remains in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [
+    {
+      "id": "content.foundations.grimdark",
+      "optional": false,
+      "reason": "Resolved legacy mainId parent foundation."
+    }
+  ],
+  "compatibility": {
+    "foundations": [
+      "content.foundations.grimdark"
+    ],
+    "notes": [
+      "Resolved from legacy mainId 'grimdark'."
+    ]
+  },
+  "contributions": {
+    "parentFoundations": [
+      "content.foundations.grimdark"
+    ],
+    "mergePolicy": {
+      "content/lore/tropes": "add",
+      "content/canon": "add",
+      "content/worldRules": "add",
+      "content/traits/optionsA": "add",
+      "content/traits/optionsB": "add",
+      "content/origins": "add",
+      "content/characterPools": "extend"
+    },
+    "content": {
+      "lore": {
+        "premise": "You are an Inquisitor tasked with recovering, containing, or destroying cursed relics from the ashlands. Some relics whisper; most corrupt.",
+        "tone": "Relic containment horror, cursed artifacts, grim duty.",
+        "tropes": {
+          "mode": "append",
+          "items": [
+            "Cursed relic whisper",
+            "Inquisition seal ritual",
+            "Relic corruption cost"
+          ]
+        }
+      },
+      "canon": {
+        "mode": "append",
+        "items": [
+          "Cursed relics grant power at a steady cost to the wielder.",
+          "The Inquisition seals relics in iron and ash whenever possible.",
+          "Relic hunters who keep what they find rarely survive long."
+        ]
+      },
+      "worldRules": {
+        "mode": "append",
+        "items": [
+          "Handling an unc sealed relic inflicts blight or dread on contact.",
+          "Destroying a major relic requires a ritual and a willing sacrifice."
+        ]
+      },
+      "traits": {
+        "labelA": "Relic Lore",
+        "labelB": "Containment Method",
+        "optionsA": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "forbidden_lore",
+              "name": "Forbidden Relic Lore",
+              "mult": 1.3,
+              "weight": 5
+            },
+            {
+              "id": "ash_ward",
+              "name": "Ash Ward Specialist",
+              "mult": 1.2,
+              "weight": 7
+            }
+          ]
+        },
+        "optionsB": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "iron_seal",
+              "name": "Iron Seal Technique",
+              "mult": 1.15,
+              "weight": 9
+            },
+            {
+              "id": "sacrifice_ready",
+              "name": "Willing to Sacrifice",
+              "mult": 1.1,
+              "weight": 11
+            }
+          ]
+        }
+      },
+      "origins": {
+        "mode": "append",
+        "items": [
+          {
+            "name": "Relic Recovery Agent",
+            "stage": 0,
+            "resources": {}
+          },
+          {
+            "name": "Cursed Relic Survivor",
+            "stage": 1,
+            "resources": {}
+          }
+        ]
+      },
+      "characterPools": {
+        "bodies": [
+          "Hollow-Eyed Survivor Frame",
+          "Relic-Tainted Vessel"
+        ],
+        "aptitudes": [
+          "Forbidden Relic Lore",
+          "Merciless Bladework"
+        ],
+        "techniques": [
+          "Cursed Edge Surge",
+          "Last-Stand Grit"
+        ],
+        "professions": [
+          "Relic Inquisitor",
+          "Ash-Healer"
+        ],
+        "regions": [
+          "Shattered Shrine",
+          "Bleak Supply Road"
+        ],
+        "places": [
+          "Ossuary Chapel",
+          "Iron Bastion Gate"
+        ]
+      },
+      "scenarioContext": {
+        "tagline": "You hunt cursed relics — and sometimes they hunt you back.",
+        "worldName": "Gravefire Crusade — Relic Inquisitor"
+      }
+    }
+  },
+  "presentation": {
+    "skin": {
+      "badge": "🕯️",
+      "titles": {
+        "start": "Relic Inquisitor"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "relic_inquisitor",
+      "kind": "variant-package-contribution",
+      "payload": {
+        "id": "relic_inquisitor",
+        "name": "Relic Inquisitor",
+        "tagline": "You hunt cursed relics — and sometimes they hunt you back.",
+        "worldName": "Gravefire Crusade — Relic Inquisitor",
+        "lore": {
+          "premise": "You are an Inquisitor tasked with recovering, containing, or destroying cursed relics from the ashlands. Some relics whisper; most corrupt.",
+          "canon": {
+            "mode": "append",
+            "items": [
+              "Cursed relics grant power at a steady cost to the wielder.",
+              "The Inquisition seals relics in iron and ash whenever possible.",
+              "Relic hunters who keep what they find rarely survive long."
+            ]
+          },
+          "rules": {
+            "mode": "append",
+            "items": [
+              "Handling an unc sealed relic inflicts blight or dread on contact.",
+              "Destroying a major relic requires a ritual and a willing sacrifice."
+            ]
+          },
+          "tone": "Relic containment horror, cursed artifacts, grim duty.",
+          "tropes": {
+            "mode": "append",
+            "items": [
+              "Cursed relic whisper",
+              "Inquisition seal ritual",
+              "Relic corruption cost"
+            ]
+          }
+        },
+        "traits": {
+          "labelA": "Relic Lore",
+          "labelB": "Containment Method",
+          "optionsA": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "forbidden_lore",
+                "name": "Forbidden Relic Lore",
+                "mult": 1.3,
+                "weight": 5
+              },
+              {
+                "id": "ash_ward",
+                "name": "Ash Ward Specialist",
+                "mult": 1.2,
+                "weight": 7
+              }
+            ]
+          },
+          "optionsB": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "iron_seal",
+                "name": "Iron Seal Technique",
+                "mult": 1.15,
+                "weight": 9
+              },
+              {
+                "id": "sacrifice_ready",
+                "name": "Willing to Sacrifice",
+                "mult": 1.1,
+                "weight": 11
+              }
+            ]
+          }
+        },
+        "origins": {
+          "mode": "append",
+          "items": [
+            {
+              "name": "Relic Recovery Agent",
+              "stage": 0,
+              "resources": {}
+            },
+            {
+              "name": "Cursed Relic Survivor",
+              "stage": 1,
+              "resources": {}
+            }
+          ]
+        },
+        "pool": {
+          "bodies": [
+            "Hollow-Eyed Survivor Frame",
+            "Relic-Tainted Vessel"
+          ],
+          "aptitudes": [
+            "Forbidden Relic Lore",
+            "Merciless Bladework"
+          ],
+          "techniques": [
+            "Cursed Edge Surge",
+            "Last-Stand Grit"
+          ],
+          "professions": [
+            "Relic Inquisitor",
+            "Ash-Healer"
+          ],
+          "regions": [
+            "Shattered Shrine",
+            "Bleak Supply Road"
+          ],
+          "places": [
+            "Ossuary Chapel",
+            "Iron Bastion Gate"
+          ]
+        },
+        "skin": {
+          "badge": "🕯️",
+          "titles": {
+            "start": "Relic Inquisitor"
+          }
+        },
+        "mainId": "grimdark"
+      },
+      "provenance": {
+        "legacyId": "relic_inquisitor",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/relic_inquisitor.json",
+        "sourcePath": "",
+        "sourceHash": "c3977f8249742384109f434249ac5d437e4f2e031cee3e651ddd8dfdab438c60"
+      }
+    },
+    "sourceHash": "86ad065a2f8d270443419460b5545b35085bc015a490d288412a5523e03a9d82",
+    "sourcePayloadHash": "c3977f8249742384109f434249ac5d437e4f2e031cee3e651ddd8dfdab438c60",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "variants",
+      "legacyParent": "grimdark",
+      "classification": "multi-registry-contribution",
+      "mappedKeys": [
+        "lore",
+        "canon",
+        "worldRules",
+        "traits",
+        "origins",
+        "characterPools",
+        "scenarioContext"
+      ],
+      "mergePolicyCoverage": [
+        "content/lore/tropes",
+        "content/canon",
+        "content/worldRules",
+        "content/traits/optionsA",
+        "content/traits/optionsB",
+        "content/origins",
+        "content/characterPools"
+      ]
+    },
+    "rawLegacyAliases": [
+      "relic_inquisitor"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "world-variant",
+      "subtype": null,
+      "method": "context_inferred",
+      "confidence": "medium",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [
+            "temporal"
+          ],
+          "candidateEffectFamilies": [
+            "temporal"
+          ],
+          "evidence": "name-description-and-preserved-payload-keyword-match"
+        }
+      },
+      "executionLifecycle": [
+        "validate-parent-and-compatibility",
+        "compose-variant-contributions",
+        "resolve-merge-policy"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "6e5c11e6b6b27c2a0207b6fa533ed13676bbb817741a9599ee61f7938a49a909"
+  }
+}

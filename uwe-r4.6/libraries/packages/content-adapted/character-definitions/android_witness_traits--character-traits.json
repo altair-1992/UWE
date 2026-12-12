@@ -1,0 +1,197 @@
+{
+  "id": "content.character-traits.android_witness_traits",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "android_witness_traits",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "character-traits"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/character-traits/android_witness_traits.json",
+    "legacyIds": [
+      "character-traits:android_witness_traits"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "trait",
+      "name": "android_witness_traits",
+      "customFields": {
+        "legacyPayload": {
+          "labelA": "Android Model",
+          "labelB": "Witness State",
+          "optionsA": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "domestic",
+                "name": "Domestic Android",
+                "mult": 1.1,
+                "weight": 10
+              },
+              {
+                "id": "combat",
+                "name": "Combat Android",
+                "mult": 1.25,
+                "weight": 6
+              }
+            ]
+          },
+          "optionsB": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "memory_lock",
+                "name": "Memory Lock",
+                "mult": 1.15,
+                "weight": 9
+              },
+              {
+                "id": "wipe_survivor",
+                "name": "Wipe Survivor",
+                "mult": 1.2,
+                "weight": 7
+              }
+            ]
+          }
+        },
+        "sourceCollection": "character-traits"
+      },
+      "mechanicalProfile": {
+        "domain": "trait",
+        "operationalLifecycle": [
+          "validate-content-contract",
+          "resolve-context",
+          "expose-content-to-caller",
+          "record-use"
+        ],
+        "candidateEffectFamilies": [],
+        "completionStatus": "definition_ready_handler_required",
+        "assumptionsRequireReview": true
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "android_witness_traits",
+      "kind": "definition",
+      "payload": {
+        "labelA": "Android Model",
+        "labelB": "Witness State",
+        "optionsA": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "domestic",
+              "name": "Domestic Android",
+              "mult": 1.1,
+              "weight": 10
+            },
+            {
+              "id": "combat",
+              "name": "Combat Android",
+              "mult": 1.25,
+              "weight": 6
+            }
+          ]
+        },
+        "optionsB": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "memory_lock",
+              "name": "Memory Lock",
+              "mult": 1.15,
+              "weight": 9
+            },
+            {
+              "id": "wipe_survivor",
+              "name": "Wipe Survivor",
+              "mult": 1.2,
+              "weight": 7
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "legacyId": "android_witness",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/android_witness.json",
+        "sourcePath": "traits",
+        "sourceHash": "2a36eb5a48655200a8d1cc1a7148c01fb6843978886d4d7e26cf6a0da6ac7c2c"
+      }
+    },
+    "sourceHash": "91761beaf1084344b24816c43af15ae3ff1903c73931c3ece699ba38d2d44dce",
+    "sourcePayloadHash": "14be9f3ff9b87d07013af7f4f47637e5d65953ec419d2a828f25e0d435e04eb0",
+    "legacyAliases": [
+      "android_witness_traits"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "character-traits",
+      "sourceFile": "android_witness_traits.json",
+      "sourceFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ],
+      "unmappedPayloadFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ]
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "trait",
+      "subtype": "trait",
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-content-contract",
+        "resolve-context",
+        "expose-content-to-caller",
+        "record-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "b6f899755816cb1ff99f60c8e4fc22036854e9da3dcbd87071134c792c89dc85"
+  }
+}

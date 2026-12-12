@@ -1,0 +1,112 @@
+{
+  "id": "content.narrative-conventions.grimdark_narration",
+  "type": "narrative-convention",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Narrate with heavy grimdark atmosphere: emphasize bleak attrition, ash and blight, moral trade-offs, ruthless factions, and relics that exact a real toll.",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "narrative-conventions"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/narrative-conventions/grimdark_narration.json",
+    "legacyIds": [
+      "narrative-conventions:grimdark_narration"
+    ],
+    "legacyCategory": "narrative-conventions",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Narrative convention is narration-only; no simulation or character mechanics are inferred.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "convention": {
+      "kind": "narration-directive",
+      "value": "Narrate with heavy grimdark atmosphere: emphasize bleak attrition, ash and blight, moral trade-offs, ruthless factions, and relics that exact a real toll.",
+      "text": "Narrate with heavy grimdark atmosphere: emphasize bleak attrition, ash and blight, moral trade-offs, ruthless factions, and relics that exact a real toll.",
+      "application": "narrative-only",
+      "customFields": {
+        "type": "narration-directive",
+        "text": "Narrate with heavy grimdark atmosphere: emphasize bleak attrition, ash and blight, moral trade-offs, ruthless factions, and relics that exact a real toll."
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "grimdark_narration",
+      "kind": "definition",
+      "payload": {
+        "type": "narration-directive",
+        "text": "Narrate with heavy grimdark atmosphere: emphasize bleak attrition, ash and blight, moral trade-offs, ruthless factions, and relics that exact a real toll."
+      },
+      "provenance": {
+        "legacyId": "grimdark",
+        "legacyCategory": "legacy-preset",
+        "sourceFile": "data/presets.js",
+        "snapshotFile": "legacy-presets/grimdark.json",
+        "sourcePath": "narrationDirective",
+        "sourceHash": "cd02e5204b1e38508ba8da42edab36e36fac7b56d4b69bb7b5a5526b1db56a5e"
+      }
+    },
+    "sourceHash": "840c1fe589d09327120dbde344f6d733a935c5b15a73da83d3afff4ca1637fc9",
+    "sourcePayloadHash": "d8260b4d68ee10d07e255852e9952c2324336e8d6de7244e46674a9418ad1030",
+    "legacyAliases": [
+      "grimdark"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "narrative-conventions",
+      "sourceFile": "grimdark_narration.json",
+      "sourceFields": [
+        "text",
+        "type"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "context_inferred",
+      "confidence": "medium",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [
+            "commerce"
+          ],
+          "candidateEffectFamilies": [
+            "commerce"
+          ],
+          "evidence": "name-description-and-preserved-payload-keyword-match"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "031daaa3c2603cddc47e43a6c0b2aac4bc18ee1fcf7e684b97af765ea86bb6f6"
+  }
+}

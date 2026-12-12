@@ -1,0 +1,240 @@
+{
+  "id": "content.modifiers.undead_societies",
+  "type": "world-modifier",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Undead Societies",
+  "description": "Undead individuals or communities possess social structures and interests.",
+  "tags": [
+    "undead",
+    "society"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/modifiers/undead_societies.json",
+    "legacyIds": [
+      "modifiers:undead_societies"
+    ],
+    "legacyCategory": "world-modifier",
+    "transformation": "h5.4a-safe-modifier-envelope-v1",
+    "notes": [
+      "Original record is preserved byte-semantically in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "foundations": [
+      "high_fantasy",
+      "grimdark",
+      "cultivation",
+      "custom"
+    ],
+    "notes": [
+      "Compatibility values retained as source values; identifier resolution is deferred to H5.4b."
+    ]
+  },
+  "contributions": {
+    "modifier": {
+      "scope": "world",
+      "contributions": {
+        "legacyPayload": {
+          "id": "undead_societies",
+          "name": "Undead Societies",
+          "description": "Undead individuals or communities possess social structures and interests.",
+          "category": "species",
+          "compatibleWorlds": [
+            "high_fantasy",
+            "grimdark",
+            "cultivation",
+            "custom"
+          ],
+          "addsMechanics": [
+            "undead_factions",
+            "deathless_law"
+          ],
+          "ruleDirectives": [
+            "Undead groups have distinct origins, needs, laws and relations with living populations."
+          ],
+          "tags": [
+            "undead",
+            "society"
+          ],
+          "type": "creation_option",
+          "conflictsWith": [],
+          "requires": [],
+          "overrides": [],
+          "creationFields": [],
+          "categoryGroup": "supernatural_species",
+          "compatibilityMode": "warning",
+          "parameters": {
+            "intensity": "moderate",
+            "scope": "global"
+          }
+        }
+      },
+      "compatibility": {
+        "mode": "warning",
+        "foundations": [
+          "high_fantasy",
+          "grimdark",
+          "cultivation",
+          "custom"
+        ]
+      },
+      "conflicts": [],
+      "requirements": [],
+      "mergePolicy": {
+        "legacy": "add"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "undead_societies",
+      "kind": "world-modifier",
+      "payload": {
+        "id": "undead_societies",
+        "name": "Undead Societies",
+        "description": "Undead individuals or communities possess social structures and interests.",
+        "category": "species",
+        "compatibleWorlds": [
+          "high_fantasy",
+          "grimdark",
+          "cultivation",
+          "custom"
+        ],
+        "addsMechanics": [
+          "undead_factions",
+          "deathless_law"
+        ],
+        "ruleDirectives": [
+          "Undead groups have distinct origins, needs, laws and relations with living populations."
+        ],
+        "tags": [
+          "undead",
+          "society"
+        ],
+        "type": "creation_option",
+        "conflictsWith": [],
+        "requires": [],
+        "overrides": [],
+        "creationFields": [],
+        "categoryGroup": "supernatural_species",
+        "compatibilityMode": "warning",
+        "parameters": {
+          "intensity": "moderate",
+          "scope": "global"
+        }
+      },
+      "provenance": {
+        "legacyId": "undead_societies",
+        "legacyCategory": "world-modifier",
+        "sourceFile": "engine/world-composition.js",
+        "snapshotFile": "modifiers/undead_societies.json",
+        "sourcePath": "",
+        "sourceHash": "34228f62b8b7d3c0f916c2667ed3cfcfd270a17d6b589bd40854e4b71cc6a41a"
+      }
+    },
+    "sourceHash": "240a9d29f1fe581e17fe5151de9436fc2d70b23d3287d81a5e0b5b0e6fb646eb",
+    "sourcePayloadHash": "34228f62b8b7d3c0f916c2667ed3cfcfd270a17d6b589bd40854e4b71cc6a41a",
+    "rawLegacyAliases": [
+      "undead_societies"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "world-system",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-compatibility",
+        "apply-modifier-policy",
+        "recompute-derived-world-capabilities",
+        "record-world-system-change"
+      ],
+      "executionReadiness": "mechanically_complete_assumption_bounded",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true,
+      "resolvedDesignDecisions": [
+        "runtime-transition-values",
+        "priority-or-conflict-policy"
+      ]
+    },
+    "mechanizationSourceHash": "aa499012b8ec8494c82b62d017ccf414c94e1e116ab0a045ae6c35828ff53d45",
+    "mechanicalCompletion": {
+      "completionVersion": "1.0.0",
+      "completionPhase": "H5.6k.1",
+      "completionMethod": "bounded_designed_completion",
+      "sourceFactsChanged": false,
+      "originalPayloadRetained": true,
+      "resolvedDecisions": [
+        {
+          "decision": "runtime-transition-values",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        },
+        {
+          "decision": "priority-or-conflict-policy",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        }
+      ],
+      "assumptions": [
+        "Generated behavior is a proposed standardized baseline, not recovered authorial intent.",
+        "No absent source fact, numerical resource pool, prerequisite, location coordinate, population or ownership is represented as source-defined.",
+        "Campaign-specific overrides may specialize this definition without changing the preserved legacy payload."
+      ],
+      "reviewStatus": "mechanically_complete_balance_or_context_review_required",
+      "requiresReview": true,
+      "transitionDefinition": {
+        "id": "content.modifiers.undead_societies",
+        "domain": "world-system",
+        "stateModel": "campaign-scoped-authoritative-state",
+        "transactional": true,
+        "aiPolicy": "may_propose_and_narrate_but_engine_validates_and_commits",
+        "idempotency": "same_event_id_applied_once",
+        "activation": {
+          "mode": "campaign_configuration_toggle",
+          "default": "inactive_unless_selected_or_explicitly_enabled",
+          "stateField": "worldSystems.undead_societies.active"
+        },
+        "transitions": [
+          {
+            "event": "enable",
+            "from": [
+              false
+            ],
+            "to": true
+          },
+          {
+            "event": "disable",
+            "from": [
+              true
+            ],
+            "to": false
+          }
+        ],
+        "effects": "only declared feature contributions; no implied numeric effects",
+        "conflictPolicy": "merge_non_conflicting; same-key conflict resolved by campaign override > modifier > variant > foundation > global; equal-priority conflict blocks commit and emits diagnostic"
+      },
+      "runtimeContract": "campaign-transition-v1"
+    }
+  }
+}

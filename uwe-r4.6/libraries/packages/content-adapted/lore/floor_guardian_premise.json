@@ -1,0 +1,105 @@
+{
+  "id": "content.lore.floor_guardian_premise",
+  "type": "lore-entry",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Floor Guardian",
+  "description": "",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/lore/floor_guardian_premise.json",
+    "legacyIds": [
+      "lore:floor_guardian_premise"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5a-direct-text-semantic-adapter-v1",
+    "notes": [
+      "Original source record retained without field loss in extensions.migrationRecord.",
+      "Authority/domain/category defaults are explicitly marked as migration classifications, not asserted source facts."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Legacy compatibility was not inferred where no explicit structured references existed."
+    ]
+  },
+  "contributions": {
+    "entry": {
+      "key": "floor_guardian_premise",
+      "title": "Floor Guardian",
+      "body": "You are a Floor Guardian bound to protect a specific Tower level. Climbers ascend to challenge you, and your duty is to stop them — or die trying.",
+      "category": "variant",
+      "tags": [],
+      "visibility": "known",
+      "retrievalHints": [
+        "variant"
+      ]
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "floor_guardian_premise",
+      "kind": "definition",
+      "payload": {
+        "title": "Floor Guardian",
+        "text": "You are a Floor Guardian bound to protect a specific Tower level. Climbers ascend to challenge you, and your duty is to stop them — or die trying.",
+        "scope": "variant"
+      },
+      "provenance": {
+        "legacyId": "floor_guardian",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/floor_guardian.json",
+        "sourcePath": "lore.premise",
+        "sourceHash": "213a0803349e1794491b7f8e0e4cf87b87ffffc993efd1206e2b2dfdb8245a05"
+      }
+    },
+    "sourceHash": "3492f82da6b2baa021c700abdf2786624be8dd731da5514ff67df64d9d9db930",
+    "sourcePayloadHash": "09636f016bfc3170633ba6e61b7f35cc9666364e538a6dac49d766a6b132a009",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "lore",
+      "contributionKey": "entry",
+      "classification": "direct-text-field"
+    },
+    "rawLegacyAliases": [
+      "floor_guardian_premise"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "knowledge",
+      "subtype": null,
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "scope"
+        ],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-authority-and-scope",
+        "retrieve-context",
+        "apply-canon-or-lore-constraint",
+        "record-knowledge-reference"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "beacaada4584739c1ceae03a8d18ffa3e6ff92c868145732cbe6114b8dfc2cf1"
+  }
+}

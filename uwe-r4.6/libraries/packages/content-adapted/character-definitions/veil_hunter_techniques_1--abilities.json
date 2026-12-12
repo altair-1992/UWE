@@ -1,0 +1,227 @@
+{
+  "id": "content.abilities.veil_hunter_techniques_1",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Spirit Whisper",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "abilities"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/abilities/veil_hunter_techniques_1.json",
+    "legacyIds": [
+      "abilities:veil_hunter_techniques_1"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "ability",
+      "name": "Spirit Whisper",
+      "customFields": {
+        "legacyPayload": {
+          "name": "Spirit Whisper",
+          "sourceField": "techniques"
+        },
+        "sourceCollection": "abilities",
+        "sourceField": "techniques"
+      },
+      "mechanicalProfile": {
+        "domain": "ability",
+        "operationalLifecycle": [
+          "validate-activation",
+          "check-requirements",
+          "resolve-cost-policy",
+          "dispatch-effects",
+          "record-use-and-cooldown"
+        ],
+        "candidateEffectFamilies": [],
+        "completionStatus": "proposal_complete_semantics_pending",
+        "assumptionsRequireReview": true
+      },
+      "mechanicalCompletionRef": "extensions.mechanicalCompletion"
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "veil_hunter_techniques_1",
+      "kind": "definition",
+      "payload": {
+        "name": "Spirit Whisper",
+        "sourceField": "techniques"
+      },
+      "provenance": {
+        "legacyId": "veil_hunter",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/veil_hunter.json",
+        "sourcePath": "pool.techniques[0]",
+        "sourceHash": "ee220a117fece7d5cb5b81cdd121bd3502870f85ca589e55c6e73e841d175c60"
+      }
+    },
+    "sourceHash": "c4ebfc37e86418d3922e2a14f91425c06fac7acc9c41434c499e28feb0c0c7e1",
+    "sourcePayloadHash": "40d53c0d74e3d599a4994c066b05baa00c9eb6c10854563577314d2d94e8f565",
+    "legacyAliases": [
+      "veil_hunter_techniques_1"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "abilities",
+      "sourceFile": "veil_hunter_techniques_1.json",
+      "sourceFields": [
+        "name",
+        "sourceField"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "ability",
+      "subtype": "ability",
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-activation",
+        "check-requirements",
+        "resolve-cost-policy",
+        "dispatch-effects",
+        "record-use-and-cooldown"
+      ],
+      "executionReadiness": "mechanically_complete_assumption_bounded",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true,
+      "resolvedDesignDecisions": [
+        "activation-mode",
+        "targeting",
+        "resource-cost",
+        "effect-magnitude",
+        "range-duration-cooldown",
+        "scaling-curve"
+      ]
+    },
+    "mechanizationSourceHash": "40d53c0d74e3d599a4994c066b05baa00c9eb6c10854563577314d2d94e8f565",
+    "mechanicalCompletion": {
+      "completionVersion": "1.0.0",
+      "completionPhase": "H5.6k.1",
+      "completionMethod": "bounded_designed_completion",
+      "sourceFactsChanged": false,
+      "originalPayloadRetained": true,
+      "resolvedDecisions": [
+        {
+          "decision": "activation-mode",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        },
+        {
+          "decision": "targeting",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        },
+        {
+          "decision": "resource-cost",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        },
+        {
+          "decision": "effect-magnitude",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        },
+        {
+          "decision": "range-duration-cooldown",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        },
+        {
+          "decision": "scaling-curve",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        }
+      ],
+      "assumptions": [
+        "Generated behavior is a proposed standardized baseline, not recovered authorial intent.",
+        "No absent source fact, numerical resource pool, prerequisite, location coordinate, population or ownership is represented as source-defined.",
+        "Campaign-specific overrides may specialize this definition without changing the preserved legacy payload."
+      ],
+      "reviewStatus": "mechanically_complete_balance_or_context_review_required",
+      "requiresReview": true,
+      "mechanicalDefinition": {
+        "id": "content.abilities.veil_hunter_techniques_1",
+        "activation": {
+          "mode": "active",
+          "trigger": null
+        },
+        "targeting": {
+          "mode": "self_or_scene",
+          "range": 5,
+          "area": null,
+          "lineOfSight": "required_for_hostile_targets"
+        },
+        "requirements": [],
+        "costs": [],
+        "effects": [
+          {
+            "type": "knowledge_reveal",
+            "informationScope": "relevant_context",
+            "fact": {
+              "id": "context.selected_relevant_fact",
+              "value": "resolved_by_information_engine",
+              "source": "validated_scene_context"
+            }
+          }
+        ],
+        "duration": null,
+        "cooldown": {
+          "ticks": 1
+        },
+        "restrictions": [
+          "Resolve through the deterministic effect transaction engine.",
+          "Reject unsupported targets and missing recipe/entity references."
+        ],
+        "balanceProfile": {
+          "tier": "baseline",
+          "magnitudePolicy": "standardized_baseline_10",
+          "requiresTuning": true
+        }
+      },
+      "runtimeContract": "effect-system-v1",
+      "balanceStatus": "baseline_values_require_campaign_tuning"
+    }
+  }
+}

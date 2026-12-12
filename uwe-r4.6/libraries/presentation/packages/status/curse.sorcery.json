@@ -1,0 +1,92 @@
+{
+  "id": "status.curse.sorcery",
+  "type": "status-display",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "curse_sorcery status display",
+  "description": "Migrated Beta 2 presentation package: curse_sorcery status display.",
+  "provenance": {
+    "origin": "UWE Beta 2 legacy presentation",
+    "sourceFile": "data/genre-ui-dictionary.js",
+    "legacyIds": [
+      "genre-ui:curse_sorcery:status"
+    ],
+    "notes": "H5.3 semantic presentation migration. Original source snapshots remain immutable; CSS/runtime authority is not switched in this phase."
+  },
+  "dependencies": [],
+  "compatibility": {},
+  "status": "legacy-preserved",
+  "tags": [
+    "presentation",
+    "legacy-migrated",
+    "status-display"
+  ],
+  "definition": {
+    "indicators": {
+      "identityheading": {
+        "labelKey": "status.identityheading",
+        "display": "text",
+        "visibility": "when-relevant"
+      },
+      "vitalsheading": {
+        "labelKey": "status.vitalsheading",
+        "display": "text",
+        "visibility": "when-relevant"
+      },
+      "detailsheading": {
+        "labelKey": "status.detailsheading",
+        "display": "text",
+        "visibility": "when-relevant"
+      },
+      "xplabel": {
+        "labelKey": "status.xplabel",
+        "display": "text",
+        "visibility": "when-relevant"
+      },
+      "loclabel": {
+        "labelKey": "status.loclabel",
+        "display": "text",
+        "visibility": "when-relevant"
+      }
+    },
+    "layouts": {
+      "legacyStatusTabs": [
+        {
+          "id": "OVERVIEW",
+          "icon": "🪖",
+          "label": "Exorcist Card"
+        },
+        {
+          "id": "DETAILS",
+          "icon": "🗡️",
+          "label": "Arts & Tools"
+        },
+        {
+          "id": "RELATIONSHIPS",
+          "icon": "💞",
+          "label": "Partners & Rivals"
+        },
+        {
+          "id": "HOUSE",
+          "icon": "🏚️",
+          "label": "Safe House & Ties"
+        },
+        {
+          "id": "TRIBULATION",
+          "icon": "📜",
+          "label": "Oaths & Secrecy"
+        },
+        {
+          "id": "CHRONICLE",
+          "icon": "🌒",
+          "label": "Case Deeds"
+        }
+      ],
+      "headings": {
+        "identity": "🌒 TECHNIQUE, LINEAGE & AIM",
+        "vitals": "🌒 STATS, DUSK RESERVE & STIPEND",
+        "details": "🌒 ARTS, RELICS & BINDING OATHS"
+      }
+    }
+  }
+}

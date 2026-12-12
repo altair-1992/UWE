@@ -1,0 +1,108 @@
+{
+  "id": "content.narrative-conventions.royal_inquisitor_trope_3",
+  "type": "narrative-convention",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Noble vs. throne conflict",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "narrative-conventions"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/narrative-conventions/royal_inquisitor_trope_3.json",
+    "legacyIds": [
+      "narrative-conventions:royal_inquisitor_trope_3"
+    ],
+    "legacyCategory": "narrative-conventions",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Narrative convention is narration-only; no simulation or character mechanics are inferred.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "convention": {
+      "kind": "trope",
+      "value": "Noble vs. throne conflict",
+      "label": "Noble vs. throne conflict",
+      "application": "narrative-only",
+      "customFields": {
+        "type": "trope",
+        "value": "Noble vs. throne conflict"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "royal_inquisitor_trope_3",
+      "kind": "definition",
+      "payload": {
+        "type": "trope",
+        "value": "Noble vs. throne conflict"
+      },
+      "provenance": {
+        "legacyId": "royal_inquisitor",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/royal_inquisitor.json",
+        "sourcePath": "lore.tropes.items[2]",
+        "sourceHash": "0973ecb7cd39a52cea8ee290312ab69a52b4d3e0fff0cf7d4c95fae28b749114"
+      }
+    },
+    "sourceHash": "dd024dae4b1ae56e14f5ba02e6d23c29051671e593a34ad29275d429e09a0687",
+    "sourcePayloadHash": "9352e04e2eadecc9493d1575484659b203cd4756b4e23cf70729d9df5e7bc78a",
+    "legacyAliases": [
+      "royal_inquisitor"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "narrative-conventions",
+      "sourceFile": "royal_inquisitor_trope_3.json",
+      "sourceFields": [
+        "type",
+        "value"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "9352e04e2eadecc9493d1575484659b203cd4756b4e23cf70729d9df5e7bc78a"
+  }
+}

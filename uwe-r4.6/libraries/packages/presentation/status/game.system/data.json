@@ -1,0 +1,102 @@
+{
+  "id": "status.game.system",
+  "type": "status-display",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "game_system status display",
+  "description": "Migrated Beta 2 presentation package: game_system status display.",
+  "provenance": {
+    "origin": "UWE Beta 2 legacy presentation",
+    "sourceFile": "data/genre-ui-dictionary.js",
+    "legacyIds": [
+      "genre-ui:game_system:status"
+    ],
+    "notes": "H5.3 semantic presentation migration. Original source snapshots remain immutable; CSS/runtime authority is not switched in this phase."
+  },
+  "dependencies": [],
+  "compatibility": {},
+  "status": "legacy-preserved",
+  "tags": [
+    "presentation",
+    "legacy-migrated",
+    "status-display"
+  ],
+  "definition": {
+    "indicators": {
+      "identityheading": {
+        "labelKey": "status.identityheading",
+        "display": "text",
+        "visibility": "when-relevant"
+      },
+      "vitalsheading": {
+        "labelKey": "status.vitalsheading",
+        "display": "text",
+        "visibility": "when-relevant"
+      },
+      "detailsheading": {
+        "labelKey": "status.detailsheading",
+        "display": "text",
+        "visibility": "when-relevant"
+      },
+      "xplabel": {
+        "labelKey": "status.xplabel",
+        "display": "text",
+        "visibility": "when-relevant"
+      },
+      "loclabel": {
+        "labelKey": "status.loclabel",
+        "display": "text",
+        "visibility": "when-relevant"
+      }
+    },
+    "layouts": {
+      "legacyStatusTabs": [
+        {
+          "id": "OVERVIEW",
+          "icon": "📊",
+          "label": "Status Window"
+        },
+        {
+          "id": "DETAILS",
+          "icon": "🎒",
+          "label": "Skills & Inventory"
+        },
+        {
+          "id": "RELATIONSHIPS",
+          "icon": "💞",
+          "label": "Party & Bonds"
+        },
+        {
+          "id": "HOUSE",
+          "icon": "🏠",
+          "label": "Party & Assets"
+        },
+        {
+          "id": "TRIBULATION",
+          "icon": "⚠️",
+          "label": "Penalties & Rules"
+        },
+        {
+          "id": "CHRONICLE",
+          "icon": "🏆",
+          "label": "Clear Record"
+        },
+        {
+          "id": "SYSTEM_WINDOW",
+          "icon": "🧾",
+          "label": "Quest Log"
+        },
+        {
+          "id": "RAID_GEAR",
+          "icon": "🛡️",
+          "label": "Equipment & Loot"
+        }
+      ],
+      "headings": {
+        "identity": "🧾 CLASS, TITLE & QUEST",
+        "vitals": "🧾 STATS, HP/MP & GOLD",
+        "details": "🧾 SKILLS, ITEMS & PARTY"
+      }
+    }
+  }
+}

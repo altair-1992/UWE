@@ -1,0 +1,211 @@
+{
+  "id": "content.advantages.legacy_cheat_cl16",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Pocket Dimension / Hidden Space",
+  "description": "A private space or pocket realm with its own storage, environment and potentially different rules.",
+  "tags": [
+    "legacy-migrated",
+    "advantages"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/advantages/legacy_cheat_cl16.json",
+    "legacyIds": [
+      "advantages:legacy_cheat_cl16"
+    ],
+    "legacyCategory": "special-advantage",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "advantage",
+      "name": "Pocket Dimension / Hidden Space",
+      "description": "A private space or pocket realm with its own storage, environment and potentially different rules.",
+      "customFields": {
+        "legacyPayload": {
+          "id": "legacy_cheat_cl16",
+          "name": "Pocket Dimension / Hidden Space",
+          "category": "equipment",
+          "description": "A private space or pocket realm with its own storage, environment and potentially different rules.",
+          "details": {
+            "overview": "A private space or pocket realm with its own storage, environment and potentially different rules.",
+            "capabilities": "Store objects, cultivate resources, shelter beings, create rooms or establish controlled environmental zones.",
+            "activation": "Define entry/exit method, access permissions, mass limits and whether living beings can enter.",
+            "progression": "Expand capacity, add terrain, alter time flow, create ecosystems or unlock remote access.",
+            "resources": "May require energy, anchors, maintenance, materials or a stable spatial link.",
+            "risks": "Discovery, collapse, time discrepancies, hostile intruders, isolation or damage to stored contents.",
+            "hooks": "Set clear rules for time, communication, ownership, inhabitants and what happens if the space is damaged."
+          },
+          "suggestedLimits": "Small at first; time and rules inside are strange; it can be discovered",
+          "growthStages": [
+            "Closet",
+            "Garden",
+            "Realm",
+            "World",
+            "Sovereign Domain"
+          ],
+          "compatibleWorlds": "*",
+          "conflictsWith": [],
+          "requires": [],
+          "effects": [],
+          "source": {
+            "type": "legacy_cheat_library",
+            "id": "cl16",
+            "index": 16
+          },
+          "custom": false
+        },
+        "sourceCollection": "advantages"
+      },
+      "mechanicalProfile": {
+        "domain": "advantage",
+        "operationalLifecycle": [
+          "validate-content-contract",
+          "resolve-context",
+          "expose-content-to-caller",
+          "record-use"
+        ],
+        "candidateEffectFamilies": [
+          "spatial"
+        ],
+        "completionStatus": "definition_ready_handler_required",
+        "assumptionsRequireReview": false
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "legacy_cheat_cl16",
+      "kind": "special-advantage",
+      "payload": {
+        "id": "legacy_cheat_cl16",
+        "name": "Pocket Dimension / Hidden Space",
+        "category": "equipment",
+        "description": "A private space or pocket realm with its own storage, environment and potentially different rules.",
+        "details": {
+          "overview": "A private space or pocket realm with its own storage, environment and potentially different rules.",
+          "capabilities": "Store objects, cultivate resources, shelter beings, create rooms or establish controlled environmental zones.",
+          "activation": "Define entry/exit method, access permissions, mass limits and whether living beings can enter.",
+          "progression": "Expand capacity, add terrain, alter time flow, create ecosystems or unlock remote access.",
+          "resources": "May require energy, anchors, maintenance, materials or a stable spatial link.",
+          "risks": "Discovery, collapse, time discrepancies, hostile intruders, isolation or damage to stored contents.",
+          "hooks": "Set clear rules for time, communication, ownership, inhabitants and what happens if the space is damaged."
+        },
+        "suggestedLimits": "Small at first; time and rules inside are strange; it can be discovered",
+        "growthStages": [
+          "Closet",
+          "Garden",
+          "Realm",
+          "World",
+          "Sovereign Domain"
+        ],
+        "compatibleWorlds": "*",
+        "conflictsWith": [],
+        "requires": [],
+        "effects": [],
+        "source": {
+          "type": "legacy_cheat_library",
+          "id": "cl16",
+          "index": 16
+        },
+        "custom": false
+      },
+      "provenance": {
+        "legacyId": "legacy_cheat_cl16",
+        "legacyCategory": "special-advantage",
+        "sourceFile": "engine/creation-extension-system.js",
+        "snapshotFile": "advantages/legacy_cheat_cl16.json",
+        "sourcePath": "",
+        "sourceHash": "f451308e894be19f5a523d133fc7bac0b362d016ed1fa6c8ce4d40d285334ec8"
+      }
+    },
+    "sourceHash": "15af352bb4322f7d604a27a61e2e072df4845165ff626ec65d34774d62fec83b",
+    "sourcePayloadHash": "f451308e894be19f5a523d133fc7bac0b362d016ed1fa6c8ce4d40d285334ec8",
+    "legacyAliases": [
+      "legacy_cheat_cl16"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "advantages",
+      "sourceFile": "legacy_cheat_cl16.json",
+      "sourceFields": [
+        "category",
+        "compatibleWorlds",
+        "conflictsWith",
+        "custom",
+        "description",
+        "details",
+        "effects",
+        "growthStages",
+        "id",
+        "name",
+        "requires",
+        "source",
+        "suggestedLimits"
+      ],
+      "unmappedPayloadFields": [
+        "category",
+        "compatibleWorlds",
+        "conflictsWith",
+        "custom",
+        "details",
+        "effects",
+        "growthStages",
+        "requires",
+        "source",
+        "suggestedLimits"
+      ]
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "advantage",
+      "subtype": "advantage",
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "effects"
+        ],
+        "keywordCandidates": {
+          "tags": [
+            "spatial"
+          ],
+          "candidateEffectFamilies": [
+            "spatial"
+          ],
+          "evidence": "name-description-and-preserved-payload-keyword-match"
+        }
+      },
+      "executionLifecycle": [
+        "validate-content-contract",
+        "resolve-context",
+        "expose-content-to-caller",
+        "record-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "b3194ddb918c39cd26d73ac03d5c7270c6fd33075542372c80e158a2348785b4"
+  }
+}

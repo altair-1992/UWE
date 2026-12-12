@@ -1,0 +1,67 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import vm from 'node:vm';
+import { fileURLToPath } from 'node:url';
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const files = ['engine/relationship-schema.js','engine/relationship-events.js','engine/relationship-graph.js','engine/genealogy-engine.js','engine/relationship-knowledge.js','engine/relationship-culture.js','engine/relationship-legitimacy.js','engine/relationship-kinship.js','engine/relationship-dynasty.js'];
+const source = files.map(file => fs.readFileSync(path.join(root,file),'utf8')).join('\n');
+const context = { Date, Math, String, Number, Object, Array, Set, Map, JSON };
+vm.createContext(context);
+vm.runInContext(`${source}\n;globalThis.api={rgsNormalizeState,rgsCreateParentage,rgsUpsertHouse,rgsUpsertSuccessionTitle,rgsCreateInheritanceClaim,rgsUpdateInheritanceClaim,rgsAssessSuccession,rgsRecordSuccessionRuling,rgsGetAncestors};`,context);
+const api = context.api;
+const S = { t: 42, char: { name: 'Protagonist' }, rel: {}, npcRecords: {}, party: { playerControlled: [], companions: [] } };
+for (const id of ['monarch','heir-a','heir-b','heir-c','parent','adopted-heir']) { S.rel[id] = { name:id }; S.npcRecords[id] = { id, name:id }; }
+api.rgsNormalizeState(S);
+assert.equal(S.rgs.schemaVersion,4);
+assert.equal(api.rgsUpsertHouse(S,{id:'house-north',name:'House North'}).ok,true);
+assert.equal(api.rgsUpsertSuccessionTitle(S,{id:'crown',houseId:'house-north',name:'Crown',currentHolderCharacterId:'monarch'}).ok,true);
+assert.equal(api.rgsUpsertSuccessionTitle(S,{id:'duchy',houseId:'missing',name:'Duchy'}).reason,'invalid_title_or_house');
+assert.equal(api.rgsCreateParentage(S,{id:'monarch-parent-heir-a',parentCharacterId:'monarch',childCharacterId:'heir-a',type:'biological'}).ok,true);
+assert.equal(api.rgsCreateParentage(S,{id:'monarch-parent-heir-b',parentCharacterId:'monarch',childCharacterId:'heir-b',type:'adoptive'}).ok,true);
+assert.equal(api.rgsCreateParentage(S,{id:'parent-parent-heir-c',parentCharacterId:'parent',childCharacterId:'heir-c',type:'biological'}).ok,true);
+assert.equal(api.rgsCreateInheritanceClaim(S,{id:'claim-a',claimantCharacterId:'heir-a',subjectCharacterId:'monarch',houseId:'house-north',titleId:'crown',basis:'bloodline'}).ok,true);
+assert.equal(api.rgsCreateInheritanceClaim(S,{id:'claim-b',claimantCharacterId:'heir-b',subjectCharacterId:'monarch',houseId:'house-north',titleId:'crown',basis:'adoption'}).ok,true);
+assert.equal(api.rgsCreateInheritanceClaim(S,{id:'claim-c',claimantCharacterId:'heir-c',subjectCharacterId:'monarch',houseId:'house-north',titleId:'crown',basis:'collateral'}).ok,true);
+const policy = { id:'north-law', version:'2', successionRules:[
+ { id:'direct-biological', priority:20, successionRank:20, outcome:'eligible', when:{relationshipClassesAny:['child'],parentageTypesAny:['biological']} , reasons:['Direct biological descent is eligible under this house rule.'] },
+ { id:'adoptive-child', priority:10, successionRank:10, outcome:'eligible', when:{relationshipClassesAny:['child'],parentageTypesAny:['adoptive']}, reasons:['Adoptive descent is eligible under this house rule.'] },
+ { id:'collateral-excluded', priority:5, outcome:'ineligible', when:{relationshipClassesAny:['other']} }
+]};
+const assessment = api.rgsAssessSuccession(S,{id:'succession-1',houseId:'house-north',titleId:'crown',subjectCharacterId:'monarch'},policy,{eventId:'evt-succession-1'});
+assert.equal(assessment.ok,true);
+assert.equal(assessment.assessment.outcome,'provisional_successor');
+assert.equal(assessment.assessment.provisionalSuccessorCharacterId,'heir-a');
+assert.equal(assessment.assessment.candidates.find(x=>x.claimantCharacterId==='heir-b').outcome,'eligible');
+assert.equal(S.rgs.successionTitlesById.crown.currentHolderCharacterId,'monarch','assessment must not automatically transfer title');
+assert.equal(api.rgsAssessSuccession(S,{id:'succession-1',houseId:'house-north',titleId:'crown',subjectCharacterId:'monarch'},policy,{eventId:'evt-succession-1'}).duplicate,true);
+const ruling = api.rgsRecordSuccessionRuling(S,{id:'ruling-1',assessmentId:'succession-1',successorCharacterId:'heir-a',decision:'confirmed',authority:'High Council',reason:'Evidence and house law support the claim.'},{eventId:'evt-ruling-1'});
+assert.equal(ruling.ok,true);
+assert.equal(S.rgs.successionTitlesById.crown.currentHolderCharacterId,'heir-a');
+assert.equal(S.rgs.successionTitlesById.crown.history.length,1);
+assert.equal(api.rgsRecordSuccessionRuling(S,{id:'ruling-1',assessmentId:'succession-1',successorCharacterId:'heir-a'}).reason,'succession_ruling_id_conflict');
+const tiePolicy = { id:'equal-law', version:'1', successionRules:[{id:'all-children',priority:1,successionRank:1,outcome:'eligible',when:{relationshipClassesAny:['child']}},{id:'other-ineligible',priority:1,outcome:'ineligible',when:{relationshipClassesAny:['other']}}] };
+const tie = api.rgsAssessSuccession(S,{id:'succession-tie',houseId:'house-north',titleId:'crown',subjectCharacterId:'monarch'},tiePolicy,{eventId:'evt-succession-tie'});
+assert.equal(tie.assessment.outcome,'contested','equal-priority eligible claims must not select a winner automatically');
+assert.equal(tie.assessment.provisionalSuccessorCharacterId,'');
+const uncertain = api.rgsAssessSuccession(S,{id:'succession-uncertain',houseId:'house-north',titleId:'crown',subjectCharacterId:'monarch'},{id:'partial-law',version:'1',successionRules:[{id:'direct-only',priority:1,successionRank:10,outcome:'eligible',when:{relationshipClassesAny:['child'],parentageTypesAny:['biological']}}]},{eventId:'evt-succession-uncertain'});
+assert.equal(uncertain.assessment.outcome,'unknown','unresolved competing claims prevent a provisional successor declaration');
+assert.equal(uncertain.assessment.provisionalSuccessorCharacterId,'');
+const unknown = api.rgsAssessSuccession(S,{id:'succession-unknown',houseId:'house-north',titleId:'crown',subjectCharacterId:'monarch'},{id:'empty',version:'1',successionRules:[]},{eventId:'evt-succession-unknown'});
+assert.equal(unknown.assessment.outcome,'unknown','no policy must not invent universal succession law');
+const duplicateClaim = api.rgsCreateInheritanceClaim(S,{id:'claim-retry',claimantCharacterId:'heir-c',subjectCharacterId:'monarch',houseId:'house-north',titleId:'crown',eventId:'evt-claim-retry'});
+assert.equal(duplicateClaim.ok,true);
+assert.equal(api.rgsCreateInheritanceClaim(S,{id:'claim-retry',claimantCharacterId:'heir-c',subjectCharacterId:'monarch',houseId:'house-north',titleId:'crown',eventId:'evt-claim-retry'}).duplicate,true);
+const contestedClaim = api.rgsUpdateInheritanceClaim(S,'claim-c',{status:'contested',reason:'A rival claimant filed evidence.'},{eventId:'evt-contest-claim'});
+assert.equal(contestedClaim.ok,true);
+assert.equal(contestedClaim.claim.history.length,1);
+assert.equal(api.rgsUpdateInheritanceClaim(S,'claim-c',{status:'active',disqualified:true,reason:'Final disqualification ruling.'},{eventId:'evt-disqualify-claim'}).ok,true);
+assert.equal(S.rgs.inheritanceClaimsById['claim-c'].disqualified,true);
+const saved = JSON.parse(JSON.stringify(S));
+api.rgsNormalizeState(saved,{migrateLegacy:false});
+assert.equal(saved.rgs.successionTitlesById.crown.currentHolderCharacterId,'heir-a','title holder survives save/reload normalization');
+assert.equal(saved.rgs.successionTitlesById.crown.history.length,1,'title succession history survives normalization');
+assert.equal(saved.rgs.successionAssessmentsById['succession-1'].outcome,'provisional_successor');
+const main = fs.readFileSync(path.join(root,'main.js'),'utf8');
+assert.ok(main.includes('//@include engine/relationship-dynasty.js'));
+console.log('PASS RGS R4.5: configurable succession rules, multiple claims, explainable outcomes, tie disputes, unknown fallback, idempotent events, explicit title rulings and ownership history.');

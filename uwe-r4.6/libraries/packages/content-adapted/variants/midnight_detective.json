@@ -1,0 +1,369 @@
+{
+  "id": "content.variants.midnight_detective",
+  "type": "variant",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Midnight Detective",
+  "description": "You solve the crimes the mundane police cannot explain.",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/variants/midnight_detective.json",
+    "legacyIds": [
+      "variants:midnight_detective"
+    ],
+    "legacyCategory": "variant-package-contribution",
+    "transformation": "h5.5b-variant-multi-registry-adapter-v1",
+    "notes": [
+      "Legacy mainId was resolved by exact match to one foundation legacyPresetId.",
+      "Legacy append/replace modes were translated to explicit merge policies where present; unspecified merge behavior defaults to conflict.",
+      "Skin data is retained as presentation; original record remains in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [
+    {
+      "id": "content.foundations.urban_fantasy",
+      "optional": false,
+      "reason": "Resolved legacy mainId parent foundation."
+    }
+  ],
+  "compatibility": {
+    "foundations": [
+      "content.foundations.urban_fantasy"
+    ],
+    "notes": [
+      "Resolved from legacy mainId 'urban_fantasy'."
+    ]
+  },
+  "contributions": {
+    "parentFoundations": [
+      "content.foundations.urban_fantasy"
+    ],
+    "mergePolicy": {
+      "content/lore/tropes": "add",
+      "content/canon": "add",
+      "content/worldRules": "add",
+      "content/traits/optionsA": "add",
+      "content/traits/optionsB": "add",
+      "content/origins": "add",
+      "content/characterPools": "extend"
+    },
+    "content": {
+      "lore": {
+        "premise": "You are a private investigator who handles supernatural cases — missing persons taken by the Veil, cursed objects, and murders with no mundane cause.",
+        "tone": "Noir mystery, supernatural investigation, Veil-adjacent cases.",
+        "tropes": {
+          "mode": "append",
+          "items": [
+            "Supernatural case",
+            "Veil-adjacent mystery",
+            "Magical evidence"
+          ]
+        }
+      },
+      "canon": {
+        "mode": "append",
+        "items": [
+          "Midnight detectives work cases that cross the Veil.",
+          "The mundane police dismiss supernatural evidence.",
+          "Every case has a hidden magical layer beneath."
+        ]
+      },
+      "worldRules": {
+        "mode": "append",
+        "items": [
+          "Revealing magic to mundane clients risks Veil enforcement.",
+          "Supernatural evidence is inadmissible in mundane court."
+        ]
+      },
+      "traits": {
+        "labelA": "Detective Method",
+        "labelB": "Case Type",
+        "optionsA": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "veil_clues",
+              "name": "Veil Clue Seeker",
+              "mult": 1.15,
+              "weight": 9
+            },
+            {
+              "id": "witness_talk",
+              "name": "Spirit Witness Talk",
+              "mult": 1.1,
+              "weight": 11
+            }
+          ]
+        },
+        "optionsB": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "cursed_object",
+              "name": "Cursed Object Expert",
+              "mult": 1.2,
+              "weight": 7
+            },
+            {
+              "id": "missing_person",
+              "name": "Missing Person Specialist",
+              "mult": 1.15,
+              "weight": 8
+            }
+          ]
+        }
+      },
+      "origins": {
+        "mode": "append",
+        "items": [
+          {
+            "name": "Ex-Police Detective",
+            "stage": 0,
+            "resources": {}
+          },
+          {
+            "name": "Veil Witness",
+            "stage": 1,
+            "resources": {}
+          }
+        ]
+      },
+      "characterPools": {
+        "bodies": [
+          "Noir Frame",
+          "Detective Build"
+        ],
+        "aptitudes": [
+          "Supernatural Investigation",
+          "Veil Lore"
+        ],
+        "techniques": [
+          "Veil Sight",
+          "Curse Trace"
+        ],
+        "professions": [
+          "Midnight Detective",
+          "Supernatural PI"
+        ],
+        "regions": [
+          "Downtown",
+          "Old Quarter"
+        ],
+        "places": [
+          "Detective Office",
+          "Veil Crossing"
+        ]
+      },
+      "scenarioContext": {
+        "tagline": "You solve the crimes the mundane police cannot explain.",
+        "worldName": "Midnight Veil City — Midnight Detective"
+      }
+    }
+  },
+  "presentation": {
+    "skin": {
+      "badge": "🕵️",
+      "titles": {
+        "start": "Midnight Detective"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "midnight_detective",
+      "kind": "variant-package-contribution",
+      "payload": {
+        "id": "midnight_detective",
+        "name": "Midnight Detective",
+        "tagline": "You solve the crimes the mundane police cannot explain.",
+        "worldName": "Midnight Veil City — Midnight Detective",
+        "lore": {
+          "premise": "You are a private investigator who handles supernatural cases — missing persons taken by the Veil, cursed objects, and murders with no mundane cause.",
+          "canon": {
+            "mode": "append",
+            "items": [
+              "Midnight detectives work cases that cross the Veil.",
+              "The mundane police dismiss supernatural evidence.",
+              "Every case has a hidden magical layer beneath."
+            ]
+          },
+          "rules": {
+            "mode": "append",
+            "items": [
+              "Revealing magic to mundane clients risks Veil enforcement.",
+              "Supernatural evidence is inadmissible in mundane court."
+            ]
+          },
+          "tone": "Noir mystery, supernatural investigation, Veil-adjacent cases.",
+          "tropes": {
+            "mode": "append",
+            "items": [
+              "Supernatural case",
+              "Veil-adjacent mystery",
+              "Magical evidence"
+            ]
+          }
+        },
+        "traits": {
+          "labelA": "Detective Method",
+          "labelB": "Case Type",
+          "optionsA": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "veil_clues",
+                "name": "Veil Clue Seeker",
+                "mult": 1.15,
+                "weight": 9
+              },
+              {
+                "id": "witness_talk",
+                "name": "Spirit Witness Talk",
+                "mult": 1.1,
+                "weight": 11
+              }
+            ]
+          },
+          "optionsB": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "cursed_object",
+                "name": "Cursed Object Expert",
+                "mult": 1.2,
+                "weight": 7
+              },
+              {
+                "id": "missing_person",
+                "name": "Missing Person Specialist",
+                "mult": 1.15,
+                "weight": 8
+              }
+            ]
+          }
+        },
+        "origins": {
+          "mode": "append",
+          "items": [
+            {
+              "name": "Ex-Police Detective",
+              "stage": 0,
+              "resources": {}
+            },
+            {
+              "name": "Veil Witness",
+              "stage": 1,
+              "resources": {}
+            }
+          ]
+        },
+        "pool": {
+          "bodies": [
+            "Noir Frame",
+            "Detective Build"
+          ],
+          "aptitudes": [
+            "Supernatural Investigation",
+            "Veil Lore"
+          ],
+          "techniques": [
+            "Veil Sight",
+            "Curse Trace"
+          ],
+          "professions": [
+            "Midnight Detective",
+            "Supernatural PI"
+          ],
+          "regions": [
+            "Downtown",
+            "Old Quarter"
+          ],
+          "places": [
+            "Detective Office",
+            "Veil Crossing"
+          ]
+        },
+        "skin": {
+          "badge": "🕵️",
+          "titles": {
+            "start": "Midnight Detective"
+          }
+        },
+        "mainId": "urban_fantasy"
+      },
+      "provenance": {
+        "legacyId": "midnight_detective",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/midnight_detective.json",
+        "sourcePath": "",
+        "sourceHash": "baa83243186203f98d949bcd4de9f4f2a2ffe02762fb72b5c43f4cc6c172e006"
+      }
+    },
+    "sourceHash": "3293cd9e064389d2c842144b896c1427a89eee3dbe3bfc8156cc2a6bcbdefb96",
+    "sourcePayloadHash": "baa83243186203f98d949bcd4de9f4f2a2ffe02762fb72b5c43f4cc6c172e006",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "variants",
+      "legacyParent": "urban_fantasy",
+      "classification": "multi-registry-contribution",
+      "mappedKeys": [
+        "lore",
+        "canon",
+        "worldRules",
+        "traits",
+        "origins",
+        "characterPools",
+        "scenarioContext"
+      ],
+      "mergePolicyCoverage": [
+        "content/lore/tropes",
+        "content/canon",
+        "content/worldRules",
+        "content/traits/optionsA",
+        "content/traits/optionsB",
+        "content/origins",
+        "content/characterPools"
+      ]
+    },
+    "rawLegacyAliases": [
+      "midnight_detective"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "world-variant",
+      "subtype": null,
+      "method": "context_inferred",
+      "confidence": "medium",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [
+            "elemental-ice"
+          ],
+          "candidateEffectFamilies": [
+            "elemental-ice"
+          ],
+          "evidence": "name-description-and-preserved-payload-keyword-match"
+        }
+      },
+      "executionLifecycle": [
+        "validate-parent-and-compatibility",
+        "compose-variant-contributions",
+        "resolve-merge-policy"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "931ec39c33b5206897961c603c0e919b1c76fe45a0417b317bf41bd313874488"
+  }
+}

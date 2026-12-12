@@ -1,0 +1,112 @@
+{
+  "id": "content.narrative-conventions.summoned_trope_1",
+  "type": "narrative-convention",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Summoning circle",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "narrative-conventions"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/narrative-conventions/summoned_trope_1.json",
+    "legacyIds": [
+      "narrative-conventions:summoned_trope_1"
+    ],
+    "legacyCategory": "narrative-conventions",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Narrative convention is narration-only; no simulation or character mechanics are inferred.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "convention": {
+      "kind": "trope",
+      "value": "Summoning circle",
+      "label": "Summoning circle",
+      "application": "narrative-only",
+      "customFields": {
+        "type": "trope",
+        "value": "Summoning circle"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "summoned_trope_1",
+      "kind": "definition",
+      "payload": {
+        "type": "trope",
+        "value": "Summoning circle"
+      },
+      "provenance": {
+        "legacyId": "summoned",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/summoned.json",
+        "sourcePath": "lore.tropes.items[0]",
+        "sourceHash": "c46f8250b4bf04f1d2adcf231d85913102eecb3bcce389a646ce8eaa234df1c7"
+      }
+    },
+    "sourceHash": "04866c2dfae1ec7a2b47684f3f08b14d514e72492539c63165cbb7a802fce38f",
+    "sourcePayloadHash": "5cb2f014b9eff2977d1c71fbc52c30df53d587ce57f65a4a51605d6128b0f2e0",
+    "legacyAliases": [
+      "summoned"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "narrative-conventions",
+      "sourceFile": "summoned_trope_1.json",
+      "sourceFields": [
+        "type",
+        "value"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "context_inferred",
+      "confidence": "medium",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [
+            "summoning"
+          ],
+          "candidateEffectFamilies": [
+            "summoning"
+          ],
+          "evidence": "name-description-and-preserved-payload-keyword-match"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "5cb2f014b9eff2977d1c71fbc52c30df53d587ce57f65a4a51605d6128b0f2e0"
+  }
+}

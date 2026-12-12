@@ -1,0 +1,108 @@
+{
+  "id": "content.narrative-conventions.veil_horror_tone",
+  "type": "narrative-convention",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Cosmic horror, urban dread, sanity loss, unseen threats, creeping unease.",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "narrative-conventions"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/narrative-conventions/veil_horror_tone.json",
+    "legacyIds": [
+      "narrative-conventions:veil_horror_tone"
+    ],
+    "legacyCategory": "narrative-conventions",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Narrative convention is narration-only; no simulation or character mechanics are inferred.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "convention": {
+      "kind": "tone",
+      "value": "Cosmic horror, urban dread, sanity loss, unseen threats, creeping unease.",
+      "text": "Cosmic horror, urban dread, sanity loss, unseen threats, creeping unease.",
+      "application": "narrative-only",
+      "customFields": {
+        "type": "tone",
+        "text": "Cosmic horror, urban dread, sanity loss, unseen threats, creeping unease."
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "veil_horror_tone",
+      "kind": "definition",
+      "payload": {
+        "type": "tone",
+        "text": "Cosmic horror, urban dread, sanity loss, unseen threats, creeping unease."
+      },
+      "provenance": {
+        "legacyId": "veil_horror",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/veil_horror.json",
+        "sourcePath": "lore.tone",
+        "sourceHash": "05bd624f25da345dd57514415678f5c1435e1bfca8c01076d09d027038c171d8"
+      }
+    },
+    "sourceHash": "edd0d84b793d0814e3cba1c143913638dbb6401d66784858d56b0d7568147df5",
+    "sourcePayloadHash": "89414eae35c99a5206380e4198c39aba86a5118e530d7a32495ef834e1e09bfb",
+    "legacyAliases": [
+      "veil_horror"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "narrative-conventions",
+      "sourceFile": "veil_horror_tone.json",
+      "sourceFields": [
+        "text",
+        "type"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "9e20b0a12af3130460eb05e0d8e4b408196cfecfdf17bd9736da4aa57e49f06d"
+  }
+}

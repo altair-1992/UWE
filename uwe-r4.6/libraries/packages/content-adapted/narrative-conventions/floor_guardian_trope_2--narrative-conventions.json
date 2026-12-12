@@ -1,0 +1,108 @@
+{
+  "id": "content.narrative-conventions.floor_guardian_trope_2",
+  "type": "narrative-convention",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Floor trial",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "narrative-conventions"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/narrative-conventions/floor_guardian_trope_2.json",
+    "legacyIds": [
+      "narrative-conventions:floor_guardian_trope_2"
+    ],
+    "legacyCategory": "narrative-conventions",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Narrative convention is narration-only; no simulation or character mechanics are inferred.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "convention": {
+      "kind": "trope",
+      "value": "Floor trial",
+      "label": "Floor trial",
+      "application": "narrative-only",
+      "customFields": {
+        "type": "trope",
+        "value": "Floor trial"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "floor_guardian_trope_2",
+      "kind": "definition",
+      "payload": {
+        "type": "trope",
+        "value": "Floor trial"
+      },
+      "provenance": {
+        "legacyId": "floor_guardian",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/floor_guardian.json",
+        "sourcePath": "lore.tropes.items[1]",
+        "sourceHash": "213a0803349e1794491b7f8e0e4cf87b87ffffc993efd1206e2b2dfdb8245a05"
+      }
+    },
+    "sourceHash": "965d117bafff3ef9539b891a2b8fadef821a4296c8ae42e02bc1ea04df02fa1e",
+    "sourcePayloadHash": "251c17b8be21d6aff33ad0d8e05e5e12310e5b8135b8ae60441f5f8a49392d53",
+    "legacyAliases": [
+      "floor_guardian"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "narrative-conventions",
+      "sourceFile": "floor_guardian_trope_2.json",
+      "sourceFields": [
+        "type",
+        "value"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "251c17b8be21d6aff33ad0d8e05e5e12310e5b8135b8ae60441f5f8a49392d53"
+  }
+}

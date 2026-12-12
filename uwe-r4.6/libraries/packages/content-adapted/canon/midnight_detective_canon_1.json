@@ -1,0 +1,103 @@
+{
+  "id": "content.canon.midnight_detective_canon_1",
+  "type": "canon-entry",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "midnight_detective_canon_1",
+  "description": "",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/canon/midnight_detective_canon_1.json",
+    "legacyIds": [
+      "canon:midnight_detective_canon_1"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5a-direct-text-semantic-adapter-v1",
+    "notes": [
+      "Original source record retained without field loss in extensions.migrationRecord.",
+      "Authority/domain/category defaults are explicitly marked as migration classifications, not asserted source facts."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Legacy compatibility was not inferred where no explicit structured references existed."
+    ]
+  },
+  "contributions": {
+    "entry": {
+      "key": "midnight_detective_canon_1",
+      "statement": "Midnight detectives work cases that cross the Veil.",
+      "authority": "provisional",
+      "scope": "variant",
+      "source": {
+        "type": "legacy-migration",
+        "id": "midnight_detective"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "midnight_detective_canon_1",
+      "kind": "definition",
+      "payload": {
+        "text": "Midnight detectives work cases that cross the Veil.",
+        "scope": "variant"
+      },
+      "provenance": {
+        "legacyId": "midnight_detective",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/midnight_detective.json",
+        "sourcePath": "lore.canon.items[0]",
+        "sourceHash": "baa83243186203f98d949bcd4de9f4f2a2ffe02762fb72b5c43f4cc6c172e006"
+      }
+    },
+    "sourceHash": "b8a335921651aea1f8016066781a77fdc68e9f7462af5d2e4c7b1c87c0317611",
+    "sourcePayloadHash": "9fdf0db7ab5cdf6bedb62ceb276adf60c7e2c649c9be6d2511cdaaa71df92765",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "canon",
+      "contributionKey": "entry",
+      "classification": "direct-text-field"
+    },
+    "rawLegacyAliases": [
+      "midnight_detective_canon_1"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "knowledge",
+      "subtype": null,
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "scope"
+        ],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-authority-and-scope",
+        "retrieve-context",
+        "apply-canon-or-lore-constraint",
+        "record-knowledge-reference"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "76504b52e2fcf9afd36cd6b351189ba1499ce1524afcb3cb669c41414f55ebdb"
+  }
+}

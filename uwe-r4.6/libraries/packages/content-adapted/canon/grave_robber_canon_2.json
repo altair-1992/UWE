@@ -1,0 +1,103 @@
+{
+  "id": "content.canon.grave_robber_canon_2",
+  "type": "canon-entry",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "grave_robber_canon_2",
+  "description": "",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/canon/grave_robber_canon_2.json",
+    "legacyIds": [
+      "canon:grave_robber_canon_2"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5a-direct-text-semantic-adapter-v1",
+    "notes": [
+      "Original source record retained without field loss in extensions.migrationRecord.",
+      "Authority/domain/category defaults are explicitly marked as migration classifications, not asserted source facts."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Legacy compatibility was not inferred where no explicit structured references existed."
+    ]
+  },
+  "contributions": {
+    "entry": {
+      "key": "grave_robber_canon_2",
+      "statement": "Disturbing the dead risks the noose — and something older than the noose.",
+      "authority": "provisional",
+      "scope": "variant",
+      "source": {
+        "type": "legacy-migration",
+        "id": "grave_robber"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "grave_robber_canon_2",
+      "kind": "definition",
+      "payload": {
+        "text": "Disturbing the dead risks the noose — and something older than the noose.",
+        "scope": "variant"
+      },
+      "provenance": {
+        "legacyId": "grave_robber",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/grave_robber.json",
+        "sourcePath": "lore.canon.items[1]",
+        "sourceHash": "d7c941425870b09f0d8ce62a7410c4b64cd9488ec65ae0e937b0225bee5fb0e1"
+      }
+    },
+    "sourceHash": "36b67205600c61bb295bae1bbd0a3e80300c223d820ec3b97d4906c3b0d87a33",
+    "sourcePayloadHash": "7ae0985d9459e1aa13d4280fb6c273a9ba1921caac62b1c02c6ed8939c706c3d",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "canon",
+      "contributionKey": "entry",
+      "classification": "direct-text-field"
+    },
+    "rawLegacyAliases": [
+      "grave_robber_canon_2"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "knowledge",
+      "subtype": null,
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "scope"
+        ],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-authority-and-scope",
+        "retrieve-context",
+        "apply-canon-or-lore-constraint",
+        "record-knowledge-reference"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "55ffa4953758e1a99ab06c9a5284b2fab38ddbd8feeca18b6275cbd4ed7e1361"
+  }
+}

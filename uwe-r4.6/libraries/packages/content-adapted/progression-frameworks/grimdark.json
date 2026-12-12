@@ -1,0 +1,235 @@
+{
+  "id": "content.progression-frameworks.grimdark",
+  "type": "progression-framework",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Bleak Rank",
+  "description": "",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/progression-frameworks/progression_grimdark.json",
+    "legacyIds": [
+      "progression-framework:grimdark"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5c-progression-framework-adapter-v1",
+    "notes": [
+      "Advancement model is classified as custom because the source does not explicitly declare a canonical model type.",
+      "Legacy baseNeed is preserved as an uninterpreted advancement rule; its runtime formula semantics are not inferred.",
+      "Original source record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation dependency is inferred from matching preset names; references are reconciled through a separate explicit map."
+    ]
+  },
+  "contributions": {
+    "framework": {
+      "advancementModel": "custom",
+      "tracks": [
+        {
+          "id": "grimdark.primary",
+          "name": "Bleak Rank",
+          "kind": "primary",
+          "stages": [
+            {
+              "id": "grimdark.primary.stage-01",
+              "name": "Ash Conscript",
+              "order": 0
+            },
+            {
+              "id": "grimdark.primary.stage-02",
+              "name": "Battle-Scarred Veteran",
+              "order": 1
+            },
+            {
+              "id": "grimdark.primary.stage-03",
+              "name": "Dread Captain",
+              "order": 2
+            },
+            {
+              "id": "grimdark.primary.stage-04",
+              "name": "Ashen Sovereign",
+              "order": 3
+            }
+          ]
+        }
+      ],
+      "advancementRules": [
+        {
+          "kind": "legacy-base-need",
+          "value": 115,
+          "interpretation": "preserved-uninterpreted"
+        }
+      ],
+      "customization": {
+        "legacyPresetName": "grimdark"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "progression_grimdark",
+      "kind": "definition",
+      "payload": {
+        "name": "Bleak Rank",
+        "baseNeed": 115,
+        "stages": [
+          {
+            "name": "Ash Conscript"
+          },
+          {
+            "name": "Battle-Scarred Veteran"
+          },
+          {
+            "name": "Dread Captain"
+          },
+          {
+            "name": "Ashen Sovereign"
+          }
+        ]
+      },
+      "provenance": {
+        "legacyId": "grimdark",
+        "legacyCategory": "legacy-preset",
+        "sourceFile": "data/presets.js",
+        "snapshotFile": "legacy-presets/grimdark.json",
+        "sourcePath": "progression",
+        "sourceHash": "cd02e5204b1e38508ba8da42edab36e36fac7b56d4b69bb7b5a5526b1db56a5e",
+        "alternateSources": [
+          {
+            "legacyId": "grimdark",
+            "legacyCategory": "legacy-progression-framework",
+            "sourceFile": "data/progression-frameworks.js",
+            "snapshotFile": "progression/grimdark.json",
+            "sourcePath": "progression",
+            "sourceHash": "f0632e6fca77ba70791ecd307eebbd49acad4b71dd20d5752e9b0c74d34295ea"
+          }
+        ]
+      }
+    },
+    "sourceHash": "f747d92af8c67ee84b45951c6d3b9cd5e2539bb3365a55fd9a789873f604bd48",
+    "sourcePayloadHash": "dab35c6176bd5f755d891b12efb3a5e1b3c1d260cd96346e8746c7522b4fbec4",
+    "legacyAliases": [
+      "grimdark"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "progression-frameworks",
+      "stageCount": 4,
+      "baseNeedClassification": "preserved-uninterpreted",
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "progression",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-stage-transition",
+        "check-prerequisites",
+        "resolve-advancement",
+        "record-progression-event"
+      ],
+      "executionReadiness": "mechanically_complete_assumption_bounded",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true,
+      "resolvedDesignDecisions": [
+        "runtime-transition-values",
+        "priority-or-conflict-policy"
+      ]
+    },
+    "mechanizationSourceHash": "3edeb64043c80f25bbf611e5a1156c7e86c7c43b561b4a3368c28223ba585c04",
+    "mechanicalCompletion": {
+      "completionVersion": "1.0.0",
+      "completionPhase": "H5.6k.1",
+      "completionMethod": "bounded_designed_completion",
+      "sourceFactsChanged": false,
+      "originalPayloadRetained": true,
+      "resolvedDecisions": [
+        {
+          "decision": "runtime-transition-values",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        },
+        {
+          "decision": "priority-or-conflict-policy",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        }
+      ],
+      "assumptions": [
+        "Generated behavior is a proposed standardized baseline, not recovered authorial intent.",
+        "No absent source fact, numerical resource pool, prerequisite, location coordinate, population or ownership is represented as source-defined.",
+        "Campaign-specific overrides may specialize this definition without changing the preserved legacy payload."
+      ],
+      "reviewStatus": "mechanically_complete_balance_or_context_review_required",
+      "requiresReview": true,
+      "transitionDefinition": {
+        "id": "content.progression-frameworks.grimdark",
+        "domain": "progression",
+        "stateModel": "campaign-scoped-authoritative-state",
+        "transactional": true,
+        "aiPolicy": "may_propose_and_narrate_but_engine_validates_and_commits",
+        "idempotency": "same_event_id_applied_once",
+        "stageTransitions": [
+          {
+            "stageId": "grimdark.primary.stage-01",
+            "nextStageId": "grimdark.primary.stage-02",
+            "order": 0,
+            "gate": "explicit_advancement_rule_or_authorized_manual_approval"
+          },
+          {
+            "stageId": "grimdark.primary.stage-02",
+            "nextStageId": "grimdark.primary.stage-03",
+            "order": 1,
+            "gate": "explicit_advancement_rule_or_authorized_manual_approval"
+          },
+          {
+            "stageId": "grimdark.primary.stage-03",
+            "nextStageId": "grimdark.primary.stage-04",
+            "order": 2,
+            "gate": "explicit_advancement_rule_or_authorized_manual_approval"
+          },
+          {
+            "stageId": "grimdark.primary.stage-04",
+            "nextStageId": null,
+            "order": 3,
+            "gate": "explicit_advancement_rule_or_authorized_manual_approval"
+          }
+        ],
+        "advancePolicy": {
+          "onlyNextOrderedStage": true,
+          "requirements": "evaluate_explicit_advancement_rules",
+          "uninterpretedLegacyRules": "preserve_as_data_and_do_not_execute_as_formula",
+          "missingRequirements": "authorized_manual_approval",
+          "skipStages": false,
+          "rollback": "explicit_campaign_event_only"
+        },
+        "conflictPolicy": "one progression transition per track per transaction; duplicate or competing transitions rejected"
+      },
+      "runtimeContract": "campaign-transition-v1"
+    }
+  }
+}

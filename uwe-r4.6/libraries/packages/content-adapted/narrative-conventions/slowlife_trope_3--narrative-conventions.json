@@ -1,0 +1,108 @@
+{
+  "id": "content.narrative-conventions.slowlife_trope_3",
+  "type": "narrative-convention",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Quiet daily life",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "narrative-conventions"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/narrative-conventions/slowlife_trope_3.json",
+    "legacyIds": [
+      "narrative-conventions:slowlife_trope_3"
+    ],
+    "legacyCategory": "narrative-conventions",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Narrative convention is narration-only; no simulation or character mechanics are inferred.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "convention": {
+      "kind": "trope",
+      "value": "Quiet daily life",
+      "label": "Quiet daily life",
+      "application": "narrative-only",
+      "customFields": {
+        "type": "trope",
+        "value": "Quiet daily life"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "slowlife_trope_3",
+      "kind": "definition",
+      "payload": {
+        "type": "trope",
+        "value": "Quiet daily life"
+      },
+      "provenance": {
+        "legacyId": "slowlife",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/slowlife.json",
+        "sourcePath": "lore.tropes.items[2]",
+        "sourceHash": "82376ecee34d3b020858ef4ff297c1d8c1afa846d310ddfdf12176690f136263"
+      }
+    },
+    "sourceHash": "447f21773ab6646b7b9400e248778b4189588d01355db70db6d786fe5ad50ea7",
+    "sourcePayloadHash": "08b4904a80db3035b7eaa8e8e9bfe7f04820b26d7cf34dacec3cecb6ce40e568",
+    "legacyAliases": [
+      "slowlife"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "narrative-conventions",
+      "sourceFile": "slowlife_trope_3.json",
+      "sourceFields": [
+        "type",
+        "value"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "08b4904a80db3035b7eaa8e8e9bfe7f04820b26d7cf34dacec3cecb6ce40e568"
+  }
+}

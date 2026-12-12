@@ -1,0 +1,109 @@
+{
+  "id": "content.calendars.seafaring",
+  "type": "calendar-model",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "seafaring calendar",
+  "description": "Calendar parameters migrated from the legacy preset bundle.",
+  "tags": [
+    "legacy-migrated",
+    "calendar"
+  ],
+  "provenance": {
+    "origin": "legacy-field-preservation",
+    "sourceFile": "libraries/content/legacy-field-preservation/seafaring_calendar.json",
+    "legacyIds": [
+      "legacy-field-preservation:seafaring_calendar"
+    ],
+    "legacyCategory": "legacy-preset-calendar",
+    "transformation": "h5.5g-calendar-model-adapter-v1",
+    "notes": [
+      "Only explicit calendar values are mapped. No leap-year, month, weekday, timezone or time-advancement rules are inferred.",
+      "The original preservation record is retained in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Associated legacy preset: seafaring. This association does not imply an active foundation dependency."
+    ]
+  },
+  "contributions": {
+    "calendar": {
+      "presetId": "seafaring",
+      "minutesPerDay": 1440,
+      "daysPerYear": 365,
+      "startYear": 1620,
+      "sourceSemanticNote": "Calendar model retained intact; canonical calendar schema not yet introduced."
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "seafaring_calendar",
+      "kind": "preserved-structured-field",
+      "payload": {
+        "value": {
+          "minutesPerDay": 1440,
+          "daysPerYear": 365,
+          "startYear": 1620
+        },
+        "semanticNote": "Calendar model retained intact; canonical calendar schema not yet introduced."
+      },
+      "provenance": {
+        "legacyId": "seafaring",
+        "legacyCategory": "legacy-preset",
+        "sourceFile": "data/presets.js",
+        "snapshotFile": "legacy-presets/seafaring.json",
+        "sourcePath": "calendar",
+        "sourceHash": "f870111a45a269ce3688b6fa66f2bf01ffa1030646c8e92e7fa99eb91dfce688"
+      }
+    },
+    "sourceHash": "a0fe9496559fdf5676751ae09e02d922e3b9df9ce3eebf6223f83d097472b7d4",
+    "sourcePayloadHash": "a9f8ca91beeb8363e45606d9c06858148e157134bf1e1c97ba4949c218896a80",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "legacy-field-preservation",
+      "sourceFile": "seafaring_calendar.json",
+      "sourceFields": [
+        "semanticNote",
+        "value"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "rawLegacyAliases": [
+      "seafaring_calendar"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "timekeeping",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-calendar-and-time-zone",
+        "advance-world-clock",
+        "evaluate-scheduled-events",
+        "record-time-transition"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "83b3d02ed0dcd047e584bdbaf80f12c208604e99cc266322fb47a5ad70887d17"
+  }
+}

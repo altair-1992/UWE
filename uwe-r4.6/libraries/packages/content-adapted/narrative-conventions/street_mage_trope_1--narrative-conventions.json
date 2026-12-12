@@ -1,0 +1,108 @@
+{
+  "id": "content.narrative-conventions.street_mage_trope_1",
+  "type": "narrative-convention",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Street corner spell",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "narrative-conventions"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/narrative-conventions/street_mage_trope_1.json",
+    "legacyIds": [
+      "narrative-conventions:street_mage_trope_1"
+    ],
+    "legacyCategory": "narrative-conventions",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Narrative convention is narration-only; no simulation or character mechanics are inferred.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "convention": {
+      "kind": "trope",
+      "value": "Street corner spell",
+      "label": "Street corner spell",
+      "application": "narrative-only",
+      "customFields": {
+        "type": "trope",
+        "value": "Street corner spell"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "street_mage_trope_1",
+      "kind": "definition",
+      "payload": {
+        "type": "trope",
+        "value": "Street corner spell"
+      },
+      "provenance": {
+        "legacyId": "street_mage",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/street_mage.json",
+        "sourcePath": "lore.tropes.items[0]",
+        "sourceHash": "ef697fb199c0ab1fc817ff17ac8d4c78a63e1d91cfe5dadde8debd18353894a8"
+      }
+    },
+    "sourceHash": "4b6ec2db6d17e4d2372d70d5ed7fd8bd76e69d758e5006088c7ede70631a9649",
+    "sourcePayloadHash": "3e8a9025adee0f4df11acfd9bd210e68580266e92aca28f3a8e8a6c0c1ab7292",
+    "legacyAliases": [
+      "street_mage"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "narrative-conventions",
+      "sourceFile": "street_mage_trope_1.json",
+      "sourceFields": [
+        "type",
+        "value"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "3e8a9025adee0f4df11acfd9bd210e68580266e92aca28f3a8e8a6c0c1ab7292"
+  }
+}

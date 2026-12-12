@@ -1,0 +1,186 @@
+{
+  "id": "content.locations.veil_hunter_places_1",
+  "type": "world-location",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Sanctum Bookshelf",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "locations"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/locations/veil_hunter_places_1.json",
+    "legacyIds": [
+      "locations:veil_hunter_places_1"
+    ],
+    "legacyCategory": "locations",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "No geographic structure or spatial mechanics are inferred beyond source fields.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "location": {
+      "name": "Sanctum Bookshelf",
+      "sourceCollection": "locations",
+      "sourceField": "places",
+      "customFields": {
+        "name": "Sanctum Bookshelf",
+        "sourceField": "places"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "veil_hunter_places_1",
+      "kind": "definition",
+      "payload": {
+        "name": "Sanctum Bookshelf",
+        "sourceField": "places"
+      },
+      "provenance": {
+        "legacyId": "veil_hunter",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/veil_hunter.json",
+        "sourcePath": "pool.places[0]",
+        "sourceHash": "ee220a117fece7d5cb5b81cdd121bd3502870f85ca589e55c6e73e841d175c60"
+      }
+    },
+    "sourceHash": "18284f817b8028f8712ef9268c8b43ef8dfdab51d184f42e92eef4e401b1d4cc",
+    "sourcePayloadHash": "a7bc8c4a8bef31d34284a74a91654246b030e1a0e64f62c2a4d4f1cf36b8767a",
+    "legacyAliases": [
+      "veil_hunter"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "locations",
+      "sourceFile": "veil_hunter_places_1.json",
+      "sourceFields": [
+        "name",
+        "sourceField"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "geography",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-spatial-identity",
+        "resolve-connections-and-access",
+        "read-campaign-control-state",
+        "emit-location-context"
+      ],
+      "executionReadiness": "mechanically_complete_assumption_bounded",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true,
+      "resolvedDesignDecisions": [
+        "runtime-transition-values",
+        "priority-or-conflict-policy"
+      ]
+    },
+    "mechanizationSourceHash": "a7bc8c4a8bef31d34284a74a91654246b030e1a0e64f62c2a4d4f1cf36b8767a",
+    "mechanicalCompletion": {
+      "completionVersion": "1.0.0",
+      "completionPhase": "H5.6k.1",
+      "completionMethod": "bounded_designed_completion",
+      "sourceFactsChanged": false,
+      "originalPayloadRetained": true,
+      "resolvedDecisions": [
+        {
+          "decision": "runtime-transition-values",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        },
+        {
+          "decision": "priority-or-conflict-policy",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        }
+      ],
+      "assumptions": [
+        "Generated behavior is a proposed standardized baseline, not recovered authorial intent.",
+        "No absent source fact, numerical resource pool, prerequisite, location coordinate, population or ownership is represented as source-defined.",
+        "Campaign-specific overrides may specialize this definition without changing the preserved legacy payload."
+      ],
+      "reviewStatus": "mechanically_complete_balance_or_context_review_required",
+      "requiresReview": true,
+      "transitionDefinition": {
+        "id": "content.locations.veil_hunter_places_1",
+        "domain": "geography",
+        "stateModel": "campaign-scoped-authoritative-state",
+        "transactional": true,
+        "aiPolicy": "may_propose_and_narrate_but_engine_validates_and_commits",
+        "idempotency": "same_event_id_applied_once",
+        "stateFields": [
+          "discovered",
+          "visited",
+          "currentOccupants",
+          "controllerId",
+          "condition",
+          "connectedLocationIds"
+        ],
+        "transitions": [
+          {
+            "event": "discover",
+            "guard": "location_exists",
+            "mutation": {
+              "discovered": true
+            }
+          },
+          {
+            "event": "enter",
+            "guard": "access_rules_pass_and_route_exists",
+            "mutation": "add_actor_to_currentOccupants"
+          },
+          {
+            "event": "leave",
+            "guard": "actor_present",
+            "mutation": "remove_actor_from_currentOccupants"
+          },
+          {
+            "event": "change_control",
+            "guard": "authorized_event_and_valid_controller",
+            "mutation": "set_controllerId"
+          },
+          {
+            "event": "change_condition",
+            "guard": "validated_world_event",
+            "mutation": "set_condition"
+          }
+        ],
+        "geographyPolicy": "coordinates_population_and_resources_are_source_defined_or_campaign_generated; never fabricate during transition"
+      },
+      "runtimeContract": "campaign-transition-v1"
+    }
+  }
+}

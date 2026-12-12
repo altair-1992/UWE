@@ -1,0 +1,109 @@
+{
+  "id": "content.calendars.wuxia",
+  "type": "calendar-model",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "wuxia calendar",
+  "description": "Calendar parameters migrated from the legacy preset bundle.",
+  "tags": [
+    "legacy-migrated",
+    "calendar"
+  ],
+  "provenance": {
+    "origin": "legacy-field-preservation",
+    "sourceFile": "libraries/content/legacy-field-preservation/wuxia_calendar.json",
+    "legacyIds": [
+      "legacy-field-preservation:wuxia_calendar"
+    ],
+    "legacyCategory": "legacy-preset-calendar",
+    "transformation": "h5.5g-calendar-model-adapter-v1",
+    "notes": [
+      "Only explicit calendar values are mapped. No leap-year, month, weekday, timezone or time-advancement rules are inferred.",
+      "The original preservation record is retained in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Associated legacy preset: wuxia. This association does not imply an active foundation dependency."
+    ]
+  },
+  "contributions": {
+    "calendar": {
+      "presetId": "wuxia",
+      "minutesPerDay": 1440,
+      "daysPerYear": 365,
+      "startYear": 907,
+      "sourceSemanticNote": "Calendar model retained intact; canonical calendar schema not yet introduced."
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "wuxia_calendar",
+      "kind": "preserved-structured-field",
+      "payload": {
+        "value": {
+          "minutesPerDay": 1440,
+          "daysPerYear": 365,
+          "startYear": 907
+        },
+        "semanticNote": "Calendar model retained intact; canonical calendar schema not yet introduced."
+      },
+      "provenance": {
+        "legacyId": "wuxia",
+        "legacyCategory": "legacy-preset",
+        "sourceFile": "data/presets.js",
+        "snapshotFile": "legacy-presets/wuxia.json",
+        "sourcePath": "calendar",
+        "sourceHash": "be9baccd999675907c4a9fe5e771693849b5236e8d9d00b907ba6cc949fc0814"
+      }
+    },
+    "sourceHash": "14534382d67c73f8e118d236284ae66bd1ec1f6f21a0b75527decf0164ff37c2",
+    "sourcePayloadHash": "5719094a8056af78b88d9ae89894f8970d661be17c364921196774fff3aaa7d3",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "legacy-field-preservation",
+      "sourceFile": "wuxia_calendar.json",
+      "sourceFields": [
+        "semanticNote",
+        "value"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "rawLegacyAliases": [
+      "wuxia_calendar"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "timekeeping",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-calendar-and-time-zone",
+        "advance-world-clock",
+        "evaluate-scheduled-events",
+        "record-time-transition"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "582b3794e2ef8a152379c75b252b6e00211ac8b96217fd4cf5d657b24810f5e1"
+  }
+}

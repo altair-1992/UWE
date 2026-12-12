@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "uwe://schemas/categories/foundation.schema.json",
+  "title": "UWE Foundation Package",
+  "description": "Foundation package defining broad world assumptions and capabilities.",
+  "allOf": [
+    {
+      "$ref": "uwe://schemas/content-package.schema.json"
+    }
+  ],
+  "properties": {
+    "type": {
+      "const": "foundation"
+    },
+    "contributions": {
+      "type": "object",
+      "required": [
+        "worldModel",
+        "capabilities"
+      ],
+      "properties": {
+        "worldModel": {
+          "type": "object",
+          "required": [
+            "model"
+          ],
+          "properties": {
+            "model": {
+              "enum": [
+                "open-world",
+                "planetary",
+                "plane",
+                "layered-realms",
+                "simulation",
+                "custom"
+              ]
+            },
+            "description": {
+              "type": "string"
+            },
+            "assumptions": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "additionalProperties": true
+        },
+        "capabilities": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "defaultRules": {
+          "$ref": "uwe://schemas/common-definitions.schema.json#/$defs/referenceList"
+        },
+        "defaultProgression": {
+          "$ref": "uwe://schemas/common-definitions.schema.json#/$defs/referenceList"
+        },
+        "defaultResources": {
+          "$ref": "uwe://schemas/common-definitions.schema.json#/$defs/referenceList"
+        },
+        "defaultSpecies": {
+          "$ref": "uwe://schemas/common-definitions.schema.json#/$defs/referenceList"
+        },
+        "defaultOrganizations": {
+          "$ref": "uwe://schemas/common-definitions.schema.json#/$defs/referenceList"
+        },
+        "creationDefaults": {
+          "type": "object"
+        },
+        "presentationDefaults": {
+          "type": "object"
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "required": [
+    "type",
+    "contributions"
+  ],
+  "unevaluatedProperties": false
+}

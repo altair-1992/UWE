@@ -1,0 +1,103 @@
+{
+  "id": "content.canon.floor_guardian_canon_3",
+  "type": "canon-entry",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "floor_guardian_canon_3",
+  "description": "",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/canon/floor_guardian_canon_3.json",
+    "legacyIds": [
+      "canon:floor_guardian_canon_3"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5a-direct-text-semantic-adapter-v1",
+    "notes": [
+      "Original source record retained without field loss in extensions.migrationRecord.",
+      "Authority/domain/category defaults are explicitly marked as migration classifications, not asserted source facts."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Legacy compatibility was not inferred where no explicit structured references existed."
+    ]
+  },
+  "contributions": {
+    "entry": {
+      "key": "floor_guardian_canon_3",
+      "statement": "Defeating a Guardian grants the climber floor-clear rewards.",
+      "authority": "provisional",
+      "scope": "variant",
+      "source": {
+        "type": "legacy-migration",
+        "id": "floor_guardian"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "floor_guardian_canon_3",
+      "kind": "definition",
+      "payload": {
+        "text": "Defeating a Guardian grants the climber floor-clear rewards.",
+        "scope": "variant"
+      },
+      "provenance": {
+        "legacyId": "floor_guardian",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/floor_guardian.json",
+        "sourcePath": "lore.canon.items[2]",
+        "sourceHash": "213a0803349e1794491b7f8e0e4cf87b87ffffc993efd1206e2b2dfdb8245a05"
+      }
+    },
+    "sourceHash": "c2679e9a531cbe7f1a21662f6f9b68c29a9b46f9d28e1fa88df22c5d7ce0e9bf",
+    "sourcePayloadHash": "94b4c91fe31f35c59c1680510c1fc787848f3129e0db7e2b6b0f3732984ec26e",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "canon",
+      "contributionKey": "entry",
+      "classification": "direct-text-field"
+    },
+    "rawLegacyAliases": [
+      "floor_guardian_canon_3"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "knowledge",
+      "subtype": null,
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "scope"
+        ],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-authority-and-scope",
+        "retrieve-context",
+        "apply-canon-or-lore-constraint",
+        "record-knowledge-reference"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "ccf644799e7d77143040d56a809c670bf009d41fa148669fc19331772343e70c"
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "id": "shadow_sovereign",
+  "kind": "variant-package-contribution",
+  "payload": {
+    "id": "shadow_sovereign",
+    "name": "Shadow Sovereign",
+    "tagline": "You command an army of shadows raised from the fallen.",
+    "worldName": "Gate Frontier — Shadow Sovereign",
+    "lore": {
+      "premise": "You awoke the power to extract shadows from the dead and command them as soldiers. Gate hunters fear your silent army, and the guilds want to control it.",
+      "canon": {
+        "mode": "append",
+        "items": [
+          "Shadow extraction lets you raise fallen foes as loyal shadow soldiers.",
+          "Each shadow retains a fraction of its former strength and skill.",
+          "The Shadow Sovereign title draws both worship and assassination attempts."
+        ]
+      },
+      "rules": {
+        "mode": "append",
+        "items": [
+          "Extracted shadows dissipate if you run out of mana.",
+          "Powerful foes resist extraction and may break free mid-battle."
+        ]
+      },
+      "tone": "Dark necromantic hunter power, silent army, guild politics.",
+      "tropes": {
+        "mode": "replace",
+        "items": [
+          "Shadow extraction",
+          "Shadow army",
+          "Sovereign title",
+          "Guild bounty"
+        ]
+      }
+    },
+    "traits": {
+      "labelA": "Shadow Rank",
+      "labelB": "Soldier Type",
+      "optionsA": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "knight",
+            "name": "Shadow Knight",
+            "mult": 1.25,
+            "weight": 6
+          },
+          {
+            "id": "berserker",
+            "name": "Shadow Berserker",
+            "mult": 1.35,
+            "weight": 4
+          }
+        ]
+      },
+      "optionsB": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "extractor",
+            "name": "Master Extractor",
+            "mult": 1.2,
+            "weight": 8
+          },
+          {
+            "id": "commander",
+            "name": "Army Commander",
+            "mult": 1.15,
+            "weight": 9
+          }
+        ]
+      }
+    },
+    "origins": {
+      "mode": "append",
+      "items": [
+        {
+          "name": "Weakest Hunter Awakened",
+          "stage": 0,
+          "resources": {}
+        },
+        {
+          "name": "Disgraced Guild Raider",
+          "stage": 1,
+          "resources": {}
+        }
+      ]
+    },
+    "pool": {
+      "bodies": [
+        "Shadow-Touched Frame",
+        "Silent Sovereign Build"
+      ],
+      "aptitudes": [
+        "Shadow Extraction",
+        "Undead Command"
+      ],
+      "techniques": [
+        "Shadow Bind",
+        "Army March"
+      ],
+      "professions": [
+        "Shadow Sovereign",
+        "Shadow General"
+      ],
+      "regions": [
+        "Gate Dungeon",
+        "Guild Headquarters"
+      ],
+      "places": [
+        "Shadow Vault",
+        "Sovereign Throne"
+      ]
+    },
+    "skin": {
+      "badge": "👥",
+      "titles": {
+        "start": "Shadow Sovereign"
+      }
+    },
+    "mainId": "system_gates"
+  },
+  "provenance": {
+    "legacyId": "shadow_sovereign",
+    "legacyCategory": "legacy-variant",
+    "sourceFile": "data/preset-variants.js",
+    "snapshotFile": "variants/shadow_sovereign.json",
+    "sourcePath": "",
+    "sourceHash": "a3eca951dc9941151d37285b6801f43ace4ea7dc8d2a4c034d7c8148809af11d"
+  }
+}

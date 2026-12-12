@@ -1,0 +1,179 @@
+{
+  "id": "content.story-premises.dungeon_survival",
+  "type": "story-premise",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Dungeon Survival",
+  "description": "The protagonist is trapped in a dangerous enclosed trial, ruin or hostile environment.",
+  "tags": [
+    "survival",
+    "legacy-migrated",
+    "story-premises"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/story-premises/dungeon_survival.json",
+    "legacyIds": [
+      "story-premises:dungeon_survival"
+    ],
+    "legacyCategory": "story-premises",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Story premise remains distinct from a starting scenario; source composition directives are preserved.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "premise": {
+      "name": "Dungeon Survival",
+      "description": "The protagonist is trapped in a dangerous enclosed trial, ruin or hostile environment.",
+      "category": "survival",
+      "categoryGroup": "special_conditions",
+      "compatibleWorlds": "*",
+      "requires": [],
+      "addsMechanics": [
+        "premise_dungeon_survival"
+      ],
+      "conflictsWith": [],
+      "overrides": [],
+      "ruleDirectives": [],
+      "creationFields": [],
+      "compatibilityMode": "warning",
+      "parameters": {
+        "intensity": "moderate",
+        "scope": "global"
+      },
+      "legacyPayload": {
+        "id": "dungeon_survival",
+        "name": "Dungeon Survival",
+        "description": "The protagonist is trapped in a dangerous enclosed trial, ruin or hostile environment.",
+        "type": "story_premise",
+        "category": "survival",
+        "compatibleWorlds": "*",
+        "addsMechanics": [
+          "premise_dungeon_survival"
+        ],
+        "tags": [
+          "survival"
+        ],
+        "conflictsWith": [],
+        "requires": [],
+        "overrides": [],
+        "ruleDirectives": [],
+        "creationFields": [],
+        "categoryGroup": "special_conditions",
+        "compatibilityMode": "warning",
+        "parameters": {
+          "intensity": "moderate",
+          "scope": "global"
+        }
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "dungeon_survival",
+      "kind": "story-premise",
+      "payload": {
+        "id": "dungeon_survival",
+        "name": "Dungeon Survival",
+        "description": "The protagonist is trapped in a dangerous enclosed trial, ruin or hostile environment.",
+        "type": "story_premise",
+        "category": "survival",
+        "compatibleWorlds": "*",
+        "addsMechanics": [
+          "premise_dungeon_survival"
+        ],
+        "tags": [
+          "survival"
+        ],
+        "conflictsWith": [],
+        "requires": [],
+        "overrides": [],
+        "ruleDirectives": [],
+        "creationFields": [],
+        "categoryGroup": "special_conditions",
+        "compatibilityMode": "warning",
+        "parameters": {
+          "intensity": "moderate",
+          "scope": "global"
+        }
+      },
+      "provenance": {
+        "legacyId": "dungeon_survival",
+        "legacyCategory": "story-premise",
+        "sourceFile": "engine/world-composition.js",
+        "snapshotFile": "story-premises/dungeon_survival.json",
+        "sourcePath": "",
+        "sourceHash": "b04616c631e4e12a102462cabefdf21cb8625c7e9cc4ca187d23bd8ffbb1a5f6"
+      }
+    },
+    "sourceHash": "0bacd80a9769d8fca5b996c0b32b24156c48725b2d06097e53fd4938b05c5aa9",
+    "sourcePayloadHash": "b04616c631e4e12a102462cabefdf21cb8625c7e9cc4ca187d23bd8ffbb1a5f6",
+    "legacyAliases": [
+      "dungeon_survival"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "story-premises",
+      "sourceFile": "dungeon_survival.json",
+      "sourceFields": [
+        "addsMechanics",
+        "category",
+        "categoryGroup",
+        "compatibilityMode",
+        "compatibleWorlds",
+        "conflictsWith",
+        "creationFields",
+        "description",
+        "id",
+        "name",
+        "overrides",
+        "parameters",
+        "requires",
+        "ruleDirectives",
+        "tags",
+        "type"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "c1bada6c0dde4b252cfafce56e04c13d53fe7f1b4a31c3d7e229d52ad844ba0b"
+  }
+}

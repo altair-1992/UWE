@@ -1,0 +1,107 @@
+{
+  "id": "content.canon.zombie_canon_2",
+  "type": "canon-entry",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "zombie_canon_2",
+  "description": "",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/canon/zombie_canon_2.json",
+    "legacyIds": [
+      "canon:zombie_canon_2"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5a-direct-text-semantic-adapter-v1",
+    "notes": [
+      "Original source record retained without field loss in extensions.migrationRecord.",
+      "Authority/domain/category defaults are explicitly marked as migration classifications, not asserted source facts."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Legacy compatibility was not inferred where no explicit structured references existed."
+    ]
+  },
+  "contributions": {
+    "entry": {
+      "key": "zombie_canon_2",
+      "statement": "Firearms are loud and draw crowds.",
+      "authority": "provisional",
+      "scope": "variant",
+      "source": {
+        "type": "legacy-migration",
+        "id": "zombie"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "zombie_canon_2",
+      "kind": "definition",
+      "payload": {
+        "text": "Firearms are loud and draw crowds.",
+        "scope": "variant"
+      },
+      "provenance": {
+        "legacyId": "zombie",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/zombie.json",
+        "sourcePath": "lore.canon.items[1]",
+        "sourceHash": "478217e597b35ff285d856c49d668c8c9b3e33137cfbda7fd64eb36ed1e0ad0a"
+      }
+    },
+    "sourceHash": "5e02792c59b0cbb8298e5516e8a938daf9a4c66d94d193e2c09e23c998b8cc27",
+    "sourcePayloadHash": "459a9a8cd4733c649b13c226734dc4af27fafc95949cd3ae2e6a3abf3192f716",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "canon",
+      "contributionKey": "entry",
+      "classification": "direct-text-field"
+    },
+    "rawLegacyAliases": [
+      "zombie_canon_2"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "knowledge",
+      "subtype": null,
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "scope"
+        ],
+        "keywordCandidates": {
+          "tags": [
+            "elemental-fire"
+          ],
+          "candidateEffectFamilies": [
+            "elemental-fire"
+          ],
+          "evidence": "name-description-and-preserved-payload-keyword-match"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-authority-and-scope",
+        "retrieve-context",
+        "apply-canon-or-lore-constraint",
+        "record-knowledge-reference"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "28bc569a0732fdb041e9e70362d07a3734a1121ae5efa0c225a8a24b77799c82"
+  }
+}

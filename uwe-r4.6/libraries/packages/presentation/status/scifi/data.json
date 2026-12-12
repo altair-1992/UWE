@@ -1,0 +1,102 @@
+{
+  "id": "status.scifi",
+  "type": "status-display",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "scifi status display",
+  "description": "Migrated Beta 2 presentation package: scifi status display.",
+  "provenance": {
+    "origin": "UWE Beta 2 legacy presentation",
+    "sourceFile": "data/genre-ui-dictionary.js",
+    "legacyIds": [
+      "genre-ui:scifi:status"
+    ],
+    "notes": "H5.3 semantic presentation migration. Original source snapshots remain immutable; CSS/runtime authority is not switched in this phase."
+  },
+  "dependencies": [],
+  "compatibility": {},
+  "status": "legacy-preserved",
+  "tags": [
+    "presentation",
+    "legacy-migrated",
+    "status-display"
+  ],
+  "definition": {
+    "indicators": {
+      "identityheading": {
+        "labelKey": "status.identityheading",
+        "display": "text",
+        "visibility": "when-relevant"
+      },
+      "vitalsheading": {
+        "labelKey": "status.vitalsheading",
+        "display": "text",
+        "visibility": "when-relevant"
+      },
+      "detailsheading": {
+        "labelKey": "status.detailsheading",
+        "display": "text",
+        "visibility": "when-relevant"
+      },
+      "xplabel": {
+        "labelKey": "status.xplabel",
+        "display": "text",
+        "visibility": "when-relevant"
+      },
+      "loclabel": {
+        "labelKey": "status.loclabel",
+        "display": "text",
+        "visibility": "when-relevant"
+      }
+    },
+    "layouts": {
+      "legacyStatusTabs": [
+        {
+          "id": "OVERVIEW",
+          "icon": "🧬",
+          "label": "Telemetry"
+        },
+        {
+          "id": "DETAILS",
+          "icon": "🦾",
+          "label": "Augments & Rig"
+        },
+        {
+          "id": "RELATIONSHIPS",
+          "icon": "💞",
+          "label": "Links & Partners"
+        },
+        {
+          "id": "HOUSE",
+          "icon": "🛸",
+          "label": "Crew & Ships"
+        },
+        {
+          "id": "TRIBULATION",
+          "icon": "📡",
+          "label": "Comms & Heat"
+        },
+        {
+          "id": "CHRONICLE",
+          "icon": "💾",
+          "label": "Op Milestones"
+        },
+        {
+          "id": "CYBER_LOADOUT",
+          "icon": "🔌",
+          "label": "Implants & Cells"
+        },
+        {
+          "id": "SECTOR_CLEARANCE",
+          "icon": "🪪",
+          "label": "Clearance & Ops"
+        }
+      ],
+      "headings": {
+        "identity": "🧬 OPERATIVE PROFILE & RIG",
+        "vitals": "🧬 METRICS, CELLS & CREDITS",
+        "details": "🧬 AUGMENTS, HARDWARE & LINKS"
+      }
+    }
+  }
+}

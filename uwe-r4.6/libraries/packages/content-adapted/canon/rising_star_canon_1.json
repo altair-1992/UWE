@@ -1,0 +1,103 @@
+{
+  "id": "content.canon.rising_star_canon_1",
+  "type": "canon-entry",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "rising_star_canon_1",
+  "description": "",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/canon/rising_star_canon_1.json",
+    "legacyIds": [
+      "canon:rising_star_canon_1"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5a-direct-text-semantic-adapter-v1",
+    "notes": [
+      "Original source record retained without field loss in extensions.migrationRecord.",
+      "Authority/domain/category defaults are explicitly marked as migration classifications, not asserted source facts."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Legacy compatibility was not inferred where no explicit structured references existed."
+    ]
+  },
+  "contributions": {
+    "entry": {
+      "key": "rising_star_canon_1",
+      "statement": "Academy rankings shift with every tournament and exam.",
+      "authority": "provisional",
+      "scope": "variant",
+      "source": {
+        "type": "legacy-migration",
+        "id": "rising_star"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "rising_star_canon_1",
+      "kind": "definition",
+      "payload": {
+        "text": "Academy rankings shift with every tournament and exam.",
+        "scope": "variant"
+      },
+      "provenance": {
+        "legacyId": "rising_star",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/rising_star.json",
+        "sourcePath": "lore.canon.items[0]",
+        "sourceHash": "4885f71a32ed4f4cb3920414f25d48064d0bdf549f4259e96e39a60f1597846b"
+      }
+    },
+    "sourceHash": "cfee036ac1efce26d14b59786bf75f2aa28566302cd9bf679327bd879bac5f1d",
+    "sourcePayloadHash": "3dc2a8a29cd31a5983f109c551443ffc411cd25058a630236a980599fbf70150",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "canon",
+      "contributionKey": "entry",
+      "classification": "direct-text-field"
+    },
+    "rawLegacyAliases": [
+      "rising_star_canon_1"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "knowledge",
+      "subtype": null,
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "scope"
+        ],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-authority-and-scope",
+        "retrieve-context",
+        "apply-canon-or-lore-constraint",
+        "record-knowledge-reference"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "8581ddfdc6003962910bf1ea510a6f26337a78987aafa65505f36dea03753844"
+  }
+}

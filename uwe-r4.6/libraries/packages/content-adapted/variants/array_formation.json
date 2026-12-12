@@ -1,0 +1,367 @@
+{
+  "id": "content.variants.array_formation",
+  "type": "variant",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Array Master",
+  "description": "Lines and formations shape reality — you are the architect.",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/variants/array_formation.json",
+    "legacyIds": [
+      "variants:array_formation"
+    ],
+    "legacyCategory": "variant-package-contribution",
+    "transformation": "h5.5b-variant-multi-registry-adapter-v1",
+    "notes": [
+      "Legacy mainId was resolved by exact match to one foundation legacyPresetId.",
+      "Legacy append/replace modes were translated to explicit merge policies where present; unspecified merge behavior defaults to conflict.",
+      "Skin data is retained as presentation; original record remains in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [
+    {
+      "id": "content.foundations.cultivation",
+      "optional": false,
+      "reason": "Resolved legacy mainId parent foundation."
+    }
+  ],
+  "compatibility": {
+    "foundations": [
+      "content.foundations.cultivation"
+    ],
+    "notes": [
+      "Resolved from legacy mainId 'cultivation'."
+    ]
+  },
+  "contributions": {
+    "parentFoundations": [
+      "content.foundations.cultivation"
+    ],
+    "mergePolicy": {
+      "content/lore/tropes": "replace",
+      "content/canon": "add",
+      "content/worldRules": "add",
+      "content/traits/optionsA": "add",
+      "content/traits/optionsB": "add",
+      "content/origins": "add",
+      "content/characterPools": "extend"
+    },
+    "content": {
+      "lore": {
+        "premise": "You master arrays and formations, drawing power from inscribed lines and geometric patterns. Array masters control battlefield terrain, seal enemies, and fortify sects.",
+        "tone": "Strategic, geometric, formation warfare.",
+        "tropes": {
+          "mode": "replace",
+          "items": [
+            "Array formation",
+            "Sealing talisman",
+            "Formation eye",
+            "Array master duel"
+          ]
+        }
+      },
+      "canon": {
+        "mode": "append",
+        "items": [
+          "Array formations can trap, protect, empower, or destroy based on design.",
+          "Array masters are valued in every sect for defense and offense.",
+          "Drawing arrays requires rare inks, precise geometry, and steady qi."
+        ]
+      },
+      "worldRules": {
+        "mode": "append",
+        "items": [
+          "Array power scales with inscription quality and qi infusion.",
+          "Breaking an enemy array disrupts their formation and morale."
+        ]
+      },
+      "traits": {
+        "labelA": "Array School",
+        "labelB": "Formation Role",
+        "optionsA": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "defensive",
+              "name": "Defensive Array",
+              "mult": 1.15,
+              "weight": 10
+            },
+            {
+              "id": "killing",
+              "name": "Killing Array",
+              "mult": 1.3,
+              "weight": 6
+            }
+          ]
+        },
+        "optionsB": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "array_architect",
+              "name": "Array Architect",
+              "mult": 1.2,
+              "weight": 8
+            },
+            {
+              "id": "breaker",
+              "name": "Array Breaker",
+              "mult": 1.25,
+              "weight": 7
+            }
+          ]
+        }
+      },
+      "origins": {
+        "mode": "append",
+        "items": [
+          {
+            "name": "Array Disciple",
+            "stage": 0,
+            "resources": {}
+          },
+          {
+            "name": "Formation Specialist",
+            "stage": 1,
+            "resources": {}
+          }
+        ]
+      },
+      "characterPools": {
+        "bodies": [
+          "Scholar Frame",
+          "Array Cultivator Build"
+        ],
+        "aptitudes": [
+          "Array Inscription",
+          "Formation Geometry"
+        ],
+        "techniques": [
+          "Seal Array",
+          "Formation Eye"
+        ],
+        "professions": [
+          "Array Master",
+          "Formation Specialist"
+        ],
+        "regions": [
+          "Array Pavilion",
+          "Sealing Grounds"
+        ],
+        "places": [
+          "Inscription Hall",
+          "Formation Testing Field"
+        ]
+      },
+      "scenarioContext": {
+        "tagline": "Lines and formations shape reality — you are the architect.",
+        "worldName": "Nine Firmaments Ascent — Array Master"
+      }
+    }
+  },
+  "presentation": {
+    "skin": {
+      "badge": "📐",
+      "titles": {
+        "start": "Array Master"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "array_formation",
+      "kind": "variant-package-contribution",
+      "payload": {
+        "id": "array_formation",
+        "name": "Array Master",
+        "tagline": "Lines and formations shape reality — you are the architect.",
+        "worldName": "Nine Firmaments Ascent — Array Master",
+        "lore": {
+          "premise": "You master arrays and formations, drawing power from inscribed lines and geometric patterns. Array masters control battlefield terrain, seal enemies, and fortify sects.",
+          "canon": {
+            "mode": "append",
+            "items": [
+              "Array formations can trap, protect, empower, or destroy based on design.",
+              "Array masters are valued in every sect for defense and offense.",
+              "Drawing arrays requires rare inks, precise geometry, and steady qi."
+            ]
+          },
+          "rules": {
+            "mode": "append",
+            "items": [
+              "Array power scales with inscription quality and qi infusion.",
+              "Breaking an enemy array disrupts their formation and morale."
+            ]
+          },
+          "tone": "Strategic, geometric, formation warfare.",
+          "tropes": {
+            "mode": "replace",
+            "items": [
+              "Array formation",
+              "Sealing talisman",
+              "Formation eye",
+              "Array master duel"
+            ]
+          }
+        },
+        "traits": {
+          "labelA": "Array School",
+          "labelB": "Formation Role",
+          "optionsA": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "defensive",
+                "name": "Defensive Array",
+                "mult": 1.15,
+                "weight": 10
+              },
+              {
+                "id": "killing",
+                "name": "Killing Array",
+                "mult": 1.3,
+                "weight": 6
+              }
+            ]
+          },
+          "optionsB": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "array_architect",
+                "name": "Array Architect",
+                "mult": 1.2,
+                "weight": 8
+              },
+              {
+                "id": "breaker",
+                "name": "Array Breaker",
+                "mult": 1.25,
+                "weight": 7
+              }
+            ]
+          }
+        },
+        "origins": {
+          "mode": "append",
+          "items": [
+            {
+              "name": "Array Disciple",
+              "stage": 0,
+              "resources": {}
+            },
+            {
+              "name": "Formation Specialist",
+              "stage": 1,
+              "resources": {}
+            }
+          ]
+        },
+        "pool": {
+          "bodies": [
+            "Scholar Frame",
+            "Array Cultivator Build"
+          ],
+          "aptitudes": [
+            "Array Inscription",
+            "Formation Geometry"
+          ],
+          "techniques": [
+            "Seal Array",
+            "Formation Eye"
+          ],
+          "professions": [
+            "Array Master",
+            "Formation Specialist"
+          ],
+          "regions": [
+            "Array Pavilion",
+            "Sealing Grounds"
+          ],
+          "places": [
+            "Inscription Hall",
+            "Formation Testing Field"
+          ]
+        },
+        "skin": {
+          "badge": "📐",
+          "titles": {
+            "start": "Array Master"
+          }
+        },
+        "mainId": "cultivation"
+      },
+      "provenance": {
+        "legacyId": "array_formation",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/array_formation.json",
+        "sourcePath": "",
+        "sourceHash": "aaa9c4391b755e8a3c63bd6df5b49b5207986a6cfbbd29e3a2dd627cd52346f9"
+      }
+    },
+    "sourceHash": "e119c0b3fa73fd3c0ac3c91f7d382e82daa48dc01147cc3e3cbfbd06c878ba66",
+    "sourcePayloadHash": "aaa9c4391b755e8a3c63bd6df5b49b5207986a6cfbbd29e3a2dd627cd52346f9",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "variants",
+      "legacyParent": "cultivation",
+      "classification": "multi-registry-contribution",
+      "mappedKeys": [
+        "lore",
+        "canon",
+        "worldRules",
+        "traits",
+        "origins",
+        "characterPools",
+        "scenarioContext"
+      ],
+      "mergePolicyCoverage": [
+        "content/lore/tropes",
+        "content/canon",
+        "content/worldRules",
+        "content/traits/optionsA",
+        "content/traits/optionsB",
+        "content/origins",
+        "content/characterPools"
+      ]
+    },
+    "rawLegacyAliases": [
+      "array_formation"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "world-variant",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-parent-and-compatibility",
+        "compose-variant-contributions",
+        "resolve-merge-policy"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "c73506b73272b14c3be2641aa55f21173f7b65c1d6e9f6eb522821c3f6752fec"
+  }
+}

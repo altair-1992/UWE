@@ -1,0 +1,365 @@
+{
+  "id": "content.variants.trench_conscript",
+  "type": "variant",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Trench Conscript",
+  "description": "The ash front eats recruits — you are still breathing.",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/variants/trench_conscript.json",
+    "legacyIds": [
+      "variants:trench_conscript"
+    ],
+    "legacyCategory": "variant-package-contribution",
+    "transformation": "h5.5b-variant-multi-registry-adapter-v1",
+    "notes": [
+      "Legacy mainId was resolved by exact match to one foundation legacyPresetId.",
+      "Legacy append/replace modes were translated to explicit merge policies where present; unspecified merge behavior defaults to conflict.",
+      "Skin data is retained as presentation; original record remains in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [
+    {
+      "id": "content.foundations.grimdark",
+      "optional": false,
+      "reason": "Resolved legacy mainId parent foundation."
+    }
+  ],
+  "compatibility": {
+    "foundations": [
+      "content.foundations.grimdark"
+    ],
+    "notes": [
+      "Resolved from legacy mainId 'grimdark'."
+    ]
+  },
+  "contributions": {
+    "parentFoundations": [
+      "content.foundations.grimdark"
+    ],
+    "mergePolicy": {
+      "content/lore/tropes": "add",
+      "content/canon": "add",
+      "content/worldRules": "add",
+      "content/traits/optionsA": "add",
+      "content/traits/optionsB": "add",
+      "content/origins": "add",
+      "content/characterPools": "extend"
+    },
+    "content": {
+      "lore": {
+        "premise": "You were drafted into the endless trench war on the ash front. Blight, dread, and iron rations are your daily fare, and survival is the only victory.",
+        "tone": "Bleak trench war, grim survival, dread and iron.",
+        "tropes": {
+          "mode": "append",
+          "items": [
+            "Trench warfare stalemate",
+            "Blight corruption",
+            "Dread commissar"
+          ]
+        }
+      },
+      "canon": {
+        "mode": "append",
+        "items": [
+          "Trench life is blight, mud, and constant dread with no end in sight.",
+          "Conscripts are expendable; officers care little for individual lives.",
+          "Relics from the ash are dangerous but can turn the tide of a battle."
+        ]
+      },
+      "worldRules": {
+        "mode": "append",
+        "items": [
+          "Blight exposure accumulates and eventually corrupts the unwarded.",
+          "Going over the top without hardened nerves breaks morale."
+        ]
+      },
+      "traits": {
+        "labelA": "Trench Role",
+        "labelB": "Blight Tolerance",
+        "optionsA": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "flag_bearer",
+              "name": "Flag-Bearer",
+              "mult": 1.15,
+              "weight": 9
+            },
+            {
+              "id": "trench_raider",
+              "name": "Trench Raider",
+              "mult": 1.25,
+              "weight": 6
+            }
+          ]
+        },
+        "optionsB": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "blight_scarred",
+              "name": "Blight-Scarred",
+              "mult": 1.05,
+              "weight": 14
+            },
+            {
+              "id": "hardened_nerves",
+              "name": "Hardened Nerves",
+              "mult": 1.1,
+              "weight": 10
+            }
+          ]
+        }
+      },
+      "origins": {
+        "mode": "append",
+        "items": [
+          {
+            "name": "Fresh Conscript",
+            "stage": 0,
+            "resources": {}
+          },
+          {
+            "name": "Veteran of Two Fronts",
+            "stage": 1,
+            "resources": {}
+          }
+        ]
+      },
+      "characterPools": {
+        "bodies": [
+          "Ash-Scarred Conscript Build",
+          "Iron-Clad Dread Frame"
+        ],
+        "aptitudes": [
+          "Blight & Dread Resistance",
+          "Ruthless Command"
+        ],
+        "techniques": [
+          "Trench Grapple & Strike",
+          "Ash-Ward Prayer"
+        ],
+        "professions": [
+          "Trench Conscript",
+          "Mercenary Cutthroat"
+        ],
+        "regions": [
+          "Blighted Trench Front",
+          "Ashen Citadel Wastes"
+        ],
+        "places": [
+          "Mud & Ash Redoubt",
+          "Siege Campfire"
+        ]
+      },
+      "scenarioContext": {
+        "tagline": "The ash front eats recruits — you are still breathing.",
+        "worldName": "Gravefire Crusade — Trench Conscript"
+      }
+    }
+  },
+  "presentation": {
+    "skin": {
+      "badge": "🩸",
+      "titles": {
+        "start": "Conscript"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "trench_conscript",
+      "kind": "variant-package-contribution",
+      "payload": {
+        "id": "trench_conscript",
+        "name": "Trench Conscript",
+        "tagline": "The ash front eats recruits — you are still breathing.",
+        "worldName": "Gravefire Crusade — Trench Conscript",
+        "lore": {
+          "premise": "You were drafted into the endless trench war on the ash front. Blight, dread, and iron rations are your daily fare, and survival is the only victory.",
+          "canon": {
+            "mode": "append",
+            "items": [
+              "Trench life is blight, mud, and constant dread with no end in sight.",
+              "Conscripts are expendable; officers care little for individual lives.",
+              "Relics from the ash are dangerous but can turn the tide of a battle."
+            ]
+          },
+          "rules": {
+            "mode": "append",
+            "items": [
+              "Blight exposure accumulates and eventually corrupts the unwarded.",
+              "Going over the top without hardened nerves breaks morale."
+            ]
+          },
+          "tone": "Bleak trench war, grim survival, dread and iron.",
+          "tropes": {
+            "mode": "append",
+            "items": [
+              "Trench warfare stalemate",
+              "Blight corruption",
+              "Dread commissar"
+            ]
+          }
+        },
+        "traits": {
+          "labelA": "Trench Role",
+          "labelB": "Blight Tolerance",
+          "optionsA": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "flag_bearer",
+                "name": "Flag-Bearer",
+                "mult": 1.15,
+                "weight": 9
+              },
+              {
+                "id": "trench_raider",
+                "name": "Trench Raider",
+                "mult": 1.25,
+                "weight": 6
+              }
+            ]
+          },
+          "optionsB": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "blight_scarred",
+                "name": "Blight-Scarred",
+                "mult": 1.05,
+                "weight": 14
+              },
+              {
+                "id": "hardened_nerves",
+                "name": "Hardened Nerves",
+                "mult": 1.1,
+                "weight": 10
+              }
+            ]
+          }
+        },
+        "origins": {
+          "mode": "append",
+          "items": [
+            {
+              "name": "Fresh Conscript",
+              "stage": 0,
+              "resources": {}
+            },
+            {
+              "name": "Veteran of Two Fronts",
+              "stage": 1,
+              "resources": {}
+            }
+          ]
+        },
+        "pool": {
+          "bodies": [
+            "Ash-Scarred Conscript Build",
+            "Iron-Clad Dread Frame"
+          ],
+          "aptitudes": [
+            "Blight & Dread Resistance",
+            "Ruthless Command"
+          ],
+          "techniques": [
+            "Trench Grapple & Strike",
+            "Ash-Ward Prayer"
+          ],
+          "professions": [
+            "Trench Conscript",
+            "Mercenary Cutthroat"
+          ],
+          "regions": [
+            "Blighted Trench Front",
+            "Ashen Citadel Wastes"
+          ],
+          "places": [
+            "Mud & Ash Redoubt",
+            "Siege Campfire"
+          ]
+        },
+        "skin": {
+          "badge": "🩸",
+          "titles": {
+            "start": "Conscript"
+          }
+        },
+        "mainId": "grimdark"
+      },
+      "provenance": {
+        "legacyId": "trench_conscript",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/trench_conscript.json",
+        "sourcePath": "",
+        "sourceHash": "333c35b2cfec5e5e23ef5ac5738e28e9c9b1db6fcd6541b7b8ebce0c5ff67be1"
+      }
+    },
+    "sourceHash": "61029562786a585ab5e87479520c17a1d41ca7b80a8f1b54ca143685fea62ec5",
+    "sourcePayloadHash": "333c35b2cfec5e5e23ef5ac5738e28e9c9b1db6fcd6541b7b8ebce0c5ff67be1",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "variants",
+      "legacyParent": "grimdark",
+      "classification": "multi-registry-contribution",
+      "mappedKeys": [
+        "lore",
+        "canon",
+        "worldRules",
+        "traits",
+        "origins",
+        "characterPools",
+        "scenarioContext"
+      ],
+      "mergePolicyCoverage": [
+        "content/lore/tropes",
+        "content/canon",
+        "content/worldRules",
+        "content/traits/optionsA",
+        "content/traits/optionsB",
+        "content/origins",
+        "content/characterPools"
+      ]
+    },
+    "rawLegacyAliases": [
+      "trench_conscript"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "world-variant",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-parent-and-compatibility",
+        "compose-variant-contributions",
+        "resolve-merge-policy"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "7938f69fd4792e8cbe09305fd6638a1d1ac9b0d1abecb8dcc4c178ea36717728"
+  }
+}

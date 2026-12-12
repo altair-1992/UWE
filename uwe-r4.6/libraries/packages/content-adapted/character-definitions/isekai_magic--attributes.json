@@ -1,0 +1,140 @@
+{
+  "id": "content.attributes.isekai_magic",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Mana Circle Mastery",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "attributes"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/attributes/isekai_magic.json",
+    "legacyIds": [
+      "attributes:isekai_magic"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "attribute",
+      "name": "Mana Circle Mastery",
+      "customFields": {
+        "legacyPayload": {
+          "id": "magic",
+          "name": "Mana Circle Mastery",
+          "base": 10
+        },
+        "sourceCollection": "attributes"
+      },
+      "attributes": [
+        {
+          "id": "magic",
+          "name": "Mana Circle Mastery",
+          "base": 10
+        }
+      ],
+      "mechanicalProfile": {
+        "domain": "attribute",
+        "operationalLifecycle": [
+          "validate-content-contract",
+          "resolve-context",
+          "expose-content-to-caller",
+          "record-use"
+        ],
+        "candidateEffectFamilies": [
+          "resource-magic"
+        ],
+        "completionStatus": "definition_ready_handler_required",
+        "assumptionsRequireReview": false
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "isekai_magic",
+      "kind": "definition",
+      "payload": {
+        "id": "magic",
+        "name": "Mana Circle Mastery",
+        "base": 10
+      },
+      "provenance": {
+        "legacyId": "isekai",
+        "legacyCategory": "legacy-preset",
+        "sourceFile": "data/presets.js",
+        "snapshotFile": "legacy-presets/isekai.json",
+        "sourcePath": "attributes[1]",
+        "sourceHash": "d07779b29f351523ffcf7093e96e86934f672602dfc72f78dfe7782dc88d9e62"
+      }
+    },
+    "sourceHash": "7d08c476eb957af5ac3d1daa1770031b60f3bb077b61ba8c9a718d7b042d3a7d",
+    "sourcePayloadHash": "e5129ee89c0929684d1db308bc82027c40007929cd34eda9fd5f18c1102b3305",
+    "legacyAliases": [
+      "isekai_magic"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "attributes",
+      "sourceFile": "isekai_magic.json",
+      "sourceFields": [
+        "base",
+        "id",
+        "name"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "attribute",
+      "subtype": "attribute",
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "adapted.attributes"
+        ],
+        "keywordCandidates": {
+          "tags": [
+            "resource-magic"
+          ],
+          "candidateEffectFamilies": [
+            "resource-magic"
+          ],
+          "evidence": "name-description-and-preserved-payload-keyword-match"
+        }
+      },
+      "executionLifecycle": [
+        "validate-content-contract",
+        "resolve-context",
+        "expose-content-to-caller",
+        "record-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "25740c843a1d5ee50c6c9d63c8ecdded08647694be22ce8a8fcfb613fab779c5"
+  }
+}

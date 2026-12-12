@@ -1,0 +1,390 @@
+{
+  "id": "content.variants.paradox_self",
+  "type": "variant",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Paradox Self",
+  "description": "You met yourself — and one of you shouldn't exist.",
+  "tags": [
+    "h5.6a-reconciled",
+    "temporal-mechanics-overlay",
+    "legacy-parent:time_timelines"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/variants/paradox_self.json",
+    "legacyIds": [
+      "variants:paradox_self",
+      "paradox_self"
+    ],
+    "legacyCategory": "variant-package-contribution",
+    "transformation": "h5.6a-cross-foundation-taxonomy-adapter-v1",
+    "notes": [
+      "Time Timelines is a temporal-mechanics layer, not a world foundation. It composes with a selected world foundation.",
+      "Full original source record retained in extensions.migrationRecord.",
+      "Cross-foundation compatibility is permissive; campaign composition must validate conflicts before activation."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "foundations": [
+      "content.foundations.cultivation",
+      "content.foundations.custom",
+      "content.foundations.grimdark",
+      "content.foundations.high_fantasy",
+      "content.foundations.low_fantasy",
+      "content.foundations.post_apocalyptic",
+      "content.foundations.scifi",
+      "content.foundations.seafaring",
+      "content.foundations.system_gates",
+      "content.foundations.tower_trials",
+      "content.foundations.urban_fantasy",
+      "content.foundations.wuxia"
+    ],
+    "notes": [
+      "Time Timelines is a temporal-mechanics layer, not a world foundation. It composes with a selected world foundation.",
+      "No foundation is silently selected as the sole parent."
+    ]
+  },
+  "contributions": {
+    "parentFoundations": [
+      "content.foundations.cultivation",
+      "content.foundations.custom",
+      "content.foundations.grimdark",
+      "content.foundations.high_fantasy",
+      "content.foundations.low_fantasy",
+      "content.foundations.post_apocalyptic",
+      "content.foundations.scifi",
+      "content.foundations.seafaring",
+      "content.foundations.system_gates",
+      "content.foundations.tower_trials",
+      "content.foundations.urban_fantasy",
+      "content.foundations.wuxia"
+    ],
+    "mergePolicy": {
+      "content/lore/tropes": "replace",
+      "content/canon": "add",
+      "content/worldRules": "add",
+      "content/traits/optionsA": "add",
+      "content/traits/optionsB": "add",
+      "content/origins": "add",
+      "content/characterPools": "extend"
+    },
+    "content": {
+      "lore": {
+        "premise": "You encountered your own past or future self. Now two versions of you occupy the same timeline, and reality is trying to correct the error.",
+        "tone": "Identity crisis, duplicate existence, reality correction.",
+        "tropes": {
+          "mode": "replace",
+          "items": [
+            "Future self meeting",
+            "Paradox decay",
+            "Self erasure",
+            "Timeline correction"
+          ]
+        }
+      },
+      "canon": {
+        "mode": "append",
+        "items": [
+          "Two versions of the same person cannot coexist without instability.",
+          "Paradox events erase nearby objects and memories.",
+          "One self must eventually yield — or both collapse."
+        ]
+      },
+      "worldRules": {
+        "mode": "append",
+        "items": [
+          "Direct contact between selves accelerates paradox decay.",
+          "Erasing your other self may erase you too."
+        ]
+      },
+      "traits": {
+        "labelA": "Self Variant",
+        "labelB": "Paradox Stage",
+        "optionsA": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "past_self",
+              "name": "Past Self",
+              "mult": 1.1,
+              "weight": 10
+            },
+            {
+              "id": "future_self",
+              "name": "Future Self",
+              "mult": 1.25,
+              "weight": 6
+            }
+          ]
+        },
+        "optionsB": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "merged_memory",
+              "name": "Merged Memory",
+              "mult": 1.15,
+              "weight": 9
+            },
+            {
+              "id": "fading_self",
+              "name": "Fading Self",
+              "mult": 0.9,
+              "weight": 15
+            }
+          ]
+        }
+      },
+      "origins": {
+        "mode": "append",
+        "items": [
+          {
+            "name": "Time Traveler",
+            "stage": 0,
+            "resources": {}
+          },
+          {
+            "name": "Paradox Survivor",
+            "stage": 1,
+            "resources": {}
+          }
+        ]
+      },
+      "characterPools": {
+        "bodies": [
+          "Dual-Existence Frame",
+          "Paradox-Scarred Build"
+        ],
+        "aptitudes": [
+          "Self Coordination",
+          "Paradox Resistance"
+        ],
+        "techniques": [
+          "Self Echo Strike",
+          "Timeline Overlap"
+        ],
+        "professions": [
+          "Paradox Self",
+          "Temporal Duplicate"
+        ],
+        "regions": [
+          "Paradox Zone",
+          "Self Overlap"
+        ],
+        "places": [
+          "Meeting Point",
+          "Erasure Threshold"
+        ]
+      },
+      "scenarioContext": {
+        "tagline": "You met yourself — and one of you shouldn't exist.",
+        "worldName": "Chronos Fracture — Paradox Self"
+      }
+    },
+    "presentation": {
+      "skin": {
+        "badge": "🪞",
+        "titles": {
+          "start": "Paradox Self"
+        }
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "paradox_self",
+      "kind": "variant-package-contribution",
+      "payload": {
+        "id": "paradox_self",
+        "name": "Paradox Self",
+        "tagline": "You met yourself — and one of you shouldn't exist.",
+        "worldName": "Chronos Fracture — Paradox Self",
+        "lore": {
+          "premise": "You encountered your own past or future self. Now two versions of you occupy the same timeline, and reality is trying to correct the error.",
+          "canon": {
+            "mode": "append",
+            "items": [
+              "Two versions of the same person cannot coexist without instability.",
+              "Paradox events erase nearby objects and memories.",
+              "One self must eventually yield — or both collapse."
+            ]
+          },
+          "rules": {
+            "mode": "append",
+            "items": [
+              "Direct contact between selves accelerates paradox decay.",
+              "Erasing your other self may erase you too."
+            ]
+          },
+          "tone": "Identity crisis, duplicate existence, reality correction.",
+          "tropes": {
+            "mode": "replace",
+            "items": [
+              "Future self meeting",
+              "Paradox decay",
+              "Self erasure",
+              "Timeline correction"
+            ]
+          }
+        },
+        "traits": {
+          "labelA": "Self Variant",
+          "labelB": "Paradox Stage",
+          "optionsA": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "past_self",
+                "name": "Past Self",
+                "mult": 1.1,
+                "weight": 10
+              },
+              {
+                "id": "future_self",
+                "name": "Future Self",
+                "mult": 1.25,
+                "weight": 6
+              }
+            ]
+          },
+          "optionsB": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "merged_memory",
+                "name": "Merged Memory",
+                "mult": 1.15,
+                "weight": 9
+              },
+              {
+                "id": "fading_self",
+                "name": "Fading Self",
+                "mult": 0.9,
+                "weight": 15
+              }
+            ]
+          }
+        },
+        "origins": {
+          "mode": "append",
+          "items": [
+            {
+              "name": "Time Traveler",
+              "stage": 0,
+              "resources": {}
+            },
+            {
+              "name": "Paradox Survivor",
+              "stage": 1,
+              "resources": {}
+            }
+          ]
+        },
+        "pool": {
+          "bodies": [
+            "Dual-Existence Frame",
+            "Paradox-Scarred Build"
+          ],
+          "aptitudes": [
+            "Self Coordination",
+            "Paradox Resistance"
+          ],
+          "techniques": [
+            "Self Echo Strike",
+            "Timeline Overlap"
+          ],
+          "professions": [
+            "Paradox Self",
+            "Temporal Duplicate"
+          ],
+          "regions": [
+            "Paradox Zone",
+            "Self Overlap"
+          ],
+          "places": [
+            "Meeting Point",
+            "Erasure Threshold"
+          ]
+        },
+        "skin": {
+          "badge": "🪞",
+          "titles": {
+            "start": "Paradox Self"
+          }
+        },
+        "mainId": "time_timelines"
+      },
+      "provenance": {
+        "legacyId": "paradox_self",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/paradox_self.json",
+        "sourcePath": "",
+        "sourceHash": "fad804ba78581140f35fb3fbe1bc4d92c2031d1917bf35679a88cb02c860deeb"
+      }
+    },
+    "sourceHash": "8597bd757dae2b506ece8457c91ce17a268f65f01f133fde6fe66f70b8bf07ae",
+    "sourcePayloadHash": "fad804ba78581140f35fb3fbe1bc4d92c2031d1917bf35679a88cb02c860deeb",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "variants",
+      "legacyParent": "time_timelines",
+      "classification": "temporal-mechanics-overlay",
+      "mappedKeys": [
+        "lore",
+        "canon",
+        "worldRules",
+        "traits",
+        "origins",
+        "characterPools",
+        "scenarioContext"
+      ],
+      "mergePolicyCoverage": [
+        "content/lore/tropes",
+        "content/canon",
+        "content/worldRules",
+        "content/traits/optionsA",
+        "content/traits/optionsB",
+        "content/origins",
+        "content/characterPools"
+      ],
+      "h5_6a": {
+        "taxonomyReason": "Time Timelines is a temporal-mechanics layer, not a world foundation. It composes with a selected world foundation.",
+        "runtimeActivation": "deferred-to-H5.6h"
+      }
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "world-variant",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-parent-and-compatibility",
+        "compose-variant-contributions",
+        "resolve-merge-policy"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "a7e6122f47e05e0309b3e98aa325bcfe0d79e93b5c1d0f7cd38e294e2ad5235e"
+  }
+}

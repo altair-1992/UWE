@@ -1,0 +1,108 @@
+{
+  "id": "content.narrative-conventions.nuclear_wasteland_trope_3",
+  "type": "narrative-convention",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Pre-fall relic",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "narrative-conventions"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/narrative-conventions/nuclear_wasteland_trope_3.json",
+    "legacyIds": [
+      "narrative-conventions:nuclear_wasteland_trope_3"
+    ],
+    "legacyCategory": "narrative-conventions",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Narrative convention is narration-only; no simulation or character mechanics are inferred.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "convention": {
+      "kind": "trope",
+      "value": "Pre-fall relic",
+      "label": "Pre-fall relic",
+      "application": "narrative-only",
+      "customFields": {
+        "type": "trope",
+        "value": "Pre-fall relic"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "nuclear_wasteland_trope_3",
+      "kind": "definition",
+      "payload": {
+        "type": "trope",
+        "value": "Pre-fall relic"
+      },
+      "provenance": {
+        "legacyId": "nuclear_wasteland",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/nuclear_wasteland.json",
+        "sourcePath": "lore.tropes.items[2]",
+        "sourceHash": "ab0741d24d64a5bf501bc43e78d6b5f695820697aeb9982f26eca9df96b8deba"
+      }
+    },
+    "sourceHash": "47e2fd0baa805f05f684897886da196e07c0bb6c592f8f087929f47ab97b15a7",
+    "sourcePayloadHash": "60875122084dedea8882545666dd718b8ac102f406a8957a5fbef2ea322a80a4",
+    "legacyAliases": [
+      "nuclear_wasteland"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "narrative-conventions",
+      "sourceFile": "nuclear_wasteland_trope_3.json",
+      "sourceFields": [
+        "type",
+        "value"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "60875122084dedea8882545666dd718b8ac102f406a8957a5fbef2ea322a80a4"
+  }
+}

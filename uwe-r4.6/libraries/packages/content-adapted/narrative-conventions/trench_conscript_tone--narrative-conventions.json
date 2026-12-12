@@ -1,0 +1,108 @@
+{
+  "id": "content.narrative-conventions.trench_conscript_tone",
+  "type": "narrative-convention",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Bleak trench war, grim survival, dread and iron.",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "narrative-conventions"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/narrative-conventions/trench_conscript_tone.json",
+    "legacyIds": [
+      "narrative-conventions:trench_conscript_tone"
+    ],
+    "legacyCategory": "narrative-conventions",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Narrative convention is narration-only; no simulation or character mechanics are inferred.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "convention": {
+      "kind": "tone",
+      "value": "Bleak trench war, grim survival, dread and iron.",
+      "text": "Bleak trench war, grim survival, dread and iron.",
+      "application": "narrative-only",
+      "customFields": {
+        "type": "tone",
+        "text": "Bleak trench war, grim survival, dread and iron."
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "trench_conscript_tone",
+      "kind": "definition",
+      "payload": {
+        "type": "tone",
+        "text": "Bleak trench war, grim survival, dread and iron."
+      },
+      "provenance": {
+        "legacyId": "trench_conscript",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/trench_conscript.json",
+        "sourcePath": "lore.tone",
+        "sourceHash": "333c35b2cfec5e5e23ef5ac5738e28e9c9b1db6fcd6541b7b8ebce0c5ff67be1"
+      }
+    },
+    "sourceHash": "d78f2b52839d3eb5ff89d828f55996acfd4c7c7874294bea68d9afc0d4bfab37",
+    "sourcePayloadHash": "7899b623f05bb550c8ca41b742dc4b1fd37ab64fea38b3d79bc43f52a71183c0",
+    "legacyAliases": [
+      "trench_conscript"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "narrative-conventions",
+      "sourceFile": "trench_conscript_tone.json",
+      "sourceFields": [
+        "text",
+        "type"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "1bd3886b620c576f45450f9da8079204ca7fb04010b15a9023194c5139820de3"
+  }
+}

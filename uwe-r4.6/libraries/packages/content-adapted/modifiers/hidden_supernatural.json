@@ -1,0 +1,232 @@
+{
+  "id": "content.modifiers.hidden_supernatural",
+  "type": "world-modifier",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Hidden Supernatural Society",
+  "description": "Supernatural communities conceal their existence from the public.",
+  "tags": [
+    "supernatural",
+    "hidden_world"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/modifiers/hidden_supernatural.json",
+    "legacyIds": [
+      "modifiers:hidden_supernatural"
+    ],
+    "legacyCategory": "world-modifier",
+    "transformation": "h5.4a-safe-modifier-envelope-v1",
+    "notes": [
+      "Original record is preserved byte-semantically in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "foundations": [
+      "urban_fantasy",
+      "custom"
+    ],
+    "notes": [
+      "Compatibility values retained as source values; identifier resolution is deferred to H5.4b."
+    ]
+  },
+  "contributions": {
+    "modifier": {
+      "scope": "mixed",
+      "contributions": {
+        "legacyPayload": {
+          "id": "hidden_supernatural",
+          "name": "Hidden Supernatural Society",
+          "description": "Supernatural communities conceal their existence from the public.",
+          "type": "world_modifier",
+          "compatibleWorlds": [
+            "urban_fantasy",
+            "custom"
+          ],
+          "addsMechanics": [
+            "masquerade",
+            "supernatural_societies"
+          ],
+          "ruleDirectives": [
+            "Supernatural groups maintain secrecy and manage exposure to the ordinary public."
+          ],
+          "tags": [
+            "supernatural",
+            "hidden_world"
+          ],
+          "conflictsWith": [],
+          "requires": [],
+          "overrides": [],
+          "creationFields": [],
+          "category": "supernatural",
+          "categoryGroup": "supernatural_species",
+          "compatibilityMode": "warning",
+          "parameters": {
+            "intensity": "moderate",
+            "scope": "global"
+          }
+        }
+      },
+      "compatibility": {
+        "mode": "warning",
+        "foundations": [
+          "urban_fantasy",
+          "custom"
+        ]
+      },
+      "conflicts": [],
+      "requirements": [],
+      "mergePolicy": {
+        "legacy": "add"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "hidden_supernatural",
+      "kind": "world-modifier",
+      "payload": {
+        "id": "hidden_supernatural",
+        "name": "Hidden Supernatural Society",
+        "description": "Supernatural communities conceal their existence from the public.",
+        "type": "world_modifier",
+        "compatibleWorlds": [
+          "urban_fantasy",
+          "custom"
+        ],
+        "addsMechanics": [
+          "masquerade",
+          "supernatural_societies"
+        ],
+        "ruleDirectives": [
+          "Supernatural groups maintain secrecy and manage exposure to the ordinary public."
+        ],
+        "tags": [
+          "supernatural",
+          "hidden_world"
+        ],
+        "conflictsWith": [],
+        "requires": [],
+        "overrides": [],
+        "creationFields": [],
+        "category": "supernatural",
+        "categoryGroup": "supernatural_species",
+        "compatibilityMode": "warning",
+        "parameters": {
+          "intensity": "moderate",
+          "scope": "global"
+        }
+      },
+      "provenance": {
+        "legacyId": "hidden_supernatural",
+        "legacyCategory": "world-modifier",
+        "sourceFile": "engine/world-composition.js",
+        "snapshotFile": "modifiers/hidden_supernatural.json",
+        "sourcePath": "",
+        "sourceHash": "ba1db13ba9a6391f39bddbc15a30ac41a7a922e9f30621aed4ed38fb3eec1084"
+      }
+    },
+    "sourceHash": "ec8e4e3476fa30248f71bdff9c2b0a46b13e761452cb308429787719a3c16b62",
+    "sourcePayloadHash": "ba1db13ba9a6391f39bddbc15a30ac41a7a922e9f30621aed4ed38fb3eec1084",
+    "rawLegacyAliases": [
+      "hidden_supernatural"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "world-system",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-compatibility",
+        "apply-modifier-policy",
+        "recompute-derived-world-capabilities",
+        "record-world-system-change"
+      ],
+      "executionReadiness": "mechanically_complete_assumption_bounded",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true,
+      "resolvedDesignDecisions": [
+        "runtime-transition-values",
+        "priority-or-conflict-policy"
+      ]
+    },
+    "mechanizationSourceHash": "294e21aa63fabcf52fb1d20bd93d311bdeb11703a221264d0e3a95ba7119087c",
+    "mechanicalCompletion": {
+      "completionVersion": "1.0.0",
+      "completionPhase": "H5.6k.1",
+      "completionMethod": "bounded_designed_completion",
+      "sourceFactsChanged": false,
+      "originalPayloadRetained": true,
+      "resolvedDecisions": [
+        {
+          "decision": "runtime-transition-values",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        },
+        {
+          "decision": "priority-or-conflict-policy",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        }
+      ],
+      "assumptions": [
+        "Generated behavior is a proposed standardized baseline, not recovered authorial intent.",
+        "No absent source fact, numerical resource pool, prerequisite, location coordinate, population or ownership is represented as source-defined.",
+        "Campaign-specific overrides may specialize this definition without changing the preserved legacy payload."
+      ],
+      "reviewStatus": "mechanically_complete_balance_or_context_review_required",
+      "requiresReview": true,
+      "transitionDefinition": {
+        "id": "content.modifiers.hidden_supernatural",
+        "domain": "world-system",
+        "stateModel": "campaign-scoped-authoritative-state",
+        "transactional": true,
+        "aiPolicy": "may_propose_and_narrate_but_engine_validates_and_commits",
+        "idempotency": "same_event_id_applied_once",
+        "activation": {
+          "mode": "campaign_configuration_toggle",
+          "default": "inactive_unless_selected_or_explicitly_enabled",
+          "stateField": "worldSystems.hidden_supernatural_society.active"
+        },
+        "transitions": [
+          {
+            "event": "enable",
+            "from": [
+              false
+            ],
+            "to": true
+          },
+          {
+            "event": "disable",
+            "from": [
+              true
+            ],
+            "to": false
+          }
+        ],
+        "effects": "only declared feature contributions; no implied numeric effects",
+        "conflictPolicy": "merge_non_conflicting; same-key conflict resolved by campaign override > modifier > variant > foundation > global; equal-priority conflict blocks commit and emits diagnostic"
+      },
+      "runtimeContract": "campaign-transition-v1"
+    }
+  }
+}

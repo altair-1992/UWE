@@ -1,0 +1,105 @@
+{
+  "id": "content.lore.post_apocalyptic_premise",
+  "type": "lore-entry",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Ruinborn Wasteland",
+  "description": "",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/lore/post_apocalyptic_premise.json",
+    "legacyIds": [
+      "lore:post_apocalyptic_premise"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5a-direct-text-semantic-adapter-v1",
+    "notes": [
+      "Original source record retained without field loss in extensions.migrationRecord.",
+      "Authority/domain/category defaults are explicitly marked as migration classifications, not asserted source facts."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Legacy compatibility was not inferred where no explicit structured references existed."
+    ]
+  },
+  "contributions": {
+    "entry": {
+      "key": "post_apocalyptic_premise",
+      "title": "Ruinborn Wasteland",
+      "body": "Forty years after the Ashfall, cities lie in ruins and the sky is a permanent haze. Survivors live in enclaves, roaming crews and convoys, trading water, scrap and ammunition. Pre-collapse vaults and facilities hold both salvation and the secrets of what went wrong.",
+      "category": "legacy-preset",
+      "tags": [],
+      "visibility": "known",
+      "retrievalHints": [
+        "legacy-preset"
+      ]
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "post_apocalyptic_premise",
+      "kind": "definition",
+      "payload": {
+        "title": "Ruinborn Wasteland",
+        "text": "Forty years after the Ashfall, cities lie in ruins and the sky is a permanent haze. Survivors live in enclaves, roaming crews and convoys, trading water, scrap and ammunition. Pre-collapse vaults and facilities hold both salvation and the secrets of what went wrong.",
+        "scope": "legacy-preset"
+      },
+      "provenance": {
+        "legacyId": "post_apocalyptic",
+        "legacyCategory": "legacy-preset",
+        "sourceFile": "data/presets.js",
+        "snapshotFile": "legacy-presets/post_apocalyptic.json",
+        "sourcePath": "lore.premise",
+        "sourceHash": "9971a4f3a6689de3aace9fa1c0f31e64e7f6ec9d3b686ddc6cdefa60834d5022"
+      }
+    },
+    "sourceHash": "6a3232aab9ac2bb41e6f24d277b7e54283c7464de9cbc8f1dd91f3f075091a97",
+    "sourcePayloadHash": "9b9b795974eaa6842dcdf9347173f5fa84d3fc6318b8491da0ceb0db2dc46a53",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "lore",
+      "contributionKey": "entry",
+      "classification": "direct-text-field"
+    },
+    "rawLegacyAliases": [
+      "post_apocalyptic_premise"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "knowledge",
+      "subtype": null,
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "scope"
+        ],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-authority-and-scope",
+        "retrieve-context",
+        "apply-canon-or-lore-constraint",
+        "record-knowledge-reference"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "2eb0199a02fc076c72c28559404da1e2b304b94cf6acc41cd62a4a4770ce56f4"
+  }
+}

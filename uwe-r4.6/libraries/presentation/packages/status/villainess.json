@@ -1,0 +1,102 @@
+{
+  "id": "status.villainess",
+  "type": "status-display",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "villainess status display",
+  "description": "Migrated Beta 2 presentation package: villainess status display.",
+  "provenance": {
+    "origin": "UWE Beta 2 legacy presentation",
+    "sourceFile": "data/genre-ui-dictionary.js",
+    "legacyIds": [
+      "genre-ui:villainess:status"
+    ],
+    "notes": "H5.3 semantic presentation migration. Original source snapshots remain immutable; CSS/runtime authority is not switched in this phase."
+  },
+  "dependencies": [],
+  "compatibility": {},
+  "status": "legacy-preserved",
+  "tags": [
+    "presentation",
+    "legacy-migrated",
+    "status-display"
+  ],
+  "definition": {
+    "indicators": {
+      "identityheading": {
+        "labelKey": "status.identityheading",
+        "display": "text",
+        "visibility": "when-relevant"
+      },
+      "vitalsheading": {
+        "labelKey": "status.vitalsheading",
+        "display": "text",
+        "visibility": "when-relevant"
+      },
+      "detailsheading": {
+        "labelKey": "status.detailsheading",
+        "display": "text",
+        "visibility": "when-relevant"
+      },
+      "xplabel": {
+        "labelKey": "status.xplabel",
+        "display": "text",
+        "visibility": "when-relevant"
+      },
+      "loclabel": {
+        "labelKey": "status.loclabel",
+        "display": "text",
+        "visibility": "when-relevant"
+      }
+    },
+    "layouts": {
+      "legacyStatusTabs": [
+        {
+          "id": "OVERVIEW",
+          "icon": "👑",
+          "label": "Lady’s Card"
+        },
+        {
+          "id": "DETAILS",
+          "icon": "💍",
+          "label": "Accomplishments & Keepsakes"
+        },
+        {
+          "id": "RELATIONSHIPS",
+          "icon": "💞",
+          "label": "Suitors & Allies"
+        },
+        {
+          "id": "HOUSE",
+          "icon": "🏰",
+          "label": "House & Estate"
+        },
+        {
+          "id": "TRIBULATION",
+          "icon": "⚠️",
+          "label": "Doom Flags"
+        },
+        {
+          "id": "CHRONICLE",
+          "icon": "🌹",
+          "label": "Court Deeds"
+        },
+        {
+          "id": "GARRISON_SUPPLY",
+          "icon": "💰",
+          "label": "Household & Funds"
+        },
+        {
+          "id": "FEALTY_OATHS",
+          "icon": "🤝",
+          "label": "Alliances & Treaties"
+        }
+      ],
+      "headings": {
+        "identity": "🌹 BIRTHRIGHT, STRENGTH & AIM",
+        "vitals": "🌹 POISE, FUNDS & FAVOR",
+        "details": "🌹 ACCOMPLISHMENTS, ALLIES & FLAGS"
+      }
+    }
+  }
+}

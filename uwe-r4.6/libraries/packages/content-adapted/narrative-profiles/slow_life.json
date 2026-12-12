@@ -1,0 +1,149 @@
+{
+  "id": "content.narrative-profiles.slow_life",
+  "type": "narrative-profile",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Slow Life",
+  "description": "Legacy narrative style: Slow Life.",
+  "tags": [
+    "slice_of_life",
+    "low_urgency"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/narrative-profiles/slow_life.json",
+    "legacyIds": [
+      "narrative-profile:slow_life"
+    ],
+    "legacyCategory": "narrative-profile",
+    "transformation": "h5.5d-narrative-profile-adapter-v1",
+    "notes": [
+      "Narrative profile is presentation-only; it does not modify world mechanics or simulation outcomes.",
+      "Required voice value \"unspecified\" is an adapter placeholder because no legacy voice field exists.",
+      "Legacy controls are preserved without reinterpreting their scale or semantics beyond their original keys."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Legacy compatibleWorlds=\"*\" indicates no foundation restriction."
+    ]
+  },
+  "contributions": {
+    "profile": {
+      "name": "Slow Life",
+      "voice": "unspecified",
+      "tone": [],
+      "constraints": [],
+      "styleRefs": [],
+      "controls": {},
+      "legacyMetadata": {
+        "type": "narrative_style",
+        "category": "general",
+        "categoryGroup": "special_conditions",
+        "compatibilityMode": "warning",
+        "parameters": {
+          "intensity": "moderate",
+          "scope": "global"
+        },
+        "compatibleWorlds": "*"
+      },
+      "adapterMetadata": {
+        "voiceStatus": "not-specified-in-legacy",
+        "voiceValueIsPlaceholder": true,
+        "toneStatus": "not-inferred-from-tags",
+        "controlsStatus": "no-legacy-controls",
+        "presentationOnly": true
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "slow_life",
+      "kind": "narrative-profile",
+      "payload": {
+        "id": "slow_life",
+        "name": "Slow Life",
+        "type": "narrative_style",
+        "compatibleWorlds": "*",
+        "tags": [
+          "slice_of_life",
+          "low_urgency"
+        ],
+        "conflictsWith": [],
+        "requires": [],
+        "overrides": [],
+        "addsMechanics": [],
+        "ruleDirectives": [],
+        "creationFields": [],
+        "category": "general",
+        "categoryGroup": "special_conditions",
+        "compatibilityMode": "warning",
+        "parameters": {
+          "intensity": "moderate",
+          "scope": "global"
+        },
+        "description": "Legacy narrative style: Slow Life.",
+        "controls": {},
+        "source": {
+          "type": "legacy_narrative_registry",
+          "id": "slow_life"
+        }
+      },
+      "provenance": {
+        "legacyId": "slow_life",
+        "legacyCategory": "narrative-profile",
+        "sourceFile": "engine/creation-extension-system.js",
+        "snapshotFile": "narrative/slow_life.json",
+        "sourcePath": "",
+        "sourceHash": "bfbc6f220c87d5b1f4f775e34cd61dcd81e894e12415a1eca9b0e92482a73680"
+      }
+    },
+    "sourceHash": "5d4f43f61ce317d0daeddceb08275d20567c7b885c7f4fa59ecc61826da9923e",
+    "sourcePayloadHash": "bfbc6f220c87d5b1f4f775e34cd61dcd81e894e12415a1eca9b0e92482a73680",
+    "legacyAliases": [
+      "slow_life"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "narrative-profiles",
+      "snapshotFile": "libraries/legacy-snapshots/narrative/slow_life.json",
+      "snapshotPayloadHash": "bfbc6f220c87d5b1f4f775e34cd61dcd81e894e12415a1eca9b0e92482a73680",
+      "controlKeys": [],
+      "controlMetricCount": 0,
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "3b57cc7c8565873cd2e8e470a0bf20ef526578997dac45a98cd57058cba54068"
+  }
+}

@@ -1,0 +1,186 @@
+{
+  "id": "content.locations.royal_inquisitor_places_1",
+  "type": "world-location",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Ossuary Chapel",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "locations"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/locations/royal_inquisitor_places_1.json",
+    "legacyIds": [
+      "locations:royal_inquisitor_places_1"
+    ],
+    "legacyCategory": "locations",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "No geographic structure or spatial mechanics are inferred beyond source fields.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "location": {
+      "name": "Ossuary Chapel",
+      "sourceCollection": "locations",
+      "sourceField": "places",
+      "customFields": {
+        "name": "Ossuary Chapel",
+        "sourceField": "places"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "royal_inquisitor_places_1",
+      "kind": "definition",
+      "payload": {
+        "name": "Ossuary Chapel",
+        "sourceField": "places"
+      },
+      "provenance": {
+        "legacyId": "royal_inquisitor",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/royal_inquisitor.json",
+        "sourcePath": "pool.places[0]",
+        "sourceHash": "0973ecb7cd39a52cea8ee290312ab69a52b4d3e0fff0cf7d4c95fae28b749114"
+      }
+    },
+    "sourceHash": "10b9f239c481ce5bffdbef1819703546219d3bc5560229ad7f0bea0ff8a7f5c7",
+    "sourcePayloadHash": "416eb937bd124d439f2de5cf6eb68cec1478ad4d28a2c2515026ac862cbbc044",
+    "legacyAliases": [
+      "royal_inquisitor"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "locations",
+      "sourceFile": "royal_inquisitor_places_1.json",
+      "sourceFields": [
+        "name",
+        "sourceField"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "geography",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-spatial-identity",
+        "resolve-connections-and-access",
+        "read-campaign-control-state",
+        "emit-location-context"
+      ],
+      "executionReadiness": "mechanically_complete_assumption_bounded",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true,
+      "resolvedDesignDecisions": [
+        "runtime-transition-values",
+        "priority-or-conflict-policy"
+      ]
+    },
+    "mechanizationSourceHash": "416eb937bd124d439f2de5cf6eb68cec1478ad4d28a2c2515026ac862cbbc044",
+    "mechanicalCompletion": {
+      "completionVersion": "1.0.0",
+      "completionPhase": "H5.6k.1",
+      "completionMethod": "bounded_designed_completion",
+      "sourceFactsChanged": false,
+      "originalPayloadRetained": true,
+      "resolvedDecisions": [
+        {
+          "decision": "runtime-transition-values",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        },
+        {
+          "decision": "priority-or-conflict-policy",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        }
+      ],
+      "assumptions": [
+        "Generated behavior is a proposed standardized baseline, not recovered authorial intent.",
+        "No absent source fact, numerical resource pool, prerequisite, location coordinate, population or ownership is represented as source-defined.",
+        "Campaign-specific overrides may specialize this definition without changing the preserved legacy payload."
+      ],
+      "reviewStatus": "mechanically_complete_balance_or_context_review_required",
+      "requiresReview": true,
+      "transitionDefinition": {
+        "id": "content.locations.royal_inquisitor_places_1",
+        "domain": "geography",
+        "stateModel": "campaign-scoped-authoritative-state",
+        "transactional": true,
+        "aiPolicy": "may_propose_and_narrate_but_engine_validates_and_commits",
+        "idempotency": "same_event_id_applied_once",
+        "stateFields": [
+          "discovered",
+          "visited",
+          "currentOccupants",
+          "controllerId",
+          "condition",
+          "connectedLocationIds"
+        ],
+        "transitions": [
+          {
+            "event": "discover",
+            "guard": "location_exists",
+            "mutation": {
+              "discovered": true
+            }
+          },
+          {
+            "event": "enter",
+            "guard": "access_rules_pass_and_route_exists",
+            "mutation": "add_actor_to_currentOccupants"
+          },
+          {
+            "event": "leave",
+            "guard": "actor_present",
+            "mutation": "remove_actor_from_currentOccupants"
+          },
+          {
+            "event": "change_control",
+            "guard": "authorized_event_and_valid_controller",
+            "mutation": "set_controllerId"
+          },
+          {
+            "event": "change_condition",
+            "guard": "validated_world_event",
+            "mutation": "set_condition"
+          }
+        ],
+        "geographyPolicy": "coordinates_population_and_resources_are_source_defined_or_campaign_generated; never fabricate during transition"
+      },
+      "runtimeContract": "campaign-transition-v1"
+    }
+  }
+}

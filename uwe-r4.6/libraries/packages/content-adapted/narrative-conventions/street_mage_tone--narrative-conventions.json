@@ -1,0 +1,108 @@
+{
+  "id": "content.narrative-conventions.street_mage_tone",
+  "type": "narrative-convention",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Street-level magic, occult hustle, Veil-adjacent life.",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "narrative-conventions"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/narrative-conventions/street_mage_tone.json",
+    "legacyIds": [
+      "narrative-conventions:street_mage_tone"
+    ],
+    "legacyCategory": "narrative-conventions",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Narrative convention is narration-only; no simulation or character mechanics are inferred.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "convention": {
+      "kind": "tone",
+      "value": "Street-level magic, occult hustle, Veil-adjacent life.",
+      "text": "Street-level magic, occult hustle, Veil-adjacent life.",
+      "application": "narrative-only",
+      "customFields": {
+        "type": "tone",
+        "text": "Street-level magic, occult hustle, Veil-adjacent life."
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "street_mage_tone",
+      "kind": "definition",
+      "payload": {
+        "type": "tone",
+        "text": "Street-level magic, occult hustle, Veil-adjacent life."
+      },
+      "provenance": {
+        "legacyId": "street_mage",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/street_mage.json",
+        "sourcePath": "lore.tone",
+        "sourceHash": "ef697fb199c0ab1fc817ff17ac8d4c78a63e1d91cfe5dadde8debd18353894a8"
+      }
+    },
+    "sourceHash": "ff0de5eb79d3bc587d3c188016ccb5fdd70080c312dbee7ca56d6a322e99ea1b",
+    "sourcePayloadHash": "d86a9f9aa9c354c2d57bc69b80d60610be17fbc9ba9bb2c3714b4c76d9defd0a",
+    "legacyAliases": [
+      "street_mage"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "narrative-conventions",
+      "sourceFile": "street_mage_tone.json",
+      "sourceFields": [
+        "text",
+        "type"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "bd1fb253fedc2ae549fafbf1ee30032336e14329e3575782a2690c2284d037e1"
+  }
+}

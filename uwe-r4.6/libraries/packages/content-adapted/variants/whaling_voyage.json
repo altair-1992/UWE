@@ -1,0 +1,367 @@
+{
+  "id": "content.variants.whaling_voyage",
+  "type": "variant",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Whaling Voyage",
+  "description": "Harpoon the leviathan. Render the oil. Pray you return.",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/variants/whaling_voyage.json",
+    "legacyIds": [
+      "variants:whaling_voyage"
+    ],
+    "legacyCategory": "variant-package-contribution",
+    "transformation": "h5.5b-variant-multi-registry-adapter-v1",
+    "notes": [
+      "Legacy mainId was resolved by exact match to one foundation legacyPresetId.",
+      "Legacy append/replace modes were translated to explicit merge policies where present; unspecified merge behavior defaults to conflict.",
+      "Skin data is retained as presentation; original record remains in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [
+    {
+      "id": "content.foundations.seafaring",
+      "optional": false,
+      "reason": "Resolved legacy mainId parent foundation."
+    }
+  ],
+  "compatibility": {
+    "foundations": [
+      "content.foundations.seafaring"
+    ],
+    "notes": [
+      "Resolved from legacy mainId 'seafaring'."
+    ]
+  },
+  "contributions": {
+    "parentFoundations": [
+      "content.foundations.seafaring"
+    ],
+    "mergePolicy": {
+      "content/lore/tropes": "replace",
+      "content/canon": "add",
+      "content/worldRules": "add",
+      "content/traits/optionsA": "add",
+      "content/traits/optionsB": "add",
+      "content/origins": "add",
+      "content/characterPools": "extend"
+    },
+    "content": {
+      "lore": {
+        "premise": "You crew a whaling ship hunting leviathans for oil, bone, and ambergris. The voyage lasts years, the seas are cruel, and the leviathans fight back.",
+        "tone": "Leviathan hunting, long voyages, Ahabian obsession.",
+        "tropes": {
+          "mode": "replace",
+          "items": [
+            "Harpoon gun",
+            "Leviathan chase",
+            "Try-works render",
+            "White whale obsession"
+          ]
+        }
+      },
+      "canon": {
+        "mode": "append",
+        "items": [
+          "Whaling ships are floating factories — blubber is rendered into oil on deck.",
+          "Leviathans are intelligent, vengeful, and dangerous to harpoon.",
+          "Whale oil lights every city lamp in the civilized world."
+        ]
+      },
+      "worldRules": {
+        "mode": "append",
+        "items": [
+          "A harpooned leviathan can drag a ship under in minutes.",
+          "Long voyages mean scurvy, mutiny, and madness."
+        ]
+      },
+      "traits": {
+        "labelA": "Boat Role",
+        "labelB": "Voyage Stage",
+        "optionsA": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "harpooner",
+              "name": "Harpooner",
+              "mult": 1.25,
+              "weight": 7
+            },
+            {
+              "id": "line_coiler",
+              "name": "Line Coiler",
+              "mult": 1.1,
+              "weight": 12
+            }
+          ]
+        },
+        "optionsB": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "oil_render",
+              "name": "Oil Renderer",
+              "mult": 1.05,
+              "weight": 15
+            },
+            {
+              "id": "lookout",
+              "name": "Crow's Nest Lookout",
+              "mult": 1.15,
+              "weight": 9
+            }
+          ]
+        }
+      },
+      "origins": {
+        "mode": "append",
+        "items": [
+          {
+            "name": "Green Hand",
+            "stage": 0,
+            "resources": {}
+          },
+          {
+            "name": "Voyage Veteran",
+            "stage": 1,
+            "resources": {}
+          }
+        ]
+      },
+      "characterPools": {
+        "bodies": [
+          "Salt-Sprayed Frame",
+          "Whaler Build"
+        ],
+        "aptitudes": [
+          "Harpooning",
+          "Cutting-In"
+        ],
+        "techniques": [
+          "Harpoon Throw",
+          "Blubber Strip"
+        ],
+        "professions": [
+          "Whaler",
+          "Boatsteerer"
+        ],
+        "regions": [
+          "Whaling Grounds",
+          "Arctic Ice"
+        ],
+        "places": [
+          "Try-Works Deck",
+          "Sperm Whale Ground"
+        ]
+      },
+      "scenarioContext": {
+        "tagline": "Harpoon the leviathan. Render the oil. Pray you return.",
+        "worldName": "Azure Reach — Whaling Voyage"
+      }
+    }
+  },
+  "presentation": {
+    "skin": {
+      "badge": "🐋",
+      "titles": {
+        "start": "Whaler"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "whaling_voyage",
+      "kind": "variant-package-contribution",
+      "payload": {
+        "id": "whaling_voyage",
+        "name": "Whaling Voyage",
+        "tagline": "Harpoon the leviathan. Render the oil. Pray you return.",
+        "worldName": "Azure Reach — Whaling Voyage",
+        "lore": {
+          "premise": "You crew a whaling ship hunting leviathans for oil, bone, and ambergris. The voyage lasts years, the seas are cruel, and the leviathans fight back.",
+          "canon": {
+            "mode": "append",
+            "items": [
+              "Whaling ships are floating factories — blubber is rendered into oil on deck.",
+              "Leviathans are intelligent, vengeful, and dangerous to harpoon.",
+              "Whale oil lights every city lamp in the civilized world."
+            ]
+          },
+          "rules": {
+            "mode": "append",
+            "items": [
+              "A harpooned leviathan can drag a ship under in minutes.",
+              "Long voyages mean scurvy, mutiny, and madness."
+            ]
+          },
+          "tone": "Leviathan hunting, long voyages, Ahabian obsession.",
+          "tropes": {
+            "mode": "replace",
+            "items": [
+              "Harpoon gun",
+              "Leviathan chase",
+              "Try-works render",
+              "White whale obsession"
+            ]
+          }
+        },
+        "traits": {
+          "labelA": "Boat Role",
+          "labelB": "Voyage Stage",
+          "optionsA": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "harpooner",
+                "name": "Harpooner",
+                "mult": 1.25,
+                "weight": 7
+              },
+              {
+                "id": "line_coiler",
+                "name": "Line Coiler",
+                "mult": 1.1,
+                "weight": 12
+              }
+            ]
+          },
+          "optionsB": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "oil_render",
+                "name": "Oil Renderer",
+                "mult": 1.05,
+                "weight": 15
+              },
+              {
+                "id": "lookout",
+                "name": "Crow's Nest Lookout",
+                "mult": 1.15,
+                "weight": 9
+              }
+            ]
+          }
+        },
+        "origins": {
+          "mode": "append",
+          "items": [
+            {
+              "name": "Green Hand",
+              "stage": 0,
+              "resources": {}
+            },
+            {
+              "name": "Voyage Veteran",
+              "stage": 1,
+              "resources": {}
+            }
+          ]
+        },
+        "pool": {
+          "bodies": [
+            "Salt-Sprayed Frame",
+            "Whaler Build"
+          ],
+          "aptitudes": [
+            "Harpooning",
+            "Cutting-In"
+          ],
+          "techniques": [
+            "Harpoon Throw",
+            "Blubber Strip"
+          ],
+          "professions": [
+            "Whaler",
+            "Boatsteerer"
+          ],
+          "regions": [
+            "Whaling Grounds",
+            "Arctic Ice"
+          ],
+          "places": [
+            "Try-Works Deck",
+            "Sperm Whale Ground"
+          ]
+        },
+        "skin": {
+          "badge": "🐋",
+          "titles": {
+            "start": "Whaler"
+          }
+        },
+        "mainId": "seafaring"
+      },
+      "provenance": {
+        "legacyId": "whaling_voyage",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/whaling_voyage.json",
+        "sourcePath": "",
+        "sourceHash": "339c1b0b5bc12e134ff1a46a61deba9151ee78444f64392b6a1c1dfef6608563"
+      }
+    },
+    "sourceHash": "0ba6b0995b983886ad6f25085e52797e2a17e40f50a9af7b69f204563eff3872",
+    "sourcePayloadHash": "339c1b0b5bc12e134ff1a46a61deba9151ee78444f64392b6a1c1dfef6608563",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "variants",
+      "legacyParent": "seafaring",
+      "classification": "multi-registry-contribution",
+      "mappedKeys": [
+        "lore",
+        "canon",
+        "worldRules",
+        "traits",
+        "origins",
+        "characterPools",
+        "scenarioContext"
+      ],
+      "mergePolicyCoverage": [
+        "content/lore/tropes",
+        "content/canon",
+        "content/worldRules",
+        "content/traits/optionsA",
+        "content/traits/optionsB",
+        "content/origins",
+        "content/characterPools"
+      ]
+    },
+    "rawLegacyAliases": [
+      "whaling_voyage"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "world-variant",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-parent-and-compatibility",
+        "compose-variant-contributions",
+        "resolve-merge-policy"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "c4621c3bc588914afb255bf6ebe9bffb1d2a2fc8b2479b721a3eb2f26568c394"
+  }
+}

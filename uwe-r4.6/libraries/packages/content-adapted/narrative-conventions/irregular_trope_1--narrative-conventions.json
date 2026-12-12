@@ -1,0 +1,108 @@
+{
+  "id": "content.narrative-conventions.irregular_trope_1",
+  "type": "narrative-convention",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Forbidden Tower entry",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "narrative-conventions"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/narrative-conventions/irregular_trope_1.json",
+    "legacyIds": [
+      "narrative-conventions:irregular_trope_1"
+    ],
+    "legacyCategory": "narrative-conventions",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Narrative convention is narration-only; no simulation or character mechanics are inferred.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "convention": {
+      "kind": "trope",
+      "value": "Forbidden Tower entry",
+      "label": "Forbidden Tower entry",
+      "application": "narrative-only",
+      "customFields": {
+        "type": "trope",
+        "value": "Forbidden Tower entry"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "irregular_trope_1",
+      "kind": "definition",
+      "payload": {
+        "type": "trope",
+        "value": "Forbidden Tower entry"
+      },
+      "provenance": {
+        "legacyId": "irregular",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/irregular.json",
+        "sourcePath": "lore.tropes.items[0]",
+        "sourceHash": "f051f15cfc172fdeb9c9267649ff16ba7e1507e04515c674aa567e90d8efccb7"
+      }
+    },
+    "sourceHash": "d08b08a360fb56af9dd9b132e6a222e287e8321dddd9b2e5d3ba9456f1ba6819",
+    "sourcePayloadHash": "d5c5c62519af7f45dbf25534ed4594b70fa21b5c4d91eee97d4bfbe0bf1f3817",
+    "legacyAliases": [
+      "irregular"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "narrative-conventions",
+      "sourceFile": "irregular_trope_1.json",
+      "sourceFields": [
+        "type",
+        "value"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "d5c5c62519af7f45dbf25534ed4594b70fa21b5c4d91eee97d4bfbe0bf1f3817"
+  }
+}

@@ -1,0 +1,179 @@
+{
+  "id": "content.story-premises.rise_to_power",
+  "type": "story-premise",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Rise to Power",
+  "description": "The protagonist seeks increasing capability, authority or influence.",
+  "tags": [
+    "ambition",
+    "legacy-migrated",
+    "story-premises"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/story-premises/rise_to_power.json",
+    "legacyIds": [
+      "story-premises:rise_to_power"
+    ],
+    "legacyCategory": "story-premises",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Story premise remains distinct from a starting scenario; source composition directives are preserved.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "premise": {
+      "name": "Rise to Power",
+      "description": "The protagonist seeks increasing capability, authority or influence.",
+      "category": "ambition",
+      "categoryGroup": "special_conditions",
+      "compatibleWorlds": "*",
+      "requires": [],
+      "addsMechanics": [
+        "premise_rise_to_power"
+      ],
+      "conflictsWith": [],
+      "overrides": [],
+      "ruleDirectives": [],
+      "creationFields": [],
+      "compatibilityMode": "warning",
+      "parameters": {
+        "intensity": "moderate",
+        "scope": "global"
+      },
+      "legacyPayload": {
+        "id": "rise_to_power",
+        "name": "Rise to Power",
+        "description": "The protagonist seeks increasing capability, authority or influence.",
+        "type": "story_premise",
+        "category": "ambition",
+        "compatibleWorlds": "*",
+        "addsMechanics": [
+          "premise_rise_to_power"
+        ],
+        "tags": [
+          "ambition"
+        ],
+        "conflictsWith": [],
+        "requires": [],
+        "overrides": [],
+        "ruleDirectives": [],
+        "creationFields": [],
+        "categoryGroup": "special_conditions",
+        "compatibilityMode": "warning",
+        "parameters": {
+          "intensity": "moderate",
+          "scope": "global"
+        }
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "rise_to_power",
+      "kind": "story-premise",
+      "payload": {
+        "id": "rise_to_power",
+        "name": "Rise to Power",
+        "description": "The protagonist seeks increasing capability, authority or influence.",
+        "type": "story_premise",
+        "category": "ambition",
+        "compatibleWorlds": "*",
+        "addsMechanics": [
+          "premise_rise_to_power"
+        ],
+        "tags": [
+          "ambition"
+        ],
+        "conflictsWith": [],
+        "requires": [],
+        "overrides": [],
+        "ruleDirectives": [],
+        "creationFields": [],
+        "categoryGroup": "special_conditions",
+        "compatibilityMode": "warning",
+        "parameters": {
+          "intensity": "moderate",
+          "scope": "global"
+        }
+      },
+      "provenance": {
+        "legacyId": "rise_to_power",
+        "legacyCategory": "story-premise",
+        "sourceFile": "engine/world-composition.js",
+        "snapshotFile": "story-premises/rise_to_power.json",
+        "sourcePath": "",
+        "sourceHash": "dbe18d5ac257c3d6bed2f1cf70e971bf6b6fa63f5cf9b33987e638515bf37756"
+      }
+    },
+    "sourceHash": "448cea9e4b393ef026803437eb732023aa5766b6b9371e4d253b21066d11cc04",
+    "sourcePayloadHash": "dbe18d5ac257c3d6bed2f1cf70e971bf6b6fa63f5cf9b33987e638515bf37756",
+    "legacyAliases": [
+      "rise_to_power"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "story-premises",
+      "sourceFile": "rise_to_power.json",
+      "sourceFields": [
+        "addsMechanics",
+        "category",
+        "categoryGroup",
+        "compatibilityMode",
+        "compatibleWorlds",
+        "conflictsWith",
+        "creationFields",
+        "description",
+        "id",
+        "name",
+        "overrides",
+        "parameters",
+        "requires",
+        "ruleDirectives",
+        "tags",
+        "type"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "b36e80928928ea165d2351ac38fd4a63f3cbfd96d34b6f8ad369d752508e13e3"
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "id": "content.canon.beast_taming_canon_1",
+  "type": "canon-entry",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "beast_taming_canon_1",
+  "description": "",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/canon/beast_taming_canon_1.json",
+    "legacyIds": [
+      "canon:beast_taming_canon_1"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5a-direct-text-semantic-adapter-v1",
+    "notes": [
+      "Original source record retained without field loss in extensions.migrationRecord.",
+      "Authority/domain/category defaults are explicitly marked as migration classifications, not asserted source facts."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Legacy compatibility was not inferred where no explicit structured references existed."
+    ]
+  },
+  "contributions": {
+    "entry": {
+      "key": "beast_taming_canon_1",
+      "statement": "Spirit beasts cultivate alongside their tamers and share breakthroughs.",
+      "authority": "provisional",
+      "scope": "variant",
+      "source": {
+        "type": "legacy-migration",
+        "id": "beast_taming"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "beast_taming_canon_1",
+      "kind": "definition",
+      "payload": {
+        "text": "Spirit beasts cultivate alongside their tamers and share breakthroughs.",
+        "scope": "variant"
+      },
+      "provenance": {
+        "legacyId": "beast_taming",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/beast_taming.json",
+        "sourcePath": "lore.canon.items[0]",
+        "sourceHash": "13440237c309f7bbd51575a2496fadff60d015980a36bdcaf054d0cb0fd56f3c"
+      }
+    },
+    "sourceHash": "c4a6efe749324a12f5aa23a8a84d86fb4be16e76771b0a7513bec27dd8aeb5bf",
+    "sourcePayloadHash": "1047f7c0f49985bc7af8cf774f58f4d330d3073219a70156817e8f8cf17b016e",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "canon",
+      "contributionKey": "entry",
+      "classification": "direct-text-field"
+    },
+    "rawLegacyAliases": [
+      "beast_taming_canon_1"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "knowledge",
+      "subtype": null,
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "scope"
+        ],
+        "keywordCandidates": {
+          "tags": [
+            "cultivation"
+          ],
+          "candidateEffectFamilies": [
+            "cultivation"
+          ],
+          "evidence": "name-description-and-preserved-payload-keyword-match"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-authority-and-scope",
+        "retrieve-context",
+        "apply-canon-or-lore-constraint",
+        "record-knowledge-reference"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "b5b0fc7969ff5f05b81ada2824eb08c46b7ee32798062818a53c88c2b57298cd"
+  }
+}

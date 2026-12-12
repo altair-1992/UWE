@@ -1,0 +1,50 @@
+{
+  "id": "zombie_traits",
+  "kind": "definition",
+  "payload": {
+    "labelA": "Strain",
+    "labelB": "Role",
+    "optionsA": {
+      "mode": "append",
+      "items": [
+        {
+          "id": "immune",
+          "name": "Immune Carrier",
+          "mult": 1,
+          "weight": 1
+        },
+        {
+          "id": "bitten",
+          "name": "Bitten (Time is short)",
+          "mult": 0.8,
+          "weight": 1
+        }
+      ]
+    },
+    "optionsB": {
+      "mode": "append",
+      "items": [
+        {
+          "id": "scavenger",
+          "name": "Scavenger",
+          "mult": 1,
+          "weight": 1
+        },
+        {
+          "id": "guard",
+          "name": "Safe-Zone Guard",
+          "mult": 1,
+          "weight": 1
+        }
+      ]
+    }
+  },
+  "provenance": {
+    "legacyId": "zombie",
+    "legacyCategory": "legacy-variant",
+    "sourceFile": "data/preset-variants.js",
+    "snapshotFile": "variants/zombie.json",
+    "sourcePath": "traits",
+    "sourceHash": "478217e597b35ff285d856c49d668c8c9b3e33137cfbda7fd64eb36ed1e0ad0a"
+  }
+}

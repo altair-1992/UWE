@@ -1,0 +1,108 @@
+{
+  "id": "content.narrative-conventions.qi_deviation_tone",
+  "type": "narrative-convention",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Dangerous, unstable, volatile power at a cost.",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "narrative-conventions"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/narrative-conventions/qi_deviation_tone.json",
+    "legacyIds": [
+      "narrative-conventions:qi_deviation_tone"
+    ],
+    "legacyCategory": "narrative-conventions",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Narrative convention is narration-only; no simulation or character mechanics are inferred.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "convention": {
+      "kind": "tone",
+      "value": "Dangerous, unstable, volatile power at a cost.",
+      "text": "Dangerous, unstable, volatile power at a cost.",
+      "application": "narrative-only",
+      "customFields": {
+        "type": "tone",
+        "text": "Dangerous, unstable, volatile power at a cost."
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "qi_deviation_tone",
+      "kind": "definition",
+      "payload": {
+        "type": "tone",
+        "text": "Dangerous, unstable, volatile power at a cost."
+      },
+      "provenance": {
+        "legacyId": "qi_deviation",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/qi_deviation.json",
+        "sourcePath": "lore.tone",
+        "sourceHash": "4f25a248e91a7ccbb2edf048e4275e5b166eedc6352eba784ccfb2fd13da059a"
+      }
+    },
+    "sourceHash": "1c6dd509966f1e2e4096f03cedf276d8a749e80dd2164091f0a409b208bb9bc4",
+    "sourcePayloadHash": "a94e23752ac51ff144d4cc514c16c9c4982a2d855cfd2047bb57c384bbcf4d0d",
+    "legacyAliases": [
+      "qi_deviation"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "narrative-conventions",
+      "sourceFile": "qi_deviation_tone.json",
+      "sourceFields": [
+        "text",
+        "type"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "7a2907c208119b6b92823730b0913538a53e1bdca03875997ead5ea8f77112b5"
+  }
+}

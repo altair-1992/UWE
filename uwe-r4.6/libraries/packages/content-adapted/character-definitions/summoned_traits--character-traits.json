@@ -1,0 +1,191 @@
+{
+  "id": "content.character-traits.summoned_traits",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "summoned_traits",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "character-traits"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/character-traits/summoned_traits.json",
+    "legacyIds": [
+      "character-traits:summoned_traits"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "trait",
+      "name": "summoned_traits",
+      "customFields": {
+        "legacyPayload": {
+          "labelA": "Origin",
+          "labelB": "Class",
+          "optionsA": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "modern",
+                "name": "Modern Earthling",
+                "mult": 1,
+                "weight": 1
+              }
+            ]
+          },
+          "optionsB": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "swordsman",
+                "name": "Swordsman",
+                "mult": 1,
+                "weight": 1
+              },
+              {
+                "id": "mage",
+                "name": "Court Mage",
+                "mult": 1,
+                "weight": 1
+              }
+            ]
+          }
+        },
+        "sourceCollection": "character-traits"
+      },
+      "mechanicalProfile": {
+        "domain": "trait",
+        "operationalLifecycle": [
+          "validate-content-contract",
+          "resolve-context",
+          "expose-content-to-caller",
+          "record-use"
+        ],
+        "candidateEffectFamilies": [
+          "summoning"
+        ],
+        "completionStatus": "definition_ready_handler_required",
+        "assumptionsRequireReview": false
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "summoned_traits",
+      "kind": "definition",
+      "payload": {
+        "labelA": "Origin",
+        "labelB": "Class",
+        "optionsA": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "modern",
+              "name": "Modern Earthling",
+              "mult": 1,
+              "weight": 1
+            }
+          ]
+        },
+        "optionsB": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "swordsman",
+              "name": "Swordsman",
+              "mult": 1,
+              "weight": 1
+            },
+            {
+              "id": "mage",
+              "name": "Court Mage",
+              "mult": 1,
+              "weight": 1
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "legacyId": "summoned",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/summoned.json",
+        "sourcePath": "traits",
+        "sourceHash": "c46f8250b4bf04f1d2adcf231d85913102eecb3bcce389a646ce8eaa234df1c7"
+      }
+    },
+    "sourceHash": "9bc72290ce514d5ad4e61765a64a739b8ff8744d612845bebaee868b82cf590c",
+    "sourcePayloadHash": "2e1cfbef4b942d64ac2afc9340c3a25843f2ed9f596c25d9b759cd398f44ff2e",
+    "legacyAliases": [
+      "summoned_traits"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "character-traits",
+      "sourceFile": "summoned_traits.json",
+      "sourceFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ],
+      "unmappedPayloadFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ]
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "trait",
+      "subtype": "trait",
+      "method": "context_inferred",
+      "confidence": "medium",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [
+            "summoning"
+          ],
+          "candidateEffectFamilies": [
+            "summoning"
+          ],
+          "evidence": "name-description-and-preserved-payload-keyword-match"
+        }
+      },
+      "executionLifecycle": [
+        "validate-content-contract",
+        "resolve-context",
+        "expose-content-to-caller",
+        "record-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "c3cbe2d8e7e52e7b44cb6df7678d1d6e500432f3254b3bd7bd6e49d8fdc076ca"
+  }
+}

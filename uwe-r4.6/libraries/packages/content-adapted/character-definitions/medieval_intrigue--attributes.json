@@ -1,0 +1,140 @@
+{
+  "id": "content.attributes.medieval_intrigue",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Spycraft & Intrigue",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "attributes"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/attributes/medieval_intrigue.json",
+    "legacyIds": [
+      "attributes:medieval_intrigue"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "attribute",
+      "name": "Spycraft & Intrigue",
+      "customFields": {
+        "legacyPayload": {
+          "id": "intrigue",
+          "name": "Spycraft & Intrigue",
+          "base": 10
+        },
+        "sourceCollection": "attributes"
+      },
+      "attributes": [
+        {
+          "id": "intrigue",
+          "name": "Spycraft & Intrigue",
+          "base": 10
+        }
+      ],
+      "mechanicalProfile": {
+        "domain": "attribute",
+        "operationalLifecycle": [
+          "validate-content-contract",
+          "resolve-context",
+          "expose-content-to-caller",
+          "record-use"
+        ],
+        "candidateEffectFamilies": [
+          "crafting"
+        ],
+        "completionStatus": "definition_ready_handler_required",
+        "assumptionsRequireReview": false
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "medieval_intrigue",
+      "kind": "definition",
+      "payload": {
+        "id": "intrigue",
+        "name": "Spycraft & Intrigue",
+        "base": 10
+      },
+      "provenance": {
+        "legacyId": "medieval",
+        "legacyCategory": "legacy-preset",
+        "sourceFile": "data/presets.js",
+        "snapshotFile": "legacy-presets/medieval.json",
+        "sourcePath": "attributes[3]",
+        "sourceHash": "1b43726595ca61e2f479464df0a24c220992e9709b17a33e00945ff71ecfee93"
+      }
+    },
+    "sourceHash": "e0575e95fa5098c131c7058821be7f02f254804929307039a1bc046de8c8fcfa",
+    "sourcePayloadHash": "535d140f905fc3dd0d2f80610d915a2072c81d55c7c0a3d630a379f0cf9a6541",
+    "legacyAliases": [
+      "medieval_intrigue"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "attributes",
+      "sourceFile": "medieval_intrigue.json",
+      "sourceFields": [
+        "base",
+        "id",
+        "name"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "attribute",
+      "subtype": "attribute",
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "adapted.attributes"
+        ],
+        "keywordCandidates": {
+          "tags": [
+            "crafting"
+          ],
+          "candidateEffectFamilies": [
+            "crafting"
+          ],
+          "evidence": "name-description-and-preserved-payload-keyword-match"
+        }
+      },
+      "executionLifecycle": [
+        "validate-content-contract",
+        "resolve-context",
+        "expose-content-to-caller",
+        "record-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "bca9adb4db9609df25c131c42186f5346e841cb16464a1c98a3d6d440dfd1397"
+  }
+}

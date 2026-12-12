@@ -1,0 +1,366 @@
+{
+  "id": "content.variants.slowlife",
+  "type": "variant",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Slow-Life Reincarnation",
+  "description": "Reincarnated into a quiet life, if you can keep it.",
+  "tags": [
+    "h5.6a-reconciled",
+    "arrival-transition-overlay",
+    "legacy-parent:isekai"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/variants/slowlife.json",
+    "legacyIds": [
+      "variants:slowlife",
+      "slowlife"
+    ],
+    "legacyCategory": "variant-package-contribution",
+    "transformation": "h5.6a-cross-foundation-taxonomy-adapter-v1",
+    "notes": [
+      "Isekai is an arrival/transition premise, not a world foundation. It composes with a selected destination-world foundation; all current foundations are eligible subject to campaign review.",
+      "Full original source record retained in extensions.migrationRecord.",
+      "Cross-foundation compatibility is permissive; campaign composition must validate conflicts before activation."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "foundations": [
+      "content.foundations.cultivation",
+      "content.foundations.custom",
+      "content.foundations.grimdark",
+      "content.foundations.high_fantasy",
+      "content.foundations.low_fantasy",
+      "content.foundations.post_apocalyptic",
+      "content.foundations.scifi",
+      "content.foundations.seafaring",
+      "content.foundations.system_gates",
+      "content.foundations.tower_trials",
+      "content.foundations.urban_fantasy",
+      "content.foundations.wuxia"
+    ],
+    "notes": [
+      "Isekai is an arrival/transition premise, not a world foundation. It composes with a selected destination-world foundation; all current foundations are eligible subject to campaign review.",
+      "No foundation is silently selected as the sole parent."
+    ]
+  },
+  "contributions": {
+    "parentFoundations": [
+      "content.foundations.cultivation",
+      "content.foundations.custom",
+      "content.foundations.grimdark",
+      "content.foundations.high_fantasy",
+      "content.foundations.low_fantasy",
+      "content.foundations.post_apocalyptic",
+      "content.foundations.scifi",
+      "content.foundations.seafaring",
+      "content.foundations.system_gates",
+      "content.foundations.tower_trials",
+      "content.foundations.urban_fantasy",
+      "content.foundations.wuxia"
+    ],
+    "mergePolicy": {
+      "content/lore/tropes": "replace",
+      "content/canon": "add",
+      "content/worldRules": "add",
+      "content/traits/optionsA": "add",
+      "content/traits/optionsB": "add",
+      "content/origins": "add",
+      "content/characterPools": "extend"
+    },
+    "content": {
+      "lore": {
+        "premise": "You reincarnated as a child in a peaceful countryside village. No dark lord, no prophecy — just a slow life.",
+        "tone": "Cozy slice-of-life fantasy.",
+        "tropes": {
+          "mode": "replace",
+          "items": [
+            "Countryside village",
+            "Domestic magic",
+            "Quiet daily life",
+            "Hidden power"
+          ]
+        }
+      },
+      "canon": {
+        "mode": "append",
+        "items": [
+          "You were reincarnated with memories of your past life.",
+          "The village knows nothing of your origins."
+        ]
+      },
+      "worldRules": {
+        "mode": "append",
+        "items": [
+          "No grand quest is imposed.",
+          "Daily life and relationships take center stage."
+        ]
+      },
+      "traits": {
+        "labelA": "Life",
+        "labelB": "Village",
+        "optionsA": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "peaceful",
+              "name": "Peaceful Rebirth",
+              "mult": 1,
+              "weight": 1
+            }
+          ]
+        },
+        "optionsB": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "farmer",
+              "name": "Village Farmer",
+              "mult": 1,
+              "weight": 1
+            },
+            {
+              "id": "herbalist",
+              "name": "Herbalist Apprentice",
+              "mult": 1,
+              "weight": 1
+            }
+          ]
+        }
+      },
+      "origins": {
+        "mode": "append",
+        "items": [
+          {
+            "name": "Reborn Villager",
+            "stage": 0,
+            "resources": {}
+          }
+        ]
+      },
+      "characterPools": {
+        "bodies": [
+          "Village Child",
+          "Farmhand"
+        ],
+        "aptitudes": [
+          "Herbalism",
+          "Cooking"
+        ],
+        "techniques": [
+          "Mend",
+          "Tend Crops"
+        ],
+        "professions": [
+          "Farmer",
+          "Herbalist"
+        ],
+        "regions": [
+          "Greenhill Village",
+          "Quiet Vale"
+        ],
+        "places": [
+          "Cottage",
+          "Village Square"
+        ]
+      },
+      "scenarioContext": {
+        "tagline": "Reincarnated into a quiet life, if you can keep it.",
+        "worldName": "Another Life in Aethelgard — Slow-Life Reincarnation"
+      }
+    },
+    "presentation": {
+      "skin": {
+        "badge": "🌿",
+        "titles": {
+          "start": "Villager"
+        }
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "slowlife",
+      "kind": "variant-package-contribution",
+      "payload": {
+        "id": "slowlife",
+        "name": "Slow-Life Reincarnation",
+        "tagline": "Reincarnated into a quiet life, if you can keep it.",
+        "worldName": "Another Life in Aethelgard — Slow-Life Reincarnation",
+        "lore": {
+          "premise": "You reincarnated as a child in a peaceful countryside village. No dark lord, no prophecy — just a slow life.",
+          "canon": {
+            "mode": "append",
+            "items": [
+              "You were reincarnated with memories of your past life.",
+              "The village knows nothing of your origins."
+            ]
+          },
+          "rules": {
+            "mode": "append",
+            "items": [
+              "No grand quest is imposed.",
+              "Daily life and relationships take center stage."
+            ]
+          },
+          "tone": "Cozy slice-of-life fantasy.",
+          "tropes": {
+            "mode": "replace",
+            "items": [
+              "Countryside village",
+              "Domestic magic",
+              "Quiet daily life",
+              "Hidden power"
+            ]
+          }
+        },
+        "traits": {
+          "labelA": "Life",
+          "labelB": "Village",
+          "optionsA": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "peaceful",
+                "name": "Peaceful Rebirth",
+                "mult": 1,
+                "weight": 1
+              }
+            ]
+          },
+          "optionsB": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "farmer",
+                "name": "Village Farmer",
+                "mult": 1,
+                "weight": 1
+              },
+              {
+                "id": "herbalist",
+                "name": "Herbalist Apprentice",
+                "mult": 1,
+                "weight": 1
+              }
+            ]
+          }
+        },
+        "origins": {
+          "mode": "append",
+          "items": [
+            {
+              "name": "Reborn Villager",
+              "stage": 0,
+              "resources": {}
+            }
+          ]
+        },
+        "pool": {
+          "bodies": [
+            "Village Child",
+            "Farmhand"
+          ],
+          "aptitudes": [
+            "Herbalism",
+            "Cooking"
+          ],
+          "techniques": [
+            "Mend",
+            "Tend Crops"
+          ],
+          "professions": [
+            "Farmer",
+            "Herbalist"
+          ],
+          "regions": [
+            "Greenhill Village",
+            "Quiet Vale"
+          ],
+          "places": [
+            "Cottage",
+            "Village Square"
+          ]
+        },
+        "skin": {
+          "badge": "🌿",
+          "titles": {
+            "start": "Villager"
+          }
+        },
+        "mainId": "isekai"
+      },
+      "provenance": {
+        "legacyId": "slowlife",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/slowlife.json",
+        "sourcePath": "",
+        "sourceHash": "82376ecee34d3b020858ef4ff297c1d8c1afa846d310ddfdf12176690f136263"
+      }
+    },
+    "sourceHash": "38d0c9cfecb0e8d36da108725d8dfaff87d5966105b7e73dd6d495f2c1859f89",
+    "sourcePayloadHash": "82376ecee34d3b020858ef4ff297c1d8c1afa846d310ddfdf12176690f136263",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "variants",
+      "legacyParent": "isekai",
+      "classification": "arrival-transition-overlay",
+      "mappedKeys": [
+        "lore",
+        "canon",
+        "worldRules",
+        "traits",
+        "origins",
+        "characterPools",
+        "scenarioContext"
+      ],
+      "mergePolicyCoverage": [
+        "content/lore/tropes",
+        "content/canon",
+        "content/worldRules",
+        "content/traits/optionsA",
+        "content/traits/optionsB",
+        "content/origins",
+        "content/characterPools"
+      ],
+      "h5_6a": {
+        "taxonomyReason": "Isekai is an arrival/transition premise, not a world foundation. It composes with a selected destination-world foundation; all current foundations are eligible subject to campaign review.",
+        "runtimeActivation": "deferred-to-H5.6h"
+      }
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "world-variant",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-parent-and-compatibility",
+        "compose-variant-contributions",
+        "resolve-merge-policy"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "0cf4101cb3ff05c85cca67e9d9b19415d169e795cc0d5a9a2a15fa6c3612d698"
+  }
+}

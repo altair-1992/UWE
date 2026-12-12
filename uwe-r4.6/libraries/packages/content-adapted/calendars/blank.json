@@ -1,0 +1,109 @@
+{
+  "id": "content.calendars.blank",
+  "type": "calendar-model",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "blank calendar",
+  "description": "Calendar parameters migrated from the legacy preset bundle.",
+  "tags": [
+    "legacy-migrated",
+    "calendar"
+  ],
+  "provenance": {
+    "origin": "legacy-field-preservation",
+    "sourceFile": "libraries/content/legacy-field-preservation/blank_calendar.json",
+    "legacyIds": [
+      "legacy-field-preservation:blank_calendar"
+    ],
+    "legacyCategory": "legacy-preset-calendar",
+    "transformation": "h5.5g-calendar-model-adapter-v1",
+    "notes": [
+      "Only explicit calendar values are mapped. No leap-year, month, weekday, timezone or time-advancement rules are inferred.",
+      "The original preservation record is retained in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Associated legacy preset: blank. This association does not imply an active foundation dependency."
+    ]
+  },
+  "contributions": {
+    "calendar": {
+      "presetId": "blank",
+      "minutesPerDay": 1440,
+      "daysPerYear": 365,
+      "startYear": 1000,
+      "sourceSemanticNote": "Calendar model retained intact; canonical calendar schema not yet introduced."
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "blank_calendar",
+      "kind": "preserved-structured-field",
+      "payload": {
+        "value": {
+          "minutesPerDay": 1440,
+          "daysPerYear": 365,
+          "startYear": 1000
+        },
+        "semanticNote": "Calendar model retained intact; canonical calendar schema not yet introduced."
+      },
+      "provenance": {
+        "legacyId": "blank",
+        "legacyCategory": "legacy-preset",
+        "sourceFile": "data/presets.js",
+        "snapshotFile": "legacy-presets/blank.json",
+        "sourcePath": "calendar",
+        "sourceHash": "797f58a03521cca6955d91934a4704da14ceb0b441dde458b948b3511aa6fff8"
+      }
+    },
+    "sourceHash": "fbb87bb2da2db9c467818365c4657f0d5129ffff1a8aa4b1b40fa5140156addf",
+    "sourcePayloadHash": "43146fb666c5487cae20c293de93ab712276b82f2088fddec20ab9ef449af423",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "legacy-field-preservation",
+      "sourceFile": "blank_calendar.json",
+      "sourceFields": [
+        "semanticNote",
+        "value"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "rawLegacyAliases": [
+      "blank_calendar"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "timekeeping",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-calendar-and-time-zone",
+        "advance-world-clock",
+        "evaluate-scheduled-events",
+        "record-time-transition"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "68ad6db5d97b3c03e8dd95a7fd04585164ae0b307124b7f691faa1e1a04824d3"
+  }
+}

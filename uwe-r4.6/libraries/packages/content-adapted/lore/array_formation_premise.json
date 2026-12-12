@@ -1,0 +1,105 @@
+{
+  "id": "content.lore.array_formation_premise",
+  "type": "lore-entry",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Array Master",
+  "description": "",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/lore/array_formation_premise.json",
+    "legacyIds": [
+      "lore:array_formation_premise"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5a-direct-text-semantic-adapter-v1",
+    "notes": [
+      "Original source record retained without field loss in extensions.migrationRecord.",
+      "Authority/domain/category defaults are explicitly marked as migration classifications, not asserted source facts."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Legacy compatibility was not inferred where no explicit structured references existed."
+    ]
+  },
+  "contributions": {
+    "entry": {
+      "key": "array_formation_premise",
+      "title": "Array Master",
+      "body": "You master arrays and formations, drawing power from inscribed lines and geometric patterns. Array masters control battlefield terrain, seal enemies, and fortify sects.",
+      "category": "variant",
+      "tags": [],
+      "visibility": "known",
+      "retrievalHints": [
+        "variant"
+      ]
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "array_formation_premise",
+      "kind": "definition",
+      "payload": {
+        "title": "Array Master",
+        "text": "You master arrays and formations, drawing power from inscribed lines and geometric patterns. Array masters control battlefield terrain, seal enemies, and fortify sects.",
+        "scope": "variant"
+      },
+      "provenance": {
+        "legacyId": "array_formation",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/array_formation.json",
+        "sourcePath": "lore.premise",
+        "sourceHash": "aaa9c4391b755e8a3c63bd6df5b49b5207986a6cfbbd29e3a2dd627cd52346f9"
+      }
+    },
+    "sourceHash": "28dabb0b518113dd659fa9ba2578730512086bf68cb7b86eb5b2919f96fe0eb6",
+    "sourcePayloadHash": "a57fd50f27745d80638cc6853a5b7a42fbe886148f2cc098e8788eda33d50a25",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "lore",
+      "contributionKey": "entry",
+      "classification": "direct-text-field"
+    },
+    "rawLegacyAliases": [
+      "array_formation_premise"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "knowledge",
+      "subtype": null,
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "scope"
+        ],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-authority-and-scope",
+        "retrieve-context",
+        "apply-canon-or-lore-constraint",
+        "record-knowledge-reference"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "7535fe886e1abdab3a8e114063aeff5438c0d8bb81f87b5c304b1654db432902"
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "id": "content.lore.shounen_premise",
+  "type": "lore-entry",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Rising Star Academy",
+  "description": "",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/lore/shounen_premise.json",
+    "legacyIds": [
+      "lore:shounen_premise"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5a-direct-text-semantic-adapter-v1",
+    "notes": [
+      "Original source record retained without field loss in extensions.migrationRecord.",
+      "Authority/domain/category defaults are explicitly marked as migration classifications, not asserted source facts."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Legacy compatibility was not inferred where no explicit structured references existed."
+    ]
+  },
+  "contributions": {
+    "entry": {
+      "key": "shounen_premise",
+      "title": "Rising Star Academy",
+      "body": "In a world where awakened abilities are ranked by academies and guilds, a new generation of students and rookies strives to climb from unknown to legend. Train hard, bond with teammates, face ever-stronger rivals, and never back down.",
+      "category": "legacy-preset",
+      "tags": [],
+      "visibility": "known",
+      "retrievalHints": [
+        "legacy-preset"
+      ]
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "shounen_premise",
+      "kind": "definition",
+      "payload": {
+        "title": "Rising Star Academy",
+        "text": "In a world where awakened abilities are ranked by academies and guilds, a new generation of students and rookies strives to climb from unknown to legend. Train hard, bond with teammates, face ever-stronger rivals, and never back down.",
+        "scope": "legacy-preset"
+      },
+      "provenance": {
+        "legacyId": "shounen",
+        "legacyCategory": "legacy-preset",
+        "sourceFile": "data/presets.js",
+        "snapshotFile": "legacy-presets/shounen.json",
+        "sourcePath": "lore.premise",
+        "sourceHash": "d44e3b789f94d0eb635d92c73863f894213525bcbd52b54547f1acc99e7b906e"
+      }
+    },
+    "sourceHash": "4dd21028b31bb0db7db863f6ba2a266d2be7dbf75eb605ca438bb8a193d0fa5c",
+    "sourcePayloadHash": "4739dfbe3ef77d530b856ad4c429c0eec26861ee83b64c1b3ea158448045f6bf",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "lore",
+      "contributionKey": "entry",
+      "classification": "direct-text-field"
+    },
+    "rawLegacyAliases": [
+      "shounen_premise"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "knowledge",
+      "subtype": null,
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "scope"
+        ],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-authority-and-scope",
+        "retrieve-context",
+        "apply-canon-or-lore-constraint",
+        "record-knowledge-reference"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "0fc1473d90b023c6c9a6c5479488405ea41790a85ab2c460602439209378149f"
+  }
+}

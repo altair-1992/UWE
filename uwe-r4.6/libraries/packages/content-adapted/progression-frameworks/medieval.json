@@ -1,0 +1,263 @@
+{
+  "id": "content.progression-frameworks.medieval",
+  "type": "progression-framework",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Social & Martial Standing",
+  "description": "",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/progression-frameworks/progression_medieval.json",
+    "legacyIds": [
+      "progression-framework:medieval"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5c-progression-framework-adapter-v1",
+    "notes": [
+      "Advancement model is classified as custom because the source does not explicitly declare a canonical model type.",
+      "Legacy baseNeed is preserved as an uninterpreted advancement rule; its runtime formula semantics are not inferred.",
+      "Original source record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation dependency is inferred from matching preset names; references are reconciled through a separate explicit map."
+    ]
+  },
+  "contributions": {
+    "framework": {
+      "advancementModel": "custom",
+      "tracks": [
+        {
+          "id": "medieval.primary",
+          "name": "Social & Martial Standing",
+          "kind": "primary",
+          "stages": [
+            {
+              "id": "medieval.primary.stage-01",
+              "name": "Freeman / Squire",
+              "order": 0
+            },
+            {
+              "id": "medieval.primary.stage-02",
+              "name": "Sworn Knight / Guild Master",
+              "order": 1
+            },
+            {
+              "id": "medieval.primary.stage-03",
+              "name": "Landed Baron / Captain",
+              "order": 2
+            },
+            {
+              "id": "medieval.primary.stage-04",
+              "name": "Earl / Count",
+              "order": 3
+            },
+            {
+              "id": "medieval.primary.stage-05",
+              "name": "Duke / Warden",
+              "order": 4
+            },
+            {
+              "id": "medieval.primary.stage-06",
+              "name": "Sovereign Monarch",
+              "order": 5
+            }
+          ]
+        }
+      ],
+      "advancementRules": [
+        {
+          "kind": "legacy-base-need",
+          "value": 100,
+          "interpretation": "preserved-uninterpreted"
+        }
+      ],
+      "customization": {
+        "legacyPresetName": "medieval"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "progression_medieval",
+      "kind": "definition",
+      "payload": {
+        "name": "Social & Martial Standing",
+        "baseNeed": 100,
+        "stages": [
+          {
+            "name": "Freeman / Squire"
+          },
+          {
+            "name": "Sworn Knight / Guild Master"
+          },
+          {
+            "name": "Landed Baron / Captain"
+          },
+          {
+            "name": "Earl / Count"
+          },
+          {
+            "name": "Duke / Warden"
+          },
+          {
+            "name": "Sovereign Monarch"
+          }
+        ]
+      },
+      "provenance": {
+        "legacyId": "medieval",
+        "legacyCategory": "legacy-preset",
+        "sourceFile": "data/presets.js",
+        "snapshotFile": "legacy-presets/medieval.json",
+        "sourcePath": "progression",
+        "sourceHash": "1b43726595ca61e2f479464df0a24c220992e9709b17a33e00945ff71ecfee93",
+        "alternateSources": [
+          {
+            "legacyId": "medieval",
+            "legacyCategory": "legacy-progression-framework",
+            "sourceFile": "data/progression-frameworks.js",
+            "snapshotFile": "progression/medieval.json",
+            "sourcePath": "progression",
+            "sourceHash": "318894670a279016b7af03b17359676554f1f323218e5212bc2e955136c7b3f1"
+          }
+        ]
+      }
+    },
+    "sourceHash": "556129d3cedb8836ca8fa7783b81f31b3d2d99a95a8c7450dfb7263b96fc453c",
+    "sourcePayloadHash": "e61f10c4f4f86408e4e386040e4b7264400b97d0bd360cb53d330e4adf924173",
+    "legacyAliases": [
+      "medieval"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "progression-frameworks",
+      "stageCount": 6,
+      "baseNeedClassification": "preserved-uninterpreted",
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "progression",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-stage-transition",
+        "check-prerequisites",
+        "resolve-advancement",
+        "record-progression-event"
+      ],
+      "executionReadiness": "mechanically_complete_assumption_bounded",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true,
+      "resolvedDesignDecisions": [
+        "runtime-transition-values",
+        "priority-or-conflict-policy"
+      ]
+    },
+    "mechanizationSourceHash": "0e160c04415545f8b9471ee25e011a9000ee1e8aad4f989731650b76848a435a",
+    "mechanicalCompletion": {
+      "completionVersion": "1.0.0",
+      "completionPhase": "H5.6k.1",
+      "completionMethod": "bounded_designed_completion",
+      "sourceFactsChanged": false,
+      "originalPayloadRetained": true,
+      "resolvedDecisions": [
+        {
+          "decision": "runtime-transition-values",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        },
+        {
+          "decision": "priority-or-conflict-policy",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        }
+      ],
+      "assumptions": [
+        "Generated behavior is a proposed standardized baseline, not recovered authorial intent.",
+        "No absent source fact, numerical resource pool, prerequisite, location coordinate, population or ownership is represented as source-defined.",
+        "Campaign-specific overrides may specialize this definition without changing the preserved legacy payload."
+      ],
+      "reviewStatus": "mechanically_complete_balance_or_context_review_required",
+      "requiresReview": true,
+      "transitionDefinition": {
+        "id": "content.progression-frameworks.medieval",
+        "domain": "progression",
+        "stateModel": "campaign-scoped-authoritative-state",
+        "transactional": true,
+        "aiPolicy": "may_propose_and_narrate_but_engine_validates_and_commits",
+        "idempotency": "same_event_id_applied_once",
+        "stageTransitions": [
+          {
+            "stageId": "medieval.primary.stage-01",
+            "nextStageId": "medieval.primary.stage-02",
+            "order": 0,
+            "gate": "explicit_advancement_rule_or_authorized_manual_approval"
+          },
+          {
+            "stageId": "medieval.primary.stage-02",
+            "nextStageId": "medieval.primary.stage-03",
+            "order": 1,
+            "gate": "explicit_advancement_rule_or_authorized_manual_approval"
+          },
+          {
+            "stageId": "medieval.primary.stage-03",
+            "nextStageId": "medieval.primary.stage-04",
+            "order": 2,
+            "gate": "explicit_advancement_rule_or_authorized_manual_approval"
+          },
+          {
+            "stageId": "medieval.primary.stage-04",
+            "nextStageId": "medieval.primary.stage-05",
+            "order": 3,
+            "gate": "explicit_advancement_rule_or_authorized_manual_approval"
+          },
+          {
+            "stageId": "medieval.primary.stage-05",
+            "nextStageId": "medieval.primary.stage-06",
+            "order": 4,
+            "gate": "explicit_advancement_rule_or_authorized_manual_approval"
+          },
+          {
+            "stageId": "medieval.primary.stage-06",
+            "nextStageId": null,
+            "order": 5,
+            "gate": "explicit_advancement_rule_or_authorized_manual_approval"
+          }
+        ],
+        "advancePolicy": {
+          "onlyNextOrderedStage": true,
+          "requirements": "evaluate_explicit_advancement_rules",
+          "uninterpretedLegacyRules": "preserve_as_data_and_do_not_execute_as_formula",
+          "missingRequirements": "authorized_manual_approval",
+          "skipStages": false,
+          "rollback": "explicit_campaign_event_only"
+        },
+        "conflictPolicy": "one progression transition per track per transaction; duplicate or competing transitions rejected"
+      },
+      "runtimeContract": "campaign-transition-v1"
+    }
+  }
+}

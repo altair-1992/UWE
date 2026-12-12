@@ -1,0 +1,1286 @@
+{
+  "phase": "H5.5g",
+  "purpose": "Final H5.5 source inventory, archival bundle reconciliation, calendar adapter completion and explicit missing-content audit.",
+  "sourceInventory": [
+    {
+      "collection": "abilities",
+      "records": 178
+    },
+    {
+      "collection": "advantages",
+      "records": 26
+    },
+    {
+      "collection": "attributes",
+      "records": 53
+    },
+    {
+      "collection": "canon",
+      "records": 330
+    },
+    {
+      "collection": "character-traits",
+      "records": 457
+    },
+    {
+      "collection": "cheat-presets",
+      "records": 26
+    },
+    {
+      "collection": "faction-ranks",
+      "records": 71
+    },
+    {
+      "collection": "foundations",
+      "records": 12
+    },
+    {
+      "collection": "legacy-field-preservation",
+      "records": 410
+    },
+    {
+      "collection": "legacy-presets",
+      "records": 14
+    },
+    {
+      "collection": "locations",
+      "records": 178
+    },
+    {
+      "collection": "lore",
+      "records": 102
+    },
+    {
+      "collection": "modifiers",
+      "records": 102
+    },
+    {
+      "collection": "narrative-conventions",
+      "records": 425
+    },
+    {
+      "collection": "narrative-profiles",
+      "records": 17
+    },
+    {
+      "collection": "origins",
+      "records": 219
+    },
+    {
+      "collection": "professions",
+      "records": 178
+    },
+    {
+      "collection": "progression-frameworks",
+      "records": 14
+    },
+    {
+      "collection": "regions",
+      "records": 178
+    },
+    {
+      "collection": "resources",
+      "records": 36
+    },
+    {
+      "collection": "story-premises",
+      "records": 58
+    },
+    {
+      "collection": "variants",
+      "records": 88
+    },
+    {
+      "collection": "world-rules",
+      "records": 262
+    }
+  ],
+  "newAdapters": {
+    "calendarModels": [
+      {
+        "sourceFile": "blank_calendar.json",
+        "presetId": "blank",
+        "packageId": "content.calendars.blank",
+        "sourceHash": "fbb87bb2da2db9c467818365c4657f0d5129ffff1a8aa4b1b40fa5140156addf",
+        "values": {
+          "minutesPerDay": 1440,
+          "daysPerYear": 365,
+          "startYear": 1000
+        }
+      },
+      {
+        "sourceFile": "cultivation_calendar.json",
+        "presetId": "cultivation",
+        "packageId": "content.calendars.cultivation",
+        "sourceHash": "5df7a31669c679a23a379f5728b4a1fc3338ad1c3deb40e62c4944f3a9474983",
+        "values": {
+          "minutesPerDay": 1440,
+          "daysPerYear": 365,
+          "startYear": 34800
+        }
+      },
+      {
+        "sourceFile": "grimdark_calendar.json",
+        "presetId": "grimdark",
+        "packageId": "content.calendars.grimdark",
+        "sourceHash": "76eb65822fd6242796cdf3ac70996c68bd632a5d7d17367f1ed8271a5ae150ec",
+        "values": {
+          "minutesPerDay": 1440,
+          "daysPerYear": 365,
+          "startYear": 666
+        }
+      },
+      {
+        "sourceFile": "isekai_calendar.json",
+        "presetId": "isekai",
+        "packageId": "content.calendars.isekai",
+        "sourceHash": "51cab3e098f50dab0c8783268dfeea22103f22f5b31232836953e609ec8479b2",
+        "values": {
+          "minutesPerDay": 1440,
+          "daysPerYear": 365,
+          "startYear": 842
+        }
+      },
+      {
+        "sourceFile": "medieval_calendar.json",
+        "presetId": "medieval",
+        "packageId": "content.calendars.medieval",
+        "sourceHash": "d94242fba86efa064a8272fadfb6b092f6aa853bf4beeb4eaf8dd297f43d2239",
+        "values": {
+          "minutesPerDay": 1440,
+          "daysPerYear": 365,
+          "startYear": 1347
+        }
+      },
+      {
+        "sourceFile": "post_apocalyptic_calendar.json",
+        "presetId": "post_apocalyptic",
+        "packageId": "content.calendars.post_apocalyptic",
+        "sourceHash": "844b7f8bf3f30990ff7758e814c2bb4cc5634d5edac7725f3db89ef24fc7e3f3",
+        "values": {
+          "minutesPerDay": 1440,
+          "daysPerYear": 365,
+          "startYear": 2148
+        }
+      },
+      {
+        "sourceFile": "scifi_calendar.json",
+        "presetId": "scifi",
+        "packageId": "content.calendars.scifi",
+        "sourceHash": "8e1f4f5d768796b2d950b55a92243523b7fd98befb831d176ba2f10a90d04562",
+        "values": {
+          "minutesPerDay": 1440,
+          "daysPerYear": 365,
+          "startYear": 2384
+        }
+      },
+      {
+        "sourceFile": "seafaring_calendar.json",
+        "presetId": "seafaring",
+        "packageId": "content.calendars.seafaring",
+        "sourceHash": "a0fe9496559fdf5676751ae09e02d922e3b9df9ce3eebf6223f83d097472b7d4",
+        "values": {
+          "minutesPerDay": 1440,
+          "daysPerYear": 365,
+          "startYear": 1620
+        }
+      },
+      {
+        "sourceFile": "shounen_calendar.json",
+        "presetId": "shounen",
+        "packageId": "content.calendars.shounen",
+        "sourceHash": "9f214804fc238148c39250548470387306a055d9b746636dd2801c585e6f5c67",
+        "values": {
+          "minutesPerDay": 1440,
+          "daysPerYear": 365,
+          "startYear": 2026
+        }
+      },
+      {
+        "sourceFile": "system_gates_calendar.json",
+        "presetId": "system_gates",
+        "packageId": "content.calendars.system_gates",
+        "sourceHash": "f2cc389c1654f3bb36f24513639c1d3b6aeb9eac3006273d64c61c1967bfaccb",
+        "values": {
+          "minutesPerDay": 1440,
+          "daysPerYear": 365,
+          "startYear": 2026
+        }
+      },
+      {
+        "sourceFile": "time_timelines_calendar.json",
+        "presetId": "time_timelines",
+        "packageId": "content.calendars.time_timelines",
+        "sourceHash": "f06160b5fd602d92cf4cd7e9a3702c7c8f57e16838a325d1bd03c3cb81ca04f0",
+        "values": {
+          "minutesPerDay": 1440,
+          "daysPerYear": 365,
+          "startYear": 2020
+        }
+      },
+      {
+        "sourceFile": "tower_trials_calendar.json",
+        "presetId": "tower_trials",
+        "packageId": "content.calendars.tower_trials",
+        "sourceHash": "9a0ce73863818bf4f9388fe8cfdf34bc996ac83aedbc64969d732eca06442ff6",
+        "values": {
+          "minutesPerDay": 1440,
+          "daysPerYear": 365,
+          "startYear": 1
+        }
+      },
+      {
+        "sourceFile": "urban_fantasy_calendar.json",
+        "presetId": "urban_fantasy",
+        "packageId": "content.calendars.urban_fantasy",
+        "sourceHash": "35e34b6b254be8054e4f76ba8c2e48a38085583044f068a5e471aadbf7ee3699",
+        "values": {
+          "minutesPerDay": 1440,
+          "daysPerYear": 365,
+          "startYear": 2026
+        }
+      },
+      {
+        "sourceFile": "wuxia_calendar.json",
+        "presetId": "wuxia",
+        "packageId": "content.calendars.wuxia",
+        "sourceHash": "14534382d67c73f8e118d236284ae66bd1ec1f6f21a0b75527decf0164ff37c2",
+        "values": {
+          "minutesPerDay": 1440,
+          "daysPerYear": 365,
+          "startYear": 907
+        }
+      }
+    ],
+    "legacyPresetBundles": [
+      {
+        "sourceFile": "blank.json",
+        "legacyPresetId": "blank",
+        "packageId": "content.legacy-preset-bundles.blank",
+        "sourceHash": "472a3be4155eb3488ac2a5723e5507b6f9424d124dc6ef88af14ed7d3c645d0d",
+        "sourceFieldCount": 14,
+        "fieldMappingCount": 152,
+        "fieldMappingClassification": {
+          "semantic": 131,
+          "preserved": 21
+        },
+        "foundationResolution": {
+          "status": "mapped",
+          "candidates": [
+            "content.foundations.custom"
+          ],
+          "note": "Exact legacy ID match to a current foundation package."
+        },
+        "calendarRef": "content.calendars.blank"
+      },
+      {
+        "sourceFile": "cultivation.json",
+        "legacyPresetId": "cultivation",
+        "packageId": "content.legacy-preset-bundles.cultivation",
+        "sourceHash": "9e5cb97bdeb3c025eda3cfd46cca9dad0c14974f5bbba266131b619b931f8de0",
+        "sourceFieldCount": 14,
+        "fieldMappingCount": 163,
+        "fieldMappingClassification": {
+          "semantic": 140,
+          "preserved": 23
+        },
+        "foundationResolution": {
+          "status": "mapped",
+          "candidates": [
+            "content.foundations.cultivation"
+          ],
+          "note": "Exact legacy ID match to a current foundation package."
+        },
+        "calendarRef": "content.calendars.cultivation"
+      },
+      {
+        "sourceFile": "grimdark.json",
+        "legacyPresetId": "grimdark",
+        "packageId": "content.legacy-preset-bundles.grimdark",
+        "sourceHash": "885fe7162033fbd633392331de058002e82d6b945fbad09cbd622fd8afbf8d6e",
+        "sourceFieldCount": 14,
+        "fieldMappingCount": 110,
+        "fieldMappingClassification": {
+          "semantic": 87,
+          "preserved": 23
+        },
+        "foundationResolution": {
+          "status": "mapped",
+          "candidates": [
+            "content.foundations.grimdark"
+          ],
+          "note": "Exact legacy ID match to a current foundation package."
+        },
+        "calendarRef": "content.calendars.grimdark"
+      },
+      {
+        "sourceFile": "isekai.json",
+        "legacyPresetId": "isekai",
+        "packageId": "content.legacy-preset-bundles.isekai",
+        "sourceHash": "3a0b1e0ebc83761ec6f43af13de5f7cfa7ab7a501e786eba57e900df5229230c",
+        "sourceFieldCount": 14,
+        "fieldMappingCount": 145,
+        "fieldMappingClassification": {
+          "semantic": 122,
+          "preserved": 23
+        },
+        "foundationResolution": {
+          "status": "unmapped-by-design",
+          "candidates": [],
+          "note": "This legacy preset is a genre/narrative or temporal framework, not a standalone foundation in the current foundation library."
+        },
+        "calendarRef": "content.calendars.isekai"
+      },
+      {
+        "sourceFile": "medieval.json",
+        "legacyPresetId": "medieval",
+        "packageId": "content.legacy-preset-bundles.medieval",
+        "sourceHash": "47a3de81b25ccbe42ea830789f3a87b95de6d5086ef841fa813ca19f99dbc294",
+        "sourceFieldCount": 14,
+        "fieldMappingCount": 145,
+        "fieldMappingClassification": {
+          "semantic": 122,
+          "preserved": 23
+        },
+        "foundationResolution": {
+          "status": "ambiguous",
+          "candidates": [
+            "content.foundations.high_fantasy",
+            "content.foundations.low_fantasy"
+          ],
+          "note": "Legacy Medieval maps ambiguously to the separate High Fantasy and Low Fantasy foundations; no automatic selection."
+        },
+        "calendarRef": "content.calendars.medieval"
+      },
+      {
+        "sourceFile": "post_apocalyptic.json",
+        "legacyPresetId": "post_apocalyptic",
+        "packageId": "content.legacy-preset-bundles.post_apocalyptic",
+        "sourceHash": "2ba759b070780484537a89d32d3927b17969c7151068faf5f25e226083f283eb",
+        "sourceFieldCount": 14,
+        "fieldMappingCount": 134,
+        "fieldMappingClassification": {
+          "semantic": 111,
+          "preserved": 23
+        },
+        "foundationResolution": {
+          "status": "mapped",
+          "candidates": [
+            "content.foundations.post_apocalyptic"
+          ],
+          "note": "Exact legacy ID match to a current foundation package."
+        },
+        "calendarRef": "content.calendars.post_apocalyptic"
+      },
+      {
+        "sourceFile": "scifi.json",
+        "legacyPresetId": "scifi",
+        "packageId": "content.legacy-preset-bundles.scifi",
+        "sourceHash": "32b242c53cfc43aca19d328a425d4fc416da911110b549e736300d5111cd3da2",
+        "sourceFieldCount": 14,
+        "fieldMappingCount": 127,
+        "fieldMappingClassification": {
+          "semantic": 104,
+          "preserved": 23
+        },
+        "foundationResolution": {
+          "status": "mapped",
+          "candidates": [
+            "content.foundations.scifi"
+          ],
+          "note": "Exact legacy ID match to a current foundation package."
+        },
+        "calendarRef": "content.calendars.scifi"
+      },
+      {
+        "sourceFile": "seafaring.json",
+        "legacyPresetId": "seafaring",
+        "packageId": "content.legacy-preset-bundles.seafaring",
+        "sourceHash": "f58878d641c91b1786ecc2c145795b85fe26c042d87df18a9bd5d75d74765e03",
+        "sourceFieldCount": 14,
+        "fieldMappingCount": 147,
+        "fieldMappingClassification": {
+          "semantic": 124,
+          "preserved": 23
+        },
+        "foundationResolution": {
+          "status": "mapped",
+          "candidates": [
+            "content.foundations.seafaring"
+          ],
+          "note": "Exact legacy ID match to a current foundation package."
+        },
+        "calendarRef": "content.calendars.seafaring"
+      },
+      {
+        "sourceFile": "shounen.json",
+        "legacyPresetId": "shounen",
+        "packageId": "content.legacy-preset-bundles.shounen",
+        "sourceHash": "2a7c496cb3faedaead1e1a7522d55a6176ebd8d05838e189120e2c6ab4810ec2",
+        "sourceFieldCount": 14,
+        "fieldMappingCount": 138,
+        "fieldMappingClassification": {
+          "semantic": 115,
+          "preserved": 23
+        },
+        "foundationResolution": {
+          "status": "unmapped-by-design",
+          "candidates": [],
+          "note": "This legacy preset is a genre/narrative or temporal framework, not a standalone foundation in the current foundation library."
+        },
+        "calendarRef": "content.calendars.shounen"
+      },
+      {
+        "sourceFile": "system_gates.json",
+        "legacyPresetId": "system_gates",
+        "packageId": "content.legacy-preset-bundles.system_gates",
+        "sourceHash": "669ee766fd0d0336ad2d2547b2858901a96be377703cd40a0121ed8a12a94457",
+        "sourceFieldCount": 14,
+        "fieldMappingCount": 167,
+        "fieldMappingClassification": {
+          "semantic": 144,
+          "preserved": 23
+        },
+        "foundationResolution": {
+          "status": "mapped",
+          "candidates": [
+            "content.foundations.system_gates"
+          ],
+          "note": "Exact legacy ID match to a current foundation package."
+        },
+        "calendarRef": "content.calendars.system_gates"
+      },
+      {
+        "sourceFile": "time_timelines.json",
+        "legacyPresetId": "time_timelines",
+        "packageId": "content.legacy-preset-bundles.time_timelines",
+        "sourceHash": "9d9b0ed96db4cadbbd0a6901205fe5b47828f65f7c4c25caad61f9ee55ec894d",
+        "sourceFieldCount": 14,
+        "fieldMappingCount": 152,
+        "fieldMappingClassification": {
+          "semantic": 129,
+          "preserved": 23
+        },
+        "foundationResolution": {
+          "status": "unmapped-by-design",
+          "candidates": [],
+          "note": "This legacy preset is a genre/narrative or temporal framework, not a standalone foundation in the current foundation library."
+        },
+        "calendarRef": "content.calendars.time_timelines"
+      },
+      {
+        "sourceFile": "tower_trials.json",
+        "legacyPresetId": "tower_trials",
+        "packageId": "content.legacy-preset-bundles.tower_trials",
+        "sourceHash": "5bd082a2e3e89820ab8e860f37d3c274b2caafbec1406c64e062388e4e83e63a",
+        "sourceFieldCount": 14,
+        "fieldMappingCount": 143,
+        "fieldMappingClassification": {
+          "semantic": 120,
+          "preserved": 23
+        },
+        "foundationResolution": {
+          "status": "mapped",
+          "candidates": [
+            "content.foundations.tower_trials"
+          ],
+          "note": "Exact legacy ID match to a current foundation package."
+        },
+        "calendarRef": "content.calendars.tower_trials"
+      },
+      {
+        "sourceFile": "urban_fantasy.json",
+        "legacyPresetId": "urban_fantasy",
+        "packageId": "content.legacy-preset-bundles.urban_fantasy",
+        "sourceHash": "b30f01436cde1450cd7a3efe64ef7802bbc34fc93903944ea08a3362be62a430",
+        "sourceFieldCount": 14,
+        "fieldMappingCount": 115,
+        "fieldMappingClassification": {
+          "semantic": 92,
+          "preserved": 23
+        },
+        "foundationResolution": {
+          "status": "mapped",
+          "candidates": [
+            "content.foundations.urban_fantasy"
+          ],
+          "note": "Exact legacy ID match to a current foundation package."
+        },
+        "calendarRef": "content.calendars.urban_fantasy"
+      },
+      {
+        "sourceFile": "wuxia.json",
+        "legacyPresetId": "wuxia",
+        "packageId": "content.legacy-preset-bundles.wuxia",
+        "sourceHash": "0bf05b00c6e6f2f7a218d0b35d189c3713ca0d3eb708b99d8d538523f35c55ac",
+        "sourceFieldCount": 14,
+        "fieldMappingCount": 128,
+        "fieldMappingClassification": {
+          "semantic": 105,
+          "preserved": 23
+        },
+        "foundationResolution": {
+          "status": "mapped",
+          "candidates": [
+            "content.foundations.wuxia"
+          ],
+          "note": "Exact legacy ID match to a current foundation package."
+        },
+        "calendarRef": "content.calendars.wuxia"
+      }
+    ]
+  },
+  "reconciliation": {
+    "legacyPresetFoundationMapping": [
+      {
+        "legacyPresetId": "blank",
+        "status": "mapped",
+        "candidates": [
+          "content.foundations.custom"
+        ],
+        "note": "Exact legacy ID match to a current foundation package."
+      },
+      {
+        "legacyPresetId": "cultivation",
+        "status": "mapped",
+        "candidates": [
+          "content.foundations.cultivation"
+        ],
+        "note": "Exact legacy ID match to a current foundation package."
+      },
+      {
+        "legacyPresetId": "grimdark",
+        "status": "mapped",
+        "candidates": [
+          "content.foundations.grimdark"
+        ],
+        "note": "Exact legacy ID match to a current foundation package."
+      },
+      {
+        "legacyPresetId": "isekai",
+        "status": "unmapped-by-design",
+        "candidates": [],
+        "note": "This legacy preset is a genre/narrative or temporal framework, not a standalone foundation in the current foundation library."
+      },
+      {
+        "legacyPresetId": "medieval",
+        "status": "ambiguous",
+        "candidates": [
+          "content.foundations.high_fantasy",
+          "content.foundations.low_fantasy"
+        ],
+        "note": "Legacy Medieval maps ambiguously to the separate High Fantasy and Low Fantasy foundations; no automatic selection."
+      },
+      {
+        "legacyPresetId": "post_apocalyptic",
+        "status": "mapped",
+        "candidates": [
+          "content.foundations.post_apocalyptic"
+        ],
+        "note": "Exact legacy ID match to a current foundation package."
+      },
+      {
+        "legacyPresetId": "scifi",
+        "status": "mapped",
+        "candidates": [
+          "content.foundations.scifi"
+        ],
+        "note": "Exact legacy ID match to a current foundation package."
+      },
+      {
+        "legacyPresetId": "seafaring",
+        "status": "mapped",
+        "candidates": [
+          "content.foundations.seafaring"
+        ],
+        "note": "Exact legacy ID match to a current foundation package."
+      },
+      {
+        "legacyPresetId": "shounen",
+        "status": "unmapped-by-design",
+        "candidates": [],
+        "note": "This legacy preset is a genre/narrative or temporal framework, not a standalone foundation in the current foundation library."
+      },
+      {
+        "legacyPresetId": "system_gates",
+        "status": "mapped",
+        "candidates": [
+          "content.foundations.system_gates"
+        ],
+        "note": "Exact legacy ID match to a current foundation package."
+      },
+      {
+        "legacyPresetId": "time_timelines",
+        "status": "unmapped-by-design",
+        "candidates": [],
+        "note": "This legacy preset is a genre/narrative or temporal framework, not a standalone foundation in the current foundation library."
+      },
+      {
+        "legacyPresetId": "tower_trials",
+        "status": "mapped",
+        "candidates": [
+          "content.foundations.tower_trials"
+        ],
+        "note": "Exact legacy ID match to a current foundation package."
+      },
+      {
+        "legacyPresetId": "urban_fantasy",
+        "status": "mapped",
+        "candidates": [
+          "content.foundations.urban_fantasy"
+        ],
+        "note": "Exact legacy ID match to a current foundation package."
+      },
+      {
+        "legacyPresetId": "wuxia",
+        "status": "mapped",
+        "candidates": [
+          "content.foundations.wuxia"
+        ],
+        "note": "Exact legacy ID match to a current foundation package."
+      }
+    ],
+    "variants": [
+      {
+        "file": "academy_student.json",
+        "legacyParent": "isekai",
+        "reason": "no foundation package matches legacy parent 'isekai'",
+        "candidateFoundations": []
+      },
+      {
+        "file": "academy_tournament.json",
+        "legacyParent": "shounen",
+        "reason": "no foundation package matches legacy parent 'shounen'",
+        "candidateFoundations": []
+      },
+      {
+        "file": "awakening_prodigy.json",
+        "legacyParent": "shounen",
+        "reason": "no foundation package matches legacy parent 'shounen'",
+        "candidateFoundations": []
+      },
+      {
+        "file": "beast_tamer.json",
+        "legacyParent": "isekai",
+        "reason": "no foundation package matches legacy parent 'isekai'",
+        "candidateFoundations": []
+      },
+      {
+        "file": "blacksmith_guildmaster.json",
+        "legacyParent": "medieval",
+        "reason": "legacy parent alias resolves to multiple foundation packages",
+        "candidateFoundations": [
+          "content.foundations.high_fantasy",
+          "content.foundations.low_fantasy"
+        ]
+      },
+      {
+        "file": "club_rival.json",
+        "legacyParent": "shounen",
+        "reason": "no foundation package matches legacy parent 'shounen'",
+        "candidateFoundations": []
+      },
+      {
+        "file": "court_spymaster.json",
+        "legacyParent": "medieval",
+        "reason": "legacy parent alias resolves to multiple foundation packages",
+        "candidateFoundations": [
+          "content.foundations.high_fantasy",
+          "content.foundations.low_fantasy"
+        ]
+      },
+      {
+        "file": "crafting_focused.json",
+        "legacyParent": "isekai",
+        "reason": "no foundation package matches legacy parent 'isekai'",
+        "candidateFoundations": []
+      },
+      {
+        "file": "demon_lord.json",
+        "legacyParent": "isekai",
+        "reason": "no foundation package matches legacy parent 'isekai'",
+        "candidateFoundations": []
+      },
+      {
+        "file": "divine_chosen.json",
+        "legacyParent": "isekai",
+        "reason": "no foundation package matches legacy parent 'isekai'",
+        "candidateFoundations": []
+      },
+      {
+        "file": "dungeon_diver.json",
+        "legacyParent": "isekai",
+        "reason": "no foundation package matches legacy parent 'isekai'",
+        "candidateFoundations": []
+      },
+      {
+        "file": "forest_outlaw.json",
+        "legacyParent": "medieval",
+        "reason": "legacy parent alias resolves to multiple foundation packages",
+        "candidateFoundations": [
+          "content.foundations.high_fantasy",
+          "content.foundations.low_fantasy"
+        ]
+      },
+      {
+        "file": "frontier_settler.json",
+        "legacyParent": "isekai",
+        "reason": "no foundation package matches legacy parent 'isekai'",
+        "candidateFoundations": []
+      },
+      {
+        "file": "grave_robber.json",
+        "legacyParent": "medieval",
+        "reason": "legacy parent alias resolves to multiple foundation packages",
+        "candidateFoundations": [
+          "content.foundations.high_fantasy",
+          "content.foundations.low_fantasy"
+        ]
+      },
+      {
+        "file": "hedge_knight.json",
+        "legacyParent": "medieval",
+        "reason": "legacy parent alias resolves to multiple foundation packages",
+        "candidateFoundations": [
+          "content.foundations.high_fantasy",
+          "content.foundations.low_fantasy"
+        ]
+      },
+      {
+        "file": "high_fantasy.json",
+        "legacyParent": "medieval",
+        "reason": "legacy parent alias resolves to multiple foundation packages",
+        "candidateFoundations": [
+          "content.foundations.high_fantasy",
+          "content.foundations.low_fantasy"
+        ]
+      },
+      {
+        "file": "loop_breaker.json",
+        "legacyParent": "time_timelines",
+        "reason": "no foundation package matches legacy parent 'time_timelines'",
+        "candidateFoundations": []
+      },
+      {
+        "file": "merchant_prince.json",
+        "legacyParent": "medieval",
+        "reason": "legacy parent alias resolves to multiple foundation packages",
+        "candidateFoundations": [
+          "content.foundations.high_fantasy",
+          "content.foundations.low_fantasy"
+        ]
+      },
+      {
+        "file": "merchant_reincarnation.json",
+        "legacyParent": "isekai",
+        "reason": "no foundation package matches legacy parent 'isekai'",
+        "candidateFoundations": []
+      },
+      {
+        "file": "monk_scribe.json",
+        "legacyParent": "medieval",
+        "reason": "legacy parent alias resolves to multiple foundation packages",
+        "candidateFoundations": [
+          "content.foundations.high_fantasy",
+          "content.foundations.low_fantasy"
+        ]
+      },
+      {
+        "file": "paradox_self.json",
+        "legacyParent": "time_timelines",
+        "reason": "no foundation package matches legacy parent 'time_timelines'",
+        "candidateFoundations": []
+      },
+      {
+        "file": "power_of_friendship.json",
+        "legacyParent": "shounen",
+        "reason": "no foundation package matches legacy parent 'shounen'",
+        "candidateFoundations": []
+      },
+      {
+        "file": "rising_star.json",
+        "legacyParent": "shounen",
+        "reason": "no foundation package matches legacy parent 'shounen'",
+        "candidateFoundations": []
+      },
+      {
+        "file": "royal_inquisitor.json",
+        "legacyParent": "medieval",
+        "reason": "legacy parent alias resolves to multiple foundation packages",
+        "candidateFoundations": [
+          "content.foundations.high_fantasy",
+          "content.foundations.low_fantasy"
+        ]
+      },
+      {
+        "file": "slowlife.json",
+        "legacyParent": "isekai",
+        "reason": "no foundation package matches legacy parent 'isekai'",
+        "candidateFoundations": []
+      },
+      {
+        "file": "summoned.json",
+        "legacyParent": "isekai",
+        "reason": "no foundation package matches legacy parent 'isekai'",
+        "candidateFoundations": []
+      },
+      {
+        "file": "templar_knight.json",
+        "legacyParent": "medieval",
+        "reason": "legacy parent alias resolves to multiple foundation packages",
+        "candidateFoundations": [
+          "content.foundations.high_fantasy",
+          "content.foundations.low_fantasy"
+        ]
+      },
+      {
+        "file": "time_drift.json",
+        "legacyParent": "time_timelines",
+        "reason": "no foundation package matches legacy parent 'time_timelines'",
+        "candidateFoundations": []
+      },
+      {
+        "file": "timeline_split.json",
+        "legacyParent": "time_timelines",
+        "reason": "no foundation package matches legacy parent 'time_timelines'",
+        "candidateFoundations": []
+      },
+      {
+        "file": "village_healer.json",
+        "legacyParent": "medieval",
+        "reason": "legacy parent alias resolves to multiple foundation packages",
+        "candidateFoundations": [
+          "content.foundations.high_fantasy",
+          "content.foundations.low_fantasy"
+        ]
+      },
+      {
+        "file": "villain_reincarnation.json",
+        "legacyParent": "isekai",
+        "reason": "no foundation package matches legacy parent 'isekai'",
+        "candidateFoundations": []
+      },
+      {
+        "file": "vmmorpg.json",
+        "legacyParent": "shounen",
+        "reason": "no foundation package matches legacy parent 'shounen'",
+        "candidateFoundations": []
+      },
+      {
+        "file": "wandering_minstrel.json",
+        "legacyParent": "medieval",
+        "reason": "legacy parent alias resolves to multiple foundation packages",
+        "candidateFoundations": [
+          "content.foundations.high_fantasy",
+          "content.foundations.low_fantasy"
+        ]
+      }
+    ],
+    "progressionReferences": [
+      {
+        "foundationLegacyId": "cultivation",
+        "legacyProgressionReference": "cultivation_realm",
+        "canonicalProgressionId": null,
+        "status": "unresolved"
+      },
+      {
+        "foundationLegacyId": "grimdark",
+        "legacyProgressionReference": "martial_mastery",
+        "canonicalProgressionId": null,
+        "status": "unresolved"
+      },
+      {
+        "foundationLegacyId": "grimdark",
+        "legacyProgressionReference": "social_reputation",
+        "canonicalProgressionId": null,
+        "status": "unresolved"
+      },
+      {
+        "foundationLegacyId": "high_fantasy",
+        "legacyProgressionReference": "arcane_mastery",
+        "canonicalProgressionId": null,
+        "status": "unresolved"
+      },
+      {
+        "foundationLegacyId": "high_fantasy",
+        "legacyProgressionReference": "social_reputation",
+        "canonicalProgressionId": null,
+        "status": "unresolved"
+      },
+      {
+        "foundationLegacyId": "low_fantasy",
+        "legacyProgressionReference": "martial_mastery",
+        "canonicalProgressionId": null,
+        "status": "unresolved"
+      },
+      {
+        "foundationLegacyId": "low_fantasy",
+        "legacyProgressionReference": "social_reputation",
+        "canonicalProgressionId": null,
+        "status": "unresolved"
+      },
+      {
+        "foundationLegacyId": "post_apocalyptic",
+        "legacyProgressionReference": "survival_skills",
+        "canonicalProgressionId": null,
+        "status": "unresolved"
+      },
+      {
+        "foundationLegacyId": "post_apocalyptic",
+        "legacyProgressionReference": "social_reputation",
+        "canonicalProgressionId": null,
+        "status": "unresolved"
+      },
+      {
+        "foundationLegacyId": "scifi",
+        "legacyProgressionReference": "technical_mastery",
+        "canonicalProgressionId": null,
+        "status": "unresolved"
+      },
+      {
+        "foundationLegacyId": "scifi",
+        "legacyProgressionReference": "social_reputation",
+        "canonicalProgressionId": null,
+        "status": "unresolved"
+      },
+      {
+        "foundationLegacyId": "seafaring",
+        "legacyProgressionReference": "maritime_reputation",
+        "canonicalProgressionId": null,
+        "status": "unresolved"
+      },
+      {
+        "foundationLegacyId": "seafaring",
+        "legacyProgressionReference": "skill_mastery",
+        "canonicalProgressionId": null,
+        "status": "unresolved"
+      },
+      {
+        "foundationLegacyId": "system_gates",
+        "legacyProgressionReference": "system_rank",
+        "canonicalProgressionId": null,
+        "status": "unresolved"
+      },
+      {
+        "foundationLegacyId": "tower_trials",
+        "legacyProgressionReference": "tower_floor",
+        "canonicalProgressionId": null,
+        "status": "unresolved"
+      },
+      {
+        "foundationLegacyId": "urban_fantasy",
+        "legacyProgressionReference": "arcane_mastery",
+        "canonicalProgressionId": null,
+        "status": "unresolved"
+      },
+      {
+        "foundationLegacyId": "urban_fantasy",
+        "legacyProgressionReference": "social_reputation",
+        "canonicalProgressionId": null,
+        "status": "unresolved"
+      },
+      {
+        "foundationLegacyId": "wuxia",
+        "legacyProgressionReference": "martial_mastery",
+        "canonicalProgressionId": null,
+        "status": "unresolved"
+      }
+    ],
+    "legacyFieldPreservation": {
+      "total": 410,
+      "byKind": {
+        "preserved-structured-field": 14,
+        "source-record-preservation": 396
+      },
+      "calendarRecordsAdapted": 14,
+      "sourceSnapshotWrappers": 396,
+      "policy": "The 396 source-record-preservation records are archival duplicates of original snapshots, not 396 additional gameplay definitions. The 14 calendar structures were the only structured preservation records without a dedicated canonical category; they are now adapted."
+    },
+    "missingSourceCollections": [
+      {
+        "collection": "species",
+        "sourceRecords": 0,
+        "status": "missing-source-content",
+        "note": "No source-backed definitions were found; no records were invented."
+      },
+      {
+        "collection": "lineages",
+        "sourceRecords": 0,
+        "status": "missing-source-content",
+        "note": "No source-backed definitions were found; no records were invented."
+      },
+      {
+        "collection": "skills",
+        "sourceRecords": 0,
+        "status": "missing-source-content",
+        "note": "Ability/technique records exist, but no standalone skill definitions were found."
+      },
+      {
+        "collection": "organizations",
+        "sourceRecords": 0,
+        "status": "missing-source-content",
+        "note": "Institutional rank ladders exist, but they do not define organization/faction entities."
+      },
+      {
+        "collection": "factions",
+        "sourceRecords": 0,
+        "status": "missing-source-content",
+        "note": "Institutional rank ladders exist, but they do not define organization/faction entities."
+      },
+      {
+        "collection": "events",
+        "sourceRecords": 0,
+        "status": "missing-source-content",
+        "note": "No source-backed definitions were found; no records were invented."
+      },
+      {
+        "collection": "encounters",
+        "sourceRecords": 0,
+        "status": "missing-source-content",
+        "note": "No source-backed definitions were found; no records were invented."
+      },
+      {
+        "collection": "scenarios",
+        "sourceRecords": 0,
+        "status": "missing-source-content",
+        "note": "Story premises exist, but they are not starting scenarios."
+      }
+    ],
+    "aliasNormalization": {
+      "packagesUpdatedThisRun": 28,
+      "packagesWithScopedAliases": 2948,
+      "policy": "Every unqualified package legacy alias is namespaced by its source collection. Original unqualified aliases are retained in extensions.rawLegacyAliases or adapter-specific legacyAliases indexes."
+    },
+    "presentationReconciliation": {
+      "manifestPackages": 224,
+      "manifestEntries": 224,
+      "actualPackageFiles": 225,
+      "unledgeredFiles": [
+        "emblems/legacy-emblems.json"
+      ],
+      "missingFiles": [],
+      "status": "outstanding-manifest-file-discrepancy"
+    }
+  },
+  "coverage": {
+    "sourceCollections": 23,
+    "sourceRecords": 3434,
+    "previouslyAdaptedPackages": 2920,
+    "newPackages": 28,
+    "totalAdaptedPackages": 2948,
+    "sourceRecordsWithExplicitDisposition": 3434,
+    "unmappedSourceRecords": [],
+    "outstandingGaps": [
+      {
+        "collection": "variants",
+        "sourceFile": "academy_student.json",
+        "reason": "no foundation package matches legacy parent 'isekai'"
+      },
+      {
+        "collection": "variants",
+        "sourceFile": "academy_tournament.json",
+        "reason": "no foundation package matches legacy parent 'shounen'"
+      },
+      {
+        "collection": "variants",
+        "sourceFile": "awakening_prodigy.json",
+        "reason": "no foundation package matches legacy parent 'shounen'"
+      },
+      {
+        "collection": "variants",
+        "sourceFile": "beast_tamer.json",
+        "reason": "no foundation package matches legacy parent 'isekai'"
+      },
+      {
+        "collection": "variants",
+        "sourceFile": "blacksmith_guildmaster.json",
+        "reason": "legacy parent alias resolves to multiple foundation packages"
+      },
+      {
+        "collection": "variants",
+        "sourceFile": "club_rival.json",
+        "reason": "no foundation package matches legacy parent 'shounen'"
+      },
+      {
+        "collection": "variants",
+        "sourceFile": "court_spymaster.json",
+        "reason": "legacy parent alias resolves to multiple foundation packages"
+      },
+      {
+        "collection": "variants",
+        "sourceFile": "crafting_focused.json",
+        "reason": "no foundation package matches legacy parent 'isekai'"
+      },
+      {
+        "collection": "variants",
+        "sourceFile": "demon_lord.json",
+        "reason": "no foundation package matches legacy parent 'isekai'"
+      },
+      {
+        "collection": "variants",
+        "sourceFile": "divine_chosen.json",
+        "reason": "no foundation package matches legacy parent 'isekai'"
+      },
+      {
+        "collection": "variants",
+        "sourceFile": "dungeon_diver.json",
+        "reason": "no foundation package matches legacy parent 'isekai'"
+      },
+      {
+        "collection": "variants",
+        "sourceFile": "forest_outlaw.json",
+        "reason": "legacy parent alias resolves to multiple foundation packages"
+      },
+      {
+        "collection": "variants",
+        "sourceFile": "frontier_settler.json",
+        "reason": "no foundation package matches legacy parent 'isekai'"
+      },
+      {
+        "collection": "variants",
+        "sourceFile": "grave_robber.json",
+        "reason": "legacy parent alias resolves to multiple foundation packages"
+      },
+      {
+        "collection": "variants",
+        "sourceFile": "hedge_knight.json",
+        "reason": "legacy parent alias resolves to multiple foundation packages"
+      },
+      {
+        "collection": "variants",
+        "sourceFile": "high_fantasy.json",
+        "reason": "legacy parent alias resolves to multiple foundation packages"
+      },
+      {
+        "collection": "variants",
+        "sourceFile": "loop_breaker.json",
+        "reason": "no foundation package matches legacy parent 'time_timelines'"
+      },
+      {
+        "collection": "variants",
+        "sourceFile": "merchant_prince.json",
+        "reason": "legacy parent alias resolves to multiple foundation packages"
+      },
+      {
+        "collection": "variants",
+        "sourceFile": "merchant_reincarnation.json",
+        "reason": "no foundation package matches legacy parent 'isekai'"
+      },
+      {
+        "collection": "variants",
+        "sourceFile": "monk_scribe.json",
+        "reason": "legacy parent alias resolves to multiple foundation packages"
+      },
+      {
+        "collection": "variants",
+        "sourceFile": "paradox_self.json",
+        "reason": "no foundation package matches legacy parent 'time_timelines'"
+      },
+      {
+        "collection": "variants",
+        "sourceFile": "power_of_friendship.json",
+        "reason": "no foundation package matches legacy parent 'shounen'"
+      },
+      {
+        "collection": "variants",
+        "sourceFile": "rising_star.json",
+        "reason": "no foundation package matches legacy parent 'shounen'"
+      },
+      {
+        "collection": "variants",
+        "sourceFile": "royal_inquisitor.json",
+        "reason": "legacy parent alias resolves to multiple foundation packages"
+      },
+      {
+        "collection": "variants",
+        "sourceFile": "slowlife.json",
+        "reason": "no foundation package matches legacy parent 'isekai'"
+      },
+      {
+        "collection": "variants",
+        "sourceFile": "summoned.json",
+        "reason": "no foundation package matches legacy parent 'isekai'"
+      },
+      {
+        "collection": "variants",
+        "sourceFile": "templar_knight.json",
+        "reason": "legacy parent alias resolves to multiple foundation packages"
+      },
+      {
+        "collection": "variants",
+        "sourceFile": "time_drift.json",
+        "reason": "no foundation package matches legacy parent 'time_timelines'"
+      },
+      {
+        "collection": "variants",
+        "sourceFile": "timeline_split.json",
+        "reason": "no foundation package matches legacy parent 'time_timelines'"
+      },
+      {
+        "collection": "variants",
+        "sourceFile": "village_healer.json",
+        "reason": "legacy parent alias resolves to multiple foundation packages"
+      },
+      {
+        "collection": "variants",
+        "sourceFile": "villain_reincarnation.json",
+        "reason": "no foundation package matches legacy parent 'isekai'"
+      },
+      {
+        "collection": "variants",
+        "sourceFile": "vmmorpg.json",
+        "reason": "no foundation package matches legacy parent 'shounen'"
+      },
+      {
+        "collection": "variants",
+        "sourceFile": "wandering_minstrel.json",
+        "reason": "legacy parent alias resolves to multiple foundation packages"
+      },
+      {
+        "collection": "species",
+        "reason": "No source-backed definitions were found; no records were invented."
+      },
+      {
+        "collection": "lineages",
+        "reason": "No source-backed definitions were found; no records were invented."
+      },
+      {
+        "collection": "skills",
+        "reason": "Ability/technique records exist, but no standalone skill definitions were found."
+      },
+      {
+        "collection": "organizations",
+        "reason": "Institutional rank ladders exist, but they do not define organization/faction entities."
+      },
+      {
+        "collection": "factions",
+        "reason": "Institutional rank ladders exist, but they do not define organization/faction entities."
+      },
+      {
+        "collection": "events",
+        "reason": "No source-backed definitions were found; no records were invented."
+      },
+      {
+        "collection": "encounters",
+        "reason": "No source-backed definitions were found; no records were invented."
+      },
+      {
+        "collection": "scenarios",
+        "reason": "Story premises exist, but they are not starting scenarios."
+      }
+    ]
+  },
+  "notes": [
+    "All 23 H5.2 content collections and all 3,434 source records were inventoried. The 410 legacy-field-preservation entries consist of 396 full source-snapshot preservation wrappers and 14 calendar structures.",
+    "The 14 legacy preset bundles are now represented as archival bridge packages with exact H5.2 field-destination maps. They are not active foundations and cannot be silently substituted for them.",
+    "All 14 explicit calendar structures now have dedicated calendar-model packages. Only minutesPerDay, daysPerYear and startYear are mapped; no months, leap years, time zones or simulation advancement rules are inferred.",
+    "10 legacy preset IDs map exactly to current foundations (blank→custom); medieval is ambiguous between High Fantasy and Low Fantasy; isekai, shounen and time_timelines remain non-foundation presets by design.",
+    "33 variants remain preservation-only: 12 ambiguous Medieval, 11 Isekai, 6 Shounen and 4 Time Timelines. No parent foundation is guessed.",
+    "All 18 foundation progression references remain unresolved because their IDs (for example cultivation_realm, martial_mastery and social_reputation) do not match the 14 extracted progression-framework IDs. They require explicit alias or separate-track decisions.",
+    "No standalone source records exist for species, lineages, skills, organizations, factions, events, encounters or starting scenarios. Existing rank ladders, character traits, abilities and story premises are not silently reclassified as those categories.",
+    "A separate H5.3 presentation audit still has one unledgered file: libraries/presentation/packages/emblems/legacy-emblems.json. It is preserved but absent from the 224-entry H5.3 package manifest; this is outside H5.5 content migration and remains an adjacent presentation-reconciliation item.",
+    "Organization-rank-ladders and faction rank names do not establish organization identities. The 178 ability records and 178 profession records are name/sourceField-only source entries; no mechanics are invented.",
+    "Location and region records contain only name/sourceField. They are valid named entries but not spatial/geographic models.",
+    "The active runtime package catalog and lock remain empty. All H5.5 packages remain legacy-preserved pending strict cross-category dependency reconciliation and composition acceptance."
+  ]
+}

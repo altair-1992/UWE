@@ -1,0 +1,11 @@
+/* UWE H5.6k.1 — bounded completion contract checks. */
+(function(root){'use strict';
+ const isObj=v=>!!v&&typeof v==='object'&&!Array.isArray(v);
+ function validateCompletion(p){const errors=[],warnings=[];const c=p?.extensions?.mechanicalCompletion;const m=p?.extensions?.mechanization;if(!isObj(c))errors.push('mechanicalCompletion missing');if(!m)errors.push('mechanization missing');if(m?.unresolvedDesignDecisions?.length)errors.push('unresolved design decisions remain');if(c&&c.completionVersion!=='1.0.0')errors.push('unsupported completion version');if(c&&!Array.isArray(c.resolvedDecisions))errors.push('resolvedDecisions must be an array');if(c&&c.requiresReview!==true)errors.push('assumption review flag must remain enabled');if(c&&c.originalPayloadRetained!==true)errors.push('original payload preservation declaration missing');if(c?.mechanicalDefinition){const d=c.mechanicalDefinition;if(!d.id||!d.activation?.mode||!d.targeting?.mode||!Array.isArray(d.effects)||!d.cooldown||!Array.isArray(d.costs))errors.push('ability definition incomplete');}
+ if(c?.professionDefinition){const d=c.professionDefinition;if(!Array.isArray(d.startingProficiencies)||!Array.isArray(d.grantedCapabilities)||!Array.isArray(d.careerProgression?.stages)||d.careerProgression.stages.length<2)errors.push('profession definition incomplete');}
+ if(c?.originDefinition){const d=c.originDefinition;if(!d.selection||!d.stateEffects||!d.lifecycle)errors.push('origin definition incomplete');}
+ if(c?.transitionDefinition){const d=c.transitionDefinition;if(!d.domain||!d.stateModel||!d.transactional||!d.conflictPolicy&&!['geography','resources'].includes(d.domain))errors.push('transition definition incomplete');}
+ if(c?.requiresReview)warnings.push('generated assumptions require review before canonical activation');return {valid:errors.length===0,errors,warnings};}
+ function canActivate(p){const v=validateCompletion(p);return {allowed:false,reason:v.valid?'activation deferred to H5.6l':'completion validation failed',validation:v};}
+ const api={validateCompletion,canActivate};root.UWE_MECHANICAL_COMPLETION=api;if(typeof module!=='undefined'&&module.exports)module.exports=api;
+})(typeof globalThis!=='undefined'?globalThis:window);

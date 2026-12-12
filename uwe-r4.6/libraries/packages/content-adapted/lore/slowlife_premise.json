@@ -1,0 +1,105 @@
+{
+  "id": "content.lore.slowlife_premise",
+  "type": "lore-entry",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Slow-Life Reincarnation",
+  "description": "",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/lore/slowlife_premise.json",
+    "legacyIds": [
+      "lore:slowlife_premise"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5a-direct-text-semantic-adapter-v1",
+    "notes": [
+      "Original source record retained without field loss in extensions.migrationRecord.",
+      "Authority/domain/category defaults are explicitly marked as migration classifications, not asserted source facts."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Legacy compatibility was not inferred where no explicit structured references existed."
+    ]
+  },
+  "contributions": {
+    "entry": {
+      "key": "slowlife_premise",
+      "title": "Slow-Life Reincarnation",
+      "body": "You reincarnated as a child in a peaceful countryside village. No dark lord, no prophecy — just a slow life.",
+      "category": "variant",
+      "tags": [],
+      "visibility": "known",
+      "retrievalHints": [
+        "variant"
+      ]
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "slowlife_premise",
+      "kind": "definition",
+      "payload": {
+        "title": "Slow-Life Reincarnation",
+        "text": "You reincarnated as a child in a peaceful countryside village. No dark lord, no prophecy — just a slow life.",
+        "scope": "variant"
+      },
+      "provenance": {
+        "legacyId": "slowlife",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/slowlife.json",
+        "sourcePath": "lore.premise",
+        "sourceHash": "82376ecee34d3b020858ef4ff297c1d8c1afa846d310ddfdf12176690f136263"
+      }
+    },
+    "sourceHash": "66fad141ea56bcd4826db09e1206297cef1e2b1181ab075642b193d78e1e7709",
+    "sourcePayloadHash": "8afc42a734d80f17c8cae5f5411858e5d3e9a83c8f533e43bb457dba17d43a8a",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "lore",
+      "contributionKey": "entry",
+      "classification": "direct-text-field"
+    },
+    "rawLegacyAliases": [
+      "slowlife_premise"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "knowledge",
+      "subtype": null,
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "scope"
+        ],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-authority-and-scope",
+        "retrieve-context",
+        "apply-canon-or-lore-constraint",
+        "record-knowledge-reference"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "1074d137a1432b97a494bcb8b766047a1ca267481837dfe2bd7aaca8e3bd8397"
+  }
+}

@@ -1,0 +1,140 @@
+{
+  "id": "content.attributes.isekai_swordsmanship",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Aura & Swordplay",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "attributes"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/attributes/isekai_swordsmanship.json",
+    "legacyIds": [
+      "attributes:isekai_swordsmanship"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "attribute",
+      "name": "Aura & Swordplay",
+      "customFields": {
+        "legacyPayload": {
+          "id": "swordsmanship",
+          "name": "Aura & Swordplay",
+          "base": 10
+        },
+        "sourceCollection": "attributes"
+      },
+      "attributes": [
+        {
+          "id": "swordsmanship",
+          "name": "Aura & Swordplay",
+          "base": 10
+        }
+      ],
+      "mechanicalProfile": {
+        "domain": "attribute",
+        "operationalLifecycle": [
+          "validate-content-contract",
+          "resolve-context",
+          "expose-content-to-caller",
+          "record-use"
+        ],
+        "candidateEffectFamilies": [
+          "weapon-technique"
+        ],
+        "completionStatus": "definition_ready_handler_required",
+        "assumptionsRequireReview": false
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "isekai_swordsmanship",
+      "kind": "definition",
+      "payload": {
+        "id": "swordsmanship",
+        "name": "Aura & Swordplay",
+        "base": 10
+      },
+      "provenance": {
+        "legacyId": "isekai",
+        "legacyCategory": "legacy-preset",
+        "sourceFile": "data/presets.js",
+        "snapshotFile": "legacy-presets/isekai.json",
+        "sourcePath": "attributes[0]",
+        "sourceHash": "d07779b29f351523ffcf7093e96e86934f672602dfc72f78dfe7782dc88d9e62"
+      }
+    },
+    "sourceHash": "67d73cdface52c998fcfc64509c1070d918aee9ca7f4cd7508b792ec6e4fd6f7",
+    "sourcePayloadHash": "304366151f8f1bce0997cc71ec8d47a4859b8a9e772c313ab821384a3f867855",
+    "legacyAliases": [
+      "isekai_swordsmanship"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "attributes",
+      "sourceFile": "isekai_swordsmanship.json",
+      "sourceFields": [
+        "base",
+        "id",
+        "name"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "attribute",
+      "subtype": "attribute",
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "adapted.attributes"
+        ],
+        "keywordCandidates": {
+          "tags": [
+            "weapon-technique"
+          ],
+          "candidateEffectFamilies": [
+            "weapon-technique"
+          ],
+          "evidence": "name-description-and-preserved-payload-keyword-match"
+        }
+      },
+      "executionLifecycle": [
+        "validate-content-contract",
+        "resolve-context",
+        "expose-content-to-caller",
+        "record-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "252fde8c7b5b3e5c1602b210a17404a208326cd4a68bd784347da3b352e26574"
+  }
+}

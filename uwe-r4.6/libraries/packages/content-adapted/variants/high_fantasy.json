@@ -1,0 +1,371 @@
+{
+  "id": "content.variants.high_fantasy",
+  "type": "variant",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "High Fantasy Realm",
+  "description": "Elves, dwarves, and ancient magic — the old kingdoms still remember.",
+  "tags": [
+    "h5.6a-reconciled",
+    "setting-variant",
+    "legacy-parent:medieval"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/variants/high_fantasy.json",
+    "legacyIds": [
+      "variants:high_fantasy",
+      "high_fantasy"
+    ],
+    "legacyCategory": "variant-package-contribution",
+    "transformation": "h5.6a-cross-foundation-taxonomy-adapter-v1",
+    "notes": [
+      "The legacy Medieval parent is a broad setting family; retain compatibility with both High Fantasy and Low Fantasy rather than arbitrarily selecting one.",
+      "Full original source record retained in extensions.migrationRecord.",
+      "Cross-foundation compatibility is permissive; campaign composition must validate conflicts before activation.",
+      "H5.6a refinement: the explicitly named High Fantasy Realm variant is scoped to the High Fantasy foundation, not Low Fantasy."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "foundations": [
+      "content.foundations.high_fantasy"
+    ],
+    "notes": [
+      "The legacy Medieval parent is a broad setting family; retain compatibility with both High Fantasy and Low Fantasy rather than arbitrarily selecting one.",
+      "No foundation is silently selected as the sole parent."
+    ]
+  },
+  "contributions": {
+    "parentFoundations": [
+      "content.foundations.high_fantasy"
+    ],
+    "mergePolicy": {
+      "content/lore/tropes": "add",
+      "content/canon": "add",
+      "content/worldRules": "add",
+      "content/traits/optionsA": "add",
+      "content/traits/optionsB": "add",
+      "content/origins": "add",
+      "content/characterPools": "extend"
+    },
+    "content": {
+      "lore": {
+        "premise": "You walk a realm of elder races, ancient ruins, and high magic. Elven courts hold centuries of intrigue, dwarven delves guard forgotten relics, and the old magic still flows through ley lines and standing stones.",
+        "tone": "Elder races, ancient magic, fallen kingdoms, relic hunts.",
+        "tropes": {
+          "mode": "append",
+          "items": [
+            "Elder race intrigue",
+            "Dwarven deep-delve",
+            "Ancient relic ruin",
+            "Wild magic zone"
+          ]
+        }
+      },
+      "canon": {
+        "mode": "append",
+        "items": [
+          "Elven courts play long games spanning centuries of political maneuvering.",
+          "Dwarven deep-delves hold the finest smithing and oldest grudges.",
+          "Ancient ruins pulse with wild magic that can uplift or consume the unwary."
+        ]
+      },
+      "worldRules": {
+        "mode": "append",
+        "items": [
+          "Elven longevity means grudges and alliances last generations.",
+          "Dwarven craftsmanship grants superior arms and armor to those who earn it.",
+          "Wild magic zones are dangerous but hold the greatest treasures."
+        ]
+      },
+      "traits": {
+        "labelA": "Lineage",
+        "labelB": "Magic Affinity",
+        "optionsA": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "elf_blooded",
+              "name": "Elf-Blooded",
+              "mult": 1.25,
+              "weight": 6
+            },
+            {
+              "id": "dwarf_kin",
+              "name": "Dwarf-Kin",
+              "mult": 1.2,
+              "weight": 7
+            }
+          ]
+        },
+        "optionsB": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "arcane_touched",
+              "name": "Arcane-Touched",
+              "mult": 1.25,
+              "weight": 6
+            },
+            {
+              "id": "blessed_soul",
+              "name": "Blessed Soul",
+              "mult": 1.15,
+              "weight": 9
+            }
+          ]
+        }
+      },
+      "origins": {
+        "mode": "append",
+        "items": [
+          {
+            "name": "Ruin Explorer",
+            "stage": 0,
+            "resources": {}
+          },
+          {
+            "name": "Court Page",
+            "stage": 1,
+            "resources": {}
+          }
+        ]
+      },
+      "characterPools": {
+        "bodies": [
+          "Elven Grace Frame",
+          "Dwarven Stout Build"
+        ],
+        "aptitudes": [
+          "Ancient Tongue & Lore",
+          "Elven Sword Dance"
+        ],
+        "techniques": [
+          "Elven Arrow Volley",
+          "Dwarven Forge Blow"
+        ],
+        "professions": [
+          "Ruin Explorer",
+          "Court Mage"
+        ],
+        "regions": [
+          "Elven Court Woods",
+          "Dwarven Deep Hold"
+        ],
+        "places": [
+          "Standing Stone Circle",
+          "Ancient Archive Vault"
+        ]
+      },
+      "scenarioContext": {
+        "tagline": "Elves, dwarves, and ancient magic — the old kingdoms still remember.",
+        "worldName": "Elderglade Kingdoms — High Fantasy"
+      }
+    },
+    "presentation": {
+      "skin": {
+        "badge": "🏰",
+        "titles": {
+          "start": "Realm Wanderer"
+        }
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "high_fantasy",
+      "kind": "variant-package-contribution",
+      "payload": {
+        "id": "high_fantasy",
+        "name": "High Fantasy Realm",
+        "tagline": "Elves, dwarves, and ancient magic — the old kingdoms still remember.",
+        "worldName": "Elderglade Kingdoms — High Fantasy",
+        "lore": {
+          "premise": "You walk a realm of elder races, ancient ruins, and high magic. Elven courts hold centuries of intrigue, dwarven delves guard forgotten relics, and the old magic still flows through ley lines and standing stones.",
+          "canon": {
+            "mode": "append",
+            "items": [
+              "Elven courts play long games spanning centuries of political maneuvering.",
+              "Dwarven deep-delves hold the finest smithing and oldest grudges.",
+              "Ancient ruins pulse with wild magic that can uplift or consume the unwary."
+            ]
+          },
+          "rules": {
+            "mode": "append",
+            "items": [
+              "Elven longevity means grudges and alliances last generations.",
+              "Dwarven craftsmanship grants superior arms and armor to those who earn it.",
+              "Wild magic zones are dangerous but hold the greatest treasures."
+            ]
+          },
+          "tone": "Elder races, ancient magic, fallen kingdoms, relic hunts.",
+          "tropes": {
+            "mode": "append",
+            "items": [
+              "Elder race intrigue",
+              "Dwarven deep-delve",
+              "Ancient relic ruin",
+              "Wild magic zone"
+            ]
+          }
+        },
+        "traits": {
+          "labelA": "Lineage",
+          "labelB": "Magic Affinity",
+          "optionsA": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "elf_blooded",
+                "name": "Elf-Blooded",
+                "mult": 1.25,
+                "weight": 6
+              },
+              {
+                "id": "dwarf_kin",
+                "name": "Dwarf-Kin",
+                "mult": 1.2,
+                "weight": 7
+              }
+            ]
+          },
+          "optionsB": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "arcane_touched",
+                "name": "Arcane-Touched",
+                "mult": 1.25,
+                "weight": 6
+              },
+              {
+                "id": "blessed_soul",
+                "name": "Blessed Soul",
+                "mult": 1.15,
+                "weight": 9
+              }
+            ]
+          }
+        },
+        "origins": {
+          "mode": "append",
+          "items": [
+            {
+              "name": "Ruin Explorer",
+              "stage": 0,
+              "resources": {}
+            },
+            {
+              "name": "Court Page",
+              "stage": 1,
+              "resources": {}
+            }
+          ]
+        },
+        "pool": {
+          "bodies": [
+            "Elven Grace Frame",
+            "Dwarven Stout Build"
+          ],
+          "aptitudes": [
+            "Ancient Tongue & Lore",
+            "Elven Sword Dance"
+          ],
+          "techniques": [
+            "Elven Arrow Volley",
+            "Dwarven Forge Blow"
+          ],
+          "professions": [
+            "Ruin Explorer",
+            "Court Mage"
+          ],
+          "regions": [
+            "Elven Court Woods",
+            "Dwarven Deep Hold"
+          ],
+          "places": [
+            "Standing Stone Circle",
+            "Ancient Archive Vault"
+          ]
+        },
+        "skin": {
+          "badge": "🏰",
+          "titles": {
+            "start": "Realm Wanderer"
+          }
+        },
+        "mainId": "medieval"
+      },
+      "provenance": {
+        "legacyId": "high_fantasy",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/high_fantasy.json",
+        "sourcePath": "",
+        "sourceHash": "e2269b7cf2253406c961e56e55a2c71ae2914610e025e2596e4fadf16534de21"
+      }
+    },
+    "sourceHash": "3efaccea5518da0d53a8ec8358b455c16180b02716167aa3efe7e24b03bde230",
+    "sourcePayloadHash": "e2269b7cf2253406c961e56e55a2c71ae2914610e025e2596e4fadf16534de21",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "variants",
+      "legacyParent": "medieval",
+      "classification": "setting-variant",
+      "mappedKeys": [
+        "lore",
+        "canon",
+        "worldRules",
+        "traits",
+        "origins",
+        "characterPools",
+        "scenarioContext"
+      ],
+      "mergePolicyCoverage": [
+        "content/lore/tropes",
+        "content/canon",
+        "content/worldRules",
+        "content/traits/optionsA",
+        "content/traits/optionsB",
+        "content/origins",
+        "content/characterPools"
+      ],
+      "h5_6a": {
+        "taxonomyReason": "The legacy Medieval family is ambiguous in general, but this variant explicitly identifies a High Fantasy Realm; its compatible parent is therefore High Fantasy only.",
+        "runtimeActivation": "deferred-to-H5.6h"
+      }
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "world-variant",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-parent-and-compatibility",
+        "compose-variant-contributions",
+        "resolve-merge-policy"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "d861b64c4140c785f072f478aa6f3d43ec443c799867162f05a9c56aacae2b54"
+  }
+}

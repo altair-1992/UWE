@@ -1,0 +1,225 @@
+{
+  "id": "content.professions.apex_entity_professions_2",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Anomaly Asset",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "professions"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/professions/apex_entity_professions_2.json",
+    "legacyIds": [
+      "professions:apex_entity_professions_2"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "profession",
+      "name": "Anomaly Asset",
+      "customFields": {
+        "legacyPayload": {
+          "name": "Anomaly Asset",
+          "sourceField": "professions"
+        },
+        "sourceCollection": "professions",
+        "sourceField": "professions"
+      },
+      "mechanicalProfile": {
+        "domain": "profession",
+        "operationalLifecycle": [
+          "validate-career-entry",
+          "grant-starting-proficiencies",
+          "expose-career-capabilities",
+          "advance-career-state"
+        ],
+        "candidateEffectFamilies": [],
+        "completionStatus": "proposal_complete_semantics_pending",
+        "assumptionsRequireReview": true
+      },
+      "mechanicalCompletionRef": "extensions.mechanicalCompletion"
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "apex_entity_professions_2",
+      "kind": "definition",
+      "payload": {
+        "name": "Anomaly Asset",
+        "sourceField": "professions"
+      },
+      "provenance": {
+        "legacyId": "apex_entity",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/apex_entity.json",
+        "sourcePath": "pool.professions[1]",
+        "sourceHash": "e8b2175f03001ec3f1de9009c1d0ba3f45cc92990b76ee5d44becef5b152d2bf"
+      }
+    },
+    "sourceHash": "909bc326adb11ccfb1ff86b665c036bb82fdbc21bfd3de5c67ff3b117352dc3f",
+    "sourcePayloadHash": "01451e06a65f2cbee87b5593b9feb5b16c7f98e41604ac0534c27436aa607a00",
+    "legacyAliases": [
+      "apex_entity_professions_2"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "professions",
+      "sourceFile": "apex_entity_professions_2.json",
+      "sourceFields": [
+        "name",
+        "sourceField"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "profession",
+      "subtype": "profession",
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-career-entry",
+        "grant-starting-proficiencies",
+        "expose-career-capabilities",
+        "advance-career-state"
+      ],
+      "executionReadiness": "mechanically_complete_assumption_bounded",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true,
+      "resolvedDesignDecisions": [
+        "career-progression",
+        "granted-capabilities",
+        "starting-proficiencies"
+      ]
+    },
+    "mechanizationSourceHash": "01451e06a65f2cbee87b5593b9feb5b16c7f98e41604ac0534c27436aa607a00",
+    "mechanicalCompletion": {
+      "completionVersion": "1.0.0",
+      "completionPhase": "H5.6k.1",
+      "completionMethod": "bounded_designed_completion",
+      "sourceFactsChanged": false,
+      "originalPayloadRetained": true,
+      "resolvedDecisions": [
+        {
+          "decision": "career-progression",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        },
+        {
+          "decision": "granted-capabilities",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        },
+        {
+          "decision": "starting-proficiencies",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        }
+      ],
+      "assumptions": [
+        "Generated behavior is a proposed standardized baseline, not recovered authorial intent.",
+        "No absent source fact, numerical resource pool, prerequisite, location coordinate, population or ownership is represented as source-defined.",
+        "Campaign-specific overrides may specialize this definition without changing the preserved legacy payload."
+      ],
+      "reviewStatus": "mechanically_complete_balance_or_context_review_required",
+      "requiresReview": true,
+      "professionDefinition": {
+        "id": "content.professions.apex_entity_professions_2",
+        "entry": {
+          "selection": "one-primary-profession-per-career-track",
+          "requirements": {
+            "characterCreated": true,
+            "compatibleWithCampaign": true
+          }
+        },
+        "startingProficiencies": [
+          {
+            "skillId": "content.skills.research",
+            "rank": 1,
+            "source": "profession-starting-proficiency"
+          },
+          {
+            "skillId": "content.skills.survival",
+            "rank": 1,
+            "source": "profession-starting-proficiency"
+          }
+        ],
+        "grantedCapabilities": [
+          {
+            "capabilityId": "career.anomaly_asset.research",
+            "actionDomain": "research",
+            "permission": "attempt_with_normal_checks"
+          },
+          {
+            "capabilityId": "career.anomaly_asset.survival",
+            "actionDomain": "survival",
+            "permission": "attempt_with_normal_checks"
+          }
+        ],
+        "careerProgression": {
+          "trackId": "career.anomaly_asset",
+          "stages": [
+            {
+              "id": "apprentice",
+              "order": 0,
+              "unlock": "profession_selected"
+            },
+            {
+              "id": "practitioner",
+              "order": 1,
+              "unlock": "documented_milestone_and_authorized_review"
+            },
+            {
+              "id": "expert",
+              "order": 2,
+              "unlock": "advanced_milestone_and_authorized_review"
+            }
+          ],
+          "advancementPolicy": "milestone_gated",
+          "automaticPromotion": false,
+          "stageReset": "never_without_explicit_campaign_event"
+        },
+        "capabilityPolicy": {
+          "doesNotGrantFreeItemsOrUnlistedAbilities": true,
+          "skillsRemainSharedIndependentRecords": true
+        }
+      },
+      "runtimeContract": "career-track-v1"
+    }
+  }
+}

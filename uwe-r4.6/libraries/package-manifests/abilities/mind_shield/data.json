@@ -1,0 +1,92 @@
+{
+  "id": "content.abilities.mind_shield",
+  "type": "ability",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Mind Shield",
+  "description": "Resists specified mental intrusion effects.",
+  "tags": [
+    "h5.6-authored",
+    "starter-library",
+    "ability",
+    "passive",
+    "defense"
+  ],
+  "provenance": {
+    "origin": "uwe-authored-starter-library",
+    "sourceFile": "libraries/abilities/mind_shield.json",
+    "transformation": "h5.6b-c-curated-definition-v1",
+    "notes": [
+      "New authored baseline definition; not inferred from a legacy name-only record.",
+      "Mechanics are system-neutral defaults and may be extended or overridden by campaign content."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Cross-foundation by default unless explicit compatibility constraints are added."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "ability",
+      "name": "Mind Shield",
+      "description": "Resists specified mental intrusion effects.",
+      "tags": [
+        "passive",
+        "defense"
+      ],
+      "mechanics": {
+        "activation": "passive",
+        "targeting": "user-or-valid-target",
+        "range": "defined-by-rank-and-campaign",
+        "duration": "effect-defined",
+        "cost": {
+          "resourceRef": null,
+          "formula": "campaign-defined; no free resource assumption"
+        },
+        "cooldown": "engine-defined",
+        "scaling": "rank-or-proficiency-defined",
+        "stacking": "explicit-effect-rule",
+        "resistance": "target-and-effect-specific"
+      },
+      "requirements": [],
+      "effects": [
+        {
+          "id": "primary_effect",
+          "type": "defense",
+          "description": "Resists specified mental intrusion effects.",
+          "magnitude": "rank-scaled",
+          "duration": "defined-by-resolution"
+        }
+      ],
+      "progression": {
+        "advancement": "training-breakthrough-or-unlock",
+        "evolution": "optional-variant-or-upgrade"
+      },
+      "capabilities": [
+        {
+          "id": "use_ability",
+          "name": "Use Mind Shield",
+          "description": "Resists specified mental intrusion effects."
+        }
+      ],
+      "activation": {
+        "mode": "passive",
+        "targeting": "user-or-valid-target",
+        "costPolicy": "campaign-defined; no free resource assumption",
+        "scaling": "rank-or-proficiency-defined",
+        "range": "defined-by-rank-and-campaign",
+        "duration": "effect-defined",
+        "cooldown": "engine-defined",
+        "stacking": "explicit-effect-rule"
+      }
+    }
+  },
+  "status": "experimental",
+  "extensions": {
+    "completeness": "gameplay-ready-baseline",
+    "authorship": "curated-uwe-starter-content",
+    "runtimeActivation": "catalogued-experimental-h5.6l"
+  }
+}

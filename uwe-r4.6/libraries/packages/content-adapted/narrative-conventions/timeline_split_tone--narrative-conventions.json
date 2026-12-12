@@ -1,0 +1,112 @@
+{
+  "id": "content.narrative-conventions.timeline_split_tone",
+  "type": "narrative-convention",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Divergent lives, parallel existence, choice weight.",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "narrative-conventions"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/narrative-conventions/timeline_split_tone.json",
+    "legacyIds": [
+      "narrative-conventions:timeline_split_tone"
+    ],
+    "legacyCategory": "narrative-conventions",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Narrative convention is narration-only; no simulation or character mechanics are inferred.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "convention": {
+      "kind": "tone",
+      "value": "Divergent lives, parallel existence, choice weight.",
+      "text": "Divergent lives, parallel existence, choice weight.",
+      "application": "narrative-only",
+      "customFields": {
+        "type": "tone",
+        "text": "Divergent lives, parallel existence, choice weight."
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "timeline_split_tone",
+      "kind": "definition",
+      "payload": {
+        "type": "tone",
+        "text": "Divergent lives, parallel existence, choice weight."
+      },
+      "provenance": {
+        "legacyId": "timeline_split",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/timeline_split.json",
+        "sourcePath": "lore.tone",
+        "sourceHash": "7f21173fa6e933cfa28de6eec718c931ab791f70f606e77435ff4d6fd6a5277b"
+      }
+    },
+    "sourceHash": "a7a936a35377a7a8ce6b7eb87950fff6d6f7b450e5e22c00e35b67f239441b2a",
+    "sourcePayloadHash": "6088a7d99dbc7f0b624e21ed96dde9db380eea2b905266ee38ab662f2d8fabe0",
+    "legacyAliases": [
+      "timeline_split"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "narrative-conventions",
+      "sourceFile": "timeline_split_tone.json",
+      "sourceFields": [
+        "text",
+        "type"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "context_inferred",
+      "confidence": "medium",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [
+            "elemental-ice"
+          ],
+          "candidateEffectFamilies": [
+            "elemental-ice"
+          ],
+          "evidence": "name-description-and-preserved-payload-keyword-match"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "ef17643227bed2408e14163ca84e177cb2b25eefc4060670866a9190f4fbdfa2"
+  }
+}

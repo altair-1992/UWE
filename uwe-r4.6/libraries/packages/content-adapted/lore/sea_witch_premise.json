@@ -1,0 +1,109 @@
+{
+  "id": "content.lore.sea_witch_premise",
+  "type": "lore-entry",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Sea Witch",
+  "description": "",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/lore/sea_witch_premise.json",
+    "legacyIds": [
+      "lore:sea_witch_premise"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5a-direct-text-semantic-adapter-v1",
+    "notes": [
+      "Original source record retained without field loss in extensions.migrationRecord.",
+      "Authority/domain/category defaults are explicitly marked as migration classifications, not asserted source facts."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Legacy compatibility was not inferred where no explicit structured references existed."
+    ]
+  },
+  "contributions": {
+    "entry": {
+      "key": "sea_witch_premise",
+      "title": "Sea Witch",
+      "body": "You practice sea witchery — knot magic, tide bargains, and storm calling. Sailors seek you for fair winds and fear you for the tempests you can unleash.",
+      "category": "variant",
+      "tags": [],
+      "visibility": "known",
+      "retrievalHints": [
+        "variant"
+      ]
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "sea_witch_premise",
+      "kind": "definition",
+      "payload": {
+        "title": "Sea Witch",
+        "text": "You practice sea witchery — knot magic, tide bargains, and storm calling. Sailors seek you for fair winds and fear you for the tempests you can unleash.",
+        "scope": "variant"
+      },
+      "provenance": {
+        "legacyId": "sea_witch",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/sea_witch.json",
+        "sourcePath": "lore.premise",
+        "sourceHash": "599ed76633c9671cad57b4de5fe9b2c2354974d65623c2848a342db8c40994ab"
+      }
+    },
+    "sourceHash": "19548c7d3ce605bf2fd7b4eeedbd0846213e90f349d4cae1c3a0cdbd6969f78d",
+    "sourcePayloadHash": "022bdc2d54858b7ddae340b6b430eafe961b18b514670e5fdf15a6985344901e",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "lore",
+      "contributionKey": "entry",
+      "classification": "direct-text-field"
+    },
+    "rawLegacyAliases": [
+      "sea_witch_premise"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "knowledge",
+      "subtype": null,
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "scope"
+        ],
+        "keywordCandidates": {
+          "tags": [
+            "elemental-ice"
+          ],
+          "candidateEffectFamilies": [
+            "elemental-ice"
+          ],
+          "evidence": "name-description-and-preserved-payload-keyword-match"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-authority-and-scope",
+        "retrieve-context",
+        "apply-canon-or-lore-constraint",
+        "record-knowledge-reference"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "ebc1b7f0cd41cfa44c63a8c5af2cef0d088c0257d74d37e8dcf53ab23d990edf"
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "id": "content.canon.patron_favored_canon_2",
+  "type": "canon-entry",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "patron_favored_canon_2",
+  "description": "",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/canon/patron_favored_canon_2.json",
+    "legacyIds": [
+      "canon:patron_favored_canon_2"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5a-direct-text-semantic-adapter-v1",
+    "notes": [
+      "Original source record retained without field loss in extensions.migrationRecord.",
+      "Authority/domain/category defaults are explicitly marked as migration classifications, not asserted source facts."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Legacy compatibility was not inferred where no explicit structured references existed."
+    ]
+  },
+  "contributions": {
+    "entry": {
+      "key": "patron_favored_canon_2",
+      "statement": "Patron-favored climbers receive direct mentorship and rare techniques.",
+      "authority": "provisional",
+      "scope": "variant",
+      "source": {
+        "type": "legacy-migration",
+        "id": "patron_favored"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "patron_favored_canon_2",
+      "kind": "definition",
+      "payload": {
+        "text": "Patron-favored climbers receive direct mentorship and rare techniques.",
+        "scope": "variant"
+      },
+      "provenance": {
+        "legacyId": "patron_favored",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/patron_favored.json",
+        "sourcePath": "lore.canon.items[1]",
+        "sourceHash": "bdfb4eff76c81afc8c33b11423c1e98686583fee0afd0189562ccf181a16e5ff"
+      }
+    },
+    "sourceHash": "c90ee92532679bdeef52cb45ddd6f64e026712e15fde8df565f4661643d92d41",
+    "sourcePayloadHash": "49d6b832e2aa7e9e2ce003173ed8e14f0a7048123081f51b0379a8da2cc974bd",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "canon",
+      "contributionKey": "entry",
+      "classification": "direct-text-field"
+    },
+    "rawLegacyAliases": [
+      "patron_favored_canon_2"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "knowledge",
+      "subtype": null,
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "scope"
+        ],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-authority-and-scope",
+        "retrieve-context",
+        "apply-canon-or-lore-constraint",
+        "record-knowledge-reference"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "878041125c21ad274a8fdab211214123f7d4cd6be7accffbdf94a6a9b39f79d1"
+  }
+}

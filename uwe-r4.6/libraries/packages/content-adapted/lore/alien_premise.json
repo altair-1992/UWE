@@ -1,0 +1,105 @@
+{
+  "id": "content.lore.alien_premise",
+  "type": "lore-entry",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Alien Occupation",
+  "description": "",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/lore/alien_premise.json",
+    "legacyIds": [
+      "lore:alien_premise"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5a-direct-text-semantic-adapter-v1",
+    "notes": [
+      "Original source record retained without field loss in extensions.migrationRecord.",
+      "Authority/domain/category defaults are explicitly marked as migration classifications, not asserted source facts."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Legacy compatibility was not inferred where no explicit structured references existed."
+    ]
+  },
+  "contributions": {
+    "entry": {
+      "key": "alien_premise",
+      "title": "Alien Occupation",
+      "body": "Alien overlords now govern Earth from floating citadels. Human collaborators and resistance cells fight in the shadows.",
+      "category": "variant",
+      "tags": [],
+      "visibility": "known",
+      "retrievalHints": [
+        "variant"
+      ]
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "alien_premise",
+      "kind": "definition",
+      "payload": {
+        "title": "Alien Occupation",
+        "text": "Alien overlords now govern Earth from floating citadels. Human collaborators and resistance cells fight in the shadows.",
+        "scope": "variant"
+      },
+      "provenance": {
+        "legacyId": "alien",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/alien.json",
+        "sourcePath": "lore.premise",
+        "sourceHash": "7b950713b9b815d4035d2473d425755e243475cd99360d4ca1835c49f9521d26"
+      }
+    },
+    "sourceHash": "75e5d9c0db0caf64d443e0aa96d8113995fb997e6a4b6fb7fae8117a740ba008",
+    "sourcePayloadHash": "f59b9733d92988c05a2884a6966f294913ca6ee7f88773e85467135a7c6ad821",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "lore",
+      "contributionKey": "entry",
+      "classification": "direct-text-field"
+    },
+    "rawLegacyAliases": [
+      "alien_premise"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "knowledge",
+      "subtype": null,
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "scope"
+        ],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-authority-and-scope",
+        "retrieve-context",
+        "apply-canon-or-lore-constraint",
+        "record-knowledge-reference"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "0fdfaba98a9bcf50f0cecd353227fa71f4c23f4e5807a8ae0e4a257102717d38"
+  }
+}

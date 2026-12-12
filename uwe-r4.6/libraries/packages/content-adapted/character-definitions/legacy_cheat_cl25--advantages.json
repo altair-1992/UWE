@@ -1,0 +1,205 @@
+{
+  "id": "content.advantages.legacy_cheat_cl25",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Level Up From Anything",
+  "description": "Progress can be earned from unusual actions or broad categories of activity rather than one conventional training method.",
+  "tags": [
+    "legacy-migrated",
+    "advantages"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/advantages/legacy_cheat_cl25.json",
+    "legacyIds": [
+      "advantages:legacy_cheat_cl25"
+    ],
+    "legacyCategory": "special-advantage",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "advantage",
+      "name": "Level Up From Anything",
+      "description": "Progress can be earned from unusual actions or broad categories of activity rather than one conventional training method.",
+      "customFields": {
+        "legacyPayload": {
+          "id": "legacy_cheat_cl25",
+          "name": "Level Up From Anything",
+          "category": "talent",
+          "description": "Progress can be earned from unusual actions or broad categories of activity rather than one conventional training method.",
+          "details": {
+            "overview": "Progress can be earned from unusual actions or broad categories of activity rather than one conventional training method.",
+            "capabilities": "Award defined progress for exploration, crafting, social achievements, survival, discovery or other configured actions.",
+            "activation": "Specify qualifying actions, evaluation rules, anti-exploit logic and who or what records progress.",
+            "progression": "Unlock new reward categories, improve conversion rates or broaden eligible activities.",
+            "resources": "Define whether progress is finite, repeatable, diminishing or tied to meaningful difficulty.",
+            "risks": "Grinding exploits, misleading feedback, inappropriate rewards or progress detached from actual competence.",
+            "hooks": "Reward meaningful accomplishments, not merely repeated low-effort actions."
+          },
+          "suggestedLimits": "Progress comes only from unusual activities; ordinary training gives nothing",
+          "growthStages": [
+            "Odd Gains",
+            "Steady Gains",
+            "Rapid Gains",
+            "Overflow",
+            "Limitless"
+          ],
+          "compatibleWorlds": "*",
+          "conflictsWith": [],
+          "requires": [],
+          "effects": [],
+          "source": {
+            "type": "legacy_cheat_library",
+            "id": "cl25",
+            "index": 25
+          },
+          "custom": false
+        },
+        "sourceCollection": "advantages"
+      },
+      "mechanicalProfile": {
+        "domain": "advantage",
+        "operationalLifecycle": [
+          "validate-content-contract",
+          "resolve-context",
+          "expose-content-to-caller",
+          "record-use"
+        ],
+        "candidateEffectFamilies": [],
+        "completionStatus": "definition_ready_handler_required",
+        "assumptionsRequireReview": false
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "legacy_cheat_cl25",
+      "kind": "special-advantage",
+      "payload": {
+        "id": "legacy_cheat_cl25",
+        "name": "Level Up From Anything",
+        "category": "talent",
+        "description": "Progress can be earned from unusual actions or broad categories of activity rather than one conventional training method.",
+        "details": {
+          "overview": "Progress can be earned from unusual actions or broad categories of activity rather than one conventional training method.",
+          "capabilities": "Award defined progress for exploration, crafting, social achievements, survival, discovery or other configured actions.",
+          "activation": "Specify qualifying actions, evaluation rules, anti-exploit logic and who or what records progress.",
+          "progression": "Unlock new reward categories, improve conversion rates or broaden eligible activities.",
+          "resources": "Define whether progress is finite, repeatable, diminishing or tied to meaningful difficulty.",
+          "risks": "Grinding exploits, misleading feedback, inappropriate rewards or progress detached from actual competence.",
+          "hooks": "Reward meaningful accomplishments, not merely repeated low-effort actions."
+        },
+        "suggestedLimits": "Progress comes only from unusual activities; ordinary training gives nothing",
+        "growthStages": [
+          "Odd Gains",
+          "Steady Gains",
+          "Rapid Gains",
+          "Overflow",
+          "Limitless"
+        ],
+        "compatibleWorlds": "*",
+        "conflictsWith": [],
+        "requires": [],
+        "effects": [],
+        "source": {
+          "type": "legacy_cheat_library",
+          "id": "cl25",
+          "index": 25
+        },
+        "custom": false
+      },
+      "provenance": {
+        "legacyId": "legacy_cheat_cl25",
+        "legacyCategory": "special-advantage",
+        "sourceFile": "engine/creation-extension-system.js",
+        "snapshotFile": "advantages/legacy_cheat_cl25.json",
+        "sourcePath": "",
+        "sourceHash": "72bcdb5536078f8f0a9d3283af8b3af39edf3bc6d9005d8935f47a7c0b5f430a"
+      }
+    },
+    "sourceHash": "7d299f0ce48c223365dd9e58820b9d722ce1424a5961ec07cb8300e673e2247f",
+    "sourcePayloadHash": "72bcdb5536078f8f0a9d3283af8b3af39edf3bc6d9005d8935f47a7c0b5f430a",
+    "legacyAliases": [
+      "legacy_cheat_cl25"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "advantages",
+      "sourceFile": "legacy_cheat_cl25.json",
+      "sourceFields": [
+        "category",
+        "compatibleWorlds",
+        "conflictsWith",
+        "custom",
+        "description",
+        "details",
+        "effects",
+        "growthStages",
+        "id",
+        "name",
+        "requires",
+        "source",
+        "suggestedLimits"
+      ],
+      "unmappedPayloadFields": [
+        "category",
+        "compatibleWorlds",
+        "conflictsWith",
+        "custom",
+        "details",
+        "effects",
+        "growthStages",
+        "requires",
+        "source",
+        "suggestedLimits"
+      ]
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "advantage",
+      "subtype": "advantage",
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "effects"
+        ],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-content-contract",
+        "resolve-context",
+        "expose-content-to-caller",
+        "record-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "72e7d58cbde0c20f346fd51cf960f6cb70b39ff07265e0202d52532188937b95"
+  }
+}

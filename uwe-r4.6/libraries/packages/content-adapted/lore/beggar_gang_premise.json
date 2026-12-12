@@ -1,0 +1,105 @@
+{
+  "id": "content.lore.beggar_gang_premise",
+  "type": "lore-entry",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Beggar Gang Disciple",
+  "description": "",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/lore/beggar_gang_premise.json",
+    "legacyIds": [
+      "lore:beggar_gang_premise"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5a-direct-text-semantic-adapter-v1",
+    "notes": [
+      "Original source record retained without field loss in extensions.migrationRecord.",
+      "Authority/domain/category defaults are explicitly marked as migration classifications, not asserted source facts."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Legacy compatibility was not inferred where no explicit structured references existed."
+    ]
+  },
+  "contributions": {
+    "entry": {
+      "key": "beggar_gang_premise",
+      "title": "Beggar Gang Disciple",
+      "body": "You joined the Beggar Gang — jianghu outcasts who know every secret the streets carry. Respect is earned with a staff, not a name.",
+      "category": "variant",
+      "tags": [],
+      "visibility": "known",
+      "retrievalHints": [
+        "variant"
+      ]
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "beggar_gang_premise",
+      "kind": "definition",
+      "payload": {
+        "title": "Beggar Gang Disciple",
+        "text": "You joined the Beggar Gang — jianghu outcasts who know every secret the streets carry. Respect is earned with a staff, not a name.",
+        "scope": "variant"
+      },
+      "provenance": {
+        "legacyId": "beggar_gang",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/beggar_gang.json",
+        "sourcePath": "lore.premise",
+        "sourceHash": "f17a3a8e559746dbc8b0bd706d1f7652618e9b434838a1a0e18555d1fcea99de"
+      }
+    },
+    "sourceHash": "72ab5c2590148223ff0a8ee515268b94a1997104a50052bd65ec95360b4565f6",
+    "sourcePayloadHash": "cc56460e92690712d0cf3d24e5a6d11b3491ff090fb468484e540cff38cec6a2",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "lore",
+      "contributionKey": "entry",
+      "classification": "direct-text-field"
+    },
+    "rawLegacyAliases": [
+      "beggar_gang_premise"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "knowledge",
+      "subtype": null,
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "scope"
+        ],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-authority-and-scope",
+        "retrieve-context",
+        "apply-canon-or-lore-constraint",
+        "record-knowledge-reference"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "c8a44aab3d3d79648f6193da827a933ae64b4cba0c30e943d532a4d783d67c47"
+  }
+}

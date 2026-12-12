@@ -1,0 +1,340 @@
+{
+  "id": "content.organization-rank-ladders.isekai",
+  "type": "organization-rank-ladder",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "isekai institutional ranks",
+  "description": "Legacy faction/organization rank sequence.",
+  "tags": [
+    "institutional-ranks",
+    "legacy-migrated"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/faction-ranks/",
+    "legacyIds": [
+      "organization-rank-ladder:isekai"
+    ],
+    "legacyCategory": "legacy-faction-ranks",
+    "transformation": "h5.5c-institutional-rank-ladder-adapter-v1",
+    "notes": [
+      "Institutional ranks are kept separate from character power progression.",
+      "Rank order follows the explicit legacy factionRanks[index] source path.",
+      "Original individual rank records are preserved in extensions.migrationRecords."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No organization ownership is inferred; source records identify the legacy preset but not a specific organization instance."
+    ]
+  },
+  "contributions": {
+    "rankLadder": {
+      "name": "isekai ranks",
+      "kind": "institutional",
+      "ranks": [
+        {
+          "id": "isekai.institutional-rank-01",
+          "name": "Retainer",
+          "order": 0,
+          "legacyRecordId": "progression_isekai_rank_1",
+          "sourceHash": "8e96c7bfdbe62ee38db66f83a4e8e2a987babda1267e40c6563d0587077213ab"
+        },
+        {
+          "id": "isekai.institutional-rank-02",
+          "name": "Academy Scholar",
+          "order": 1,
+          "legacyRecordId": "progression_isekai_rank_2",
+          "sourceHash": "977ca35a3142a37ec30d8896b2c5859e25ac321dbfa241cf3ddca8d1c443d29b"
+        },
+        {
+          "id": "isekai.institutional-rank-03",
+          "name": "Knight / Baron",
+          "order": 2,
+          "legacyRecordId": "progression_isekai_rank_3",
+          "sourceHash": "2ff344233cc7c09be7f4dcdddf7a55091b4e17a26582a295fc8f20c023630b66"
+        },
+        {
+          "id": "isekai.institutional-rank-04",
+          "name": "Duke / Archmage",
+          "order": 3,
+          "legacyRecordId": "progression_isekai_rank_4",
+          "sourceHash": "0e705a54786374908367f4009d400f3528efa398bb9815fcff3b2364eaf8d60e"
+        },
+        {
+          "id": "isekai.institutional-rank-05",
+          "name": "Grand Chancellor",
+          "order": 4,
+          "legacyRecordId": "progression_isekai_rank_5",
+          "sourceHash": "a9a7172570479680af112d169daef6af934ca088b70039cb92c9febca4ab6300"
+        }
+      ]
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecords": [
+      {
+        "id": "progression_isekai_rank_1",
+        "kind": "definition",
+        "payload": {
+          "rank": "Retainer"
+        },
+        "provenance": {
+          "legacyId": "isekai",
+          "legacyCategory": "legacy-preset",
+          "sourceFile": "data/presets.js",
+          "snapshotFile": "legacy-presets/isekai.json",
+          "sourcePath": "factionRanks[0]",
+          "sourceHash": "d07779b29f351523ffcf7093e96e86934f672602dfc72f78dfe7782dc88d9e62",
+          "alternateSources": [
+            {
+              "legacyId": "isekai",
+              "legacyCategory": "legacy-progression-framework",
+              "sourceFile": "data/progression-frameworks.js",
+              "snapshotFile": "progression/isekai.json",
+              "sourcePath": "factionRanks[0]",
+              "sourceHash": "9dca23cf70e54571c534688f07a1057cbf77032cedc796dc0cd101321065fb87"
+            }
+          ]
+        }
+      },
+      {
+        "id": "progression_isekai_rank_2",
+        "kind": "definition",
+        "payload": {
+          "rank": "Academy Scholar"
+        },
+        "provenance": {
+          "legacyId": "isekai",
+          "legacyCategory": "legacy-preset",
+          "sourceFile": "data/presets.js",
+          "snapshotFile": "legacy-presets/isekai.json",
+          "sourcePath": "factionRanks[1]",
+          "sourceHash": "d07779b29f351523ffcf7093e96e86934f672602dfc72f78dfe7782dc88d9e62",
+          "alternateSources": [
+            {
+              "legacyId": "isekai",
+              "legacyCategory": "legacy-progression-framework",
+              "sourceFile": "data/progression-frameworks.js",
+              "snapshotFile": "progression/isekai.json",
+              "sourcePath": "factionRanks[1]",
+              "sourceHash": "9dca23cf70e54571c534688f07a1057cbf77032cedc796dc0cd101321065fb87"
+            }
+          ]
+        }
+      },
+      {
+        "id": "progression_isekai_rank_3",
+        "kind": "definition",
+        "payload": {
+          "rank": "Knight / Baron"
+        },
+        "provenance": {
+          "legacyId": "isekai",
+          "legacyCategory": "legacy-preset",
+          "sourceFile": "data/presets.js",
+          "snapshotFile": "legacy-presets/isekai.json",
+          "sourcePath": "factionRanks[2]",
+          "sourceHash": "d07779b29f351523ffcf7093e96e86934f672602dfc72f78dfe7782dc88d9e62",
+          "alternateSources": [
+            {
+              "legacyId": "isekai",
+              "legacyCategory": "legacy-progression-framework",
+              "sourceFile": "data/progression-frameworks.js",
+              "snapshotFile": "progression/isekai.json",
+              "sourcePath": "factionRanks[2]",
+              "sourceHash": "9dca23cf70e54571c534688f07a1057cbf77032cedc796dc0cd101321065fb87"
+            }
+          ]
+        }
+      },
+      {
+        "id": "progression_isekai_rank_4",
+        "kind": "definition",
+        "payload": {
+          "rank": "Duke / Archmage"
+        },
+        "provenance": {
+          "legacyId": "isekai",
+          "legacyCategory": "legacy-preset",
+          "sourceFile": "data/presets.js",
+          "snapshotFile": "legacy-presets/isekai.json",
+          "sourcePath": "factionRanks[3]",
+          "sourceHash": "d07779b29f351523ffcf7093e96e86934f672602dfc72f78dfe7782dc88d9e62",
+          "alternateSources": [
+            {
+              "legacyId": "isekai",
+              "legacyCategory": "legacy-progression-framework",
+              "sourceFile": "data/progression-frameworks.js",
+              "snapshotFile": "progression/isekai.json",
+              "sourcePath": "factionRanks[3]",
+              "sourceHash": "9dca23cf70e54571c534688f07a1057cbf77032cedc796dc0cd101321065fb87"
+            }
+          ]
+        }
+      },
+      {
+        "id": "progression_isekai_rank_5",
+        "kind": "definition",
+        "payload": {
+          "rank": "Grand Chancellor"
+        },
+        "provenance": {
+          "legacyId": "isekai",
+          "legacyCategory": "legacy-preset",
+          "sourceFile": "data/presets.js",
+          "snapshotFile": "legacy-presets/isekai.json",
+          "sourcePath": "factionRanks[4]",
+          "sourceHash": "d07779b29f351523ffcf7093e96e86934f672602dfc72f78dfe7782dc88d9e62",
+          "alternateSources": [
+            {
+              "legacyId": "isekai",
+              "legacyCategory": "legacy-progression-framework",
+              "sourceFile": "data/progression-frameworks.js",
+              "snapshotFile": "progression/isekai.json",
+              "sourcePath": "factionRanks[4]",
+              "sourceHash": "9dca23cf70e54571c534688f07a1057cbf77032cedc796dc0cd101321065fb87"
+            }
+          ]
+        }
+      }
+    ],
+    "sourceHashes": [
+      "8e96c7bfdbe62ee38db66f83a4e8e2a987babda1267e40c6563d0587077213ab",
+      "977ca35a3142a37ec30d8896b2c5859e25ac321dbfa241cf3ddca8d1c443d29b",
+      "2ff344233cc7c09be7f4dcdddf7a55091b4e17a26582a295fc8f20c023630b66",
+      "0e705a54786374908367f4009d400f3528efa398bb9815fcff3b2364eaf8d60e",
+      "a9a7172570479680af112d169daef6af934ca088b70039cb92c9febca4ab6300"
+    ],
+    "legacyAliases": [
+      "isekai"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "faction-ranks",
+      "legacyPresetId": "isekai",
+      "rankCount": 5,
+      "orderSource": "provenance.sourcePath factionRanks[index]"
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "organization",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-rank-and-authority",
+        "validate-membership-or-succession",
+        "apply-organizational-transition",
+        "record-organization-event"
+      ],
+      "executionReadiness": "mechanically_complete_assumption_bounded",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true,
+      "resolvedDesignDecisions": [
+        "runtime-transition-values",
+        "priority-or-conflict-policy"
+      ]
+    },
+    "mechanizationSourceHash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "mechanicalCompletion": {
+      "completionVersion": "1.0.0",
+      "completionPhase": "H5.6k.1",
+      "completionMethod": "bounded_designed_completion",
+      "sourceFactsChanged": false,
+      "originalPayloadRetained": true,
+      "resolvedDecisions": [
+        {
+          "decision": "runtime-transition-values",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        },
+        {
+          "decision": "priority-or-conflict-policy",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        }
+      ],
+      "assumptions": [
+        "Generated behavior is a proposed standardized baseline, not recovered authorial intent.",
+        "No absent source fact, numerical resource pool, prerequisite, location coordinate, population or ownership is represented as source-defined.",
+        "Campaign-specific overrides may specialize this definition without changing the preserved legacy payload."
+      ],
+      "reviewStatus": "mechanically_complete_balance_or_context_review_required",
+      "requiresReview": true,
+      "transitionDefinition": {
+        "id": "content.organization-rank-ladders.isekai",
+        "domain": "organization",
+        "stateModel": "campaign-scoped-authoritative-state",
+        "transactional": true,
+        "aiPolicy": "may_propose_and_narrate_but_engine_validates_and_commits",
+        "idempotency": "same_event_id_applied_once",
+        "rankTransitions": [
+          {
+            "rankId": "isekai.institutional-rank-01",
+            "order": 0,
+            "nextRankId": "isekai.institutional-rank-02",
+            "previousRankId": null
+          },
+          {
+            "rankId": "isekai.institutional-rank-02",
+            "order": 1,
+            "nextRankId": "isekai.institutional-rank-03",
+            "previousRankId": "isekai.institutional-rank-01"
+          },
+          {
+            "rankId": "isekai.institutional-rank-03",
+            "order": 2,
+            "nextRankId": "isekai.institutional-rank-04",
+            "previousRankId": "isekai.institutional-rank-02"
+          },
+          {
+            "rankId": "isekai.institutional-rank-04",
+            "order": 3,
+            "nextRankId": "isekai.institutional-rank-05",
+            "previousRankId": "isekai.institutional-rank-03"
+          },
+          {
+            "rankId": "isekai.institutional-rank-05",
+            "order": 4,
+            "nextRankId": null,
+            "previousRankId": "isekai.institutional-rank-04"
+          }
+        ],
+        "membershipTransitions": [
+          "apply",
+          "accept",
+          "reject",
+          "suspend",
+          "reinstate",
+          "leave",
+          "expel"
+        ],
+        "promotionPolicy": "requires_authorized_leader_or_delegated_authority_and_recorded_reason",
+        "demotionPolicy": "requires_authorized_review_and_recorded_reason",
+        "rankOrder": "preserve_explicit_legacy_order",
+        "characterPowerProgression": "independent_from_institutional_rank",
+        "conflictPolicy": "rank changes are serialized per organization; explicit authority and recorded reason required; competing changes reject with diagnostic"
+      },
+      "runtimeContract": "campaign-transition-v1"
+    }
+  }
+}

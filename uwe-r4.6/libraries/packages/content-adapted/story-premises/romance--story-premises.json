@@ -1,0 +1,179 @@
+{
+  "id": "content.story-premises.romance",
+  "type": "story-premise",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Romance",
+  "description": "A developing romantic relationship is a central narrative thread.",
+  "tags": [
+    "relationships",
+    "legacy-migrated",
+    "story-premises"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/story-premises/romance.json",
+    "legacyIds": [
+      "story-premises:romance"
+    ],
+    "legacyCategory": "story-premises",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Story premise remains distinct from a starting scenario; source composition directives are preserved.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "premise": {
+      "name": "Romance",
+      "description": "A developing romantic relationship is a central narrative thread.",
+      "category": "relationships",
+      "categoryGroup": "special_conditions",
+      "compatibleWorlds": "*",
+      "requires": [],
+      "addsMechanics": [
+        "premise_romance"
+      ],
+      "conflictsWith": [],
+      "overrides": [],
+      "ruleDirectives": [],
+      "creationFields": [],
+      "compatibilityMode": "warning",
+      "parameters": {
+        "intensity": "moderate",
+        "scope": "global"
+      },
+      "legacyPayload": {
+        "id": "romance",
+        "name": "Romance",
+        "description": "A developing romantic relationship is a central narrative thread.",
+        "type": "story_premise",
+        "category": "relationships",
+        "compatibleWorlds": "*",
+        "addsMechanics": [
+          "premise_romance"
+        ],
+        "tags": [
+          "relationships"
+        ],
+        "conflictsWith": [],
+        "requires": [],
+        "overrides": [],
+        "ruleDirectives": [],
+        "creationFields": [],
+        "categoryGroup": "special_conditions",
+        "compatibilityMode": "warning",
+        "parameters": {
+          "intensity": "moderate",
+          "scope": "global"
+        }
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "romance",
+      "kind": "story-premise",
+      "payload": {
+        "id": "romance",
+        "name": "Romance",
+        "description": "A developing romantic relationship is a central narrative thread.",
+        "type": "story_premise",
+        "category": "relationships",
+        "compatibleWorlds": "*",
+        "addsMechanics": [
+          "premise_romance"
+        ],
+        "tags": [
+          "relationships"
+        ],
+        "conflictsWith": [],
+        "requires": [],
+        "overrides": [],
+        "ruleDirectives": [],
+        "creationFields": [],
+        "categoryGroup": "special_conditions",
+        "compatibilityMode": "warning",
+        "parameters": {
+          "intensity": "moderate",
+          "scope": "global"
+        }
+      },
+      "provenance": {
+        "legacyId": "romance",
+        "legacyCategory": "story-premise",
+        "sourceFile": "engine/world-composition.js",
+        "snapshotFile": "story-premises/romance.json",
+        "sourcePath": "",
+        "sourceHash": "fee6782be052ea53a6660dd2a99aff3530d4e7372f848c5821a6f3a750f57090"
+      }
+    },
+    "sourceHash": "43dd37b6cc8f9cb42ed7bc79bac5b674e28d4a668523e516630578108978885c",
+    "sourcePayloadHash": "fee6782be052ea53a6660dd2a99aff3530d4e7372f848c5821a6f3a750f57090",
+    "legacyAliases": [
+      "romance"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "story-premises",
+      "sourceFile": "romance.json",
+      "sourceFields": [
+        "addsMechanics",
+        "category",
+        "categoryGroup",
+        "compatibilityMode",
+        "compatibleWorlds",
+        "conflictsWith",
+        "creationFields",
+        "description",
+        "id",
+        "name",
+        "overrides",
+        "parameters",
+        "requires",
+        "ruleDirectives",
+        "tags",
+        "type"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "bbd0b46687e8e2c5349ca6471394789b20e1c84770947f2bf2b82b311c6bec0b"
+  }
+}

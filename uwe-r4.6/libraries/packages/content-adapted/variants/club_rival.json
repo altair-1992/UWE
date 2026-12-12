@@ -1,0 +1,390 @@
+{
+  "id": "content.variants.club_rival",
+  "type": "variant",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Club Rival",
+  "description": "Your club is everything — and the rival club wants it gone.",
+  "tags": [
+    "h5.6a-reconciled",
+    "narrative-style-overlay",
+    "legacy-parent:shounen"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/variants/club_rival.json",
+    "legacyIds": [
+      "variants:club_rival",
+      "club_rival"
+    ],
+    "legacyCategory": "variant-package-contribution",
+    "transformation": "h5.6a-cross-foundation-taxonomy-adapter-v1",
+    "notes": [
+      "Shounen is a narrative-style/story-structure layer, not a world foundation. The full original contribution—including lore, rules, traits, origins and character pools—is retained rather than reduced to narrative text.",
+      "Full original source record retained in extensions.migrationRecord.",
+      "Cross-foundation compatibility is permissive; campaign composition must validate conflicts before activation."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "foundations": [
+      "content.foundations.cultivation",
+      "content.foundations.custom",
+      "content.foundations.grimdark",
+      "content.foundations.high_fantasy",
+      "content.foundations.low_fantasy",
+      "content.foundations.post_apocalyptic",
+      "content.foundations.scifi",
+      "content.foundations.seafaring",
+      "content.foundations.system_gates",
+      "content.foundations.tower_trials",
+      "content.foundations.urban_fantasy",
+      "content.foundations.wuxia"
+    ],
+    "notes": [
+      "Shounen is a narrative-style/story-structure layer, not a world foundation. The full original contribution—including lore, rules, traits, origins and character pools—is retained rather than reduced to narrative text.",
+      "No foundation is silently selected as the sole parent."
+    ]
+  },
+  "contributions": {
+    "parentFoundations": [
+      "content.foundations.cultivation",
+      "content.foundations.custom",
+      "content.foundations.grimdark",
+      "content.foundations.high_fantasy",
+      "content.foundations.low_fantasy",
+      "content.foundations.post_apocalyptic",
+      "content.foundations.scifi",
+      "content.foundations.seafaring",
+      "content.foundations.system_gates",
+      "content.foundations.tower_trials",
+      "content.foundations.urban_fantasy",
+      "content.foundations.wuxia"
+    ],
+    "mergePolicy": {
+      "content/lore/tropes": "replace",
+      "content/canon": "add",
+      "content/worldRules": "add",
+      "content/traits/optionsA": "add",
+      "content/traits/optionsB": "add",
+      "content/origins": "add",
+      "content/characterPools": "extend"
+    },
+    "content": {
+      "lore": {
+        "premise": "You lead (or fight for) a school club facing disbandment. The rival club has more members, more funding, and the faculty's ear. Only victory at the festival can save you.",
+        "tone": "School club drama, festival competition, underdog victory.",
+        "tropes": {
+          "mode": "replace",
+          "items": [
+            "Club disbandment crisis",
+            "Rival club sabotage",
+            "Festival showdown",
+            "Faculty advisor"
+          ]
+        }
+      },
+      "canon": {
+        "mode": "append",
+        "items": [
+          "Club budgets depend on festival performance and membership.",
+          "Rival clubs sabotage, poach members, and spread rumors.",
+          "The faculty advisor can make or break a club."
+        ]
+      },
+      "worldRules": {
+        "mode": "append",
+        "items": [
+          "Losing the festival competition means club disbandment.",
+          "Recruiting new members requires public demonstration."
+        ]
+      },
+      "traits": {
+        "labelA": "Club Position",
+        "labelB": "Rival Tactic",
+        "optionsA": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "club_president",
+              "name": "Club President",
+              "mult": 1.2,
+              "weight": 7
+            },
+            {
+              "id": "founding_member",
+              "name": "Founding Member",
+              "mult": 1.15,
+              "weight": 9
+            }
+          ]
+        },
+        "optionsB": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "poacher",
+              "name": "Member Poacher",
+              "mult": 1.1,
+              "weight": 12
+            },
+            {
+              "id": "saboteur",
+              "name": "Rival Saboteur",
+              "mult": 1.25,
+              "weight": 6
+            }
+          ]
+        }
+      },
+      "origins": {
+        "mode": "append",
+        "items": [
+          {
+            "name": "New Club Member",
+            "stage": 0,
+            "resources": {}
+          },
+          {
+            "name": "Disbanded Club Veteran",
+            "stage": 1,
+            "resources": {}
+          }
+        ]
+      },
+      "characterPools": {
+        "bodies": [
+          "School Uniform Build",
+          "Club Member Frame"
+        ],
+        "aptitudes": [
+          "Club Management",
+          "Event Planning"
+        ],
+        "techniques": [
+          "Club Recruitment",
+          "Festival Prep"
+        ],
+        "professions": [
+          "Club President",
+          "Club Member"
+        ],
+        "regions": [
+          "Club Room",
+          "Festival Grounds"
+        ],
+        "places": [
+          "Club Room",
+          "Faculty Office"
+        ]
+      },
+      "scenarioContext": {
+        "tagline": "Your club is everything — and the rival club wants it gone.",
+        "worldName": "Rising Star Academy — Club Rival"
+      }
+    },
+    "presentation": {
+      "skin": {
+        "badge": "🏫",
+        "titles": {
+          "start": "Club Member"
+        }
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "club_rival",
+      "kind": "variant-package-contribution",
+      "payload": {
+        "id": "club_rival",
+        "name": "Club Rival",
+        "tagline": "Your club is everything — and the rival club wants it gone.",
+        "worldName": "Rising Star Academy — Club Rival",
+        "lore": {
+          "premise": "You lead (or fight for) a school club facing disbandment. The rival club has more members, more funding, and the faculty's ear. Only victory at the festival can save you.",
+          "canon": {
+            "mode": "append",
+            "items": [
+              "Club budgets depend on festival performance and membership.",
+              "Rival clubs sabotage, poach members, and spread rumors.",
+              "The faculty advisor can make or break a club."
+            ]
+          },
+          "rules": {
+            "mode": "append",
+            "items": [
+              "Losing the festival competition means club disbandment.",
+              "Recruiting new members requires public demonstration."
+            ]
+          },
+          "tone": "School club drama, festival competition, underdog victory.",
+          "tropes": {
+            "mode": "replace",
+            "items": [
+              "Club disbandment crisis",
+              "Rival club sabotage",
+              "Festival showdown",
+              "Faculty advisor"
+            ]
+          }
+        },
+        "traits": {
+          "labelA": "Club Position",
+          "labelB": "Rival Tactic",
+          "optionsA": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "club_president",
+                "name": "Club President",
+                "mult": 1.2,
+                "weight": 7
+              },
+              {
+                "id": "founding_member",
+                "name": "Founding Member",
+                "mult": 1.15,
+                "weight": 9
+              }
+            ]
+          },
+          "optionsB": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "poacher",
+                "name": "Member Poacher",
+                "mult": 1.1,
+                "weight": 12
+              },
+              {
+                "id": "saboteur",
+                "name": "Rival Saboteur",
+                "mult": 1.25,
+                "weight": 6
+              }
+            ]
+          }
+        },
+        "origins": {
+          "mode": "append",
+          "items": [
+            {
+              "name": "New Club Member",
+              "stage": 0,
+              "resources": {}
+            },
+            {
+              "name": "Disbanded Club Veteran",
+              "stage": 1,
+              "resources": {}
+            }
+          ]
+        },
+        "pool": {
+          "bodies": [
+            "School Uniform Build",
+            "Club Member Frame"
+          ],
+          "aptitudes": [
+            "Club Management",
+            "Event Planning"
+          ],
+          "techniques": [
+            "Club Recruitment",
+            "Festival Prep"
+          ],
+          "professions": [
+            "Club President",
+            "Club Member"
+          ],
+          "regions": [
+            "Club Room",
+            "Festival Grounds"
+          ],
+          "places": [
+            "Club Room",
+            "Faculty Office"
+          ]
+        },
+        "skin": {
+          "badge": "🏫",
+          "titles": {
+            "start": "Club Member"
+          }
+        },
+        "mainId": "shounen"
+      },
+      "provenance": {
+        "legacyId": "club_rival",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/club_rival.json",
+        "sourcePath": "",
+        "sourceHash": "f0b108c1276995fc327b981a9829cf7f697d19fc5c26af61d474b71c58c62336"
+      }
+    },
+    "sourceHash": "835ec70c00944a8cc4c9e65f51d5e53a96dbf8e92c15a2385e8bcaba7322afd1",
+    "sourcePayloadHash": "f0b108c1276995fc327b981a9829cf7f697d19fc5c26af61d474b71c58c62336",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "variants",
+      "legacyParent": "shounen",
+      "classification": "narrative-style-overlay",
+      "mappedKeys": [
+        "lore",
+        "canon",
+        "worldRules",
+        "traits",
+        "origins",
+        "characterPools",
+        "scenarioContext"
+      ],
+      "mergePolicyCoverage": [
+        "content/lore/tropes",
+        "content/canon",
+        "content/worldRules",
+        "content/traits/optionsA",
+        "content/traits/optionsB",
+        "content/origins",
+        "content/characterPools"
+      ],
+      "h5_6a": {
+        "taxonomyReason": "Shounen is a narrative-style/story-structure layer, not a world foundation. The full original contribution—including lore, rules, traits, origins and character pools—is retained rather than reduced to narrative text.",
+        "runtimeActivation": "deferred-to-H5.6h"
+      }
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "world-variant",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-parent-and-compatibility",
+        "compose-variant-contributions",
+        "resolve-merge-policy"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "8a0714dceedea995e514a592fca29e9165816291115018ae05db616d293e439c"
+  }
+}

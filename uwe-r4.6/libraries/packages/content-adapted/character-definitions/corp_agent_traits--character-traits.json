@@ -1,0 +1,197 @@
+{
+  "id": "content.character-traits.corp_agent_traits",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "corp_agent_traits",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "character-traits"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/character-traits/corp_agent_traits.json",
+    "legacyIds": [
+      "character-traits:corp_agent_traits"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "trait",
+      "name": "corp_agent_traits",
+      "customFields": {
+        "legacyPayload": {
+          "labelA": "Corp Division",
+          "labelB": "Implant Suite",
+          "optionsA": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "sec_contract",
+                "name": "Corp Security Contractor",
+                "mult": 1.2,
+                "weight": 8
+              },
+              {
+                "id": "netrunner",
+                "name": "Corp Netrunner",
+                "mult": 1.3,
+                "weight": 6
+              }
+            ]
+          },
+          "optionsB": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "synapse",
+                "name": "Low-Latency Synapse",
+                "mult": 1.15,
+                "weight": 10
+              },
+              {
+                "id": "subdermal_mesh",
+                "name": "Subdermal Armor Mesh",
+                "mult": 1.1,
+                "weight": 12
+              }
+            ]
+          }
+        },
+        "sourceCollection": "character-traits"
+      },
+      "mechanicalProfile": {
+        "domain": "trait",
+        "operationalLifecycle": [
+          "validate-content-contract",
+          "resolve-context",
+          "expose-content-to-caller",
+          "record-use"
+        ],
+        "candidateEffectFamilies": [],
+        "completionStatus": "definition_ready_handler_required",
+        "assumptionsRequireReview": true
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "corp_agent_traits",
+      "kind": "definition",
+      "payload": {
+        "labelA": "Corp Division",
+        "labelB": "Implant Suite",
+        "optionsA": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "sec_contract",
+              "name": "Corp Security Contractor",
+              "mult": 1.2,
+              "weight": 8
+            },
+            {
+              "id": "netrunner",
+              "name": "Corp Netrunner",
+              "mult": 1.3,
+              "weight": 6
+            }
+          ]
+        },
+        "optionsB": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "synapse",
+              "name": "Low-Latency Synapse",
+              "mult": 1.15,
+              "weight": 10
+            },
+            {
+              "id": "subdermal_mesh",
+              "name": "Subdermal Armor Mesh",
+              "mult": 1.1,
+              "weight": 12
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "legacyId": "corp_agent",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/corp_agent.json",
+        "sourcePath": "traits",
+        "sourceHash": "7a09e63fc73f3efbec191580fd3abd903367a08c646bd98b753cbb51397f6eb0"
+      }
+    },
+    "sourceHash": "f71659d98cb51dac282323d8d52a81e0c6828b8d0bd5389647b0d1d428428758",
+    "sourcePayloadHash": "10c9142cc28b7f1958f8465cee796b7c9e20f3c41c2c450dbc811e51c780d045",
+    "legacyAliases": [
+      "corp_agent_traits"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "character-traits",
+      "sourceFile": "corp_agent_traits.json",
+      "sourceFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ],
+      "unmappedPayloadFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ]
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "trait",
+      "subtype": "trait",
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-content-contract",
+        "resolve-context",
+        "expose-content-to-caller",
+        "record-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "dafab842274ba2254f1950a14b0342b95900ec4e8727e772005bc64ef0dd4ca0"
+  }
+}

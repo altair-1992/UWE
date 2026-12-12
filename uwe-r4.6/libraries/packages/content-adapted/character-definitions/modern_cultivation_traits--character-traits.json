@@ -1,0 +1,203 @@
+{
+  "id": "content.character-traits.modern_cultivation_traits",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "modern_cultivation_traits",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "character-traits"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/character-traits/modern_cultivation_traits.json",
+    "legacyIds": [
+      "character-traits:modern_cultivation_traits"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "trait",
+      "name": "modern_cultivation_traits",
+      "customFields": {
+        "legacyPayload": {
+          "labelA": "Urban Root",
+          "labelB": "Concealment",
+          "optionsA": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "city_qi",
+                "name": "City Qi Node",
+                "mult": 1.2,
+                "weight": 8
+              },
+              {
+                "id": "subway_root",
+                "name": "Subway Tunnel Root",
+                "mult": 1.1,
+                "weight": 10
+              }
+            ]
+          },
+          "optionsB": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "office_worker",
+                "name": "Office Worker Disguise",
+                "mult": 1,
+                "weight": 15
+              },
+              {
+                "id": "street_fighter",
+                "name": "Urban Brawler",
+                "mult": 1.15,
+                "weight": 8
+              }
+            ]
+          }
+        },
+        "sourceCollection": "character-traits"
+      },
+      "mechanicalProfile": {
+        "domain": "trait",
+        "operationalLifecycle": [
+          "validate-content-contract",
+          "resolve-context",
+          "expose-content-to-caller",
+          "record-use"
+        ],
+        "candidateEffectFamilies": [
+          "cultivation"
+        ],
+        "completionStatus": "definition_ready_handler_required",
+        "assumptionsRequireReview": false
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "modern_cultivation_traits",
+      "kind": "definition",
+      "payload": {
+        "labelA": "Urban Root",
+        "labelB": "Concealment",
+        "optionsA": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "city_qi",
+              "name": "City Qi Node",
+              "mult": 1.2,
+              "weight": 8
+            },
+            {
+              "id": "subway_root",
+              "name": "Subway Tunnel Root",
+              "mult": 1.1,
+              "weight": 10
+            }
+          ]
+        },
+        "optionsB": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "office_worker",
+              "name": "Office Worker Disguise",
+              "mult": 1,
+              "weight": 15
+            },
+            {
+              "id": "street_fighter",
+              "name": "Urban Brawler",
+              "mult": 1.15,
+              "weight": 8
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "legacyId": "modern_cultivation",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/modern_cultivation.json",
+        "sourcePath": "traits",
+        "sourceHash": "6a1cf9278f30ebc5b3414a8a4edaf566094ff1d5a8caea4b92ade48ffc3ac30b"
+      }
+    },
+    "sourceHash": "e5814d187bd364d81b42aa0e98a836129549452c6cc2655d56e73615999c641e",
+    "sourcePayloadHash": "ed26bb8800f4d97b741bc04d04df87efc1fc0e0908e68a5e44db4b57c4097797",
+    "legacyAliases": [
+      "modern_cultivation_traits"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "character-traits",
+      "sourceFile": "modern_cultivation_traits.json",
+      "sourceFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ],
+      "unmappedPayloadFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ]
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "trait",
+      "subtype": "trait",
+      "method": "context_inferred",
+      "confidence": "medium",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [
+            "cultivation"
+          ],
+          "candidateEffectFamilies": [
+            "cultivation"
+          ],
+          "evidence": "name-description-and-preserved-payload-keyword-match"
+        }
+      },
+      "executionLifecycle": [
+        "validate-content-contract",
+        "resolve-context",
+        "expose-content-to-caller",
+        "record-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "19c1b06a474511c985142103bb26a340a48a1bba147dc99ffc62c1806dbef40e"
+  }
+}

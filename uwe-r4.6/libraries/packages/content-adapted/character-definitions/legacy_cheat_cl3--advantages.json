@@ -1,0 +1,205 @@
+{
+  "id": "content.advantages.legacy_cheat_cl3",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Skill Copy / Steal",
+  "description": "Allows the protagonist to observe, copy, borrow, steal or reproduce techniques and abilities.",
+  "tags": [
+    "legacy-migrated",
+    "advantages"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/advantages/legacy_cheat_cl3.json",
+    "legacyIds": [
+      "advantages:legacy_cheat_cl3"
+    ],
+    "legacyCategory": "special-advantage",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "advantage",
+      "name": "Skill Copy / Steal",
+      "description": "Allows the protagonist to observe, copy, borrow, steal or reproduce techniques and abilities.",
+      "customFields": {
+        "legacyPayload": {
+          "id": "legacy_cheat_cl3",
+          "name": "Skill Copy / Steal",
+          "category": "system",
+          "description": "Allows the protagonist to observe, copy, borrow, steal or reproduce techniques and abilities.",
+          "details": {
+            "overview": "Allows the protagonist to observe, copy, borrow, steal or reproduce techniques and abilities.",
+            "capabilities": "Record observed techniques; reproduce a limited version; analyse structure; refine, combine or permanently learn eligible skills.",
+            "activation": "Define required sight, contact, damage received, analysis time or comprehension. Specify what counts as a valid observation.",
+            "progression": "Move from imitation to stable replication, refinement, synthesis or original derivation. Set capacity and quality limits.",
+            "resources": "May consume memory slots, energy, materials, time or compatibility capacity.",
+            "risks": "Incomplete copies, incompatibility, identity contamination, backlash, detection by the original owner or inability to copy unique authorities.",
+            "hooks": "Can copied abilities retain the original owner’s signature, will, memories or vulnerabilities?"
+          },
+          "suggestedLimits": "Needs sight or contact; copied skills start weak and fade without use",
+          "growthStages": [
+            "Mimic",
+            "Replicate",
+            "Refine",
+            "Fusion",
+            "Origin Skill"
+          ],
+          "compatibleWorlds": "*",
+          "conflictsWith": [],
+          "requires": [],
+          "effects": [],
+          "source": {
+            "type": "legacy_cheat_library",
+            "id": "cl3",
+            "index": 3
+          },
+          "custom": false
+        },
+        "sourceCollection": "advantages"
+      },
+      "mechanicalProfile": {
+        "domain": "advantage",
+        "operationalLifecycle": [
+          "validate-content-contract",
+          "resolve-context",
+          "expose-content-to-caller",
+          "record-use"
+        ],
+        "candidateEffectFamilies": [],
+        "completionStatus": "definition_ready_handler_required",
+        "assumptionsRequireReview": false
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "legacy_cheat_cl3",
+      "kind": "special-advantage",
+      "payload": {
+        "id": "legacy_cheat_cl3",
+        "name": "Skill Copy / Steal",
+        "category": "system",
+        "description": "Allows the protagonist to observe, copy, borrow, steal or reproduce techniques and abilities.",
+        "details": {
+          "overview": "Allows the protagonist to observe, copy, borrow, steal or reproduce techniques and abilities.",
+          "capabilities": "Record observed techniques; reproduce a limited version; analyse structure; refine, combine or permanently learn eligible skills.",
+          "activation": "Define required sight, contact, damage received, analysis time or comprehension. Specify what counts as a valid observation.",
+          "progression": "Move from imitation to stable replication, refinement, synthesis or original derivation. Set capacity and quality limits.",
+          "resources": "May consume memory slots, energy, materials, time or compatibility capacity.",
+          "risks": "Incomplete copies, incompatibility, identity contamination, backlash, detection by the original owner or inability to copy unique authorities.",
+          "hooks": "Can copied abilities retain the original owner’s signature, will, memories or vulnerabilities?"
+        },
+        "suggestedLimits": "Needs sight or contact; copied skills start weak and fade without use",
+        "growthStages": [
+          "Mimic",
+          "Replicate",
+          "Refine",
+          "Fusion",
+          "Origin Skill"
+        ],
+        "compatibleWorlds": "*",
+        "conflictsWith": [],
+        "requires": [],
+        "effects": [],
+        "source": {
+          "type": "legacy_cheat_library",
+          "id": "cl3",
+          "index": 3
+        },
+        "custom": false
+      },
+      "provenance": {
+        "legacyId": "legacy_cheat_cl3",
+        "legacyCategory": "special-advantage",
+        "sourceFile": "engine/creation-extension-system.js",
+        "snapshotFile": "advantages/legacy_cheat_cl3.json",
+        "sourcePath": "",
+        "sourceHash": "dbc8b9f75e7e2a4d404848c45d3c560aa634763a6e2b4f088ddbae4d3e022313"
+      }
+    },
+    "sourceHash": "ec500b24d7a9912c8e064222398202bb227f7168521d53b37418300d044d0337",
+    "sourcePayloadHash": "dbc8b9f75e7e2a4d404848c45d3c560aa634763a6e2b4f088ddbae4d3e022313",
+    "legacyAliases": [
+      "legacy_cheat_cl3"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "advantages",
+      "sourceFile": "legacy_cheat_cl3.json",
+      "sourceFields": [
+        "category",
+        "compatibleWorlds",
+        "conflictsWith",
+        "custom",
+        "description",
+        "details",
+        "effects",
+        "growthStages",
+        "id",
+        "name",
+        "requires",
+        "source",
+        "suggestedLimits"
+      ],
+      "unmappedPayloadFields": [
+        "category",
+        "compatibleWorlds",
+        "conflictsWith",
+        "custom",
+        "details",
+        "effects",
+        "growthStages",
+        "requires",
+        "source",
+        "suggestedLimits"
+      ]
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "advantage",
+      "subtype": "advantage",
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "effects"
+        ],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-content-contract",
+        "resolve-context",
+        "expose-content-to-caller",
+        "record-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "68417de30a9101acd9574f2fcfb42e6c3af7e443cd1809050cd10b04c777a2bd"
+  }
+}

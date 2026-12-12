@@ -1,0 +1,103 @@
+{
+  "id": "content.canon.night_court_canon_1",
+  "type": "canon-entry",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "night_court_canon_1",
+  "description": "",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/canon/night_court_canon_1.json",
+    "legacyIds": [
+      "canon:night_court_canon_1"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5a-direct-text-semantic-adapter-v1",
+    "notes": [
+      "Original source record retained without field loss in extensions.migrationRecord.",
+      "Authority/domain/category defaults are explicitly marked as migration classifications, not asserted source facts."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Legacy compatibility was not inferred where no explicit structured references existed."
+    ]
+  },
+  "contributions": {
+    "entry": {
+      "key": "night_court_canon_1",
+      "statement": "Night Court geases bind with absolute weight — breaking one invites the Hunt.",
+      "authority": "provisional",
+      "scope": "variant",
+      "source": {
+        "type": "legacy-migration",
+        "id": "night_court"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "night_court_canon_1",
+      "kind": "definition",
+      "payload": {
+        "text": "Night Court geases bind with absolute weight — breaking one invites the Hunt.",
+        "scope": "variant"
+      },
+      "provenance": {
+        "legacyId": "night_court",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/night_court.json",
+        "sourcePath": "lore.canon.items[0]",
+        "sourceHash": "ba7b8f50a083f89c1c434a80353a07ae20bea69e749846aec1a8c0c09624032d"
+      }
+    },
+    "sourceHash": "0bb2e00176cdd83861fbc72ff4601f63e3e294ccf5b82251ac51c58dc8b1fdef",
+    "sourcePayloadHash": "256b1376a8142704928f5bcad2bd0af3393a5e24b5964b338b27ada3b710b1a9",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "canon",
+      "contributionKey": "entry",
+      "classification": "direct-text-field"
+    },
+    "rawLegacyAliases": [
+      "night_court_canon_1"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "knowledge",
+      "subtype": null,
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "scope"
+        ],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-authority-and-scope",
+        "retrieve-context",
+        "apply-canon-or-lore-constraint",
+        "record-knowledge-reference"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "ff90d7ef30f55d1252408e9b3464eaa88b3510abfc8ea13225d826971e187cb2"
+  }
+}

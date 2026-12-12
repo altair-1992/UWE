@@ -1,0 +1,102 @@
+{
+  "id": "status.cultivation",
+  "type": "status-display",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "cultivation status display",
+  "description": "Migrated Beta 2 presentation package: cultivation status display.",
+  "provenance": {
+    "origin": "UWE Beta 2 legacy presentation",
+    "sourceFile": "data/genre-ui-dictionary.js",
+    "legacyIds": [
+      "genre-ui:cultivation:status"
+    ],
+    "notes": "H5.3 semantic presentation migration. Original source snapshots remain immutable; CSS/runtime authority is not switched in this phase."
+  },
+  "dependencies": [],
+  "compatibility": {},
+  "status": "legacy-preserved",
+  "tags": [
+    "presentation",
+    "legacy-migrated",
+    "status-display"
+  ],
+  "definition": {
+    "indicators": {
+      "identityheading": {
+        "labelKey": "status.identityheading",
+        "display": "text",
+        "visibility": "when-relevant"
+      },
+      "vitalsheading": {
+        "labelKey": "status.vitalsheading",
+        "display": "text",
+        "visibility": "when-relevant"
+      },
+      "detailsheading": {
+        "labelKey": "status.detailsheading",
+        "display": "text",
+        "visibility": "when-relevant"
+      },
+      "xplabel": {
+        "labelKey": "status.xplabel",
+        "display": "text",
+        "visibility": "when-relevant"
+      },
+      "loclabel": {
+        "labelKey": "status.loclabel",
+        "display": "text",
+        "visibility": "when-relevant"
+      }
+    },
+    "layouts": {
+      "legacyStatusTabs": [
+        {
+          "id": "OVERVIEW",
+          "icon": "☯️",
+          "label": "Dao Realm"
+        },
+        {
+          "id": "DETAILS",
+          "icon": "📿",
+          "label": "Roots & Arts"
+        },
+        {
+          "id": "RELATIONSHIPS",
+          "icon": "💞",
+          "label": "Dao Lovers & Kin"
+        },
+        {
+          "id": "HOUSE",
+          "icon": "🏯",
+          "label": "Clan & Veins"
+        },
+        {
+          "id": "TRIBULATION",
+          "icon": "⚡",
+          "label": "Tribulation & Karma"
+        },
+        {
+          "id": "CHRONICLE",
+          "icon": "🪷",
+          "label": "Dao Deeds"
+        },
+        {
+          "id": "MERIDIANS",
+          "icon": "🌀",
+          "label": "Meridians & Qi"
+        },
+        {
+          "id": "DAO_HEART",
+          "icon": "🏮",
+          "label": "Dao Heart & Vows"
+        }
+      ],
+      "headings": {
+        "identity": "☯ DAO HEART & SECT ROOTS",
+        "vitals": "☯ MERIDIANS, QI & ELIXIRS",
+        "details": "☯ SPIRITUAL ROOT, TREASURES & KARMA"
+      }
+    }
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "legacyId": "academy_student",
+  "category": "legacy-variant",
+  "sourceFile": "data/preset-variants.js",
+  "owners": [
+    "isekai"
+  ],
+  "payload": {
+    "id": "academy_student",
+    "name": "Academy Student",
+    "tagline": "The magic academy is your battlefield now.",
+    "worldName": "Another Life in Aethelgard — Academy Student",
+    "lore": {
+      "premise": "You reincarnated into the prestigious magic academy as a scholarship student. Class rankings, duels, and faculty politics shape your future.",
+      "canon": {
+        "mode": "append",
+        "items": [
+          "Academy ranks students by circle and practical exam results.",
+          "Faculty factions vie for influence over promising students."
+        ]
+      },
+      "rules": {
+        "mode": "append",
+        "items": [
+          "Falling below rank risks expulsion.",
+          "Dueling is permitted and settles many disputes."
+        ]
+      },
+      "tone": "School-life fantasy with rivalry.",
+      "tropes": {
+        "mode": "replace",
+        "items": [
+          "Magic Duel",
+          "Entrance Exam",
+          "Dorm Rivalry",
+          "Forbidden Library"
+        ]
+      }
+    },
+    "traits": {
+      "labelA": "Magic School",
+      "labelB": "Student Role",
+      "optionsA": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "elemental",
+            "name": "Elementalist",
+            "mult": 1,
+            "weight": 1
+          },
+          {
+            "id": "arcane",
+            "name": "Arcane Scholar",
+            "mult": 1,
+            "weight": 1
+          }
+        ]
+      },
+      "optionsB": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "scholar",
+            "name": "Top Scholar",
+            "mult": 1,
+            "weight": 1
+          },
+          {
+            "id": "delinquent",
+            "name": "Delinquent Mage",
+            "mult": 1,
+            "weight": 1
+          }
+        ]
+      }
+    },
+    "origins": {
+      "mode": "append",
+      "items": [
+        {
+          "name": "Scholarship Student",
+          "stage": 0,
+          "resources": {}
+        },
+        {
+          "name": "Noble Ward",
+          "stage": 1,
+          "resources": {}
+        }
+      ]
+    },
+    "pool": {
+      "bodies": [
+        "Student Frame",
+        "Scholar Build"
+      ],
+      "aptitudes": [
+        "Spell Theory",
+        "Dueling"
+      ],
+      "techniques": [
+        "Mana Bolt",
+        "Barrier Cantrip"
+      ],
+      "professions": [
+        "Student Mage",
+        "Research Assistant"
+      ],
+      "regions": [
+        "Magic Academy",
+        "Student Dorm"
+      ],
+      "places": [
+        "Practice Arena",
+        "Library Stacks"
+      ]
+    },
+    "skin": {
+      "badge": "📚",
+      "titles": {
+        "start": "Student"
+      }
+    },
+    "mainId": "isekai"
+  }
+}

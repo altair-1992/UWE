@@ -1,0 +1,365 @@
+{
+  "id": "content.variants.plague_doctor",
+  "type": "variant",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Plague Doctor",
+  "description": "You treat the blighted — and hope the mask holds.",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/variants/plague_doctor.json",
+    "legacyIds": [
+      "variants:plague_doctor"
+    ],
+    "legacyCategory": "variant-package-contribution",
+    "transformation": "h5.5b-variant-multi-registry-adapter-v1",
+    "notes": [
+      "Legacy mainId was resolved by exact match to one foundation legacyPresetId.",
+      "Legacy append/replace modes were translated to explicit merge policies where present; unspecified merge behavior defaults to conflict.",
+      "Skin data is retained as presentation; original record remains in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [
+    {
+      "id": "content.foundations.grimdark",
+      "optional": false,
+      "reason": "Resolved legacy mainId parent foundation."
+    }
+  ],
+  "compatibility": {
+    "foundations": [
+      "content.foundations.grimdark"
+    ],
+    "notes": [
+      "Resolved from legacy mainId 'grimdark'."
+    ]
+  },
+  "contributions": {
+    "parentFoundations": [
+      "content.foundations.grimdark"
+    ],
+    "mergePolicy": {
+      "content/lore/tropes": "add",
+      "content/canon": "add",
+      "content/worldRules": "add",
+      "content/traits/optionsA": "add",
+      "content/traits/optionsB": "add",
+      "content/origins": "add",
+      "content/characterPools": "extend"
+    },
+    "content": {
+      "lore": {
+        "premise": "You tend the sick in blight-stricken settlements, wearing a beaked mask and herb-stuffed robes. The blight is incurable, but your poultices buy time.",
+        "tone": "Blight medicine, herb poultices, quarantine dread.",
+        "tropes": {
+          "mode": "append",
+          "items": [
+            "Beaked plague mask",
+            "Herb poultice ward",
+            "Quarantine pyre"
+          ]
+        }
+      },
+      "canon": {
+        "mode": "append",
+        "items": [
+          "Plague doctors treat blight victims with poultices, lancing, and prayer.",
+          "The beaked mask filters ash and blight spores — but not forever.",
+          "Settlements both revere and fear the doctor's presence."
+        ]
+      },
+      "worldRules": {
+        "mode": "append",
+        "items": [
+          "Treating late-stage blight risks the doctor catching it.",
+          "Quarantine burning is the last resort for an infected block."
+        ]
+      },
+      "traits": {
+        "labelA": "Healing Method",
+        "labelB": "Blight Stance",
+        "optionsA": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "herb_lore",
+              "name": "Herb Lore & Poultice",
+              "mult": 1.15,
+              "weight": 9
+            },
+            {
+              "id": "lancing",
+              "name": "Blight Lancing",
+              "mult": 1.2,
+              "weight": 7
+            }
+          ]
+        },
+        "optionsB": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "mask_seal",
+              "name": "Mask-Seal Discipline",
+              "mult": 1.1,
+              "weight": 10
+            },
+            {
+              "id": "quarantine_burn",
+              "name": "Quarantine Burn Order",
+              "mult": 1.15,
+              "weight": 8
+            }
+          ]
+        }
+      },
+      "origins": {
+        "mode": "append",
+        "items": [
+          {
+            "name": "Apprentice Doctor",
+            "stage": 0,
+            "resources": {}
+          },
+          {
+            "name": "Quarantine Survivor",
+            "stage": 1,
+            "resources": {}
+          }
+        ]
+      },
+      "characterPools": {
+        "bodies": [
+          "Mask-Sealed Frame",
+          "Herb-Stained Build"
+        ],
+        "aptitudes": [
+          "Blight Triage",
+          "Quarantine Protocol"
+        ],
+        "techniques": [
+          "Poultice Fever Draw",
+          "Lance & Drain"
+        ],
+        "professions": [
+          "Plague Doctor",
+          "Quarantine Warden"
+        ],
+        "regions": [
+          "Blight Village",
+          "Quarantine Block"
+        ],
+        "places": [
+          "Doctor's Surgery",
+          "Burning Pyre"
+        ]
+      },
+      "scenarioContext": {
+        "tagline": "You treat the blighted — and hope the mask holds.",
+        "worldName": "Gravefire Crusade — Plague Doctor"
+      }
+    }
+  },
+  "presentation": {
+    "skin": {
+      "badge": "🩺",
+      "titles": {
+        "start": "Plague Doctor"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "plague_doctor",
+      "kind": "variant-package-contribution",
+      "payload": {
+        "id": "plague_doctor",
+        "name": "Plague Doctor",
+        "tagline": "You treat the blighted — and hope the mask holds.",
+        "worldName": "Gravefire Crusade — Plague Doctor",
+        "lore": {
+          "premise": "You tend the sick in blight-stricken settlements, wearing a beaked mask and herb-stuffed robes. The blight is incurable, but your poultices buy time.",
+          "canon": {
+            "mode": "append",
+            "items": [
+              "Plague doctors treat blight victims with poultices, lancing, and prayer.",
+              "The beaked mask filters ash and blight spores — but not forever.",
+              "Settlements both revere and fear the doctor's presence."
+            ]
+          },
+          "rules": {
+            "mode": "append",
+            "items": [
+              "Treating late-stage blight risks the doctor catching it.",
+              "Quarantine burning is the last resort for an infected block."
+            ]
+          },
+          "tone": "Blight medicine, herb poultices, quarantine dread.",
+          "tropes": {
+            "mode": "append",
+            "items": [
+              "Beaked plague mask",
+              "Herb poultice ward",
+              "Quarantine pyre"
+            ]
+          }
+        },
+        "traits": {
+          "labelA": "Healing Method",
+          "labelB": "Blight Stance",
+          "optionsA": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "herb_lore",
+                "name": "Herb Lore & Poultice",
+                "mult": 1.15,
+                "weight": 9
+              },
+              {
+                "id": "lancing",
+                "name": "Blight Lancing",
+                "mult": 1.2,
+                "weight": 7
+              }
+            ]
+          },
+          "optionsB": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "mask_seal",
+                "name": "Mask-Seal Discipline",
+                "mult": 1.1,
+                "weight": 10
+              },
+              {
+                "id": "quarantine_burn",
+                "name": "Quarantine Burn Order",
+                "mult": 1.15,
+                "weight": 8
+              }
+            ]
+          }
+        },
+        "origins": {
+          "mode": "append",
+          "items": [
+            {
+              "name": "Apprentice Doctor",
+              "stage": 0,
+              "resources": {}
+            },
+            {
+              "name": "Quarantine Survivor",
+              "stage": 1,
+              "resources": {}
+            }
+          ]
+        },
+        "pool": {
+          "bodies": [
+            "Mask-Sealed Frame",
+            "Herb-Stained Build"
+          ],
+          "aptitudes": [
+            "Blight Triage",
+            "Quarantine Protocol"
+          ],
+          "techniques": [
+            "Poultice Fever Draw",
+            "Lance & Drain"
+          ],
+          "professions": [
+            "Plague Doctor",
+            "Quarantine Warden"
+          ],
+          "regions": [
+            "Blight Village",
+            "Quarantine Block"
+          ],
+          "places": [
+            "Doctor's Surgery",
+            "Burning Pyre"
+          ]
+        },
+        "skin": {
+          "badge": "🩺",
+          "titles": {
+            "start": "Plague Doctor"
+          }
+        },
+        "mainId": "grimdark"
+      },
+      "provenance": {
+        "legacyId": "plague_doctor",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/plague_doctor.json",
+        "sourcePath": "",
+        "sourceHash": "eee76cb99675f1a6a66b837c014e103b8a0b5b27a7fc1c38adbc2b856701ed35"
+      }
+    },
+    "sourceHash": "1b548c0054688e03679a3f0bc80b660bb2f3424c658e12ed785f482d18dc2b19",
+    "sourcePayloadHash": "eee76cb99675f1a6a66b837c014e103b8a0b5b27a7fc1c38adbc2b856701ed35",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "variants",
+      "legacyParent": "grimdark",
+      "classification": "multi-registry-contribution",
+      "mappedKeys": [
+        "lore",
+        "canon",
+        "worldRules",
+        "traits",
+        "origins",
+        "characterPools",
+        "scenarioContext"
+      ],
+      "mergePolicyCoverage": [
+        "content/lore/tropes",
+        "content/canon",
+        "content/worldRules",
+        "content/traits/optionsA",
+        "content/traits/optionsB",
+        "content/origins",
+        "content/characterPools"
+      ]
+    },
+    "rawLegacyAliases": [
+      "plague_doctor"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "world-variant",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-parent-and-compatibility",
+        "compose-variant-contributions",
+        "resolve-merge-policy"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "5945e211540d32ac06992ffbc9e28a91f942f4af9de0d74645d32e516de9a178"
+  }
+}

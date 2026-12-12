@@ -1,0 +1,132 @@
+{
+  "legacyId": "wandering_minstrel",
+  "category": "legacy-variant",
+  "sourceFile": "data/preset-variants.js",
+  "owners": [
+    "medieval"
+  ],
+  "payload": {
+    "id": "wandering_minstrel",
+    "name": "Wandering Minstrel",
+    "tagline": "A song for supper, a tale for the hall — and news from every road.",
+    "worldName": "Thornmarch Kingdoms — Wandering Minstrel",
+    "lore": {
+      "premise": "You travel fairs, keeps, and taverns with lute and voice, carrying songs, rumors, and the occasional message between courts. Every road knows your face.",
+      "canon": {
+        "mode": "append",
+        "items": [
+          "Minstrels are welcomed at feast tables but trusted nowhere entirely.",
+          "A good ballad can make a lord famous — or infamous for generations.",
+          "Troubadours move freely where soldiers and taxmen are barred."
+        ]
+      },
+      "rules": {
+        "mode": "append",
+        "items": [
+          "A satirical song about a noble can earn a purse — or a beating in the stables.",
+          "Festival and fair season brings the best crowds and the highest pay."
+        ]
+      },
+      "tone": "Troubadour road life, festival circuits, song and rumor.",
+      "tropes": {
+        "mode": "append",
+        "items": [
+          "Wandering minstrel lute",
+          "Satirical ballad",
+          "Troubadour safe passage"
+        ]
+      }
+    },
+    "traits": {
+      "labelA": "Instrument",
+      "labelB": "Repertoire",
+      "optionsA": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "lute_voice",
+            "name": "Lute & Clear Voice",
+            "mult": 1.2,
+            "weight": 8
+          },
+          {
+            "id": "harp_pipes",
+            "name": "Harp & Pipes",
+            "mult": 1.15,
+            "weight": 7
+          }
+        ]
+      },
+      "optionsB": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "fair_singer",
+            "name": "Festival Fair Singer",
+            "mult": 1.1,
+            "weight": 12
+          },
+          {
+            "id": "keep_bard",
+            "name": "Keep Retainer Bard",
+            "mult": 1.15,
+            "weight": 10
+          }
+        ]
+      }
+    },
+    "origins": {
+      "mode": "append",
+      "items": [
+        {
+          "name": "Orphaned Choirboy",
+          "stage": 0,
+          "resources": {
+            "silver": 15
+          }
+        },
+        {
+          "name": "Disgraced Court Troubadour",
+          "stage": 1,
+          "resources": {
+            "silver": 100,
+            "gold_florins": 1
+          }
+        }
+      ]
+    },
+    "pool": {
+      "bodies": [
+        "Road-Hardened Frame",
+        "Nimble Finger Build"
+      ],
+      "aptitudes": [
+        "Ballad Composition & Memory",
+        "Roadcraft & Inn Etiquette"
+      ],
+      "techniques": [
+        "Lullaby Crowd Calm",
+        "Satirical Verse Sting"
+      ],
+      "professions": [
+        "Wandering Minstrel",
+        "Fairground Performer"
+      ],
+      "regions": [
+        "King Highway",
+        "Market Town Fair"
+      ],
+      "places": [
+        "Tavern Common Room",
+        "Festival Stage"
+      ]
+    },
+    "skin": {
+      "badge": "🎵",
+      "titles": {
+        "start": "Wandering Minstrel"
+      }
+    },
+    "mainId": "medieval"
+  }
+}

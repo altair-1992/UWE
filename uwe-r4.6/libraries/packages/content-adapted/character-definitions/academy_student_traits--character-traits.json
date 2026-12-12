@@ -1,0 +1,197 @@
+{
+  "id": "content.character-traits.academy_student_traits",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "academy_student_traits",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "character-traits"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/character-traits/academy_student_traits.json",
+    "legacyIds": [
+      "character-traits:academy_student_traits"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "trait",
+      "name": "academy_student_traits",
+      "customFields": {
+        "legacyPayload": {
+          "labelA": "Magic School",
+          "labelB": "Student Role",
+          "optionsA": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "elemental",
+                "name": "Elementalist",
+                "mult": 1,
+                "weight": 1
+              },
+              {
+                "id": "arcane",
+                "name": "Arcane Scholar",
+                "mult": 1,
+                "weight": 1
+              }
+            ]
+          },
+          "optionsB": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "scholar",
+                "name": "Top Scholar",
+                "mult": 1,
+                "weight": 1
+              },
+              {
+                "id": "delinquent",
+                "name": "Delinquent Mage",
+                "mult": 1,
+                "weight": 1
+              }
+            ]
+          }
+        },
+        "sourceCollection": "character-traits"
+      },
+      "mechanicalProfile": {
+        "domain": "trait",
+        "operationalLifecycle": [
+          "validate-content-contract",
+          "resolve-context",
+          "expose-content-to-caller",
+          "record-use"
+        ],
+        "candidateEffectFamilies": [],
+        "completionStatus": "definition_ready_handler_required",
+        "assumptionsRequireReview": true
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "academy_student_traits",
+      "kind": "definition",
+      "payload": {
+        "labelA": "Magic School",
+        "labelB": "Student Role",
+        "optionsA": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "elemental",
+              "name": "Elementalist",
+              "mult": 1,
+              "weight": 1
+            },
+            {
+              "id": "arcane",
+              "name": "Arcane Scholar",
+              "mult": 1,
+              "weight": 1
+            }
+          ]
+        },
+        "optionsB": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "scholar",
+              "name": "Top Scholar",
+              "mult": 1,
+              "weight": 1
+            },
+            {
+              "id": "delinquent",
+              "name": "Delinquent Mage",
+              "mult": 1,
+              "weight": 1
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "legacyId": "academy_student",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/academy_student.json",
+        "sourcePath": "traits",
+        "sourceHash": "08379254498148316f2e2cf7d3da391526f7928abebde5c116ea77e97ede7da9"
+      }
+    },
+    "sourceHash": "224ed693b495861ae6aeca85a8f514f2409870edefdb4412cba130961a628f7c",
+    "sourcePayloadHash": "b3a04294a52e50749a8f3b7a1ffadb82bbaa3c2ccffa76c7fe267cd2e593ec10",
+    "legacyAliases": [
+      "academy_student_traits"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "character-traits",
+      "sourceFile": "academy_student_traits.json",
+      "sourceFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ],
+      "unmappedPayloadFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ]
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "trait",
+      "subtype": "trait",
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-content-contract",
+        "resolve-context",
+        "expose-content-to-caller",
+        "record-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "c11b800c0d933c25b11a4281b131660d1b62b1a1cf6447c61c6f2eca9cfd0d76"
+  }
+}

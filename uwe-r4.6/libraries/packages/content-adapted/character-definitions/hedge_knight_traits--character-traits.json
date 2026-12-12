@@ -1,0 +1,197 @@
+{
+  "id": "content.character-traits.hedge_knight_traits",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "hedge_knight_traits",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "character-traits"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/character-traits/hedge_knight_traits.json",
+    "legacyIds": [
+      "character-traits:hedge_knight_traits"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "trait",
+      "name": "hedge_knight_traits",
+      "customFields": {
+        "legacyPayload": {
+          "labelA": "Knightly Style",
+          "labelB": "Oath Focus",
+          "optionsA": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "lone_blade",
+                "name": "Lone Blade Way",
+                "mult": 1.25,
+                "weight": 6
+              },
+              {
+                "id": "shield_brother",
+                "name": "Shield-Brother Pact",
+                "mult": 1.15,
+                "weight": 8
+              }
+            ]
+          },
+          "optionsB": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "tourney_knight",
+                "name": "Tourney Champion",
+                "mult": 1.2,
+                "weight": 7
+              },
+              {
+                "id": "hedge_healer",
+                "name": "Field Medicine",
+                "mult": 1.05,
+                "weight": 12
+              }
+            ]
+          }
+        },
+        "sourceCollection": "character-traits"
+      },
+      "mechanicalProfile": {
+        "domain": "trait",
+        "operationalLifecycle": [
+          "validate-content-contract",
+          "resolve-context",
+          "expose-content-to-caller",
+          "record-use"
+        ],
+        "candidateEffectFamilies": [],
+        "completionStatus": "definition_ready_handler_required",
+        "assumptionsRequireReview": true
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "hedge_knight_traits",
+      "kind": "definition",
+      "payload": {
+        "labelA": "Knightly Style",
+        "labelB": "Oath Focus",
+        "optionsA": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "lone_blade",
+              "name": "Lone Blade Way",
+              "mult": 1.25,
+              "weight": 6
+            },
+            {
+              "id": "shield_brother",
+              "name": "Shield-Brother Pact",
+              "mult": 1.15,
+              "weight": 8
+            }
+          ]
+        },
+        "optionsB": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "tourney_knight",
+              "name": "Tourney Champion",
+              "mult": 1.2,
+              "weight": 7
+            },
+            {
+              "id": "hedge_healer",
+              "name": "Field Medicine",
+              "mult": 1.05,
+              "weight": 12
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "legacyId": "hedge_knight",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/hedge_knight.json",
+        "sourcePath": "traits",
+        "sourceHash": "68e32175863b415ed0a0097bc100ada8f639cdfd38b088f9503db9f5be07066e"
+      }
+    },
+    "sourceHash": "c8f348a14d0ad33dcc66ad90b51618fde9fa0233e4dc6ab65da99504bdcb80f2",
+    "sourcePayloadHash": "6fc57400c9ed404b143f2a16ccc60269337dc4ba3a3f9ef4e085412bed75a370",
+    "legacyAliases": [
+      "hedge_knight_traits"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "character-traits",
+      "sourceFile": "hedge_knight_traits.json",
+      "sourceFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ],
+      "unmappedPayloadFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ]
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "trait",
+      "subtype": "trait",
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-content-contract",
+        "resolve-context",
+        "expose-content-to-caller",
+        "record-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "176afa09f1f33dedd99bcc99b8ff3c60a870ea0e8712d38efa0fe3a7ca6e2387"
+  }
+}

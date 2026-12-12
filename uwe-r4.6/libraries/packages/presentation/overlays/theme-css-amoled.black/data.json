@@ -1,0 +1,62 @@
+{
+  "id": "theme-css.amoled.black",
+  "type": "presentation-overlay",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "amoled-black CSS theme override",
+  "description": "Migrated Beta 2 presentation package: amoled-black CSS theme override.",
+  "provenance": {
+    "origin": "UWE Beta 2 legacy presentation",
+    "sourceFile": "styles.css",
+    "legacyIds": [
+      "data-theme:amoled-black"
+    ],
+    "notes": "H5.3 semantic presentation migration. Original source snapshots remain immutable; CSS/runtime authority is not switched in this phase."
+  },
+  "dependencies": [],
+  "compatibility": {},
+  "status": "legacy-preserved",
+  "tags": [
+    "presentation",
+    "legacy-migrated",
+    "presentation-overlay"
+  ],
+  "definition": {
+    "layers": [
+      {
+        "sourceId": "theme-css.amoled.black",
+        "layerType": "global",
+        "priority": 10,
+        "enabled": true
+      }
+    ],
+    "compositionVersion": 1,
+    "themeId": "amoled-black",
+    "cssSelector": ":root[data-theme=\"amoled-black\"]",
+    "tokens": {
+      "colors": {
+        "background": "#000000",
+        "surface": "#0A0A0A",
+        "card": "#111111",
+        "cardElevated": "#1A1A1A",
+        "border": "#1E1E1E",
+        "borderStrong": "#333333",
+        "accent": "#FFB300",
+        "text": "#F5F5F5",
+        "muted": "#9A9A9A"
+      }
+    },
+    "cssDeclarations": {
+      "--bg": "#000000",
+      "--surface": "#0A0A0A",
+      "--card": "#111111",
+      "--card-elev": "#1A1A1A",
+      "--bd": "#1E1E1E",
+      "--bd-strong": "#333333",
+      "--ac": "#FFB300",
+      "--fg": "#F5F5F5",
+      "--mut": "#9A9A9A"
+    },
+    "rawCss": "--bg:#000000;--surface:#0A0A0A;--card:#111111;--card-elev:#1A1A1A;--bd:#1E1E1E;--bd-strong:#333333;--ac:#FFB300;--fg:#F5F5F5;--mut:#9A9A9A;"
+  }
+}

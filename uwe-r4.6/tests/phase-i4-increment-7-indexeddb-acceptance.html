@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UWE Phase I4 — IndexedDB Browser Acceptance</title>
+<style>
+:root{color-scheme:light dark;font:16px/1.5 system-ui,sans-serif}body{max-width:850px;margin:32px auto;padding:0 18px}h1{font-size:1.5rem}p{max-width:75ch}.status{padding:12px;border:1px solid #8886;border-radius:10px;margin:12px 0}.pass{border-color:#299d62}.fail{border-color:#c44}button{padding:10px 16px;border-radius:8px;border:1px solid #888;cursor:pointer}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#8881;padding:12px;border-radius:8px}.muted{opacity:.75}
+</style></head><body>
+<h1>UWE Phase I4 — IndexedDB Browser Acceptance</h1>
+<p>This page runs the current <code>openIDB</code> and <code>replaceCampaignData</code> implementations extracted from <code>core/storage.js</code> against the browser's native IndexedDB. It uses an isolated test database named <code>uwe_v15_db_i4_acceptance_test</code>; it does not open or clear the user's actual UWE campaign database.</p>
+<p><strong>Run from a local web server or a normal browser tab.</strong> The test clears and recreates only this isolated test database. It leaves the normal UWE database untouched.</p>
+<button id="run">Run IndexedDB acceptance tests</button>
+<div id="status" class="status">Not run yet.</div><pre id="log" aria-live="polite"></pre>
+<p class="muted">This validates browser IndexedDB behavior for the extracted storage functions. It does not replace full Creation Studio UI, historical-save, Android, or end-to-end campaign acceptance.</p>
+<script>
+'use strict';
+const IDB_NAME = 'uwe_v15_db_i4_acceptance_test';
+const IDB_VERSION = 2;
+let idbHandlePromise = null;
+const backend = 'indexeddb_only';
+const memStore = { kv:new Map(), turns:new Map(), ents:new Map(), codex:new Map() };
+const clone = value => value === undefined ? undefined : structuredClone(value);
+const getStorageSystem = () => backend;
+const invalidateStoreReadCache = () => {};
+const notify = message => log('NOTICE: ' + message);
+function log(message){ const el=document.getElementById('log'); el.textContent += message+'\n'; }
+function assert(condition,message){if(!condition)throw new Error(message);log('PASS '+message);}
+function requestResult(req){return new Promise((resolve,reject)=>{req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error||new Error('IndexedDB request failed'));});}
+function transactionDone(tx){return new Promise((resolve,reject)=>{tx.oncomplete=()=>resolve();tx.onerror=()=>reject(tx.error||new Error('Transaction failed'));tx.onabort=()=>reject(tx.error||new Error('Transaction aborted'));});}
+async function deleteTestDatabase(){
+  if(idbHandlePromise){const db=await idbHandlePromise;try{db?.close();}catch(_){}idbHandlePromise=null;}
+  await new Promise((resolve,reject)=>{const req=indexedDB.deleteDatabase(IDB_NAME);req.onsuccess=()=>resolve();req.onerror=()=>reject(req.error);req.onblocked=()=>reject(new Error('Database deletion blocked by another UWE tab; close other test tabs.'));});
+}
+async function readAll(store){const db=await openIDB();const tx=db.transaction(store,'readonly');const result=await requestResult(tx.objectStore(store).getAll());await transactionDone(tx);return result;}
+async function seedOriginal(){
+  const db=await openIDB();const tx=db.transaction(['turns','ents','codex','kv'],'readwrite');
+  tx.objectStore('turns').put({id:'turn-before',text:'original turn'});
+  tx.objectStore('ents').put({id:'npc-before',name:'Original NPC'});
+  tx.objectStore('codex').put({id:'lore-before',title:'Original lore'});
+  tx.objectStore('kv').put({k:'state',v:{campaign:'before'}});
+  tx.objectStore('kv').put({k:'cfg',v:{theme:'dark'}});
+  await transactionDone(tx);
+}
+
+    function openIDB() {
+      if (typeof indexedDB === 'undefined') return Promise.resolve(null);
+      if (idbHandlePromise) return idbHandlePromise;
+      idbHandlePromise = new Promise((resolve) => {
+        try {
+          const req = indexedDB.open(IDB_NAME, IDB_VERSION);
+          req.onupgradeneeded = () => {
+            const db = req.result;
+            if (!db.objectStoreNames.contains('kv')) db.createObjectStore('kv', { keyPath: 'k' });
+            if (!db.objectStoreNames.contains('turns')) db.createObjectStore('turns', { keyPath: 'id' });
+            if (!db.objectStoreNames.contains('ents')) db.createObjectStore('ents', { keyPath: 'id' });
+            if (!db.objectStoreNames.contains('codex')) db.createObjectStore('codex', { keyPath: 'id' });
+          };
+          req.onsuccess = () => {
+            const db = req.result;
+            db.onversionchange = () => {
+              try { db.close(); } catch (_) {}
+              idbHandlePromise = null;
+            };
+            resolve(db);
+          };
+          req.onblocked = () => {
+            notify('Database upgrade is blocked by another open UWE tab. Close older tabs and retry.');
+          };
+          req.onerror = () => {
+            idbHandlePromise = null;
+            resolve(null);
+          };
+        } catch (_) {
+          resolve(null);
+        }
+      });
+      return idbHandlePromise;
+    }
+
+    async function replaceCampaignData(next, nextState, previous = {}) {
+      const backend = getStorageSystem();
+      if (backend !== 'indexeddb' && backend !== 'indexeddb_only') return false;
+      const db = await openIDB();
+      if (!db) {
+        if (backend === 'indexeddb_only') throw new Error('IndexedDB is unavailable; campaign replacement was not started.');
+        return false;
+      }
+      const stores = ['turns', 'ents', 'codex', 'kv'];
+      await new Promise((resolve, reject) => {
+        let tx;
+        try {
+          tx = db.transaction(stores, 'readwrite');
+          for (const store of ['turns', 'ents', 'codex']) {
+            const objectStore = tx.objectStore(store);
+            objectStore.clear();
+            for (const row of (next[store] || [])) objectStore.put(clone(row));
+          }
+          if (nextState === undefined || nextState === null) tx.objectStore('kv').delete('state');
+          else tx.objectStore('kv').put({ k: 'state', v: clone(nextState) });
+          tx.oncomplete = () => resolve(true);
+          tx.onerror = () => reject(tx.error || new Error('Atomic campaign replacement failed.'));
+          tx.onabort = () => reject(tx.error || new Error('Atomic campaign replacement was aborted.'));
+        } catch (err) {
+          try { tx?.abort(); } catch (_) {}
+          reject(err);
+        }
+      });
+      for (const store of ['turns', 'ents', 'codex']) {
+        memStore[store].clear();
+        for (const row of (next[store] || [])) {
+          memStore[store].set(row.id, clone(row));
+        }
+        if (backend !== 'indexeddb_only') {
+          for (const row of (previous[store] || [])) {
+            try { localStorage.removeItem(`uwe15_${store}_${row.id}`); localStorage.removeItem(`uwe14a_${store}_${row.id}`); localStorage.removeItem(`uwe13c_${store}_${row.id}`); } catch (_) {}
+          }
+          for (const row of (next[store] || [])) {
+            safeLocalStorageSet(`uwe15_${store}_${row.id}`, JSON.stringify(localMirrorValue(store, row)));
+          }
+        }
+      }
+      if (nextState === undefined || nextState === null) {
+        memStore.kv.delete('state');
+        if (backend !== 'indexeddb_only') {
+          try { localStorage.removeItem('uwe15_kv_state'); localStorage.removeItem('uwe14a_kv_state'); localStorage.removeItem('uwe13c_kv_state'); } catch (_) {}
+        }
+      } else {
+        const stateRecord = { k: 'state', v: clone(nextState) };
+        memStore.kv.set('state', stateRecord);
+        if (backend !== 'indexeddb_only') safeLocalStorageSet('uwe15_kv_state', JSON.stringify(localMirrorValue('kv', stateRecord)));
+      }
+      invalidateStoreReadCache();
+      return true;
+    }
+
+async function run(){
+ const button=document.getElementById('run');button.disabled=true;
+ const status=document.getElementById('status');document.getElementById('log').textContent='';
+ try{
+  assert(typeof indexedDB!=='undefined','Native IndexedDB is available in this browser.');
+  await deleteTestDatabase();
+  await seedOriginal();
+  assert((await readAll('turns')).some(x=>x.id==='turn-before'),'Initial campaign fixture was persisted.');
+  let failed=false;
+  try{
+   await replaceCampaignData({turns:[{id:'turn-after'}],ents:[{name:'invalid row without keyPath id'}],codex:[{id:'lore-after'}]},{campaign:'after'});
+  }catch(error){failed=true;log('EXPECTED ABORT: '+(error?.message||String(error)));}
+  assert(failed,'Invalid candidate caused the replacement transaction to fail.');
+  assert((await readAll('turns')).some(x=>x.id==='turn-before'),'Failed replacement preserved original turns.');
+  assert((await readAll('ents')).some(x=>x.id==='npc-before'),'Failed replacement preserved original entities.');
+  assert((await readAll('codex')).some(x=>x.id==='lore-before'),'Failed replacement preserved original codex.');
+  assert((await readAll('kv')).find(x=>x.k==='state')?.v?.campaign==='before','Failed replacement preserved original campaign state.');
+  const committed=await replaceCampaignData({turns:[{id:'turn-after',text:'new turn'}],ents:[{id:'npc-after',name:'New NPC'}],codex:[{id:'lore-after',title:'New lore'}]},{campaign:'after'});
+  assert(committed===true,'Valid campaign replacement committed successfully.');
+  assert((await readAll('turns')).length===1 && (await readAll('turns'))[0].id==='turn-after','Successful replacement replaced turns.');
+  assert((await readAll('ents')).length===1 && (await readAll('ents'))[0].id==='npc-after','Successful replacement replaced entities.');
+  assert((await readAll('codex')).length===1 && (await readAll('codex'))[0].id==='lore-after','Successful replacement replaced codex.');
+  const kv=await readAll('kv');
+  assert(kv.find(x=>x.k==='state')?.v?.campaign==='after','Successful replacement updated campaign state.');
+  assert(kv.find(x=>x.k==='cfg')?.v?.theme==='dark','Unrelated settings key was preserved.');
+  const db=await openIDB();db.close();idbHandlePromise=null;
+  memStore.kv.clear();memStore.turns.clear();memStore.ents.clear();memStore.codex.clear();
+  const turnsAfterRestart=await readAll('turns');const stateAfterRestart=(await readAll('kv')).find(x=>x.k==='state');
+  assert(turnsAfterRestart[0]?.id==='turn-after' && stateAfterRestart?.v?.campaign==='after','Committed campaign survives closing and reopening the database connection.');
+  status.className='status pass';status.textContent='All browser IndexedDB acceptance checks passed.';
+  log('RESULT: PASS — native IndexedDB transaction abort, atomic replacement, unrelated-key preservation, and reconnect persistence verified.');
+ }catch(error){status.className='status fail';status.textContent='Acceptance test failed: '+(error?.message||String(error));log('FAIL '+(error?.stack||error));}
+ finally{button.disabled=false;}
+}
+document.getElementById('run').addEventListener('click',run);
+</script></body></html>

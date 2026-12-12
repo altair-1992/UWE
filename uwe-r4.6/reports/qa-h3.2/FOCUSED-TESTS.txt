@@ -1,0 +1,26 @@
+PASS dependency order is deterministic and dependencies precede dependents
+PASS required missing dependency is an error
+PASS optional missing dependency is a warning
+PASS version mismatch is explicit
+PASS optional version mismatch does not block
+PASS duplicate dependency declaration is rejected
+PASS dependency cycle is rejected
+PASS available but unselected required dependency is an error
+PASS available but unselected optional dependency is informational
+PASS duplicate available package IDs are rejected
+PASS selected unknown package is rejected
+PASS catalog availability is distinguished from installation state
+PASS installed dependency satisfying range is not scheduled for installation
+PASS newer installed package is not downgraded to catalog version
+PASS incompatible constraints against one available version are rejected
+PASS invalid range is diagnosed instead of throwing
+PASS compatible foundation is recommended
+PASS foundation mismatch is unavailable but technically loadable
+PASS variant mismatch is add-with-caution
+PASS missing required capability is unavailable
+PASS explicit exclusion is unavailable
+PASS documented compatibility note produces caution
+PASS explicit compatibility override is honored only when enabled
+PASS diagnostics are stably sorted and summarized
+PASS SemVer resolver uses existing format implementation
+H3.2 focused assertions: 25 passed.

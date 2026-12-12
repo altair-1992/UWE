@@ -1,0 +1,131 @@
+{
+  "id": "source_legacy_variant_rim_smuggler",
+  "kind": "source-record-preservation",
+  "payload": {
+    "id": "rim_smuggler",
+    "name": "Rim Smuggler",
+    "tagline": "You move what the corps say cannot be moved — across the black.",
+    "worldName": "Outer Rim Frontier — Rim Smuggler",
+    "lore": {
+      "premise": "You run contraband across the Outer Rim, slipping through sensor nets and patrol lanes. The corps want their cut; you want to stay free.",
+      "canon": {
+        "mode": "append",
+        "items": [
+          "Smuggling routes shift as corps tighten sensor grids.",
+          "Hidden compartments and cold-running drives are the difference between profit and prison.",
+          "Rim stations trade in credits, favors, and black-market cyberware."
+        ]
+      },
+      "rules": {
+        "mode": "append",
+        "items": [
+          "Running silent burns extra fuel and stresses the drive.",
+          "Getting boarded by sector patrol means impound and a black mark."
+        ]
+      },
+      "tone": "Space-western smuggling, cat-and-mouse, frontier freedom.",
+      "tropes": {
+        "mode": "append",
+        "items": [
+          "Hidden cargo compartment",
+          "Sensor ghost run",
+          "Rim station black market"
+        ]
+      }
+    },
+    "traits": {
+      "labelA": "Running Style",
+      "labelB": "Ship Quirk",
+      "optionsA": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "cold_runner",
+            "name": "Cold-Running Drive",
+            "mult": 1.25,
+            "weight": 6
+          },
+          {
+            "id": "ghost_run",
+            "name": "Sensor Ghost Route",
+            "mult": 1.2,
+            "weight": 8
+          }
+        ]
+      },
+      "optionsB": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "smuggle_hold",
+            "name": "Hidden Smuggle Hold",
+            "mult": 1.1,
+            "weight": 10
+          },
+          {
+            "id": "fast_dock",
+            "name": "Fast-Dock Certification",
+            "mult": 1.05,
+            "weight": 14
+          }
+        ]
+      }
+    },
+    "origins": {
+      "mode": "append",
+      "items": [
+        {
+          "name": "Freelance Runner",
+          "stage": 0,
+          "resources": {}
+        },
+        {
+          "name": "Ex-Corp Pilot",
+          "stage": 1,
+          "resources": {}
+        }
+      ]
+    },
+    "pool": {
+      "bodies": [
+        "Zero-G & Exo-Adapted Frame",
+        "Tactical Recon Build"
+      ],
+      "aptitudes": [
+        "Smuggler & Flight Craft",
+        "Low-Latency Synapse"
+      ],
+      "techniques": [
+        "Gyro-Stabilized Shot",
+        "Mag-Grapple & Dash"
+      ],
+      "professions": [
+        "Smuggler / Pilot",
+        "Starship Mechanic"
+      ],
+      "regions": [
+        "Neon Sprawl District",
+        "Deep-Space Relay Belt"
+      ],
+      "places": [
+        "Hab-Block Promenade",
+        "Sensor Relay Outpost"
+      ]
+    },
+    "skin": {
+      "badge": "🚀",
+      "titles": {
+        "start": "Rim Runner"
+      }
+    },
+    "mainId": "scifi"
+  },
+  "provenance": {
+    "legacyId": "rim_smuggler",
+    "legacyCategory": "legacy-variant",
+    "sourceFile": "data/preset-variants.js",
+    "snapshotFile": "variants/rim_smuggler.json",
+    "sourcePath": "",
+    "sourceHash": "75a6c194fd09a7eceb55ef1ac56c36e48258f63df5f1685855f0c8327ce25a95"
+  }
+}

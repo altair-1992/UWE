@@ -1,0 +1,108 @@
+{
+  "id": "content.narrative-conventions.paradox_self_trope_3",
+  "type": "narrative-convention",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Self erasure",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "narrative-conventions"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/narrative-conventions/paradox_self_trope_3.json",
+    "legacyIds": [
+      "narrative-conventions:paradox_self_trope_3"
+    ],
+    "legacyCategory": "narrative-conventions",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Narrative convention is narration-only; no simulation or character mechanics are inferred.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "convention": {
+      "kind": "trope",
+      "value": "Self erasure",
+      "label": "Self erasure",
+      "application": "narrative-only",
+      "customFields": {
+        "type": "trope",
+        "value": "Self erasure"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "paradox_self_trope_3",
+      "kind": "definition",
+      "payload": {
+        "type": "trope",
+        "value": "Self erasure"
+      },
+      "provenance": {
+        "legacyId": "paradox_self",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/paradox_self.json",
+        "sourcePath": "lore.tropes.items[2]",
+        "sourceHash": "fad804ba78581140f35fb3fbe1bc4d92c2031d1917bf35679a88cb02c860deeb"
+      }
+    },
+    "sourceHash": "cab1a1d3c7386cbb983bbb57b6d2253d54dfaf2a0a94f8972cc91dea3c24d683",
+    "sourcePayloadHash": "14cc40d4b664ce5dade48ecc1c365d866c9b9786d4cb05c7cccb2bc67ad5adcc",
+    "legacyAliases": [
+      "paradox_self"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "narrative-conventions",
+      "sourceFile": "paradox_self_trope_3.json",
+      "sourceFields": [
+        "type",
+        "value"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "14cc40d4b664ce5dade48ecc1c365d866c9b9786d4cb05c7cccb2bc67ad5adcc"
+  }
+}

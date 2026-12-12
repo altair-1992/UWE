@@ -1,0 +1,197 @@
+{
+  "id": "content.character-traits.navy_privateer_traits",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "navy_privateer_traits",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "character-traits"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/character-traits/navy_privateer_traits.json",
+    "legacyIds": [
+      "character-traits:navy_privateer_traits"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "trait",
+      "name": "navy_privateer_traits",
+      "customFields": {
+        "legacyPayload": {
+          "labelA": "Commission Type",
+          "labelB": "Prize Role",
+          "optionsA": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "commerce_raider",
+                "name": "Commerce Raider",
+                "mult": 1.2,
+                "weight": 8
+              },
+              {
+                "id": "convoy_raider",
+                "name": "Convoy Raider",
+                "mult": 1.15,
+                "weight": 9
+              }
+            ]
+          },
+          "optionsB": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "prize_master",
+                "name": "Prize Master",
+                "mult": 1.1,
+                "weight": 11
+              },
+              {
+                "id": "marine_officer",
+                "name": "Naval Marine",
+                "mult": 1.2,
+                "weight": 7
+              }
+            ]
+          }
+        },
+        "sourceCollection": "character-traits"
+      },
+      "mechanicalProfile": {
+        "domain": "trait",
+        "operationalLifecycle": [
+          "validate-content-contract",
+          "resolve-context",
+          "expose-content-to-caller",
+          "record-use"
+        ],
+        "candidateEffectFamilies": [],
+        "completionStatus": "definition_ready_handler_required",
+        "assumptionsRequireReview": true
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "navy_privateer_traits",
+      "kind": "definition",
+      "payload": {
+        "labelA": "Commission Type",
+        "labelB": "Prize Role",
+        "optionsA": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "commerce_raider",
+              "name": "Commerce Raider",
+              "mult": 1.2,
+              "weight": 8
+            },
+            {
+              "id": "convoy_raider",
+              "name": "Convoy Raider",
+              "mult": 1.15,
+              "weight": 9
+            }
+          ]
+        },
+        "optionsB": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "prize_master",
+              "name": "Prize Master",
+              "mult": 1.1,
+              "weight": 11
+            },
+            {
+              "id": "marine_officer",
+              "name": "Naval Marine",
+              "mult": 1.2,
+              "weight": 7
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "legacyId": "navy_privateer",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/navy_privateer.json",
+        "sourcePath": "traits",
+        "sourceHash": "455a2d21c2af07d7195700925237f9465189e54620be31668fff854873805c8e"
+      }
+    },
+    "sourceHash": "825827e5985a143c22eecd3c79df28702036c8428b64a1ff0f526f93015d2e37",
+    "sourcePayloadHash": "493cd4691a70c3d56513264446813750f11b107553c528f75eaf54d23bfcfce0",
+    "legacyAliases": [
+      "navy_privateer_traits"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "character-traits",
+      "sourceFile": "navy_privateer_traits.json",
+      "sourceFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ],
+      "unmappedPayloadFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ]
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "trait",
+      "subtype": "trait",
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-content-contract",
+        "resolve-context",
+        "expose-content-to-caller",
+        "record-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "18e45dbe1ddd002cd994c2ad324d79d716b1b04b6e9f50655138935cc79fc68d"
+  }
+}

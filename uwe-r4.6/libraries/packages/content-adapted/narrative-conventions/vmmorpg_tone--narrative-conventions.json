@@ -1,0 +1,108 @@
+{
+  "id": "content.narrative-conventions.vmmorpg_tone",
+  "type": "narrative-convention",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Virtual MMO, guild drama, raid culture, respawn mechanics, shonen growth.",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "narrative-conventions"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/narrative-conventions/vmmorpg_tone.json",
+    "legacyIds": [
+      "narrative-conventions:vmmorpg_tone"
+    ],
+    "legacyCategory": "narrative-conventions",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Narrative convention is narration-only; no simulation or character mechanics are inferred.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "convention": {
+      "kind": "tone",
+      "value": "Virtual MMO, guild drama, raid culture, respawn mechanics, shonen growth.",
+      "text": "Virtual MMO, guild drama, raid culture, respawn mechanics, shonen growth.",
+      "application": "narrative-only",
+      "customFields": {
+        "type": "tone",
+        "text": "Virtual MMO, guild drama, raid culture, respawn mechanics, shonen growth."
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "vmmorpg_tone",
+      "kind": "definition",
+      "payload": {
+        "type": "tone",
+        "text": "Virtual MMO, guild drama, raid culture, respawn mechanics, shonen growth."
+      },
+      "provenance": {
+        "legacyId": "vmmorpg",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/vmmorpg.json",
+        "sourcePath": "lore.tone",
+        "sourceHash": "8e316b4566cbff55d472cb3374d9ee713e57e2574a1014964e8f3990542d4f7c"
+      }
+    },
+    "sourceHash": "4d2c3bed5196b0836c4ff5ec837db00af81b7c94e1249effa15e258a6e0c76df",
+    "sourcePayloadHash": "ea331fc150b59522b01628abd19350463e65eda79d7b8de3920d1a9e49b4ff06",
+    "legacyAliases": [
+      "vmmorpg"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "narrative-conventions",
+      "sourceFile": "vmmorpg_tone.json",
+      "sourceFields": [
+        "text",
+        "type"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "b8490ee37c8344d58ca1119e7e1db510b8275261535f9f6f1252f4f4b7c7d5ac"
+  }
+}

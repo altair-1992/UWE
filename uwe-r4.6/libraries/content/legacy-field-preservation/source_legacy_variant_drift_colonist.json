@@ -1,0 +1,131 @@
+{
+  "id": "source_legacy_variant_drift_colonist",
+  "kind": "source-record-preservation",
+  "payload": {
+    "id": "drift_colonist",
+    "name": "Drift Colonist",
+    "tagline": "Born on a drifting station, you know no solid ground.",
+    "worldName": "Outer Rim Frontier — Drift Colonist",
+    "lore": {
+      "premise": "You were born and raised on a drifting space station or habitat. Gravity is a luxury, and the void is your only home.",
+      "canon": {
+        "mode": "append",
+        "items": [
+          "Drift colonists are adapted to zero-G and recycled air.",
+          "Station life means tight quarters and constant machinery hum.",
+          "Planets feel wrong — too much gravity, too much open sky."
+        ]
+      },
+      "rules": {
+        "mode": "append",
+        "items": [
+          "Long-term zero-G causes bone density loss without supplements.",
+          "Planet-side gravity feels crushing to drift-born."
+        ]
+      },
+      "tone": "Zero-G life, station habitation, void adaptation.",
+      "tropes": {
+        "mode": "append",
+        "items": [
+          "Zero-G colonist",
+          "Station life",
+          "Void adaptation"
+        ]
+      }
+    },
+    "traits": {
+      "labelA": "Drift Adaptation",
+      "labelB": "Station Role",
+      "optionsA": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "zero_g",
+            "name": "Zero-G Native",
+            "mult": 1.2,
+            "weight": 8
+          },
+          {
+            "id": "recycled_air",
+            "name": "Recycled Air Lung",
+            "mult": 1.1,
+            "weight": 10
+          }
+        ]
+      },
+      "optionsB": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "station_tech",
+            "name": "Station Technician",
+            "mult": 1.15,
+            "weight": 9
+          },
+          {
+            "id": "void_scout",
+            "name": "Void Scout",
+            "mult": 1.25,
+            "weight": 6
+          }
+        ]
+      }
+    },
+    "origins": {
+      "mode": "append",
+      "items": [
+        {
+          "name": "Station Born",
+          "stage": 0,
+          "resources": {}
+        },
+        {
+          "name": "Drift Refugee",
+          "stage": 1,
+          "resources": {}
+        }
+      ]
+    },
+    "pool": {
+      "bodies": [
+        "Zero-G Adapted Frame",
+        "Station Build"
+      ],
+      "aptitudes": [
+        "Zero-G Movement",
+        "Station Maintenance"
+      ],
+      "techniques": [
+        "Push-Off Strike",
+        "Seal Patch"
+      ],
+      "professions": [
+        "Drift Colonist",
+        "Station Tech"
+      ],
+      "regions": [
+        "Drift Station",
+        "Habitat Ring"
+      ],
+      "places": [
+        "Docking Bay",
+        "Life Support Core"
+      ]
+    },
+    "skin": {
+      "badge": "🛰️",
+      "titles": {
+        "start": "Drift Colonist"
+      }
+    },
+    "mainId": "scifi"
+  },
+  "provenance": {
+    "legacyId": "drift_colonist",
+    "legacyCategory": "legacy-variant",
+    "sourceFile": "data/preset-variants.js",
+    "snapshotFile": "variants/drift_colonist.json",
+    "sourcePath": "",
+    "sourceHash": "52f7acbda4478aec10c93bb47475b9918b713cab6cafba9ddddba969b3c35bbf"
+  }
+}

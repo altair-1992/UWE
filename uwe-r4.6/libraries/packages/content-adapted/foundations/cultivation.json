@@ -1,0 +1,143 @@
+{
+  "id": "content.foundations.cultivation",
+  "type": "foundation",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Cultivation",
+  "description": "Qi, Dao, sects, realms and immortal advancement.",
+  "tags": [
+    "fantasy",
+    "cultivation",
+    "eastern",
+    "progression"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/foundations/cultivation.json",
+    "legacyIds": [
+      "foundations:cultivation"
+    ],
+    "legacyCategory": "foundation",
+    "transformation": "h5.5b-foundation-adapter-v1",
+    "notes": [
+      "Legacy source does not define an explicit world-model classification; model=custom is a conservative schema-required migration classification.",
+      "Legacy source does not define a structured capability list; capabilities is intentionally empty rather than inferred.",
+      "Original record is retained in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No compatibility constraints were inferred from descriptive tags."
+    ]
+  },
+  "contributions": {
+    "worldModel": {
+      "model": "custom",
+      "description": "Qi, Dao, sects, realms and immortal advancement.",
+      "assumptions": []
+    },
+    "capabilities": [],
+    "defaultProgression": [
+      {
+        "id": "content.progression-frameworks.cultivation",
+        "role": "foundation-default-framework",
+        "notes": "Legacy reference 'cultivation_realm' retained as an alias; bound to this foundation's extracted framework. This is a framework-level binding, not semantic equivalence of track labels."
+      }
+    ]
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "cultivation",
+      "kind": "foundation",
+      "payload": {
+        "id": "cultivation",
+        "name": "Cultivation",
+        "description": "Qi, Dao, sects, realms and immortal advancement.",
+        "legacyPresetId": "cultivation",
+        "tags": [
+          "fantasy",
+          "cultivation",
+          "eastern",
+          "progression"
+        ],
+        "progression": [
+          "cultivation_realm"
+        ],
+        "status": "active"
+      },
+      "provenance": {
+        "legacyId": "cultivation",
+        "legacyCategory": "active-foundation",
+        "sourceFile": "engine/world-composition.js",
+        "snapshotFile": "foundations/cultivation.json",
+        "sourcePath": "",
+        "sourceHash": "88595e9f9b3835da780a9b40174b1d73abd23ce98bd603367c1d83d03a6617cf"
+      }
+    },
+    "sourceHash": "1ff25689ac4addb70351b7a5bcb13a80b961921a007631a72ebdf6493462a5c5",
+    "sourcePayloadHash": "88595e9f9b3835da780a9b40174b1d73abd23ce98bd603367c1d83d03a6617cf",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "foundations",
+      "classification": "conservative-foundation-envelope",
+      "unclassifiedFields": [
+        "worldModel.model",
+        "worldModel.assumptions",
+        "capabilities"
+      ]
+    },
+    "legacyStatus": "active",
+    "rawLegacyAliases": [
+      "cultivation"
+    ],
+    "h5_6a": {
+      "progressionReferenceBindings": [
+        {
+          "legacyReference": "cultivation_realm",
+          "canonicalFramework": "content.progression-frameworks.cultivation",
+          "semanticEquivalence": false
+        }
+      ]
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "world-foundation",
+      "subtype": null,
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "progression"
+        ],
+        "keywordCandidates": {
+          "tags": [
+            "cultivation",
+            "resource-cultivation"
+          ],
+          "candidateEffectFamilies": [
+            "cultivation",
+            "resource-cultivation"
+          ],
+          "evidence": "name-description-and-preserved-payload-keyword-match"
+        }
+      },
+      "executionLifecycle": [
+        "validate-foundation-capabilities",
+        "compose-world-model",
+        "expose-foundation-rules"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "13866e262467b69a5ae84a837987a43301e4705bfab59af86cdaeaa18455f4d0"
+  }
+}

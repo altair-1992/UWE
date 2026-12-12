@@ -1,0 +1,112 @@
+{
+  "id": "content.narrative-conventions.sword_immortal_tone",
+  "type": "narrative-convention",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Blade-focused, dueling, sword intent.",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "narrative-conventions"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/narrative-conventions/sword_immortal_tone.json",
+    "legacyIds": [
+      "narrative-conventions:sword_immortal_tone"
+    ],
+    "legacyCategory": "narrative-conventions",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Narrative convention is narration-only; no simulation or character mechanics are inferred.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "convention": {
+      "kind": "tone",
+      "value": "Blade-focused, dueling, sword intent.",
+      "text": "Blade-focused, dueling, sword intent.",
+      "application": "narrative-only",
+      "customFields": {
+        "type": "tone",
+        "text": "Blade-focused, dueling, sword intent."
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "sword_immortal_tone",
+      "kind": "definition",
+      "payload": {
+        "type": "tone",
+        "text": "Blade-focused, dueling, sword intent."
+      },
+      "provenance": {
+        "legacyId": "sword_immortal",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/sword_immortal.json",
+        "sourcePath": "lore.tone",
+        "sourceHash": "5ab2ea973fa4c3610053293889327bceff1dc9231d600d51aeb2ed410661a580"
+      }
+    },
+    "sourceHash": "23cbb08f35b43b554fc558829d61680536b7c981547d42720934e1cc95ddf566",
+    "sourcePayloadHash": "2054f56934f3835736a15bcce5b9b797892289c6a19c55fe1f0411ae36c6e09a",
+    "legacyAliases": [
+      "sword_immortal"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "narrative-conventions",
+      "sourceFile": "sword_immortal_tone.json",
+      "sourceFields": [
+        "text",
+        "type"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "context_inferred",
+      "confidence": "medium",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [
+            "weapon-technique"
+          ],
+          "candidateEffectFamilies": [
+            "weapon-technique"
+          ],
+          "evidence": "name-description-and-preserved-payload-keyword-match"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "afe23347c86011b47034efdfec7ed60836cba33e0ff27614cfec36c1c3bb51e5"
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "id": "content.narrative-conventions.veil_exorcist_trope_5",
+  "type": "narrative-convention",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Lingering stain",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "narrative-conventions"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/narrative-conventions/veil_exorcist_trope_5.json",
+    "legacyIds": [
+      "narrative-conventions:veil_exorcist_trope_5"
+    ],
+    "legacyCategory": "narrative-conventions",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Narrative convention is narration-only; no simulation or character mechanics are inferred.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "convention": {
+      "kind": "trope",
+      "value": "Lingering stain",
+      "label": "Lingering stain",
+      "application": "narrative-only",
+      "customFields": {
+        "type": "trope",
+        "value": "Lingering stain"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "veil_exorcist_trope_5",
+      "kind": "definition",
+      "payload": {
+        "type": "trope",
+        "value": "Lingering stain"
+      },
+      "provenance": {
+        "legacyId": "veil_exorcist",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/veil_exorcist.json",
+        "sourcePath": "lore.tropes.items[4]",
+        "sourceHash": "4bfdfdea9f7ac09875b50344914ea08dd12e9a29c4126bca0c1b5149f88d458e"
+      }
+    },
+    "sourceHash": "337184e173640b87b414768f024b0a15de0ff046f672440b45f84594add0e8e8",
+    "sourcePayloadHash": "d7f76ed84325ce6cb6a87335479947218fcce66984d4f9745d0195e649dca890",
+    "legacyAliases": [
+      "veil_exorcist"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "narrative-conventions",
+      "sourceFile": "veil_exorcist_trope_5.json",
+      "sourceFields": [
+        "type",
+        "value"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "d7f76ed84325ce6cb6a87335479947218fcce66984d4f9745d0195e649dca890"
+  }
+}

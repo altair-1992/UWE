@@ -1,0 +1,179 @@
+{
+  "id": "content.resources.grimdark_war_crowns",
+  "type": "resource-model",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "War Crowns",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "resource"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/resources/grimdark_war_crowns.json",
+    "legacyIds": [
+      "resources:grimdark_war_crowns"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Resource kind is numeric only when the source start value is numeric; otherwise custom.",
+      "Legacy start is retained as storage.initialValue without inferring regeneration, caps or consumption semantics.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No character, foundation or progression dependency is inferred from the source record."
+    ]
+  },
+  "contributions": {
+    "resourceModel": {
+      "resourceKind": "numeric",
+      "name": "War Crowns",
+      "storage": {
+        "initialValue": 90,
+        "initialValueInterpretation": "legacy-start-value-preserved"
+      },
+      "customFields": {
+        "legacyPayload": {
+          "id": "war_crowns",
+          "name": "War Crowns",
+          "start": 90
+        }
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "grimdark_war_crowns",
+      "kind": "definition",
+      "payload": {
+        "id": "war_crowns",
+        "name": "War Crowns",
+        "start": 90
+      },
+      "provenance": {
+        "legacyId": "grimdark",
+        "legacyCategory": "legacy-preset",
+        "sourceFile": "data/presets.js",
+        "snapshotFile": "legacy-presets/grimdark.json",
+        "sourcePath": "resources[0]",
+        "sourceHash": "cd02e5204b1e38508ba8da42edab36e36fac7b56d4b69bb7b5a5526b1db56a5e"
+      }
+    },
+    "sourceHash": "e4bdfa967d89dcc9d19db1e2b9a9e7eb424c365b2f88719f147c659b64aedf55",
+    "sourcePayloadHash": "965afa836828c43f7dbf597ad5724bdd7a5e5db1a7e69cf1cd8e1442fb9c1dca",
+    "legacyAliases": [
+      "grimdark_war_crowns"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "resources",
+      "sourceFile": "grimdark_war_crowns.json",
+      "sourceFields": [
+        "id",
+        "name",
+        "start"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "resources",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-resource-definition",
+        "resolve-generation-and-consumption",
+        "enforce-capacity-and-recovery",
+        "record-resource-transaction"
+      ],
+      "executionReadiness": "mechanically_complete_assumption_bounded",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true,
+      "resolvedDesignDecisions": [
+        "runtime-transition-values",
+        "priority-or-conflict-policy"
+      ]
+    },
+    "mechanizationSourceHash": "965afa836828c43f7dbf597ad5724bdd7a5e5db1a7e69cf1cd8e1442fb9c1dca",
+    "mechanicalCompletion": {
+      "completionVersion": "1.0.0",
+      "completionPhase": "H5.6k.1",
+      "completionMethod": "bounded_designed_completion",
+      "sourceFactsChanged": false,
+      "originalPayloadRetained": true,
+      "resolvedDecisions": [
+        {
+          "decision": "runtime-transition-values",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        },
+        {
+          "decision": "priority-or-conflict-policy",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        }
+      ],
+      "assumptions": [
+        "Generated behavior is a proposed standardized baseline, not recovered authorial intent.",
+        "No absent source fact, numerical resource pool, prerequisite, location coordinate, population or ownership is represented as source-defined.",
+        "Campaign-specific overrides may specialize this definition without changing the preserved legacy payload."
+      ],
+      "reviewStatus": "mechanically_complete_balance_or_context_review_required",
+      "requiresReview": true,
+      "transitionDefinition": {
+        "id": "content.resources.grimdark_war_crowns",
+        "domain": "resources",
+        "stateModel": "campaign-scoped-authoritative-state",
+        "transactional": true,
+        "aiPolicy": "may_propose_and_narrate_but_engine_validates_and_commits",
+        "idempotency": "same_event_id_applied_once",
+        "resourceValue": {
+          "numeric": "finite_non_negative_decimal",
+          "minimum": 0,
+          "maximum": "source_defined_or_unbounded",
+          "defaultInitialValue": 0,
+          "defaultMaximum": null
+        },
+        "operations": [
+          "grant",
+          "consume",
+          "transfer",
+          "reserve",
+          "release",
+          "set_with_authorized_override"
+        ],
+        "guards": [
+          "sufficient_balance_for_consume_or_transfer",
+          "valid_recipient",
+          "finite_amount_greater_than_or_equal_to_zero"
+        ],
+        "atomicity": "all-or-nothing",
+        "generation": "only explicit effect, event, production rule or scenario may grant resources"
+      },
+      "runtimeContract": "campaign-transition-v1"
+    }
+  }
+}

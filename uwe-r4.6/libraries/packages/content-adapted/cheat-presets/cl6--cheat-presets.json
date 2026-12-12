@@ -1,0 +1,162 @@
+{
+  "id": "content.cheat-presets.cl6",
+  "type": "cheat-preset",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Sealed God or Demon Within",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "cheat-presets"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/cheat-presets/cl6.json",
+    "legacyIds": [
+      "cheat-presets:cl6"
+    ],
+    "legacyCategory": "cheat-presets",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "No geographic structure or spatial mechanics are inferred beyond source fields.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "cheatPreset": {
+      "name": "Sealed God or Demon Within",
+      "category": "Spirits & Entities",
+      "limits": "The seal leaks; every use risks possession or draws hunters",
+      "stages": [
+        "Sealed",
+        "Cracking",
+        "Pact",
+        "Bound Power",
+        "Unleashed"
+      ],
+      "details": {
+        "overview": "A sealed entity or immense power exists within, attached to or bound around the protagonist.",
+        "capabilities": "Lend power, provide knowledge, transform the body, manifest limbs or techniques, or negotiate temporary control.",
+        "activation": "Specify seals, permissions, emotional triggers, bargains and emergency conditions.",
+        "progression": "Strengthen the seal, establish trust, negotiate access, integrate power or release greater portions.",
+        "resources": "May consume vitality, lifespan, spiritual energy, memories or negotiated offerings.",
+        "risks": "Possession, influence, leakage, corruption, seal damage, hostile factions or competing wills.",
+        "hooks": "The entity should have its own motives, boundaries, history and ability to refuse cooperation."
+      },
+      "customFields": {
+        "id": "cl6",
+        "cat": "Spirits & Entities",
+        "name": "Sealed God or Demon Within",
+        "limits": "The seal leaks; every use risks possession or draws hunters",
+        "stages": [
+          "Sealed",
+          "Cracking",
+          "Pact",
+          "Bound Power",
+          "Unleashed"
+        ],
+        "details": {
+          "overview": "A sealed entity or immense power exists within, attached to or bound around the protagonist.",
+          "capabilities": "Lend power, provide knowledge, transform the body, manifest limbs or techniques, or negotiate temporary control.",
+          "activation": "Specify seals, permissions, emotional triggers, bargains and emergency conditions.",
+          "progression": "Strengthen the seal, establish trust, negotiate access, integrate power or release greater portions.",
+          "resources": "May consume vitality, lifespan, spiritual energy, memories or negotiated offerings.",
+          "risks": "Possession, influence, leakage, corruption, seal damage, hostile factions or competing wills.",
+          "hooks": "The entity should have its own motives, boundaries, history and ability to refuse cooperation."
+        }
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "cl6",
+      "kind": "cheat-template",
+      "payload": {
+        "id": "cl6",
+        "cat": "Spirits & Entities",
+        "name": "Sealed God or Demon Within",
+        "limits": "The seal leaks; every use risks possession or draws hunters",
+        "stages": [
+          "Sealed",
+          "Cracking",
+          "Pact",
+          "Bound Power",
+          "Unleashed"
+        ],
+        "details": {
+          "overview": "A sealed entity or immense power exists within, attached to or bound around the protagonist.",
+          "capabilities": "Lend power, provide knowledge, transform the body, manifest limbs or techniques, or negotiate temporary control.",
+          "activation": "Specify seals, permissions, emotional triggers, bargains and emergency conditions.",
+          "progression": "Strengthen the seal, establish trust, negotiate access, integrate power or release greater portions.",
+          "resources": "May consume vitality, lifespan, spiritual energy, memories or negotiated offerings.",
+          "risks": "Possession, influence, leakage, corruption, seal damage, hostile factions or competing wills.",
+          "hooks": "The entity should have its own motives, boundaries, history and ability to refuse cooperation."
+        }
+      },
+      "provenance": {
+        "legacyId": "6",
+        "legacyCategory": "legacy-cheat-template",
+        "sourceFile": "data/cheat-library.js",
+        "snapshotFile": "cheats/6.json",
+        "sourcePath": "",
+        "sourceHash": "b96bb1c5e82dd5952ba10377608dac4afc68acccdb4fb1c0c4f648db52d8c0ec"
+      }
+    },
+    "sourceHash": "9d09add28d7ce841c5b5148fbfcf649fd26443abe13e9a0199fb55b5acb1fa47",
+    "sourcePayloadHash": "b96bb1c5e82dd5952ba10377608dac4afc68acccdb4fb1c0c4f648db52d8c0ec",
+    "legacyAliases": [
+      "6"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "cheat-presets",
+      "sourceFile": "cl6.json",
+      "sourceFields": [
+        "cat",
+        "details",
+        "id",
+        "limits",
+        "name",
+        "stages"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "player-modifier",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-permission-and-scope",
+        "apply-bounded-modifier",
+        "record-modifier-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "d965996bc6a8d10b6bcd9710dabc0affc069c81cd7e30ff4550774ca4da11217"
+  }
+}

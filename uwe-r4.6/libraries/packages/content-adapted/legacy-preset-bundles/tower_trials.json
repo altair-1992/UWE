@@ -1,0 +1,1372 @@
+{
+  "id": "content.legacy-preset-bundles.tower_trials",
+  "type": "legacy-preset-bundle",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Ascent of the Spire",
+  "description": "Ascend a colossal spire of floors with unique trial rules, Floor Guardians, and Ascendant Patron sponsors.",
+  "tags": [
+    "legacy-migrated",
+    "archival-bundle",
+    "non-activating"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/legacy-presets/tower_trials.json",
+    "legacyIds": [
+      "legacy-presets:tower_trials"
+    ],
+    "legacyCategory": "legacy-bundle",
+    "transformation": "h5.5g-legacy-preset-bundle-bridge-v1",
+    "notes": [
+      "This is an archival compatibility bundle, not a canonical foundation and not eligible for automatic runtime activation.",
+      "Its original fields are preserved and each field path is linked to the H5.2 extraction destination map.",
+      "Foundation mapping is explicit and may be ambiguous or intentionally absent."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Legacy bundle must not be silently substituted for a current foundation."
+    ]
+  },
+  "contributions": {
+    "bundle": {
+      "legacyPresetId": "tower_trials",
+      "genre": "Tower Trials / Floor Ascension",
+      "foundationResolution": {
+        "status": "mapped",
+        "candidates": [
+          "content.foundations.tower_trials"
+        ],
+        "note": "Exact legacy ID match to a current foundation package."
+      },
+      "calendarRef": "content.calendars.tower_trials",
+      "sourceFields": [
+        "attributes",
+        "calendar",
+        "defaultRules",
+        "description",
+        "factionRanks",
+        "genre",
+        "id",
+        "lore",
+        "name",
+        "narrationDirective",
+        "origins",
+        "progression",
+        "resources",
+        "traits"
+      ],
+      "fieldDestinations": [
+        {
+          "sourcePath": "",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_tower_trials",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "attributes[0].base",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "tower_trials_combat",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[0].id",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "tower_trials_combat",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[0].name",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "tower_trials_combat",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[0]",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "tower_trials_combat",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[1].base",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "tower_trials_aether",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[1].id",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "tower_trials_aether",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[1].name",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "tower_trials_aether",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[1]",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "tower_trials_aether",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[2].base",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "tower_trials_wits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[2].id",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "tower_trials_wits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[2].name",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "tower_trials_wits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[2]",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "tower_trials_wits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[3].base",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "tower_trials_divinity",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[3].id",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "tower_trials_divinity",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[3].name",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "tower_trials_divinity",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[3]",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "tower_trials_divinity",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_tower_trials",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "calendar.daysPerYear",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "tower_trials_calendar",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "calendar.minutesPerDay",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "tower_trials_calendar",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "calendar.startYear",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "tower_trials_calendar",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "calendar",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "tower_trials_calendar",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "defaultRules",
+          "destinationCollection": "world-rules",
+          "destinationRecordId": "tower_trials_default_rules",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "description",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_tower_trials",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "factionRanks[0]",
+          "destinationCollection": "faction-ranks",
+          "destinationRecordId": "progression_tower_trials_rank_1",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "factionRanks[1]",
+          "destinationCollection": "faction-ranks",
+          "destinationRecordId": "progression_tower_trials_rank_2",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "factionRanks[2]",
+          "destinationCollection": "faction-ranks",
+          "destinationRecordId": "progression_tower_trials_rank_3",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "factionRanks[3]",
+          "destinationCollection": "faction-ranks",
+          "destinationRecordId": "progression_tower_trials_rank_4",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "factionRanks[4]",
+          "destinationCollection": "faction-ranks",
+          "destinationRecordId": "progression_tower_trials_rank_5",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "factionRanks",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_tower_trials",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "genre",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_tower_trials",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "id",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_tower_trials",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "lore.canon[0]",
+          "destinationCollection": "canon",
+          "destinationRecordId": "tower_trials_canon_1",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "lore.canon[1]",
+          "destinationCollection": "canon",
+          "destinationRecordId": "tower_trials_canon_2",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "lore.canon[2]",
+          "destinationCollection": "canon",
+          "destinationRecordId": "tower_trials_canon_3",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "lore.canon[3]",
+          "destinationCollection": "canon",
+          "destinationRecordId": "tower_trials_canon_4",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "lore.canon[4]",
+          "destinationCollection": "canon",
+          "destinationRecordId": "tower_trials_canon_5",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "lore.canon[5]",
+          "destinationCollection": "canon",
+          "destinationRecordId": "tower_trials_canon_6",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "lore.canon",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_tower_trials",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "lore.premise",
+          "destinationCollection": "lore",
+          "destinationRecordId": "tower_trials_premise",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "lore.rules[0]",
+          "destinationCollection": "world-rules",
+          "destinationRecordId": "tower_trials_rule_1",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "lore.rules[1]",
+          "destinationCollection": "world-rules",
+          "destinationRecordId": "tower_trials_rule_2",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "lore.rules[2]",
+          "destinationCollection": "world-rules",
+          "destinationRecordId": "tower_trials_rule_3",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "lore.rules[3]",
+          "destinationCollection": "world-rules",
+          "destinationRecordId": "tower_trials_rule_4",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "lore.rules[4]",
+          "destinationCollection": "world-rules",
+          "destinationRecordId": "tower_trials_rule_5",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "lore.rules",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_tower_trials",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "lore.tone",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_tower_trials",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "lore.tropes[0]",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_tower_trials",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "lore.tropes[1]",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_tower_trials",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "lore.tropes[2]",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_tower_trials",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "lore.tropes[3]",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_tower_trials",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "lore.tropes[4]",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_tower_trials",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "lore.tropes",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_tower_trials",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "lore",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_tower_trials",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "name",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_tower_trials",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "narrationDirective",
+          "destinationCollection": "narrative-conventions",
+          "destinationRecordId": "tower_trials_narration",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[0].name",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_tower_trials_origin_1",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[0].resources.spire_points",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_tower_trials_origin_1",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[0].resources",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_tower_trials_origin_1",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[0].stage",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_tower_trials_origin_1",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[0]",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_tower_trials_origin_1",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[1].name",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_tower_trials_origin_2",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[1].resources.karma",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_tower_trials_origin_2",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[1].resources.spire_points",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_tower_trials_origin_2",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[1].resources",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_tower_trials_origin_2",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[1].stage",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_tower_trials_origin_2",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[1]",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_tower_trials_origin_2",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[2].name",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_tower_trials_origin_3",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[2].resources.spire_points",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_tower_trials_origin_3",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[2].resources",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_tower_trials_origin_3",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[2].stage",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_tower_trials_origin_3",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[2]",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_tower_trials_origin_3",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_tower_trials",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "progression.baseNeed",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_tower_trials",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.name",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_tower_trials",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages[0].name",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_tower_trials",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages[0]",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_tower_trials",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages[1].name",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_tower_trials",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages[1]",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_tower_trials",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages[2].name",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_tower_trials",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages[2]",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_tower_trials",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages[3].name",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_tower_trials",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages[3]",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_tower_trials",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages[4].name",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_tower_trials",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages[4]",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_tower_trials",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages[5].name",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_tower_trials",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages[5]",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_tower_trials",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_tower_trials",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_tower_trials",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "resources[0].id",
+          "destinationCollection": "resources",
+          "destinationRecordId": "tower_trials_spire_points",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "resources[0].name",
+          "destinationCollection": "resources",
+          "destinationRecordId": "tower_trials_spire_points",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "resources[0].start",
+          "destinationCollection": "resources",
+          "destinationRecordId": "tower_trials_spire_points",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "resources[0]",
+          "destinationCollection": "resources",
+          "destinationRecordId": "tower_trials_spire_points",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "resources[1].id",
+          "destinationCollection": "resources",
+          "destinationRecordId": "tower_trials_karma",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "resources[1].name",
+          "destinationCollection": "resources",
+          "destinationRecordId": "tower_trials_karma",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "resources[1].start",
+          "destinationCollection": "resources",
+          "destinationRecordId": "tower_trials_karma",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "resources[1]",
+          "destinationCollection": "resources",
+          "destinationRecordId": "tower_trials_karma",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "resources",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_tower_trials",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "traits.labelA",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "tower_trials_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.labelB",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "tower_trials_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[0].id",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "tower_trials_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[0].mult",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "tower_trials_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[0].name",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "tower_trials_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[0].weight",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "tower_trials_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[0]",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "tower_trials_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[1].id",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "tower_trials_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[1].mult",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "tower_trials_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[1].name",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "tower_trials_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[1].weight",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "tower_trials_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[1]",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "tower_trials_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[2].id",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "tower_trials_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[2].mult",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "tower_trials_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[2].name",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "tower_trials_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[2].weight",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "tower_trials_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[2]",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "tower_trials_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[3].id",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "tower_trials_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[3].mult",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "tower_trials_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[3].name",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "tower_trials_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[3].weight",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "tower_trials_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[3]",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "tower_trials_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[4].id",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "tower_trials_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[4].mult",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "tower_trials_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[4].name",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "tower_trials_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[4].weight",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "tower_trials_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[4]",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "tower_trials_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "tower_trials_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[0].id",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "tower_trials_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[0].mult",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "tower_trials_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[0].name",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "tower_trials_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[0].weight",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "tower_trials_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[0]",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "tower_trials_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[1].id",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "tower_trials_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[1].mult",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "tower_trials_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[1].name",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "tower_trials_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[1].weight",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "tower_trials_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[1]",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "tower_trials_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[2].id",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "tower_trials_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[2].mult",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "tower_trials_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[2].name",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "tower_trials_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[2].weight",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "tower_trials_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[2]",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "tower_trials_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "tower_trials_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "tower_trials_traits",
+          "classification": "semantic"
+        }
+      ],
+      "legacyPayload": {
+        "id": "tower_trials",
+        "name": "Ascent of the Spire",
+        "genre": "Tower Trials / Floor Ascension",
+        "description": "Ascend a colossal spire of floors with unique trial rules, Floor Guardians, and Ascendant Patron sponsors.",
+        "defaultRules": "Every floor is governed by a test that rewards strategy, role synergy, and adaptability alongside raw strength.",
+        "narrationDirective": "Narrate with high-stakes trial drama: frame scenes around floor test rules, team roles, guardian mechanics, Ascendant Patron reactions, and climbing momentum.",
+        "lore": {
+          "premise": "The Spire rises beyond the clouds, floor upon floor, each with its own trial rules, enemies and rewards. Climbers enter to chase wishes, power or answers; Floor Guardians guard each floor and patron powers watch from above. Those who reach the summit are said to command anything.",
+          "canon": [
+            "Each floor has a trial type (survival, hunt, team test, puzzle, duel, siege) with posted rules.",
+            "Climbers channel Aetheric Current; techniques and roles are shaped by how it is used.",
+            "A Floor Guardian guards every tenth floor and the final floor of each band; defeating one opens the next band.",
+            "Ascendant Patrons grant gifts to chosen climbers in exchange for entertainment or loyalty.",
+            "Ascendants have cleared high floors and wield great influence; Called are everyone else.",
+            "Uncalled enter outside the normal rules and are watched, hunted or courted."
+          ],
+          "rules": [
+            "Floor rules are binding; breaking them risks elimination, so rule-reading is a core skill.",
+            "Team roles (vanguard, controller, tactician, scout, ranged) matter; solo climbers are rare and fragile.",
+            "Patron gifts carry strings; accepting power creates obligations.",
+            "Death in a trial is final unless a floor reward or relic says otherwise.",
+            "Betrayal, bargaining and alliances are normal between climbers."
+          ],
+          "tone": "Tense, strategic, serialized trial-by-trial",
+          "tropes": [
+            "Rule-bending trial",
+            "Betrayal on a floor",
+            "Guardian boss fight",
+            "Patron bargain",
+            "Uncalled hunted by the Spire"
+          ]
+        },
+        "calendar": {
+          "minutesPerDay": 1440,
+          "daysPerYear": 365,
+          "startYear": 1
+        },
+        "progression": {
+          "name": "Spire Tier",
+          "baseNeed": 110,
+          "stages": [
+            {
+              "name": "Tutorial Climber (F1–F10)"
+            },
+            {
+              "name": "Called Climber (F11–F30)"
+            },
+            {
+              "name": "Elite Called (F31–F60)"
+            },
+            {
+              "name": "Upper Contender (F61–F99)"
+            },
+            {
+              "name": "Summit Ascendant"
+            },
+            {
+              "name": "High Ascendant"
+            }
+          ]
+        },
+        "traits": {
+          "labelA": "Climber Position",
+          "labelB": "Patron / Sigil",
+          "optionsA": [
+            {
+              "id": "Vanguard",
+              "name": "Frontline Vanguard",
+              "mult": 1.1,
+              "weight": 28
+            },
+            {
+              "id": "FlowWeaver",
+              "name": "Current Shaper",
+              "mult": 1.2,
+              "weight": 24
+            },
+            {
+              "id": "LumenWarden",
+              "name": "Tactician / Lumen Warden",
+              "mult": 1.1,
+              "weight": 22
+            },
+            {
+              "id": "PikeAdept",
+              "name": "Long-Range Pike Adept",
+              "mult": 1.15,
+              "weight": 18
+            },
+            {
+              "id": "Uncalled",
+              "name": "Uncalled Anomaly",
+              "mult": 1.6,
+              "weight": 8
+            }
+          ],
+          "optionsB": [
+            {
+              "id": "None",
+              "name": "Unsponsored Climber",
+              "mult": 0.95,
+              "weight": 45
+            },
+            {
+              "id": "SwordSaint",
+              "name": "Sword Saint Sponsor",
+              "mult": 1.35,
+              "weight": 25
+            },
+            {
+              "id": "Trickster",
+              "name": "Chronicle Trickster Sponsor",
+              "mult": 1.4,
+              "weight": 20
+            }
+          ]
+        },
+        "attributes": [
+          {
+            "id": "combat",
+            "name": "Combat Arts",
+            "base": 10
+          },
+          {
+            "id": "aether",
+            "name": "Aetheric Current",
+            "base": 10
+          },
+          {
+            "id": "wits",
+            "name": "Trial Strategy",
+            "base": 10
+          },
+          {
+            "id": "divinity",
+            "name": "Patron Favor",
+            "base": 10
+          }
+        ],
+        "resources": [
+          {
+            "id": "spire_points",
+            "name": "Spire Points",
+            "start": 100
+          },
+          {
+            "id": "karma",
+            "name": "Spire Karma",
+            "start": 10
+          }
+        ],
+        "factionRanks": [
+          "Challenger",
+          "Called",
+          "Team Leader",
+          "Ascendant",
+          "High Ascendant"
+        ],
+        "origins": [
+          {
+            "name": "Tutorial Survivor",
+            "stage": 0,
+            "resources": {
+              "spire_points": 150
+            }
+          },
+          {
+            "name": "Spire-born Scion",
+            "stage": 1,
+            "resources": {
+              "spire_points": 600,
+              "karma": 20
+            }
+          },
+          {
+            "name": "Gate-Breaker Uncalled",
+            "stage": 0,
+            "resources": {
+              "spire_points": 100
+            }
+          }
+        ]
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "tower_trials",
+      "kind": "legacy-bundle",
+      "payload": {
+        "id": "tower_trials",
+        "name": "Ascent of the Spire",
+        "genre": "Tower Trials / Floor Ascension",
+        "description": "Ascend a colossal spire of floors with unique trial rules, Floor Guardians, and Ascendant Patron sponsors.",
+        "defaultRules": "Every floor is governed by a test that rewards strategy, role synergy, and adaptability alongside raw strength.",
+        "narrationDirective": "Narrate with high-stakes trial drama: frame scenes around floor test rules, team roles, guardian mechanics, Ascendant Patron reactions, and climbing momentum.",
+        "lore": {
+          "premise": "The Spire rises beyond the clouds, floor upon floor, each with its own trial rules, enemies and rewards. Climbers enter to chase wishes, power or answers; Floor Guardians guard each floor and patron powers watch from above. Those who reach the summit are said to command anything.",
+          "canon": [
+            "Each floor has a trial type (survival, hunt, team test, puzzle, duel, siege) with posted rules.",
+            "Climbers channel Aetheric Current; techniques and roles are shaped by how it is used.",
+            "A Floor Guardian guards every tenth floor and the final floor of each band; defeating one opens the next band.",
+            "Ascendant Patrons grant gifts to chosen climbers in exchange for entertainment or loyalty.",
+            "Ascendants have cleared high floors and wield great influence; Called are everyone else.",
+            "Uncalled enter outside the normal rules and are watched, hunted or courted."
+          ],
+          "rules": [
+            "Floor rules are binding; breaking them risks elimination, so rule-reading is a core skill.",
+            "Team roles (vanguard, controller, tactician, scout, ranged) matter; solo climbers are rare and fragile.",
+            "Patron gifts carry strings; accepting power creates obligations.",
+            "Death in a trial is final unless a floor reward or relic says otherwise.",
+            "Betrayal, bargaining and alliances are normal between climbers."
+          ],
+          "tone": "Tense, strategic, serialized trial-by-trial",
+          "tropes": [
+            "Rule-bending trial",
+            "Betrayal on a floor",
+            "Guardian boss fight",
+            "Patron bargain",
+            "Uncalled hunted by the Spire"
+          ]
+        },
+        "calendar": {
+          "minutesPerDay": 1440,
+          "daysPerYear": 365,
+          "startYear": 1
+        },
+        "progression": {
+          "name": "Spire Tier",
+          "baseNeed": 110,
+          "stages": [
+            {
+              "name": "Tutorial Climber (F1–F10)"
+            },
+            {
+              "name": "Called Climber (F11–F30)"
+            },
+            {
+              "name": "Elite Called (F31–F60)"
+            },
+            {
+              "name": "Upper Contender (F61–F99)"
+            },
+            {
+              "name": "Summit Ascendant"
+            },
+            {
+              "name": "High Ascendant"
+            }
+          ]
+        },
+        "traits": {
+          "labelA": "Climber Position",
+          "labelB": "Patron / Sigil",
+          "optionsA": [
+            {
+              "id": "Vanguard",
+              "name": "Frontline Vanguard",
+              "mult": 1.1,
+              "weight": 28
+            },
+            {
+              "id": "FlowWeaver",
+              "name": "Current Shaper",
+              "mult": 1.2,
+              "weight": 24
+            },
+            {
+              "id": "LumenWarden",
+              "name": "Tactician / Lumen Warden",
+              "mult": 1.1,
+              "weight": 22
+            },
+            {
+              "id": "PikeAdept",
+              "name": "Long-Range Pike Adept",
+              "mult": 1.15,
+              "weight": 18
+            },
+            {
+              "id": "Uncalled",
+              "name": "Uncalled Anomaly",
+              "mult": 1.6,
+              "weight": 8
+            }
+          ],
+          "optionsB": [
+            {
+              "id": "None",
+              "name": "Unsponsored Climber",
+              "mult": 0.95,
+              "weight": 45
+            },
+            {
+              "id": "SwordSaint",
+              "name": "Sword Saint Sponsor",
+              "mult": 1.35,
+              "weight": 25
+            },
+            {
+              "id": "Trickster",
+              "name": "Chronicle Trickster Sponsor",
+              "mult": 1.4,
+              "weight": 20
+            }
+          ]
+        },
+        "attributes": [
+          {
+            "id": "combat",
+            "name": "Combat Arts",
+            "base": 10
+          },
+          {
+            "id": "aether",
+            "name": "Aetheric Current",
+            "base": 10
+          },
+          {
+            "id": "wits",
+            "name": "Trial Strategy",
+            "base": 10
+          },
+          {
+            "id": "divinity",
+            "name": "Patron Favor",
+            "base": 10
+          }
+        ],
+        "resources": [
+          {
+            "id": "spire_points",
+            "name": "Spire Points",
+            "start": 100
+          },
+          {
+            "id": "karma",
+            "name": "Spire Karma",
+            "start": 10
+          }
+        ],
+        "factionRanks": [
+          "Challenger",
+          "Called",
+          "Team Leader",
+          "Ascendant",
+          "High Ascendant"
+        ],
+        "origins": [
+          {
+            "name": "Tutorial Survivor",
+            "stage": 0,
+            "resources": {
+              "spire_points": 150
+            }
+          },
+          {
+            "name": "Spire-born Scion",
+            "stage": 1,
+            "resources": {
+              "spire_points": 600,
+              "karma": 20
+            }
+          },
+          {
+            "name": "Gate-Breaker Uncalled",
+            "stage": 0,
+            "resources": {
+              "spire_points": 100
+            }
+          }
+        ]
+      },
+      "provenance": {
+        "legacyId": "tower_trials",
+        "legacyCategory": "legacy-preset",
+        "sourceFile": "data/presets.js",
+        "snapshotFile": "legacy-presets/tower_trials.json",
+        "sourcePath": "",
+        "sourceHash": "ef61bb362c3fa8aac2b1a004febda72435ffb9ecd159edad1d0f62d14cde629e"
+      }
+    },
+    "sourceHash": "5bd082a2e3e89820ab8e860f37d3c274b2caafbec1406c64e062388e4e83e63a",
+    "sourcePayloadHash": "ef61bb362c3fa8aac2b1a004febda72435ffb9ecd159edad1d0f62d14cde629e",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "legacy-presets",
+      "sourceFile": "tower_trials.json",
+      "sourceFields": [
+        "attributes",
+        "calendar",
+        "defaultRules",
+        "description",
+        "factionRanks",
+        "genre",
+        "id",
+        "lore",
+        "name",
+        "narrationDirective",
+        "origins",
+        "progression",
+        "resources",
+        "traits"
+      ],
+      "fieldMappingCount": 143,
+      "fieldMappingClassification": {
+        "semantic": 120,
+        "preserved": 23
+      }
+    },
+    "rawLegacyAliases": [
+      "tower_trials"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "composition",
+      "subtype": null,
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "attributes",
+          "progression",
+          "resources"
+        ],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-dependencies",
+        "validate-composition",
+        "compose-deterministically",
+        "emit-conflict-diagnostics"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "e2af2593152a35d8a0ad413149e6396c24fece25cd1e2a2ae6403cdf21b9611b"
+  }
+}

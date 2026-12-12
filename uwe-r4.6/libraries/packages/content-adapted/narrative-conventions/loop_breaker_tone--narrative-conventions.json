@@ -1,0 +1,108 @@
+{
+  "id": "content.narrative-conventions.loop_breaker_tone",
+  "type": "narrative-convention",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Groundhog repetition, iterative learning, escape urgency.",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "narrative-conventions"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/narrative-conventions/loop_breaker_tone.json",
+    "legacyIds": [
+      "narrative-conventions:loop_breaker_tone"
+    ],
+    "legacyCategory": "narrative-conventions",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Narrative convention is narration-only; no simulation or character mechanics are inferred.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "convention": {
+      "kind": "tone",
+      "value": "Groundhog repetition, iterative learning, escape urgency.",
+      "text": "Groundhog repetition, iterative learning, escape urgency.",
+      "application": "narrative-only",
+      "customFields": {
+        "type": "tone",
+        "text": "Groundhog repetition, iterative learning, escape urgency."
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "loop_breaker_tone",
+      "kind": "definition",
+      "payload": {
+        "type": "tone",
+        "text": "Groundhog repetition, iterative learning, escape urgency."
+      },
+      "provenance": {
+        "legacyId": "loop_breaker",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/loop_breaker.json",
+        "sourcePath": "lore.tone",
+        "sourceHash": "a1d0a3255f5c50889bf4e4a90a7cd2abd2988fa7b8d48de056946759f85ef5bf"
+      }
+    },
+    "sourceHash": "11f541f99bc6390993166884e2dcfef084d1254e57047c60f5546a12648da5b6",
+    "sourcePayloadHash": "8a85bfb865413ea1687a6b15e884815b70b07412ab88cb16265f70f7230981d6",
+    "legacyAliases": [
+      "loop_breaker"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "narrative-conventions",
+      "sourceFile": "loop_breaker_tone.json",
+      "sourceFields": [
+        "text",
+        "type"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "e12a09ed429164dcd714aebf88d33badb08b24ccc880345d3a96f7a52e3ffafc"
+  }
+}

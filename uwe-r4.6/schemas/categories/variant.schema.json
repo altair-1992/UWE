@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "uwe://schemas/categories/variant.schema.json",
+  "title": "UWE Variant Package",
+  "description": "Reusable variant package; may contribute across multiple registries.",
+  "allOf": [
+    {
+      "$ref": "uwe://schemas/content-package.schema.json"
+    }
+  ],
+  "properties": {
+    "type": {
+      "const": "variant"
+    },
+    "contributions": {
+      "type": "object",
+      "required": [
+        "parentFoundations",
+        "content"
+      ],
+      "properties": {
+        "parentFoundations": {
+          "type": "array",
+          "items": {
+            "$ref": "uwe://schemas/common-definitions.schema.json#/$defs/id"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "mergePolicy": {
+          "type": "object",
+          "additionalProperties": {
+            "enum": [
+              "add",
+              "extend",
+              "replace",
+              "override",
+              "disable",
+              "conflict"
+            ]
+          }
+        },
+        "presentation": {
+          "type": "object"
+        },
+        "content": {
+          "type": "object",
+          "minProperties": 1,
+          "description": "Content contributions keyed by target registry; a variant may contribute to multiple registries.",
+          "additionalProperties": true
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "required": [
+    "type",
+    "contributions"
+  ],
+  "unevaluatedProperties": false
+}

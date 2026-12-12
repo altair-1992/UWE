@@ -1,0 +1,207 @@
+{
+  "id": "content.story-premises.settlement",
+  "type": "story-premise",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Settlement Building",
+  "description": "The protagonist develops a community, manages needs and builds durable institutions.",
+  "tags": [
+    "building",
+    "legacy-migrated",
+    "story-premises"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/story-premises/settlement.json",
+    "legacyIds": [
+      "story-premises:settlement"
+    ],
+    "legacyCategory": "story-premises",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Story premise remains distinct from a starting scenario; source composition directives are preserved.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "premise": {
+      "name": "Settlement Building",
+      "description": "The protagonist develops a community, manages needs and builds durable institutions.",
+      "category": "conflict",
+      "categoryGroup": "conflict_threats",
+      "compatibleWorlds": [
+        "post_apocalyptic",
+        "low_fantasy",
+        "high_fantasy",
+        "scifi",
+        "seafaring",
+        "custom"
+      ],
+      "requires": [],
+      "addsMechanics": [
+        "settlement_projects",
+        "population_needs"
+      ],
+      "conflictsWith": [],
+      "overrides": [],
+      "ruleDirectives": [],
+      "creationFields": [],
+      "compatibilityMode": "warning",
+      "parameters": {
+        "intensity": "moderate",
+        "scope": "global"
+      },
+      "legacyPayload": {
+        "id": "settlement",
+        "name": "Settlement Building",
+        "description": "The protagonist develops a community, manages needs and builds durable institutions.",
+        "type": "story_premise",
+        "compatibleWorlds": [
+          "post_apocalyptic",
+          "low_fantasy",
+          "high_fantasy",
+          "scifi",
+          "seafaring",
+          "custom"
+        ],
+        "addsMechanics": [
+          "settlement_projects",
+          "population_needs"
+        ],
+        "tags": [
+          "building"
+        ],
+        "category": "conflict",
+        "conflictsWith": [],
+        "requires": [],
+        "overrides": [],
+        "ruleDirectives": [],
+        "creationFields": [],
+        "categoryGroup": "conflict_threats",
+        "compatibilityMode": "warning",
+        "parameters": {
+          "intensity": "moderate",
+          "scope": "global"
+        }
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "settlement",
+      "kind": "story-premise",
+      "payload": {
+        "id": "settlement",
+        "name": "Settlement Building",
+        "description": "The protagonist develops a community, manages needs and builds durable institutions.",
+        "type": "story_premise",
+        "compatibleWorlds": [
+          "post_apocalyptic",
+          "low_fantasy",
+          "high_fantasy",
+          "scifi",
+          "seafaring",
+          "custom"
+        ],
+        "addsMechanics": [
+          "settlement_projects",
+          "population_needs"
+        ],
+        "tags": [
+          "building"
+        ],
+        "category": "conflict",
+        "conflictsWith": [],
+        "requires": [],
+        "overrides": [],
+        "ruleDirectives": [],
+        "creationFields": [],
+        "categoryGroup": "conflict_threats",
+        "compatibilityMode": "warning",
+        "parameters": {
+          "intensity": "moderate",
+          "scope": "global"
+        }
+      },
+      "provenance": {
+        "legacyId": "settlement",
+        "legacyCategory": "story-premise",
+        "sourceFile": "engine/world-composition.js",
+        "snapshotFile": "story-premises/settlement.json",
+        "sourcePath": "",
+        "sourceHash": "46a89e74607038fde746ed6d28f9a6023d8fb48dd1a761aa3711266dfcf66832"
+      }
+    },
+    "sourceHash": "795a3747a3fa290975ec91dc3c6deaae0e8dc9c34345ff4b892a3dfc610cfbcc",
+    "sourcePayloadHash": "46a89e74607038fde746ed6d28f9a6023d8fb48dd1a761aa3711266dfcf66832",
+    "legacyAliases": [
+      "settlement"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "story-premises",
+      "sourceFile": "settlement.json",
+      "sourceFields": [
+        "addsMechanics",
+        "category",
+        "categoryGroup",
+        "compatibilityMode",
+        "compatibleWorlds",
+        "conflictsWith",
+        "creationFields",
+        "description",
+        "id",
+        "name",
+        "overrides",
+        "parameters",
+        "requires",
+        "ruleDirectives",
+        "tags",
+        "type"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "context_inferred",
+      "confidence": "medium",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [
+            "resource-magic"
+          ],
+          "candidateEffectFamilies": [
+            "resource-magic"
+          ],
+          "evidence": "name-description-and-preserved-payload-keyword-match"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "e9b22dbf11d2da35e2b069245b818a6f7d506b479e25d99132901012d30d4159"
+  }
+}

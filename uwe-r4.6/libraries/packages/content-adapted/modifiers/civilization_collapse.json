@@ -1,0 +1,244 @@
+{
+  "id": "content.modifiers.civilization_collapse",
+  "type": "world-modifier",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Civilization in Collapse",
+  "description": "Established institutions are failing and political fragmentation is accelerating.",
+  "tags": [
+    "collapse",
+    "politics"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/modifiers/civilization_collapse.json",
+    "legacyIds": [
+      "modifiers:civilization_collapse"
+    ],
+    "legacyCategory": "world-modifier",
+    "transformation": "h5.4a-safe-modifier-envelope-v1",
+    "notes": [
+      "Original record is preserved byte-semantically in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "foundations": [
+      "post_apocalyptic",
+      "grimdark",
+      "scifi",
+      "low_fantasy",
+      "custom"
+    ],
+    "notes": [
+      "Compatibility values retained as source values; identifier resolution is deferred to H5.4b."
+    ]
+  },
+  "contributions": {
+    "modifier": {
+      "scope": "mixed",
+      "contributions": {
+        "legacyPayload": {
+          "id": "civilization_collapse",
+          "name": "Civilization in Collapse",
+          "description": "Established institutions are failing and political fragmentation is accelerating.",
+          "category": "conflict",
+          "compatibleWorlds": [
+            "post_apocalyptic",
+            "grimdark",
+            "scifi",
+            "low_fantasy",
+            "custom"
+          ],
+          "addsMechanics": [
+            "institutional_failure",
+            "mass_displacement"
+          ],
+          "ruleDirectives": [
+            "Collapse unfolds through identifiable failures, competing successor powers and uneven regional outcomes."
+          ],
+          "tags": [
+            "collapse",
+            "politics"
+          ],
+          "type": "creation_option",
+          "conflictsWith": [],
+          "requires": [],
+          "overrides": [],
+          "creationFields": [],
+          "categoryGroup": "conflict_threats",
+          "compatibilityMode": "warning",
+          "parameters": {
+            "intensity": "moderate",
+            "scope": "global"
+          }
+        }
+      },
+      "compatibility": {
+        "mode": "warning",
+        "foundations": [
+          "post_apocalyptic",
+          "grimdark",
+          "scifi",
+          "low_fantasy",
+          "custom"
+        ]
+      },
+      "conflicts": [],
+      "requirements": [],
+      "mergePolicy": {
+        "legacy": "add"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "civilization_collapse",
+      "kind": "world-modifier",
+      "payload": {
+        "id": "civilization_collapse",
+        "name": "Civilization in Collapse",
+        "description": "Established institutions are failing and political fragmentation is accelerating.",
+        "category": "conflict",
+        "compatibleWorlds": [
+          "post_apocalyptic",
+          "grimdark",
+          "scifi",
+          "low_fantasy",
+          "custom"
+        ],
+        "addsMechanics": [
+          "institutional_failure",
+          "mass_displacement"
+        ],
+        "ruleDirectives": [
+          "Collapse unfolds through identifiable failures, competing successor powers and uneven regional outcomes."
+        ],
+        "tags": [
+          "collapse",
+          "politics"
+        ],
+        "type": "creation_option",
+        "conflictsWith": [],
+        "requires": [],
+        "overrides": [],
+        "creationFields": [],
+        "categoryGroup": "conflict_threats",
+        "compatibilityMode": "warning",
+        "parameters": {
+          "intensity": "moderate",
+          "scope": "global"
+        }
+      },
+      "provenance": {
+        "legacyId": "civilization_collapse",
+        "legacyCategory": "world-modifier",
+        "sourceFile": "engine/world-composition.js",
+        "snapshotFile": "modifiers/civilization_collapse.json",
+        "sourcePath": "",
+        "sourceHash": "960e47b638d5c1620408b3509ea0e30043bcd09459595b804e07add8d402e1b5"
+      }
+    },
+    "sourceHash": "ad654052b7e02447bac3aa0ec6393c4990d81a4cdb07cf81c69ed623d8a580ed",
+    "sourcePayloadHash": "960e47b638d5c1620408b3509ea0e30043bcd09459595b804e07add8d402e1b5",
+    "rawLegacyAliases": [
+      "civilization_collapse"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "world-system",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-compatibility",
+        "apply-modifier-policy",
+        "recompute-derived-world-capabilities",
+        "record-world-system-change"
+      ],
+      "executionReadiness": "mechanically_complete_assumption_bounded",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true,
+      "resolvedDesignDecisions": [
+        "runtime-transition-values",
+        "priority-or-conflict-policy"
+      ]
+    },
+    "mechanizationSourceHash": "635747a0933501d455c1d06d6fe09caec0102af0ef34b84c4fb150aaa76e87f7",
+    "mechanicalCompletion": {
+      "completionVersion": "1.0.0",
+      "completionPhase": "H5.6k.1",
+      "completionMethod": "bounded_designed_completion",
+      "sourceFactsChanged": false,
+      "originalPayloadRetained": true,
+      "resolvedDecisions": [
+        {
+          "decision": "runtime-transition-values",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        },
+        {
+          "decision": "priority-or-conflict-policy",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        }
+      ],
+      "assumptions": [
+        "Generated behavior is a proposed standardized baseline, not recovered authorial intent.",
+        "No absent source fact, numerical resource pool, prerequisite, location coordinate, population or ownership is represented as source-defined.",
+        "Campaign-specific overrides may specialize this definition without changing the preserved legacy payload."
+      ],
+      "reviewStatus": "mechanically_complete_balance_or_context_review_required",
+      "requiresReview": true,
+      "transitionDefinition": {
+        "id": "content.modifiers.civilization_collapse",
+        "domain": "world-system",
+        "stateModel": "campaign-scoped-authoritative-state",
+        "transactional": true,
+        "aiPolicy": "may_propose_and_narrate_but_engine_validates_and_commits",
+        "idempotency": "same_event_id_applied_once",
+        "activation": {
+          "mode": "campaign_configuration_toggle",
+          "default": "inactive_unless_selected_or_explicitly_enabled",
+          "stateField": "worldSystems.civilization_in_collapse.active"
+        },
+        "transitions": [
+          {
+            "event": "enable",
+            "from": [
+              false
+            ],
+            "to": true
+          },
+          {
+            "event": "disable",
+            "from": [
+              true
+            ],
+            "to": false
+          }
+        ],
+        "effects": "only declared feature contributions; no implied numeric effects",
+        "conflictPolicy": "merge_non_conflicting; same-key conflict resolved by campaign override > modifier > variant > foundation > global; equal-priority conflict blocks commit and emits diagnostic"
+      },
+      "runtimeContract": "campaign-transition-v1"
+    }
+  }
+}

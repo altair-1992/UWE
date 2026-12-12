@@ -1,0 +1,369 @@
+{
+  "id": "content.variants.veil_horror",
+  "type": "variant",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Veil Horror",
+  "description": "Something slipped through the Veil — and it is hunting the city.",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/variants/veil_horror.json",
+    "legacyIds": [
+      "variants:veil_horror"
+    ],
+    "legacyCategory": "variant-package-contribution",
+    "transformation": "h5.5b-variant-multi-registry-adapter-v1",
+    "notes": [
+      "Legacy mainId was resolved by exact match to one foundation legacyPresetId.",
+      "Legacy append/replace modes were translated to explicit merge policies where present; unspecified merge behavior defaults to conflict.",
+      "Skin data is retained as presentation; original record remains in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [
+    {
+      "id": "content.foundations.urban_fantasy",
+      "optional": false,
+      "reason": "Resolved legacy mainId parent foundation."
+    }
+  ],
+  "compatibility": {
+    "foundations": [
+      "content.foundations.urban_fantasy"
+    ],
+    "notes": [
+      "Resolved from legacy mainId 'urban_fantasy'."
+    ]
+  },
+  "contributions": {
+    "parentFoundations": [
+      "content.foundations.urban_fantasy"
+    ],
+    "mergePolicy": {
+      "content/lore/tropes": "add",
+      "content/canon": "add",
+      "content/worldRules": "add",
+      "content/traits/optionsA": "add",
+      "content/traits/optionsB": "add",
+      "content/origins": "add",
+      "content/characterPools": "extend"
+    },
+    "content": {
+      "lore": {
+        "premise": "An entity that should not exist breached the Veil and now stalks the city's shadows. You are among the few who can see it, and you must survive while uncovering what it wants before the district falls.",
+        "tone": "Cosmic horror, urban dread, sanity loss, unseen threats, creeping unease.",
+        "tropes": {
+          "mode": "append",
+          "items": [
+            "Eldritch breach",
+            "Sanity erosion",
+            "Unseen stalker",
+            "Veil thinning",
+            "Reality warp"
+          ]
+        }
+      },
+      "canon": {
+        "mode": "append",
+        "items": [
+          "Eldritch breaches warp local reality — gravity, time, and sound behave wrongly near the horror.",
+          "The Veil is thinning in certain districts, letting horrors slip through unnoticed.",
+          "Sanity erodes with every encounter; some investigators never recover their minds."
+        ]
+      },
+      "worldRules": {
+        "mode": "append",
+        "items": [
+          "Direct eye contact with a horror inflicts mental trauma that lingers.",
+          "Ordinary weapons cannot harm Veil horrors — only warded, enchanted, or silver-iron items work."
+        ]
+      },
+      "traits": {
+        "labelA": "Exposure Level",
+        "labelB": "Protection Method",
+        "optionsA": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "touched",
+              "name": "Veil-Touched",
+              "mult": 1.15,
+              "weight": 8
+            },
+            {
+              "id": "marked",
+              "name": "Horror-Marked",
+              "mult": 1.25,
+              "weight": 5
+            }
+          ]
+        },
+        "optionsB": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "warded_gear",
+              "name": "Warded Gear",
+              "mult": 1.1,
+              "weight": 10
+            },
+            {
+              "id": "silver_iron",
+              "name": "Silver-Iron Arms",
+              "mult": 1.15,
+              "weight": 7
+            }
+          ]
+        }
+      },
+      "origins": {
+        "mode": "append",
+        "items": [
+          {
+            "name": "Eyewitness Survivor",
+            "stage": 0,
+            "resources": {}
+          },
+          {
+            "name": "Former Warden",
+            "stage": 1,
+            "resources": {}
+          }
+        ]
+      },
+      "characterPools": {
+        "bodies": [
+          "Hollow-Eyed Frame",
+          "Shaken Survivor Build"
+        ],
+        "aptitudes": [
+          "Veil Lore",
+          "Horror Etiology"
+        ],
+        "techniques": [
+          "Ward Snap",
+          "Silver Strike"
+        ],
+        "professions": [
+          "Occult Researcher",
+          "Street Preacher"
+        ],
+        "regions": [
+          "Old Cathedral Quarter",
+          "Abandoned Subway"
+        ],
+        "places": [
+          "Sanctum Bookshelf",
+          "Breach Site"
+        ]
+      },
+      "scenarioContext": {
+        "tagline": "Something slipped through the Veil — and it is hunting the city.",
+        "worldName": "Midnight Veil City — Veil Horror"
+      }
+    }
+  },
+  "presentation": {
+    "skin": {
+      "badge": "👁️",
+      "titles": {
+        "start": "Veil Witness"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "veil_horror",
+      "kind": "variant-package-contribution",
+      "payload": {
+        "id": "veil_horror",
+        "name": "Veil Horror",
+        "tagline": "Something slipped through the Veil — and it is hunting the city.",
+        "worldName": "Midnight Veil City — Veil Horror",
+        "lore": {
+          "premise": "An entity that should not exist breached the Veil and now stalks the city's shadows. You are among the few who can see it, and you must survive while uncovering what it wants before the district falls.",
+          "canon": {
+            "mode": "append",
+            "items": [
+              "Eldritch breaches warp local reality — gravity, time, and sound behave wrongly near the horror.",
+              "The Veil is thinning in certain districts, letting horrors slip through unnoticed.",
+              "Sanity erodes with every encounter; some investigators never recover their minds."
+            ]
+          },
+          "rules": {
+            "mode": "append",
+            "items": [
+              "Direct eye contact with a horror inflicts mental trauma that lingers.",
+              "Ordinary weapons cannot harm Veil horrors — only warded, enchanted, or silver-iron items work."
+            ]
+          },
+          "tone": "Cosmic horror, urban dread, sanity loss, unseen threats, creeping unease.",
+          "tropes": {
+            "mode": "append",
+            "items": [
+              "Eldritch breach",
+              "Sanity erosion",
+              "Unseen stalker",
+              "Veil thinning",
+              "Reality warp"
+            ]
+          }
+        },
+        "traits": {
+          "labelA": "Exposure Level",
+          "labelB": "Protection Method",
+          "optionsA": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "touched",
+                "name": "Veil-Touched",
+                "mult": 1.15,
+                "weight": 8
+              },
+              {
+                "id": "marked",
+                "name": "Horror-Marked",
+                "mult": 1.25,
+                "weight": 5
+              }
+            ]
+          },
+          "optionsB": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "warded_gear",
+                "name": "Warded Gear",
+                "mult": 1.1,
+                "weight": 10
+              },
+              {
+                "id": "silver_iron",
+                "name": "Silver-Iron Arms",
+                "mult": 1.15,
+                "weight": 7
+              }
+            ]
+          }
+        },
+        "origins": {
+          "mode": "append",
+          "items": [
+            {
+              "name": "Eyewitness Survivor",
+              "stage": 0,
+              "resources": {}
+            },
+            {
+              "name": "Former Warden",
+              "stage": 1,
+              "resources": {}
+            }
+          ]
+        },
+        "pool": {
+          "bodies": [
+            "Hollow-Eyed Frame",
+            "Shaken Survivor Build"
+          ],
+          "aptitudes": [
+            "Veil Lore",
+            "Horror Etiology"
+          ],
+          "techniques": [
+            "Ward Snap",
+            "Silver Strike"
+          ],
+          "professions": [
+            "Occult Researcher",
+            "Street Preacher"
+          ],
+          "regions": [
+            "Old Cathedral Quarter",
+            "Abandoned Subway"
+          ],
+          "places": [
+            "Sanctum Bookshelf",
+            "Breach Site"
+          ]
+        },
+        "skin": {
+          "badge": "👁️",
+          "titles": {
+            "start": "Veil Witness"
+          }
+        },
+        "mainId": "urban_fantasy"
+      },
+      "provenance": {
+        "legacyId": "veil_horror",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/veil_horror.json",
+        "sourcePath": "",
+        "sourceHash": "05bd624f25da345dd57514415678f5c1435e1bfca8c01076d09d027038c171d8"
+      }
+    },
+    "sourceHash": "cc37c79b1e6998c01abbea95eaa120ef6d409cb920313e8c3e13e57e1390a7e2",
+    "sourcePayloadHash": "05bd624f25da345dd57514415678f5c1435e1bfca8c01076d09d027038c171d8",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "variants",
+      "legacyParent": "urban_fantasy",
+      "classification": "multi-registry-contribution",
+      "mappedKeys": [
+        "lore",
+        "canon",
+        "worldRules",
+        "traits",
+        "origins",
+        "characterPools",
+        "scenarioContext"
+      ],
+      "mergePolicyCoverage": [
+        "content/lore/tropes",
+        "content/canon",
+        "content/worldRules",
+        "content/traits/optionsA",
+        "content/traits/optionsB",
+        "content/origins",
+        "content/characterPools"
+      ]
+    },
+    "rawLegacyAliases": [
+      "veil_horror"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "world-variant",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-parent-and-compatibility",
+        "compose-variant-contributions",
+        "resolve-merge-policy"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "0509ec220c60913313fcf43d5a003256f1cef39c605034d2a63822c70940e380"
+  }
+}

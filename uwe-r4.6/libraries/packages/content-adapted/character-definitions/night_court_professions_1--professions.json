@@ -1,0 +1,225 @@
+{
+  "id": "content.professions.night_court_professions_1",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Midnight Courier",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "professions"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/professions/night_court_professions_1.json",
+    "legacyIds": [
+      "professions:night_court_professions_1"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "profession",
+      "name": "Midnight Courier",
+      "customFields": {
+        "legacyPayload": {
+          "name": "Midnight Courier",
+          "sourceField": "professions"
+        },
+        "sourceCollection": "professions",
+        "sourceField": "professions"
+      },
+      "mechanicalProfile": {
+        "domain": "profession",
+        "operationalLifecycle": [
+          "validate-career-entry",
+          "grant-starting-proficiencies",
+          "expose-career-capabilities",
+          "advance-career-state"
+        ],
+        "candidateEffectFamilies": [],
+        "completionStatus": "proposal_complete_semantics_pending",
+        "assumptionsRequireReview": true
+      },
+      "mechanicalCompletionRef": "extensions.mechanicalCompletion"
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "night_court_professions_1",
+      "kind": "definition",
+      "payload": {
+        "name": "Midnight Courier",
+        "sourceField": "professions"
+      },
+      "provenance": {
+        "legacyId": "night_court",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/night_court.json",
+        "sourcePath": "pool.professions[0]",
+        "sourceHash": "ba7b8f50a083f89c1c434a80353a07ae20bea69e749846aec1a8c0c09624032d"
+      }
+    },
+    "sourceHash": "0c3cc242997f1ecafc3d9a35089407de507ce9108f69896b736425799ad1171b",
+    "sourcePayloadHash": "f94e13884d20e1e4c22a5521e90285787d279680e6e51015c3c4bf21ceb0769f",
+    "legacyAliases": [
+      "night_court_professions_1"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "professions",
+      "sourceFile": "night_court_professions_1.json",
+      "sourceFields": [
+        "name",
+        "sourceField"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "profession",
+      "subtype": "profession",
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-career-entry",
+        "grant-starting-proficiencies",
+        "expose-career-capabilities",
+        "advance-career-state"
+      ],
+      "executionReadiness": "mechanically_complete_assumption_bounded",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true,
+      "resolvedDesignDecisions": [
+        "career-progression",
+        "granted-capabilities",
+        "starting-proficiencies"
+      ]
+    },
+    "mechanizationSourceHash": "f94e13884d20e1e4c22a5521e90285787d279680e6e51015c3c4bf21ceb0769f",
+    "mechanicalCompletion": {
+      "completionVersion": "1.0.0",
+      "completionPhase": "H5.6k.1",
+      "completionMethod": "bounded_designed_completion",
+      "sourceFactsChanged": false,
+      "originalPayloadRetained": true,
+      "resolvedDecisions": [
+        {
+          "decision": "career-progression",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        },
+        {
+          "decision": "granted-capabilities",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        },
+        {
+          "decision": "starting-proficiencies",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        }
+      ],
+      "assumptions": [
+        "Generated behavior is a proposed standardized baseline, not recovered authorial intent.",
+        "No absent source fact, numerical resource pool, prerequisite, location coordinate, population or ownership is represented as source-defined.",
+        "Campaign-specific overrides may specialize this definition without changing the preserved legacy payload."
+      ],
+      "reviewStatus": "mechanically_complete_balance_or_context_review_required",
+      "requiresReview": true,
+      "professionDefinition": {
+        "id": "content.professions.night_court_professions_1",
+        "entry": {
+          "selection": "one-primary-profession-per-career-track",
+          "requirements": {
+            "characterCreated": true,
+            "compatibleWithCampaign": true
+          }
+        },
+        "startingProficiencies": [
+          {
+            "skillId": "content.skills.research",
+            "rank": 1,
+            "source": "profession-starting-proficiency"
+          },
+          {
+            "skillId": "content.skills.survival",
+            "rank": 1,
+            "source": "profession-starting-proficiency"
+          }
+        ],
+        "grantedCapabilities": [
+          {
+            "capabilityId": "career.midnight_courier.research",
+            "actionDomain": "research",
+            "permission": "attempt_with_normal_checks"
+          },
+          {
+            "capabilityId": "career.midnight_courier.survival",
+            "actionDomain": "survival",
+            "permission": "attempt_with_normal_checks"
+          }
+        ],
+        "careerProgression": {
+          "trackId": "career.midnight_courier",
+          "stages": [
+            {
+              "id": "apprentice",
+              "order": 0,
+              "unlock": "profession_selected"
+            },
+            {
+              "id": "practitioner",
+              "order": 1,
+              "unlock": "documented_milestone_and_authorized_review"
+            },
+            {
+              "id": "expert",
+              "order": 2,
+              "unlock": "advanced_milestone_and_authorized_review"
+            }
+          ],
+          "advancementPolicy": "milestone_gated",
+          "automaticPromotion": false,
+          "stageReset": "never_without_explicit_campaign_event"
+        },
+        "capabilityPolicy": {
+          "doesNotGrantFreeItemsOrUnlistedAbilities": true,
+          "skillsRemainSharedIndependentRecords": true
+        }
+      },
+      "runtimeContract": "career-track-v1"
+    }
+  }
+}

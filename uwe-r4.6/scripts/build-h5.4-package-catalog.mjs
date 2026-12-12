@@ -1,0 +1,41 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
+import format from '../engine/package-format.js';
+const root=process.cwd();
+const sha=b=>crypto.createHash('sha256').update(b).digest('hex');
+const pkgRoot=path.join(root,'libraries/packages');
+const excluded=new Set(['legacy-field-preservation']);
+const sources=[];
+function walk(dir,base){for(const ent of fs.readdirSync(dir,{withFileTypes:true}).sort((a,b)=>a.name.localeCompare(b.name))){const abs=path.join(dir,ent.name);if(ent.isDirectory())walk(abs,base);else if(ent.isFile()&&ent.name.endsWith('.json'))sources.push({abs,rel:path.relative(root,abs).replaceAll('\\','/')});}}
+for(const dir of ['libraries/content','libraries/presentation/packages']) walk(path.join(root,dir),dir);
+const records=[];
+for(const src of sources){
+ const rel=src.rel;
+ if(rel.includes('/legacy-field-preservation/')) continue;
+ const data=JSON.parse(fs.readFileSync(src.abs,'utf8'));
+ const presentation=rel.startsWith('libraries/presentation/packages/');
+ const collection=presentation?(rel.split('/')[3]||'misc'):(rel.split('/')[2]||'misc');
+ const stem=path.basename(rel,'.json').toLowerCase().replace(/[^a-z0-9._-]+/g,'-');
+ const rawId=String(data.id||stem).toLowerCase().replace(/[^a-z0-9._-]+/g,'-').replace(/^[^a-z0-9]+/,'');
+ const type=presentation?`presentation-${collection.replace(/s$/,'')}`:`content-${collection.replace(/s$/,'')}`;
+ const id=`${presentation?'presentation':'content'}.${collection}.${rawId}`.replace(/[^a-z0-9._-]/g,'-');
+ const dir=path.join(pkgRoot,presentation?'presentation':'content',collection,stem);
+ fs.mkdirSync(dir,{recursive:true});
+ const dataPath=path.join(dir,'data.json');
+ fs.copyFileSync(src.abs,dataPath);
+ const bytes=fs.readFileSync(dataPath), hash=sha(bytes);
+ const descriptor={id,type,schemaVersion:1,version:'1.0.0',name:String(data.name||data.payload?.name||rawId),description:`H5.4 package generated from ${rel}.`,status:'legacy-preserved',provenance:{origin:'UWE Beta 2 H5.2/H5.3 migration',sourceFile:rel,legacyIds:[String(data.provenance?.legacyId||data.id||rawId)],legacyCategory:collection,transformation:'Package wrapper around the immutable migrated library record; source library remains authoritative.'},dependencies:[],compatibility:{capabilities:[presentation?'presentation':'content'],notes:['Not yet runtime-authoritative; included in parity and package-resolution validation.']},files:[{path:'data.json',role:presentation?'presentation':'content',registry:collection,schema:presentation?'uwe://schemas/presentation-package.schema.json':'uwe://schemas/content-package.schema.json',required:true,sha256:hash}]};
+ const v=format.validateDescriptor(descriptor,{release:true});if(!v.valid)throw new Error(`${id}: ${JSON.stringify(v.errors)}`);
+ fs.writeFileSync(path.join(dir,'package.json'),JSON.stringify(descriptor,null,2)+'\n');
+ records.push({id,type,version:descriptor.version,schemaVersion:1,descriptorPath:path.relative(root,path.join(dir,'package.json')).replaceAll('\\','/'),files:[{path:'data.json',role:presentation?'presentation':'content',sha256:hash}],source:rel,hash});
+}
+records.sort((a,b)=>a.id.localeCompare(b.id));
+const catalog={catalogVersion:1,generatedAt:'2026-12-10',packages:records.map(r=>({id:r.id,descriptor:r.descriptorPath,version:r.version,type:r.type,status:'legacy-preserved'}))};
+const lock={lockVersion:1,generatedFor:'UWE v2.0 Beta 2 / Phase H5.4',packages:records.map(({id,type,version,schemaVersion,descriptorPath,files})=>({id,type,version,schemaVersion,descriptorPath,files}))};
+fs.mkdirSync(path.join(root,'manifest'),{recursive:true});
+fs.writeFileSync(path.join(root,'manifest/H5.4-migration-package-catalog.json'),JSON.stringify(catalog,null,2)+'\n');
+fs.writeFileSync(path.join(root,'manifest/H5.4-migration-package-lock.json'),JSON.stringify(lock,null,2)+'\n');
+const report={phase:'H5.4',status:'package-catalog-generated',packageCount:records.length,contentPackages:records.filter(r=>r.type.startsWith('content-')).length,presentationPackages:records.filter(r=>r.type.startsWith('presentation-')).length,sourceRecords:sources.length,skippedPreservationRecords:sources.filter(s=>s.rel.includes('/legacy-field-preservation/')).length,packages:records.map(r=>({id:r.id,descriptor:r.descriptorPath,source:r.source,sha256:r.hash}))};
+fs.writeFileSync(path.join(root,'libraries/migration/H5.4-PACKAGE-CATALOG-REPORT.json'),JSON.stringify(report,null,2)+'\n');
+console.log(JSON.stringify({packageCount:records.length,contentPackages:report.contentPackages,presentationPackages:report.presentationPackages,sourceFiles:sources.length},null,2));

@@ -1,0 +1,108 @@
+{
+  "id": "content.narrative-conventions.beggar_gang_trope_1",
+  "type": "narrative-convention",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Dog-Beat Staff style",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "narrative-conventions"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/narrative-conventions/beggar_gang_trope_1.json",
+    "legacyIds": [
+      "narrative-conventions:beggar_gang_trope_1"
+    ],
+    "legacyCategory": "narrative-conventions",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Narrative convention is narration-only; no simulation or character mechanics are inferred.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "convention": {
+      "kind": "trope",
+      "value": "Dog-Beat Staff style",
+      "label": "Dog-Beat Staff style",
+      "application": "narrative-only",
+      "customFields": {
+        "type": "trope",
+        "value": "Dog-Beat Staff style"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "beggar_gang_trope_1",
+      "kind": "definition",
+      "payload": {
+        "type": "trope",
+        "value": "Dog-Beat Staff style"
+      },
+      "provenance": {
+        "legacyId": "beggar_gang",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/beggar_gang.json",
+        "sourcePath": "lore.tropes.items[0]",
+        "sourceHash": "f17a3a8e559746dbc8b0bd706d1f7652618e9b434838a1a0e18555d1fcea99de"
+      }
+    },
+    "sourceHash": "a75ffc3359dfa1669ecf3cabf9075413b77dc212efed1625b23705af04435b2f",
+    "sourcePayloadHash": "094ee7ef86eae37b31e14ccf799da06675446b73213144f716cdd7fdf73f0f4f",
+    "legacyAliases": [
+      "beggar_gang"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "narrative-conventions",
+      "sourceFile": "beggar_gang_trope_1.json",
+      "sourceFields": [
+        "type",
+        "value"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "094ee7ef86eae37b31e14ccf799da06675446b73213144f716cdd7fdf73f0f4f"
+  }
+}

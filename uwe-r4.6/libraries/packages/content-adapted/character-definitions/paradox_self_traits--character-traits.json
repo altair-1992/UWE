@@ -1,0 +1,197 @@
+{
+  "id": "content.character-traits.paradox_self_traits",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "paradox_self_traits",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "character-traits"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/character-traits/paradox_self_traits.json",
+    "legacyIds": [
+      "character-traits:paradox_self_traits"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "trait",
+      "name": "paradox_self_traits",
+      "customFields": {
+        "legacyPayload": {
+          "labelA": "Self Variant",
+          "labelB": "Paradox Stage",
+          "optionsA": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "past_self",
+                "name": "Past Self",
+                "mult": 1.1,
+                "weight": 10
+              },
+              {
+                "id": "future_self",
+                "name": "Future Self",
+                "mult": 1.25,
+                "weight": 6
+              }
+            ]
+          },
+          "optionsB": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "merged_memory",
+                "name": "Merged Memory",
+                "mult": 1.15,
+                "weight": 9
+              },
+              {
+                "id": "fading_self",
+                "name": "Fading Self",
+                "mult": 0.9,
+                "weight": 15
+              }
+            ]
+          }
+        },
+        "sourceCollection": "character-traits"
+      },
+      "mechanicalProfile": {
+        "domain": "trait",
+        "operationalLifecycle": [
+          "validate-content-contract",
+          "resolve-context",
+          "expose-content-to-caller",
+          "record-use"
+        ],
+        "candidateEffectFamilies": [],
+        "completionStatus": "definition_ready_handler_required",
+        "assumptionsRequireReview": true
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "paradox_self_traits",
+      "kind": "definition",
+      "payload": {
+        "labelA": "Self Variant",
+        "labelB": "Paradox Stage",
+        "optionsA": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "past_self",
+              "name": "Past Self",
+              "mult": 1.1,
+              "weight": 10
+            },
+            {
+              "id": "future_self",
+              "name": "Future Self",
+              "mult": 1.25,
+              "weight": 6
+            }
+          ]
+        },
+        "optionsB": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "merged_memory",
+              "name": "Merged Memory",
+              "mult": 1.15,
+              "weight": 9
+            },
+            {
+              "id": "fading_self",
+              "name": "Fading Self",
+              "mult": 0.9,
+              "weight": 15
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "legacyId": "paradox_self",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/paradox_self.json",
+        "sourcePath": "traits",
+        "sourceHash": "fad804ba78581140f35fb3fbe1bc4d92c2031d1917bf35679a88cb02c860deeb"
+      }
+    },
+    "sourceHash": "2891140a1fd726c2cb0209c1d613a8abb74d5b50e88655259e5e6a4c3baee6d0",
+    "sourcePayloadHash": "aeaa89292f16e69730f6acd372774e420e7aa7afdbe247dbe5fcd67ea852aef2",
+    "legacyAliases": [
+      "paradox_self_traits"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "character-traits",
+      "sourceFile": "paradox_self_traits.json",
+      "sourceFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ],
+      "unmappedPayloadFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ]
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "trait",
+      "subtype": "trait",
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-content-contract",
+        "resolve-context",
+        "expose-content-to-caller",
+        "record-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "93d8d314abcc31eda21ac187df706ac30af97132136925716079132ce1752f23"
+  }
+}

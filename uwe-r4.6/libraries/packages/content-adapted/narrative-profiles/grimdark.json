@@ -1,0 +1,151 @@
+{
+  "id": "content.narrative-profiles.grimdark",
+  "type": "narrative-profile",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Grimdark",
+  "description": "Legacy narrative style: Grimdark.",
+  "tags": [
+    "bleak",
+    "consequence",
+    "moral_ambiguity"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/narrative-profiles/grimdark.json",
+    "legacyIds": [
+      "narrative-profile:grimdark"
+    ],
+    "legacyCategory": "narrative-profile",
+    "transformation": "h5.5d-narrative-profile-adapter-v1",
+    "notes": [
+      "Narrative profile is presentation-only; it does not modify world mechanics or simulation outcomes.",
+      "Required voice value \"unspecified\" is an adapter placeholder because no legacy voice field exists.",
+      "Legacy controls are preserved without reinterpreting their scale or semantics beyond their original keys."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Legacy compatibleWorlds=\"*\" indicates no foundation restriction."
+    ]
+  },
+  "contributions": {
+    "profile": {
+      "name": "Grimdark",
+      "voice": "unspecified",
+      "tone": [],
+      "constraints": [],
+      "styleRefs": [],
+      "controls": {},
+      "legacyMetadata": {
+        "type": "narrative_style",
+        "category": "general",
+        "categoryGroup": "special_conditions",
+        "compatibilityMode": "warning",
+        "parameters": {
+          "intensity": "moderate",
+          "scope": "global"
+        },
+        "compatibleWorlds": "*"
+      },
+      "adapterMetadata": {
+        "voiceStatus": "not-specified-in-legacy",
+        "voiceValueIsPlaceholder": true,
+        "toneStatus": "not-inferred-from-tags",
+        "controlsStatus": "no-legacy-controls",
+        "presentationOnly": true
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "grimdark",
+      "kind": "narrative-profile",
+      "payload": {
+        "id": "grimdark",
+        "name": "Grimdark",
+        "type": "narrative_style",
+        "compatibleWorlds": "*",
+        "tags": [
+          "bleak",
+          "consequence",
+          "moral_ambiguity"
+        ],
+        "conflictsWith": [],
+        "requires": [],
+        "overrides": [],
+        "addsMechanics": [],
+        "ruleDirectives": [],
+        "creationFields": [],
+        "category": "general",
+        "categoryGroup": "special_conditions",
+        "compatibilityMode": "warning",
+        "parameters": {
+          "intensity": "moderate",
+          "scope": "global"
+        },
+        "description": "Legacy narrative style: Grimdark.",
+        "controls": {},
+        "source": {
+          "type": "legacy_narrative_registry",
+          "id": "grimdark"
+        }
+      },
+      "provenance": {
+        "legacyId": "grimdark",
+        "legacyCategory": "narrative-profile",
+        "sourceFile": "engine/creation-extension-system.js",
+        "snapshotFile": "narrative/grimdark.json",
+        "sourcePath": "",
+        "sourceHash": "6def0110bdb0fb9eedeecd4aa11acbe547e669b4b5bfacd73aaab735ddcd5a66"
+      }
+    },
+    "sourceHash": "f30cb135a324222c5b194047db02e96a5e05a8bb5913b35f20abb1bd54fb00ca",
+    "sourcePayloadHash": "6def0110bdb0fb9eedeecd4aa11acbe547e669b4b5bfacd73aaab735ddcd5a66",
+    "legacyAliases": [
+      "grimdark"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "narrative-profiles",
+      "snapshotFile": "libraries/legacy-snapshots/narrative/grimdark.json",
+      "snapshotPayloadHash": "6def0110bdb0fb9eedeecd4aa11acbe547e669b4b5bfacd73aaab735ddcd5a66",
+      "controlKeys": [],
+      "controlMetricCount": 0,
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "0579bc8b164dc989a2e37620e05271f87bb20c6e6d692fba8ee0bf5145b1d11a"
+  }
+}

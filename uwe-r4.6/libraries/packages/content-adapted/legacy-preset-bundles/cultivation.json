@@ -1,0 +1,1540 @@
+{
+  "id": "content.legacy-preset-bundles.cultivation",
+  "type": "legacy-preset-bundle",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Nine Firmaments Ascent",
+  "description": "Refining spiritual essence, tempering physical and Dao foundations, navigating sects and tribulations.",
+  "tags": [
+    "legacy-migrated",
+    "archival-bundle",
+    "non-activating"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/legacy-presets/cultivation.json",
+    "legacyIds": [
+      "legacy-presets:cultivation"
+    ],
+    "legacyCategory": "legacy-bundle",
+    "transformation": "h5.5g-legacy-preset-bundle-bridge-v1",
+    "notes": [
+      "This is an archival compatibility bundle, not a canonical foundation and not eligible for automatic runtime activation.",
+      "Its original fields are preserved and each field path is linked to the H5.2 extraction destination map.",
+      "Foundation mapping is explicit and may be ambiguous or intentionally absent."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Legacy bundle must not be silently substituted for a current foundation."
+    ]
+  },
+  "contributions": {
+    "bundle": {
+      "legacyPresetId": "cultivation",
+      "genre": "Xianxia / Immortal Cultivation",
+      "foundationResolution": {
+        "status": "mapped",
+        "candidates": [
+          "content.foundations.cultivation"
+        ],
+        "note": "Exact legacy ID match to a current foundation package."
+      },
+      "calendarRef": "content.calendars.cultivation",
+      "sourceFields": [
+        "attributes",
+        "calendar",
+        "defaultRules",
+        "description",
+        "factionRanks",
+        "genre",
+        "id",
+        "lore",
+        "name",
+        "narrationDirective",
+        "origins",
+        "progression",
+        "resources",
+        "traits"
+      ],
+      "fieldDestinations": [
+        {
+          "sourcePath": "",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_cultivation",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "attributes[0].base",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "cultivation_physique",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[0].id",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "cultivation_physique",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[0].name",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "cultivation_physique",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[0]",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "cultivation_physique",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[1].base",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "cultivation_comprehension",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[1].id",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "cultivation_comprehension",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[1].name",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "cultivation_comprehension",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[1]",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "cultivation_comprehension",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[2].base",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "cultivation_soul",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[2].id",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "cultivation_soul",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[2].name",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "cultivation_soul",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[2]",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "cultivation_soul",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[3].base",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "cultivation_dao_affinity",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[3].id",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "cultivation_dao_affinity",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[3].name",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "cultivation_dao_affinity",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[3]",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "cultivation_dao_affinity",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_cultivation",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "calendar.daysPerYear",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "cultivation_calendar",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "calendar.minutesPerDay",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "cultivation_calendar",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "calendar.startYear",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "cultivation_calendar",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "calendar",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "cultivation_calendar",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "defaultRules",
+          "destinationCollection": "world-rules",
+          "destinationRecordId": "cultivation_default_rules",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "description",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_cultivation",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "factionRanks[0]",
+          "destinationCollection": "faction-ranks",
+          "destinationRecordId": "progression_cultivation_rank_1",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "factionRanks[1]",
+          "destinationCollection": "faction-ranks",
+          "destinationRecordId": "progression_cultivation_rank_2",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "factionRanks[2]",
+          "destinationCollection": "faction-ranks",
+          "destinationRecordId": "progression_cultivation_rank_3",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "factionRanks[3]",
+          "destinationCollection": "faction-ranks",
+          "destinationRecordId": "progression_cultivation_rank_4",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "factionRanks[4]",
+          "destinationCollection": "faction-ranks",
+          "destinationRecordId": "progression_cultivation_rank_5",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "factionRanks[5]",
+          "destinationCollection": "faction-ranks",
+          "destinationRecordId": "progression_cultivation_rank_6",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "factionRanks[6]",
+          "destinationCollection": "faction-ranks",
+          "destinationRecordId": "progression_cultivation_rank_7",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "factionRanks",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_cultivation",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "genre",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_cultivation",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "id",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_cultivation",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "lore.canon[0]",
+          "destinationCollection": "canon",
+          "destinationRecordId": "cultivation_canon_1",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "lore.canon[1]",
+          "destinationCollection": "canon",
+          "destinationRecordId": "cultivation_canon_2",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "lore.canon[2]",
+          "destinationCollection": "canon",
+          "destinationRecordId": "cultivation_canon_3",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "lore.canon[3]",
+          "destinationCollection": "canon",
+          "destinationRecordId": "cultivation_canon_4",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "lore.canon[4]",
+          "destinationCollection": "canon",
+          "destinationRecordId": "cultivation_canon_5",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "lore.canon[5]",
+          "destinationCollection": "canon",
+          "destinationRecordId": "cultivation_canon_6",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "lore.canon[6]",
+          "destinationCollection": "canon",
+          "destinationRecordId": "cultivation_canon_7",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "lore.canon[7]",
+          "destinationCollection": "canon",
+          "destinationRecordId": "cultivation_canon_8",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "lore.canon[8]",
+          "destinationCollection": "canon",
+          "destinationRecordId": "cultivation_canon_9",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "lore.canon",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_cultivation",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "lore.premise",
+          "destinationCollection": "lore",
+          "destinationRecordId": "cultivation_premise",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "lore.rules[0]",
+          "destinationCollection": "world-rules",
+          "destinationRecordId": "cultivation_rule_1",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "lore.rules[1]",
+          "destinationCollection": "world-rules",
+          "destinationRecordId": "cultivation_rule_2",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "lore.rules[2]",
+          "destinationCollection": "world-rules",
+          "destinationRecordId": "cultivation_rule_3",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "lore.rules[3]",
+          "destinationCollection": "world-rules",
+          "destinationRecordId": "cultivation_rule_4",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "lore.rules[4]",
+          "destinationCollection": "world-rules",
+          "destinationRecordId": "cultivation_rule_5",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "lore.rules[5]",
+          "destinationCollection": "world-rules",
+          "destinationRecordId": "cultivation_rule_6",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "lore.rules[6]",
+          "destinationCollection": "world-rules",
+          "destinationRecordId": "cultivation_rule_7",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "lore.rules",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_cultivation",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "lore.tone",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_cultivation",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "lore.tropes[0]",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_cultivation",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "lore.tropes[1]",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_cultivation",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "lore.tropes[2]",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_cultivation",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "lore.tropes[3]",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_cultivation",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "lore.tropes[4]",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_cultivation",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "lore.tropes",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_cultivation",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "lore",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_cultivation",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "name",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_cultivation",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "narrationDirective",
+          "destinationCollection": "narrative-conventions",
+          "destinationRecordId": "cultivation_narration",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[0].name",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_cultivation_origin_1",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[0].resources.spirit_stones",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_cultivation_origin_1",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[0].resources",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_cultivation_origin_1",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[0].stage",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_cultivation_origin_1",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[0]",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_cultivation_origin_1",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[1].name",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_cultivation_origin_2",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[1].resources.spirit_stones",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_cultivation_origin_2",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[1].resources",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_cultivation_origin_2",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[1].stage",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_cultivation_origin_2",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[1]",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_cultivation_origin_2",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[2].name",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_cultivation_origin_3",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[2].resources.pills",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_cultivation_origin_3",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[2].resources.spirit_stones",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_cultivation_origin_3",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[2].resources",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_cultivation_origin_3",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[2].stage",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_cultivation_origin_3",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[2]",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_cultivation_origin_3",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[3].name",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_cultivation_origin_4",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[3].resources.contribution",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_cultivation_origin_4",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[3].resources.pills",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_cultivation_origin_4",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[3].resources.spirit_stones",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_cultivation_origin_4",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[3].resources",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_cultivation_origin_4",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[3].stage",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_cultivation_origin_4",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[3]",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_cultivation_origin_4",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_cultivation",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "progression.baseNeed",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_cultivation",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.name",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_cultivation",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages[0].name",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_cultivation",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages[0]",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_cultivation",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages[1].name",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_cultivation",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages[1]",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_cultivation",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages[2].name",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_cultivation",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages[2]",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_cultivation",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages[3].name",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_cultivation",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages[3]",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_cultivation",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages[4].name",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_cultivation",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages[4]",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_cultivation",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages[5].name",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_cultivation",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages[5]",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_cultivation",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages[6].name",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_cultivation",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages[6]",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_cultivation",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_cultivation",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_cultivation",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "resources[0].id",
+          "destinationCollection": "resources",
+          "destinationRecordId": "cultivation_spirit_stones",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "resources[0].name",
+          "destinationCollection": "resources",
+          "destinationRecordId": "cultivation_spirit_stones",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "resources[0].start",
+          "destinationCollection": "resources",
+          "destinationRecordId": "cultivation_spirit_stones",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "resources[0]",
+          "destinationCollection": "resources",
+          "destinationRecordId": "cultivation_spirit_stones",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "resources[1].id",
+          "destinationCollection": "resources",
+          "destinationRecordId": "cultivation_pills",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "resources[1].name",
+          "destinationCollection": "resources",
+          "destinationRecordId": "cultivation_pills",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "resources[1].start",
+          "destinationCollection": "resources",
+          "destinationRecordId": "cultivation_pills",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "resources[1]",
+          "destinationCollection": "resources",
+          "destinationRecordId": "cultivation_pills",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "resources[2].id",
+          "destinationCollection": "resources",
+          "destinationRecordId": "cultivation_contribution",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "resources[2].name",
+          "destinationCollection": "resources",
+          "destinationRecordId": "cultivation_contribution",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "resources[2].start",
+          "destinationCollection": "resources",
+          "destinationRecordId": "cultivation_contribution",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "resources[2]",
+          "destinationCollection": "resources",
+          "destinationRecordId": "cultivation_contribution",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "resources",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_cultivation",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "traits.labelA",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "cultivation_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.labelB",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "cultivation_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[0].id",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "cultivation_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[0].mult",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "cultivation_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[0].name",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "cultivation_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[0].weight",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "cultivation_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[0]",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "cultivation_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[1].id",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "cultivation_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[1].mult",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "cultivation_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[1].name",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "cultivation_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[1].weight",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "cultivation_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[1]",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "cultivation_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[2].id",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "cultivation_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[2].mult",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "cultivation_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[2].name",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "cultivation_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[2].weight",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "cultivation_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[2]",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "cultivation_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[3].id",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "cultivation_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[3].mult",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "cultivation_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[3].name",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "cultivation_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[3].weight",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "cultivation_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[3]",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "cultivation_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[4].id",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "cultivation_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[4].mult",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "cultivation_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[4].name",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "cultivation_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[4].weight",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "cultivation_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[4]",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "cultivation_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "cultivation_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[0].id",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "cultivation_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[0].mult",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "cultivation_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[0].name",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "cultivation_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[0].weight",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "cultivation_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[0]",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "cultivation_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[1].id",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "cultivation_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[1].mult",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "cultivation_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[1].name",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "cultivation_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[1].weight",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "cultivation_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[1]",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "cultivation_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[2].id",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "cultivation_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[2].mult",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "cultivation_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[2].name",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "cultivation_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[2].weight",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "cultivation_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[2]",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "cultivation_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "cultivation_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "cultivation_traits",
+          "classification": "semantic"
+        }
+      ],
+      "legacyPayload": {
+        "id": "cultivation",
+        "name": "Nine Firmaments Ascent",
+        "genre": "Xianxia / Immortal Cultivation",
+        "description": "Refining spiritual essence, tempering physical and Dao foundations, navigating sects and tribulations.",
+        "defaultRules": "Heavenly tribulations and realm breakthroughs carry real peril; sect hierarchy, face, and Dao insight shape outcomes.",
+        "narrationDirective": "Write in an elevated Xianxia register: evoke spirit-qi tides, meridian circulation, heavenly tribulations, sect face, elder scrutiny, and Dao comprehension.",
+        "lore": {
+          "premise": "Above the Mortal Plain rise the Nine Firmaments, each thick with denser spirit qi and ruled by older powers. Sects, clans and hidden immortals compete for spirit veins, pills and heaven-defying treasures. Those who cultivate extend their lifespans by realm, but every step upward invites tribulation, jealousy and karmic debt.",
+          "canon": [
+            "Spirit qi is densest in spirit veins and sect mountains; the Mortal Plain is thin and the lowest firmament.",
+            "Everyone is born with a spiritual root (element and grade); better roots cultivate faster but do not guarantee the Dao.",
+            "Realms must be crossed in order: Mortal Tempering, Qi Gathering, Foundation, Golden Core, Nascent Soul, Soul Transformation, Tribulation Transcendence, Immortal Ascension.",
+            "Sects are ranked by their highest living elder; the Orthodox Path, the Unorthodox Path and the Demonic Path are in permanent cold war.",
+            "Alchemy, formation arrays, talisman craft and weapon forging are respected trades with their own ranks.",
+            "Heavenly tribulation arrives at major breakthroughs; its strength scales with the cultivator's sins and the quality of their foundation.",
+            "The Five Elements (Metal, Wood, Water, Fire, Earth) generate and overcome each other; roots, arts, pills and formations follow this cycle, and Yin-Yang balance governs rare constitutions.",
+            "The Dao Heart is a cultivator's core conviction; unresolved desire or fear manifests as a heart demon during Core Formation and Nascent Soul breakthroughs.",
+            "Alchemy furnaces, talismans and arrays are graded; masters are addressed as Daoist, Elder or Senior, and Dao titles are earned by realm and deed."
+          ],
+          "rules": [
+            "Breakthroughs need foundation, resources, safe seclusion and (at major realms) surviving a tribulation. Rushing causes qi deviation.",
+            "Killing and robbing in the open creates karmic debt and enemies; powerful backers matter more than raw talent.",
+            "Face and seniority are real social currency; insulting an elder or sect carries consequences.",
+            "Treasures draw envy: the stronger the treasure, the more dangerous it is to show.",
+            "Power gaps between realms are large; a lower realm winning requires preparation, terrain, treasures or deception.",
+            "Elemental cycle matters: a technique countered by the opposing element loses power, and balanced roots resist deviation better.",
+            "A shaken Dao Heart invites a heart demon at breakthrough; vows, sacrifices and clear intent strengthen it."
+          ],
+          "tone": "Epic, hierarchical, slow-burn with sudden danger",
+          "tropes": [
+            "Sect examinations",
+            "Hidden elder in a ring",
+            "Auction house schemes",
+            "Secret realm expeditions",
+            "Heavenly tribulations"
+          ]
+        },
+        "calendar": {
+          "minutesPerDay": 1440,
+          "daysPerYear": 365,
+          "startYear": 34800
+        },
+        "progression": {
+          "name": "Cultivation Realm",
+          "baseNeed": 120,
+          "stages": [
+            {
+              "name": "Body Tempering"
+            },
+            {
+              "name": "Qi Refinement"
+            },
+            {
+              "name": "Foundation Establishment"
+            },
+            {
+              "name": "Core Formation"
+            },
+            {
+              "name": "Nascent Soul"
+            },
+            {
+              "name": "Tribulation Saint"
+            },
+            {
+              "name": "Immortal Ascension"
+            }
+          ]
+        },
+        "traits": {
+          "labelA": "Spiritual Root",
+          "labelB": "Physique / Constitution",
+          "optionsA": [
+            {
+              "id": "heaven_root",
+              "name": "Heavenly Sword Root",
+              "mult": 1.35,
+              "weight": 5
+            },
+            {
+              "id": "five_element",
+              "name": "Five-Element Root",
+              "mult": 1.05,
+              "weight": 12
+            },
+            {
+              "id": "frost_pulse",
+              "name": "Frost Spirit Root",
+              "mult": 1.2,
+              "weight": 8
+            },
+            {
+              "id": "thunder_vein",
+              "name": "Nine-Thunder Vein",
+              "mult": 1.3,
+              "weight": 6
+            },
+            {
+              "id": "lotus_heart",
+              "name": "Pure Lotus Spirit Root",
+              "mult": 1.22,
+              "weight": 8
+            }
+          ],
+          "optionsB": [
+            {
+              "id": "vajra_body",
+              "name": "Vajra Meridian Body",
+              "mult": 1.25,
+              "weight": 6
+            },
+            {
+              "id": "mortal_vessel",
+              "name": "Mortal Vessel",
+              "mult": 1,
+              "weight": 14
+            },
+            {
+              "id": "alchemy_sense",
+              "name": "Heavenly Pill Nose",
+              "mult": 1.2,
+              "weight": 8
+            }
+          ]
+        },
+        "attributes": [
+          {
+            "id": "physique",
+            "name": "Physique",
+            "base": 10
+          },
+          {
+            "id": "comprehension",
+            "name": "Comprehension",
+            "base": 10
+          },
+          {
+            "id": "soul",
+            "name": "Soul Force",
+            "base": 10
+          },
+          {
+            "id": "dao_affinity",
+            "name": "Dao Affinity",
+            "base": 10
+          }
+        ],
+        "resources": [
+          {
+            "id": "spirit_stones",
+            "name": "Spirit Stones",
+            "start": 100
+          },
+          {
+            "id": "pills",
+            "name": "Elixirs",
+            "start": 3
+          },
+          {
+            "id": "contribution",
+            "name": "Sect Contribution",
+            "start": 10
+          }
+        ],
+        "factionRanks": [
+          "Outer Disciple",
+          "Inner Disciple",
+          "Core Disciple",
+          "True Disciple",
+          "Elder",
+          "Grand Elder",
+          "Sect Sovereign"
+        ],
+        "origins": [
+          {
+            "name": "Outer Sect Orphan",
+            "stage": 0,
+            "resources": {
+              "spirit_stones": 50
+            }
+          },
+          {
+            "name": "Fallen Clan Scion",
+            "stage": 0,
+            "resources": {
+              "spirit_stones": 180
+            }
+          },
+          {
+            "name": "Wandering Pill Apprentice",
+            "stage": 1,
+            "resources": {
+              "spirit_stones": 120,
+              "pills": 6
+            }
+          },
+          {
+            "name": "Ancient Cave Inheritor",
+            "stage": 1,
+            "resources": {
+              "spirit_stones": 220,
+              "pills": 4,
+              "contribution": 25
+            }
+          }
+        ]
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "cultivation",
+      "kind": "legacy-bundle",
+      "payload": {
+        "id": "cultivation",
+        "name": "Nine Firmaments Ascent",
+        "genre": "Xianxia / Immortal Cultivation",
+        "description": "Refining spiritual essence, tempering physical and Dao foundations, navigating sects and tribulations.",
+        "defaultRules": "Heavenly tribulations and realm breakthroughs carry real peril; sect hierarchy, face, and Dao insight shape outcomes.",
+        "narrationDirective": "Write in an elevated Xianxia register: evoke spirit-qi tides, meridian circulation, heavenly tribulations, sect face, elder scrutiny, and Dao comprehension.",
+        "lore": {
+          "premise": "Above the Mortal Plain rise the Nine Firmaments, each thick with denser spirit qi and ruled by older powers. Sects, clans and hidden immortals compete for spirit veins, pills and heaven-defying treasures. Those who cultivate extend their lifespans by realm, but every step upward invites tribulation, jealousy and karmic debt.",
+          "canon": [
+            "Spirit qi is densest in spirit veins and sect mountains; the Mortal Plain is thin and the lowest firmament.",
+            "Everyone is born with a spiritual root (element and grade); better roots cultivate faster but do not guarantee the Dao.",
+            "Realms must be crossed in order: Mortal Tempering, Qi Gathering, Foundation, Golden Core, Nascent Soul, Soul Transformation, Tribulation Transcendence, Immortal Ascension.",
+            "Sects are ranked by their highest living elder; the Orthodox Path, the Unorthodox Path and the Demonic Path are in permanent cold war.",
+            "Alchemy, formation arrays, talisman craft and weapon forging are respected trades with their own ranks.",
+            "Heavenly tribulation arrives at major breakthroughs; its strength scales with the cultivator's sins and the quality of their foundation.",
+            "The Five Elements (Metal, Wood, Water, Fire, Earth) generate and overcome each other; roots, arts, pills and formations follow this cycle, and Yin-Yang balance governs rare constitutions.",
+            "The Dao Heart is a cultivator's core conviction; unresolved desire or fear manifests as a heart demon during Core Formation and Nascent Soul breakthroughs.",
+            "Alchemy furnaces, talismans and arrays are graded; masters are addressed as Daoist, Elder or Senior, and Dao titles are earned by realm and deed."
+          ],
+          "rules": [
+            "Breakthroughs need foundation, resources, safe seclusion and (at major realms) surviving a tribulation. Rushing causes qi deviation.",
+            "Killing and robbing in the open creates karmic debt and enemies; powerful backers matter more than raw talent.",
+            "Face and seniority are real social currency; insulting an elder or sect carries consequences.",
+            "Treasures draw envy: the stronger the treasure, the more dangerous it is to show.",
+            "Power gaps between realms are large; a lower realm winning requires preparation, terrain, treasures or deception.",
+            "Elemental cycle matters: a technique countered by the opposing element loses power, and balanced roots resist deviation better.",
+            "A shaken Dao Heart invites a heart demon at breakthrough; vows, sacrifices and clear intent strengthen it."
+          ],
+          "tone": "Epic, hierarchical, slow-burn with sudden danger",
+          "tropes": [
+            "Sect examinations",
+            "Hidden elder in a ring",
+            "Auction house schemes",
+            "Secret realm expeditions",
+            "Heavenly tribulations"
+          ]
+        },
+        "calendar": {
+          "minutesPerDay": 1440,
+          "daysPerYear": 365,
+          "startYear": 34800
+        },
+        "progression": {
+          "name": "Cultivation Realm",
+          "baseNeed": 120,
+          "stages": [
+            {
+              "name": "Body Tempering"
+            },
+            {
+              "name": "Qi Refinement"
+            },
+            {
+              "name": "Foundation Establishment"
+            },
+            {
+              "name": "Core Formation"
+            },
+            {
+              "name": "Nascent Soul"
+            },
+            {
+              "name": "Tribulation Saint"
+            },
+            {
+              "name": "Immortal Ascension"
+            }
+          ]
+        },
+        "traits": {
+          "labelA": "Spiritual Root",
+          "labelB": "Physique / Constitution",
+          "optionsA": [
+            {
+              "id": "heaven_root",
+              "name": "Heavenly Sword Root",
+              "mult": 1.35,
+              "weight": 5
+            },
+            {
+              "id": "five_element",
+              "name": "Five-Element Root",
+              "mult": 1.05,
+              "weight": 12
+            },
+            {
+              "id": "frost_pulse",
+              "name": "Frost Spirit Root",
+              "mult": 1.2,
+              "weight": 8
+            },
+            {
+              "id": "thunder_vein",
+              "name": "Nine-Thunder Vein",
+              "mult": 1.3,
+              "weight": 6
+            },
+            {
+              "id": "lotus_heart",
+              "name": "Pure Lotus Spirit Root",
+              "mult": 1.22,
+              "weight": 8
+            }
+          ],
+          "optionsB": [
+            {
+              "id": "vajra_body",
+              "name": "Vajra Meridian Body",
+              "mult": 1.25,
+              "weight": 6
+            },
+            {
+              "id": "mortal_vessel",
+              "name": "Mortal Vessel",
+              "mult": 1,
+              "weight": 14
+            },
+            {
+              "id": "alchemy_sense",
+              "name": "Heavenly Pill Nose",
+              "mult": 1.2,
+              "weight": 8
+            }
+          ]
+        },
+        "attributes": [
+          {
+            "id": "physique",
+            "name": "Physique",
+            "base": 10
+          },
+          {
+            "id": "comprehension",
+            "name": "Comprehension",
+            "base": 10
+          },
+          {
+            "id": "soul",
+            "name": "Soul Force",
+            "base": 10
+          },
+          {
+            "id": "dao_affinity",
+            "name": "Dao Affinity",
+            "base": 10
+          }
+        ],
+        "resources": [
+          {
+            "id": "spirit_stones",
+            "name": "Spirit Stones",
+            "start": 100
+          },
+          {
+            "id": "pills",
+            "name": "Elixirs",
+            "start": 3
+          },
+          {
+            "id": "contribution",
+            "name": "Sect Contribution",
+            "start": 10
+          }
+        ],
+        "factionRanks": [
+          "Outer Disciple",
+          "Inner Disciple",
+          "Core Disciple",
+          "True Disciple",
+          "Elder",
+          "Grand Elder",
+          "Sect Sovereign"
+        ],
+        "origins": [
+          {
+            "name": "Outer Sect Orphan",
+            "stage": 0,
+            "resources": {
+              "spirit_stones": 50
+            }
+          },
+          {
+            "name": "Fallen Clan Scion",
+            "stage": 0,
+            "resources": {
+              "spirit_stones": 180
+            }
+          },
+          {
+            "name": "Wandering Pill Apprentice",
+            "stage": 1,
+            "resources": {
+              "spirit_stones": 120,
+              "pills": 6
+            }
+          },
+          {
+            "name": "Ancient Cave Inheritor",
+            "stage": 1,
+            "resources": {
+              "spirit_stones": 220,
+              "pills": 4,
+              "contribution": 25
+            }
+          }
+        ]
+      },
+      "provenance": {
+        "legacyId": "cultivation",
+        "legacyCategory": "legacy-preset",
+        "sourceFile": "data/presets.js",
+        "snapshotFile": "legacy-presets/cultivation.json",
+        "sourcePath": "",
+        "sourceHash": "5c1341a5acc5f29cdeb623581da3bfb91bc6024bbb0e0be9f490c265f1d0c9da"
+      }
+    },
+    "sourceHash": "9e5cb97bdeb3c025eda3cfd46cca9dad0c14974f5bbba266131b619b931f8de0",
+    "sourcePayloadHash": "5c1341a5acc5f29cdeb623581da3bfb91bc6024bbb0e0be9f490c265f1d0c9da",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "legacy-presets",
+      "sourceFile": "cultivation.json",
+      "sourceFields": [
+        "attributes",
+        "calendar",
+        "defaultRules",
+        "description",
+        "factionRanks",
+        "genre",
+        "id",
+        "lore",
+        "name",
+        "narrationDirective",
+        "origins",
+        "progression",
+        "resources",
+        "traits"
+      ],
+      "fieldMappingCount": 163,
+      "fieldMappingClassification": {
+        "semantic": 140,
+        "preserved": 23
+      }
+    },
+    "rawLegacyAliases": [
+      "cultivation"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "composition",
+      "subtype": null,
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "attributes",
+          "progression",
+          "resources"
+        ],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-dependencies",
+        "validate-composition",
+        "compose-deterministically",
+        "emit-conflict-diagnostics"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "53fdd21d151b2a27de2a923fdd483f961ecfe6069313e066391ff1e43a6863d4"
+  }
+}

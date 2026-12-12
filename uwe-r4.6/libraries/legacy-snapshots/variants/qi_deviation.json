@@ -1,0 +1,132 @@
+{
+  "legacyId": "qi_deviation",
+  "category": "legacy-variant",
+  "sourceFile": "data/preset-variants.js",
+  "owners": [
+    "cultivation"
+  ],
+  "payload": {
+    "id": "qi_deviation",
+    "name": "Qi Deviation Survivor",
+    "tagline": "A breakthrough went wrong — your meridians are scarred but your power is volatile.",
+    "worldName": "Nine Firmaments Ascent — Qi Deviation Survivor",
+    "lore": {
+      "premise": "You forced a breakthrough and suffered qi deviation. Your meridians are damaged, your cultivation is unstable, but the deviation has left you with strange, unpredictable power.",
+      "canon": {
+        "mode": "append",
+        "items": [
+          "Qi deviation scars the meridians and destabilizes spirit qi flow.",
+          "Deviated cultivators can unleash volatile, uncontrolled bursts of power.",
+          "Sect healers fear deviation; most deviates are shunned or hunted."
+        ]
+      },
+      "rules": {
+        "mode": "append",
+        "items": [
+          "Using deviated power risks further meridian damage and qi deviation madness.",
+          "Breakthroughs are harder and more dangerous for a deviated cultivator."
+        ]
+      },
+      "tone": "Dangerous, unstable, volatile power at a cost.",
+      "tropes": {
+        "mode": "append",
+        "items": [
+          "Scarred meridians",
+          "Volatile qi burst",
+          "Deviation madness"
+        ]
+      }
+    },
+    "traits": {
+      "labelA": "Deviation Type",
+      "labelB": "Meridian State",
+      "optionsA": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "volatile_qi",
+            "name": "Volatile Qi Core",
+            "mult": 1.35,
+            "weight": 5
+          },
+          {
+            "id": "blocked_meridian",
+            "name": "Blocked Meridian Path",
+            "mult": 0.9,
+            "weight": 15
+          }
+        ]
+      },
+      "optionsB": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "wild_surge",
+            "name": "Wild Power Surge",
+            "mult": 1.25,
+            "weight": 10
+          },
+          {
+            "id": "fragile_core",
+            "name": "Fragile Core",
+            "mult": 0.95,
+            "weight": 12
+          }
+        ]
+      }
+    },
+    "origins": {
+      "mode": "append",
+      "items": [
+        {
+          "name": "Failed Breakthrough Disciple",
+          "stage": 0,
+          "resources": {
+            "spirit_stones": 20
+          }
+        },
+        {
+          "name": "Exiled Deviate",
+          "stage": 1,
+          "resources": {
+            "spirit_stones": 100,
+            "pills": 2
+          }
+        }
+      ]
+    },
+    "pool": {
+      "bodies": [
+        "Scarred-Meridian Frame",
+        "Volatile Qi Vessel"
+      ],
+      "aptitudes": [
+        "Volatile Power Control",
+        "Meridian Repair"
+      ],
+      "techniques": [
+        "Deviation Surge",
+        "Meridian Stabilize"
+      ],
+      "professions": [
+        "Deviate Cultivator",
+        "Outcast Disciple"
+      ],
+      "regions": [
+        "Deviation Zone",
+        "Hidden Grotto"
+      ],
+      "places": [
+        "Broken Meridian Shrine",
+        "Volatile Spring"
+      ]
+    },
+    "skin": {
+      "badge": "⚡",
+      "titles": {
+        "start": "Deviate"
+      }
+    },
+    "mainId": "cultivation"
+  }
+}

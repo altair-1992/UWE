@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "uwe://schemas/categories/character-definition.schema.json",
+  "title": "UWE Character Definition Package",
+  "description": "Shared envelope for species, lineages, attributes, aptitudes, traits, body templates, skills, abilities, professions, archetypes, origins, backgrounds and advantages. Source-specific semantics remain in the definition payload.",
+  "allOf": [
+    {
+      "$ref": "uwe://schemas/content-package.schema.json"
+    }
+  ],
+  "properties": {
+    "type": {
+      "const": "character-definition"
+    },
+    "contributions": {
+      "type": "object",
+      "required": [
+        "definition"
+      ],
+      "properties": {
+        "definition": {
+          "type": "object",
+          "required": [
+            "kind",
+            "name"
+          ],
+          "properties": {
+            "kind": {
+              "enum": [
+                "species",
+                "lineage",
+                "attribute-set",
+                "skill",
+                "ability",
+                "profession",
+                "archetype",
+                "origin",
+                "background",
+                "attribute",
+                "aptitude",
+                "trait",
+                "body-template",
+                "advantage"
+              ]
+            },
+            "name": {
+              "type": "string"
+            },
+            "description": {
+              "type": "string"
+            },
+            "traits": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "attributes": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            },
+            "requirements": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            },
+            "effects": {
+              "type": "array",
+              "items": {
+                "$ref": "uwe://schemas/common-definitions.schema.json#/$defs/effect"
+              }
+            },
+            "progressionRefs": {
+              "$ref": "uwe://schemas/common-definitions.schema.json#/$defs/referenceList"
+            },
+            "abilityRefs": {
+              "$ref": "uwe://schemas/common-definitions.schema.json#/$defs/referenceList"
+            },
+            "compatibility": {
+              "$ref": "uwe://schemas/common-definitions.schema.json#/$defs/compatibility"
+            },
+            "customFields": {
+              "type": "object"
+            }
+          },
+          "additionalProperties": true
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "required": [
+    "type",
+    "contributions"
+  ],
+  "unevaluatedProperties": false
+}

@@ -1,0 +1,112 @@
+{
+  "id": "content.narrative-conventions.alchemy_focused_tone",
+  "type": "narrative-convention",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Crafting-focused, refinement, alchemical intrigue.",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "narrative-conventions"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/narrative-conventions/alchemy_focused_tone.json",
+    "legacyIds": [
+      "narrative-conventions:alchemy_focused_tone"
+    ],
+    "legacyCategory": "narrative-conventions",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Narrative convention is narration-only; no simulation or character mechanics are inferred.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "convention": {
+      "kind": "tone",
+      "value": "Crafting-focused, refinement, alchemical intrigue.",
+      "text": "Crafting-focused, refinement, alchemical intrigue.",
+      "application": "narrative-only",
+      "customFields": {
+        "type": "tone",
+        "text": "Crafting-focused, refinement, alchemical intrigue."
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "alchemy_focused_tone",
+      "kind": "definition",
+      "payload": {
+        "type": "tone",
+        "text": "Crafting-focused, refinement, alchemical intrigue."
+      },
+      "provenance": {
+        "legacyId": "alchemy_focused",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/alchemy_focused.json",
+        "sourcePath": "lore.tone",
+        "sourceHash": "a5c7043fb24467d488dabb909e228810113c310a0f9c2709b66fd4fd55c6fd56"
+      }
+    },
+    "sourceHash": "1c52cc98fb8e38670c1d5d2d452317f4c8518c0299fffc42461daf13e8643ef2",
+    "sourcePayloadHash": "6ef5f05c4ff116fab9188d8527e05b8d3eca751b2ece97458f96049fb3c81d77",
+    "legacyAliases": [
+      "alchemy_focused"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "narrative-conventions",
+      "sourceFile": "alchemy_focused_tone.json",
+      "sourceFields": [
+        "text",
+        "type"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "context_inferred",
+      "confidence": "medium",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [
+            "crafting"
+          ],
+          "candidateEffectFamilies": [
+            "crafting"
+          ],
+          "evidence": "name-description-and-preserved-payload-keyword-match"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "b6c7ef7cb60d6bd1512fd18bb8cf63b8601c8cb693ea1dfacdf446b80222d0ab"
+  }
+}

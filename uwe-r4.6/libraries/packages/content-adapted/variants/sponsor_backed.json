@@ -1,0 +1,367 @@
+{
+  "id": "content.variants.sponsor_backed",
+  "type": "variant",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Sponsor-Backed Climber",
+  "description": "A constellation paid your way up — and they expect returns.",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/variants/sponsor_backed.json",
+    "legacyIds": [
+      "variants:sponsor_backed"
+    ],
+    "legacyCategory": "variant-package-contribution",
+    "transformation": "h5.5b-variant-multi-registry-adapter-v1",
+    "notes": [
+      "Legacy mainId was resolved by exact match to one foundation legacyPresetId.",
+      "Legacy append/replace modes were translated to explicit merge policies where present; unspecified merge behavior defaults to conflict.",
+      "Skin data is retained as presentation; original record remains in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [
+    {
+      "id": "content.foundations.tower_trials",
+      "optional": false,
+      "reason": "Resolved legacy mainId parent foundation."
+    }
+  ],
+  "compatibility": {
+    "foundations": [
+      "content.foundations.tower_trials"
+    ],
+    "notes": [
+      "Resolved from legacy mainId 'tower_trials'."
+    ]
+  },
+  "contributions": {
+    "parentFoundations": [
+      "content.foundations.tower_trials"
+    ],
+    "mergePolicy": {
+      "content/lore/tropes": "replace",
+      "content/canon": "add",
+      "content/worldRules": "add",
+      "content/traits/optionsA": "add",
+      "content/traits/optionsB": "add",
+      "content/origins": "add",
+      "content/characterPools": "extend"
+    },
+    "content": {
+      "lore": {
+        "premise": "A powerful constellation sponsors your climb, granting items and insight. In return, you owe them favors, influence, and a share of every reward.",
+        "tone": "Patron-climber deal, celestial debt, Tower politics.",
+        "tropes": {
+          "mode": "replace",
+          "items": [
+            "Constellation sponsor",
+            "Sponsor contract debt",
+            "Celestial item grant",
+            "Floor info leak"
+          ]
+        }
+      },
+      "canon": {
+        "mode": "append",
+        "items": [
+          "Constellations are powerful entities that watch and sponsor climbers from above.",
+          "Sponsor-backed climbers receive rare items and floor information.",
+          "Sponsor demands are non-negotiable and often dangerous."
+        ]
+      },
+      "worldRules": {
+        "mode": "append",
+        "items": [
+          "Sponsor contracts bind you until the debt is repaid.",
+          "Refusing a sponsor task breaks the contract and loses all benefits."
+        ]
+      },
+      "traits": {
+        "labelA": "Sponsor Type",
+        "labelB": "Debt Form",
+        "optionsA": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "greater_constellation",
+              "name": "Greater Constellation",
+              "mult": 1.3,
+              "weight": 5
+            },
+            {
+              "id": "lesser_constellation",
+              "name": "Lesser Constellation",
+              "mult": 1.15,
+              "weight": 9
+            }
+          ]
+        },
+        "optionsB": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "item_debt",
+              "name": "Item Debt",
+              "mult": 1.1,
+              "weight": 11
+            },
+            {
+              "id": "favor_debt",
+              "name": "Favor Debt",
+              "mult": 1.2,
+              "weight": 7
+            }
+          ]
+        }
+      },
+      "origins": {
+        "mode": "append",
+        "items": [
+          {
+            "name": "Sponsored Novice",
+            "stage": 0,
+            "resources": {}
+          },
+          {
+            "name": "Contracted Ranker",
+            "stage": 1,
+            "resources": {}
+          }
+        ]
+      },
+      "characterPools": {
+        "bodies": [
+          "Sponsor-Marked Frame",
+          "Constellation-Touched Build"
+        ],
+        "aptitudes": [
+          "Celestial Insight",
+          "Contract Negotiation"
+        ],
+        "techniques": [
+          "Sponsor Boon Call",
+          "Debt Settlement"
+        ],
+        "professions": [
+          "Sponsor-Backed Climber",
+          "Constellation Agent"
+        ],
+        "regions": [
+          "Sponsor Plaza",
+          "Constellation Altar"
+        ],
+        "places": [
+          "Contract Hall",
+          "Altar Chamber"
+        ]
+      },
+      "scenarioContext": {
+        "tagline": "A constellation paid your way up — and they expect returns.",
+        "worldName": "The Infinite Tower — Sponsor-Backed Climber"
+      }
+    }
+  },
+  "presentation": {
+    "skin": {
+      "badge": "✨",
+      "titles": {
+        "start": "Sponsor-Backed"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "sponsor_backed",
+      "kind": "variant-package-contribution",
+      "payload": {
+        "id": "sponsor_backed",
+        "name": "Sponsor-Backed Climber",
+        "tagline": "A constellation paid your way up — and they expect returns.",
+        "worldName": "The Infinite Tower — Sponsor-Backed Climber",
+        "lore": {
+          "premise": "A powerful constellation sponsors your climb, granting items and insight. In return, you owe them favors, influence, and a share of every reward.",
+          "canon": {
+            "mode": "append",
+            "items": [
+              "Constellations are powerful entities that watch and sponsor climbers from above.",
+              "Sponsor-backed climbers receive rare items and floor information.",
+              "Sponsor demands are non-negotiable and often dangerous."
+            ]
+          },
+          "rules": {
+            "mode": "append",
+            "items": [
+              "Sponsor contracts bind you until the debt is repaid.",
+              "Refusing a sponsor task breaks the contract and loses all benefits."
+            ]
+          },
+          "tone": "Patron-climber deal, celestial debt, Tower politics.",
+          "tropes": {
+            "mode": "replace",
+            "items": [
+              "Constellation sponsor",
+              "Sponsor contract debt",
+              "Celestial item grant",
+              "Floor info leak"
+            ]
+          }
+        },
+        "traits": {
+          "labelA": "Sponsor Type",
+          "labelB": "Debt Form",
+          "optionsA": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "greater_constellation",
+                "name": "Greater Constellation",
+                "mult": 1.3,
+                "weight": 5
+              },
+              {
+                "id": "lesser_constellation",
+                "name": "Lesser Constellation",
+                "mult": 1.15,
+                "weight": 9
+              }
+            ]
+          },
+          "optionsB": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "item_debt",
+                "name": "Item Debt",
+                "mult": 1.1,
+                "weight": 11
+              },
+              {
+                "id": "favor_debt",
+                "name": "Favor Debt",
+                "mult": 1.2,
+                "weight": 7
+              }
+            ]
+          }
+        },
+        "origins": {
+          "mode": "append",
+          "items": [
+            {
+              "name": "Sponsored Novice",
+              "stage": 0,
+              "resources": {}
+            },
+            {
+              "name": "Contracted Ranker",
+              "stage": 1,
+              "resources": {}
+            }
+          ]
+        },
+        "pool": {
+          "bodies": [
+            "Sponsor-Marked Frame",
+            "Constellation-Touched Build"
+          ],
+          "aptitudes": [
+            "Celestial Insight",
+            "Contract Negotiation"
+          ],
+          "techniques": [
+            "Sponsor Boon Call",
+            "Debt Settlement"
+          ],
+          "professions": [
+            "Sponsor-Backed Climber",
+            "Constellation Agent"
+          ],
+          "regions": [
+            "Sponsor Plaza",
+            "Constellation Altar"
+          ],
+          "places": [
+            "Contract Hall",
+            "Altar Chamber"
+          ]
+        },
+        "skin": {
+          "badge": "✨",
+          "titles": {
+            "start": "Sponsor-Backed"
+          }
+        },
+        "mainId": "tower_trials"
+      },
+      "provenance": {
+        "legacyId": "sponsor_backed",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/sponsor_backed.json",
+        "sourcePath": "",
+        "sourceHash": "233bcebbe354a6edb1f6ea8af8654bb90912b0ca6c1b02c7f6ffbbbf48c55305"
+      }
+    },
+    "sourceHash": "6934426193085ee08944ae700953fb05bb063fe31d1a05fbf9e4aeaad99f185a",
+    "sourcePayloadHash": "233bcebbe354a6edb1f6ea8af8654bb90912b0ca6c1b02c7f6ffbbbf48c55305",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "variants",
+      "legacyParent": "tower_trials",
+      "classification": "multi-registry-contribution",
+      "mappedKeys": [
+        "lore",
+        "canon",
+        "worldRules",
+        "traits",
+        "origins",
+        "characterPools",
+        "scenarioContext"
+      ],
+      "mergePolicyCoverage": [
+        "content/lore/tropes",
+        "content/canon",
+        "content/worldRules",
+        "content/traits/optionsA",
+        "content/traits/optionsB",
+        "content/origins",
+        "content/characterPools"
+      ]
+    },
+    "rawLegacyAliases": [
+      "sponsor_backed"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "world-variant",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-parent-and-compatibility",
+        "compose-variant-contributions",
+        "resolve-merge-policy"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "3efc44f3ee6be7cf835cdc4e79532fc8d00d0228ffe651571988e658aa1155e3"
+  }
+}

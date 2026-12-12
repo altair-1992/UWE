@@ -1,0 +1,272 @@
+{
+  "id": "genre-ui.game.system",
+  "type": "presentation-overlay",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "game_system presentation profile",
+  "description": "Migrated Beta 2 presentation package: game_system presentation profile.",
+  "provenance": {
+    "origin": "UWE Beta 2 legacy presentation",
+    "sourceFile": "data/genre-ui-dictionary.js",
+    "legacyIds": [
+      "genre-ui:game_system"
+    ],
+    "notes": "H5.3 semantic presentation migration. Original source snapshots remain immutable; CSS/runtime authority is not switched in this phase."
+  },
+  "dependencies": [],
+  "compatibility": {},
+  "status": "legacy-preserved",
+  "tags": [
+    "presentation",
+    "legacy-migrated",
+    "presentation-overlay"
+  ],
+  "definition": {
+    "layers": [
+      {
+        "sourceId": "genre-ui.game.system",
+        "layerType": "global",
+        "priority": 40,
+        "enabled": true
+      }
+    ],
+    "compositionVersion": 1,
+    "profileId": "game_system",
+    "legacyPayload": {
+      "skinBadge": "QUEST LOG // SYSTEM",
+      "emblem": "🧾",
+      "setupTitle": "Initialize Your Status Window",
+      "setupSub": "Pick your class, stats and starting quest conditions.",
+      "statusTitle": "Status Window",
+      "statusSub": "Level, class, stats, skills and quests.",
+      "atlasTitle": "Zone Map",
+      "atlasSub": "Zones, dungeons and safe areas.",
+      "codexTitle": "System Codex",
+      "codexSub": "Players, monsters, items and guilds.",
+      "archiveTitle": "Quest Log",
+      "archiveSub": "Recorded quests, clears and milestones.",
+      "navIcons": {
+        "Story": "🧾",
+        "Status": "📊",
+        "Atlas": "🗺️",
+        "Codex": "📖",
+        "Archive": "📝"
+      },
+      "navLabels": {
+        "Story": "Quests",
+        "Status": "Status",
+        "Atlas": "Zones",
+        "Codex": "Codex",
+        "Archive": "Log"
+      },
+      "statusLabels": {
+        "identityHeading": "🧾 CLASS, TITLE & QUEST",
+        "vitalsHeading": "🧾 STATS, HP/MP & GOLD",
+        "detailsHeading": "🧾 SKILLS, ITEMS & PARTY",
+        "xpLabel": "EXP",
+        "locLabel": "Zone"
+      },
+      "statusTabs": [
+        {
+          "id": "OVERVIEW",
+          "icon": "📊",
+          "label": "Status Window"
+        },
+        {
+          "id": "DETAILS",
+          "icon": "🎒",
+          "label": "Skills & Inventory"
+        },
+        {
+          "id": "RELATIONSHIPS",
+          "icon": "💞",
+          "label": "Party & Bonds"
+        },
+        {
+          "id": "HOUSE",
+          "icon": "🏠",
+          "label": "Party & Assets"
+        },
+        {
+          "id": "TRIBULATION",
+          "icon": "⚠️",
+          "label": "Penalties & Rules"
+        },
+        {
+          "id": "CHRONICLE",
+          "icon": "🏆",
+          "label": "Clear Record"
+        },
+        {
+          "id": "SYSTEM_WINDOW",
+          "icon": "🧾",
+          "label": "Quest Log"
+        },
+        {
+          "id": "RAID_GEAR",
+          "icon": "🛡️",
+          "label": "Equipment & Loot"
+        }
+      ],
+      "codexTabs": [
+        {
+          "id": "HUNTERS",
+          "icon": "🧑‍🤝‍🧑",
+          "label": "Players"
+        },
+        {
+          "id": "BEASTS",
+          "icon": "👾",
+          "label": "Monsters"
+        },
+        {
+          "id": "GUILDS",
+          "icon": "🏰",
+          "label": "Guilds & Shop"
+        },
+        {
+          "id": "GATES",
+          "icon": "🚪",
+          "label": "Dungeons"
+        },
+        {
+          "id": "ARTIFACTS",
+          "icon": "💎",
+          "label": "Unique Items"
+        },
+        {
+          "id": "ALERTS",
+          "icon": "🚨",
+          "label": "System Alerts"
+        }
+      ],
+      "atlasTabs": [
+        {
+          "id": "CHART",
+          "icon": "📡",
+          "label": "Gate Radar"
+        },
+        {
+          "id": "MAP",
+          "icon": "🗺️",
+          "label": "Gate Map"
+        },
+        {
+          "id": "GEOGRAPHY",
+          "icon": "🌍",
+          "label": "Gate & Sector Geography"
+        },
+        {
+          "id": "ROUTES",
+          "icon": "🚇",
+          "label": "Transit & Wards"
+        },
+        {
+          "id": "DOMAINS",
+          "icon": "🏢",
+          "label": "Guild Jurisdictions"
+        },
+        {
+          "id": "LOG_PLACE",
+          "icon": "➕",
+          "label": "Log Gate / Zone"
+        }
+      ],
+      "archiveTabs": [
+        {
+          "id": "RAID LOG",
+          "icon": "⚔️",
+          "label": "Raid Log"
+        },
+        {
+          "id": "RANK UPS",
+          "icon": "🏅",
+          "label": "Rank-Ups"
+        },
+        {
+          "id": "PLACES",
+          "icon": "📡",
+          "label": "Gate Zones"
+        },
+        {
+          "id": "CHRONICLE_STATS",
+          "icon": "📊",
+          "label": "Hunter Metrics"
+        },
+        {
+          "id": "BONDS_LOG",
+          "icon": "🤝",
+          "label": "Strike Party"
+        },
+        {
+          "id": "MEMORY_RECAPS",
+          "icon": "💾",
+          "label": "Mission Recaps"
+        }
+      ],
+      "archiveLabels": {
+        "turnPrefix": "QUEST",
+        "beginLabel": "Quest Log Initialized",
+        "categoryHeading": "Clears & Level-Ups"
+      },
+      "gridTopics": [
+        {
+          "id": "01",
+          "icon": "🌐",
+          "alias": "Preset",
+          "name": "Genre & Pacing",
+          "hint": "Choose world ruleset and story cadence."
+        },
+        {
+          "id": "02",
+          "icon": "⚖️",
+          "alias": "Canon",
+          "name": "World Rules",
+          "hint": "Core laws, faction dynamics, and world canon."
+        },
+        {
+          "id": "03",
+          "icon": "✨",
+          "alias": "Aptitude",
+          "name": "Class, Stats & Skills",
+          "hint": "Starting class, stats and skills."
+        },
+        {
+          "id": "04",
+          "icon": "🧭",
+          "alias": "Atlas",
+          "name": "Starting Locale",
+          "hint": "Initial region, city, or sector."
+        },
+        {
+          "id": "05",
+          "icon": "🎭",
+          "alias": "Hero",
+          "name": "Identity & Persona",
+          "hint": "Name, age, archetype, and ambition."
+        },
+        {
+          "id": "06",
+          "icon": "🏷️",
+          "alias": "Origin",
+          "name": "Awakening & Party",
+          "hint": "Awakening circumstance and party tier."
+        },
+        {
+          "id": "07",
+          "icon": "🏛️",
+          "alias": "Lineage",
+          "name": "House & Bonds",
+          "hint": "Clan/crew name, companions, and ventures."
+        },
+        {
+          "id": "08",
+          "icon": "🎬",
+          "alias": "Hook",
+          "name": "Opening Scene",
+          "hint": "Initial situation and lore notes."
+        }
+      ]
+    }
+  }
+}

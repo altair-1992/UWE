@@ -1,0 +1,367 @@
+{
+  "id": "content.variants.guild_war",
+  "type": "variant",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Guild War",
+  "description": "Gulds fight for Gate mining rights — and you are caught in the middle.",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/variants/guild_war.json",
+    "legacyIds": [
+      "variants:guild_war"
+    ],
+    "legacyCategory": "variant-package-contribution",
+    "transformation": "h5.5b-variant-multi-registry-adapter-v1",
+    "notes": [
+      "Legacy mainId was resolved by exact match to one foundation legacyPresetId.",
+      "Legacy append/replace modes were translated to explicit merge policies where present; unspecified merge behavior defaults to conflict.",
+      "Skin data is retained as presentation; original record remains in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [
+    {
+      "id": "content.foundations.system_gates",
+      "optional": false,
+      "reason": "Resolved legacy mainId parent foundation."
+    }
+  ],
+  "compatibility": {
+    "foundations": [
+      "content.foundations.system_gates"
+    ],
+    "notes": [
+      "Resolved from legacy mainId 'system_gates'."
+    ]
+  },
+  "contributions": {
+    "parentFoundations": [
+      "content.foundations.system_gates"
+    ],
+    "mergePolicy": {
+      "content/lore/tropes": "replace",
+      "content/canon": "add",
+      "content/worldRules": "add",
+      "content/traits/optionsA": "add",
+      "content/traits/optionsB": "add",
+      "content/origins": "add",
+      "content/characterPools": "extend"
+    },
+    "content": {
+      "lore": {
+        "premise": "Major guilds wage war over Gate territories and mining rights. Hunters are mercenaries, pawns, or soldiers in a conflict where Gates are the prize.",
+        "tone": "Guild politics, mercenary hunters, territory conflict.",
+        "tropes": {
+          "mode": "replace",
+          "items": [
+            "Guild warzone",
+            "Mercenary hunter",
+            "Gate territory claim",
+            "Bounty hunter"
+          ]
+        }
+      },
+      "canon": {
+        "mode": "append",
+        "items": [
+          "Guilds control Gate access and charge raid fees.",
+          "Territory wars between guilds spill into city streets.",
+          "Neutral hunters are pressured to pick a side."
+        ]
+      },
+      "worldRules": {
+        "mode": "append",
+        "items": [
+          "Raiding a guild-controlled Gate without permission brings bounty hunters.",
+          "Guild war zones have no Association protection."
+        ]
+      },
+      "traits": {
+        "labelA": "Guild Stance",
+        "labelB": "Mercenary Role",
+        "optionsA": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "guild_loyal",
+              "name": "Guild Loyalist",
+              "mult": 1.15,
+              "weight": 10
+            },
+            {
+              "id": "neutral",
+              "name": "Neutral Freelancer",
+              "mult": 1.1,
+              "weight": 12
+            }
+          ]
+        },
+        "optionsB": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "raid_merc",
+              "name": "Raid Mercenary",
+              "mult": 1.2,
+              "weight": 9
+            },
+            {
+              "id": "territory_fighter",
+              "name": "Territory Fighter",
+              "mult": 1.25,
+              "weight": 6
+            }
+          ]
+        }
+      },
+      "origins": {
+        "mode": "append",
+        "items": [
+          {
+            "name": "Unaffiliated Hunter",
+            "stage": 0,
+            "resources": {}
+          },
+          {
+            "name": "Guild Soldier",
+            "stage": 1,
+            "resources": {}
+          }
+        ]
+      },
+      "characterPools": {
+        "bodies": [
+          "Mercenary Frame",
+          "Guild Enforcer Build"
+        ],
+        "aptitudes": [
+          "Tactical Combat",
+          "Gate Breach"
+        ],
+        "techniques": [
+          "Guild Strike",
+          "Territory Hold"
+        ],
+        "professions": [
+          "Mercenary Hunter",
+          "Guild Enforcer"
+        ],
+        "regions": [
+          "Guild Territory",
+          "Contested Gate Zone"
+        ],
+        "places": [
+          "Guild Hall",
+          "War Room"
+        ]
+      },
+      "scenarioContext": {
+        "tagline": "Gulds fight for Gate mining rights — and you are caught in the middle.",
+        "worldName": "Gate Frontier — Guild War"
+      }
+    }
+  },
+  "presentation": {
+    "skin": {
+      "badge": "🛡️",
+      "titles": {
+        "start": "Mercenary"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "guild_war",
+      "kind": "variant-package-contribution",
+      "payload": {
+        "id": "guild_war",
+        "name": "Guild War",
+        "tagline": "Gulds fight for Gate mining rights — and you are caught in the middle.",
+        "worldName": "Gate Frontier — Guild War",
+        "lore": {
+          "premise": "Major guilds wage war over Gate territories and mining rights. Hunters are mercenaries, pawns, or soldiers in a conflict where Gates are the prize.",
+          "canon": {
+            "mode": "append",
+            "items": [
+              "Guilds control Gate access and charge raid fees.",
+              "Territory wars between guilds spill into city streets.",
+              "Neutral hunters are pressured to pick a side."
+            ]
+          },
+          "rules": {
+            "mode": "append",
+            "items": [
+              "Raiding a guild-controlled Gate without permission brings bounty hunters.",
+              "Guild war zones have no Association protection."
+            ]
+          },
+          "tone": "Guild politics, mercenary hunters, territory conflict.",
+          "tropes": {
+            "mode": "replace",
+            "items": [
+              "Guild warzone",
+              "Mercenary hunter",
+              "Gate territory claim",
+              "Bounty hunter"
+            ]
+          }
+        },
+        "traits": {
+          "labelA": "Guild Stance",
+          "labelB": "Mercenary Role",
+          "optionsA": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "guild_loyal",
+                "name": "Guild Loyalist",
+                "mult": 1.15,
+                "weight": 10
+              },
+              {
+                "id": "neutral",
+                "name": "Neutral Freelancer",
+                "mult": 1.1,
+                "weight": 12
+              }
+            ]
+          },
+          "optionsB": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "raid_merc",
+                "name": "Raid Mercenary",
+                "mult": 1.2,
+                "weight": 9
+              },
+              {
+                "id": "territory_fighter",
+                "name": "Territory Fighter",
+                "mult": 1.25,
+                "weight": 6
+              }
+            ]
+          }
+        },
+        "origins": {
+          "mode": "append",
+          "items": [
+            {
+              "name": "Unaffiliated Hunter",
+              "stage": 0,
+              "resources": {}
+            },
+            {
+              "name": "Guild Soldier",
+              "stage": 1,
+              "resources": {}
+            }
+          ]
+        },
+        "pool": {
+          "bodies": [
+            "Mercenary Frame",
+            "Guild Enforcer Build"
+          ],
+          "aptitudes": [
+            "Tactical Combat",
+            "Gate Breach"
+          ],
+          "techniques": [
+            "Guild Strike",
+            "Territory Hold"
+          ],
+          "professions": [
+            "Mercenary Hunter",
+            "Guild Enforcer"
+          ],
+          "regions": [
+            "Guild Territory",
+            "Contested Gate Zone"
+          ],
+          "places": [
+            "Guild Hall",
+            "War Room"
+          ]
+        },
+        "skin": {
+          "badge": "🛡️",
+          "titles": {
+            "start": "Mercenary"
+          }
+        },
+        "mainId": "system_gates"
+      },
+      "provenance": {
+        "legacyId": "guild_war",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/guild_war.json",
+        "sourcePath": "",
+        "sourceHash": "cee5777f1d732ee2c65dc2d339102540ffba8eea155f9addd977e88ecf26249c"
+      }
+    },
+    "sourceHash": "8ccad72cfb5fe60b28dee1b6889c99b34d0f9ac05b20bd2b745f50a671280550",
+    "sourcePayloadHash": "cee5777f1d732ee2c65dc2d339102540ffba8eea155f9addd977e88ecf26249c",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "variants",
+      "legacyParent": "system_gates",
+      "classification": "multi-registry-contribution",
+      "mappedKeys": [
+        "lore",
+        "canon",
+        "worldRules",
+        "traits",
+        "origins",
+        "characterPools",
+        "scenarioContext"
+      ],
+      "mergePolicyCoverage": [
+        "content/lore/tropes",
+        "content/canon",
+        "content/worldRules",
+        "content/traits/optionsA",
+        "content/traits/optionsB",
+        "content/origins",
+        "content/characterPools"
+      ]
+    },
+    "rawLegacyAliases": [
+      "guild_war"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "world-variant",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-parent-and-compatibility",
+        "compose-variant-contributions",
+        "resolve-merge-policy"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "b9f8d4b515be440d74a73229b0f2c2185604fcd13592fbcaf3403c960ff24afa"
+  }
+}

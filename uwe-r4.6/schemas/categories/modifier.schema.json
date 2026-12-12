@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "uwe://schemas/categories/modifier.schema.json",
+  "title": "UWE Modifier Package",
+  "description": "Modifier package with explicit scope, requirements and merge policy.",
+  "allOf": [
+    {
+      "$ref": "uwe://schemas/content-package.schema.json"
+    }
+  ],
+  "properties": {
+    "type": {
+      "const": "world-modifier"
+    },
+    "contributions": {
+      "type": "object",
+      "required": [
+        "modifier"
+      ],
+      "properties": {
+        "modifier": {
+          "type": "object",
+          "required": [
+            "scope",
+            "contributions"
+          ],
+          "properties": {
+            "scope": {
+              "enum": [
+                "world",
+                "foundation",
+                "variant",
+                "character",
+                "faction",
+                "progression",
+                "narrative",
+                "presentation",
+                "mixed"
+              ]
+            },
+            "contributions": {
+              "type": "object",
+              "minProperties": 1,
+              "additionalProperties": true
+            },
+            "compatibility": {
+              "$ref": "uwe://schemas/common-definitions.schema.json#/$defs/compatibility"
+            },
+            "conflicts": {
+              "$ref": "uwe://schemas/common-definitions.schema.json#/$defs/referenceList"
+            },
+            "requirements": {
+              "$ref": "uwe://schemas/common-definitions.schema.json#/$defs/referenceList"
+            },
+            "mergePolicy": {
+              "type": "object",
+              "additionalProperties": {
+                "enum": [
+                  "add",
+                  "extend",
+                  "replace",
+                  "override",
+                  "disable",
+                  "conflict"
+                ]
+              }
+            }
+          },
+          "additionalProperties": true
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "required": [
+    "type",
+    "contributions"
+  ],
+  "unevaluatedProperties": false
+}

@@ -1,0 +1,179 @@
+{
+  "id": "content.story-premises.nonhuman_rebirth",
+  "type": "story-premise",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Rebirth as a Non-Human",
+  "description": "The protagonist begins a new existence as a different species or form of life.",
+  "tags": [
+    "arrival",
+    "legacy-migrated",
+    "story-premises"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/story-premises/nonhuman_rebirth.json",
+    "legacyIds": [
+      "story-premises:nonhuman_rebirth"
+    ],
+    "legacyCategory": "story-premises",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Story premise remains distinct from a starting scenario; source composition directives are preserved.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "premise": {
+      "name": "Rebirth as a Non-Human",
+      "description": "The protagonist begins a new existence as a different species or form of life.",
+      "category": "arrival",
+      "categoryGroup": "special_conditions",
+      "compatibleWorlds": "*",
+      "requires": [],
+      "addsMechanics": [
+        "premise_nonhuman_rebirth"
+      ],
+      "conflictsWith": [],
+      "overrides": [],
+      "ruleDirectives": [],
+      "creationFields": [],
+      "compatibilityMode": "warning",
+      "parameters": {
+        "intensity": "moderate",
+        "scope": "global"
+      },
+      "legacyPayload": {
+        "id": "nonhuman_rebirth",
+        "name": "Rebirth as a Non-Human",
+        "description": "The protagonist begins a new existence as a different species or form of life.",
+        "type": "story_premise",
+        "category": "arrival",
+        "compatibleWorlds": "*",
+        "addsMechanics": [
+          "premise_nonhuman_rebirth"
+        ],
+        "tags": [
+          "arrival"
+        ],
+        "conflictsWith": [],
+        "requires": [],
+        "overrides": [],
+        "ruleDirectives": [],
+        "creationFields": [],
+        "categoryGroup": "special_conditions",
+        "compatibilityMode": "warning",
+        "parameters": {
+          "intensity": "moderate",
+          "scope": "global"
+        }
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "nonhuman_rebirth",
+      "kind": "story-premise",
+      "payload": {
+        "id": "nonhuman_rebirth",
+        "name": "Rebirth as a Non-Human",
+        "description": "The protagonist begins a new existence as a different species or form of life.",
+        "type": "story_premise",
+        "category": "arrival",
+        "compatibleWorlds": "*",
+        "addsMechanics": [
+          "premise_nonhuman_rebirth"
+        ],
+        "tags": [
+          "arrival"
+        ],
+        "conflictsWith": [],
+        "requires": [],
+        "overrides": [],
+        "ruleDirectives": [],
+        "creationFields": [],
+        "categoryGroup": "special_conditions",
+        "compatibilityMode": "warning",
+        "parameters": {
+          "intensity": "moderate",
+          "scope": "global"
+        }
+      },
+      "provenance": {
+        "legacyId": "nonhuman_rebirth",
+        "legacyCategory": "story-premise",
+        "sourceFile": "engine/world-composition.js",
+        "snapshotFile": "story-premises/nonhuman_rebirth.json",
+        "sourcePath": "",
+        "sourceHash": "f11b8a531627d2e5cbff7bd0aad61708af18c5607c9925ed8601732fe63930fc"
+      }
+    },
+    "sourceHash": "d0693e69c9e8a981fb7f51b4b519d42416caad7b417bf0f7ba0bb0a9cbb37d55",
+    "sourcePayloadHash": "f11b8a531627d2e5cbff7bd0aad61708af18c5607c9925ed8601732fe63930fc",
+    "legacyAliases": [
+      "nonhuman_rebirth"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "story-premises",
+      "sourceFile": "nonhuman_rebirth.json",
+      "sourceFields": [
+        "addsMechanics",
+        "category",
+        "categoryGroup",
+        "compatibilityMode",
+        "compatibleWorlds",
+        "conflictsWith",
+        "creationFields",
+        "description",
+        "id",
+        "name",
+        "overrides",
+        "parameters",
+        "requires",
+        "ruleDirectives",
+        "tags",
+        "type"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "141cd6920cfe13fc461438e756c922c2522c52ff9eb279845870d214ed888d42"
+  }
+}

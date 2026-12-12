@@ -1,0 +1,103 @@
+{
+  "id": "content.canon.sect_war_canon_2",
+  "type": "canon-entry",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "sect_war_canon_2",
+  "description": "",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/canon/sect_war_canon_2.json",
+    "legacyIds": [
+      "canon:sect_war_canon_2"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5a-direct-text-semantic-adapter-v1",
+    "notes": [
+      "Original source record retained without field loss in extensions.migrationRecord.",
+      "Authority/domain/category defaults are explicitly marked as migration classifications, not asserted source facts."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Legacy compatibility was not inferred where no explicit structured references existed."
+    ]
+  },
+  "contributions": {
+    "entry": {
+      "key": "sect_war_canon_2",
+      "statement": "Battlefield promotions decide who rises and who dies.",
+      "authority": "provisional",
+      "scope": "variant",
+      "source": {
+        "type": "legacy-migration",
+        "id": "sect_war"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "sect_war_canon_2",
+      "kind": "definition",
+      "payload": {
+        "text": "Battlefield promotions decide who rises and who dies.",
+        "scope": "variant"
+      },
+      "provenance": {
+        "legacyId": "sect_war",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/sect_war.json",
+        "sourcePath": "lore.canon.items[1]",
+        "sourceHash": "7d689ccfb319a85c934fed3c5e0290dc98def1eb55d782c738bf782d2cee60ec"
+      }
+    },
+    "sourceHash": "872cc6e90049ca5fec9bcded43f68ffb3d847e104f3054589e066c525dca6c8f",
+    "sourcePayloadHash": "f9ebb8dc3111dcb7a5d9c53e8eea75a92f321e6fd31832361a4cc5abd3b86a69",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "canon",
+      "contributionKey": "entry",
+      "classification": "direct-text-field"
+    },
+    "rawLegacyAliases": [
+      "sect_war_canon_2"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "knowledge",
+      "subtype": null,
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "scope"
+        ],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-authority-and-scope",
+        "retrieve-context",
+        "apply-canon-or-lore-constraint",
+        "record-knowledge-reference"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "7088dd87283bd4a663bf666939e8ab06fc7dbd7c7c17bc91b973de8715bb615b"
+  }
+}

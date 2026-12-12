@@ -1,0 +1,68 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import assert from 'node:assert/strict';
+import crypto from 'node:crypto';
+import {fileURLToPath} from 'node:url';
+import {createRequire} from 'node:module';
+const require=createRequire(import.meta.url);
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../..');
+const {UWELibraryRegistry,UWESchemaValidator}=require('../../engine/library-registry.js');
+const hash=v=>crypto.createHash('sha256').update(JSON.stringify(v)).digest('hex');
+const read=p=>JSON.parse(fs.readFileSync(path.join(root,p),'utf8'));
+const sourceDir='libraries/content/narrative-profiles';
+const outDir='libraries/packages/content-adapted/narrative-profiles';
+const sourceFiles=fs.readdirSync(path.join(root,sourceDir)).filter(f=>f.endsWith('.json')).sort();
+const packages=fs.readdirSync(path.join(root,outDir)).filter(f=>f.endsWith('.json')).sort().map(f=>read(`${outDir}/${f}`));
+assert.equal(sourceFiles.length,17,'all 17 legacy narrative profile records are present');
+assert.equal(packages.length,17,'all 17 profiles receive canonical packages');
+const index=read('schemas/schema-index.json');
+const schemas={};
+for(const file of ['content-package.schema.json','common-definitions.schema.json','cross-reference.schema.json'])schemas[file]=read(`schemas/${file}`);
+for(const entry of Object.values(index.categories)){const schema=read(`schemas/${entry.schema}`);schemas[entry.schema]=schema;schemas[path.basename(entry.schema)]=schema;}
+const registry=new UWELibraryRegistry({validator:new UWESchemaValidator(schemas),schemaIndex:index});
+const sourceById=new Map(sourceFiles.map(file=>{const raw=read(`${sourceDir}/${file}`);return [String(raw.provenance?.legacyId||raw.id),{file,raw}]}));
+let controls=0,controlProfiles=0,metadataOnly=0;
+for(const pkg of packages){
+ assert.equal(pkg.type,'narrative-profile');
+ assert.match(pkg.id,/^content\.narrative-profiles\./);
+ const legacy=pkg.extensions.legacyAliases[0];
+ const src=sourceById.get(legacy);assert.ok(src,`source record exists for ${legacy}`);
+ assert.equal(pkg.extensions.sourceHash,hash(src.raw),`${legacy} full H5.2 source record hash`);
+ assert.equal(pkg.extensions.migrationRecord.id,src.raw.id,`${legacy} full source record preserved`);
+ assert.deepEqual(pkg.extensions.migrationRecord.payload,src.raw.payload,`${legacy} payload preserved exactly`);
+ const snapshot=read(`libraries/legacy-snapshots/narrative/${legacy}.json`);
+ assert.deepEqual(src.raw.payload,snapshot.payload,`${legacy} H5.2 payload matches H5.1 snapshot`);
+ assert.equal(pkg.extensions.adapter.snapshotPayloadHash,hash(snapshot.payload));
+ const profile=pkg.contributions.profile;
+ assert.equal(profile.name,src.raw.payload.name);
+ assert.equal(profile.voice,'unspecified','required voice is an explicit placeholder, not fabricated source data');
+ assert.equal(profile.adapterMetadata.voiceValueIsPlaceholder,true);
+ assert.deepEqual(profile.controls,src.raw.payload.controls||{},`${legacy} controls preserved without reinterpretation`);
+ assert.deepEqual(pkg.tags,src.raw.payload.tags||[]);
+ assert.equal(pkg.provenance.legacyIds[0],`narrative-profile:${legacy}`);
+ assert.equal(pkg.contributions.mechanics,undefined,'narrative profile cannot contribute world mechanics');
+ assert.equal(pkg.contributions.rules,undefined,'narrative profile cannot contribute world rules');
+ controls+=Object.keys(profile.controls).length;
+ if(Object.keys(profile.controls).length)controlProfiles++;else metadataOnly++;
+ const result=registry.validatePackage(pkg,{requireSchema:true});
+ assert.equal(result.valid,true,`${pkg.id}: ${JSON.stringify(result.errors)}`);
+ registry.register(pkg,{requireSchema:true});
+}
+assert.equal(registry.packages.size,17);
+assert.equal(controls,25,'all legacy numeric narrative controls preserved');
+assert.equal(controlProfiles,8);
+assert.equal(metadataOnly,9,'metadata-only styles remain available without invented controls');
+assert.equal(index.registryMappings.narrative,'narrative-profile');
+const report=read('libraries/migration/h5.5d/NARRATIVE-PROFILE-ADAPTER-REPORT.json');
+assert.equal(report.sourceCount,17);assert.equal(report.adapted,17);assert.equal(report.controlMetricCount,25);
+const aliases=read('libraries/migration/h5.5d/NARRATIVE-PROFILE-ALIASES.json');
+assert.equal(Object.keys(aliases.aliases).length,17);
+// Deterministic output: running the adapter twice must produce byte-identical package JSON.
+const before=packages.map(p=>JSON.stringify(p));
+await import('../../scripts/build-h5.5d-narrative-profile-adapters.mjs?repro=1');
+const after=fs.readdirSync(path.join(root,outDir)).filter(f=>f.endsWith('.json')).sort().map(f=>JSON.stringify(read(`${outDir}/${f}`)));
+assert.deepEqual(after,before,'adapter output is deterministic');
+// Runtime activation is intentionally not changed by migration adapter work.
+assert.equal(read('manifest/package-catalog.json').packages.filter(x=>x.status==='active').length,0);assert.equal(read('manifest/package-catalog.json').packages.length,172);
+assert.equal(read('manifest/package-lock.json').packages.length,172);
+console.log('H5.5d narrative-profile adapters: PASS — 17/17 strict schema-valid packages; 8 control profiles/25 controls; 9 metadata-only styles; H5.1 snapshot parity, source hashes, presentation-only boundary and deterministic output verified.');

@@ -1,0 +1,150 @@
+{
+  "id": "content.foundations.scifi",
+  "type": "foundation",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Sci-Fi",
+  "description": "Technology, advanced societies, space and frontier systems.",
+  "tags": [
+    "technology",
+    "space",
+    "future"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/foundations/scifi.json",
+    "legacyIds": [
+      "foundations:scifi"
+    ],
+    "legacyCategory": "foundation",
+    "transformation": "h5.5b-foundation-adapter-v1",
+    "notes": [
+      "Legacy source does not define an explicit world-model classification; model=custom is a conservative schema-required migration classification.",
+      "Legacy source does not define a structured capability list; capabilities is intentionally empty rather than inferred.",
+      "Original record is retained in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No compatibility constraints were inferred from descriptive tags."
+    ]
+  },
+  "contributions": {
+    "worldModel": {
+      "model": "custom",
+      "description": "Technology, advanced societies, space and frontier systems.",
+      "assumptions": []
+    },
+    "capabilities": [],
+    "defaultProgression": [
+      {
+        "id": "content.progression-frameworks.scifi",
+        "role": "foundation-default-framework",
+        "notes": "Legacy reference 'technical_mastery' retained as an alias; bound to this foundation's extracted framework. This is a framework-level binding, not semantic equivalence of track labels."
+      },
+      {
+        "id": "content.progression-frameworks.scifi",
+        "role": "foundation-default-framework",
+        "notes": "Legacy reference 'social_reputation' retained as an alias; bound to this foundation's extracted framework. This is a framework-level binding, not semantic equivalence of track labels."
+      }
+    ]
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "scifi",
+      "kind": "foundation",
+      "payload": {
+        "id": "scifi",
+        "name": "Sci-Fi",
+        "description": "Technology, advanced societies, space and frontier systems.",
+        "legacyPresetId": "scifi",
+        "tags": [
+          "technology",
+          "space",
+          "future"
+        ],
+        "progression": [
+          "technical_mastery",
+          "social_reputation"
+        ],
+        "status": "active"
+      },
+      "provenance": {
+        "legacyId": "scifi",
+        "legacyCategory": "active-foundation",
+        "sourceFile": "engine/world-composition.js",
+        "snapshotFile": "foundations/scifi.json",
+        "sourcePath": "",
+        "sourceHash": "aa58e2af755f338a3771ee480201257d48efb492d4329f0fa58d164d6faeb3b4"
+      }
+    },
+    "sourceHash": "827a94bde1ad0004ad099b1371a9b787304e520c12c498855547202e74d8cf04",
+    "sourcePayloadHash": "aa58e2af755f338a3771ee480201257d48efb492d4329f0fa58d164d6faeb3b4",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "foundations",
+      "classification": "conservative-foundation-envelope",
+      "unclassifiedFields": [
+        "worldModel.model",
+        "worldModel.assumptions",
+        "capabilities"
+      ]
+    },
+    "legacyStatus": "active",
+    "rawLegacyAliases": [
+      "scifi"
+    ],
+    "h5_6a": {
+      "progressionReferenceBindings": [
+        {
+          "legacyReference": "technical_mastery",
+          "canonicalFramework": "content.progression-frameworks.scifi",
+          "semanticEquivalence": false
+        },
+        {
+          "legacyReference": "social_reputation",
+          "canonicalFramework": "content.progression-frameworks.scifi",
+          "semanticEquivalence": false
+        }
+      ]
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "world-foundation",
+      "subtype": null,
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "progression"
+        ],
+        "keywordCandidates": {
+          "tags": [
+            "spatial"
+          ],
+          "candidateEffectFamilies": [
+            "spatial"
+          ],
+          "evidence": "name-description-and-preserved-payload-keyword-match"
+        }
+      },
+      "executionLifecycle": [
+        "validate-foundation-capabilities",
+        "compose-world-model",
+        "expose-foundation-rules"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "95b0ef09dc97c81424079058734369ca886a5059ade4e3e064fefb4ad671f36e"
+  }
+}

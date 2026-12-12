@@ -1,0 +1,1330 @@
+{
+  "id": "content.legacy-preset-bundles.shounen",
+  "type": "legacy-preset-bundle",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Rising Star Academy",
+  "description": "Young protagonists with rapid growth potential, team bonds, tournament arcs, and ever-rising stakes in a world where effort and determination override natural talent.",
+  "tags": [
+    "legacy-migrated",
+    "archival-bundle",
+    "non-activating"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/legacy-presets/shounen.json",
+    "legacyIds": [
+      "legacy-presets:shounen"
+    ],
+    "legacyCategory": "legacy-bundle",
+    "transformation": "h5.5g-legacy-preset-bundle-bridge-v1",
+    "notes": [
+      "This is an archival compatibility bundle, not a canonical foundation and not eligible for automatic runtime activation.",
+      "Its original fields are preserved and each field path is linked to the H5.2 extraction destination map.",
+      "Foundation mapping is explicit and may be ambiguous or intentionally absent."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Legacy bundle must not be silently substituted for a current foundation."
+    ]
+  },
+  "contributions": {
+    "bundle": {
+      "legacyPresetId": "shounen",
+      "genre": "Shounen / Action-Adventure",
+      "foundationResolution": {
+        "status": "unmapped-by-design",
+        "candidates": [],
+        "note": "This legacy preset is a genre/narrative or temporal framework, not a standalone foundation in the current foundation library."
+      },
+      "calendarRef": "content.calendars.shounen",
+      "sourceFields": [
+        "attributes",
+        "calendar",
+        "defaultRules",
+        "description",
+        "factionRanks",
+        "genre",
+        "id",
+        "lore",
+        "name",
+        "narrationDirective",
+        "origins",
+        "progression",
+        "resources",
+        "traits"
+      ],
+      "fieldDestinations": [
+        {
+          "sourcePath": "",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_shounen",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "attributes[0].base",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "shounen_strength",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[0].id",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "shounen_strength",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[0].name",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "shounen_strength",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[0]",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "shounen_strength",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[1].base",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "shounen_agility",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[1].id",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "shounen_agility",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[1].name",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "shounen_agility",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[1]",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "shounen_agility",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[2].base",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "shounen_stamina",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[2].id",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "shounen_stamina",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[2].name",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "shounen_stamina",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[2]",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "shounen_stamina",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[3].base",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "shounen_spirit",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[3].id",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "shounen_spirit",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[3].name",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "shounen_spirit",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[3]",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "shounen_spirit",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_shounen",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "calendar.daysPerYear",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "shounen_calendar",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "calendar.minutesPerDay",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "shounen_calendar",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "calendar.startYear",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "shounen_calendar",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "calendar",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "shounen_calendar",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "defaultRules",
+          "destinationCollection": "world-rules",
+          "destinationRecordId": "shounen_default_rules",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "description",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_shounen",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "factionRanks[0]",
+          "destinationCollection": "faction-ranks",
+          "destinationRecordId": "progression_shounen_rank_1",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "factionRanks[1]",
+          "destinationCollection": "faction-ranks",
+          "destinationRecordId": "progression_shounen_rank_2",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "factionRanks[2]",
+          "destinationCollection": "faction-ranks",
+          "destinationRecordId": "progression_shounen_rank_3",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "factionRanks[3]",
+          "destinationCollection": "faction-ranks",
+          "destinationRecordId": "progression_shounen_rank_4",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "factionRanks[4]",
+          "destinationCollection": "faction-ranks",
+          "destinationRecordId": "progression_shounen_rank_5",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "factionRanks[5]",
+          "destinationCollection": "faction-ranks",
+          "destinationRecordId": "progression_shounen_rank_6",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "factionRanks",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_shounen",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "genre",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_shounen",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "id",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_shounen",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "lore.canon[0]",
+          "destinationCollection": "canon",
+          "destinationRecordId": "shounen_canon_1",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "lore.canon[1]",
+          "destinationCollection": "canon",
+          "destinationRecordId": "shounen_canon_2",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "lore.canon[2]",
+          "destinationCollection": "canon",
+          "destinationRecordId": "shounen_canon_3",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "lore.canon[3]",
+          "destinationCollection": "canon",
+          "destinationRecordId": "shounen_canon_4",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "lore.canon[4]",
+          "destinationCollection": "canon",
+          "destinationRecordId": "shounen_canon_5",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "lore.canon",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_shounen",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "lore.premise",
+          "destinationCollection": "lore",
+          "destinationRecordId": "shounen_premise",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "lore.rules[0]",
+          "destinationCollection": "world-rules",
+          "destinationRecordId": "shounen_rule_1",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "lore.rules[1]",
+          "destinationCollection": "world-rules",
+          "destinationRecordId": "shounen_rule_2",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "lore.rules[2]",
+          "destinationCollection": "world-rules",
+          "destinationRecordId": "shounen_rule_3",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "lore.rules[3]",
+          "destinationCollection": "world-rules",
+          "destinationRecordId": "shounen_rule_4",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "lore.rules[4]",
+          "destinationCollection": "world-rules",
+          "destinationRecordId": "shounen_rule_5",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "lore.rules",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_shounen",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "lore.tone",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_shounen",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "lore.tropes[0]",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_shounen",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "lore.tropes[1]",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_shounen",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "lore.tropes[2]",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_shounen",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "lore.tropes[3]",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_shounen",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "lore.tropes[4]",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_shounen",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "lore.tropes",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_shounen",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "lore",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_shounen",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "name",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_shounen",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "narrationDirective",
+          "destinationCollection": "narrative-conventions",
+          "destinationRecordId": "shounen_narration",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[0].name",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_shounen_origin_1",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[0].resources.spirit_points",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_shounen_origin_1",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[0].resources.team_bond",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_shounen_origin_1",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[0].resources",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_shounen_origin_1",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[0].stage",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_shounen_origin_1",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[0]",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_shounen_origin_1",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[1].name",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_shounen_origin_2",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[1].resources.spirit_points",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_shounen_origin_2",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[1].resources.team_bond",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_shounen_origin_2",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[1].resources",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_shounen_origin_2",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[1].stage",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_shounen_origin_2",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[1]",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_shounen_origin_2",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[2].name",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_shounen_origin_3",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[2].resources.spirit_points",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_shounen_origin_3",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[2].resources",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_shounen_origin_3",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[2].stage",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_shounen_origin_3",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[2]",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_shounen_origin_3",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_shounen",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "progression.baseNeed",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_shounen",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.name",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_shounen",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages[0].name",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_shounen",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages[0]",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_shounen",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages[1].name",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_shounen",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages[1]",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_shounen",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages[2].name",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_shounen",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages[2]",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_shounen",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages[3].name",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_shounen",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages[3]",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_shounen",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages[4].name",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_shounen",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages[4]",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_shounen",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages[5].name",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_shounen",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages[5]",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_shounen",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages[6].name",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_shounen",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages[6]",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_shounen",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages[7].name",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_shounen",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages[7]",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_shounen",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_shounen",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_shounen",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "resources[0].id",
+          "destinationCollection": "resources",
+          "destinationRecordId": "shounen_spirit_points",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "resources[0].name",
+          "destinationCollection": "resources",
+          "destinationRecordId": "shounen_spirit_points",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "resources[0].start",
+          "destinationCollection": "resources",
+          "destinationRecordId": "shounen_spirit_points",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "resources[0]",
+          "destinationCollection": "resources",
+          "destinationRecordId": "shounen_spirit_points",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "resources[1].id",
+          "destinationCollection": "resources",
+          "destinationRecordId": "shounen_team_bond",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "resources[1].name",
+          "destinationCollection": "resources",
+          "destinationRecordId": "shounen_team_bond",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "resources[1].start",
+          "destinationCollection": "resources",
+          "destinationRecordId": "shounen_team_bond",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "resources[1]",
+          "destinationCollection": "resources",
+          "destinationRecordId": "shounen_team_bond",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "resources",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_shounen",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "traits.labelA",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "shounen_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.labelB",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "shounen_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[0].id",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "shounen_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[0].mult",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "shounen_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[0].name",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "shounen_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[0].weight",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "shounen_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[0]",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "shounen_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[1].id",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "shounen_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[1].mult",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "shounen_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[1].name",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "shounen_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[1].weight",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "shounen_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[1]",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "shounen_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[2].id",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "shounen_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[2].mult",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "shounen_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[2].name",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "shounen_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[2].weight",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "shounen_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[2]",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "shounen_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "shounen_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[0].id",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "shounen_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[0].mult",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "shounen_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[0].name",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "shounen_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[0].weight",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "shounen_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[0]",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "shounen_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[1].id",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "shounen_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[1].mult",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "shounen_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[1].name",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "shounen_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[1].weight",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "shounen_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[1]",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "shounen_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[2].id",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "shounen_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[2].mult",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "shounen_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[2].name",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "shounen_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[2].weight",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "shounen_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[2]",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "shounen_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "shounen_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "shounen_traits",
+          "classification": "semantic"
+        }
+      ],
+      "legacyPayload": {
+        "id": "shounen",
+        "name": "Rising Star Academy",
+        "genre": "Shounen / Action-Adventure",
+        "description": "Young protagonists with rapid growth potential, team bonds, tournament arcs, and ever-rising stakes in a world where effort and determination override natural talent.",
+        "defaultRules": "Growth through effort and battle is rapid; teamwork, resolve, and never-giving-up attitudes are the real power source. Rank is earned, not inherited.",
+        "narrationDirective": "Write with shounen energy: highlight training arcs, team camaraderie, determination-fueled comebacks, tournament hype, and rivals who become friends. Keep the tone earnest, hot-blooded, and forward-moving.",
+        "lore": {
+          "premise": "In a world where awakened abilities are ranked by academies and guilds, a new generation of students and rookies strives to climb from unknown to legend. Train hard, bond with teammates, face ever-stronger rivals, and never back down.",
+          "canon": [
+            "Awakened abilities are ranked from lowest to highest; anyone can grow with training and determination.",
+            "Academies, guilds and teams are the main social units; teamwork multiplies effectiveness.",
+            "Tournaments, rank exams and boss raids are the proving grounds where reputations are made.",
+            "Rivals push each other past their limits; today’s enemy may be tomorrow’s ally.",
+            "A hidden final threat looms beyond the known ranks, waiting for the next generation to rise."
+          ],
+          "rules": [
+            "Power grows through effort, training and combat experience — not just innate talent.",
+            "Team bonds matter; a coordinated team beats a lone strong fighter.",
+            "Ranks and exams gate progress; you must prove yourself to advance.",
+            "Determination in a pinch can unlock a new level of ability (but has limits).",
+            "Rivals and mentors both shape growth; respect them even in competition."
+          ],
+          "tone": "Hot-blooded, earnest, fast-paced with rising stakes",
+          "tropes": [
+            "Training arc",
+            "Tournament arc",
+            "Rival becomes friend",
+            "Hidden potential awakens",
+            "Never give up"
+          ]
+        },
+        "calendar": {
+          "minutesPerDay": 1440,
+          "daysPerYear": 365,
+          "startYear": 2026
+        },
+        "progression": {
+          "name": "Rank",
+          "baseNeed": 100,
+          "stages": [
+            {
+              "name": "Rank F"
+            },
+            {
+              "name": "Rank E"
+            },
+            {
+              "name": "Rank D"
+            },
+            {
+              "name": "Rank C"
+            },
+            {
+              "name": "Rank B"
+            },
+            {
+              "name": "Rank A"
+            },
+            {
+              "name": "Rank S"
+            },
+            {
+              "name": "Transcendent"
+            }
+          ]
+        },
+        "traits": {
+          "labelA": "Awakened Gift",
+          "labelB": "Fighter Spirit",
+          "optionsA": [
+            {
+              "id": "combat_instinct",
+              "name": "Combat Instinct",
+              "mult": 1.2,
+              "weight": 10
+            },
+            {
+              "id": "spirit_sense",
+              "name": "Spirit Sensing",
+              "mult": 1.15,
+              "weight": 9
+            },
+            {
+              "id": "rapid_growth",
+              "name": "Rapid Growth Potential",
+              "mult": 1.25,
+              "weight": 8
+            }
+          ],
+          "optionsB": [
+            {
+              "id": "teamwork",
+              "name": "Team Coordination",
+              "mult": 1.15,
+              "weight": 10
+            },
+            {
+              "id": "willpower",
+              "name": "Unbreakable Will",
+              "mult": 1.2,
+              "weight": 9
+            },
+            {
+              "id": "rival_drive",
+              "name": "Rivalry Spark",
+              "mult": 1.1,
+              "weight": 10
+            }
+          ]
+        },
+        "attributes": [
+          {
+            "id": "strength",
+            "name": "Strength",
+            "base": 10
+          },
+          {
+            "id": "agility",
+            "name": "Agility",
+            "base": 10
+          },
+          {
+            "id": "stamina",
+            "name": "Stamina",
+            "base": 10
+          },
+          {
+            "id": "spirit",
+            "name": "Spirit",
+            "base": 10
+          }
+        ],
+        "resources": [
+          {
+            "id": "spirit_points",
+            "name": "Spirit Points",
+            "start": 100
+          },
+          {
+            "id": "team_bond",
+            "name": "Team Bond",
+            "start": 10
+          }
+        ],
+        "factionRanks": [
+          "Rookie",
+          "Trainee",
+          "Member",
+          "Elite",
+          "Captain",
+          "Legend"
+        ],
+        "origins": [
+          {
+            "name": "Late Bloomer Student",
+            "stage": 0,
+            "resources": {
+              "spirit_points": 80,
+              "team_bond": 5
+            }
+          },
+          {
+            "name": "Prodigy Transfer",
+            "stage": 1,
+            "resources": {
+              "spirit_points": 150,
+              "team_bond": 8
+            }
+          },
+          {
+            "name": "Orphan with Hidden Gift",
+            "stage": 1,
+            "resources": {
+              "spirit_points": 200
+            }
+          }
+        ]
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "shounen",
+      "kind": "legacy-bundle",
+      "payload": {
+        "id": "shounen",
+        "name": "Rising Star Academy",
+        "genre": "Shounen / Action-Adventure",
+        "description": "Young protagonists with rapid growth potential, team bonds, tournament arcs, and ever-rising stakes in a world where effort and determination override natural talent.",
+        "defaultRules": "Growth through effort and battle is rapid; teamwork, resolve, and never-giving-up attitudes are the real power source. Rank is earned, not inherited.",
+        "narrationDirective": "Write with shounen energy: highlight training arcs, team camaraderie, determination-fueled comebacks, tournament hype, and rivals who become friends. Keep the tone earnest, hot-blooded, and forward-moving.",
+        "lore": {
+          "premise": "In a world where awakened abilities are ranked by academies and guilds, a new generation of students and rookies strives to climb from unknown to legend. Train hard, bond with teammates, face ever-stronger rivals, and never back down.",
+          "canon": [
+            "Awakened abilities are ranked from lowest to highest; anyone can grow with training and determination.",
+            "Academies, guilds and teams are the main social units; teamwork multiplies effectiveness.",
+            "Tournaments, rank exams and boss raids are the proving grounds where reputations are made.",
+            "Rivals push each other past their limits; today’s enemy may be tomorrow’s ally.",
+            "A hidden final threat looms beyond the known ranks, waiting for the next generation to rise."
+          ],
+          "rules": [
+            "Power grows through effort, training and combat experience — not just innate talent.",
+            "Team bonds matter; a coordinated team beats a lone strong fighter.",
+            "Ranks and exams gate progress; you must prove yourself to advance.",
+            "Determination in a pinch can unlock a new level of ability (but has limits).",
+            "Rivals and mentors both shape growth; respect them even in competition."
+          ],
+          "tone": "Hot-blooded, earnest, fast-paced with rising stakes",
+          "tropes": [
+            "Training arc",
+            "Tournament arc",
+            "Rival becomes friend",
+            "Hidden potential awakens",
+            "Never give up"
+          ]
+        },
+        "calendar": {
+          "minutesPerDay": 1440,
+          "daysPerYear": 365,
+          "startYear": 2026
+        },
+        "progression": {
+          "name": "Rank",
+          "baseNeed": 100,
+          "stages": [
+            {
+              "name": "Rank F"
+            },
+            {
+              "name": "Rank E"
+            },
+            {
+              "name": "Rank D"
+            },
+            {
+              "name": "Rank C"
+            },
+            {
+              "name": "Rank B"
+            },
+            {
+              "name": "Rank A"
+            },
+            {
+              "name": "Rank S"
+            },
+            {
+              "name": "Transcendent"
+            }
+          ]
+        },
+        "traits": {
+          "labelA": "Awakened Gift",
+          "labelB": "Fighter Spirit",
+          "optionsA": [
+            {
+              "id": "combat_instinct",
+              "name": "Combat Instinct",
+              "mult": 1.2,
+              "weight": 10
+            },
+            {
+              "id": "spirit_sense",
+              "name": "Spirit Sensing",
+              "mult": 1.15,
+              "weight": 9
+            },
+            {
+              "id": "rapid_growth",
+              "name": "Rapid Growth Potential",
+              "mult": 1.25,
+              "weight": 8
+            }
+          ],
+          "optionsB": [
+            {
+              "id": "teamwork",
+              "name": "Team Coordination",
+              "mult": 1.15,
+              "weight": 10
+            },
+            {
+              "id": "willpower",
+              "name": "Unbreakable Will",
+              "mult": 1.2,
+              "weight": 9
+            },
+            {
+              "id": "rival_drive",
+              "name": "Rivalry Spark",
+              "mult": 1.1,
+              "weight": 10
+            }
+          ]
+        },
+        "attributes": [
+          {
+            "id": "strength",
+            "name": "Strength",
+            "base": 10
+          },
+          {
+            "id": "agility",
+            "name": "Agility",
+            "base": 10
+          },
+          {
+            "id": "stamina",
+            "name": "Stamina",
+            "base": 10
+          },
+          {
+            "id": "spirit",
+            "name": "Spirit",
+            "base": 10
+          }
+        ],
+        "resources": [
+          {
+            "id": "spirit_points",
+            "name": "Spirit Points",
+            "start": 100
+          },
+          {
+            "id": "team_bond",
+            "name": "Team Bond",
+            "start": 10
+          }
+        ],
+        "factionRanks": [
+          "Rookie",
+          "Trainee",
+          "Member",
+          "Elite",
+          "Captain",
+          "Legend"
+        ],
+        "origins": [
+          {
+            "name": "Late Bloomer Student",
+            "stage": 0,
+            "resources": {
+              "spirit_points": 80,
+              "team_bond": 5
+            }
+          },
+          {
+            "name": "Prodigy Transfer",
+            "stage": 1,
+            "resources": {
+              "spirit_points": 150,
+              "team_bond": 8
+            }
+          },
+          {
+            "name": "Orphan with Hidden Gift",
+            "stage": 1,
+            "resources": {
+              "spirit_points": 200
+            }
+          }
+        ]
+      },
+      "provenance": {
+        "legacyId": "shounen",
+        "legacyCategory": "legacy-preset",
+        "sourceFile": "data/presets.js",
+        "snapshotFile": "legacy-presets/shounen.json",
+        "sourcePath": "",
+        "sourceHash": "d44e3b789f94d0eb635d92c73863f894213525bcbd52b54547f1acc99e7b906e"
+      }
+    },
+    "sourceHash": "2a7c496cb3faedaead1e1a7522d55a6176ebd8d05838e189120e2c6ab4810ec2",
+    "sourcePayloadHash": "d44e3b789f94d0eb635d92c73863f894213525bcbd52b54547f1acc99e7b906e",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "legacy-presets",
+      "sourceFile": "shounen.json",
+      "sourceFields": [
+        "attributes",
+        "calendar",
+        "defaultRules",
+        "description",
+        "factionRanks",
+        "genre",
+        "id",
+        "lore",
+        "name",
+        "narrationDirective",
+        "origins",
+        "progression",
+        "resources",
+        "traits"
+      ],
+      "fieldMappingCount": 138,
+      "fieldMappingClassification": {
+        "semantic": 115,
+        "preserved": 23
+      }
+    },
+    "rawLegacyAliases": [
+      "shounen"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "composition",
+      "subtype": null,
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "attributes",
+          "progression",
+          "resources"
+        ],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-dependencies",
+        "validate-composition",
+        "compose-deterministically",
+        "emit-conflict-diagnostics"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "b197f2bf6997a4b2f61bd14a7f578399fa7edd4f4865299bd0f79916ad7b76b5"
+  }
+}

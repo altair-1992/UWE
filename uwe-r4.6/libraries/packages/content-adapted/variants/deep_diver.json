@@ -1,0 +1,367 @@
+{
+  "id": "content.variants.deep_diver",
+  "type": "variant",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Deep Diver",
+  "description": "The pressure down here will crush you — if the things in the dark don't first.",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/variants/deep_diver.json",
+    "legacyIds": [
+      "variants:deep_diver"
+    ],
+    "legacyCategory": "variant-package-contribution",
+    "transformation": "h5.5b-variant-multi-registry-adapter-v1",
+    "notes": [
+      "Legacy mainId was resolved by exact match to one foundation legacyPresetId.",
+      "Legacy append/replace modes were translated to explicit merge policies where present; unspecified merge behavior defaults to conflict.",
+      "Skin data is retained as presentation; original record remains in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [
+    {
+      "id": "content.foundations.seafaring",
+      "optional": false,
+      "reason": "Resolved legacy mainId parent foundation."
+    }
+  ],
+  "compatibility": {
+    "foundations": [
+      "content.foundations.seafaring"
+    ],
+    "notes": [
+      "Resolved from legacy mainId 'seafaring'."
+    ]
+  },
+  "contributions": {
+    "parentFoundations": [
+      "content.foundations.seafaring"
+    ],
+    "mergePolicy": {
+      "content/lore/tropes": "replace",
+      "content/canon": "add",
+      "content/worldRules": "add",
+      "content/traits/optionsA": "add",
+      "content/traits/optionsB": "add",
+      "content/origins": "add",
+      "content/characterPools": "extend"
+    },
+    "content": {
+      "lore": {
+        "premise": "You dive in pressurized bells and brass suits to recover wrecks from the crushing deep. The surface world pays well for what you bring up — if you survive the return.",
+        "tone": "Crushing depth, salvage desperation, surface indifference.",
+        "tropes": {
+          "mode": "replace",
+          "items": [
+            "Diving bell",
+            "Brass diving suit",
+            "Wreck salvage",
+            "The bends"
+          ]
+        }
+      },
+      "canon": {
+        "mode": "append",
+        "items": [
+          "Deep diving requires brass suits, air hoses, and endless patience.",
+          "The deep holds wrecks older than any nation, guarded by pressure and dark.",
+          "The bends kill more divers than sea monsters do."
+        ]
+      },
+      "worldRules": {
+        "mode": "append",
+        "items": [
+          "Ascending too fast causes the bends — joint pain, paralysis, death.",
+          "Deep wrecks are unstable; a shifting beam can trap you forever."
+        ]
+      },
+      "traits": {
+        "labelA": "Dive Role",
+        "labelB": "Depth Tolerance",
+        "optionsA": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "bell_tender",
+              "name": "Bell Tender",
+              "mult": 1.1,
+              "weight": 10
+            },
+            {
+              "id": "suit_diver",
+              "name": "Suit Diver",
+              "mult": 1.2,
+              "weight": 8
+            }
+          ]
+        },
+        "optionsB": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "wreck_map",
+              "name": "Wreck Map Holder",
+              "mult": 1.15,
+              "weight": 9
+            },
+            {
+              "id": "bends_survivor",
+              "name": "Bends Survivor",
+              "mult": 1.05,
+              "weight": 14
+            }
+          ]
+        }
+      },
+      "origins": {
+        "mode": "append",
+        "items": [
+          {
+            "name": "Apprentice Diver",
+            "stage": 0,
+            "resources": {}
+          },
+          {
+            "name": "Salvage Captain",
+            "stage": 1,
+            "resources": {}
+          }
+        ]
+      },
+      "characterPools": {
+        "bodies": [
+          "Pressure-Strong Frame",
+          "Dive-Hardened Build"
+        ],
+        "aptitudes": [
+          "Deep Navigation",
+          "Wreck Appraisal"
+        ],
+        "techniques": [
+          "Air Hose Cut",
+          "Heavy Lift"
+        ],
+        "professions": [
+          "Deep Diver",
+          "Salvage Master"
+        ],
+        "regions": [
+          "Deep Trench",
+          "Wreck Field"
+        ],
+        "places": [
+          "Diving Bell Station",
+          "Decompression Chamber"
+        ]
+      },
+      "scenarioContext": {
+        "tagline": "The pressure down here will crush you — if the things in the dark don't first.",
+        "worldName": "Azure Reach — Deep Diver"
+      }
+    }
+  },
+  "presentation": {
+    "skin": {
+      "badge": "🤿",
+      "titles": {
+        "start": "Deep Diver"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "deep_diver",
+      "kind": "variant-package-contribution",
+      "payload": {
+        "id": "deep_diver",
+        "name": "Deep Diver",
+        "tagline": "The pressure down here will crush you — if the things in the dark don't first.",
+        "worldName": "Azure Reach — Deep Diver",
+        "lore": {
+          "premise": "You dive in pressurized bells and brass suits to recover wrecks from the crushing deep. The surface world pays well for what you bring up — if you survive the return.",
+          "canon": {
+            "mode": "append",
+            "items": [
+              "Deep diving requires brass suits, air hoses, and endless patience.",
+              "The deep holds wrecks older than any nation, guarded by pressure and dark.",
+              "The bends kill more divers than sea monsters do."
+            ]
+          },
+          "rules": {
+            "mode": "append",
+            "items": [
+              "Ascending too fast causes the bends — joint pain, paralysis, death.",
+              "Deep wrecks are unstable; a shifting beam can trap you forever."
+            ]
+          },
+          "tone": "Crushing depth, salvage desperation, surface indifference.",
+          "tropes": {
+            "mode": "replace",
+            "items": [
+              "Diving bell",
+              "Brass diving suit",
+              "Wreck salvage",
+              "The bends"
+            ]
+          }
+        },
+        "traits": {
+          "labelA": "Dive Role",
+          "labelB": "Depth Tolerance",
+          "optionsA": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "bell_tender",
+                "name": "Bell Tender",
+                "mult": 1.1,
+                "weight": 10
+              },
+              {
+                "id": "suit_diver",
+                "name": "Suit Diver",
+                "mult": 1.2,
+                "weight": 8
+              }
+            ]
+          },
+          "optionsB": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "wreck_map",
+                "name": "Wreck Map Holder",
+                "mult": 1.15,
+                "weight": 9
+              },
+              {
+                "id": "bends_survivor",
+                "name": "Bends Survivor",
+                "mult": 1.05,
+                "weight": 14
+              }
+            ]
+          }
+        },
+        "origins": {
+          "mode": "append",
+          "items": [
+            {
+              "name": "Apprentice Diver",
+              "stage": 0,
+              "resources": {}
+            },
+            {
+              "name": "Salvage Captain",
+              "stage": 1,
+              "resources": {}
+            }
+          ]
+        },
+        "pool": {
+          "bodies": [
+            "Pressure-Strong Frame",
+            "Dive-Hardened Build"
+          ],
+          "aptitudes": [
+            "Deep Navigation",
+            "Wreck Appraisal"
+          ],
+          "techniques": [
+            "Air Hose Cut",
+            "Heavy Lift"
+          ],
+          "professions": [
+            "Deep Diver",
+            "Salvage Master"
+          ],
+          "regions": [
+            "Deep Trench",
+            "Wreck Field"
+          ],
+          "places": [
+            "Diving Bell Station",
+            "Decompression Chamber"
+          ]
+        },
+        "skin": {
+          "badge": "🤿",
+          "titles": {
+            "start": "Deep Diver"
+          }
+        },
+        "mainId": "seafaring"
+      },
+      "provenance": {
+        "legacyId": "deep_diver",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/deep_diver.json",
+        "sourcePath": "",
+        "sourceHash": "779535e1c06175ec8fd4363afe0ed3e135178ccd0d6dc246f88a25387d71a97e"
+      }
+    },
+    "sourceHash": "69bceb306c90cdec77efb718ee05f0a5ebd642a2c4b0b61114900225cc67b582",
+    "sourcePayloadHash": "779535e1c06175ec8fd4363afe0ed3e135178ccd0d6dc246f88a25387d71a97e",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "variants",
+      "legacyParent": "seafaring",
+      "classification": "multi-registry-contribution",
+      "mappedKeys": [
+        "lore",
+        "canon",
+        "worldRules",
+        "traits",
+        "origins",
+        "characterPools",
+        "scenarioContext"
+      ],
+      "mergePolicyCoverage": [
+        "content/lore/tropes",
+        "content/canon",
+        "content/worldRules",
+        "content/traits/optionsA",
+        "content/traits/optionsB",
+        "content/origins",
+        "content/characterPools"
+      ]
+    },
+    "rawLegacyAliases": [
+      "deep_diver"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "world-variant",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-parent-and-compatibility",
+        "compose-variant-contributions",
+        "resolve-merge-policy"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "379850005d135a6db4dad7064f73484d103ff1a3f2c9833878dc03cd2b8b8b55"
+  }
+}

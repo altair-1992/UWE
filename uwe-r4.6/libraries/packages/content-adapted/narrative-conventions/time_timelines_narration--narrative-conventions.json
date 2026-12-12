@@ -1,0 +1,114 @@
+{
+  "id": "content.narrative-conventions.time_timelines_narration",
+  "type": "narrative-convention",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Narrate with time-travel tension: contrast foreknowledge against butterfly effects, show anchor points and divergence, and make every choice feel like rewriting history.",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "narrative-conventions"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/narrative-conventions/time_timelines_narration.json",
+    "legacyIds": [
+      "narrative-conventions:time_timelines_narration"
+    ],
+    "legacyCategory": "narrative-conventions",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Narrative convention is narration-only; no simulation or character mechanics are inferred.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "convention": {
+      "kind": "narration-directive",
+      "value": "Narrate with time-travel tension: contrast foreknowledge against butterfly effects, show anchor points and divergence, and make every choice feel like rewriting history.",
+      "text": "Narrate with time-travel tension: contrast foreknowledge against butterfly effects, show anchor points and divergence, and make every choice feel like rewriting history.",
+      "application": "narrative-only",
+      "customFields": {
+        "type": "narration-directive",
+        "text": "Narrate with time-travel tension: contrast foreknowledge against butterfly effects, show anchor points and divergence, and make every choice feel like rewriting history."
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "time_timelines_narration",
+      "kind": "definition",
+      "payload": {
+        "type": "narration-directive",
+        "text": "Narrate with time-travel tension: contrast foreknowledge against butterfly effects, show anchor points and divergence, and make every choice feel like rewriting history."
+      },
+      "provenance": {
+        "legacyId": "time_timelines",
+        "legacyCategory": "legacy-preset",
+        "sourceFile": "data/presets.js",
+        "snapshotFile": "legacy-presets/time_timelines.json",
+        "sourcePath": "narrationDirective",
+        "sourceHash": "fe33b819bbf1cd87c9a80581502abbae45edc22ec84518839db41f78c7187c82"
+      }
+    },
+    "sourceHash": "40dbfd2d0751474dcd8e5c6d112b2b94bfa5a56adfdd3265d4cfc687a839c723",
+    "sourcePayloadHash": "ba3accb79d59a963b34aa0f1861f2723d3f3e85d9ef00bd93ed344509cffda96",
+    "legacyAliases": [
+      "time_timelines"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "narrative-conventions",
+      "sourceFile": "time_timelines_narration.json",
+      "sourceFields": [
+        "text",
+        "type"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "context_inferred",
+      "confidence": "medium",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [
+            "elemental-ice",
+            "temporal"
+          ],
+          "candidateEffectFamilies": [
+            "elemental-ice",
+            "temporal"
+          ],
+          "evidence": "name-description-and-preserved-payload-keyword-match"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "bbb0156128b5581fad912f36ef8e2722596e588179e951cc5df80aa510f9dea3"
+  }
+}

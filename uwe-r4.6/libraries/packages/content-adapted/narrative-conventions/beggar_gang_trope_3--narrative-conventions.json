@@ -1,0 +1,108 @@
+{
+  "id": "content.narrative-conventions.beggar_gang_trope_3",
+  "type": "narrative-convention",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Underdog tournament upset",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "narrative-conventions"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/narrative-conventions/beggar_gang_trope_3.json",
+    "legacyIds": [
+      "narrative-conventions:beggar_gang_trope_3"
+    ],
+    "legacyCategory": "narrative-conventions",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Narrative convention is narration-only; no simulation or character mechanics are inferred.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "convention": {
+      "kind": "trope",
+      "value": "Underdog tournament upset",
+      "label": "Underdog tournament upset",
+      "application": "narrative-only",
+      "customFields": {
+        "type": "trope",
+        "value": "Underdog tournament upset"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "beggar_gang_trope_3",
+      "kind": "definition",
+      "payload": {
+        "type": "trope",
+        "value": "Underdog tournament upset"
+      },
+      "provenance": {
+        "legacyId": "beggar_gang",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/beggar_gang.json",
+        "sourcePath": "lore.tropes.items[2]",
+        "sourceHash": "f17a3a8e559746dbc8b0bd706d1f7652618e9b434838a1a0e18555d1fcea99de"
+      }
+    },
+    "sourceHash": "db36f33ffba62546a87e99cdabe648f6ae6c08788dfbc6868b87d536693e4a49",
+    "sourcePayloadHash": "1e1032597d63cf846a0694a05f70a89e83cb87256f9264ce6076c83b3ebba250",
+    "legacyAliases": [
+      "beggar_gang"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "narrative-conventions",
+      "sourceFile": "beggar_gang_trope_3.json",
+      "sourceFields": [
+        "type",
+        "value"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "1e1032597d63cf846a0694a05f70a89e83cb87256f9264ce6076c83b3ebba250"
+  }
+}

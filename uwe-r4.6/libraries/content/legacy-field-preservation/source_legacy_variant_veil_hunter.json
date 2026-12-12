@@ -1,0 +1,131 @@
+{
+  "id": "source_legacy_variant_veil_hunter",
+  "kind": "source-record-preservation",
+  "payload": {
+    "id": "veil_hunter",
+    "name": "Veil Hunter",
+    "tagline": "You hunt what slips through the cracks of the Veil.",
+    "worldName": "Midnight Veil City — Veil Hunter",
+    "lore": {
+      "premise": "You are a freelance hunter of things that cross the Veil — rogue spirits, escaped familiars, and oathbreakers who expose the hidden world to mundane eyes.",
+      "canon": {
+        "mode": "append",
+        "items": [
+          "Veil Hunters are licensed (or unlicensed) trouble-shooters for the arcane underground.",
+          "Every banished spirit leaves a trace that can be tracked back.",
+          "Working both sides of the Veil pays well — until it gets you killed."
+        ]
+      },
+      "rules": {
+        "mode": "append",
+        "items": [
+          "Banishing a spirit requires a prepared ward and a true name.",
+          "Crossing into the Umbra without an anchor risks permanent loss."
+        ]
+      },
+      "tone": "Monster-hunting procedural, urban occult, moral gray.",
+      "tropes": {
+        "mode": "append",
+        "items": [
+          "Rogue spirit hunt",
+          "Umbra crossing",
+          "Arcane bounty board"
+        ]
+      }
+    },
+    "traits": {
+      "labelA": "Hunter Specialty",
+      "labelB": "Banishing Method",
+      "optionsA": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "spirit_slayer",
+            "name": "Spirit Slayer",
+            "mult": 1.3,
+            "weight": 5
+          },
+          {
+            "id": "ward_breaker",
+            "name": "Ward Breaker",
+            "mult": 1.2,
+            "weight": 7
+          }
+        ]
+      },
+      "optionsB": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "true_name",
+            "name": "True Name Knowledge",
+            "mult": 1.15,
+            "weight": 9
+          },
+          {
+            "id": "silver_iron",
+            "name": "Silver-Iron Arms",
+            "mult": 1.1,
+            "weight": 11
+          }
+        ]
+      }
+    },
+    "origins": {
+      "mode": "append",
+      "items": [
+        {
+          "name": "Freelance Hunter",
+          "stage": 0,
+          "resources": {}
+        },
+        {
+          "name": "Ex-Ordo Agent",
+          "stage": 1,
+          "resources": {}
+        }
+      ]
+    },
+    "pool": {
+      "bodies": [
+        "Ward-Touched Frame",
+        "Street-Smart Frame"
+      ],
+      "aptitudes": [
+        "Spirit & Shadow Bargains",
+        "Stealth & Urban Craft"
+      ],
+      "techniques": [
+        "Spirit Whisper",
+        "Emergency Banish"
+      ],
+      "professions": [
+        "Occult Broker",
+        "Spirit Medium"
+      ],
+      "regions": [
+        "Old Cathedral Quarter",
+        "Midnight Night-Market"
+      ],
+      "places": [
+        "Sanctum Bookshelf",
+        "Veil Crossing Bridge"
+      ]
+    },
+    "skin": {
+      "badge": "🔮",
+      "titles": {
+        "start": "Veil Hunter"
+      }
+    },
+    "mainId": "urban_fantasy"
+  },
+  "provenance": {
+    "legacyId": "veil_hunter",
+    "legacyCategory": "legacy-variant",
+    "sourceFile": "data/preset-variants.js",
+    "snapshotFile": "variants/veil_hunter.json",
+    "sourcePath": "",
+    "sourceHash": "ee220a117fece7d5cb5b81cdd121bd3502870f85ca589e55c6e73e841d175c60"
+  }
+}

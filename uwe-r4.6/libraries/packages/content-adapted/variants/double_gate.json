@@ -1,0 +1,367 @@
+{
+  "id": "content.variants.double_gate",
+  "type": "variant",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Double Gate",
+  "description": "One gate opened — then a second, deadlier one followed.",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/variants/double_gate.json",
+    "legacyIds": [
+      "variants:double_gate"
+    ],
+    "legacyCategory": "variant-package-contribution",
+    "transformation": "h5.5b-variant-multi-registry-adapter-v1",
+    "notes": [
+      "Legacy mainId was resolved by exact match to one foundation legacyPresetId.",
+      "Legacy append/replace modes were translated to explicit merge policies where present; unspecified merge behavior defaults to conflict.",
+      "Skin data is retained as presentation; original record remains in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [
+    {
+      "id": "content.foundations.system_gates",
+      "optional": false,
+      "reason": "Resolved legacy mainId parent foundation."
+    }
+  ],
+  "compatibility": {
+    "foundations": [
+      "content.foundations.system_gates"
+    ],
+    "notes": [
+      "Resolved from legacy mainId 'system_gates'."
+    ]
+  },
+  "contributions": {
+    "parentFoundations": [
+      "content.foundations.system_gates"
+    ],
+    "mergePolicy": {
+      "content/lore/tropes": "replace",
+      "content/canon": "add",
+      "content/worldRules": "add",
+      "content/traits/optionsA": "add",
+      "content/traits/optionsB": "add",
+      "content/origins": "add",
+      "content/characterPools": "extend"
+    },
+    "content": {
+      "lore": {
+        "premise": "You entered a routine E-rank gate, but a second gate opened inside it. The inner gate houses far stronger monsters and no exit — until you clear it.",
+        "tone": "Deadly dungeon surprise, no-escape survival, elite marking.",
+        "tropes": {
+          "mode": "replace",
+          "items": [
+            "Double gate trap",
+            "Inner gate boss",
+            "No exit clause",
+            "Elite survivor mark"
+          ]
+        }
+      },
+      "canon": {
+        "mode": "append",
+        "items": [
+          "Double gates are rare and classified as high-risk by the Gate Bureau.",
+          "The inner gate has no mana crystal to break for escape.",
+          "Survivors of double gates are marked as elite or cursed."
+        ]
+      },
+      "worldRules": {
+        "mode": "append",
+        "items": [
+          "You cannot leave until every monster in the inner gate is dead.",
+          "Mana crystals do not respawn inside double gates."
+        ]
+      },
+      "traits": {
+        "labelA": "Gate Role",
+        "labelB": "Survival Tactic",
+        "optionsA": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "tank",
+              "name": "Gate Tank",
+              "mult": 1.15,
+              "weight": 9
+            },
+            {
+              "id": "scout",
+              "name": "Inner Scout",
+              "mult": 1.2,
+              "weight": 8
+            }
+          ]
+        },
+        "optionsB": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "crystal_hunter",
+              "name": "Crystal Hunter",
+              "mult": 1.1,
+              "weight": 11
+            },
+            {
+              "id": "exit_finder",
+              "name": "Exit Finder",
+              "mult": 1.25,
+              "weight": 6
+            }
+          ]
+        }
+      },
+      "origins": {
+        "mode": "append",
+        "items": [
+          {
+            "name": "E-Rank Trainee",
+            "stage": 0,
+            "resources": {}
+          },
+          {
+            "name": "Double Gate Survivor",
+            "stage": 1,
+            "resources": {}
+          }
+        ]
+      },
+      "characterPools": {
+        "bodies": [
+          "Double-Gate Scarred Frame",
+          "Inner-Gate Survivor Build"
+        ],
+        "aptitudes": [
+          "Gate Trap Sense",
+          "Inner Gate Combat"
+        ],
+        "techniques": [
+          "Gate Seal Break",
+          "Boss Rush Strike"
+        ],
+        "professions": [
+          "Double Gate Raider",
+          "Inner Gate Scout"
+        ],
+        "regions": [
+          "Double Gate Zone",
+          "Bureau Holding Area"
+        ],
+        "places": [
+          "Inner Gate Entrance",
+          "Boss Chamber"
+        ]
+      },
+      "scenarioContext": {
+        "tagline": "One gate opened — then a second, deadlier one followed.",
+        "worldName": "Gate Frontier — Double Gate"
+      }
+    }
+  },
+  "presentation": {
+    "skin": {
+      "badge": "🚪",
+      "titles": {
+        "start": "Double Gate Survivor"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "double_gate",
+      "kind": "variant-package-contribution",
+      "payload": {
+        "id": "double_gate",
+        "name": "Double Gate",
+        "tagline": "One gate opened — then a second, deadlier one followed.",
+        "worldName": "Gate Frontier — Double Gate",
+        "lore": {
+          "premise": "You entered a routine E-rank gate, but a second gate opened inside it. The inner gate houses far stronger monsters and no exit — until you clear it.",
+          "canon": {
+            "mode": "append",
+            "items": [
+              "Double gates are rare and classified as high-risk by the Gate Bureau.",
+              "The inner gate has no mana crystal to break for escape.",
+              "Survivors of double gates are marked as elite or cursed."
+            ]
+          },
+          "rules": {
+            "mode": "append",
+            "items": [
+              "You cannot leave until every monster in the inner gate is dead.",
+              "Mana crystals do not respawn inside double gates."
+            ]
+          },
+          "tone": "Deadly dungeon surprise, no-escape survival, elite marking.",
+          "tropes": {
+            "mode": "replace",
+            "items": [
+              "Double gate trap",
+              "Inner gate boss",
+              "No exit clause",
+              "Elite survivor mark"
+            ]
+          }
+        },
+        "traits": {
+          "labelA": "Gate Role",
+          "labelB": "Survival Tactic",
+          "optionsA": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "tank",
+                "name": "Gate Tank",
+                "mult": 1.15,
+                "weight": 9
+              },
+              {
+                "id": "scout",
+                "name": "Inner Scout",
+                "mult": 1.2,
+                "weight": 8
+              }
+            ]
+          },
+          "optionsB": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "crystal_hunter",
+                "name": "Crystal Hunter",
+                "mult": 1.1,
+                "weight": 11
+              },
+              {
+                "id": "exit_finder",
+                "name": "Exit Finder",
+                "mult": 1.25,
+                "weight": 6
+              }
+            ]
+          }
+        },
+        "origins": {
+          "mode": "append",
+          "items": [
+            {
+              "name": "E-Rank Trainee",
+              "stage": 0,
+              "resources": {}
+            },
+            {
+              "name": "Double Gate Survivor",
+              "stage": 1,
+              "resources": {}
+            }
+          ]
+        },
+        "pool": {
+          "bodies": [
+            "Double-Gate Scarred Frame",
+            "Inner-Gate Survivor Build"
+          ],
+          "aptitudes": [
+            "Gate Trap Sense",
+            "Inner Gate Combat"
+          ],
+          "techniques": [
+            "Gate Seal Break",
+            "Boss Rush Strike"
+          ],
+          "professions": [
+            "Double Gate Raider",
+            "Inner Gate Scout"
+          ],
+          "regions": [
+            "Double Gate Zone",
+            "Bureau Holding Area"
+          ],
+          "places": [
+            "Inner Gate Entrance",
+            "Boss Chamber"
+          ]
+        },
+        "skin": {
+          "badge": "🚪",
+          "titles": {
+            "start": "Double Gate Survivor"
+          }
+        },
+        "mainId": "system_gates"
+      },
+      "provenance": {
+        "legacyId": "double_gate",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/double_gate.json",
+        "sourcePath": "",
+        "sourceHash": "31af0b67a3f9b55042a50f93f44380ff7f8b838a8ab684e32d5f0689a154be3f"
+      }
+    },
+    "sourceHash": "7d21eb132f126e7a8b0b1b1f82c1cfc181bf1065dbfecda9875033a3554a26d2",
+    "sourcePayloadHash": "31af0b67a3f9b55042a50f93f44380ff7f8b838a8ab684e32d5f0689a154be3f",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "variants",
+      "legacyParent": "system_gates",
+      "classification": "multi-registry-contribution",
+      "mappedKeys": [
+        "lore",
+        "canon",
+        "worldRules",
+        "traits",
+        "origins",
+        "characterPools",
+        "scenarioContext"
+      ],
+      "mergePolicyCoverage": [
+        "content/lore/tropes",
+        "content/canon",
+        "content/worldRules",
+        "content/traits/optionsA",
+        "content/traits/optionsB",
+        "content/origins",
+        "content/characterPools"
+      ]
+    },
+    "rawLegacyAliases": [
+      "double_gate"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "world-variant",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-parent-and-compatibility",
+        "compose-variant-contributions",
+        "resolve-merge-policy"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "4fdcc9954b665aecf7ea52e109ab6320c8f346cdb0a2625f228fc6eab2074f97"
+  }
+}

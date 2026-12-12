@@ -1,0 +1,197 @@
+{
+  "id": "content.character-traits.guild_war_traits",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "guild_war_traits",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "character-traits"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/character-traits/guild_war_traits.json",
+    "legacyIds": [
+      "character-traits:guild_war_traits"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "trait",
+      "name": "guild_war_traits",
+      "customFields": {
+        "legacyPayload": {
+          "labelA": "Guild Stance",
+          "labelB": "Mercenary Role",
+          "optionsA": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "guild_loyal",
+                "name": "Guild Loyalist",
+                "mult": 1.15,
+                "weight": 10
+              },
+              {
+                "id": "neutral",
+                "name": "Neutral Freelancer",
+                "mult": 1.1,
+                "weight": 12
+              }
+            ]
+          },
+          "optionsB": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "raid_merc",
+                "name": "Raid Mercenary",
+                "mult": 1.2,
+                "weight": 9
+              },
+              {
+                "id": "territory_fighter",
+                "name": "Territory Fighter",
+                "mult": 1.25,
+                "weight": 6
+              }
+            ]
+          }
+        },
+        "sourceCollection": "character-traits"
+      },
+      "mechanicalProfile": {
+        "domain": "trait",
+        "operationalLifecycle": [
+          "validate-content-contract",
+          "resolve-context",
+          "expose-content-to-caller",
+          "record-use"
+        ],
+        "candidateEffectFamilies": [],
+        "completionStatus": "definition_ready_handler_required",
+        "assumptionsRequireReview": true
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "guild_war_traits",
+      "kind": "definition",
+      "payload": {
+        "labelA": "Guild Stance",
+        "labelB": "Mercenary Role",
+        "optionsA": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "guild_loyal",
+              "name": "Guild Loyalist",
+              "mult": 1.15,
+              "weight": 10
+            },
+            {
+              "id": "neutral",
+              "name": "Neutral Freelancer",
+              "mult": 1.1,
+              "weight": 12
+            }
+          ]
+        },
+        "optionsB": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "raid_merc",
+              "name": "Raid Mercenary",
+              "mult": 1.2,
+              "weight": 9
+            },
+            {
+              "id": "territory_fighter",
+              "name": "Territory Fighter",
+              "mult": 1.25,
+              "weight": 6
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "legacyId": "guild_war",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/guild_war.json",
+        "sourcePath": "traits",
+        "sourceHash": "cee5777f1d732ee2c65dc2d339102540ffba8eea155f9addd977e88ecf26249c"
+      }
+    },
+    "sourceHash": "f9f4186dda25308439a9cbe9bb0af2c27b9bb88b479c8f36cd064d3378257610",
+    "sourcePayloadHash": "c96d2898b5ba13602ea7f6a622edd1ce7910e6b8d9dbc5bd2a2d448034e010fa",
+    "legacyAliases": [
+      "guild_war_traits"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "character-traits",
+      "sourceFile": "guild_war_traits.json",
+      "sourceFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ],
+      "unmappedPayloadFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ]
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "trait",
+      "subtype": "trait",
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-content-contract",
+        "resolve-context",
+        "expose-content-to-caller",
+        "record-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "a4639817e4dc304e0bc3d5349c074d019c6af6638c61a3c8c9d8cf15c3e001a6"
+  }
+}

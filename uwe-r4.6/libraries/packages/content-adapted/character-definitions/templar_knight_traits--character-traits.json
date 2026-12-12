@@ -1,0 +1,197 @@
+{
+  "id": "content.character-traits.templar_knight_traits",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "templar_knight_traits",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "character-traits"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/character-traits/templar_knight_traits.json",
+    "legacyIds": [
+      "character-traits:templar_knight_traits"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "trait",
+      "name": "templar_knight_traits",
+      "customFields": {
+        "legacyPayload": {
+          "labelA": "Order Vow",
+          "labelB": "Battle Station",
+          "optionsA": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "silence_vow",
+                "name": "Vow of Silence & Prayer",
+                "mult": 1.15,
+                "weight": 8
+              },
+              {
+                "id": "crusade_vow",
+                "name": "Vow of the Perpetual Crusade",
+                "mult": 1.25,
+                "weight": 6
+              }
+            ]
+          },
+          "optionsB": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "relic_guard",
+                "name": "Order Relic Guard",
+                "mult": 1.15,
+                "weight": 9
+              },
+              {
+                "id": "pilgrim_shield",
+                "name": "Pilgrim Road Shield",
+                "mult": 1.1,
+                "weight": 11
+              }
+            ]
+          }
+        },
+        "sourceCollection": "character-traits"
+      },
+      "mechanicalProfile": {
+        "domain": "trait",
+        "operationalLifecycle": [
+          "validate-content-contract",
+          "resolve-context",
+          "expose-content-to-caller",
+          "record-use"
+        ],
+        "candidateEffectFamilies": [],
+        "completionStatus": "definition_ready_handler_required",
+        "assumptionsRequireReview": true
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "templar_knight_traits",
+      "kind": "definition",
+      "payload": {
+        "labelA": "Order Vow",
+        "labelB": "Battle Station",
+        "optionsA": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "silence_vow",
+              "name": "Vow of Silence & Prayer",
+              "mult": 1.15,
+              "weight": 8
+            },
+            {
+              "id": "crusade_vow",
+              "name": "Vow of the Perpetual Crusade",
+              "mult": 1.25,
+              "weight": 6
+            }
+          ]
+        },
+        "optionsB": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "relic_guard",
+              "name": "Order Relic Guard",
+              "mult": 1.15,
+              "weight": 9
+            },
+            {
+              "id": "pilgrim_shield",
+              "name": "Pilgrim Road Shield",
+              "mult": 1.1,
+              "weight": 11
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "legacyId": "templar_knight",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/templar_knight.json",
+        "sourcePath": "traits",
+        "sourceHash": "cf7ab829a04a37b703e27675ce63f6a59d705b026c24368769b9a8a563a5fab2"
+      }
+    },
+    "sourceHash": "bdfd151823d08e94a80c5dfe93f990d7269070873e1bf77f60edeed3463fabdb",
+    "sourcePayloadHash": "2a6c1f199b8f9ee86f890da0b3143952398df2111387bf522bc0b8dc6307ea11",
+    "legacyAliases": [
+      "templar_knight_traits"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "character-traits",
+      "sourceFile": "templar_knight_traits.json",
+      "sourceFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ],
+      "unmappedPayloadFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ]
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "trait",
+      "subtype": "trait",
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-content-contract",
+        "resolve-context",
+        "expose-content-to-caller",
+        "record-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "7ad5fa18ab63002a50457e153ef39a4b0f5e4163575f83d41220bb2fe4ebf198"
+  }
+}

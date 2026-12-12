@@ -1,0 +1,369 @@
+{
+  "id": "content.variants.twin_blades",
+  "type": "variant",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Twin Blades",
+  "description": "Two swords, one soul — you fight as a pair.",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/variants/twin_blades.json",
+    "legacyIds": [
+      "variants:twin_blades"
+    ],
+    "legacyCategory": "variant-package-contribution",
+    "transformation": "h5.5b-variant-multi-registry-adapter-v1",
+    "notes": [
+      "Legacy mainId was resolved by exact match to one foundation legacyPresetId.",
+      "Legacy append/replace modes were translated to explicit merge policies where present; unspecified merge behavior defaults to conflict.",
+      "Skin data is retained as presentation; original record remains in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [
+    {
+      "id": "content.foundations.wuxia",
+      "optional": false,
+      "reason": "Resolved legacy mainId parent foundation."
+    }
+  ],
+  "compatibility": {
+    "foundations": [
+      "content.foundations.wuxia"
+    ],
+    "notes": [
+      "Resolved from legacy mainId 'wuxia'."
+    ]
+  },
+  "contributions": {
+    "parentFoundations": [
+      "content.foundations.wuxia"
+    ],
+    "mergePolicy": {
+      "content/lore/tropes": "add",
+      "content/canon": "add",
+      "content/worldRules": "add",
+      "content/traits/optionsA": "add",
+      "content/traits/optionsB": "add",
+      "content/origins": "add",
+      "content/characterPools": "extend"
+    },
+    "content": {
+      "lore": {
+        "premise": "You wield twin blades in a synchronized style that few can match. Your left and right hands move as one, and your bladework is a dance.",
+        "tone": "Dual-wielding flair, synchronized combat, blade dance.",
+        "tropes": {
+          "mode": "append",
+          "items": [
+            "Twin blade dance",
+            "Dual-wielding mastery",
+            "Synchronized strike"
+          ]
+        }
+      },
+      "canon": {
+        "mode": "append",
+        "items": [
+          "Twin blade style requires perfect coordination between hands.",
+          "Single-blade opponents struggle to defend against dual angles.",
+          "The style is flashy but demanding on stamina."
+        ]
+      },
+      "worldRules": {
+        "mode": "append",
+        "items": [
+          "Losing one blade halves your technique effectiveness.",
+          "Twin blade forms consume twice the stamina of single-blade."
+        ]
+      },
+      "traits": {
+        "labelA": "Blade Pair",
+        "labelB": "Hand Focus",
+        "optionsA": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "leading_blade",
+              "name": "Leading Blade",
+              "mult": 1.2,
+              "weight": 8
+            },
+            {
+              "id": "offhand_blade",
+              "name": "Offhand Blade",
+              "mult": 1.15,
+              "weight": 9
+            }
+          ]
+        },
+        "optionsB": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "mirror_style",
+              "name": "Mirror Style",
+              "mult": 1.25,
+              "weight": 6
+            },
+            {
+              "id": "cross_block",
+              "name": "Cross Block",
+              "mult": 1.1,
+              "weight": 11
+            }
+          ]
+        }
+      },
+      "origins": {
+        "mode": "append",
+        "items": [
+          {
+            "name": "Twin Blade Apprentice",
+            "stage": 0,
+            "resources": {}
+          },
+          {
+            "name": "Dueling Twin Master",
+            "stage": 1,
+            "resources": {}
+          }
+        ]
+      },
+      "characterPools": {
+        "bodies": [
+          "Dual-Wielder Frame",
+          "Blade Dancer Build"
+        ],
+        "aptitudes": [
+          "Twin Blade Coordination",
+          "Dual-Wield Stamina"
+        ],
+        "techniques": [
+          "Cross Slash",
+          "Mirror Riposte"
+        ],
+        "professions": [
+          "Twin Blade Duelist",
+          "Blade Dancer"
+        ],
+        "regions": [
+          "Dueling Ground",
+          "Blade School"
+        ],
+        "places": [
+          "Training Hall",
+          "Blade Workshop"
+        ]
+      },
+      "scenarioContext": {
+        "tagline": "Two swords, one soul — you fight as a pair.",
+        "worldName": "Lanterns of River and Lake — Twin Blades"
+      }
+    }
+  },
+  "presentation": {
+    "skin": {
+      "badge": "⚔️",
+      "titles": {
+        "start": "Twin Blade"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "twin_blades",
+      "kind": "variant-package-contribution",
+      "payload": {
+        "id": "twin_blades",
+        "name": "Twin Blades",
+        "tagline": "Two swords, one soul — you fight as a pair.",
+        "worldName": "Lanterns of River and Lake — Twin Blades",
+        "lore": {
+          "premise": "You wield twin blades in a synchronized style that few can match. Your left and right hands move as one, and your bladework is a dance.",
+          "canon": {
+            "mode": "append",
+            "items": [
+              "Twin blade style requires perfect coordination between hands.",
+              "Single-blade opponents struggle to defend against dual angles.",
+              "The style is flashy but demanding on stamina."
+            ]
+          },
+          "rules": {
+            "mode": "append",
+            "items": [
+              "Losing one blade halves your technique effectiveness.",
+              "Twin blade forms consume twice the stamina of single-blade."
+            ]
+          },
+          "tone": "Dual-wielding flair, synchronized combat, blade dance.",
+          "tropes": {
+            "mode": "append",
+            "items": [
+              "Twin blade dance",
+              "Dual-wielding mastery",
+              "Synchronized strike"
+            ]
+          }
+        },
+        "traits": {
+          "labelA": "Blade Pair",
+          "labelB": "Hand Focus",
+          "optionsA": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "leading_blade",
+                "name": "Leading Blade",
+                "mult": 1.2,
+                "weight": 8
+              },
+              {
+                "id": "offhand_blade",
+                "name": "Offhand Blade",
+                "mult": 1.15,
+                "weight": 9
+              }
+            ]
+          },
+          "optionsB": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "mirror_style",
+                "name": "Mirror Style",
+                "mult": 1.25,
+                "weight": 6
+              },
+              {
+                "id": "cross_block",
+                "name": "Cross Block",
+                "mult": 1.1,
+                "weight": 11
+              }
+            ]
+          }
+        },
+        "origins": {
+          "mode": "append",
+          "items": [
+            {
+              "name": "Twin Blade Apprentice",
+              "stage": 0,
+              "resources": {}
+            },
+            {
+              "name": "Dueling Twin Master",
+              "stage": 1,
+              "resources": {}
+            }
+          ]
+        },
+        "pool": {
+          "bodies": [
+            "Dual-Wielder Frame",
+            "Blade Dancer Build"
+          ],
+          "aptitudes": [
+            "Twin Blade Coordination",
+            "Dual-Wield Stamina"
+          ],
+          "techniques": [
+            "Cross Slash",
+            "Mirror Riposte"
+          ],
+          "professions": [
+            "Twin Blade Duelist",
+            "Blade Dancer"
+          ],
+          "regions": [
+            "Dueling Ground",
+            "Blade School"
+          ],
+          "places": [
+            "Training Hall",
+            "Blade Workshop"
+          ]
+        },
+        "skin": {
+          "badge": "⚔️",
+          "titles": {
+            "start": "Twin Blade"
+          }
+        },
+        "mainId": "wuxia"
+      },
+      "provenance": {
+        "legacyId": "twin_blades",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/twin_blades.json",
+        "sourcePath": "",
+        "sourceHash": "2978bdc28bbd1d67b3ff992c623c71b86e9edf0a422cb58b67800e3852dcfe69"
+      }
+    },
+    "sourceHash": "86ecb13c118012c8b40b631e0431eff7d9188814079013f98415714dd9784196",
+    "sourcePayloadHash": "2978bdc28bbd1d67b3ff992c623c71b86e9edf0a422cb58b67800e3852dcfe69",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "variants",
+      "legacyParent": "wuxia",
+      "classification": "multi-registry-contribution",
+      "mappedKeys": [
+        "lore",
+        "canon",
+        "worldRules",
+        "traits",
+        "origins",
+        "characterPools",
+        "scenarioContext"
+      ],
+      "mergePolicyCoverage": [
+        "content/lore/tropes",
+        "content/canon",
+        "content/worldRules",
+        "content/traits/optionsA",
+        "content/traits/optionsB",
+        "content/origins",
+        "content/characterPools"
+      ]
+    },
+    "rawLegacyAliases": [
+      "twin_blades"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "world-variant",
+      "subtype": null,
+      "method": "context_inferred",
+      "confidence": "medium",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [
+            "weapon-technique"
+          ],
+          "candidateEffectFamilies": [
+            "weapon-technique"
+          ],
+          "evidence": "name-description-and-preserved-payload-keyword-match"
+        }
+      },
+      "executionLifecycle": [
+        "validate-parent-and-compatibility",
+        "compose-variant-contributions",
+        "resolve-merge-policy"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "860c42a186c8cc3f5b2245c78d4fb516a4bc99d36c4314a73bdc362e0b13629d"
+  }
+}

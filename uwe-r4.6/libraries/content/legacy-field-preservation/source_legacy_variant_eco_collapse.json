@@ -1,0 +1,131 @@
+{
+  "id": "source_legacy_variant_eco_collapse",
+  "kind": "source-record-preservation",
+  "payload": {
+    "id": "eco_collapse",
+    "name": "Ecological Collapse",
+    "tagline": "The biosphere broke. Now nature reclaims everything.",
+    "worldName": "Ruinborn Wasteland — Ecological Collapse",
+    "lore": {
+      "premise": "Climate collapse and ecosystem failure turned the world into overgrown, storm-ravaged ruins. Civilization survives in scattered enclaves.",
+      "canon": {
+        "mode": "append",
+        "items": [
+          "Storms and blight sweep the continent unpredictably.",
+          "Feral flora and fauna have reclaimed the cities."
+        ]
+      },
+      "rules": {
+        "mode": "append",
+        "items": [
+          "Clean soil and seeds are priceless.",
+          "Travel is seasonal; storm season traps everyone in place."
+        ]
+      },
+      "tone": "Overgrown, melancholy survival.",
+      "tropes": {
+        "mode": "replace",
+        "items": [
+          "Overgrown ruin",
+          "Seed vault",
+          "Storm shelter",
+          "Feral beast"
+        ]
+      }
+    },
+    "traits": {
+      "labelA": "Blight Resistance",
+      "labelB": "Enclave Role",
+      "optionsA": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "hardy",
+            "name": "Blight-Hardy",
+            "mult": 1,
+            "weight": 1
+          },
+          {
+            "id": "sensitive",
+            "name": "Blight-Sensitive",
+            "mult": 0.85,
+            "weight": 1
+          }
+        ]
+      },
+      "optionsB": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "gardener",
+            "name": "Enclave Gardener",
+            "mult": 1,
+            "weight": 1
+          },
+          {
+            "id": "ranger",
+            "name": "Wasteland Ranger",
+            "mult": 1,
+            "weight": 1
+          }
+        ]
+      }
+    },
+    "origins": {
+      "mode": "append",
+      "items": [
+        {
+          "name": "Seed-Vault Keeper",
+          "stage": 0,
+          "resources": {}
+        },
+        {
+          "name": "Overgrown Ruin Drifter",
+          "stage": 0,
+          "resources": {}
+        }
+      ]
+    },
+    "pool": {
+      "bodies": [
+        "Ranger Frame",
+        "Gardener Build"
+      ],
+      "aptitudes": [
+        "Herbalism",
+        "Weather Reading"
+      ],
+      "techniques": [
+        "Seed Cache",
+        "Storm Shelter"
+      ],
+      "professions": [
+        "Gardener",
+        "Ranger"
+      ],
+      "regions": [
+        "Overgrown City",
+        "Blighted Marsh"
+      ],
+      "places": [
+        "Seed Vault",
+        "Storm Cellar"
+      ]
+    },
+    "skin": {
+      "badge": "🌱",
+      "titles": {
+        "start": "Tender"
+      }
+    },
+    "mainId": "post_apocalyptic"
+  },
+  "provenance": {
+    "legacyId": "eco_collapse",
+    "legacyCategory": "legacy-variant",
+    "sourceFile": "data/preset-variants.js",
+    "snapshotFile": "variants/eco_collapse.json",
+    "sourcePath": "",
+    "sourceHash": "f847f00b83774292258af381f4537c5c4dad663b47d697ff1c44f64c3cff6cde"
+  }
+}

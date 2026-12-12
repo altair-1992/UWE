@@ -1,0 +1,62 @@
+{
+  "id": "content.scenarios.city_intrigue",
+  "type": "starting-scenario",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "City Intrigue",
+  "description": "The character enters a city where several interests compete.",
+  "tags": [
+    "h5.6-authored",
+    "starter-library",
+    "scenarios",
+    "h5.6g-scenario"
+  ],
+  "provenance": {
+    "origin": "uwe-authored-starter-library",
+    "sourceFile": "libraries/scenarios/city_intrigue.json",
+    "transformation": "h5.6g-scenario-curated-definition-v1",
+    "notes": [
+      "New authored baseline definition; not inferred from legacy name-only records.",
+      "System-neutral template; campaign rules and engines determine concrete mechanics."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Cross-foundation by default; campaigns may add explicit compatibility constraints."
+    ]
+  },
+  "contributions": {
+    "scenario": {
+      "name": "City Intrigue",
+      "premise": "The character enters a city where several interests compete.",
+      "openingState": {
+        "entryMode": "political",
+        "threatLevel": "medium",
+        "time": "campaign-defined",
+        "location": "selected-or-generated",
+        "playerAgency": "unrestricted-within-world-rules",
+        "initialEvents": [],
+        "startingResources": "character-and-campaign-defined"
+      },
+      "locationRefs": [],
+      "characterRequirements": [],
+      "factionRefs": [],
+      "eventRefs": [],
+      "tags": [
+        "city",
+        "intrigue"
+      ],
+      "continuity": {
+        "worldStateMustBeGeneratedOrImported": true,
+        "noUntrackedStateMutation": true
+      },
+      "customization": "all-opening-details-editable-before-campaign-start"
+    }
+  },
+  "status": "experimental",
+  "extensions": {
+    "completeness": "gameplay-ready-baseline",
+    "runtimeActivation": "catalogued-experimental-h5.6l"
+  }
+}

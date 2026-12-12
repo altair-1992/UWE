@@ -1,0 +1,183 @@
+{
+  "id": "content.story-premises.revenge",
+  "type": "story-premise",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Revenge",
+  "description": "A personal grievance or injustice drives the protagonist’s central objectives.",
+  "tags": [
+    "motivation",
+    "legacy-migrated",
+    "story-premises"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/story-premises/revenge.json",
+    "legacyIds": [
+      "story-premises:revenge"
+    ],
+    "legacyCategory": "story-premises",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Story premise remains distinct from a starting scenario; source composition directives are preserved.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "premise": {
+      "name": "Revenge",
+      "description": "A personal grievance or injustice drives the protagonist’s central objectives.",
+      "category": "ambition",
+      "categoryGroup": "special_conditions",
+      "compatibleWorlds": "*",
+      "requires": [],
+      "addsMechanics": [
+        "revenge_objective"
+      ],
+      "conflictsWith": [],
+      "overrides": [],
+      "ruleDirectives": [],
+      "creationFields": [],
+      "compatibilityMode": "warning",
+      "parameters": {
+        "intensity": "moderate",
+        "scope": "global"
+      },
+      "legacyPayload": {
+        "id": "revenge",
+        "name": "Revenge",
+        "description": "A personal grievance or injustice drives the protagonist’s central objectives.",
+        "type": "story_premise",
+        "compatibleWorlds": "*",
+        "addsMechanics": [
+          "revenge_objective"
+        ],
+        "tags": [
+          "motivation"
+        ],
+        "category": "ambition",
+        "conflictsWith": [],
+        "requires": [],
+        "overrides": [],
+        "ruleDirectives": [],
+        "creationFields": [],
+        "categoryGroup": "special_conditions",
+        "compatibilityMode": "warning",
+        "parameters": {
+          "intensity": "moderate",
+          "scope": "global"
+        }
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "revenge",
+      "kind": "story-premise",
+      "payload": {
+        "id": "revenge",
+        "name": "Revenge",
+        "description": "A personal grievance or injustice drives the protagonist’s central objectives.",
+        "type": "story_premise",
+        "compatibleWorlds": "*",
+        "addsMechanics": [
+          "revenge_objective"
+        ],
+        "tags": [
+          "motivation"
+        ],
+        "category": "ambition",
+        "conflictsWith": [],
+        "requires": [],
+        "overrides": [],
+        "ruleDirectives": [],
+        "creationFields": [],
+        "categoryGroup": "special_conditions",
+        "compatibilityMode": "warning",
+        "parameters": {
+          "intensity": "moderate",
+          "scope": "global"
+        }
+      },
+      "provenance": {
+        "legacyId": "revenge",
+        "legacyCategory": "story-premise",
+        "sourceFile": "engine/world-composition.js",
+        "snapshotFile": "story-premises/revenge.json",
+        "sourcePath": "",
+        "sourceHash": "906a9d5889cc65ab68f46bbc57b7efce3b508156f540c9fc3c9a59fbb9766964"
+      }
+    },
+    "sourceHash": "f105b5e2aa8814bd4474ca0e9d7e0d37246edf7a52babfe14442ac09e39e2796",
+    "sourcePayloadHash": "906a9d5889cc65ab68f46bbc57b7efce3b508156f540c9fc3c9a59fbb9766964",
+    "legacyAliases": [
+      "revenge"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "story-premises",
+      "sourceFile": "revenge.json",
+      "sourceFields": [
+        "addsMechanics",
+        "category",
+        "categoryGroup",
+        "compatibilityMode",
+        "compatibleWorlds",
+        "conflictsWith",
+        "creationFields",
+        "description",
+        "id",
+        "name",
+        "overrides",
+        "parameters",
+        "requires",
+        "ruleDirectives",
+        "tags",
+        "type"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "context_inferred",
+      "confidence": "medium",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [
+            "elemental-ice"
+          ],
+          "candidateEffectFamilies": [
+            "elemental-ice"
+          ],
+          "evidence": "name-description-and-preserved-payload-keyword-match"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "4825a49da75c90381bf0ee70da21015208292deafbab928ea3cb78d6e89cd8bc"
+  }
+}

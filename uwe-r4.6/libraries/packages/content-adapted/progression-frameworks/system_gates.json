@@ -1,0 +1,277 @@
+{
+  "id": "content.progression-frameworks.system_gates",
+  "type": "progression-framework",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Hunter Rank",
+  "description": "",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/progression-frameworks/progression_system_gates.json",
+    "legacyIds": [
+      "progression-framework:system_gates"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5c-progression-framework-adapter-v1",
+    "notes": [
+      "Advancement model is classified as custom because the source does not explicitly declare a canonical model type.",
+      "Legacy baseNeed is preserved as an uninterpreted advancement rule; its runtime formula semantics are not inferred.",
+      "Original source record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation dependency is inferred from matching preset names; references are reconciled through a separate explicit map."
+    ]
+  },
+  "contributions": {
+    "framework": {
+      "advancementModel": "custom",
+      "tracks": [
+        {
+          "id": "system_gates.primary",
+          "name": "Hunter Rank",
+          "kind": "primary",
+          "stages": [
+            {
+              "id": "system_gates.primary.stage-01",
+              "name": "E-Rank Awakened",
+              "order": 0
+            },
+            {
+              "id": "system_gates.primary.stage-02",
+              "name": "D-Rank Hunter",
+              "order": 1
+            },
+            {
+              "id": "system_gates.primary.stage-03",
+              "name": "C-Rank Hunter",
+              "order": 2
+            },
+            {
+              "id": "system_gates.primary.stage-04",
+              "name": "B-Rank Elite",
+              "order": 3
+            },
+            {
+              "id": "system_gates.primary.stage-05",
+              "name": "A-Rank Strike Leader",
+              "order": 4
+            },
+            {
+              "id": "system_gates.primary.stage-06",
+              "name": "S-Rank National Asset",
+              "order": 5
+            },
+            {
+              "id": "system_gates.primary.stage-07",
+              "name": "Transcendent Sovereign",
+              "order": 6
+            }
+          ]
+        }
+      ],
+      "advancementRules": [
+        {
+          "kind": "legacy-base-need",
+          "value": 100,
+          "interpretation": "preserved-uninterpreted"
+        }
+      ],
+      "customization": {
+        "legacyPresetName": "system_gates"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "progression_system_gates",
+      "kind": "definition",
+      "payload": {
+        "name": "Hunter Rank",
+        "baseNeed": 100,
+        "stages": [
+          {
+            "name": "E-Rank Awakened"
+          },
+          {
+            "name": "D-Rank Hunter"
+          },
+          {
+            "name": "C-Rank Hunter"
+          },
+          {
+            "name": "B-Rank Elite"
+          },
+          {
+            "name": "A-Rank Strike Leader"
+          },
+          {
+            "name": "S-Rank National Asset"
+          },
+          {
+            "name": "Transcendent Sovereign"
+          }
+        ]
+      },
+      "provenance": {
+        "legacyId": "system_gates",
+        "legacyCategory": "legacy-preset",
+        "sourceFile": "data/presets.js",
+        "snapshotFile": "legacy-presets/system_gates.json",
+        "sourcePath": "progression",
+        "sourceHash": "7dd86c2924363c89c82c938bddadf5604aa9cce990283b4334674a516f584062",
+        "alternateSources": [
+          {
+            "legacyId": "system_gates",
+            "legacyCategory": "legacy-progression-framework",
+            "sourceFile": "data/progression-frameworks.js",
+            "snapshotFile": "progression/system_gates.json",
+            "sourcePath": "progression",
+            "sourceHash": "e46b474770a1020219e2e0fffbc1d0057092fa1c8bcf7550651c2d2c838c366f"
+          }
+        ]
+      }
+    },
+    "sourceHash": "3deac884bd857c1f7839e574ec76a77b1da6aaeecc89f7d4357511c90fd6637d",
+    "sourcePayloadHash": "4c506738a554eb0f296e3f93da6d0a7635415ded758dc4d3f709b98784ac8e9a",
+    "legacyAliases": [
+      "system_gates"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "progression-frameworks",
+      "stageCount": 7,
+      "baseNeedClassification": "preserved-uninterpreted",
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "progression",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-stage-transition",
+        "check-prerequisites",
+        "resolve-advancement",
+        "record-progression-event"
+      ],
+      "executionReadiness": "mechanically_complete_assumption_bounded",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true,
+      "resolvedDesignDecisions": [
+        "runtime-transition-values",
+        "priority-or-conflict-policy"
+      ]
+    },
+    "mechanizationSourceHash": "a8b7e8486e0dac4db900bba7a60d6634f4a76a232d06ef3c1486f27c9ecd8324",
+    "mechanicalCompletion": {
+      "completionVersion": "1.0.0",
+      "completionPhase": "H5.6k.1",
+      "completionMethod": "bounded_designed_completion",
+      "sourceFactsChanged": false,
+      "originalPayloadRetained": true,
+      "resolvedDecisions": [
+        {
+          "decision": "runtime-transition-values",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        },
+        {
+          "decision": "priority-or-conflict-policy",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        }
+      ],
+      "assumptions": [
+        "Generated behavior is a proposed standardized baseline, not recovered authorial intent.",
+        "No absent source fact, numerical resource pool, prerequisite, location coordinate, population or ownership is represented as source-defined.",
+        "Campaign-specific overrides may specialize this definition without changing the preserved legacy payload."
+      ],
+      "reviewStatus": "mechanically_complete_balance_or_context_review_required",
+      "requiresReview": true,
+      "transitionDefinition": {
+        "id": "content.progression-frameworks.system_gates",
+        "domain": "progression",
+        "stateModel": "campaign-scoped-authoritative-state",
+        "transactional": true,
+        "aiPolicy": "may_propose_and_narrate_but_engine_validates_and_commits",
+        "idempotency": "same_event_id_applied_once",
+        "stageTransitions": [
+          {
+            "stageId": "system_gates.primary.stage-01",
+            "nextStageId": "system_gates.primary.stage-02",
+            "order": 0,
+            "gate": "explicit_advancement_rule_or_authorized_manual_approval"
+          },
+          {
+            "stageId": "system_gates.primary.stage-02",
+            "nextStageId": "system_gates.primary.stage-03",
+            "order": 1,
+            "gate": "explicit_advancement_rule_or_authorized_manual_approval"
+          },
+          {
+            "stageId": "system_gates.primary.stage-03",
+            "nextStageId": "system_gates.primary.stage-04",
+            "order": 2,
+            "gate": "explicit_advancement_rule_or_authorized_manual_approval"
+          },
+          {
+            "stageId": "system_gates.primary.stage-04",
+            "nextStageId": "system_gates.primary.stage-05",
+            "order": 3,
+            "gate": "explicit_advancement_rule_or_authorized_manual_approval"
+          },
+          {
+            "stageId": "system_gates.primary.stage-05",
+            "nextStageId": "system_gates.primary.stage-06",
+            "order": 4,
+            "gate": "explicit_advancement_rule_or_authorized_manual_approval"
+          },
+          {
+            "stageId": "system_gates.primary.stage-06",
+            "nextStageId": "system_gates.primary.stage-07",
+            "order": 5,
+            "gate": "explicit_advancement_rule_or_authorized_manual_approval"
+          },
+          {
+            "stageId": "system_gates.primary.stage-07",
+            "nextStageId": null,
+            "order": 6,
+            "gate": "explicit_advancement_rule_or_authorized_manual_approval"
+          }
+        ],
+        "advancePolicy": {
+          "onlyNextOrderedStage": true,
+          "requirements": "evaluate_explicit_advancement_rules",
+          "uninterpretedLegacyRules": "preserve_as_data_and_do_not_execute_as_formula",
+          "missingRequirements": "authorized_manual_approval",
+          "skipStages": false,
+          "rollback": "explicit_campaign_event_only"
+        },
+        "conflictPolicy": "one progression transition per track per transaction; duplicate or competing transitions rejected"
+      },
+      "runtimeContract": "campaign-transition-v1"
+    }
+  }
+}

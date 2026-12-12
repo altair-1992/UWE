@@ -1,0 +1,197 @@
+{
+  "id": "content.character-traits.alien_traits",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "alien_traits",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "character-traits"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/character-traits/alien_traits.json",
+    "legacyIds": [
+      "character-traits:alien_traits"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "trait",
+      "name": "alien_traits",
+      "customFields": {
+        "legacyPayload": {
+          "labelA": "Status",
+          "labelB": "Faction",
+          "optionsA": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "collaborator",
+                "name": "Collaborator",
+                "mult": 1,
+                "weight": 1
+              },
+              {
+                "id": "resistor",
+                "name": "Resistance Fighter",
+                "mult": 1,
+                "weight": 1
+              }
+            ]
+          },
+          "optionsB": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "cell",
+                "name": "Resistance Cell",
+                "mult": 1,
+                "weight": 1
+              },
+              {
+                "id": "scavenger",
+                "name": "Xenotech Scavenger",
+                "mult": 1,
+                "weight": 1
+              }
+            ]
+          }
+        },
+        "sourceCollection": "character-traits"
+      },
+      "mechanicalProfile": {
+        "domain": "trait",
+        "operationalLifecycle": [
+          "validate-content-contract",
+          "resolve-context",
+          "expose-content-to-caller",
+          "record-use"
+        ],
+        "candidateEffectFamilies": [],
+        "completionStatus": "definition_ready_handler_required",
+        "assumptionsRequireReview": true
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "alien_traits",
+      "kind": "definition",
+      "payload": {
+        "labelA": "Status",
+        "labelB": "Faction",
+        "optionsA": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "collaborator",
+              "name": "Collaborator",
+              "mult": 1,
+              "weight": 1
+            },
+            {
+              "id": "resistor",
+              "name": "Resistance Fighter",
+              "mult": 1,
+              "weight": 1
+            }
+          ]
+        },
+        "optionsB": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "cell",
+              "name": "Resistance Cell",
+              "mult": 1,
+              "weight": 1
+            },
+            {
+              "id": "scavenger",
+              "name": "Xenotech Scavenger",
+              "mult": 1,
+              "weight": 1
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "legacyId": "alien",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/alien.json",
+        "sourcePath": "traits",
+        "sourceHash": "7b950713b9b815d4035d2473d425755e243475cd99360d4ca1835c49f9521d26"
+      }
+    },
+    "sourceHash": "f07e3bb3ac2bfc4db3465e0cceaaa3af48871baa3e9596c896ba02aec46a6e4d",
+    "sourcePayloadHash": "887b0ea7d4c5dc63792d2f93119f60a5f46baef73ecfbdc9661a02b0e3a2d958",
+    "legacyAliases": [
+      "alien_traits"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "character-traits",
+      "sourceFile": "alien_traits.json",
+      "sourceFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ],
+      "unmappedPayloadFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ]
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "trait",
+      "subtype": "trait",
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-content-contract",
+        "resolve-context",
+        "expose-content-to-caller",
+        "record-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "fda0630756d196265c36021ac9066b9bc43a1f2dc6b1cadf7f3539084a48cf19"
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "id": "content.lore.club_rival_premise",
+  "type": "lore-entry",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Club Rival",
+  "description": "",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/lore/club_rival_premise.json",
+    "legacyIds": [
+      "lore:club_rival_premise"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5a-direct-text-semantic-adapter-v1",
+    "notes": [
+      "Original source record retained without field loss in extensions.migrationRecord.",
+      "Authority/domain/category defaults are explicitly marked as migration classifications, not asserted source facts."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Legacy compatibility was not inferred where no explicit structured references existed."
+    ]
+  },
+  "contributions": {
+    "entry": {
+      "key": "club_rival_premise",
+      "title": "Club Rival",
+      "body": "You lead (or fight for) a school club facing disbandment. The rival club has more members, more funding, and the faculty's ear. Only victory at the festival can save you.",
+      "category": "variant",
+      "tags": [],
+      "visibility": "known",
+      "retrievalHints": [
+        "variant"
+      ]
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "club_rival_premise",
+      "kind": "definition",
+      "payload": {
+        "title": "Club Rival",
+        "text": "You lead (or fight for) a school club facing disbandment. The rival club has more members, more funding, and the faculty's ear. Only victory at the festival can save you.",
+        "scope": "variant"
+      },
+      "provenance": {
+        "legacyId": "club_rival",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/club_rival.json",
+        "sourcePath": "lore.premise",
+        "sourceHash": "f0b108c1276995fc327b981a9829cf7f697d19fc5c26af61d474b71c58c62336"
+      }
+    },
+    "sourceHash": "54fb515a775af70d00dce4f92e7ff23059b688bf143a0815a00eb815b57f42f2",
+    "sourcePayloadHash": "d4aae6d3303547bc9e8648e83022ab2ab2b72518b1f1f2a052802f34f86c6832",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "lore",
+      "contributionKey": "entry",
+      "classification": "direct-text-field"
+    },
+    "rawLegacyAliases": [
+      "club_rival_premise"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "knowledge",
+      "subtype": null,
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "scope"
+        ],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-authority-and-scope",
+        "retrieve-context",
+        "apply-canon-or-lore-constraint",
+        "record-knowledge-reference"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "03da6ff9251bddaaa110c0075c2f23456837a7ade4fa4fd0ed35887520fbc313"
+  }
+}

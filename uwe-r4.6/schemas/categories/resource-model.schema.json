@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "uwe://schemas/categories/resource-model.schema.json",
+  "title": "UWE Resource Model Package",
+  "description": "Resource model definition independent of presentation.",
+  "allOf": [
+    {
+      "$ref": "uwe://schemas/content-package.schema.json"
+    }
+  ],
+  "properties": {
+    "type": {
+      "const": "resource-model"
+    },
+    "contributions": {
+      "type": "object",
+      "required": [
+        "resourceModel"
+      ],
+      "properties": {
+        "resourceModel": {
+          "type": "object",
+          "required": [
+            "resourceKind",
+            "name"
+          ],
+          "properties": {
+            "resourceKind": {
+              "enum": [
+                "numeric",
+                "pool",
+                "item",
+                "currency",
+                "capacity",
+                "rate",
+                "qualitative",
+                "composite",
+                "custom"
+              ]
+            },
+            "name": {
+              "type": "string"
+            },
+            "unit": {
+              "type": "string"
+            },
+            "maximum": {},
+            "storage": {
+              "type": "object"
+            },
+            "regeneration": {
+              "type": "object"
+            },
+            "consumption": {
+              "type": "object"
+            },
+            "conversionRules": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            },
+            "displayRef": {
+              "$ref": "uwe://schemas/common-definitions.schema.json#/$defs/ref"
+            }
+          },
+          "additionalProperties": true
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "required": [
+    "type",
+    "contributions"
+  ],
+  "unevaluatedProperties": false
+}

@@ -1,0 +1,390 @@
+{
+  "id": "content.variants.academy_tournament",
+  "type": "variant",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Academy Tournament",
+  "description": "The inter-academy games decide who is the best — prove it.",
+  "tags": [
+    "h5.6a-reconciled",
+    "narrative-style-overlay",
+    "legacy-parent:shounen"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/variants/academy_tournament.json",
+    "legacyIds": [
+      "variants:academy_tournament",
+      "academy_tournament"
+    ],
+    "legacyCategory": "variant-package-contribution",
+    "transformation": "h5.6a-cross-foundation-taxonomy-adapter-v1",
+    "notes": [
+      "Shounen is a narrative-style/story-structure layer, not a world foundation. The full original contribution—including lore, rules, traits, origins and character pools—is retained rather than reduced to narrative text.",
+      "Full original source record retained in extensions.migrationRecord.",
+      "Cross-foundation compatibility is permissive; campaign composition must validate conflicts before activation."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "foundations": [
+      "content.foundations.cultivation",
+      "content.foundations.custom",
+      "content.foundations.grimdark",
+      "content.foundations.high_fantasy",
+      "content.foundations.low_fantasy",
+      "content.foundations.post_apocalyptic",
+      "content.foundations.scifi",
+      "content.foundations.seafaring",
+      "content.foundations.system_gates",
+      "content.foundations.tower_trials",
+      "content.foundations.urban_fantasy",
+      "content.foundations.wuxia"
+    ],
+    "notes": [
+      "Shounen is a narrative-style/story-structure layer, not a world foundation. The full original contribution—including lore, rules, traits, origins and character pools—is retained rather than reduced to narrative text.",
+      "No foundation is silently selected as the sole parent."
+    ]
+  },
+  "contributions": {
+    "parentFoundations": [
+      "content.foundations.cultivation",
+      "content.foundations.custom",
+      "content.foundations.grimdark",
+      "content.foundations.high_fantasy",
+      "content.foundations.low_fantasy",
+      "content.foundations.post_apocalyptic",
+      "content.foundations.scifi",
+      "content.foundations.seafaring",
+      "content.foundations.system_gates",
+      "content.foundations.tower_trials",
+      "content.foundations.urban_fantasy",
+      "content.foundations.wuxia"
+    ],
+    "mergePolicy": {
+      "content/lore/tropes": "replace",
+      "content/canon": "add",
+      "content/worldRules": "add",
+      "content/traits/optionsA": "add",
+      "content/traits/optionsB": "add",
+      "content/origins": "add",
+      "content/characterPools": "extend"
+    },
+    "content": {
+      "lore": {
+        "premise": "You are competing in the inter-academy tournament where schools battle for prestige, scholarships, and bragging rights. Every match is televised.",
+        "tone": "Competitive tournament, school pride, public spectacle.",
+        "tropes": {
+          "mode": "replace",
+          "items": [
+            "Inter-academy tournament",
+            "Champion bracket",
+            "Spectator crowd",
+            "Tournament arc"
+          ]
+        }
+      },
+      "canon": {
+        "mode": "append",
+        "items": [
+          "Tournament brackets determine advancement through single elimination.",
+          "Winning brings scholarships, sponsorships, and academy prestige.",
+          "Spectator crowds and media cover every major match."
+        ]
+      },
+      "worldRules": {
+        "mode": "append",
+        "items": [
+          "Tournament rules forbid lethal force and outside interference.",
+          "Injury forfeits the match but not the tournament."
+        ]
+      },
+      "traits": {
+        "labelA": "Fighting Style",
+        "labelB": "Tournament Role",
+        "optionsA": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "striker",
+              "name": "Striker",
+              "mult": 1.2,
+              "weight": 8
+            },
+            {
+              "id": "grappler",
+              "name": "Grappler",
+              "mult": 1.15,
+              "weight": 9
+            }
+          ]
+        },
+        "optionsB": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "dark_horse",
+              "name": "Dark Horse",
+              "mult": 1.1,
+              "weight": 12
+            },
+            {
+              "id": "favorite",
+              "name": "Tournament Favorite",
+              "mult": 1.25,
+              "weight": 5
+            }
+          ]
+        }
+      },
+      "origins": {
+        "mode": "append",
+        "items": [
+          {
+            "name": "Academy Representative",
+            "stage": 0,
+            "resources": {}
+          },
+          {
+            "name": "Underdog Entrant",
+            "stage": 1,
+            "resources": {}
+          }
+        ]
+      },
+      "characterPools": {
+        "bodies": [
+          "Athlete Frame",
+          "Competitor Build"
+        ],
+        "aptitudes": [
+          "Tournament Fighting",
+          "Crowd Performance"
+        ],
+        "techniques": [
+          "Finisher Move",
+          "Crowd Roar"
+        ],
+        "professions": [
+          "Student Athlete",
+          "Tournament Competitor"
+        ],
+        "regions": [
+          "Tournament Arena",
+          "Academy Stadium"
+        ],
+        "places": [
+          "Fighter's Tunnel",
+          "Winner's Podium"
+        ]
+      },
+      "scenarioContext": {
+        "tagline": "The inter-academy games decide who is the best — prove it.",
+        "worldName": "Rising Star Academy — Academy Tournament"
+      }
+    },
+    "presentation": {
+      "skin": {
+        "badge": "🏆",
+        "titles": {
+          "start": "Competitor"
+        }
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "academy_tournament",
+      "kind": "variant-package-contribution",
+      "payload": {
+        "id": "academy_tournament",
+        "name": "Academy Tournament",
+        "tagline": "The inter-academy games decide who is the best — prove it.",
+        "worldName": "Rising Star Academy — Academy Tournament",
+        "lore": {
+          "premise": "You are competing in the inter-academy tournament where schools battle for prestige, scholarships, and bragging rights. Every match is televised.",
+          "canon": {
+            "mode": "append",
+            "items": [
+              "Tournament brackets determine advancement through single elimination.",
+              "Winning brings scholarships, sponsorships, and academy prestige.",
+              "Spectator crowds and media cover every major match."
+            ]
+          },
+          "rules": {
+            "mode": "append",
+            "items": [
+              "Tournament rules forbid lethal force and outside interference.",
+              "Injury forfeits the match but not the tournament."
+            ]
+          },
+          "tone": "Competitive tournament, school pride, public spectacle.",
+          "tropes": {
+            "mode": "replace",
+            "items": [
+              "Inter-academy tournament",
+              "Champion bracket",
+              "Spectator crowd",
+              "Tournament arc"
+            ]
+          }
+        },
+        "traits": {
+          "labelA": "Fighting Style",
+          "labelB": "Tournament Role",
+          "optionsA": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "striker",
+                "name": "Striker",
+                "mult": 1.2,
+                "weight": 8
+              },
+              {
+                "id": "grappler",
+                "name": "Grappler",
+                "mult": 1.15,
+                "weight": 9
+              }
+            ]
+          },
+          "optionsB": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "dark_horse",
+                "name": "Dark Horse",
+                "mult": 1.1,
+                "weight": 12
+              },
+              {
+                "id": "favorite",
+                "name": "Tournament Favorite",
+                "mult": 1.25,
+                "weight": 5
+              }
+            ]
+          }
+        },
+        "origins": {
+          "mode": "append",
+          "items": [
+            {
+              "name": "Academy Representative",
+              "stage": 0,
+              "resources": {}
+            },
+            {
+              "name": "Underdog Entrant",
+              "stage": 1,
+              "resources": {}
+            }
+          ]
+        },
+        "pool": {
+          "bodies": [
+            "Athlete Frame",
+            "Competitor Build"
+          ],
+          "aptitudes": [
+            "Tournament Fighting",
+            "Crowd Performance"
+          ],
+          "techniques": [
+            "Finisher Move",
+            "Crowd Roar"
+          ],
+          "professions": [
+            "Student Athlete",
+            "Tournament Competitor"
+          ],
+          "regions": [
+            "Tournament Arena",
+            "Academy Stadium"
+          ],
+          "places": [
+            "Fighter's Tunnel",
+            "Winner's Podium"
+          ]
+        },
+        "skin": {
+          "badge": "🏆",
+          "titles": {
+            "start": "Competitor"
+          }
+        },
+        "mainId": "shounen"
+      },
+      "provenance": {
+        "legacyId": "academy_tournament",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/academy_tournament.json",
+        "sourcePath": "",
+        "sourceHash": "04601f2603b8929c542d61324fe841b8701d16a28604b19e2319f528db2f064f"
+      }
+    },
+    "sourceHash": "b7792afe0f86a9773f5aeb34003f536588e4efc680aee361d9fe6aa815309605",
+    "sourcePayloadHash": "04601f2603b8929c542d61324fe841b8701d16a28604b19e2319f528db2f064f",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "variants",
+      "legacyParent": "shounen",
+      "classification": "narrative-style-overlay",
+      "mappedKeys": [
+        "lore",
+        "canon",
+        "worldRules",
+        "traits",
+        "origins",
+        "characterPools",
+        "scenarioContext"
+      ],
+      "mergePolicyCoverage": [
+        "content/lore/tropes",
+        "content/canon",
+        "content/worldRules",
+        "content/traits/optionsA",
+        "content/traits/optionsB",
+        "content/origins",
+        "content/characterPools"
+      ],
+      "h5_6a": {
+        "taxonomyReason": "Shounen is a narrative-style/story-structure layer, not a world foundation. The full original contribution—including lore, rules, traits, origins and character pools—is retained rather than reduced to narrative text.",
+        "runtimeActivation": "deferred-to-H5.6h"
+      }
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "world-variant",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-parent-and-compatibility",
+        "compose-variant-contributions",
+        "resolve-merge-policy"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "70f019e5787f9c702646d2b9c6539515f3abf3cac616cb16b71e7006da948123"
+  }
+}

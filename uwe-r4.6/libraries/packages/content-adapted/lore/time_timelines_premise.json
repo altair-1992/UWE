@@ -1,0 +1,111 @@
+{
+  "id": "content.lore.time_timelines_premise",
+  "type": "lore-entry",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Reverse Timeline",
+  "description": "",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/lore/time_timelines_premise.json",
+    "legacyIds": [
+      "lore:time_timelines_premise"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5a-direct-text-semantic-adapter-v1",
+    "notes": [
+      "Original source record retained without field loss in extensions.migrationRecord.",
+      "Authority/domain/category defaults are explicitly marked as migration classifications, not asserted source facts."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Legacy compatibility was not inferred where no explicit structured references existed."
+    ]
+  },
+  "contributions": {
+    "entry": {
+      "key": "time_timelines_premise",
+      "title": "Reverse Timeline",
+      "body": "The end has already come — ash, silence, and the final enemy standing victorious. But a Timeline Anchor activated at the last moment, hurling consciousness back to a critical pivot point. Now the timeline is fluid: every choice ripples forward, anchor points stabilize key events, and the old future fights to reassert itself.",
+      "category": "legacy-preset",
+      "tags": [],
+      "visibility": "known",
+      "retrievalHints": [
+        "legacy-preset"
+      ]
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "time_timelines_premise",
+      "kind": "definition",
+      "payload": {
+        "title": "Reverse Timeline",
+        "text": "The end has already come — ash, silence, and the final enemy standing victorious. But a Timeline Anchor activated at the last moment, hurling consciousness back to a critical pivot point. Now the timeline is fluid: every choice ripples forward, anchor points stabilize key events, and the old future fights to reassert itself.",
+        "scope": "legacy-preset"
+      },
+      "provenance": {
+        "legacyId": "time_timelines",
+        "legacyCategory": "legacy-preset",
+        "sourceFile": "data/presets.js",
+        "snapshotFile": "legacy-presets/time_timelines.json",
+        "sourcePath": "lore.premise",
+        "sourceHash": "fe33b819bbf1cd87c9a80581502abbae45edc22ec84518839db41f78c7187c82"
+      }
+    },
+    "sourceHash": "e2e781326e5ee2625ce48fb6695b9fe8da1716e4d51e0fdcbb21d3d41a9ee3ed",
+    "sourcePayloadHash": "cbe0710959143e7d3ea635ad1e3e5f32ad484a285dc2c4cea6394e8ad12b9db9",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "lore",
+      "contributionKey": "entry",
+      "classification": "direct-text-field"
+    },
+    "rawLegacyAliases": [
+      "time_timelines_premise"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "knowledge",
+      "subtype": null,
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "scope"
+        ],
+        "keywordCandidates": {
+          "tags": [
+            "elemental-ice",
+            "temporal"
+          ],
+          "candidateEffectFamilies": [
+            "elemental-ice",
+            "temporal"
+          ],
+          "evidence": "name-description-and-preserved-payload-keyword-match"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-authority-and-scope",
+        "retrieve-context",
+        "apply-canon-or-lore-constraint",
+        "record-knowledge-reference"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "52e9d6aa9d1d9fde7b71ff348d59f203a8c64160948f9e6987252d6ac5e8f2dc"
+  }
+}

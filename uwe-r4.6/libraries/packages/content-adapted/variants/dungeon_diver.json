@@ -1,0 +1,388 @@
+{
+  "id": "content.variants.dungeon_diver",
+  "type": "variant",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Dungeon Diver",
+  "description": "Delve deep, come back richer — or don't come back.",
+  "tags": [
+    "h5.6a-reconciled",
+    "arrival-transition-overlay",
+    "legacy-parent:isekai"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/variants/dungeon_diver.json",
+    "legacyIds": [
+      "variants:dungeon_diver",
+      "dungeon_diver"
+    ],
+    "legacyCategory": "variant-package-contribution",
+    "transformation": "h5.6a-cross-foundation-taxonomy-adapter-v1",
+    "notes": [
+      "Isekai is an arrival/transition premise, not a world foundation. It composes with a selected destination-world foundation; all current foundations are eligible subject to campaign review.",
+      "Full original source record retained in extensions.migrationRecord.",
+      "Cross-foundation compatibility is permissive; campaign composition must validate conflicts before activation."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "foundations": [
+      "content.foundations.cultivation",
+      "content.foundations.custom",
+      "content.foundations.grimdark",
+      "content.foundations.high_fantasy",
+      "content.foundations.low_fantasy",
+      "content.foundations.post_apocalyptic",
+      "content.foundations.scifi",
+      "content.foundations.seafaring",
+      "content.foundations.system_gates",
+      "content.foundations.tower_trials",
+      "content.foundations.urban_fantasy",
+      "content.foundations.wuxia"
+    ],
+    "notes": [
+      "Isekai is an arrival/transition premise, not a world foundation. It composes with a selected destination-world foundation; all current foundations are eligible subject to campaign review.",
+      "No foundation is silently selected as the sole parent."
+    ]
+  },
+  "contributions": {
+    "parentFoundations": [
+      "content.foundations.cultivation",
+      "content.foundations.custom",
+      "content.foundations.grimdark",
+      "content.foundations.high_fantasy",
+      "content.foundations.low_fantasy",
+      "content.foundations.post_apocalyptic",
+      "content.foundations.scifi",
+      "content.foundations.seafaring",
+      "content.foundations.system_gates",
+      "content.foundations.tower_trials",
+      "content.foundations.urban_fantasy",
+      "content.foundations.wuxia"
+    ],
+    "mergePolicy": {
+      "content/lore/tropes": "replace",
+      "content/canon": "add",
+      "content/worldRules": "add",
+      "content/traits/optionsA": "add",
+      "content/traits/optionsB": "add",
+      "content/origins": "add",
+      "content/characterPools": "extend"
+    },
+    "content": {
+      "lore": {
+        "premise": "You dive into living dungeons that shift and grow. Adventurers risk their lives for cores and relics; you know how to read a dungeon's rhythm.",
+        "tone": "Delve-focused adventure.",
+        "tropes": {
+          "mode": "replace",
+          "items": [
+            "Living Dungeon",
+            "Dungeon Core",
+            "Respawn Trap",
+            "Deep Floor Boss"
+          ]
+        }
+      },
+      "canon": {
+        "mode": "append",
+        "items": [
+          "Dungeons respawn and reconfigure between dives.",
+          "Dungeon cores and relics fund the adventurer economy."
+        ]
+      },
+      "worldRules": {
+        "mode": "append",
+        "items": [
+          "Going deeper raises danger and reward exponentially.",
+          "Party roles (tank, DPS, healer, scout) matter in a dive."
+        ]
+      },
+      "traits": {
+        "labelA": "Dive Role",
+        "labelB": "Dungeon Affinity",
+        "optionsA": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "vanguard",
+              "name": "Vanguard",
+              "mult": 1,
+              "weight": 1
+            },
+            {
+              "id": "scout",
+              "name": "Dungeon Scout",
+              "mult": 1,
+              "weight": 1
+            }
+          ]
+        },
+        "optionsB": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "core",
+              "name": "Core Attuned",
+              "mult": 1,
+              "weight": 1
+            },
+            {
+              "id": "relic",
+              "name": "Relic Hunter",
+              "mult": 1,
+              "weight": 1
+            }
+          ]
+        }
+      },
+      "origins": {
+        "mode": "append",
+        "items": [
+          {
+            "name": "Rookie Diver",
+            "stage": 0,
+            "resources": {}
+          },
+          {
+            "name": "Deep-Floor Survivor",
+            "stage": 1,
+            "resources": {}
+          }
+        ]
+      },
+      "characterPools": {
+        "bodies": [
+          "Dive-Ready Frame",
+          "Delver Build"
+        ],
+        "aptitudes": [
+          "Dungeon Navigation",
+          "Core Sensing"
+        ],
+        "techniques": [
+          "Trap Sense",
+          "Core Strike"
+        ],
+        "professions": [
+          "Dungeon Diver",
+          "Relic Hunter"
+        ],
+        "regions": [
+          "Living Dungeon",
+          "Adventurer Town"
+        ],
+        "places": [
+          "Dungeon Entrance",
+          "Safe Floor Camp"
+        ]
+      },
+      "scenarioContext": {
+        "tagline": "Delve deep, come back richer — or don't come back.",
+        "worldName": "Another Life in Aethelgard — Dungeon Diver"
+      }
+    },
+    "presentation": {
+      "skin": {
+        "badge": "🕳️",
+        "titles": {
+          "start": "Diver"
+        }
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "dungeon_diver",
+      "kind": "variant-package-contribution",
+      "payload": {
+        "id": "dungeon_diver",
+        "name": "Dungeon Diver",
+        "tagline": "Delve deep, come back richer — or don't come back.",
+        "worldName": "Another Life in Aethelgard — Dungeon Diver",
+        "lore": {
+          "premise": "You dive into living dungeons that shift and grow. Adventurers risk their lives for cores and relics; you know how to read a dungeon's rhythm.",
+          "canon": {
+            "mode": "append",
+            "items": [
+              "Dungeons respawn and reconfigure between dives.",
+              "Dungeon cores and relics fund the adventurer economy."
+            ]
+          },
+          "rules": {
+            "mode": "append",
+            "items": [
+              "Going deeper raises danger and reward exponentially.",
+              "Party roles (tank, DPS, healer, scout) matter in a dive."
+            ]
+          },
+          "tone": "Delve-focused adventure.",
+          "tropes": {
+            "mode": "replace",
+            "items": [
+              "Living Dungeon",
+              "Dungeon Core",
+              "Respawn Trap",
+              "Deep Floor Boss"
+            ]
+          }
+        },
+        "traits": {
+          "labelA": "Dive Role",
+          "labelB": "Dungeon Affinity",
+          "optionsA": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "vanguard",
+                "name": "Vanguard",
+                "mult": 1,
+                "weight": 1
+              },
+              {
+                "id": "scout",
+                "name": "Dungeon Scout",
+                "mult": 1,
+                "weight": 1
+              }
+            ]
+          },
+          "optionsB": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "core",
+                "name": "Core Attuned",
+                "mult": 1,
+                "weight": 1
+              },
+              {
+                "id": "relic",
+                "name": "Relic Hunter",
+                "mult": 1,
+                "weight": 1
+              }
+            ]
+          }
+        },
+        "origins": {
+          "mode": "append",
+          "items": [
+            {
+              "name": "Rookie Diver",
+              "stage": 0,
+              "resources": {}
+            },
+            {
+              "name": "Deep-Floor Survivor",
+              "stage": 1,
+              "resources": {}
+            }
+          ]
+        },
+        "pool": {
+          "bodies": [
+            "Dive-Ready Frame",
+            "Delver Build"
+          ],
+          "aptitudes": [
+            "Dungeon Navigation",
+            "Core Sensing"
+          ],
+          "techniques": [
+            "Trap Sense",
+            "Core Strike"
+          ],
+          "professions": [
+            "Dungeon Diver",
+            "Relic Hunter"
+          ],
+          "regions": [
+            "Living Dungeon",
+            "Adventurer Town"
+          ],
+          "places": [
+            "Dungeon Entrance",
+            "Safe Floor Camp"
+          ]
+        },
+        "skin": {
+          "badge": "🕳️",
+          "titles": {
+            "start": "Diver"
+          }
+        },
+        "mainId": "isekai"
+      },
+      "provenance": {
+        "legacyId": "dungeon_diver",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/dungeon_diver.json",
+        "sourcePath": "",
+        "sourceHash": "2eba6ac4477548d3637e1857b05c65127f798c90e01bc1f3fc332b4b2c7e34ef"
+      }
+    },
+    "sourceHash": "992ed82bff8c0fea25c91614a61ada560d7e21f38e504262a1137a218b664015",
+    "sourcePayloadHash": "2eba6ac4477548d3637e1857b05c65127f798c90e01bc1f3fc332b4b2c7e34ef",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "variants",
+      "legacyParent": "isekai",
+      "classification": "arrival-transition-overlay",
+      "mappedKeys": [
+        "lore",
+        "canon",
+        "worldRules",
+        "traits",
+        "origins",
+        "characterPools",
+        "scenarioContext"
+      ],
+      "mergePolicyCoverage": [
+        "content/lore/tropes",
+        "content/canon",
+        "content/worldRules",
+        "content/traits/optionsA",
+        "content/traits/optionsB",
+        "content/origins",
+        "content/characterPools"
+      ],
+      "h5_6a": {
+        "taxonomyReason": "Isekai is an arrival/transition premise, not a world foundation. It composes with a selected destination-world foundation; all current foundations are eligible subject to campaign review.",
+        "runtimeActivation": "deferred-to-H5.6h"
+      }
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "world-variant",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-parent-and-compatibility",
+        "compose-variant-contributions",
+        "resolve-merge-policy"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "46ac250c883fd5fe1942cce56ae04850e62bda5b7b0e3d5aa987d7f338d0c497"
+  }
+}

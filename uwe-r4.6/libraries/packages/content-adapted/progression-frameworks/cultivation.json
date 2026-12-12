@@ -1,0 +1,281 @@
+{
+  "id": "content.progression-frameworks.cultivation",
+  "type": "progression-framework",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Cultivation Realm",
+  "description": "",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/progression-frameworks/progression_cultivation.json",
+    "legacyIds": [
+      "progression-framework:cultivation"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5c-progression-framework-adapter-v1",
+    "notes": [
+      "Advancement model is classified as custom because the source does not explicitly declare a canonical model type.",
+      "Legacy baseNeed is preserved as an uninterpreted advancement rule; its runtime formula semantics are not inferred.",
+      "Original source record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation dependency is inferred from matching preset names; references are reconciled through a separate explicit map."
+    ]
+  },
+  "contributions": {
+    "framework": {
+      "advancementModel": "custom",
+      "tracks": [
+        {
+          "id": "cultivation.primary",
+          "name": "Cultivation Realm",
+          "kind": "primary",
+          "stages": [
+            {
+              "id": "cultivation.primary.stage-01",
+              "name": "Body Tempering",
+              "order": 0
+            },
+            {
+              "id": "cultivation.primary.stage-02",
+              "name": "Qi Refinement",
+              "order": 1
+            },
+            {
+              "id": "cultivation.primary.stage-03",
+              "name": "Foundation Establishment",
+              "order": 2
+            },
+            {
+              "id": "cultivation.primary.stage-04",
+              "name": "Core Formation",
+              "order": 3
+            },
+            {
+              "id": "cultivation.primary.stage-05",
+              "name": "Nascent Soul",
+              "order": 4
+            },
+            {
+              "id": "cultivation.primary.stage-06",
+              "name": "Tribulation Saint",
+              "order": 5
+            },
+            {
+              "id": "cultivation.primary.stage-07",
+              "name": "Immortal Ascension",
+              "order": 6
+            }
+          ]
+        }
+      ],
+      "advancementRules": [
+        {
+          "kind": "legacy-base-need",
+          "value": 120,
+          "interpretation": "preserved-uninterpreted"
+        }
+      ],
+      "customization": {
+        "legacyPresetName": "cultivation"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "progression_cultivation",
+      "kind": "definition",
+      "payload": {
+        "name": "Cultivation Realm",
+        "baseNeed": 120,
+        "stages": [
+          {
+            "name": "Body Tempering"
+          },
+          {
+            "name": "Qi Refinement"
+          },
+          {
+            "name": "Foundation Establishment"
+          },
+          {
+            "name": "Core Formation"
+          },
+          {
+            "name": "Nascent Soul"
+          },
+          {
+            "name": "Tribulation Saint"
+          },
+          {
+            "name": "Immortal Ascension"
+          }
+        ]
+      },
+      "provenance": {
+        "legacyId": "cultivation",
+        "legacyCategory": "legacy-preset",
+        "sourceFile": "data/presets.js",
+        "snapshotFile": "legacy-presets/cultivation.json",
+        "sourcePath": "progression",
+        "sourceHash": "5c1341a5acc5f29cdeb623581da3bfb91bc6024bbb0e0be9f490c265f1d0c9da",
+        "alternateSources": [
+          {
+            "legacyId": "cultivation",
+            "legacyCategory": "legacy-progression-framework",
+            "sourceFile": "data/progression-frameworks.js",
+            "snapshotFile": "progression/cultivation.json",
+            "sourcePath": "progression",
+            "sourceHash": "c2cfd875dabbae12bceb288f4c321edf3554e7931b162f05f97dc73de48ce2bd"
+          }
+        ]
+      }
+    },
+    "sourceHash": "5e88b47a98f21f51c0f9452a1fadc87c485d66f3bc2a33d46250fb3f263f810a",
+    "sourcePayloadHash": "022eb2c1703aa25ab020b1e8544917e64e414c4db3ad265c980df7d4c4a8357b",
+    "legacyAliases": [
+      "cultivation"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "progression-frameworks",
+      "stageCount": 7,
+      "baseNeedClassification": "preserved-uninterpreted",
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "progression",
+      "subtype": null,
+      "method": "context_inferred",
+      "confidence": "medium",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [
+            "cultivation"
+          ],
+          "candidateEffectFamilies": [
+            "cultivation"
+          ],
+          "evidence": "name-description-and-preserved-payload-keyword-match"
+        }
+      },
+      "executionLifecycle": [
+        "validate-stage-transition",
+        "check-prerequisites",
+        "resolve-advancement",
+        "record-progression-event"
+      ],
+      "executionReadiness": "mechanically_complete_assumption_bounded",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true,
+      "resolvedDesignDecisions": [
+        "runtime-transition-values",
+        "priority-or-conflict-policy"
+      ]
+    },
+    "mechanizationSourceHash": "2c599c17540e0f5d32bc81a3789a55724d687d0c2c7d4e7ee8db43eb521a9a1c",
+    "mechanicalCompletion": {
+      "completionVersion": "1.0.0",
+      "completionPhase": "H5.6k.1",
+      "completionMethod": "bounded_designed_completion",
+      "sourceFactsChanged": false,
+      "originalPayloadRetained": true,
+      "resolvedDecisions": [
+        {
+          "decision": "runtime-transition-values",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        },
+        {
+          "decision": "priority-or-conflict-policy",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        }
+      ],
+      "assumptions": [
+        "Generated behavior is a proposed standardized baseline, not recovered authorial intent.",
+        "No absent source fact, numerical resource pool, prerequisite, location coordinate, population or ownership is represented as source-defined.",
+        "Campaign-specific overrides may specialize this definition without changing the preserved legacy payload."
+      ],
+      "reviewStatus": "mechanically_complete_balance_or_context_review_required",
+      "requiresReview": true,
+      "transitionDefinition": {
+        "id": "content.progression-frameworks.cultivation",
+        "domain": "progression",
+        "stateModel": "campaign-scoped-authoritative-state",
+        "transactional": true,
+        "aiPolicy": "may_propose_and_narrate_but_engine_validates_and_commits",
+        "idempotency": "same_event_id_applied_once",
+        "stageTransitions": [
+          {
+            "stageId": "cultivation.primary.stage-01",
+            "nextStageId": "cultivation.primary.stage-02",
+            "order": 0,
+            "gate": "explicit_advancement_rule_or_authorized_manual_approval"
+          },
+          {
+            "stageId": "cultivation.primary.stage-02",
+            "nextStageId": "cultivation.primary.stage-03",
+            "order": 1,
+            "gate": "explicit_advancement_rule_or_authorized_manual_approval"
+          },
+          {
+            "stageId": "cultivation.primary.stage-03",
+            "nextStageId": "cultivation.primary.stage-04",
+            "order": 2,
+            "gate": "explicit_advancement_rule_or_authorized_manual_approval"
+          },
+          {
+            "stageId": "cultivation.primary.stage-04",
+            "nextStageId": "cultivation.primary.stage-05",
+            "order": 3,
+            "gate": "explicit_advancement_rule_or_authorized_manual_approval"
+          },
+          {
+            "stageId": "cultivation.primary.stage-05",
+            "nextStageId": "cultivation.primary.stage-06",
+            "order": 4,
+            "gate": "explicit_advancement_rule_or_authorized_manual_approval"
+          },
+          {
+            "stageId": "cultivation.primary.stage-06",
+            "nextStageId": "cultivation.primary.stage-07",
+            "order": 5,
+            "gate": "explicit_advancement_rule_or_authorized_manual_approval"
+          },
+          {
+            "stageId": "cultivation.primary.stage-07",
+            "nextStageId": null,
+            "order": 6,
+            "gate": "explicit_advancement_rule_or_authorized_manual_approval"
+          }
+        ],
+        "advancePolicy": {
+          "onlyNextOrderedStage": true,
+          "requirements": "evaluate_explicit_advancement_rules",
+          "uninterpretedLegacyRules": "preserve_as_data_and_do_not_execute_as_formula",
+          "missingRequirements": "authorized_manual_approval",
+          "skipStages": false,
+          "rollback": "explicit_campaign_event_only"
+        },
+        "conflictPolicy": "one progression transition per track per transaction; duplicate or competing transitions rejected"
+      },
+      "runtimeContract": "campaign-transition-v1"
+    }
+  }
+}

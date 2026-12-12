@@ -1,0 +1,108 @@
+{
+  "id": "content.narrative-conventions.shadow_sovereign_trope_4",
+  "type": "narrative-convention",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Guild bounty",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "narrative-conventions"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/narrative-conventions/shadow_sovereign_trope_4.json",
+    "legacyIds": [
+      "narrative-conventions:shadow_sovereign_trope_4"
+    ],
+    "legacyCategory": "narrative-conventions",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Narrative convention is narration-only; no simulation or character mechanics are inferred.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "convention": {
+      "kind": "trope",
+      "value": "Guild bounty",
+      "label": "Guild bounty",
+      "application": "narrative-only",
+      "customFields": {
+        "type": "trope",
+        "value": "Guild bounty"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "shadow_sovereign_trope_4",
+      "kind": "definition",
+      "payload": {
+        "type": "trope",
+        "value": "Guild bounty"
+      },
+      "provenance": {
+        "legacyId": "shadow_sovereign",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/shadow_sovereign.json",
+        "sourcePath": "lore.tropes.items[3]",
+        "sourceHash": "a3eca951dc9941151d37285b6801f43ace4ea7dc8d2a4c034d7c8148809af11d"
+      }
+    },
+    "sourceHash": "170536005a706ddb5e176ac3ff1ff8aa9d26ec1ebd53a9000bcadb9cc8ff2ceb",
+    "sourcePayloadHash": "b7dcce78873af563b027626d1d8c1fee1b0c88655e9d44b5504e0767d10bf090",
+    "legacyAliases": [
+      "shadow_sovereign"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "narrative-conventions",
+      "sourceFile": "shadow_sovereign_trope_4.json",
+      "sourceFields": [
+        "type",
+        "value"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "b7dcce78873af563b027626d1d8c1fee1b0c88655e9d44b5504e0767d10bf090"
+  }
+}

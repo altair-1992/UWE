@@ -1,0 +1,108 @@
+{
+  "id": "content.narrative-conventions.pirate_code_tone",
+  "type": "narrative-convention",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "High-seas piracy, crew democracy, navy pursuit.",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "narrative-conventions"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/narrative-conventions/pirate_code_tone.json",
+    "legacyIds": [
+      "narrative-conventions:pirate_code_tone"
+    ],
+    "legacyCategory": "narrative-conventions",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Narrative convention is narration-only; no simulation or character mechanics are inferred.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "convention": {
+      "kind": "tone",
+      "value": "High-seas piracy, crew democracy, navy pursuit.",
+      "text": "High-seas piracy, crew democracy, navy pursuit.",
+      "application": "narrative-only",
+      "customFields": {
+        "type": "tone",
+        "text": "High-seas piracy, crew democracy, navy pursuit."
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "pirate_code_tone",
+      "kind": "definition",
+      "payload": {
+        "type": "tone",
+        "text": "High-seas piracy, crew democracy, navy pursuit."
+      },
+      "provenance": {
+        "legacyId": "pirate_code",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/pirate_code.json",
+        "sourcePath": "lore.tone",
+        "sourceHash": "b0764541078b54adffbe27113fb6ea96a79b83e85c2b90d515eaff803e9df544"
+      }
+    },
+    "sourceHash": "155997c3697a2abc8166d27b5ee08a993822579087c83cc7351711770164f732",
+    "sourcePayloadHash": "323d2c4e944f0fbbed96b57cf61ee97cd92bfa13f95849f66006907d4acb61c6",
+    "legacyAliases": [
+      "pirate_code"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "narrative-conventions",
+      "sourceFile": "pirate_code_tone.json",
+      "sourceFields": [
+        "text",
+        "type"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "759987d826c6b00b9f9c015e200d6957a951b5eeb83071eda71307b56a79f14b"
+  }
+}

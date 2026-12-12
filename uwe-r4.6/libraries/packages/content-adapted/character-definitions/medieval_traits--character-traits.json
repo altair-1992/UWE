@@ -1,0 +1,221 @@
+{
+  "id": "content.character-traits.medieval_traits",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "medieval_traits",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "character-traits"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/character-traits/medieval_traits.json",
+    "legacyIds": [
+      "character-traits:medieval_traits"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "trait",
+      "name": "medieval_traits",
+      "customFields": {
+        "legacyPayload": {
+          "labelA": "Birthright & Vocation",
+          "labelB": "Temperament",
+          "optionsA": [
+            {
+              "id": "HedgeKnight",
+              "name": "Landless Hedge Knight",
+              "mult": 1.1,
+              "weight": 30
+            },
+            {
+              "id": "MerchantGuild",
+              "name": "Guild Factor / Merchant",
+              "mult": 1.1,
+              "weight": 25
+            },
+            {
+              "id": "BastardNoble",
+              "name": "Noble Bastard",
+              "mult": 1.2,
+              "weight": 20
+            },
+            {
+              "id": "SiegeEngineer",
+              "name": "Master Siege & Bolt Smith",
+              "mult": 1.15,
+              "weight": 15
+            }
+          ],
+          "optionsB": [
+            {
+              "id": "Pragmatic",
+              "name": "Pragmatic & Shrewd",
+              "mult": 1.1,
+              "weight": 40
+            },
+            {
+              "id": "Chivalrous",
+              "name": "Chivalrous & Inspiring",
+              "mult": 1.1,
+              "weight": 30
+            },
+            {
+              "id": "Ruthless",
+              "name": "Ruthless & Feared",
+              "mult": 1.2,
+              "weight": 20
+            }
+          ]
+        },
+        "sourceCollection": "character-traits"
+      },
+      "mechanicalProfile": {
+        "domain": "trait",
+        "operationalLifecycle": [
+          "validate-content-contract",
+          "resolve-context",
+          "expose-content-to-caller",
+          "record-use"
+        ],
+        "candidateEffectFamilies": [],
+        "completionStatus": "definition_ready_handler_required",
+        "assumptionsRequireReview": true
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "medieval_traits",
+      "kind": "definition",
+      "payload": {
+        "labelA": "Birthright & Vocation",
+        "labelB": "Temperament",
+        "optionsA": [
+          {
+            "id": "HedgeKnight",
+            "name": "Landless Hedge Knight",
+            "mult": 1.1,
+            "weight": 30
+          },
+          {
+            "id": "MerchantGuild",
+            "name": "Guild Factor / Merchant",
+            "mult": 1.1,
+            "weight": 25
+          },
+          {
+            "id": "BastardNoble",
+            "name": "Noble Bastard",
+            "mult": 1.2,
+            "weight": 20
+          },
+          {
+            "id": "SiegeEngineer",
+            "name": "Master Siege & Bolt Smith",
+            "mult": 1.15,
+            "weight": 15
+          }
+        ],
+        "optionsB": [
+          {
+            "id": "Pragmatic",
+            "name": "Pragmatic & Shrewd",
+            "mult": 1.1,
+            "weight": 40
+          },
+          {
+            "id": "Chivalrous",
+            "name": "Chivalrous & Inspiring",
+            "mult": 1.1,
+            "weight": 30
+          },
+          {
+            "id": "Ruthless",
+            "name": "Ruthless & Feared",
+            "mult": 1.2,
+            "weight": 20
+          }
+        ]
+      },
+      "provenance": {
+        "legacyId": "medieval",
+        "legacyCategory": "legacy-preset",
+        "sourceFile": "data/presets.js",
+        "snapshotFile": "legacy-presets/medieval.json",
+        "sourcePath": "traits",
+        "sourceHash": "1b43726595ca61e2f479464df0a24c220992e9709b17a33e00945ff71ecfee93"
+      }
+    },
+    "sourceHash": "d72d4fad0bab62eb29a72b353f063f4adf310c9fac67f3e282f76014f8cb23b3",
+    "sourcePayloadHash": "cccd55a2cf0e042c926dadb6e11e35fb5e05c2632d3c7ebd4bd2b8de3ff5654a",
+    "legacyAliases": [
+      "medieval_traits"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "character-traits",
+      "sourceFile": "medieval_traits.json",
+      "sourceFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ],
+      "unmappedPayloadFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ]
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "trait",
+      "subtype": "trait",
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-content-contract",
+        "resolve-context",
+        "expose-content-to-caller",
+        "record-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "9851332c77d61363770560c272a85b4a34d3786b35a6a573cffe7856bddab0d3"
+  }
+}

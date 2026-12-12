@@ -1,0 +1,166 @@
+{
+  "id": "content.cheat-presets.cl16",
+  "type": "cheat-preset",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Pocket Dimension / Hidden Space",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "cheat-presets"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/cheat-presets/cl16.json",
+    "legacyIds": [
+      "cheat-presets:cl16"
+    ],
+    "legacyCategory": "cheat-presets",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "No geographic structure or spatial mechanics are inferred beyond source fields.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "cheatPreset": {
+      "name": "Pocket Dimension / Hidden Space",
+      "category": "Items & Spaces",
+      "limits": "Small at first; time and rules inside are strange; it can be discovered",
+      "stages": [
+        "Closet",
+        "Garden",
+        "Realm",
+        "World",
+        "Sovereign Domain"
+      ],
+      "details": {
+        "overview": "A private space or pocket realm with its own storage, environment and potentially different rules.",
+        "capabilities": "Store objects, cultivate resources, shelter beings, create rooms or establish controlled environmental zones.",
+        "activation": "Define entry/exit method, access permissions, mass limits and whether living beings can enter.",
+        "progression": "Expand capacity, add terrain, alter time flow, create ecosystems or unlock remote access.",
+        "resources": "May require energy, anchors, maintenance, materials or a stable spatial link.",
+        "risks": "Discovery, collapse, time discrepancies, hostile intruders, isolation or damage to stored contents.",
+        "hooks": "Set clear rules for time, communication, ownership, inhabitants and what happens if the space is damaged."
+      },
+      "customFields": {
+        "id": "cl16",
+        "cat": "Items & Spaces",
+        "name": "Pocket Dimension / Hidden Space",
+        "limits": "Small at first; time and rules inside are strange; it can be discovered",
+        "stages": [
+          "Closet",
+          "Garden",
+          "Realm",
+          "World",
+          "Sovereign Domain"
+        ],
+        "details": {
+          "overview": "A private space or pocket realm with its own storage, environment and potentially different rules.",
+          "capabilities": "Store objects, cultivate resources, shelter beings, create rooms or establish controlled environmental zones.",
+          "activation": "Define entry/exit method, access permissions, mass limits and whether living beings can enter.",
+          "progression": "Expand capacity, add terrain, alter time flow, create ecosystems or unlock remote access.",
+          "resources": "May require energy, anchors, maintenance, materials or a stable spatial link.",
+          "risks": "Discovery, collapse, time discrepancies, hostile intruders, isolation or damage to stored contents.",
+          "hooks": "Set clear rules for time, communication, ownership, inhabitants and what happens if the space is damaged."
+        }
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "cl16",
+      "kind": "cheat-template",
+      "payload": {
+        "id": "cl16",
+        "cat": "Items & Spaces",
+        "name": "Pocket Dimension / Hidden Space",
+        "limits": "Small at first; time and rules inside are strange; it can be discovered",
+        "stages": [
+          "Closet",
+          "Garden",
+          "Realm",
+          "World",
+          "Sovereign Domain"
+        ],
+        "details": {
+          "overview": "A private space or pocket realm with its own storage, environment and potentially different rules.",
+          "capabilities": "Store objects, cultivate resources, shelter beings, create rooms or establish controlled environmental zones.",
+          "activation": "Define entry/exit method, access permissions, mass limits and whether living beings can enter.",
+          "progression": "Expand capacity, add terrain, alter time flow, create ecosystems or unlock remote access.",
+          "resources": "May require energy, anchors, maintenance, materials or a stable spatial link.",
+          "risks": "Discovery, collapse, time discrepancies, hostile intruders, isolation or damage to stored contents.",
+          "hooks": "Set clear rules for time, communication, ownership, inhabitants and what happens if the space is damaged."
+        }
+      },
+      "provenance": {
+        "legacyId": "16",
+        "legacyCategory": "legacy-cheat-template",
+        "sourceFile": "data/cheat-library.js",
+        "snapshotFile": "cheats/16.json",
+        "sourcePath": "",
+        "sourceHash": "6e1d376f28ad505f75685d3888196fcda39732895defe0bd7b28752acc008d3f"
+      }
+    },
+    "sourceHash": "76231f592c04abcca49898ebec36752b857e0a35d48286cc7cd3a3d23310ba39",
+    "sourcePayloadHash": "6e1d376f28ad505f75685d3888196fcda39732895defe0bd7b28752acc008d3f",
+    "legacyAliases": [
+      "16"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "cheat-presets",
+      "sourceFile": "cl16.json",
+      "sourceFields": [
+        "cat",
+        "details",
+        "id",
+        "limits",
+        "name",
+        "stages"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "player-modifier",
+      "subtype": null,
+      "method": "context_inferred",
+      "confidence": "medium",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [
+            "spatial"
+          ],
+          "candidateEffectFamilies": [
+            "spatial"
+          ],
+          "evidence": "name-description-and-preserved-payload-keyword-match"
+        }
+      },
+      "executionLifecycle": [
+        "validate-permission-and-scope",
+        "apply-bounded-modifier",
+        "record-modifier-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "6042b8efdd100089791451091406e03b879af80b4c3c619667386d2b2a82ab21"
+  }
+}

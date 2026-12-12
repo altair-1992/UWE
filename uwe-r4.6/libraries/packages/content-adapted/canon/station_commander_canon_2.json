@@ -1,0 +1,107 @@
+{
+  "id": "content.canon.station_commander_canon_2",
+  "type": "canon-entry",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "station_commander_canon_2",
+  "description": "",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/canon/station_commander_canon_2.json",
+    "legacyIds": [
+      "canon:station_commander_canon_2"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5a-direct-text-semantic-adapter-v1",
+    "notes": [
+      "Original source record retained without field loss in extensions.migrationRecord.",
+      "Authority/domain/category defaults are explicitly marked as migration classifications, not asserted source facts."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Legacy compatibility was not inferred where no explicit structured references existed."
+    ]
+  },
+  "contributions": {
+    "entry": {
+      "key": "station_commander_canon_2",
+      "statement": "Every decision trades resources against lives.",
+      "authority": "provisional",
+      "scope": "variant",
+      "source": {
+        "type": "legacy-migration",
+        "id": "station_commander"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "station_commander_canon_2",
+      "kind": "definition",
+      "payload": {
+        "text": "Every decision trades resources against lives.",
+        "scope": "variant"
+      },
+      "provenance": {
+        "legacyId": "station_commander",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/station_commander.json",
+        "sourcePath": "lore.canon.items[1]",
+        "sourceHash": "a166fa8d4d40f65f8ff63a876fc7461e73a50a9bcdac5d2e85ca5056b7913373"
+      }
+    },
+    "sourceHash": "c1a794fc1cd7f4b1ecbe685bc9bdf88574a5ab192dd6804b6824bb4b13b05ffc",
+    "sourcePayloadHash": "2d473db11d99c6c4dfd920390cc2b734fa5f78a39e39cdad50657c6ab2070c60",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "canon",
+      "contributionKey": "entry",
+      "classification": "direct-text-field"
+    },
+    "rawLegacyAliases": [
+      "station_commander_canon_2"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "knowledge",
+      "subtype": null,
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "scope"
+        ],
+        "keywordCandidates": {
+          "tags": [
+            "commerce"
+          ],
+          "candidateEffectFamilies": [
+            "commerce"
+          ],
+          "evidence": "name-description-and-preserved-payload-keyword-match"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-authority-and-scope",
+        "retrieve-context",
+        "apply-canon-or-lore-constraint",
+        "record-knowledge-reference"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "8ea468d3176a1655f93e4a494c889f61f38d8fbc610d618297257f52a2e1c91c"
+  }
+}

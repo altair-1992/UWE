@@ -1,0 +1,46 @@
+{
+  "id": "virtual_world",
+  "kind": "world-modifier",
+  "payload": {
+    "id": "virtual_world",
+    "name": "Virtual World",
+    "description": "Identity, avatars and simulation rules shape the setting.",
+    "type": "world_modifier",
+    "compatibleWorlds": [
+      "scifi",
+      "system_gates",
+      "tower_trials",
+      "custom"
+    ],
+    "addsMechanics": [
+      "avatar_identity",
+      "simulation_rules"
+    ],
+    "ruleDirectives": [
+      "Avatar identity and simulation rules may differ from physical-world identity and causality; enforce the established boundary rules."
+    ],
+    "tags": [
+      "virtual",
+      "system"
+    ],
+    "conflictsWith": [],
+    "requires": [],
+    "overrides": [],
+    "creationFields": [],
+    "category": "virtual",
+    "categoryGroup": "special_conditions",
+    "compatibilityMode": "warning",
+    "parameters": {
+      "intensity": "moderate",
+      "scope": "global"
+    }
+  },
+  "provenance": {
+    "legacyId": "virtual_world",
+    "legacyCategory": "world-modifier",
+    "sourceFile": "engine/world-composition.js",
+    "snapshotFile": "modifiers/virtual_world.json",
+    "sourcePath": "",
+    "sourceHash": "55ff08f5e862791f713d31d5d475907228b7ba9271b20f31e3ce76307d38c91b"
+  }
+}

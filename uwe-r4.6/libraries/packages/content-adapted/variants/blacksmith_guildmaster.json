@@ -1,0 +1,378 @@
+{
+  "id": "content.variants.blacksmith_guildmaster",
+  "type": "variant",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Blacksmith Guildmaster",
+  "description": "The forge decides whose steel holds — and whose breaks.",
+  "tags": [
+    "h5.6a-reconciled",
+    "setting-variant",
+    "legacy-parent:medieval"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/variants/blacksmith_guildmaster.json",
+    "legacyIds": [
+      "variants:blacksmith_guildmaster",
+      "blacksmith_guildmaster"
+    ],
+    "legacyCategory": "variant-package-contribution",
+    "transformation": "h5.6a-cross-foundation-taxonomy-adapter-v1",
+    "notes": [
+      "The legacy Medieval parent is a broad setting family; retain compatibility with both High Fantasy and Low Fantasy rather than arbitrarily selecting one.",
+      "Full original source record retained in extensions.migrationRecord.",
+      "Cross-foundation compatibility is permissive; campaign composition must validate conflicts before activation."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "foundations": [
+      "content.foundations.high_fantasy",
+      "content.foundations.low_fantasy"
+    ],
+    "notes": [
+      "The legacy Medieval parent is a broad setting family; retain compatibility with both High Fantasy and Low Fantasy rather than arbitrarily selecting one.",
+      "No foundation is silently selected as the sole parent."
+    ]
+  },
+  "contributions": {
+    "parentFoundations": [
+      "content.foundations.high_fantasy",
+      "content.foundations.low_fantasy"
+    ],
+    "mergePolicy": {
+      "content/lore/tropes": "add",
+      "content/canon": "add",
+      "content/worldRules": "add",
+      "content/traits/optionsA": "add",
+      "content/traits/optionsB": "add",
+      "content/origins": "add",
+      "content/characterPools": "extend"
+    },
+    "content": {
+      "lore": {
+        "premise": "You run a chartered forge in a guild town, shoeing horses, shaping blades, and answering to the guild masters. Good steel feeds a family; great steel names an age.",
+        "tone": "Forge heat and hammer rhythm, guild charters, steel trade.",
+        "tropes": {
+          "mode": "append",
+          "items": [
+            "Master smith mark",
+            "Guild warrant",
+            "Bellows and anvil rhythm"
+          ]
+        }
+      },
+      "canon": {
+        "mode": "append",
+        "items": [
+          "Guilds control who may forge, sell, and apprentice in a chartered city.",
+          "A master smith's mark on a blade commands a premium — and suspicion.",
+          "Forge fires, scale, and bellows are the rhythm of guild life."
+        ]
+      },
+      "worldRules": {
+        "mode": "append",
+        "items": [
+          "Selling unguilded wares brings fines, seized stock, and the pillory.",
+          "Commissioned armaments for a house require guild warrant and royal assay."
+        ]
+      },
+      "traits": {
+        "labelA": "Forge Specialty",
+        "labelB": "Guild Standing",
+        "optionsA": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "armorer",
+              "name": "Plate & Mail Armorer",
+              "mult": 1.25,
+              "weight": 6
+            },
+            {
+              "id": "bladesmith",
+              "name": "Edge & Hilt Bladesmith",
+              "mult": 1.25,
+              "weight": 6
+            }
+          ]
+        },
+        "optionsB": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "guild_warden",
+              "name": "Guild Warden",
+              "mult": 1.15,
+              "weight": 9
+            },
+            {
+              "id": "journeyman_smith",
+              "name": "Journeyman Smith",
+              "mult": 1.05,
+              "weight": 14
+            }
+          ]
+        }
+      },
+      "origins": {
+        "mode": "append",
+        "items": [
+          {
+            "name": "Smithy Apprentice",
+            "stage": 0,
+            "resources": {
+              "silver": 40
+            }
+          },
+          {
+            "name": "Guild-Bound Master Smith",
+            "stage": 1,
+            "resources": {
+              "silver": 300,
+              "gold_florins": 6
+            }
+          }
+        ]
+      },
+      "characterPools": {
+        "bodies": [
+          "Bellows-Broad Build",
+          "Forge-Hardened Frame"
+        ],
+        "aptitudes": [
+          "Smelting & Quench Lore",
+          "Horse Shoeing & Cart Iron"
+        ],
+        "techniques": [
+          "Pattern-Welded Edge",
+          "Hot Rivet & Clench"
+        ],
+        "professions": [
+          "Blacksmith Guildmaster",
+          "Siege Bolt Smith"
+        ],
+        "regions": [
+          "Chartered Forge Town",
+          "Ironwatch Marches"
+        ],
+        "places": [
+          "Guild Forge Floor",
+          "Market Smithy Row"
+        ]
+      },
+      "scenarioContext": {
+        "tagline": "The forge decides whose steel holds — and whose breaks.",
+        "worldName": "Thornmarch Kingdoms — Blacksmith Guildmaster"
+      }
+    },
+    "presentation": {
+      "skin": {
+        "badge": "⚒️",
+        "titles": {
+          "start": "Blacksmith Guildmaster"
+        }
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "blacksmith_guildmaster",
+      "kind": "variant-package-contribution",
+      "payload": {
+        "id": "blacksmith_guildmaster",
+        "name": "Blacksmith Guildmaster",
+        "tagline": "The forge decides whose steel holds — and whose breaks.",
+        "worldName": "Thornmarch Kingdoms — Blacksmith Guildmaster",
+        "lore": {
+          "premise": "You run a chartered forge in a guild town, shoeing horses, shaping blades, and answering to the guild masters. Good steel feeds a family; great steel names an age.",
+          "canon": {
+            "mode": "append",
+            "items": [
+              "Guilds control who may forge, sell, and apprentice in a chartered city.",
+              "A master smith's mark on a blade commands a premium — and suspicion.",
+              "Forge fires, scale, and bellows are the rhythm of guild life."
+            ]
+          },
+          "rules": {
+            "mode": "append",
+            "items": [
+              "Selling unguilded wares brings fines, seized stock, and the pillory.",
+              "Commissioned armaments for a house require guild warrant and royal assay."
+            ]
+          },
+          "tone": "Forge heat and hammer rhythm, guild charters, steel trade.",
+          "tropes": {
+            "mode": "append",
+            "items": [
+              "Master smith mark",
+              "Guild warrant",
+              "Bellows and anvil rhythm"
+            ]
+          }
+        },
+        "traits": {
+          "labelA": "Forge Specialty",
+          "labelB": "Guild Standing",
+          "optionsA": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "armorer",
+                "name": "Plate & Mail Armorer",
+                "mult": 1.25,
+                "weight": 6
+              },
+              {
+                "id": "bladesmith",
+                "name": "Edge & Hilt Bladesmith",
+                "mult": 1.25,
+                "weight": 6
+              }
+            ]
+          },
+          "optionsB": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "guild_warden",
+                "name": "Guild Warden",
+                "mult": 1.15,
+                "weight": 9
+              },
+              {
+                "id": "journeyman_smith",
+                "name": "Journeyman Smith",
+                "mult": 1.05,
+                "weight": 14
+              }
+            ]
+          }
+        },
+        "origins": {
+          "mode": "append",
+          "items": [
+            {
+              "name": "Smithy Apprentice",
+              "stage": 0,
+              "resources": {
+                "silver": 40
+              }
+            },
+            {
+              "name": "Guild-Bound Master Smith",
+              "stage": 1,
+              "resources": {
+                "silver": 300,
+                "gold_florins": 6
+              }
+            }
+          ]
+        },
+        "pool": {
+          "bodies": [
+            "Bellows-Broad Build",
+            "Forge-Hardened Frame"
+          ],
+          "aptitudes": [
+            "Smelting & Quench Lore",
+            "Horse Shoeing & Cart Iron"
+          ],
+          "techniques": [
+            "Pattern-Welded Edge",
+            "Hot Rivet & Clench"
+          ],
+          "professions": [
+            "Blacksmith Guildmaster",
+            "Siege Bolt Smith"
+          ],
+          "regions": [
+            "Chartered Forge Town",
+            "Ironwatch Marches"
+          ],
+          "places": [
+            "Guild Forge Floor",
+            "Market Smithy Row"
+          ]
+        },
+        "skin": {
+          "badge": "⚒️",
+          "titles": {
+            "start": "Blacksmith Guildmaster"
+          }
+        },
+        "mainId": "medieval"
+      },
+      "provenance": {
+        "legacyId": "blacksmith_guildmaster",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/blacksmith_guildmaster.json",
+        "sourcePath": "",
+        "sourceHash": "4b8cac99bb0fe1fc7a14f06a4f3dd703d2bda829f02f7ebc12acd7732305d2f6"
+      }
+    },
+    "sourceHash": "8a9ff54717d8dda09dd353c4ac86950110e203b3906726a8c7aed84900d3c30a",
+    "sourcePayloadHash": "4b8cac99bb0fe1fc7a14f06a4f3dd703d2bda829f02f7ebc12acd7732305d2f6",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "variants",
+      "legacyParent": "medieval",
+      "classification": "setting-variant",
+      "mappedKeys": [
+        "lore",
+        "canon",
+        "worldRules",
+        "traits",
+        "origins",
+        "characterPools",
+        "scenarioContext"
+      ],
+      "mergePolicyCoverage": [
+        "content/lore/tropes",
+        "content/canon",
+        "content/worldRules",
+        "content/traits/optionsA",
+        "content/traits/optionsB",
+        "content/origins",
+        "content/characterPools"
+      ],
+      "h5_6a": {
+        "taxonomyReason": "The legacy Medieval parent is a broad setting family; retain compatibility with both High Fantasy and Low Fantasy rather than arbitrarily selecting one.",
+        "runtimeActivation": "deferred-to-H5.6h"
+      }
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "world-variant",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-parent-and-compatibility",
+        "compose-variant-contributions",
+        "resolve-merge-policy"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "8e78feeef696f652eee27786a0ccc2872680af6a16672ffc8292f3ceace03b02"
+  }
+}

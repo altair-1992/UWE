@@ -1,0 +1,365 @@
+{
+  "id": "content.variants.zombie",
+  "type": "variant",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Zombie Outbreak",
+  "description": "The dead rose. Civilization fell. Survive the horde.",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/variants/zombie.json",
+    "legacyIds": [
+      "variants:zombie"
+    ],
+    "legacyCategory": "variant-package-contribution",
+    "transformation": "h5.5b-variant-multi-registry-adapter-v1",
+    "notes": [
+      "Legacy mainId was resolved by exact match to one foundation legacyPresetId.",
+      "Legacy append/replace modes were translated to explicit merge policies where present; unspecified merge behavior defaults to conflict.",
+      "Skin data is retained as presentation; original record remains in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [
+    {
+      "id": "content.foundations.post_apocalyptic",
+      "optional": false,
+      "reason": "Resolved legacy mainId parent foundation."
+    }
+  ],
+  "compatibility": {
+    "foundations": [
+      "content.foundations.post_apocalyptic"
+    ],
+    "notes": [
+      "Resolved from legacy mainId 'post_apocalyptic'."
+    ]
+  },
+  "contributions": {
+    "parentFoundations": [
+      "content.foundations.post_apocalyptic"
+    ],
+    "mergePolicy": {
+      "content/lore/tropes": "replace",
+      "content/canon": "add",
+      "content/worldRules": "add",
+      "content/traits/optionsA": "add",
+      "content/traits/optionsB": "add",
+      "content/origins": "add",
+      "content/characterPools": "extend"
+    },
+    "content": {
+      "lore": {
+        "premise": "A fast-spreading plague turned most of humanity into aggressive undead. You are a survivor in a quarantined wasteland.",
+        "tone": "Desperate survival horror with flickers of hope.",
+        "tropes": {
+          "mode": "replace",
+          "items": [
+            "Undead horde",
+            "Quarantine zone",
+            "Scavenger economy",
+            "Last safe bastion"
+          ]
+        }
+      },
+      "canon": {
+        "mode": "append",
+        "items": [
+          "Zombies are attracted to sound and heat.",
+          "Firearms are loud and draw crowds."
+        ]
+      },
+      "worldRules": {
+        "mode": "append",
+        "items": [
+          "Ammunition is scarce; melee is often safer.",
+          "Safe zones are rare and heavily guarded."
+        ]
+      },
+      "traits": {
+        "labelA": "Strain",
+        "labelB": "Role",
+        "optionsA": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "immune",
+              "name": "Immune Carrier",
+              "mult": 1,
+              "weight": 1
+            },
+            {
+              "id": "bitten",
+              "name": "Bitten (Time is short)",
+              "mult": 0.8,
+              "weight": 1
+            }
+          ]
+        },
+        "optionsB": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "scavenger",
+              "name": "Scavenger",
+              "mult": 1,
+              "weight": 1
+            },
+            {
+              "id": "guard",
+              "name": "Safe-Zone Guard",
+              "mult": 1,
+              "weight": 1
+            }
+          ]
+        }
+      },
+      "origins": {
+        "mode": "append",
+        "items": [
+          {
+            "name": "Safe-Zone Refugee",
+            "stage": 0,
+            "resources": {}
+          },
+          {
+            "name": "Lone Scavenger",
+            "stage": 0,
+            "resources": {}
+          }
+        ]
+      },
+      "characterPools": {
+        "bodies": [
+          "Hardened Survivor",
+          "Former Athlete"
+        ],
+        "aptitudes": [
+          "Scavenging",
+          "Close Combat"
+        ],
+        "techniques": [
+          "Bash",
+          "Quiet Takedown"
+        ],
+        "professions": [
+          "Scavenger",
+          "Guard"
+        ],
+        "regions": [
+          "Quarantine Zone",
+          "Dead City"
+        ],
+        "places": [
+          "Safe-House",
+          "Scrap Yard"
+        ]
+      },
+      "scenarioContext": {
+        "tagline": "The dead rose. Civilization fell. Survive the horde.",
+        "worldName": "Ruinborn Wasteland — Zombie Outbreak"
+      }
+    }
+  },
+  "presentation": {
+    "skin": {
+      "badge": "🧟",
+      "titles": {
+        "start": "Survivor"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "zombie",
+      "kind": "variant-package-contribution",
+      "payload": {
+        "id": "zombie",
+        "name": "Zombie Outbreak",
+        "tagline": "The dead rose. Civilization fell. Survive the horde.",
+        "worldName": "Ruinborn Wasteland — Zombie Outbreak",
+        "lore": {
+          "premise": "A fast-spreading plague turned most of humanity into aggressive undead. You are a survivor in a quarantined wasteland.",
+          "canon": {
+            "mode": "append",
+            "items": [
+              "Zombies are attracted to sound and heat.",
+              "Firearms are loud and draw crowds."
+            ]
+          },
+          "rules": {
+            "mode": "append",
+            "items": [
+              "Ammunition is scarce; melee is often safer.",
+              "Safe zones are rare and heavily guarded."
+            ]
+          },
+          "tone": "Desperate survival horror with flickers of hope.",
+          "tropes": {
+            "mode": "replace",
+            "items": [
+              "Undead horde",
+              "Quarantine zone",
+              "Scavenger economy",
+              "Last safe bastion"
+            ]
+          }
+        },
+        "traits": {
+          "labelA": "Strain",
+          "labelB": "Role",
+          "optionsA": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "immune",
+                "name": "Immune Carrier",
+                "mult": 1,
+                "weight": 1
+              },
+              {
+                "id": "bitten",
+                "name": "Bitten (Time is short)",
+                "mult": 0.8,
+                "weight": 1
+              }
+            ]
+          },
+          "optionsB": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "scavenger",
+                "name": "Scavenger",
+                "mult": 1,
+                "weight": 1
+              },
+              {
+                "id": "guard",
+                "name": "Safe-Zone Guard",
+                "mult": 1,
+                "weight": 1
+              }
+            ]
+          }
+        },
+        "origins": {
+          "mode": "append",
+          "items": [
+            {
+              "name": "Safe-Zone Refugee",
+              "stage": 0,
+              "resources": {}
+            },
+            {
+              "name": "Lone Scavenger",
+              "stage": 0,
+              "resources": {}
+            }
+          ]
+        },
+        "pool": {
+          "bodies": [
+            "Hardened Survivor",
+            "Former Athlete"
+          ],
+          "aptitudes": [
+            "Scavenging",
+            "Close Combat"
+          ],
+          "techniques": [
+            "Bash",
+            "Quiet Takedown"
+          ],
+          "professions": [
+            "Scavenger",
+            "Guard"
+          ],
+          "regions": [
+            "Quarantine Zone",
+            "Dead City"
+          ],
+          "places": [
+            "Safe-House",
+            "Scrap Yard"
+          ]
+        },
+        "skin": {
+          "badge": "🧟",
+          "titles": {
+            "start": "Survivor"
+          }
+        },
+        "mainId": "post_apocalyptic"
+      },
+      "provenance": {
+        "legacyId": "zombie",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/zombie.json",
+        "sourcePath": "",
+        "sourceHash": "478217e597b35ff285d856c49d668c8c9b3e33137cfbda7fd64eb36ed1e0ad0a"
+      }
+    },
+    "sourceHash": "eb181113fa43f5070828e61aec058bc4c4275afc5545a8aca69ebfbe845bf7ac",
+    "sourcePayloadHash": "478217e597b35ff285d856c49d668c8c9b3e33137cfbda7fd64eb36ed1e0ad0a",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "variants",
+      "legacyParent": "post_apocalyptic",
+      "classification": "multi-registry-contribution",
+      "mappedKeys": [
+        "lore",
+        "canon",
+        "worldRules",
+        "traits",
+        "origins",
+        "characterPools",
+        "scenarioContext"
+      ],
+      "mergePolicyCoverage": [
+        "content/lore/tropes",
+        "content/canon",
+        "content/worldRules",
+        "content/traits/optionsA",
+        "content/traits/optionsB",
+        "content/origins",
+        "content/characterPools"
+      ]
+    },
+    "rawLegacyAliases": [
+      "zombie"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "world-variant",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-parent-and-compatibility",
+        "compose-variant-contributions",
+        "resolve-merge-policy"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "d1164dacf5ac0d1c70b9cb2ec4c6ab2f34df4d36ddef8fe7ff7a7180adbf076c"
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "id": "content.canon.ash_reaver_canon_1",
+  "type": "canon-entry",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "ash_reaver_canon_1",
+  "description": "",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/canon/ash_reaver_canon_1.json",
+    "legacyIds": [
+      "canon:ash_reaver_canon_1"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5a-direct-text-semantic-adapter-v1",
+    "notes": [
+      "Original source record retained without field loss in extensions.migrationRecord.",
+      "Authority/domain/category defaults are explicitly marked as migration classifications, not asserted source facts."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Legacy compatibility was not inferred where no explicit structured references existed."
+    ]
+  },
+  "contributions": {
+    "entry": {
+      "key": "ash_reaver_canon_1",
+      "statement": "Ash-reaver crews operate in blight zones that kill the unprepared.",
+      "authority": "provisional",
+      "scope": "variant",
+      "source": {
+        "type": "legacy-migration",
+        "id": "ash_reaver"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "ash_reaver_canon_1",
+      "kind": "definition",
+      "payload": {
+        "text": "Ash-reaver crews operate in blight zones that kill the unprepared.",
+        "scope": "variant"
+      },
+      "provenance": {
+        "legacyId": "ash_reaver",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/ash_reaver.json",
+        "sourcePath": "lore.canon.items[0]",
+        "sourceHash": "ac69d68c11a338cfc7e36d5915adcb679a0fa80a71194464cde996804a6938da"
+      }
+    },
+    "sourceHash": "fa24f965425109d15455e512733c033e024541a259298829d4f5ecadd90f9e6a",
+    "sourcePayloadHash": "4b92c058b5a3ef29dac8ad0e8081aad3f1e508eafd12d149d6ee26baa7144fb9",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "canon",
+      "contributionKey": "entry",
+      "classification": "direct-text-field"
+    },
+    "rawLegacyAliases": [
+      "ash_reaver_canon_1"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "knowledge",
+      "subtype": null,
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "scope"
+        ],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-authority-and-scope",
+        "retrieve-context",
+        "apply-canon-or-lore-constraint",
+        "record-knowledge-reference"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "0c4821ceab61eec5ce415eaa4c6f27082a0bad9dcdbf68778eaf62b20f11fcda"
+  }
+}

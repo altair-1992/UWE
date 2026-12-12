@@ -1,0 +1,197 @@
+{
+  "id": "content.character-traits.midnight_detective_traits",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "midnight_detective_traits",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "character-traits"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/character-traits/midnight_detective_traits.json",
+    "legacyIds": [
+      "character-traits:midnight_detective_traits"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "trait",
+      "name": "midnight_detective_traits",
+      "customFields": {
+        "legacyPayload": {
+          "labelA": "Detective Method",
+          "labelB": "Case Type",
+          "optionsA": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "veil_clues",
+                "name": "Veil Clue Seeker",
+                "mult": 1.15,
+                "weight": 9
+              },
+              {
+                "id": "witness_talk",
+                "name": "Spirit Witness Talk",
+                "mult": 1.1,
+                "weight": 11
+              }
+            ]
+          },
+          "optionsB": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "cursed_object",
+                "name": "Cursed Object Expert",
+                "mult": 1.2,
+                "weight": 7
+              },
+              {
+                "id": "missing_person",
+                "name": "Missing Person Specialist",
+                "mult": 1.15,
+                "weight": 8
+              }
+            ]
+          }
+        },
+        "sourceCollection": "character-traits"
+      },
+      "mechanicalProfile": {
+        "domain": "trait",
+        "operationalLifecycle": [
+          "validate-content-contract",
+          "resolve-context",
+          "expose-content-to-caller",
+          "record-use"
+        ],
+        "candidateEffectFamilies": [],
+        "completionStatus": "definition_ready_handler_required",
+        "assumptionsRequireReview": true
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "midnight_detective_traits",
+      "kind": "definition",
+      "payload": {
+        "labelA": "Detective Method",
+        "labelB": "Case Type",
+        "optionsA": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "veil_clues",
+              "name": "Veil Clue Seeker",
+              "mult": 1.15,
+              "weight": 9
+            },
+            {
+              "id": "witness_talk",
+              "name": "Spirit Witness Talk",
+              "mult": 1.1,
+              "weight": 11
+            }
+          ]
+        },
+        "optionsB": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "cursed_object",
+              "name": "Cursed Object Expert",
+              "mult": 1.2,
+              "weight": 7
+            },
+            {
+              "id": "missing_person",
+              "name": "Missing Person Specialist",
+              "mult": 1.15,
+              "weight": 8
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "legacyId": "midnight_detective",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/midnight_detective.json",
+        "sourcePath": "traits",
+        "sourceHash": "baa83243186203f98d949bcd4de9f4f2a2ffe02762fb72b5c43f4cc6c172e006"
+      }
+    },
+    "sourceHash": "2ee03a41e1a75dda30b116209ac33646b411bec84aba283fd66112474621718d",
+    "sourcePayloadHash": "5561cf18cd08d50369fec6d30121424f6e1d0e0efe442a80a163d72bf0ebdefe",
+    "legacyAliases": [
+      "midnight_detective_traits"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "character-traits",
+      "sourceFile": "midnight_detective_traits.json",
+      "sourceFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ],
+      "unmappedPayloadFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ]
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "trait",
+      "subtype": "trait",
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-content-contract",
+        "resolve-context",
+        "expose-content-to-caller",
+        "record-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "b33a42b1697d403b10011e62ad7e0bdec66048d37028c265fe0bfec3f707209d"
+  }
+}

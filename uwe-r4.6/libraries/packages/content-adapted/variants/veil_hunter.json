@@ -1,0 +1,365 @@
+{
+  "id": "content.variants.veil_hunter",
+  "type": "variant",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Veil Hunter",
+  "description": "You hunt what slips through the cracks of the Veil.",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/variants/veil_hunter.json",
+    "legacyIds": [
+      "variants:veil_hunter"
+    ],
+    "legacyCategory": "variant-package-contribution",
+    "transformation": "h5.5b-variant-multi-registry-adapter-v1",
+    "notes": [
+      "Legacy mainId was resolved by exact match to one foundation legacyPresetId.",
+      "Legacy append/replace modes were translated to explicit merge policies where present; unspecified merge behavior defaults to conflict.",
+      "Skin data is retained as presentation; original record remains in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [
+    {
+      "id": "content.foundations.urban_fantasy",
+      "optional": false,
+      "reason": "Resolved legacy mainId parent foundation."
+    }
+  ],
+  "compatibility": {
+    "foundations": [
+      "content.foundations.urban_fantasy"
+    ],
+    "notes": [
+      "Resolved from legacy mainId 'urban_fantasy'."
+    ]
+  },
+  "contributions": {
+    "parentFoundations": [
+      "content.foundations.urban_fantasy"
+    ],
+    "mergePolicy": {
+      "content/lore/tropes": "add",
+      "content/canon": "add",
+      "content/worldRules": "add",
+      "content/traits/optionsA": "add",
+      "content/traits/optionsB": "add",
+      "content/origins": "add",
+      "content/characterPools": "extend"
+    },
+    "content": {
+      "lore": {
+        "premise": "You are a freelance hunter of things that cross the Veil — rogue spirits, escaped familiars, and oathbreakers who expose the hidden world to mundane eyes.",
+        "tone": "Monster-hunting procedural, urban occult, moral gray.",
+        "tropes": {
+          "mode": "append",
+          "items": [
+            "Rogue spirit hunt",
+            "Umbra crossing",
+            "Arcane bounty board"
+          ]
+        }
+      },
+      "canon": {
+        "mode": "append",
+        "items": [
+          "Veil Hunters are licensed (or unlicensed) trouble-shooters for the arcane underground.",
+          "Every banished spirit leaves a trace that can be tracked back.",
+          "Working both sides of the Veil pays well — until it gets you killed."
+        ]
+      },
+      "worldRules": {
+        "mode": "append",
+        "items": [
+          "Banishing a spirit requires a prepared ward and a true name.",
+          "Crossing into the Umbra without an anchor risks permanent loss."
+        ]
+      },
+      "traits": {
+        "labelA": "Hunter Specialty",
+        "labelB": "Banishing Method",
+        "optionsA": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "spirit_slayer",
+              "name": "Spirit Slayer",
+              "mult": 1.3,
+              "weight": 5
+            },
+            {
+              "id": "ward_breaker",
+              "name": "Ward Breaker",
+              "mult": 1.2,
+              "weight": 7
+            }
+          ]
+        },
+        "optionsB": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "true_name",
+              "name": "True Name Knowledge",
+              "mult": 1.15,
+              "weight": 9
+            },
+            {
+              "id": "silver_iron",
+              "name": "Silver-Iron Arms",
+              "mult": 1.1,
+              "weight": 11
+            }
+          ]
+        }
+      },
+      "origins": {
+        "mode": "append",
+        "items": [
+          {
+            "name": "Freelance Hunter",
+            "stage": 0,
+            "resources": {}
+          },
+          {
+            "name": "Ex-Ordo Agent",
+            "stage": 1,
+            "resources": {}
+          }
+        ]
+      },
+      "characterPools": {
+        "bodies": [
+          "Ward-Touched Frame",
+          "Street-Smart Frame"
+        ],
+        "aptitudes": [
+          "Spirit & Shadow Bargains",
+          "Stealth & Urban Craft"
+        ],
+        "techniques": [
+          "Spirit Whisper",
+          "Emergency Banish"
+        ],
+        "professions": [
+          "Occult Broker",
+          "Spirit Medium"
+        ],
+        "regions": [
+          "Old Cathedral Quarter",
+          "Midnight Night-Market"
+        ],
+        "places": [
+          "Sanctum Bookshelf",
+          "Veil Crossing Bridge"
+        ]
+      },
+      "scenarioContext": {
+        "tagline": "You hunt what slips through the cracks of the Veil.",
+        "worldName": "Midnight Veil City — Veil Hunter"
+      }
+    }
+  },
+  "presentation": {
+    "skin": {
+      "badge": "🔮",
+      "titles": {
+        "start": "Veil Hunter"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "veil_hunter",
+      "kind": "variant-package-contribution",
+      "payload": {
+        "id": "veil_hunter",
+        "name": "Veil Hunter",
+        "tagline": "You hunt what slips through the cracks of the Veil.",
+        "worldName": "Midnight Veil City — Veil Hunter",
+        "lore": {
+          "premise": "You are a freelance hunter of things that cross the Veil — rogue spirits, escaped familiars, and oathbreakers who expose the hidden world to mundane eyes.",
+          "canon": {
+            "mode": "append",
+            "items": [
+              "Veil Hunters are licensed (or unlicensed) trouble-shooters for the arcane underground.",
+              "Every banished spirit leaves a trace that can be tracked back.",
+              "Working both sides of the Veil pays well — until it gets you killed."
+            ]
+          },
+          "rules": {
+            "mode": "append",
+            "items": [
+              "Banishing a spirit requires a prepared ward and a true name.",
+              "Crossing into the Umbra without an anchor risks permanent loss."
+            ]
+          },
+          "tone": "Monster-hunting procedural, urban occult, moral gray.",
+          "tropes": {
+            "mode": "append",
+            "items": [
+              "Rogue spirit hunt",
+              "Umbra crossing",
+              "Arcane bounty board"
+            ]
+          }
+        },
+        "traits": {
+          "labelA": "Hunter Specialty",
+          "labelB": "Banishing Method",
+          "optionsA": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "spirit_slayer",
+                "name": "Spirit Slayer",
+                "mult": 1.3,
+                "weight": 5
+              },
+              {
+                "id": "ward_breaker",
+                "name": "Ward Breaker",
+                "mult": 1.2,
+                "weight": 7
+              }
+            ]
+          },
+          "optionsB": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "true_name",
+                "name": "True Name Knowledge",
+                "mult": 1.15,
+                "weight": 9
+              },
+              {
+                "id": "silver_iron",
+                "name": "Silver-Iron Arms",
+                "mult": 1.1,
+                "weight": 11
+              }
+            ]
+          }
+        },
+        "origins": {
+          "mode": "append",
+          "items": [
+            {
+              "name": "Freelance Hunter",
+              "stage": 0,
+              "resources": {}
+            },
+            {
+              "name": "Ex-Ordo Agent",
+              "stage": 1,
+              "resources": {}
+            }
+          ]
+        },
+        "pool": {
+          "bodies": [
+            "Ward-Touched Frame",
+            "Street-Smart Frame"
+          ],
+          "aptitudes": [
+            "Spirit & Shadow Bargains",
+            "Stealth & Urban Craft"
+          ],
+          "techniques": [
+            "Spirit Whisper",
+            "Emergency Banish"
+          ],
+          "professions": [
+            "Occult Broker",
+            "Spirit Medium"
+          ],
+          "regions": [
+            "Old Cathedral Quarter",
+            "Midnight Night-Market"
+          ],
+          "places": [
+            "Sanctum Bookshelf",
+            "Veil Crossing Bridge"
+          ]
+        },
+        "skin": {
+          "badge": "🔮",
+          "titles": {
+            "start": "Veil Hunter"
+          }
+        },
+        "mainId": "urban_fantasy"
+      },
+      "provenance": {
+        "legacyId": "veil_hunter",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/veil_hunter.json",
+        "sourcePath": "",
+        "sourceHash": "ee220a117fece7d5cb5b81cdd121bd3502870f85ca589e55c6e73e841d175c60"
+      }
+    },
+    "sourceHash": "10ce18dd9ed3b3187c9c946ba6e4bf34d1ef35d5c2546ffa71aa397f5994bf33",
+    "sourcePayloadHash": "ee220a117fece7d5cb5b81cdd121bd3502870f85ca589e55c6e73e841d175c60",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "variants",
+      "legacyParent": "urban_fantasy",
+      "classification": "multi-registry-contribution",
+      "mappedKeys": [
+        "lore",
+        "canon",
+        "worldRules",
+        "traits",
+        "origins",
+        "characterPools",
+        "scenarioContext"
+      ],
+      "mergePolicyCoverage": [
+        "content/lore/tropes",
+        "content/canon",
+        "content/worldRules",
+        "content/traits/optionsA",
+        "content/traits/optionsB",
+        "content/origins",
+        "content/characterPools"
+      ]
+    },
+    "rawLegacyAliases": [
+      "veil_hunter"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "world-variant",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-parent-and-compatibility",
+        "compose-variant-contributions",
+        "resolve-merge-policy"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "f9489dd43a244109b324a73100862b91a9f034d8eb935dc17c8a880b831916ab"
+  }
+}

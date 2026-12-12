@@ -1,0 +1,197 @@
+{
+  "id": "content.character-traits.urban_fantasy_traits",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "urban_fantasy_traits",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "character-traits"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/character-traits/urban_fantasy_traits.json",
+    "legacyIds": [
+      "character-traits:urban_fantasy_traits"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "trait",
+      "name": "urban_fantasy_traits",
+      "customFields": {
+        "legacyPayload": {
+          "labelA": "Arcane Tradition",
+          "labelB": "Night Affinity",
+          "optionsA": [
+            {
+              "id": "sigil_craft",
+              "name": "Sigil & Ward Craft",
+              "mult": 1.2,
+              "weight": 10
+            },
+            {
+              "id": "spirit_bond",
+              "name": "Spirit & Shadow Pact",
+              "mult": 1.2,
+              "weight": 9
+            },
+            {
+              "id": "blood_rite",
+              "name": "Crimson Rite",
+              "mult": 1.22,
+              "weight": 7
+            }
+          ],
+          "optionsB": [
+            {
+              "id": "silver_tongue_uv",
+              "name": "Court Diplomacy",
+              "mult": 1.12,
+              "weight": 10
+            },
+            {
+              "id": "veil_sight",
+              "name": "Veil Sight",
+              "mult": 1.15,
+              "weight": 9
+            }
+          ]
+        },
+        "sourceCollection": "character-traits"
+      },
+      "mechanicalProfile": {
+        "domain": "trait",
+        "operationalLifecycle": [
+          "validate-content-contract",
+          "resolve-context",
+          "expose-content-to-caller",
+          "record-use"
+        ],
+        "candidateEffectFamilies": [],
+        "completionStatus": "definition_ready_handler_required",
+        "assumptionsRequireReview": true
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "urban_fantasy_traits",
+      "kind": "definition",
+      "payload": {
+        "labelA": "Arcane Tradition",
+        "labelB": "Night Affinity",
+        "optionsA": [
+          {
+            "id": "sigil_craft",
+            "name": "Sigil & Ward Craft",
+            "mult": 1.2,
+            "weight": 10
+          },
+          {
+            "id": "spirit_bond",
+            "name": "Spirit & Shadow Pact",
+            "mult": 1.2,
+            "weight": 9
+          },
+          {
+            "id": "blood_rite",
+            "name": "Crimson Rite",
+            "mult": 1.22,
+            "weight": 7
+          }
+        ],
+        "optionsB": [
+          {
+            "id": "silver_tongue_uv",
+            "name": "Court Diplomacy",
+            "mult": 1.12,
+            "weight": 10
+          },
+          {
+            "id": "veil_sight",
+            "name": "Veil Sight",
+            "mult": 1.15,
+            "weight": 9
+          }
+        ]
+      },
+      "provenance": {
+        "legacyId": "urban_fantasy",
+        "legacyCategory": "legacy-preset",
+        "sourceFile": "data/presets.js",
+        "snapshotFile": "legacy-presets/urban_fantasy.json",
+        "sourcePath": "traits",
+        "sourceHash": "d39b0a478d76381498bfc71306b58aabb29648448cdce794a66f3f14669fd157"
+      }
+    },
+    "sourceHash": "6a7bb40ec19dc5ff610c5ef26f4c83dcf34a1bbfaabd55b3b7c2205aaa7f639b",
+    "sourcePayloadHash": "0d0b77ed94200ca533e7ce5fb79d97a86a98d008186a5c38b9dac9d120b286bf",
+    "legacyAliases": [
+      "urban_fantasy_traits"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "character-traits",
+      "sourceFile": "urban_fantasy_traits.json",
+      "sourceFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ],
+      "unmappedPayloadFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ]
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "trait",
+      "subtype": "trait",
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-content-contract",
+        "resolve-context",
+        "expose-content-to-caller",
+        "record-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "19968b0f1b7f192c606226f4bb7f069ae8027ff7c8fae8bedf3a2160fedee29e"
+  }
+}

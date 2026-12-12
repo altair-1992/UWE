@@ -1,0 +1,103 @@
+{
+  "id": "content.canon.grave_robber_canon_1",
+  "type": "canon-entry",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "grave_robber_canon_1",
+  "description": "",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/canon/grave_robber_canon_1.json",
+    "legacyIds": [
+      "canon:grave_robber_canon_1"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5a-direct-text-semantic-adapter-v1",
+    "notes": [
+      "Original source record retained without field loss in extensions.migrationRecord.",
+      "Authority/domain/category defaults are explicitly marked as migration classifications, not asserted source facts."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Legacy compatibility was not inferred where no explicit structured references existed."
+    ]
+  },
+  "contributions": {
+    "entry": {
+      "key": "grave_robber_canon_1",
+      "statement": "Church crypts hold silver, rings, and relics worth a peasant’s yearly wage.",
+      "authority": "provisional",
+      "scope": "variant",
+      "source": {
+        "type": "legacy-migration",
+        "id": "grave_robber"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "grave_robber_canon_1",
+      "kind": "definition",
+      "payload": {
+        "text": "Church crypts hold silver, rings, and relics worth a peasant’s yearly wage.",
+        "scope": "variant"
+      },
+      "provenance": {
+        "legacyId": "grave_robber",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/grave_robber.json",
+        "sourcePath": "lore.canon.items[0]",
+        "sourceHash": "d7c941425870b09f0d8ce62a7410c4b64cd9488ec65ae0e937b0225bee5fb0e1"
+      }
+    },
+    "sourceHash": "a06d353024ada61f20cb77105f3553dc9aa18a3546aa3a5b4069a62020e8ec79",
+    "sourcePayloadHash": "6a02ada2b251b88627cdc8fee8c3f41048cfecbc400383852983b341e7253cfc",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "canon",
+      "contributionKey": "entry",
+      "classification": "direct-text-field"
+    },
+    "rawLegacyAliases": [
+      "grave_robber_canon_1"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "knowledge",
+      "subtype": null,
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "scope"
+        ],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-authority-and-scope",
+        "retrieve-context",
+        "apply-canon-or-lore-constraint",
+        "record-knowledge-reference"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "14a38ec508e90e4c6ff804c9d6e62cb625586caa4b74e9e6077300e7328cf9d4"
+  }
+}

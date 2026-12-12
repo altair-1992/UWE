@@ -1,0 +1,291 @@
+{
+  "id": "content.progression-frameworks.shounen",
+  "type": "progression-framework",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Rank",
+  "description": "",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/progression-frameworks/progression_shounen.json",
+    "legacyIds": [
+      "progression-framework:shounen"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5c-progression-framework-adapter-v1",
+    "notes": [
+      "Advancement model is classified as custom because the source does not explicitly declare a canonical model type.",
+      "Legacy baseNeed is preserved as an uninterpreted advancement rule; its runtime formula semantics are not inferred.",
+      "Original source record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation dependency is inferred from matching preset names; references are reconciled through a separate explicit map."
+    ]
+  },
+  "contributions": {
+    "framework": {
+      "advancementModel": "custom",
+      "tracks": [
+        {
+          "id": "shounen.primary",
+          "name": "Rank",
+          "kind": "primary",
+          "stages": [
+            {
+              "id": "shounen.primary.stage-01",
+              "name": "Rank F",
+              "order": 0
+            },
+            {
+              "id": "shounen.primary.stage-02",
+              "name": "Rank E",
+              "order": 1
+            },
+            {
+              "id": "shounen.primary.stage-03",
+              "name": "Rank D",
+              "order": 2
+            },
+            {
+              "id": "shounen.primary.stage-04",
+              "name": "Rank C",
+              "order": 3
+            },
+            {
+              "id": "shounen.primary.stage-05",
+              "name": "Rank B",
+              "order": 4
+            },
+            {
+              "id": "shounen.primary.stage-06",
+              "name": "Rank A",
+              "order": 5
+            },
+            {
+              "id": "shounen.primary.stage-07",
+              "name": "Rank S",
+              "order": 6
+            },
+            {
+              "id": "shounen.primary.stage-08",
+              "name": "Transcendent",
+              "order": 7
+            }
+          ]
+        }
+      ],
+      "advancementRules": [
+        {
+          "kind": "legacy-base-need",
+          "value": 100,
+          "interpretation": "preserved-uninterpreted"
+        }
+      ],
+      "customization": {
+        "legacyPresetName": "shounen"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "progression_shounen",
+      "kind": "definition",
+      "payload": {
+        "name": "Rank",
+        "baseNeed": 100,
+        "stages": [
+          {
+            "name": "Rank F"
+          },
+          {
+            "name": "Rank E"
+          },
+          {
+            "name": "Rank D"
+          },
+          {
+            "name": "Rank C"
+          },
+          {
+            "name": "Rank B"
+          },
+          {
+            "name": "Rank A"
+          },
+          {
+            "name": "Rank S"
+          },
+          {
+            "name": "Transcendent"
+          }
+        ]
+      },
+      "provenance": {
+        "legacyId": "shounen",
+        "legacyCategory": "legacy-preset",
+        "sourceFile": "data/presets.js",
+        "snapshotFile": "legacy-presets/shounen.json",
+        "sourcePath": "progression",
+        "sourceHash": "d44e3b789f94d0eb635d92c73863f894213525bcbd52b54547f1acc99e7b906e",
+        "alternateSources": [
+          {
+            "legacyId": "shounen",
+            "legacyCategory": "legacy-progression-framework",
+            "sourceFile": "data/progression-frameworks.js",
+            "snapshotFile": "progression/shounen.json",
+            "sourcePath": "progression",
+            "sourceHash": "f58b2e0c5f538db3439067479e1198f6bcca0b970f1ac8cc3005941866b65b67"
+          }
+        ]
+      }
+    },
+    "sourceHash": "f7ad41569f424836c15f8f94e386246b76e8ec976ec6eb6a102c068ab8efaf65",
+    "sourcePayloadHash": "445d1da6c6ae964b075bd7abed19f947ded3b85f2b0bb231782c56fc978250f3",
+    "legacyAliases": [
+      "shounen"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "progression-frameworks",
+      "stageCount": 8,
+      "baseNeedClassification": "preserved-uninterpreted",
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "progression",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-stage-transition",
+        "check-prerequisites",
+        "resolve-advancement",
+        "record-progression-event"
+      ],
+      "executionReadiness": "mechanically_complete_assumption_bounded",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true,
+      "resolvedDesignDecisions": [
+        "runtime-transition-values",
+        "priority-or-conflict-policy"
+      ]
+    },
+    "mechanizationSourceHash": "40ed782c3218e68a25599c539ca36f9f51a9080e7118cce683ff334a1d6c0d95",
+    "mechanicalCompletion": {
+      "completionVersion": "1.0.0",
+      "completionPhase": "H5.6k.1",
+      "completionMethod": "bounded_designed_completion",
+      "sourceFactsChanged": false,
+      "originalPayloadRetained": true,
+      "resolvedDecisions": [
+        {
+          "decision": "runtime-transition-values",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        },
+        {
+          "decision": "priority-or-conflict-policy",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        }
+      ],
+      "assumptions": [
+        "Generated behavior is a proposed standardized baseline, not recovered authorial intent.",
+        "No absent source fact, numerical resource pool, prerequisite, location coordinate, population or ownership is represented as source-defined.",
+        "Campaign-specific overrides may specialize this definition without changing the preserved legacy payload."
+      ],
+      "reviewStatus": "mechanically_complete_balance_or_context_review_required",
+      "requiresReview": true,
+      "transitionDefinition": {
+        "id": "content.progression-frameworks.shounen",
+        "domain": "progression",
+        "stateModel": "campaign-scoped-authoritative-state",
+        "transactional": true,
+        "aiPolicy": "may_propose_and_narrate_but_engine_validates_and_commits",
+        "idempotency": "same_event_id_applied_once",
+        "stageTransitions": [
+          {
+            "stageId": "shounen.primary.stage-01",
+            "nextStageId": "shounen.primary.stage-02",
+            "order": 0,
+            "gate": "explicit_advancement_rule_or_authorized_manual_approval"
+          },
+          {
+            "stageId": "shounen.primary.stage-02",
+            "nextStageId": "shounen.primary.stage-03",
+            "order": 1,
+            "gate": "explicit_advancement_rule_or_authorized_manual_approval"
+          },
+          {
+            "stageId": "shounen.primary.stage-03",
+            "nextStageId": "shounen.primary.stage-04",
+            "order": 2,
+            "gate": "explicit_advancement_rule_or_authorized_manual_approval"
+          },
+          {
+            "stageId": "shounen.primary.stage-04",
+            "nextStageId": "shounen.primary.stage-05",
+            "order": 3,
+            "gate": "explicit_advancement_rule_or_authorized_manual_approval"
+          },
+          {
+            "stageId": "shounen.primary.stage-05",
+            "nextStageId": "shounen.primary.stage-06",
+            "order": 4,
+            "gate": "explicit_advancement_rule_or_authorized_manual_approval"
+          },
+          {
+            "stageId": "shounen.primary.stage-06",
+            "nextStageId": "shounen.primary.stage-07",
+            "order": 5,
+            "gate": "explicit_advancement_rule_or_authorized_manual_approval"
+          },
+          {
+            "stageId": "shounen.primary.stage-07",
+            "nextStageId": "shounen.primary.stage-08",
+            "order": 6,
+            "gate": "explicit_advancement_rule_or_authorized_manual_approval"
+          },
+          {
+            "stageId": "shounen.primary.stage-08",
+            "nextStageId": null,
+            "order": 7,
+            "gate": "explicit_advancement_rule_or_authorized_manual_approval"
+          }
+        ],
+        "advancePolicy": {
+          "onlyNextOrderedStage": true,
+          "requirements": "evaluate_explicit_advancement_rules",
+          "uninterpretedLegacyRules": "preserve_as_data_and_do_not_execute_as_formula",
+          "missingRequirements": "authorized_manual_approval",
+          "skipStages": false,
+          "rollback": "explicit_campaign_event_only"
+        },
+        "conflictPolicy": "one progression transition per track per transaction; duplicate or competing transitions rejected"
+      },
+      "runtimeContract": "campaign-transition-v1"
+    }
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "id": "content.lore.hidden_realm_premise",
+  "type": "lore-entry",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Hidden Realm Expedition",
+  "description": "",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/lore/hidden_realm_premise.json",
+    "legacyIds": [
+      "lore:hidden_realm_premise"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5a-direct-text-semantic-adapter-v1",
+    "notes": [
+      "Original source record retained without field loss in extensions.migrationRecord.",
+      "Authority/domain/category defaults are explicitly marked as migration classifications, not asserted source facts."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Legacy compatibility was not inferred where no explicit structured references existed."
+    ]
+  },
+  "contributions": {
+    "entry": {
+      "key": "hidden_realm_premise",
+      "title": "Hidden Realm Expedition",
+      "body": "An ancient secret realm sealed for ten thousand years has cracked open. Sects rush in for inheritances, while you seek what lies at its heart.",
+      "category": "variant",
+      "tags": [],
+      "visibility": "known",
+      "retrievalHints": [
+        "variant"
+      ]
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "hidden_realm_premise",
+      "kind": "definition",
+      "payload": {
+        "title": "Hidden Realm Expedition",
+        "text": "An ancient secret realm sealed for ten thousand years has cracked open. Sects rush in for inheritances, while you seek what lies at its heart.",
+        "scope": "variant"
+      },
+      "provenance": {
+        "legacyId": "hidden_realm",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/hidden_realm.json",
+        "sourcePath": "lore.premise",
+        "sourceHash": "40651ab93fb86e5d0d4a0d414001809ceac4d538c52ce595cc83ed358ce08b2d"
+      }
+    },
+    "sourceHash": "7dbf824688804ed7e23ae5419692f40042b3efe2c079900f7e28b29553d69979",
+    "sourcePayloadHash": "635cb15caaacd2c3779cab44817c7604924bbbd8aed4a355ad880587880c0ef2",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "lore",
+      "contributionKey": "entry",
+      "classification": "direct-text-field"
+    },
+    "rawLegacyAliases": [
+      "hidden_realm_premise"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "knowledge",
+      "subtype": null,
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "scope"
+        ],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-authority-and-scope",
+        "retrieve-context",
+        "apply-canon-or-lore-constraint",
+        "record-knowledge-reference"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "5eff326960eff7c838f2edcb759c300d83d9118f930e4b44ccb0a916a0e0aa1f"
+  }
+}

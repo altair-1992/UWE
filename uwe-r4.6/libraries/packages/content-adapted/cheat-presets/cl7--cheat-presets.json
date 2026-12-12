@@ -1,0 +1,162 @@
+{
+  "id": "content.cheat-presets.cl7",
+  "type": "cheat-preset",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Patron Contract / Pact",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "cheat-presets"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/cheat-presets/cl7.json",
+    "legacyIds": [
+      "cheat-presets:cl7"
+    ],
+    "legacyCategory": "cheat-presets",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "No geographic structure or spatial mechanics are inferred beyond source fields.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "cheatPreset": {
+      "name": "Patron Contract / Pact",
+      "category": "Spirits & Entities",
+      "limits": "The patron’s price keeps growing; breaking the terms is catastrophic",
+      "stages": [
+        "Whisper",
+        "Favour",
+        "Pact",
+        "Champion",
+        "Avatar"
+      ],
+      "details": {
+        "overview": "A pact or contract grants benefits in exchange for explicit or evolving obligations.",
+        "capabilities": "Borrow authority, receive protection, access knowledge, summon aid or exercise delegated powers.",
+        "activation": "Define valid consent, contract wording, invocation method, territory and breach conditions.",
+        "progression": "Earn trust, fulfil clauses, renegotiate terms, gain status or receive expanded delegated authority.",
+        "resources": "Payments may include service, offerings, information, restrictions or future obligations.",
+        "risks": "Ambiguous clauses, asymmetric interpretation, escalating demands, contract enforcement or the patron’s enemies.",
+        "hooks": "Who is the counterparty, what do they gain, and can either party terminate or challenge the pact?"
+      },
+      "customFields": {
+        "id": "cl7",
+        "cat": "Spirits & Entities",
+        "name": "Patron Contract / Pact",
+        "limits": "The patron’s price keeps growing; breaking the terms is catastrophic",
+        "stages": [
+          "Whisper",
+          "Favour",
+          "Pact",
+          "Champion",
+          "Avatar"
+        ],
+        "details": {
+          "overview": "A pact or contract grants benefits in exchange for explicit or evolving obligations.",
+          "capabilities": "Borrow authority, receive protection, access knowledge, summon aid or exercise delegated powers.",
+          "activation": "Define valid consent, contract wording, invocation method, territory and breach conditions.",
+          "progression": "Earn trust, fulfil clauses, renegotiate terms, gain status or receive expanded delegated authority.",
+          "resources": "Payments may include service, offerings, information, restrictions or future obligations.",
+          "risks": "Ambiguous clauses, asymmetric interpretation, escalating demands, contract enforcement or the patron’s enemies.",
+          "hooks": "Who is the counterparty, what do they gain, and can either party terminate or challenge the pact?"
+        }
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "cl7",
+      "kind": "cheat-template",
+      "payload": {
+        "id": "cl7",
+        "cat": "Spirits & Entities",
+        "name": "Patron Contract / Pact",
+        "limits": "The patron’s price keeps growing; breaking the terms is catastrophic",
+        "stages": [
+          "Whisper",
+          "Favour",
+          "Pact",
+          "Champion",
+          "Avatar"
+        ],
+        "details": {
+          "overview": "A pact or contract grants benefits in exchange for explicit or evolving obligations.",
+          "capabilities": "Borrow authority, receive protection, access knowledge, summon aid or exercise delegated powers.",
+          "activation": "Define valid consent, contract wording, invocation method, territory and breach conditions.",
+          "progression": "Earn trust, fulfil clauses, renegotiate terms, gain status or receive expanded delegated authority.",
+          "resources": "Payments may include service, offerings, information, restrictions or future obligations.",
+          "risks": "Ambiguous clauses, asymmetric interpretation, escalating demands, contract enforcement or the patron’s enemies.",
+          "hooks": "Who is the counterparty, what do they gain, and can either party terminate or challenge the pact?"
+        }
+      },
+      "provenance": {
+        "legacyId": "7",
+        "legacyCategory": "legacy-cheat-template",
+        "sourceFile": "data/cheat-library.js",
+        "snapshotFile": "cheats/7.json",
+        "sourcePath": "",
+        "sourceHash": "f77304295d4a567013c017b309ad04af8bd01d38b2c1c5e99a230ef34b2b66bc"
+      }
+    },
+    "sourceHash": "85728bef3443d28f40d364473d82b5620bfd32c8237aa41415cc6105a4e82613",
+    "sourcePayloadHash": "f77304295d4a567013c017b309ad04af8bd01d38b2c1c5e99a230ef34b2b66bc",
+    "legacyAliases": [
+      "7"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "cheat-presets",
+      "sourceFile": "cl7.json",
+      "sourceFields": [
+        "cat",
+        "details",
+        "id",
+        "limits",
+        "name",
+        "stages"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "player-modifier",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-permission-and-scope",
+        "apply-bounded-modifier",
+        "record-modifier-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "4f020b645ab6a396fed8facf518c94d19982773f2548f2ae955f86fd884a29b0"
+  }
+}

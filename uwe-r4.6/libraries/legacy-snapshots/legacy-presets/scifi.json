@@ -1,0 +1,170 @@
+{
+  "legacyId": "scifi",
+  "category": "legacy-preset",
+  "sourceFile": "data/presets.js",
+  "owners": [],
+  "payload": {
+    "id": "scifi",
+    "name": "Outer Rim Frontier",
+    "genre": "Sci-Fi / Cybernetic Frontier",
+    "description": "High-tech sectors, corporate syndicates, neural implants, starships, and tactical operations.",
+    "defaultRules": "Cyberware heat, credit burn, and faction surveillance matter; tactical preparation outperforms reckless rushes.",
+    "narrationDirective": "Narrate with crisp sci-fi & cybernetic precision: highlight telemetry, neural/implant feedback, syndicate leverage, sector hazards, and tactical trade-offs.",
+    "lore": {
+      "premise": "Humanity spreads along a chain of jump gates controlled by megacorporations and colonial fleets. The Outer Rim is lawless: salvagers, smugglers, netrunners and syndicates scrape a living between hostile powers. An unexplained signal has begun to appear in the gate network.",
+      "canon": [
+        "Jump gates link systems; each gate is owned or leased by a corporation or fleet.",
+        "Megacorps dominate trade, security and data; colonial fleets enforce their own law.",
+        "Cybernetic implants are common, regulated and sometimes illegal; full conversions exist.",
+        "AI is restricted and feared; unregistered AIs are rare and hunted.",
+        "Stations, ships and habitats have their own laws and factions.",
+        "Alien artifacts and ancient ruins are rare and extremely valuable."
+      ],
+      "rules": [
+        "Credits, fuel, parts and clearance control what you can do; running out has consequences.",
+        "Hacking and ship systems require access, tools and risk; security fights back.",
+        "Implants and gear need maintenance; illegal tech attracts attention.",
+        "Corporate and fleet jurisdiction matter; crossing it has legal and violent costs.",
+        "Space is unforgiving; vacuum, radiation and mistakes kill."
+      ],
+      "tone": "Noir, tense, gritty with moments of wonder",
+      "tropes": [
+        "Smuggler with a secret cargo",
+        "Netrunner heist",
+        "Corp betrayal",
+        "Salvaged AI",
+        "Mysterious signal"
+      ]
+    },
+    "calendar": {
+      "minutesPerDay": 1440,
+      "daysPerYear": 365,
+      "startYear": 2384
+    },
+    "progression": {
+      "name": "Clearance & Augmentation Tier",
+      "baseNeed": 110,
+      "stages": [
+        {
+          "name": "Street / Cadet"
+        },
+        {
+          "name": "Field Operative"
+        },
+        {
+          "name": "Chrome Specialist"
+        },
+        {
+          "name": "Vanguard Commander"
+        },
+        {
+          "name": "Sector Apex"
+        }
+      ]
+    },
+    "traits": {
+      "labelA": "Neural / Bio Baseline",
+      "labelB": "Field Specialty",
+      "optionsA": [
+        {
+          "id": "synapse_link",
+          "name": "Low-Latency Synapse",
+          "mult": 1.2,
+          "weight": 9
+        },
+        {
+          "id": "subdermal_weave",
+          "name": "Subdermal Mesh",
+          "mult": 1.15,
+          "weight": 10
+        },
+        {
+          "id": "optic_suite",
+          "name": "Tactical Ballistic Optics",
+          "mult": 1.15,
+          "weight": 9
+        }
+      ],
+      "optionsB": [
+        {
+          "id": "netrunner",
+          "name": "Netrunner Instinct",
+          "mult": 1.15,
+          "weight": 9
+        },
+        {
+          "id": "marksman",
+          "name": "Ballistic Precision",
+          "mult": 1.1,
+          "weight": 10
+        },
+        {
+          "id": "smuggler",
+          "name": "Smuggler & Pilot",
+          "mult": 1.15,
+          "weight": 8
+        }
+      ]
+    },
+    "attributes": [
+      {
+        "id": "reflex",
+        "name": "Reflex",
+        "base": 10
+      },
+      {
+        "id": "tech",
+        "name": "Tech",
+        "base": 10
+      },
+      {
+        "id": "cool",
+        "name": "Cool",
+        "base": 10
+      }
+    ],
+    "resources": [
+      {
+        "id": "credits",
+        "name": "Credits",
+        "start": 500
+      },
+      {
+        "id": "cells",
+        "name": "Power Cells",
+        "start": 10
+      }
+    ],
+    "factionRanks": [
+      "Contractor",
+      "Operative",
+      "Handler",
+      "Director",
+      "Syndicate Lead"
+    ],
+    "origins": [
+      {
+        "name": "Undercity Courier",
+        "stage": 0,
+        "resources": {
+          "credits": 450
+        }
+      },
+      {
+        "name": "Ex-Corporate Analyst",
+        "stage": 1,
+        "resources": {
+          "credits": 900
+        }
+      },
+      {
+        "name": "Deep-Space Salvager",
+        "stage": 1,
+        "resources": {
+          "credits": 650,
+          "cells": 15
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,41 @@
+UWE v2.0 Beta 2 — Phase H5.5e QA Summary
+
+H5.5e adapter coverage:
+- Attributes: 53/53 adapted.
+- Abilities: 178/178 adapted.
+- Professions: 178/178 adapted.
+- Origins: 219/219 adapted.
+- Character traits: 457/457 adapted (178 aptitude, 177 body-template, 102 generic trait).
+- Advantages: 26/26 adapted.
+- Resources: 36/36 adapted.
+- Total: 1,147/1,147 source records adapted.
+- Canonical packages: 1,111 character-definition + 36 resource-model.
+- Actual category schema validation: 1,147/1,147 passed.
+- Isolated registry registration: 1,147/1,147 passed.
+- Source wrapper preservation and SHA-256 verification: 1,147/1,147 passed.
+- Package ID uniqueness: passed.
+- Source collection field preservation: passed.
+- Explicit missing-library audit: species, lineages and standalone skills have no source records in the audited content collections; no records invented.
+- Active package catalog and lock remain empty.
+
+Semantic constraints:
+- No unsupported ability/profession mechanics inferred.
+- Origin stage/resource data preserved without interpreting progression semantics.
+- Resource start values mapped to storage.initialValue; no regeneration/cap/consumption rules invented.
+- Character-trait subtypes classified only from explicit sourceField markers.
+
+Project-wide validation and release build results are recorded after the final run in this report.
+
+Final project-wide QA:
+- JavaScript/MJS test files: 68 passed, 0 failed (each test executed individually).
+- JavaScript/MJS syntax checks: 157 passed, 0 failed.
+- JSON files parsed: 18,833 passed, 0 failed.
+- Beta 2 smoke tests: all passed.
+- Standalone single-file HTML build: passed.
+- Adapter regeneration reproducibility: passed; package JSON outputs were byte-identical across consecutive runs.
+- Archive integrity: checked after packaging.
+
+Not performed:
+- Browser interaction testing beyond automated source/smoke tests.
+- Android physical-device acceptance testing.
+- Live AI-provider workflows.

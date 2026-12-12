@@ -1,0 +1,1248 @@
+{
+  "id": "content.legacy-preset-bundles.wuxia",
+  "type": "legacy-preset-bundle",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Lanterns of River and Lake",
+  "description": "Wandering swordsmen, chivalric oaths, mist-veiled inns, bamboo groves, and clan honor across rivers and mountains.",
+  "tags": [
+    "legacy-migrated",
+    "archival-bundle",
+    "non-activating"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/legacy-presets/wuxia.json",
+    "legacyIds": [
+      "legacy-presets:wuxia"
+    ],
+    "legacyCategory": "legacy-bundle",
+    "transformation": "h5.5g-legacy-preset-bundle-bridge-v1",
+    "notes": [
+      "This is an archival compatibility bundle, not a canonical foundation and not eligible for automatic runtime activation.",
+      "Its original fields are preserved and each field path is linked to the H5.2 extraction destination map.",
+      "Foundation mapping is explicit and may be ambiguous or intentionally absent."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Legacy bundle must not be silently substituted for a current foundation."
+    ]
+  },
+  "contributions": {
+    "bundle": {
+      "legacyPresetId": "wuxia",
+      "genre": "Wuxia / Chivalric Martial Arts",
+      "foundationResolution": {
+        "status": "mapped",
+        "candidates": [
+          "content.foundations.wuxia"
+        ],
+        "note": "Exact legacy ID match to a current foundation package."
+      },
+      "calendarRef": "content.calendars.wuxia",
+      "sourceFields": [
+        "attributes",
+        "calendar",
+        "defaultRules",
+        "description",
+        "factionRanks",
+        "genre",
+        "id",
+        "lore",
+        "name",
+        "narrationDirective",
+        "origins",
+        "progression",
+        "resources",
+        "traits"
+      ],
+      "fieldDestinations": [
+        {
+          "sourcePath": "",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_wuxia",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "attributes[0].base",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "wuxia_swordplay",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[0].id",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "wuxia_swordplay",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[0].name",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "wuxia_swordplay",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[0]",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "wuxia_swordplay",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[1].base",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "wuxia_lightness",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[1].id",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "wuxia_lightness",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[1].name",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "wuxia_lightness",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[1]",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "wuxia_lightness",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[2].base",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "wuxia_chivalry",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[2].id",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "wuxia_chivalry",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[2].name",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "wuxia_chivalry",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[2]",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "wuxia_chivalry",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_wuxia",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "calendar.daysPerYear",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "wuxia_calendar",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "calendar.minutesPerDay",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "wuxia_calendar",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "calendar.startYear",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "wuxia_calendar",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "calendar",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "wuxia_calendar",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "defaultRules",
+          "destinationCollection": "world-rules",
+          "destinationRecordId": "wuxia_default_rules",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "description",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_wuxia",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "factionRanks[0]",
+          "destinationCollection": "faction-ranks",
+          "destinationRecordId": "progression_wuxia_rank_1",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "factionRanks[1]",
+          "destinationCollection": "faction-ranks",
+          "destinationRecordId": "progression_wuxia_rank_2",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "factionRanks[2]",
+          "destinationCollection": "faction-ranks",
+          "destinationRecordId": "progression_wuxia_rank_3",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "factionRanks[3]",
+          "destinationCollection": "faction-ranks",
+          "destinationRecordId": "progression_wuxia_rank_4",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "factionRanks[4]",
+          "destinationCollection": "faction-ranks",
+          "destinationRecordId": "progression_wuxia_rank_5",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "factionRanks",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_wuxia",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "genre",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_wuxia",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "id",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_wuxia",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "lore.canon[0]",
+          "destinationCollection": "canon",
+          "destinationRecordId": "wuxia_canon_1",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "lore.canon[1]",
+          "destinationCollection": "canon",
+          "destinationRecordId": "wuxia_canon_2",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "lore.canon[2]",
+          "destinationCollection": "canon",
+          "destinationRecordId": "wuxia_canon_3",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "lore.canon[3]",
+          "destinationCollection": "canon",
+          "destinationRecordId": "wuxia_canon_4",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "lore.canon[4]",
+          "destinationCollection": "canon",
+          "destinationRecordId": "wuxia_canon_5",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "lore.canon[5]",
+          "destinationCollection": "canon",
+          "destinationRecordId": "wuxia_canon_6",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "lore.canon",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_wuxia",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "lore.premise",
+          "destinationCollection": "lore",
+          "destinationRecordId": "wuxia_premise",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "lore.rules[0]",
+          "destinationCollection": "world-rules",
+          "destinationRecordId": "wuxia_rule_1",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "lore.rules[1]",
+          "destinationCollection": "world-rules",
+          "destinationRecordId": "wuxia_rule_2",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "lore.rules[2]",
+          "destinationCollection": "world-rules",
+          "destinationRecordId": "wuxia_rule_3",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "lore.rules[3]",
+          "destinationCollection": "world-rules",
+          "destinationRecordId": "wuxia_rule_4",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "lore.rules[4]",
+          "destinationCollection": "world-rules",
+          "destinationRecordId": "wuxia_rule_5",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "lore.rules",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_wuxia",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "lore.tone",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_wuxia",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "lore.tropes[0]",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_wuxia",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "lore.tropes[1]",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_wuxia",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "lore.tropes[2]",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_wuxia",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "lore.tropes[3]",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_wuxia",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "lore.tropes[4]",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_wuxia",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "lore.tropes",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_wuxia",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "lore",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_wuxia",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "name",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_wuxia",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "narrationDirective",
+          "destinationCollection": "narrative-conventions",
+          "destinationRecordId": "wuxia_narration",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[0].name",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_wuxia_origin_1",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[0].resources.renown",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_wuxia_origin_1",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[0].resources.silver",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_wuxia_origin_1",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[0].resources",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_wuxia_origin_1",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[0].stage",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_wuxia_origin_1",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[0]",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_wuxia_origin_1",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[1].name",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_wuxia_origin_2",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[1].resources.herbs",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_wuxia_origin_2",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[1].resources.silver",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_wuxia_origin_2",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[1].resources",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_wuxia_origin_2",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[1].stage",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_wuxia_origin_2",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[1]",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_wuxia_origin_2",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[2].name",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_wuxia_origin_3",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[2].resources.renown",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_wuxia_origin_3",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[2].resources.silver",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_wuxia_origin_3",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[2].resources",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_wuxia_origin_3",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[2].stage",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_wuxia_origin_3",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[2]",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_wuxia_origin_3",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_wuxia",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "progression.baseNeed",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_wuxia",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.name",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_wuxia",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages[0].name",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_wuxia",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages[0]",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_wuxia",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages[1].name",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_wuxia",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages[1]",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_wuxia",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages[2].name",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_wuxia",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages[2]",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_wuxia",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages[3].name",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_wuxia",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages[3]",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_wuxia",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages[4].name",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_wuxia",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages[4]",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_wuxia",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_wuxia",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_wuxia",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "resources[0].id",
+          "destinationCollection": "resources",
+          "destinationRecordId": "wuxia_silver",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "resources[0].name",
+          "destinationCollection": "resources",
+          "destinationRecordId": "wuxia_silver",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "resources[0].start",
+          "destinationCollection": "resources",
+          "destinationRecordId": "wuxia_silver",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "resources[0]",
+          "destinationCollection": "resources",
+          "destinationRecordId": "wuxia_silver",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "resources[1].id",
+          "destinationCollection": "resources",
+          "destinationRecordId": "wuxia_herbs",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "resources[1].name",
+          "destinationCollection": "resources",
+          "destinationRecordId": "wuxia_herbs",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "resources[1].start",
+          "destinationCollection": "resources",
+          "destinationRecordId": "wuxia_herbs",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "resources[1]",
+          "destinationCollection": "resources",
+          "destinationRecordId": "wuxia_herbs",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "resources[2].id",
+          "destinationCollection": "resources",
+          "destinationRecordId": "wuxia_renown",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "resources[2].name",
+          "destinationCollection": "resources",
+          "destinationRecordId": "wuxia_renown",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "resources[2].start",
+          "destinationCollection": "resources",
+          "destinationRecordId": "wuxia_renown",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "resources[2]",
+          "destinationCollection": "resources",
+          "destinationRecordId": "wuxia_renown",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "resources",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_wuxia",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "traits.labelA",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "wuxia_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.labelB",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "wuxia_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[0].id",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "wuxia_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[0].mult",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "wuxia_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[0].name",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "wuxia_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[0].weight",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "wuxia_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[0]",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "wuxia_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[1].id",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "wuxia_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[1].mult",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "wuxia_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[1].name",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "wuxia_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[1].weight",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "wuxia_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[1]",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "wuxia_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[2].id",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "wuxia_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[2].mult",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "wuxia_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[2].name",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "wuxia_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[2].weight",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "wuxia_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[2]",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "wuxia_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "wuxia_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[0].id",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "wuxia_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[0].mult",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "wuxia_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[0].name",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "wuxia_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[0].weight",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "wuxia_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[0]",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "wuxia_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[1].id",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "wuxia_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[1].mult",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "wuxia_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[1].name",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "wuxia_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[1].weight",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "wuxia_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[1]",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "wuxia_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "wuxia_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "wuxia_traits",
+          "classification": "semantic"
+        }
+      ],
+      "legacyPayload": {
+        "id": "wuxia",
+        "name": "Lanterns of River and Lake",
+        "genre": "Wuxia / Chivalric Martial Arts",
+        "description": "Wandering swordsmen, chivalric oaths, mist-veiled inns, bamboo groves, and clan honor across rivers and mountains.",
+        "defaultRules": "Honor, sworn brotherhood/sisterhood, and chivalric deeds matter; lightness arts and blade craft shine in fluid duels.",
+        "narrationDirective": "Write with lyrical Wuxia warmth and poise: highlight misty inns, mountain trails, lightness steps, blade artistry, sworn oaths, and chivalric honor.",
+        "lore": {
+          "premise": "In an empire weakened by court intrigue, the jianghu — the river-and-lake world of wandering martial artists — runs on its own code. Schools, gangs, escort bureaus and secret societies trade favors and grudges while a coveted martial manuscript surfaces again.",
+          "canon": [
+            "The jianghu is a society outside the court, bound by honor, oaths and reputation rather than law.",
+            "Martial skill is stylized: lightness skill, palm techniques, sword schools and meridian-point strikes exist; true magic does not.",
+            "Righteous schools, wandering heroes, bandit gangs and secret sects form shifting alliances.",
+            "Escort bureaus, inns and tea houses are information hubs; beggar gangs hear everything.",
+            "Legendary manuscripts and rare weapons are tied to specific schools and old grudges.",
+            "The court tolerates the jianghu until it threatens the throne."
+          ],
+          "rules": [
+            "Honor matters: oaths, debts and public duels shape reputation and who will help you.",
+            "Skill grows through master guidance, manuals and hard training; lucky encounters help, but never replace practice.",
+            "Poison, injury and exhaustion are real; even masters can be ambushed.",
+            "Killing the innocent is a lasting stain; righteous schools will hunt the guilty.",
+            "The court's officials can crush a hero who becomes a threat."
+          ],
+          "tone": "Romantic, chivalric, melancholy and adventurous",
+          "tropes": [
+            "Wandering swordsman",
+            "Inn brawl",
+            "Sworn brotherhood",
+            "Stolen manual",
+            "Tournament on a mountain"
+          ]
+        },
+        "calendar": {
+          "minutesPerDay": 1440,
+          "daysPerYear": 365,
+          "startYear": 907
+        },
+        "progression": {
+          "name": "Heroic Standing",
+          "baseNeed": 100,
+          "stages": [
+            {
+              "name": "Wandering Novice"
+            },
+            {
+              "name": "Known Blade"
+            },
+            {
+              "name": "Renowned Hero"
+            },
+            {
+              "name": "Grand Swordmaster"
+            },
+            {
+              "name": "Living Legend"
+            }
+          ]
+        },
+        "traits": {
+          "labelA": "Chivalric Gift",
+          "labelB": "Wandering Trait",
+          "optionsA": [
+            {
+              "id": "wind_step",
+              "name": "Gale Lightness Art",
+              "mult": 1.2,
+              "weight": 10
+            },
+            {
+              "id": "flow_blade",
+              "name": "Flowing River Saber",
+              "mult": 1.18,
+              "weight": 10
+            },
+            {
+              "id": "keen_ear",
+              "name": "Wind-Listening Sense",
+              "mult": 1.15,
+              "weight": 9
+            }
+          ],
+          "optionsB": [
+            {
+              "id": "sworn_oath",
+              "name": "Unbreakable Oath",
+              "mult": 1.15,
+              "weight": 10
+            },
+            {
+              "id": "wine_poet",
+              "name": "Carefree Swordsman",
+              "mult": 1.1,
+              "weight": 10
+            }
+          ]
+        },
+        "attributes": [
+          {
+            "id": "swordplay",
+            "name": "Blade & Arts",
+            "base": 10
+          },
+          {
+            "id": "lightness",
+            "name": "Lightness & Speed",
+            "base": 10
+          },
+          {
+            "id": "chivalry",
+            "name": "Chivalry & Wit",
+            "base": 10
+          }
+        ],
+        "resources": [
+          {
+            "id": "silver",
+            "name": "Silver Ingots",
+            "start": 90
+          },
+          {
+            "id": "herbs",
+            "name": "Mountain Herbs",
+            "start": 4
+          },
+          {
+            "id": "renown",
+            "name": "Chivalry Renown",
+            "start": 15
+          }
+        ],
+        "factionRanks": [
+          "Wayfarer",
+          "Sworn Blade",
+          "Clan Elder",
+          "Master of the Grove",
+          "Grand Hero"
+        ],
+        "origins": [
+          {
+            "name": "Wandering Swordsman",
+            "stage": 0,
+            "resources": {
+              "silver": 90,
+              "renown": 15
+            }
+          },
+          {
+            "name": "Last Heir of a Fallen School",
+            "stage": 1,
+            "resources": {
+              "silver": 150,
+              "herbs": 5
+            }
+          },
+          {
+            "name": "Border Inn Protector",
+            "stage": 0,
+            "resources": {
+              "silver": 120,
+              "renown": 20
+            }
+          }
+        ]
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "wuxia",
+      "kind": "legacy-bundle",
+      "payload": {
+        "id": "wuxia",
+        "name": "Lanterns of River and Lake",
+        "genre": "Wuxia / Chivalric Martial Arts",
+        "description": "Wandering swordsmen, chivalric oaths, mist-veiled inns, bamboo groves, and clan honor across rivers and mountains.",
+        "defaultRules": "Honor, sworn brotherhood/sisterhood, and chivalric deeds matter; lightness arts and blade craft shine in fluid duels.",
+        "narrationDirective": "Write with lyrical Wuxia warmth and poise: highlight misty inns, mountain trails, lightness steps, blade artistry, sworn oaths, and chivalric honor.",
+        "lore": {
+          "premise": "In an empire weakened by court intrigue, the jianghu — the river-and-lake world of wandering martial artists — runs on its own code. Schools, gangs, escort bureaus and secret societies trade favors and grudges while a coveted martial manuscript surfaces again.",
+          "canon": [
+            "The jianghu is a society outside the court, bound by honor, oaths and reputation rather than law.",
+            "Martial skill is stylized: lightness skill, palm techniques, sword schools and meridian-point strikes exist; true magic does not.",
+            "Righteous schools, wandering heroes, bandit gangs and secret sects form shifting alliances.",
+            "Escort bureaus, inns and tea houses are information hubs; beggar gangs hear everything.",
+            "Legendary manuscripts and rare weapons are tied to specific schools and old grudges.",
+            "The court tolerates the jianghu until it threatens the throne."
+          ],
+          "rules": [
+            "Honor matters: oaths, debts and public duels shape reputation and who will help you.",
+            "Skill grows through master guidance, manuals and hard training; lucky encounters help, but never replace practice.",
+            "Poison, injury and exhaustion are real; even masters can be ambushed.",
+            "Killing the innocent is a lasting stain; righteous schools will hunt the guilty.",
+            "The court's officials can crush a hero who becomes a threat."
+          ],
+          "tone": "Romantic, chivalric, melancholy and adventurous",
+          "tropes": [
+            "Wandering swordsman",
+            "Inn brawl",
+            "Sworn brotherhood",
+            "Stolen manual",
+            "Tournament on a mountain"
+          ]
+        },
+        "calendar": {
+          "minutesPerDay": 1440,
+          "daysPerYear": 365,
+          "startYear": 907
+        },
+        "progression": {
+          "name": "Heroic Standing",
+          "baseNeed": 100,
+          "stages": [
+            {
+              "name": "Wandering Novice"
+            },
+            {
+              "name": "Known Blade"
+            },
+            {
+              "name": "Renowned Hero"
+            },
+            {
+              "name": "Grand Swordmaster"
+            },
+            {
+              "name": "Living Legend"
+            }
+          ]
+        },
+        "traits": {
+          "labelA": "Chivalric Gift",
+          "labelB": "Wandering Trait",
+          "optionsA": [
+            {
+              "id": "wind_step",
+              "name": "Gale Lightness Art",
+              "mult": 1.2,
+              "weight": 10
+            },
+            {
+              "id": "flow_blade",
+              "name": "Flowing River Saber",
+              "mult": 1.18,
+              "weight": 10
+            },
+            {
+              "id": "keen_ear",
+              "name": "Wind-Listening Sense",
+              "mult": 1.15,
+              "weight": 9
+            }
+          ],
+          "optionsB": [
+            {
+              "id": "sworn_oath",
+              "name": "Unbreakable Oath",
+              "mult": 1.15,
+              "weight": 10
+            },
+            {
+              "id": "wine_poet",
+              "name": "Carefree Swordsman",
+              "mult": 1.1,
+              "weight": 10
+            }
+          ]
+        },
+        "attributes": [
+          {
+            "id": "swordplay",
+            "name": "Blade & Arts",
+            "base": 10
+          },
+          {
+            "id": "lightness",
+            "name": "Lightness & Speed",
+            "base": 10
+          },
+          {
+            "id": "chivalry",
+            "name": "Chivalry & Wit",
+            "base": 10
+          }
+        ],
+        "resources": [
+          {
+            "id": "silver",
+            "name": "Silver Ingots",
+            "start": 90
+          },
+          {
+            "id": "herbs",
+            "name": "Mountain Herbs",
+            "start": 4
+          },
+          {
+            "id": "renown",
+            "name": "Chivalry Renown",
+            "start": 15
+          }
+        ],
+        "factionRanks": [
+          "Wayfarer",
+          "Sworn Blade",
+          "Clan Elder",
+          "Master of the Grove",
+          "Grand Hero"
+        ],
+        "origins": [
+          {
+            "name": "Wandering Swordsman",
+            "stage": 0,
+            "resources": {
+              "silver": 90,
+              "renown": 15
+            }
+          },
+          {
+            "name": "Last Heir of a Fallen School",
+            "stage": 1,
+            "resources": {
+              "silver": 150,
+              "herbs": 5
+            }
+          },
+          {
+            "name": "Border Inn Protector",
+            "stage": 0,
+            "resources": {
+              "silver": 120,
+              "renown": 20
+            }
+          }
+        ]
+      },
+      "provenance": {
+        "legacyId": "wuxia",
+        "legacyCategory": "legacy-preset",
+        "sourceFile": "data/presets.js",
+        "snapshotFile": "legacy-presets/wuxia.json",
+        "sourcePath": "",
+        "sourceHash": "be9baccd999675907c4a9fe5e771693849b5236e8d9d00b907ba6cc949fc0814"
+      }
+    },
+    "sourceHash": "0bf05b00c6e6f2f7a218d0b35d189c3713ca0d3eb708b99d8d538523f35c55ac",
+    "sourcePayloadHash": "be9baccd999675907c4a9fe5e771693849b5236e8d9d00b907ba6cc949fc0814",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "legacy-presets",
+      "sourceFile": "wuxia.json",
+      "sourceFields": [
+        "attributes",
+        "calendar",
+        "defaultRules",
+        "description",
+        "factionRanks",
+        "genre",
+        "id",
+        "lore",
+        "name",
+        "narrationDirective",
+        "origins",
+        "progression",
+        "resources",
+        "traits"
+      ],
+      "fieldMappingCount": 128,
+      "fieldMappingClassification": {
+        "semantic": 105,
+        "preserved": 23
+      }
+    },
+    "rawLegacyAliases": [
+      "wuxia"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "composition",
+      "subtype": null,
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "attributes",
+          "progression",
+          "resources"
+        ],
+        "keywordCandidates": {
+          "tags": [
+            "weapon-technique"
+          ],
+          "candidateEffectFamilies": [
+            "weapon-technique"
+          ],
+          "evidence": "name-description-and-preserved-payload-keyword-match"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-dependencies",
+        "validate-composition",
+        "compose-deterministically",
+        "emit-conflict-diagnostics"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "3f3f2177304028a7735637a1018e7f3c330bce96d0b3f1db1d2f5f9b34b6bed3"
+  }
+}

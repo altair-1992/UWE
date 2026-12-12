@@ -1,0 +1,132 @@
+{
+  "id": "source_legacy_variant_double_gate",
+  "kind": "source-record-preservation",
+  "payload": {
+    "id": "double_gate",
+    "name": "Double Gate",
+    "tagline": "One gate opened — then a second, deadlier one followed.",
+    "worldName": "Gate Frontier — Double Gate",
+    "lore": {
+      "premise": "You entered a routine E-rank gate, but a second gate opened inside it. The inner gate houses far stronger monsters and no exit — until you clear it.",
+      "canon": {
+        "mode": "append",
+        "items": [
+          "Double gates are rare and classified as high-risk by the Gate Bureau.",
+          "The inner gate has no mana crystal to break for escape.",
+          "Survivors of double gates are marked as elite or cursed."
+        ]
+      },
+      "rules": {
+        "mode": "append",
+        "items": [
+          "You cannot leave until every monster in the inner gate is dead.",
+          "Mana crystals do not respawn inside double gates."
+        ]
+      },
+      "tone": "Deadly dungeon surprise, no-escape survival, elite marking.",
+      "tropes": {
+        "mode": "replace",
+        "items": [
+          "Double gate trap",
+          "Inner gate boss",
+          "No exit clause",
+          "Elite survivor mark"
+        ]
+      }
+    },
+    "traits": {
+      "labelA": "Gate Role",
+      "labelB": "Survival Tactic",
+      "optionsA": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "tank",
+            "name": "Gate Tank",
+            "mult": 1.15,
+            "weight": 9
+          },
+          {
+            "id": "scout",
+            "name": "Inner Scout",
+            "mult": 1.2,
+            "weight": 8
+          }
+        ]
+      },
+      "optionsB": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "crystal_hunter",
+            "name": "Crystal Hunter",
+            "mult": 1.1,
+            "weight": 11
+          },
+          {
+            "id": "exit_finder",
+            "name": "Exit Finder",
+            "mult": 1.25,
+            "weight": 6
+          }
+        ]
+      }
+    },
+    "origins": {
+      "mode": "append",
+      "items": [
+        {
+          "name": "E-Rank Trainee",
+          "stage": 0,
+          "resources": {}
+        },
+        {
+          "name": "Double Gate Survivor",
+          "stage": 1,
+          "resources": {}
+        }
+      ]
+    },
+    "pool": {
+      "bodies": [
+        "Double-Gate Scarred Frame",
+        "Inner-Gate Survivor Build"
+      ],
+      "aptitudes": [
+        "Gate Trap Sense",
+        "Inner Gate Combat"
+      ],
+      "techniques": [
+        "Gate Seal Break",
+        "Boss Rush Strike"
+      ],
+      "professions": [
+        "Double Gate Raider",
+        "Inner Gate Scout"
+      ],
+      "regions": [
+        "Double Gate Zone",
+        "Bureau Holding Area"
+      ],
+      "places": [
+        "Inner Gate Entrance",
+        "Boss Chamber"
+      ]
+    },
+    "skin": {
+      "badge": "🚪",
+      "titles": {
+        "start": "Double Gate Survivor"
+      }
+    },
+    "mainId": "system_gates"
+  },
+  "provenance": {
+    "legacyId": "double_gate",
+    "legacyCategory": "legacy-variant",
+    "sourceFile": "data/preset-variants.js",
+    "snapshotFile": "variants/double_gate.json",
+    "sourcePath": "",
+    "sourceHash": "31af0b67a3f9b55042a50f93f44380ff7f8b838a8ab684e32d5f0689a154be3f"
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "id": "veil_exorcist",
+  "kind": "variant-package-contribution",
+  "payload": {
+    "id": "veil_exorcist",
+    "name": "Veil Exorcist",
+    "tagline": "You cleanse what the Veil cannot contain — spirits, hauntings, and possessions.",
+    "worldName": "Midnight Veil City — Veil Exorcist",
+    "lore": {
+      "premise": "You are an exorcist who cleanses haunted locations, banishes possessing spirits, and puts restless dead to rest. The Veil keeps most people blind, but you see the lingering attachments and know how to sever them.",
+      "canon": {
+        "mode": "append",
+        "items": [
+          "Possessions and hauntings anchor to places, objects, or bloodlines.",
+          "Banishing a spirit requires its true name, a prepared ward, and a binding ritual.",
+          "Each exorcism leaves a stain on the exorcist — some never fully wash it off."
+        ]
+      },
+      "rules": {
+        "mode": "append",
+        "items": [
+          "Exorcising without a ward risks the spirit attaching to the exorcist instead.",
+          "Holy symbols, iron, salt, and thresholds carry binding power against spirits."
+        ]
+      },
+      "tone": "Occult exorcism, spirit banishment, haunted locations, binding rituals.",
+      "tropes": {
+        "mode": "append",
+        "items": [
+          "Possession case",
+          "Haunted location",
+          "True name ritual",
+          "Spirit banishment",
+          "Lingering stain"
+        ]
+      }
+    },
+    "traits": {
+      "labelA": "Exorcism Rite",
+      "labelB": "Spirit Type",
+      "optionsA": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "binding_rite",
+            "name": "Binding Rite",
+            "mult": 1.15,
+            "weight": 9
+          },
+          {
+            "id": "banishing_rite",
+            "name": "Banishing Rite",
+            "mult": 1.2,
+            "weight": 7
+          }
+        ]
+      },
+      "optionsB": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "poltergeist",
+            "name": "Poltergeist",
+            "mult": 1.1,
+            "weight": 10
+          },
+          {
+            "id": "revenant",
+            "name": "Revenant Spirit",
+            "mult": 1.15,
+            "weight": 8
+          }
+        ]
+      }
+    },
+    "origins": {
+      "mode": "append",
+      "items": [
+        {
+          "name": "Apprentice Exorcist",
+          "stage": 0,
+          "resources": {}
+        },
+        {
+          "name": "Former Possessed",
+          "stage": 1,
+          "resources": {}
+        }
+      ]
+    },
+    "pool": {
+      "bodies": [
+        "Ritual-Touched Frame",
+        "Steady-Hand Build"
+      ],
+      "aptitudes": [
+        "Spirit Banishment",
+        "Binding Ritual"
+      ],
+      "techniques": [
+        "Salt Circle",
+        "True Name Chant"
+      ],
+      "professions": [
+        "Veil Exorcist",
+        "Spirit Cleanser"
+      ],
+      "regions": [
+        "Old Cathedral Quarter",
+        "Haunted District"
+      ],
+      "places": [
+        "Sanctum Chapel",
+        "Exorcism Circle"
+      ]
+    },
+    "skin": {
+      "badge": "✝️",
+      "titles": {
+        "start": "Veil Exorcist"
+      }
+    },
+    "mainId": "urban_fantasy"
+  },
+  "provenance": {
+    "legacyId": "veil_exorcist",
+    "legacyCategory": "legacy-variant",
+    "sourceFile": "data/preset-variants.js",
+    "snapshotFile": "variants/veil_exorcist.json",
+    "sourcePath": "",
+    "sourceHash": "4bfdfdea9f7ac09875b50344914ea08dd12e9a29c4126bca0c1b5149f88d458e"
+  }
+}

@@ -1,0 +1,162 @@
+{
+  "id": "content.cheat-presets.cl25",
+  "type": "cheat-preset",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Level Up From Anything",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "cheat-presets"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/cheat-presets/cl25.json",
+    "legacyIds": [
+      "cheat-presets:cl25"
+    ],
+    "legacyCategory": "cheat-presets",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "No geographic structure or spatial mechanics are inferred beyond source fields.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "cheatPreset": {
+      "name": "Level Up From Anything",
+      "category": "Growth",
+      "limits": "Progress comes only from unusual activities; ordinary training gives nothing",
+      "stages": [
+        "Odd Gains",
+        "Steady Gains",
+        "Rapid Gains",
+        "Overflow",
+        "Limitless"
+      ],
+      "details": {
+        "overview": "Progress can be earned from unusual actions or broad categories of activity rather than one conventional training method.",
+        "capabilities": "Award defined progress for exploration, crafting, social achievements, survival, discovery or other configured actions.",
+        "activation": "Specify qualifying actions, evaluation rules, anti-exploit logic and who or what records progress.",
+        "progression": "Unlock new reward categories, improve conversion rates or broaden eligible activities.",
+        "resources": "Define whether progress is finite, repeatable, diminishing or tied to meaningful difficulty.",
+        "risks": "Grinding exploits, misleading feedback, inappropriate rewards or progress detached from actual competence.",
+        "hooks": "Reward meaningful accomplishments, not merely repeated low-effort actions."
+      },
+      "customFields": {
+        "id": "cl25",
+        "cat": "Growth",
+        "name": "Level Up From Anything",
+        "limits": "Progress comes only from unusual activities; ordinary training gives nothing",
+        "stages": [
+          "Odd Gains",
+          "Steady Gains",
+          "Rapid Gains",
+          "Overflow",
+          "Limitless"
+        ],
+        "details": {
+          "overview": "Progress can be earned from unusual actions or broad categories of activity rather than one conventional training method.",
+          "capabilities": "Award defined progress for exploration, crafting, social achievements, survival, discovery or other configured actions.",
+          "activation": "Specify qualifying actions, evaluation rules, anti-exploit logic and who or what records progress.",
+          "progression": "Unlock new reward categories, improve conversion rates or broaden eligible activities.",
+          "resources": "Define whether progress is finite, repeatable, diminishing or tied to meaningful difficulty.",
+          "risks": "Grinding exploits, misleading feedback, inappropriate rewards or progress detached from actual competence.",
+          "hooks": "Reward meaningful accomplishments, not merely repeated low-effort actions."
+        }
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "cl25",
+      "kind": "cheat-template",
+      "payload": {
+        "id": "cl25",
+        "cat": "Growth",
+        "name": "Level Up From Anything",
+        "limits": "Progress comes only from unusual activities; ordinary training gives nothing",
+        "stages": [
+          "Odd Gains",
+          "Steady Gains",
+          "Rapid Gains",
+          "Overflow",
+          "Limitless"
+        ],
+        "details": {
+          "overview": "Progress can be earned from unusual actions or broad categories of activity rather than one conventional training method.",
+          "capabilities": "Award defined progress for exploration, crafting, social achievements, survival, discovery or other configured actions.",
+          "activation": "Specify qualifying actions, evaluation rules, anti-exploit logic and who or what records progress.",
+          "progression": "Unlock new reward categories, improve conversion rates or broaden eligible activities.",
+          "resources": "Define whether progress is finite, repeatable, diminishing or tied to meaningful difficulty.",
+          "risks": "Grinding exploits, misleading feedback, inappropriate rewards or progress detached from actual competence.",
+          "hooks": "Reward meaningful accomplishments, not merely repeated low-effort actions."
+        }
+      },
+      "provenance": {
+        "legacyId": "25",
+        "legacyCategory": "legacy-cheat-template",
+        "sourceFile": "data/cheat-library.js",
+        "snapshotFile": "cheats/25.json",
+        "sourcePath": "",
+        "sourceHash": "d467316c25d6fa52f6c26710f139fb103026ded431ff44f66e4ab0282b84785f"
+      }
+    },
+    "sourceHash": "54cd2fdb60d256745e7544a1e240f7aa431422dedd50326fa70e7bf563c3ed01",
+    "sourcePayloadHash": "d467316c25d6fa52f6c26710f139fb103026ded431ff44f66e4ab0282b84785f",
+    "legacyAliases": [
+      "25"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "cheat-presets",
+      "sourceFile": "cl25.json",
+      "sourceFields": [
+        "cat",
+        "details",
+        "id",
+        "limits",
+        "name",
+        "stages"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "player-modifier",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-permission-and-scope",
+        "apply-bounded-modifier",
+        "record-modifier-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "aa353e350b374c2241c5b4266e4f99efdba6179038b64403728dd2cd0a26b9f7"
+  }
+}

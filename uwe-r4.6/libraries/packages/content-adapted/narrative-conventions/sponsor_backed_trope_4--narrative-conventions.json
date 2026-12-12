@@ -1,0 +1,108 @@
+{
+  "id": "content.narrative-conventions.sponsor_backed_trope_4",
+  "type": "narrative-convention",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Floor info leak",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "narrative-conventions"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/narrative-conventions/sponsor_backed_trope_4.json",
+    "legacyIds": [
+      "narrative-conventions:sponsor_backed_trope_4"
+    ],
+    "legacyCategory": "narrative-conventions",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Narrative convention is narration-only; no simulation or character mechanics are inferred.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "convention": {
+      "kind": "trope",
+      "value": "Floor info leak",
+      "label": "Floor info leak",
+      "application": "narrative-only",
+      "customFields": {
+        "type": "trope",
+        "value": "Floor info leak"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "sponsor_backed_trope_4",
+      "kind": "definition",
+      "payload": {
+        "type": "trope",
+        "value": "Floor info leak"
+      },
+      "provenance": {
+        "legacyId": "sponsor_backed",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/sponsor_backed.json",
+        "sourcePath": "lore.tropes.items[3]",
+        "sourceHash": "233bcebbe354a6edb1f6ea8af8654bb90912b0ca6c1b02c7f6ffbbbf48c55305"
+      }
+    },
+    "sourceHash": "daddefcc05355d75eb159f110bf4fe8ed342c30464e864e64619a3c84d16b1a6",
+    "sourcePayloadHash": "8662a25a08ff1e10e5a48ea464a007c559e9221b9f52f626202a47664c8a150d",
+    "legacyAliases": [
+      "sponsor_backed"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "narrative-conventions",
+      "sourceFile": "sponsor_backed_trope_4.json",
+      "sourceFields": [
+        "type",
+        "value"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "8662a25a08ff1e10e5a48ea464a007c559e9221b9f52f626202a47664c8a150d"
+  }
+}

@@ -1,0 +1,178 @@
+{
+  "legacyId": "post_apocalyptic",
+  "category": "legacy-preset",
+  "sourceFile": "data/presets.js",
+  "owners": [],
+  "payload": {
+    "id": "post_apocalyptic",
+    "name": "Ruinborn Wasteland",
+    "genre": "Post-Apocalyptic / Survival & Salvage",
+    "description": "Scorched highways, sunken vaults, raider warlords, rare clean water/fuel, and fragile frontier settlements.",
+    "defaultRules": "Scarcity, radiation/hazards, and faction alliances dictate survival; every expedition is a calculated gamble.",
+    "narrationDirective": "Narrate with gritty wasteland survival realism: foreground scarcity of fuel/water/ammo, environmental hazards, makeshift gear, and tense settlement alliances.",
+    "lore": {
+      "premise": "Forty years after the Ashfall, cities lie in ruins and the sky is a permanent haze. Survivors live in enclaves, roaming crews and convoys, trading water, scrap and ammunition. Pre-collapse vaults and facilities hold both salvation and the secrets of what went wrong.",
+      "canon": [
+        "The Ashfall ended the old world; its cause is disputed (war, experiment, natural, unknown).",
+        "Water, clean food, fuel, medicine and ammunition are the real currencies; scrap is the working one.",
+        "Enclaves are walled communities with their own laws; convoys connect them; raiders prey on both.",
+        "Dead zones and toxic belts block travel; guides and filters are valuable.",
+        "Pre-collapse vaults, labs and caches remain, each with hazards and guards.",
+        "Mutated fauna and rare mutated humans exist; some survive what would kill others."
+      ],
+      "rules": [
+        "Scarcity is real; resources spent are gone and travel burns supplies.",
+        "Exposure, infection and injury have lasting effects without medicine.",
+        "Trust is rare; deals have terms, and betrayals have reasons.",
+        "Tech is scavenged and fragile; it breaks and needs parts.",
+        "Violence invites retaliation from crews and enclaves."
+      ],
+      "tone": "Bleak but human, with moments of hope",
+      "tropes": [
+        "Convoy escort",
+        "Vault expedition",
+        "Water raid",
+        "Enclave politics",
+        "Lone wanderer with a secret"
+      ]
+    },
+    "calendar": {
+      "minutesPerDay": 1440,
+      "daysPerYear": 365,
+      "startYear": 2148
+    },
+    "progression": {
+      "name": "Wasteland Tier",
+      "baseNeed": 100,
+      "stages": [
+        {
+          "name": "Scrap Drifter"
+        },
+        {
+          "name": "Road Scavenger"
+        },
+        {
+          "name": "Ruin Runner"
+        },
+        {
+          "name": "Warlord / Haven Warden"
+        },
+        {
+          "name": "Wasteland Legend"
+        }
+      ]
+    },
+    "traits": {
+      "labelA": "Wasteland Specialty",
+      "labelB": "Survival Edge",
+      "optionsA": [
+        {
+          "id": "tinker",
+          "name": "Scrap Tinker & Jury-Rigger",
+          "mult": 1.2,
+          "weight": 10
+        },
+        {
+          "id": "tracker",
+          "name": "Ash Tracker & Marksman",
+          "mult": 1.15,
+          "weight": 10
+        },
+        {
+          "id": "medic",
+          "name": "Field Medic & Chem-Brewer",
+          "mult": 1.15,
+          "weight": 9
+        }
+      ],
+      "optionsB": [
+        {
+          "id": "iron_gut",
+          "name": "Cast-Iron Stomach",
+          "mult": 1.15,
+          "weight": 10
+        },
+        {
+          "id": "cold_nerve",
+          "name": "Cold Wasteland Nerve",
+          "mult": 1.15,
+          "weight": 9
+        }
+      ]
+    },
+    "attributes": [
+      {
+        "id": "grit",
+        "name": "Grit & Endurance",
+        "base": 10
+      },
+      {
+        "id": "scavenging",
+        "name": "Salvage & Tech",
+        "base": 10
+      },
+      {
+        "id": "aim",
+        "name": "Marksmanship & Reflex",
+        "base": 10
+      },
+      {
+        "id": "streetwise",
+        "name": "Wasteland Streetwise",
+        "base": 10
+      }
+    ],
+    "resources": [
+      {
+        "id": "scrap",
+        "name": "Scrap & Parts",
+        "start": 80
+      },
+      {
+        "id": "rations",
+        "name": "Rations & Water",
+        "start": 12
+      },
+      {
+        "id": "fuel",
+        "name": "Fuel Cells",
+        "start": 5
+      }
+    ],
+    "factionRanks": [
+      "Drifter",
+      "Scavenger",
+      "Outrider",
+      "Quartermaster",
+      "Haven Chief"
+    ],
+    "origins": [
+      {
+        "name": "Bunker Outcast",
+        "stage": 0,
+        "resources": {
+          "scrap": 60,
+          "rations": 14
+        }
+      },
+      {
+        "name": "Convoy Mechanic",
+        "stage": 1,
+        "resources": {
+          "scrap": 150,
+          "rations": 10,
+          "fuel": 8
+        }
+      },
+      {
+        "name": "Ruin Diver",
+        "stage": 0,
+        "resources": {
+          "scrap": 110,
+          "rations": 8,
+          "fuel": 4
+        }
+      }
+    ]
+  }
+}

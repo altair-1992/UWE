@@ -1,0 +1,105 @@
+{
+  "id": "content.lore.cryo_revival_premise",
+  "type": "lore-entry",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Cryo Sleeper Revival",
+  "description": "",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/lore/cryo_revival_premise.json",
+    "legacyIds": [
+      "lore:cryo_revival_premise"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5a-direct-text-semantic-adapter-v1",
+    "notes": [
+      "Original source record retained without field loss in extensions.migrationRecord.",
+      "Authority/domain/category defaults are explicitly marked as migration classifications, not asserted source facts."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Legacy compatibility was not inferred where no explicit structured references existed."
+    ]
+  },
+  "contributions": {
+    "entry": {
+      "key": "cryo_revival_premise",
+      "title": "Cryo Sleeper Revival",
+      "body": "You were placed in cryogenic stasis before the fall and revived into a world that forgot you existed. Facilities are decaying and wake-up pods are failing.",
+      "category": "variant",
+      "tags": [],
+      "visibility": "known",
+      "retrievalHints": [
+        "variant"
+      ]
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "cryo_revival_premise",
+      "kind": "definition",
+      "payload": {
+        "title": "Cryo Sleeper Revival",
+        "text": "You were placed in cryogenic stasis before the fall and revived into a world that forgot you existed. Facilities are decaying and wake-up pods are failing.",
+        "scope": "variant"
+      },
+      "provenance": {
+        "legacyId": "cryo_revival",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/cryo_revival.json",
+        "sourcePath": "lore.premise",
+        "sourceHash": "c57adcf9fc5d0b95c66bf697ce766232ba084bdd6a45fae3445e6117cae18660"
+      }
+    },
+    "sourceHash": "1c5ca846566498c579390cad7879db77070c10e0c1834c07e02402210793721d",
+    "sourcePayloadHash": "055e567039509e731ff419a646420ae9262c842a76e569a09793fbd58a049bef",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "lore",
+      "contributionKey": "entry",
+      "classification": "direct-text-field"
+    },
+    "rawLegacyAliases": [
+      "cryo_revival_premise"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "knowledge",
+      "subtype": null,
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "scope"
+        ],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-authority-and-scope",
+        "retrieve-context",
+        "apply-canon-or-lore-constraint",
+        "record-knowledge-reference"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "cd5949f974a78f342a820b28c76395893a983f694de633ca32a43fa33e05137a"
+  }
+}

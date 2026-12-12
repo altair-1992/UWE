@@ -1,0 +1,136 @@
+{
+  "id": "content.narrative-profiles.slice_of_life",
+  "type": "narrative-profile",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Slice of Life",
+  "description": "Gives ordinary routines, community, relationships and small developments narrative weight.",
+  "tags": [
+    "daily_life",
+    "relationships"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/narrative-profiles/slice_of_life.json",
+    "legacyIds": [
+      "narrative-profile:slice_of_life"
+    ],
+    "legacyCategory": "narrative-profile",
+    "transformation": "h5.5d-narrative-profile-adapter-v1",
+    "notes": [
+      "Narrative profile is presentation-only; it does not modify world mechanics or simulation outcomes.",
+      "Required voice value \"unspecified\" is an adapter placeholder because no legacy voice field exists.",
+      "Legacy controls are preserved without reinterpreting their scale or semantics beyond their original keys."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation compatibility restriction is inferred from this source."
+    ]
+  },
+  "contributions": {
+    "profile": {
+      "name": "Slice of Life",
+      "voice": "unspecified",
+      "tone": [],
+      "constraints": [],
+      "styleRefs": [],
+      "controls": {
+        "dailyLife": 95,
+        "relationshipFocus": 85,
+        "pacing": 35
+      },
+      "legacyMetadata": {},
+      "adapterMetadata": {
+        "voiceStatus": "not-specified-in-legacy",
+        "voiceValueIsPlaceholder": true,
+        "toneStatus": "not-inferred-from-tags",
+        "controlsStatus": "preserved-exactly",
+        "presentationOnly": true
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "slice_of_life",
+      "kind": "narrative-profile",
+      "payload": {
+        "id": "slice_of_life",
+        "name": "Slice of Life",
+        "description": "Gives ordinary routines, community, relationships and small developments narrative weight.",
+        "tags": [
+          "daily_life",
+          "relationships"
+        ],
+        "controls": {
+          "dailyLife": 95,
+          "relationshipFocus": 85,
+          "pacing": 35
+        }
+      },
+      "provenance": {
+        "legacyId": "slice_of_life",
+        "legacyCategory": "narrative-profile",
+        "sourceFile": "engine/creation-extension-system.js",
+        "snapshotFile": "narrative/slice_of_life.json",
+        "sourcePath": "",
+        "sourceHash": "9a699e200740a443ef0bc107115fb81ab80ec9326b26751c8800543ded5d7c3a"
+      }
+    },
+    "sourceHash": "000dd7ce7ddb26d67601a883378714c8cac8ba6f5202531726572a5b2f1156ea",
+    "sourcePayloadHash": "9a699e200740a443ef0bc107115fb81ab80ec9326b26751c8800543ded5d7c3a",
+    "legacyAliases": [
+      "slice_of_life"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "narrative-profiles",
+      "snapshotFile": "libraries/legacy-snapshots/narrative/slice_of_life.json",
+      "snapshotPayloadHash": "9a699e200740a443ef0bc107115fb81ab80ec9326b26751c8800543ded5d7c3a",
+      "controlKeys": [
+        "dailyLife",
+        "pacing",
+        "relationshipFocus"
+      ],
+      "controlMetricCount": 3,
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "context_inferred",
+      "confidence": "medium",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [
+            "elemental-ice"
+          ],
+          "candidateEffectFamilies": [
+            "elemental-ice"
+          ],
+          "evidence": "name-description-and-preserved-payload-keyword-match"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "d6423e9feaa5583a7e09212ffce9ee01e78c58677b22a6ca5d29018496ed7f56"
+  }
+}

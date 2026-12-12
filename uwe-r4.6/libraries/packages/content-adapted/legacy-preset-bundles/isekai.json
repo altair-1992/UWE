@@ -1,0 +1,1392 @@
+{
+  "id": "content.legacy-preset-bundles.isekai",
+  "type": "legacy-preset-bundle",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Another Life in Aethelgard",
+  "description": "Reborn into another world of mana circles, royal academies, frontier domains, and noble house politics.",
+  "tags": [
+    "legacy-migrated",
+    "archival-bundle",
+    "non-activating"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/legacy-presets/isekai.json",
+    "legacyIds": [
+      "legacy-presets:isekai"
+    ],
+    "legacyCategory": "legacy-bundle",
+    "transformation": "h5.5g-legacy-preset-bundle-bridge-v1",
+    "notes": [
+      "This is an archival compatibility bundle, not a canonical foundation and not eligible for automatic runtime activation.",
+      "Its original fields are preserved and each field path is linked to the H5.2 extraction destination map.",
+      "Foundation mapping is explicit and may be ambiguous or intentionally absent."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Legacy bundle must not be silently substituted for a current foundation."
+    ]
+  },
+  "contributions": {
+    "bundle": {
+      "legacyPresetId": "isekai",
+      "genre": "Isekai / Reincarnation & Noble Fantasy",
+      "foundationResolution": {
+        "status": "unmapped-by-design",
+        "candidates": [],
+        "note": "This legacy preset is a genre/narrative or temporal framework, not a standalone foundation in the current foundation library."
+      },
+      "calendarRef": "content.calendars.isekai",
+      "sourceFields": [
+        "attributes",
+        "calendar",
+        "defaultRules",
+        "description",
+        "factionRanks",
+        "genre",
+        "id",
+        "lore",
+        "name",
+        "narrationDirective",
+        "origins",
+        "progression",
+        "resources",
+        "traits"
+      ],
+      "fieldDestinations": [
+        {
+          "sourcePath": "",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_isekai",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "attributes[0].base",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "isekai_swordsmanship",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[0].id",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "isekai_swordsmanship",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[0].name",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "isekai_swordsmanship",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[0]",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "isekai_swordsmanship",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[1].base",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "isekai_magic",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[1].id",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "isekai_magic",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[1].name",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "isekai_magic",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[1]",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "isekai_magic",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[2].base",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "isekai_intrigue",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[2].id",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "isekai_intrigue",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[2].name",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "isekai_intrigue",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[2]",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "isekai_intrigue",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[3].base",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "isekai_craft",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[3].id",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "isekai_craft",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[3].name",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "isekai_craft",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[3]",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "isekai_craft",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_isekai",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "calendar.daysPerYear",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "isekai_calendar",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "calendar.minutesPerDay",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "isekai_calendar",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "calendar.startYear",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "isekai_calendar",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "calendar",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "isekai_calendar",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "defaultRules",
+          "destinationCollection": "world-rules",
+          "destinationRecordId": "isekai_default_rules",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "description",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_isekai",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "factionRanks[0]",
+          "destinationCollection": "faction-ranks",
+          "destinationRecordId": "progression_isekai_rank_1",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "factionRanks[1]",
+          "destinationCollection": "faction-ranks",
+          "destinationRecordId": "progression_isekai_rank_2",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "factionRanks[2]",
+          "destinationCollection": "faction-ranks",
+          "destinationRecordId": "progression_isekai_rank_3",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "factionRanks[3]",
+          "destinationCollection": "faction-ranks",
+          "destinationRecordId": "progression_isekai_rank_4",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "factionRanks[4]",
+          "destinationCollection": "faction-ranks",
+          "destinationRecordId": "progression_isekai_rank_5",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "factionRanks",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_isekai",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "genre",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_isekai",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "id",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_isekai",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "lore.canon[0]",
+          "destinationCollection": "canon",
+          "destinationRecordId": "isekai_canon_1",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "lore.canon[1]",
+          "destinationCollection": "canon",
+          "destinationRecordId": "isekai_canon_2",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "lore.canon[2]",
+          "destinationCollection": "canon",
+          "destinationRecordId": "isekai_canon_3",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "lore.canon[3]",
+          "destinationCollection": "canon",
+          "destinationRecordId": "isekai_canon_4",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "lore.canon[4]",
+          "destinationCollection": "canon",
+          "destinationRecordId": "isekai_canon_5",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "lore.canon[5]",
+          "destinationCollection": "canon",
+          "destinationRecordId": "isekai_canon_6",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "lore.canon",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_isekai",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "lore.premise",
+          "destinationCollection": "lore",
+          "destinationRecordId": "isekai_premise",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "lore.rules[0]",
+          "destinationCollection": "world-rules",
+          "destinationRecordId": "isekai_rule_1",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "lore.rules[1]",
+          "destinationCollection": "world-rules",
+          "destinationRecordId": "isekai_rule_2",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "lore.rules[2]",
+          "destinationCollection": "world-rules",
+          "destinationRecordId": "isekai_rule_3",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "lore.rules[3]",
+          "destinationCollection": "world-rules",
+          "destinationRecordId": "isekai_rule_4",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "lore.rules[4]",
+          "destinationCollection": "world-rules",
+          "destinationRecordId": "isekai_rule_5",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "lore.rules",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_isekai",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "lore.tone",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_isekai",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "lore.tropes[0]",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_isekai",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "lore.tropes[1]",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_isekai",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "lore.tropes[2]",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_isekai",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "lore.tropes[3]",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_isekai",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "lore.tropes[4]",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_isekai",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "lore.tropes",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_isekai",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "lore",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_isekai",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "name",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_isekai",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "narrationDirective",
+          "destinationCollection": "narrative-conventions",
+          "destinationRecordId": "isekai_narration",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[0].name",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_isekai_origin_1",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[0].resources.gold",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_isekai_origin_1",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[0].resources.renown",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_isekai_origin_1",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[0].resources",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_isekai_origin_1",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[0].stage",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_isekai_origin_1",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[0]",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_isekai_origin_1",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[1].name",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_isekai_origin_2",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[1].resources.gold",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_isekai_origin_2",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[1].resources.renown",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_isekai_origin_2",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[1].resources",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_isekai_origin_2",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[1].stage",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_isekai_origin_2",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[1]",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_isekai_origin_2",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[2].name",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_isekai_origin_3",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[2].resources.gold",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_isekai_origin_3",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[2].resources",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_isekai_origin_3",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[2].stage",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_isekai_origin_3",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[2]",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_isekai_origin_3",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[3].name",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_isekai_origin_4",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[3].resources.gold",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_isekai_origin_4",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[3].resources.renown",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_isekai_origin_4",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[3].resources",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_isekai_origin_4",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[3].stage",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_isekai_origin_4",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[3]",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_isekai_origin_4",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_isekai",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "progression.baseNeed",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_isekai",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.name",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_isekai",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages[0].name",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_isekai",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages[0]",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_isekai",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages[1].name",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_isekai",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages[1]",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_isekai",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages[2].name",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_isekai",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages[2]",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_isekai",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages[3].name",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_isekai",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages[3]",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_isekai",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages[4].name",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_isekai",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages[4]",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_isekai",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages[5].name",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_isekai",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages[5]",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_isekai",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_isekai",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_isekai",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "resources[0].id",
+          "destinationCollection": "resources",
+          "destinationRecordId": "isekai_gold",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "resources[0].name",
+          "destinationCollection": "resources",
+          "destinationRecordId": "isekai_gold",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "resources[0].start",
+          "destinationCollection": "resources",
+          "destinationRecordId": "isekai_gold",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "resources[0]",
+          "destinationCollection": "resources",
+          "destinationRecordId": "isekai_gold",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "resources[1].id",
+          "destinationCollection": "resources",
+          "destinationRecordId": "isekai_renown",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "resources[1].name",
+          "destinationCollection": "resources",
+          "destinationRecordId": "isekai_renown",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "resources[1].start",
+          "destinationCollection": "resources",
+          "destinationRecordId": "isekai_renown",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "resources[1]",
+          "destinationCollection": "resources",
+          "destinationRecordId": "isekai_renown",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "resources",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_isekai",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "traits.labelA",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "isekai_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.labelB",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "isekai_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[0].id",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "isekai_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[0].mult",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "isekai_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[0].name",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "isekai_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[0].weight",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "isekai_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[0]",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "isekai_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[1].id",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "isekai_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[1].mult",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "isekai_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[1].name",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "isekai_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[1].weight",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "isekai_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[1]",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "isekai_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[2].id",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "isekai_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[2].mult",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "isekai_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[2].name",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "isekai_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[2].weight",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "isekai_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[2]",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "isekai_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[3].id",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "isekai_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[3].mult",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "isekai_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[3].name",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "isekai_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[3].weight",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "isekai_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[3]",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "isekai_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "isekai_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[0].id",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "isekai_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[0].mult",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "isekai_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[0].name",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "isekai_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[0].weight",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "isekai_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[0]",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "isekai_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[1].id",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "isekai_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[1].mult",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "isekai_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[1].name",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "isekai_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[1].weight",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "isekai_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[1]",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "isekai_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[2].id",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "isekai_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[2].mult",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "isekai_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[2].name",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "isekai_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[2].weight",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "isekai_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[2]",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "isekai_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "isekai_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "isekai_traits",
+          "classification": "semantic"
+        }
+      ],
+      "legacyPayload": {
+        "id": "isekai",
+        "name": "Another Life in Aethelgard",
+        "genre": "Isekai / Reincarnation & Noble Fantasy",
+        "description": "Reborn into another world of mana circles, royal academies, frontier domains, and noble house politics.",
+        "defaultRules": "Noble factions, succession crises, and resource stewardship shape long-term power as much as sword and spell.",
+        "narrationDirective": "Narrate with lively otherworld fantasy and court intrigue: weave together mana circles and aura arts, noble etiquette, faction politics, and clever adaptation.",
+        "lore": {
+          "premise": "Aethelgard is a continent of kingdoms, adventurer guilds, magic academies and old dungeons. Souls from other worlds are occasionally reborn or summoned here, often carrying gifts the locals cannot explain. A threatening Calamity gathers beyond the borders.",
+          "canon": [
+            "Magic uses mana and is grouped into schools; skills and levels are visible through Appraisal or a status window.",
+            "The Adventurers' Guild ranks members by tier (Bronze, Silver, Gold, Platinum, Mythril, Orichalcum) and posts quests.",
+            "Magic Academies, noble houses and the Church hold political weight; commoners can rise but face resistance.",
+            "Monsters, dungeons and demon-aligned factions threaten the borders; heroes are summoned during crises.",
+            "Races include humans, elves, dwarves, beastfolk and rarer peoples, each with distinct culture.",
+            "Reincarnators and summoned heroes are known but not common; most people treat them as rare talents."
+          ],
+          "rules": [
+            "Every gift has limits, a cost or a trigger; the story is not a power trip without consequence.",
+            "Levels and skills grow through effort, fights and learning; leaps need time, teachers or events.",
+            "Society reacts to rank, noble birth and reputation; ignoring them has costs.",
+            "Information advantage from a past life helps but does not guarantee success.",
+            "Dangerous dungeons and Calamity events scale above the protagonist until prepared."
+          ],
+          "tone": "Warm adventure with growth, humor and building stakes",
+          "tropes": [
+            "Guild registration",
+            "Academy arc",
+            "Hidden talent",
+            "Found-family party",
+            "Calamity looming"
+          ]
+        },
+        "calendar": {
+          "minutesPerDay": 1440,
+          "daysPerYear": 365,
+          "startYear": 842
+        },
+        "progression": {
+          "name": "Circle / Aura Tier",
+          "baseNeed": 100,
+          "stages": [
+            {
+              "name": "Apprentice / 1st Circle"
+            },
+            {
+              "name": "2nd–3rd Circle / Aura User"
+            },
+            {
+              "name": "4th–5th Circle / Sword Expert"
+            },
+            {
+              "name": "6th–7th Circle / Sword Master"
+            },
+            {
+              "name": "8th Circle Archmage"
+            },
+            {
+              "name": "9th Circle / Demigod"
+            }
+          ]
+        },
+        "traits": {
+          "labelA": "Otherworld Gift",
+          "labelB": "Elemental Affinity",
+          "optionsA": [
+            {
+              "id": "PastMemories",
+              "name": "Past-Life Memories",
+              "mult": 1.05,
+              "weight": 35
+            },
+            {
+              "id": "Appraisal",
+              "name": "All-Seeing Appraisal",
+              "mult": 1.35,
+              "weight": 25
+            },
+            {
+              "id": "NovelKnowledge",
+              "name": "Original Foreknowledge",
+              "mult": 1.3,
+              "weight": 20
+            },
+            {
+              "id": "SummonPact",
+              "name": "Spirit Summoner Pact",
+              "mult": 1.28,
+              "weight": 16
+            }
+          ],
+          "optionsB": [
+            {
+              "id": "Single",
+              "name": "Single Element",
+              "mult": 1,
+              "weight": 50
+            },
+            {
+              "id": "Dual",
+              "name": "Dual Element",
+              "mult": 1.25,
+              "weight": 30
+            },
+            {
+              "id": "AllElement",
+              "name": "Omni-Elemental",
+              "mult": 1.5,
+              "weight": 12
+            }
+          ]
+        },
+        "attributes": [
+          {
+            "id": "swordsmanship",
+            "name": "Aura & Swordplay",
+            "base": 10
+          },
+          {
+            "id": "magic",
+            "name": "Mana Circle Mastery",
+            "base": 10
+          },
+          {
+            "id": "intrigue",
+            "name": "Noble Etiquette & Intrigue",
+            "base": 10
+          },
+          {
+            "id": "craft",
+            "name": "Crafting & Foreknowledge",
+            "base": 12
+          }
+        ],
+        "resources": [
+          {
+            "id": "gold",
+            "name": "Imperial Gold Crowns",
+            "start": 100
+          },
+          {
+            "id": "renown",
+            "name": "House Prestige",
+            "start": 10
+          }
+        ],
+        "factionRanks": [
+          "Retainer",
+          "Academy Scholar",
+          "Knight / Baron",
+          "Duke / Archmage",
+          "Grand Chancellor"
+        ],
+        "origins": [
+          {
+            "name": "Disgraced Frontier Baron Heir",
+            "stage": 0,
+            "resources": {
+              "gold": 80,
+              "renown": 5
+            }
+          },
+          {
+            "name": "Doomed Academy Scion",
+            "stage": 1,
+            "resources": {
+              "gold": 400,
+              "renown": 25
+            }
+          },
+          {
+            "name": "Reborn Commoner Prodigy",
+            "stage": 0,
+            "resources": {
+              "gold": 40
+            }
+          },
+          {
+            "name": "Villain / Villainess Heir",
+            "stage": 1,
+            "resources": {
+              "gold": 320,
+              "renown": 20
+            }
+          }
+        ]
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "isekai",
+      "kind": "legacy-bundle",
+      "payload": {
+        "id": "isekai",
+        "name": "Another Life in Aethelgard",
+        "genre": "Isekai / Reincarnation & Noble Fantasy",
+        "description": "Reborn into another world of mana circles, royal academies, frontier domains, and noble house politics.",
+        "defaultRules": "Noble factions, succession crises, and resource stewardship shape long-term power as much as sword and spell.",
+        "narrationDirective": "Narrate with lively otherworld fantasy and court intrigue: weave together mana circles and aura arts, noble etiquette, faction politics, and clever adaptation.",
+        "lore": {
+          "premise": "Aethelgard is a continent of kingdoms, adventurer guilds, magic academies and old dungeons. Souls from other worlds are occasionally reborn or summoned here, often carrying gifts the locals cannot explain. A threatening Calamity gathers beyond the borders.",
+          "canon": [
+            "Magic uses mana and is grouped into schools; skills and levels are visible through Appraisal or a status window.",
+            "The Adventurers' Guild ranks members by tier (Bronze, Silver, Gold, Platinum, Mythril, Orichalcum) and posts quests.",
+            "Magic Academies, noble houses and the Church hold political weight; commoners can rise but face resistance.",
+            "Monsters, dungeons and demon-aligned factions threaten the borders; heroes are summoned during crises.",
+            "Races include humans, elves, dwarves, beastfolk and rarer peoples, each with distinct culture.",
+            "Reincarnators and summoned heroes are known but not common; most people treat them as rare talents."
+          ],
+          "rules": [
+            "Every gift has limits, a cost or a trigger; the story is not a power trip without consequence.",
+            "Levels and skills grow through effort, fights and learning; leaps need time, teachers or events.",
+            "Society reacts to rank, noble birth and reputation; ignoring them has costs.",
+            "Information advantage from a past life helps but does not guarantee success.",
+            "Dangerous dungeons and Calamity events scale above the protagonist until prepared."
+          ],
+          "tone": "Warm adventure with growth, humor and building stakes",
+          "tropes": [
+            "Guild registration",
+            "Academy arc",
+            "Hidden talent",
+            "Found-family party",
+            "Calamity looming"
+          ]
+        },
+        "calendar": {
+          "minutesPerDay": 1440,
+          "daysPerYear": 365,
+          "startYear": 842
+        },
+        "progression": {
+          "name": "Circle / Aura Tier",
+          "baseNeed": 100,
+          "stages": [
+            {
+              "name": "Apprentice / 1st Circle"
+            },
+            {
+              "name": "2nd–3rd Circle / Aura User"
+            },
+            {
+              "name": "4th–5th Circle / Sword Expert"
+            },
+            {
+              "name": "6th–7th Circle / Sword Master"
+            },
+            {
+              "name": "8th Circle Archmage"
+            },
+            {
+              "name": "9th Circle / Demigod"
+            }
+          ]
+        },
+        "traits": {
+          "labelA": "Otherworld Gift",
+          "labelB": "Elemental Affinity",
+          "optionsA": [
+            {
+              "id": "PastMemories",
+              "name": "Past-Life Memories",
+              "mult": 1.05,
+              "weight": 35
+            },
+            {
+              "id": "Appraisal",
+              "name": "All-Seeing Appraisal",
+              "mult": 1.35,
+              "weight": 25
+            },
+            {
+              "id": "NovelKnowledge",
+              "name": "Original Foreknowledge",
+              "mult": 1.3,
+              "weight": 20
+            },
+            {
+              "id": "SummonPact",
+              "name": "Spirit Summoner Pact",
+              "mult": 1.28,
+              "weight": 16
+            }
+          ],
+          "optionsB": [
+            {
+              "id": "Single",
+              "name": "Single Element",
+              "mult": 1,
+              "weight": 50
+            },
+            {
+              "id": "Dual",
+              "name": "Dual Element",
+              "mult": 1.25,
+              "weight": 30
+            },
+            {
+              "id": "AllElement",
+              "name": "Omni-Elemental",
+              "mult": 1.5,
+              "weight": 12
+            }
+          ]
+        },
+        "attributes": [
+          {
+            "id": "swordsmanship",
+            "name": "Aura & Swordplay",
+            "base": 10
+          },
+          {
+            "id": "magic",
+            "name": "Mana Circle Mastery",
+            "base": 10
+          },
+          {
+            "id": "intrigue",
+            "name": "Noble Etiquette & Intrigue",
+            "base": 10
+          },
+          {
+            "id": "craft",
+            "name": "Crafting & Foreknowledge",
+            "base": 12
+          }
+        ],
+        "resources": [
+          {
+            "id": "gold",
+            "name": "Imperial Gold Crowns",
+            "start": 100
+          },
+          {
+            "id": "renown",
+            "name": "House Prestige",
+            "start": 10
+          }
+        ],
+        "factionRanks": [
+          "Retainer",
+          "Academy Scholar",
+          "Knight / Baron",
+          "Duke / Archmage",
+          "Grand Chancellor"
+        ],
+        "origins": [
+          {
+            "name": "Disgraced Frontier Baron Heir",
+            "stage": 0,
+            "resources": {
+              "gold": 80,
+              "renown": 5
+            }
+          },
+          {
+            "name": "Doomed Academy Scion",
+            "stage": 1,
+            "resources": {
+              "gold": 400,
+              "renown": 25
+            }
+          },
+          {
+            "name": "Reborn Commoner Prodigy",
+            "stage": 0,
+            "resources": {
+              "gold": 40
+            }
+          },
+          {
+            "name": "Villain / Villainess Heir",
+            "stage": 1,
+            "resources": {
+              "gold": 320,
+              "renown": 20
+            }
+          }
+        ]
+      },
+      "provenance": {
+        "legacyId": "isekai",
+        "legacyCategory": "legacy-preset",
+        "sourceFile": "data/presets.js",
+        "snapshotFile": "legacy-presets/isekai.json",
+        "sourcePath": "",
+        "sourceHash": "d07779b29f351523ffcf7093e96e86934f672602dfc72f78dfe7782dc88d9e62"
+      }
+    },
+    "sourceHash": "3a0b1e0ebc83761ec6f43af13de5f7cfa7ab7a501e786eba57e900df5229230c",
+    "sourcePayloadHash": "d07779b29f351523ffcf7093e96e86934f672602dfc72f78dfe7782dc88d9e62",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "legacy-presets",
+      "sourceFile": "isekai.json",
+      "sourceFields": [
+        "attributes",
+        "calendar",
+        "defaultRules",
+        "description",
+        "factionRanks",
+        "genre",
+        "id",
+        "lore",
+        "name",
+        "narrationDirective",
+        "origins",
+        "progression",
+        "resources",
+        "traits"
+      ],
+      "fieldMappingCount": 145,
+      "fieldMappingClassification": {
+        "semantic": 122,
+        "preserved": 23
+      }
+    },
+    "rawLegacyAliases": [
+      "isekai"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "composition",
+      "subtype": null,
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "attributes",
+          "progression",
+          "resources"
+        ],
+        "keywordCandidates": {
+          "tags": [
+            "resource-magic"
+          ],
+          "candidateEffectFamilies": [
+            "resource-magic"
+          ],
+          "evidence": "name-description-and-preserved-payload-keyword-match"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-dependencies",
+        "validate-composition",
+        "compose-deterministically",
+        "emit-conflict-diagnostics"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "5d51b0ea79d82a959faaaabc8e524730fc5fec81ed7dc6311e2cfaa091cd014d"
+  }
+}

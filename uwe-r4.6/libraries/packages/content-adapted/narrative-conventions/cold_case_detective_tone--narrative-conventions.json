@@ -1,0 +1,108 @@
+{
+  "id": "content.narrative-conventions.cold_case_detective_tone",
+  "type": "narrative-convention",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Noir mystery, supernatural cold cases, Veil-adjacent investigation, dusty archives.",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "narrative-conventions"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/narrative-conventions/cold_case_detective_tone.json",
+    "legacyIds": [
+      "narrative-conventions:cold_case_detective_tone"
+    ],
+    "legacyCategory": "narrative-conventions",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Narrative convention is narration-only; no simulation or character mechanics are inferred.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "convention": {
+      "kind": "tone",
+      "value": "Noir mystery, supernatural cold cases, Veil-adjacent investigation, dusty archives.",
+      "text": "Noir mystery, supernatural cold cases, Veil-adjacent investigation, dusty archives.",
+      "application": "narrative-only",
+      "customFields": {
+        "type": "tone",
+        "text": "Noir mystery, supernatural cold cases, Veil-adjacent investigation, dusty archives."
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "cold_case_detective_tone",
+      "kind": "definition",
+      "payload": {
+        "type": "tone",
+        "text": "Noir mystery, supernatural cold cases, Veil-adjacent investigation, dusty archives."
+      },
+      "provenance": {
+        "legacyId": "cold_case_detective",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/cold_case_detective.json",
+        "sourcePath": "lore.tone",
+        "sourceHash": "ba9892e04187ad93ba717c81c806a4c17d51ec54cfe433bc6c412a550e4d062f"
+      }
+    },
+    "sourceHash": "012f790efaec1c5e7442c9ba61eb52039eebe9dd53971d7a698a6ce3dca64eef",
+    "sourcePayloadHash": "934c7bf90aa2bad3e16ee097ffeb4da9876d6ef6afce0ba30a0b63b0e053dae0",
+    "legacyAliases": [
+      "cold_case_detective"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "narrative-conventions",
+      "sourceFile": "cold_case_detective_tone.json",
+      "sourceFields": [
+        "text",
+        "type"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "3e3f258c6a123a5cebe007fedc5140b606c0430e299c4b02cded027f3290e6c0"
+  }
+}

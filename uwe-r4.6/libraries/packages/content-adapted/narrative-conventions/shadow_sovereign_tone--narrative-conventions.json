@@ -1,0 +1,108 @@
+{
+  "id": "content.narrative-conventions.shadow_sovereign_tone",
+  "type": "narrative-convention",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Dark necromantic hunter power, silent army, guild politics.",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "narrative-conventions"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/narrative-conventions/shadow_sovereign_tone.json",
+    "legacyIds": [
+      "narrative-conventions:shadow_sovereign_tone"
+    ],
+    "legacyCategory": "narrative-conventions",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Narrative convention is narration-only; no simulation or character mechanics are inferred.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "convention": {
+      "kind": "tone",
+      "value": "Dark necromantic hunter power, silent army, guild politics.",
+      "text": "Dark necromantic hunter power, silent army, guild politics.",
+      "application": "narrative-only",
+      "customFields": {
+        "type": "tone",
+        "text": "Dark necromantic hunter power, silent army, guild politics."
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "shadow_sovereign_tone",
+      "kind": "definition",
+      "payload": {
+        "type": "tone",
+        "text": "Dark necromantic hunter power, silent army, guild politics."
+      },
+      "provenance": {
+        "legacyId": "shadow_sovereign",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/shadow_sovereign.json",
+        "sourcePath": "lore.tone",
+        "sourceHash": "a3eca951dc9941151d37285b6801f43ace4ea7dc8d2a4c034d7c8148809af11d"
+      }
+    },
+    "sourceHash": "d06463cf9b472bd3c3b300d54e92d7cccbe5451f794aa046bde3991ff4e32dc7",
+    "sourcePayloadHash": "b65c116708a6798c520571471a7a442ec7768c34a493def37028cb9f180bdfed",
+    "legacyAliases": [
+      "shadow_sovereign"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "narrative-conventions",
+      "sourceFile": "shadow_sovereign_tone.json",
+      "sourceFields": [
+        "text",
+        "type"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "df94b80b0fb8c166da87231b7280f464a44152a4d3336dd8c313ccb49711b682"
+  }
+}

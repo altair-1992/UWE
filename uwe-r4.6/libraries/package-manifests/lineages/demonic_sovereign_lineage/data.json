@@ -1,0 +1,93 @@
+{
+  "id": "content.lineages.demonic_sovereign_lineage",
+  "type": "lineage",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Demonic Sovereign Lineage",
+  "description": "A powerful demonic heritage carrying authority-signature traits.",
+  "tags": [
+    "h5.6-authored",
+    "starter-library",
+    "lineage",
+    "inheritance"
+  ],
+  "provenance": {
+    "origin": "uwe-authored-starter-library",
+    "sourceFile": "libraries/lineages/demonic_sovereign_lineage.json",
+    "transformation": "h5.6b-c-curated-definition-v1",
+    "notes": [
+      "New authored baseline definition; not inferred from a legacy name-only record.",
+      "Mechanics are system-neutral defaults and may be extended or overridden by campaign content."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Cross-foundation by default unless explicit compatibility constraints are added."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "lineage",
+      "name": "Demonic Sovereign Lineage",
+      "description": "A powerful demonic heritage carrying authority-signature traits.",
+      "traits": [
+        {
+          "id": "lineage_trait_1",
+          "name": "demonic pressure"
+        },
+        {
+          "id": "lineage_trait_2",
+          "name": "will resilience"
+        }
+      ],
+      "effects": [
+        {
+          "id": "lineage_effect_1",
+          "type": "passive-modifier",
+          "description": "limited influence over lesser demonic entities when rules allow",
+          "magnitude": "minor",
+          "stacking": "non-stacking"
+        }
+      ],
+      "requirements": [
+        {
+          "type": "ancestry-or-explicit-grant",
+          "description": "demonic ancestry or explicit inheritance"
+        }
+      ],
+      "progression": {
+        "awakening": "event-or-ritual-defined",
+        "stages": [
+          "dormant",
+          "manifested",
+          "awakened"
+        ],
+        "advancement": "campaign-defined; no automatic power grant"
+      },
+      "mechanics": {
+        "inheritance": "heritable-with-variation",
+        "purity": "not a mandatory numeric stat",
+        "multipleLineages": "allowed-subject-to-compatibility",
+        "conflictResolution": "explicit-priority-or-coexistence-rule"
+      },
+      "inheritance": {
+        "inheritanceModel": "heritable-with-variation",
+        "awakeningStages": [
+          "dormant",
+          "manifested",
+          "awakened"
+        ],
+        "compatibilityPolicy": "allowed-subject-to-compatibility",
+        "dilution": "variable-expression; not a mandatory purity score",
+        "mixedHeritage": "allowed-with-explicit-trait-resolution"
+      }
+    }
+  },
+  "status": "experimental",
+  "extensions": {
+    "completeness": "gameplay-ready-baseline",
+    "authorship": "curated-uwe-starter-content",
+    "runtimeActivation": "catalogued-experimental-h5.6l"
+  }
+}

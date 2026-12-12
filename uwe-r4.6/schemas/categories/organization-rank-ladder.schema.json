@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "uwe://schemas/categories/organization-rank-ladder.schema.json",
+  "title": "UWE Organization Rank Ladder Package",
+  "description": "Institutional or factional rank ladder, kept separate from character power progression.",
+  "allOf": [{ "$ref": "uwe://schemas/content-package.schema.json" }],
+  "properties": {
+    "type": { "const": "organization-rank-ladder" },
+    "contributions": {
+      "type": "object",
+      "required": ["rankLadder"],
+      "properties": {
+        "rankLadder": {
+          "type": "object",
+          "required": ["name", "ranks"],
+          "properties": {
+            "name": { "type": "string", "minLength": 1 },
+            "kind": { "type": "string" },
+            "ranks": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["id", "name", "order"],
+                "properties": {
+                  "id": { "$ref": "uwe://schemas/common-definitions.schema.json#/$defs/id" },
+                  "name": { "type": "string", "minLength": 1 },
+                  "order": { "type": "integer", "minimum": 0 },
+                  "legacyRecordId": { "type": "string" },
+                  "sourceHash": { "type": "string" }
+                },
+                "additionalProperties": true
+              }
+            }
+          },
+          "additionalProperties": true
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "required": ["type", "contributions"],
+  "unevaluatedProperties": false
+}

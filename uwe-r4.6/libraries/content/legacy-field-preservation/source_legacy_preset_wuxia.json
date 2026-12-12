@@ -1,0 +1,177 @@
+{
+  "id": "source_legacy_preset_wuxia",
+  "kind": "source-record-preservation",
+  "payload": {
+    "id": "wuxia",
+    "name": "Lanterns of River and Lake",
+    "genre": "Wuxia / Chivalric Martial Arts",
+    "description": "Wandering swordsmen, chivalric oaths, mist-veiled inns, bamboo groves, and clan honor across rivers and mountains.",
+    "defaultRules": "Honor, sworn brotherhood/sisterhood, and chivalric deeds matter; lightness arts and blade craft shine in fluid duels.",
+    "narrationDirective": "Write with lyrical Wuxia warmth and poise: highlight misty inns, mountain trails, lightness steps, blade artistry, sworn oaths, and chivalric honor.",
+    "lore": {
+      "premise": "In an empire weakened by court intrigue, the jianghu — the river-and-lake world of wandering martial artists — runs on its own code. Schools, gangs, escort bureaus and secret societies trade favors and grudges while a coveted martial manuscript surfaces again.",
+      "canon": [
+        "The jianghu is a society outside the court, bound by honor, oaths and reputation rather than law.",
+        "Martial skill is stylized: lightness skill, palm techniques, sword schools and meridian-point strikes exist; true magic does not.",
+        "Righteous schools, wandering heroes, bandit gangs and secret sects form shifting alliances.",
+        "Escort bureaus, inns and tea houses are information hubs; beggar gangs hear everything.",
+        "Legendary manuscripts and rare weapons are tied to specific schools and old grudges.",
+        "The court tolerates the jianghu until it threatens the throne."
+      ],
+      "rules": [
+        "Honor matters: oaths, debts and public duels shape reputation and who will help you.",
+        "Skill grows through master guidance, manuals and hard training; lucky encounters help, but never replace practice.",
+        "Poison, injury and exhaustion are real; even masters can be ambushed.",
+        "Killing the innocent is a lasting stain; righteous schools will hunt the guilty.",
+        "The court's officials can crush a hero who becomes a threat."
+      ],
+      "tone": "Romantic, chivalric, melancholy and adventurous",
+      "tropes": [
+        "Wandering swordsman",
+        "Inn brawl",
+        "Sworn brotherhood",
+        "Stolen manual",
+        "Tournament on a mountain"
+      ]
+    },
+    "calendar": {
+      "minutesPerDay": 1440,
+      "daysPerYear": 365,
+      "startYear": 907
+    },
+    "progression": {
+      "name": "Heroic Standing",
+      "baseNeed": 100,
+      "stages": [
+        {
+          "name": "Wandering Novice"
+        },
+        {
+          "name": "Known Blade"
+        },
+        {
+          "name": "Renowned Hero"
+        },
+        {
+          "name": "Grand Swordmaster"
+        },
+        {
+          "name": "Living Legend"
+        }
+      ]
+    },
+    "traits": {
+      "labelA": "Chivalric Gift",
+      "labelB": "Wandering Trait",
+      "optionsA": [
+        {
+          "id": "wind_step",
+          "name": "Gale Lightness Art",
+          "mult": 1.2,
+          "weight": 10
+        },
+        {
+          "id": "flow_blade",
+          "name": "Flowing River Saber",
+          "mult": 1.18,
+          "weight": 10
+        },
+        {
+          "id": "keen_ear",
+          "name": "Wind-Listening Sense",
+          "mult": 1.15,
+          "weight": 9
+        }
+      ],
+      "optionsB": [
+        {
+          "id": "sworn_oath",
+          "name": "Unbreakable Oath",
+          "mult": 1.15,
+          "weight": 10
+        },
+        {
+          "id": "wine_poet",
+          "name": "Carefree Swordsman",
+          "mult": 1.1,
+          "weight": 10
+        }
+      ]
+    },
+    "attributes": [
+      {
+        "id": "swordplay",
+        "name": "Blade & Arts",
+        "base": 10
+      },
+      {
+        "id": "lightness",
+        "name": "Lightness & Speed",
+        "base": 10
+      },
+      {
+        "id": "chivalry",
+        "name": "Chivalry & Wit",
+        "base": 10
+      }
+    ],
+    "resources": [
+      {
+        "id": "silver",
+        "name": "Silver Ingots",
+        "start": 90
+      },
+      {
+        "id": "herbs",
+        "name": "Mountain Herbs",
+        "start": 4
+      },
+      {
+        "id": "renown",
+        "name": "Chivalry Renown",
+        "start": 15
+      }
+    ],
+    "factionRanks": [
+      "Wayfarer",
+      "Sworn Blade",
+      "Clan Elder",
+      "Master of the Grove",
+      "Grand Hero"
+    ],
+    "origins": [
+      {
+        "name": "Wandering Swordsman",
+        "stage": 0,
+        "resources": {
+          "silver": 90,
+          "renown": 15
+        }
+      },
+      {
+        "name": "Last Heir of a Fallen School",
+        "stage": 1,
+        "resources": {
+          "silver": 150,
+          "herbs": 5
+        }
+      },
+      {
+        "name": "Border Inn Protector",
+        "stage": 0,
+        "resources": {
+          "silver": 120,
+          "renown": 20
+        }
+      }
+    ]
+  },
+  "provenance": {
+    "legacyId": "wuxia",
+    "legacyCategory": "legacy-preset",
+    "sourceFile": "data/presets.js",
+    "snapshotFile": "legacy-presets/wuxia.json",
+    "sourcePath": "",
+    "sourceHash": "be9baccd999675907c4a9fe5e771693849b5236e8d9d00b907ba6cc949fc0814"
+  }
+}

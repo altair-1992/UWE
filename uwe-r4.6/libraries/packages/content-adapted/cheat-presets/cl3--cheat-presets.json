@@ -1,0 +1,162 @@
+{
+  "id": "content.cheat-presets.cl3",
+  "type": "cheat-preset",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Skill Copy / Steal",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "cheat-presets"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/cheat-presets/cl3.json",
+    "legacyIds": [
+      "cheat-presets:cl3"
+    ],
+    "legacyCategory": "cheat-presets",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "No geographic structure or spatial mechanics are inferred beyond source fields.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "cheatPreset": {
+      "name": "Skill Copy / Steal",
+      "category": "Systems",
+      "limits": "Needs sight or contact; copied skills start weak and fade without use",
+      "stages": [
+        "Mimic",
+        "Replicate",
+        "Refine",
+        "Fusion",
+        "Origin Skill"
+      ],
+      "details": {
+        "overview": "Allows the protagonist to observe, copy, borrow, steal or reproduce techniques and abilities.",
+        "capabilities": "Record observed techniques; reproduce a limited version; analyse structure; refine, combine or permanently learn eligible skills.",
+        "activation": "Define required sight, contact, damage received, analysis time or comprehension. Specify what counts as a valid observation.",
+        "progression": "Move from imitation to stable replication, refinement, synthesis or original derivation. Set capacity and quality limits.",
+        "resources": "May consume memory slots, energy, materials, time or compatibility capacity.",
+        "risks": "Incomplete copies, incompatibility, identity contamination, backlash, detection by the original owner or inability to copy unique authorities.",
+        "hooks": "Can copied abilities retain the original owner’s signature, will, memories or vulnerabilities?"
+      },
+      "customFields": {
+        "id": "cl3",
+        "cat": "Systems",
+        "name": "Skill Copy / Steal",
+        "limits": "Needs sight or contact; copied skills start weak and fade without use",
+        "stages": [
+          "Mimic",
+          "Replicate",
+          "Refine",
+          "Fusion",
+          "Origin Skill"
+        ],
+        "details": {
+          "overview": "Allows the protagonist to observe, copy, borrow, steal or reproduce techniques and abilities.",
+          "capabilities": "Record observed techniques; reproduce a limited version; analyse structure; refine, combine or permanently learn eligible skills.",
+          "activation": "Define required sight, contact, damage received, analysis time or comprehension. Specify what counts as a valid observation.",
+          "progression": "Move from imitation to stable replication, refinement, synthesis or original derivation. Set capacity and quality limits.",
+          "resources": "May consume memory slots, energy, materials, time or compatibility capacity.",
+          "risks": "Incomplete copies, incompatibility, identity contamination, backlash, detection by the original owner or inability to copy unique authorities.",
+          "hooks": "Can copied abilities retain the original owner’s signature, will, memories or vulnerabilities?"
+        }
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "cl3",
+      "kind": "cheat-template",
+      "payload": {
+        "id": "cl3",
+        "cat": "Systems",
+        "name": "Skill Copy / Steal",
+        "limits": "Needs sight or contact; copied skills start weak and fade without use",
+        "stages": [
+          "Mimic",
+          "Replicate",
+          "Refine",
+          "Fusion",
+          "Origin Skill"
+        ],
+        "details": {
+          "overview": "Allows the protagonist to observe, copy, borrow, steal or reproduce techniques and abilities.",
+          "capabilities": "Record observed techniques; reproduce a limited version; analyse structure; refine, combine or permanently learn eligible skills.",
+          "activation": "Define required sight, contact, damage received, analysis time or comprehension. Specify what counts as a valid observation.",
+          "progression": "Move from imitation to stable replication, refinement, synthesis or original derivation. Set capacity and quality limits.",
+          "resources": "May consume memory slots, energy, materials, time or compatibility capacity.",
+          "risks": "Incomplete copies, incompatibility, identity contamination, backlash, detection by the original owner or inability to copy unique authorities.",
+          "hooks": "Can copied abilities retain the original owner’s signature, will, memories or vulnerabilities?"
+        }
+      },
+      "provenance": {
+        "legacyId": "3",
+        "legacyCategory": "legacy-cheat-template",
+        "sourceFile": "data/cheat-library.js",
+        "snapshotFile": "cheats/3.json",
+        "sourcePath": "",
+        "sourceHash": "6d1dd89166f9024c96267abd857baf2c33a001332372711ea355cfdd64c58ab2"
+      }
+    },
+    "sourceHash": "f197a40071b9ea558f4476921896fbd53b254f9bcb5ded2aea7df01d491f8bb7",
+    "sourcePayloadHash": "6d1dd89166f9024c96267abd857baf2c33a001332372711ea355cfdd64c58ab2",
+    "legacyAliases": [
+      "3"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "cheat-presets",
+      "sourceFile": "cl3.json",
+      "sourceFields": [
+        "cat",
+        "details",
+        "id",
+        "limits",
+        "name",
+        "stages"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "player-modifier",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-permission-and-scope",
+        "apply-bounded-modifier",
+        "record-modifier-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "6ee7bb25ebc5009c23c237a97a748bc2715092eac6105957655087cf55cda454"
+  }
+}

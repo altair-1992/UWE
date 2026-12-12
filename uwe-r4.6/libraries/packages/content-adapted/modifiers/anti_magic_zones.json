@@ -1,0 +1,244 @@
+{
+  "id": "content.modifiers.anti_magic_zones",
+  "type": "world-modifier",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Anti-Magic Zones",
+  "description": "Some regions suppress, distort or prevent supernatural abilities.",
+  "tags": [
+    "magic",
+    "hazards"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/modifiers/anti_magic_zones.json",
+    "legacyIds": [
+      "modifiers:anti_magic_zones"
+    ],
+    "legacyCategory": "world-modifier",
+    "transformation": "h5.4a-safe-modifier-envelope-v1",
+    "notes": [
+      "Original record is preserved byte-semantically in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "foundations": [
+      "high_fantasy",
+      "low_fantasy",
+      "urban_fantasy",
+      "cultivation",
+      "custom"
+    ],
+    "notes": [
+      "Compatibility values retained as source values; identifier resolution is deferred to H5.4b."
+    ]
+  },
+  "contributions": {
+    "modifier": {
+      "scope": "mixed",
+      "contributions": {
+        "legacyPayload": {
+          "id": "anti_magic_zones",
+          "name": "Anti-Magic Zones",
+          "description": "Some regions suppress, distort or prevent supernatural abilities.",
+          "category": "metaphysical",
+          "compatibleWorlds": [
+            "high_fantasy",
+            "low_fantasy",
+            "urban_fantasy",
+            "cultivation",
+            "custom"
+          ],
+          "addsMechanics": [
+            "power_suppression_regions",
+            "nullification_hazards"
+          ],
+          "ruleDirectives": [
+            "Suppression zones have boundaries, strengths and consistent effects on different supernatural systems."
+          ],
+          "tags": [
+            "magic",
+            "hazards"
+          ],
+          "type": "creation_option",
+          "conflictsWith": [],
+          "requires": [],
+          "overrides": [],
+          "creationFields": [],
+          "categoryGroup": "metaphysical",
+          "compatibilityMode": "warning",
+          "parameters": {
+            "intensity": "moderate",
+            "scope": "global"
+          }
+        }
+      },
+      "compatibility": {
+        "mode": "warning",
+        "foundations": [
+          "high_fantasy",
+          "low_fantasy",
+          "urban_fantasy",
+          "cultivation",
+          "custom"
+        ]
+      },
+      "conflicts": [],
+      "requirements": [],
+      "mergePolicy": {
+        "legacy": "add"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "anti_magic_zones",
+      "kind": "world-modifier",
+      "payload": {
+        "id": "anti_magic_zones",
+        "name": "Anti-Magic Zones",
+        "description": "Some regions suppress, distort or prevent supernatural abilities.",
+        "category": "metaphysical",
+        "compatibleWorlds": [
+          "high_fantasy",
+          "low_fantasy",
+          "urban_fantasy",
+          "cultivation",
+          "custom"
+        ],
+        "addsMechanics": [
+          "power_suppression_regions",
+          "nullification_hazards"
+        ],
+        "ruleDirectives": [
+          "Suppression zones have boundaries, strengths and consistent effects on different supernatural systems."
+        ],
+        "tags": [
+          "magic",
+          "hazards"
+        ],
+        "type": "creation_option",
+        "conflictsWith": [],
+        "requires": [],
+        "overrides": [],
+        "creationFields": [],
+        "categoryGroup": "metaphysical",
+        "compatibilityMode": "warning",
+        "parameters": {
+          "intensity": "moderate",
+          "scope": "global"
+        }
+      },
+      "provenance": {
+        "legacyId": "anti_magic_zones",
+        "legacyCategory": "world-modifier",
+        "sourceFile": "engine/world-composition.js",
+        "snapshotFile": "modifiers/anti_magic_zones.json",
+        "sourcePath": "",
+        "sourceHash": "764832421e287c36c856d118818da441fcb09c20c9041304f88249fc65d0ca0a"
+      }
+    },
+    "sourceHash": "5667ee849d3747100f671db45799c8a09137b9dc94f5f5d9ab960d8b79393551",
+    "sourcePayloadHash": "764832421e287c36c856d118818da441fcb09c20c9041304f88249fc65d0ca0a",
+    "rawLegacyAliases": [
+      "anti_magic_zones"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "world-system",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-compatibility",
+        "apply-modifier-policy",
+        "recompute-derived-world-capabilities",
+        "record-world-system-change"
+      ],
+      "executionReadiness": "mechanically_complete_assumption_bounded",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true,
+      "resolvedDesignDecisions": [
+        "runtime-transition-values",
+        "priority-or-conflict-policy"
+      ]
+    },
+    "mechanizationSourceHash": "aee48c10335abf8b95990fd4cc757181cca6c49604c930c7a22f6f1a462d13ae",
+    "mechanicalCompletion": {
+      "completionVersion": "1.0.0",
+      "completionPhase": "H5.6k.1",
+      "completionMethod": "bounded_designed_completion",
+      "sourceFactsChanged": false,
+      "originalPayloadRetained": true,
+      "resolvedDecisions": [
+        {
+          "decision": "runtime-transition-values",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        },
+        {
+          "decision": "priority-or-conflict-policy",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        }
+      ],
+      "assumptions": [
+        "Generated behavior is a proposed standardized baseline, not recovered authorial intent.",
+        "No absent source fact, numerical resource pool, prerequisite, location coordinate, population or ownership is represented as source-defined.",
+        "Campaign-specific overrides may specialize this definition without changing the preserved legacy payload."
+      ],
+      "reviewStatus": "mechanically_complete_balance_or_context_review_required",
+      "requiresReview": true,
+      "transitionDefinition": {
+        "id": "content.modifiers.anti_magic_zones",
+        "domain": "world-system",
+        "stateModel": "campaign-scoped-authoritative-state",
+        "transactional": true,
+        "aiPolicy": "may_propose_and_narrate_but_engine_validates_and_commits",
+        "idempotency": "same_event_id_applied_once",
+        "activation": {
+          "mode": "campaign_configuration_toggle",
+          "default": "inactive_unless_selected_or_explicitly_enabled",
+          "stateField": "worldSystems.anti_magic_zones.active"
+        },
+        "transitions": [
+          {
+            "event": "enable",
+            "from": [
+              false
+            ],
+            "to": true
+          },
+          {
+            "event": "disable",
+            "from": [
+              true
+            ],
+            "to": false
+          }
+        ],
+        "effects": "only declared feature contributions; no implied numeric effects",
+        "conflictPolicy": "merge_non_conflicting; same-key conflict resolved by campaign override > modifier > variant > foundation > global; equal-priority conflict blocks commit and emits diagnostic"
+      },
+      "runtimeContract": "campaign-transition-v1"
+    }
+  }
+}

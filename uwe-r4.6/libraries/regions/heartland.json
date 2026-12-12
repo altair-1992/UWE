@@ -1,0 +1,70 @@
+{
+  "id": "content.regions.heartland",
+  "type": "world-region",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Heartland",
+  "description": "A settled core with dense institutions and established routes.",
+  "tags": [
+    "h5.6-authored",
+    "starter-library",
+    "regions",
+    "h5.6f-region"
+  ],
+  "provenance": {
+    "origin": "uwe-authored-starter-library",
+    "sourceFile": "libraries/regions/heartland.json",
+    "transformation": "h5.6f-region-curated-definition-v1",
+    "notes": [
+      "New authored baseline definition; not inferred from legacy name-only records.",
+      "System-neutral template; campaign rules and engines determine concrete mechanics."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Cross-foundation by default; campaigns may add explicit compatibility constraints."
+    ]
+  },
+  "contributions": {
+    "region": {
+      "name": "Heartland",
+      "kind": "political-region",
+      "description": "A settled core with dense institutions and established routes.",
+      "sourceCollection": "regions",
+      "sourceField": "authored-template",
+      "boundaryModel": "explicit-or-fuzzy-campaign-defined",
+      "subregionRefs": [],
+      "locationRefs": [],
+      "neighbors": [],
+      "travelNetwork": {
+        "routes": [],
+        "constraints": "campaign-defined"
+      },
+      "environment": {
+        "climate": "campaign-defined",
+        "biomes": [],
+        "hazards": []
+      },
+      "politics": {
+        "claims": "campaign-state",
+        "controllers": "campaign-state",
+        "disputes": []
+      },
+      "economy": {
+        "resources": [],
+        "tradeFlows": []
+      },
+      "knowledge": {
+        "mappingStatus": "campaign-defined",
+        "knownBy": []
+      },
+      "customFields": {}
+    }
+  },
+  "status": "experimental",
+  "extensions": {
+    "completeness": "gameplay-ready-baseline",
+    "runtimeActivation": "catalogued-experimental-h5.6l"
+  }
+}

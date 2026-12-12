@@ -1,0 +1,108 @@
+{
+  "id": "content.narrative-conventions.frontier_settler_trope_2",
+  "type": "narrative-convention",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Monster Raid",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "narrative-conventions"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/narrative-conventions/frontier_settler_trope_2.json",
+    "legacyIds": [
+      "narrative-conventions:frontier_settler_trope_2"
+    ],
+    "legacyCategory": "narrative-conventions",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Narrative convention is narration-only; no simulation or character mechanics are inferred.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "convention": {
+      "kind": "trope",
+      "value": "Monster Raid",
+      "label": "Monster Raid",
+      "application": "narrative-only",
+      "customFields": {
+        "type": "trope",
+        "value": "Monster Raid"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "frontier_settler_trope_2",
+      "kind": "definition",
+      "payload": {
+        "type": "trope",
+        "value": "Monster Raid"
+      },
+      "provenance": {
+        "legacyId": "frontier_settler",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/frontier_settler.json",
+        "sourcePath": "lore.tropes.items[1]",
+        "sourceHash": "56c96ec75105fcbf7461a255600800052afdd59e10251d5eb43d97f6c0f7dcb5"
+      }
+    },
+    "sourceHash": "2c74bcc14902b3e4f823edaa97ec4774b3c898bb576dea972554571e9cb7eb60",
+    "sourcePayloadHash": "1c9221fb3e875d68c2688738bed60667e5bcf15936e94ee2c7198cfde3cdbaa7",
+    "legacyAliases": [
+      "frontier_settler"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "narrative-conventions",
+      "sourceFile": "frontier_settler_trope_2.json",
+      "sourceFields": [
+        "type",
+        "value"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "1c9221fb3e875d68c2688738bed60667e5bcf15936e94ee2c7198cfde3cdbaa7"
+  }
+}

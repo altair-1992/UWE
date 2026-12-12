@@ -1,0 +1,108 @@
+{
+  "id": "content.narrative-conventions.divine_chosen_trope_2",
+  "type": "narrative-convention",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Temple Sanctuary",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "narrative-conventions"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/narrative-conventions/divine_chosen_trope_2.json",
+    "legacyIds": [
+      "narrative-conventions:divine_chosen_trope_2"
+    ],
+    "legacyCategory": "narrative-conventions",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Narrative convention is narration-only; no simulation or character mechanics are inferred.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "convention": {
+      "kind": "trope",
+      "value": "Temple Sanctuary",
+      "label": "Temple Sanctuary",
+      "application": "narrative-only",
+      "customFields": {
+        "type": "trope",
+        "value": "Temple Sanctuary"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "divine_chosen_trope_2",
+      "kind": "definition",
+      "payload": {
+        "type": "trope",
+        "value": "Temple Sanctuary"
+      },
+      "provenance": {
+        "legacyId": "divine_chosen",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/divine_chosen.json",
+        "sourcePath": "lore.tropes.items[1]",
+        "sourceHash": "3717bf2740f6b30d10179bd14427aadfe5025f90ff7639f64d06aa82ead44b72"
+      }
+    },
+    "sourceHash": "b91fee8d0c1edf1173dd9c02ddbf59069c0b42dc1e04eb3cabb24e1948998602",
+    "sourcePayloadHash": "623e49b8c85ad38029ffd02d6dabab3db04e403af165ba52dfab537374dbfcb3",
+    "legacyAliases": [
+      "divine_chosen"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "narrative-conventions",
+      "sourceFile": "divine_chosen_trope_2.json",
+      "sourceFields": [
+        "type",
+        "value"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "623e49b8c85ad38029ffd02d6dabab3db04e403af165ba52dfab537374dbfcb3"
+  }
+}

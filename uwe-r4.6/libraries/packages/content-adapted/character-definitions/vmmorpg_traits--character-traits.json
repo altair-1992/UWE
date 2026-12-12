@@ -1,0 +1,221 @@
+{
+  "id": "content.character-traits.vmmorpg_traits",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "vmmorpg_traits",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "character-traits"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/character-traits/vmmorpg_traits.json",
+    "legacyIds": [
+      "character-traits:vmmorpg_traits"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "trait",
+      "name": "vmmorpg_traits",
+      "customFields": {
+        "legacyPayload": {
+          "labelA": "Character Class",
+          "labelB": "Guild Role",
+          "optionsA": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "tank",
+                "name": "Tank / Guardian",
+                "mult": 1.15,
+                "weight": 9
+              },
+              {
+                "id": "dps",
+                "name": "Damage Dealer",
+                "mult": 1.25,
+                "weight": 6
+              },
+              {
+                "id": "healer",
+                "name": "Healer / Support",
+                "mult": 1.1,
+                "weight": 10
+              }
+            ]
+          },
+          "optionsB": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "guild_leader",
+                "name": "Guild Leader",
+                "mult": 1.1,
+                "weight": 8
+              },
+              {
+                "id": "raid_leader",
+                "name": "Raid Leader",
+                "mult": 1.15,
+                "weight": 7
+              },
+              {
+                "id": "rookie",
+                "name": "Rookie Player",
+                "mult": 1.05,
+                "weight": 12
+              }
+            ]
+          }
+        },
+        "sourceCollection": "character-traits"
+      },
+      "mechanicalProfile": {
+        "domain": "trait",
+        "operationalLifecycle": [
+          "validate-content-contract",
+          "resolve-context",
+          "expose-content-to-caller",
+          "record-use"
+        ],
+        "candidateEffectFamilies": [],
+        "completionStatus": "definition_ready_handler_required",
+        "assumptionsRequireReview": true
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "vmmorpg_traits",
+      "kind": "definition",
+      "payload": {
+        "labelA": "Character Class",
+        "labelB": "Guild Role",
+        "optionsA": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "tank",
+              "name": "Tank / Guardian",
+              "mult": 1.15,
+              "weight": 9
+            },
+            {
+              "id": "dps",
+              "name": "Damage Dealer",
+              "mult": 1.25,
+              "weight": 6
+            },
+            {
+              "id": "healer",
+              "name": "Healer / Support",
+              "mult": 1.1,
+              "weight": 10
+            }
+          ]
+        },
+        "optionsB": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "guild_leader",
+              "name": "Guild Leader",
+              "mult": 1.1,
+              "weight": 8
+            },
+            {
+              "id": "raid_leader",
+              "name": "Raid Leader",
+              "mult": 1.15,
+              "weight": 7
+            },
+            {
+              "id": "rookie",
+              "name": "Rookie Player",
+              "mult": 1.05,
+              "weight": 12
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "legacyId": "vmmorpg",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/vmmorpg.json",
+        "sourcePath": "traits",
+        "sourceHash": "8e316b4566cbff55d472cb3374d9ee713e57e2574a1014964e8f3990542d4f7c"
+      }
+    },
+    "sourceHash": "657e74bb1aa3128c3fa1fa21f9b4ba76a95db9cd0eeed1c69ccb670086c21eca",
+    "sourcePayloadHash": "ca6d8b4f6cf08f7fc5b0dfce1adaec1002af0130b19328c5e169cf1afca25c8c",
+    "legacyAliases": [
+      "vmmorpg_traits"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "character-traits",
+      "sourceFile": "vmmorpg_traits.json",
+      "sourceFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ],
+      "unmappedPayloadFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ]
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "trait",
+      "subtype": "trait",
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-content-contract",
+        "resolve-context",
+        "expose-content-to-caller",
+        "record-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "a595314ecdcd12c45ef9f9bc49f6c8eb629cd3c79f1e7cacb46d59f17b84e67a"
+  }
+}

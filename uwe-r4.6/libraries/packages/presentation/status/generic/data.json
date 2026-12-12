@@ -1,0 +1,102 @@
+{
+  "id": "status.generic",
+  "type": "status-display",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "generic status display",
+  "description": "Migrated Beta 2 presentation package: generic status display.",
+  "provenance": {
+    "origin": "UWE Beta 2 legacy presentation",
+    "sourceFile": "data/genre-ui-dictionary.js",
+    "legacyIds": [
+      "genre-ui:generic:status"
+    ],
+    "notes": "H5.3 semantic presentation migration. Original source snapshots remain immutable; CSS/runtime authority is not switched in this phase."
+  },
+  "dependencies": [],
+  "compatibility": {},
+  "status": "legacy-preserved",
+  "tags": [
+    "presentation",
+    "legacy-migrated",
+    "status-display"
+  ],
+  "definition": {
+    "indicators": {
+      "identityheading": {
+        "labelKey": "status.identityheading",
+        "display": "text",
+        "visibility": "when-relevant"
+      },
+      "vitalsheading": {
+        "labelKey": "status.vitalsheading",
+        "display": "text",
+        "visibility": "when-relevant"
+      },
+      "detailsheading": {
+        "labelKey": "status.detailsheading",
+        "display": "text",
+        "visibility": "when-relevant"
+      },
+      "xplabel": {
+        "labelKey": "status.xplabel",
+        "display": "text",
+        "visibility": "when-relevant"
+      },
+      "loclabel": {
+        "labelKey": "status.loclabel",
+        "display": "text",
+        "visibility": "when-relevant"
+      }
+    },
+    "layouts": {
+      "legacyStatusTabs": [
+        {
+          "id": "OVERVIEW",
+          "icon": "📊",
+          "label": "Overview"
+        },
+        {
+          "id": "DETAILS",
+          "icon": "🎒",
+          "label": "Gear & Bonds"
+        },
+        {
+          "id": "RELATIONSHIPS",
+          "icon": "💞",
+          "label": "Lovers & Bonds"
+        },
+        {
+          "id": "HOUSE",
+          "icon": "🏛️",
+          "label": "House & Assets"
+        },
+        {
+          "id": "TRIBULATION",
+          "icon": "⚖️",
+          "label": "Canon & Laws"
+        },
+        {
+          "id": "CHRONICLE",
+          "icon": "🏅",
+          "label": "Milestones"
+        },
+        {
+          "id": "SKILLS_GEAR",
+          "icon": "⚔️",
+          "label": "Arsenal & Arts"
+        },
+        {
+          "id": "CONTRACTS",
+          "icon": "📜",
+          "label": "Goals & Vows"
+        }
+      ],
+      "headings": {
+        "identity": "✦ IDENTITY & PERSONA",
+        "vitals": "✦ VITALS & RESOURCES",
+        "details": "✦ APTITUDES, GEAR & BONDS"
+      }
+    }
+  }
+}

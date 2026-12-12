@@ -1,0 +1,203 @@
+{
+  "id": "content.character-traits.merchant_prince_traits",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "merchant_prince_traits",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "character-traits"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/character-traits/merchant_prince_traits.json",
+    "legacyIds": [
+      "character-traits:merchant_prince_traits"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "trait",
+      "name": "merchant_prince_traits",
+      "customFields": {
+        "legacyPayload": {
+          "labelA": "Trade Good",
+          "labelB": "Road Role",
+          "optionsA": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "spice_trader",
+                "name": "Spice & Silk Trader",
+                "mult": 1.3,
+                "weight": 5
+              },
+              {
+                "id": "wool_factor",
+                "name": "Wool & Cloth Factor",
+                "mult": 1.2,
+                "weight": 7
+              }
+            ]
+          },
+          "optionsB": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "caravan_master",
+                "name": "Caravan Master",
+                "mult": 1.15,
+                "weight": 9
+              },
+              {
+                "id": "guild_freeman",
+                "name": "Chartered Guild Freeman",
+                "mult": 1.1,
+                "weight": 12
+              }
+            ]
+          }
+        },
+        "sourceCollection": "character-traits"
+      },
+      "mechanicalProfile": {
+        "domain": "trait",
+        "operationalLifecycle": [
+          "validate-content-contract",
+          "resolve-context",
+          "expose-content-to-caller",
+          "record-use"
+        ],
+        "candidateEffectFamilies": [
+          "commerce"
+        ],
+        "completionStatus": "definition_ready_handler_required",
+        "assumptionsRequireReview": false
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "merchant_prince_traits",
+      "kind": "definition",
+      "payload": {
+        "labelA": "Trade Good",
+        "labelB": "Road Role",
+        "optionsA": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "spice_trader",
+              "name": "Spice & Silk Trader",
+              "mult": 1.3,
+              "weight": 5
+            },
+            {
+              "id": "wool_factor",
+              "name": "Wool & Cloth Factor",
+              "mult": 1.2,
+              "weight": 7
+            }
+          ]
+        },
+        "optionsB": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "caravan_master",
+              "name": "Caravan Master",
+              "mult": 1.15,
+              "weight": 9
+            },
+            {
+              "id": "guild_freeman",
+              "name": "Chartered Guild Freeman",
+              "mult": 1.1,
+              "weight": 12
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "legacyId": "merchant_prince",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/merchant_prince.json",
+        "sourcePath": "traits",
+        "sourceHash": "2f3b01e2681f62ad666d4498aa38775d6420eb3b1ccca2bbb5d6e6cb68cc4be9"
+      }
+    },
+    "sourceHash": "03556f4a8121b2091563b87a120b523084778ca5e0a2bd6576ea69cb0f48787c",
+    "sourcePayloadHash": "c1f6591e53d4477dd8f4010ec59138ed4d7b2e31d0691a29fdbe7a148ee73979",
+    "legacyAliases": [
+      "merchant_prince_traits"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "character-traits",
+      "sourceFile": "merchant_prince_traits.json",
+      "sourceFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ],
+      "unmappedPayloadFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ]
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "trait",
+      "subtype": "trait",
+      "method": "context_inferred",
+      "confidence": "medium",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [
+            "commerce"
+          ],
+          "candidateEffectFamilies": [
+            "commerce"
+          ],
+          "evidence": "name-description-and-preserved-payload-keyword-match"
+        }
+      },
+      "executionLifecycle": [
+        "validate-content-contract",
+        "resolve-context",
+        "expose-content-to-caller",
+        "record-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "823ede77975001e499aa717660cb943ee326957f9b26869a6b13b5e83ca2ab2e"
+  }
+}

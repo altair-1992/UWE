@@ -1,0 +1,136 @@
+{
+  "id": "village_healer",
+  "kind": "variant-package-contribution",
+  "payload": {
+    "id": "village_healer",
+    "name": "Village Healer",
+    "tagline": "Herbs and honey, prayer and poultice — you keep the village breathing.",
+    "worldName": "Thornmarch Kingdoms — Village Healer",
+    "lore": {
+      "premise": "You tend the sick in a smallfolk village with poultices, charms, and half-remembered leechcraft. Doctors are for nobles; you are what the peasants have.",
+      "canon": {
+        "mode": "append",
+        "items": [
+          "Village healers blend herb lore, prayer, and charm-work accepted by folk custom.",
+          "The Church tolerates healers until they seem too successful — or too pagan.",
+          "A good healer in plague season is worth their weight in silver."
+        ]
+      },
+      "rules": {
+        "mode": "append",
+        "items": [
+          "Treating nobility without a license brings suspicion and fines.",
+          "Quarantine of a plague house is decided by the village reeve and priest together."
+        ]
+      },
+      "tone": "Rural herbcraft, poultice and prayer, folk medicine.",
+      "tropes": {
+        "mode": "append",
+        "items": [
+          "Village wisewoman",
+          "Plague herb poultice",
+          "Charm against the evil eye"
+        ]
+      }
+    },
+    "traits": {
+      "labelA": "Healing Craft",
+      "labelB": "Village Standing",
+      "optionsA": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "herb_wife",
+            "name": "Herb-Wife & Poultice Craft",
+            "mult": 1.2,
+            "weight": 7
+          },
+          {
+            "id": "leechcraft",
+            "name": "Barber-Surgeon Leechcraft",
+            "mult": 1.15,
+            "weight": 8
+          }
+        ]
+      },
+      "optionsB": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "wise_woman",
+            "name": "Village Wise Woman",
+            "mult": 1.1,
+            "weight": 13
+          },
+          {
+            "id": "midwife_craft",
+            "name": "Village Midwife",
+            "mult": 1.15,
+            "weight": 10
+          }
+        ]
+      }
+    },
+    "origins": {
+      "mode": "append",
+      "items": [
+        {
+          "name": "Herbalist Apprentice",
+          "stage": 0,
+          "resources": {
+            "silver": 25
+          }
+        },
+        {
+          "name": "Plague-Surviving Healer",
+          "stage": 1,
+          "resources": {
+            "silver": 180,
+            "gold_florins": 3
+          }
+        }
+      ]
+    },
+    "pool": {
+      "bodies": [
+        "Herb-Stained Frame",
+        "Village Round Build"
+      ],
+      "aptitudes": [
+        "Poultice & Salve Craft",
+        "Fever & Wound Tending"
+      ],
+      "techniques": [
+        "Poultice Fever Draw",
+        "Honey & Wound Bind"
+      ],
+      "professions": [
+        "Village Healer",
+        "Apothecary Herbwife"
+      ],
+      "regions": [
+        "Plague Village",
+        "Manor Demesne"
+      ],
+      "places": [
+        "Healer’s Cottage",
+        "Village Herb Garden"
+      ]
+    },
+    "skin": {
+      "badge": "🌿",
+      "titles": {
+        "start": "Village Healer"
+      }
+    },
+    "mainId": "medieval"
+  },
+  "provenance": {
+    "legacyId": "village_healer",
+    "legacyCategory": "legacy-variant",
+    "sourceFile": "data/preset-variants.js",
+    "snapshotFile": "variants/village_healer.json",
+    "sourcePath": "",
+    "sourceHash": "5ef8f2a3ae09062fa8f0a9f2c92a4d3ea78dd006f6ee6d8c0518a98ef697ad27"
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "id": "content.narrative-conventions.isekai_narration",
+  "type": "narrative-convention",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Narrate with lively otherworld fantasy and court intrigue: weave together mana circles and aura arts, noble etiquette, faction politics, and clever adaptation.",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "narrative-conventions"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/narrative-conventions/isekai_narration.json",
+    "legacyIds": [
+      "narrative-conventions:isekai_narration"
+    ],
+    "legacyCategory": "narrative-conventions",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Narrative convention is narration-only; no simulation or character mechanics are inferred.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "convention": {
+      "kind": "narration-directive",
+      "value": "Narrate with lively otherworld fantasy and court intrigue: weave together mana circles and aura arts, noble etiquette, faction politics, and clever adaptation.",
+      "text": "Narrate with lively otherworld fantasy and court intrigue: weave together mana circles and aura arts, noble etiquette, faction politics, and clever adaptation.",
+      "application": "narrative-only",
+      "customFields": {
+        "type": "narration-directive",
+        "text": "Narrate with lively otherworld fantasy and court intrigue: weave together mana circles and aura arts, noble etiquette, faction politics, and clever adaptation."
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "isekai_narration",
+      "kind": "definition",
+      "payload": {
+        "type": "narration-directive",
+        "text": "Narrate with lively otherworld fantasy and court intrigue: weave together mana circles and aura arts, noble etiquette, faction politics, and clever adaptation."
+      },
+      "provenance": {
+        "legacyId": "isekai",
+        "legacyCategory": "legacy-preset",
+        "sourceFile": "data/presets.js",
+        "snapshotFile": "legacy-presets/isekai.json",
+        "sourcePath": "narrationDirective",
+        "sourceHash": "d07779b29f351523ffcf7093e96e86934f672602dfc72f78dfe7782dc88d9e62"
+      }
+    },
+    "sourceHash": "f4fe092696e1400bd0583e900e53f1e71cd17f42b85958bcddfd70e93107a37d",
+    "sourcePayloadHash": "1adcd6345e017fd1fb1b6b0a1ec58b32a1235a89d146c3b9339bf5b59c68ff27",
+    "legacyAliases": [
+      "isekai"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "narrative-conventions",
+      "sourceFile": "isekai_narration.json",
+      "sourceFields": [
+        "text",
+        "type"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "context_inferred",
+      "confidence": "medium",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [
+            "resource-magic"
+          ],
+          "candidateEffectFamilies": [
+            "resource-magic"
+          ],
+          "evidence": "name-description-and-preserved-payload-keyword-match"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "f0a32ccd08e2148eead7248227b17dc4c553f12ede1c5ec2e7c57607e6755cf4"
+  }
+}

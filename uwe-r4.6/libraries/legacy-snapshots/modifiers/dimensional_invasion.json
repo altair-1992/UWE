@@ -1,0 +1,35 @@
+{
+  "legacyId": "dimensional_invasion",
+  "category": "world-modifier",
+  "sourceFile": "engine/world-composition.js",
+  "owners": [],
+  "payload": {
+    "id": "dimensional_invasion",
+    "name": "Dimensional Incursions",
+    "description": "Entities or forces from elsewhere periodically breach into the world.",
+    "category": "conflict",
+    "compatibleWorlds": "*",
+    "addsMechanics": [
+      "dimensional_breaches",
+      "incursion_response"
+    ],
+    "ruleDirectives": [
+      "Incursions have origins, patterns, warning signs and consequences; their frequency and scale must remain consistent."
+    ],
+    "tags": [
+      "dimensions",
+      "invasion"
+    ],
+    "type": "creation_option",
+    "conflictsWith": [],
+    "requires": [],
+    "overrides": [],
+    "creationFields": [],
+    "categoryGroup": "conflict_threats",
+    "compatibilityMode": "warning",
+    "parameters": {
+      "intensity": "moderate",
+      "scope": "global"
+    }
+  }
+}

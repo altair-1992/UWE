@@ -1,0 +1,131 @@
+{
+  "id": "source_legacy_variant_midnight_detective",
+  "kind": "source-record-preservation",
+  "payload": {
+    "id": "midnight_detective",
+    "name": "Midnight Detective",
+    "tagline": "You solve the crimes the mundane police cannot explain.",
+    "worldName": "Midnight Veil City — Midnight Detective",
+    "lore": {
+      "premise": "You are a private investigator who handles supernatural cases — missing persons taken by the Veil, cursed objects, and murders with no mundane cause.",
+      "canon": {
+        "mode": "append",
+        "items": [
+          "Midnight detectives work cases that cross the Veil.",
+          "The mundane police dismiss supernatural evidence.",
+          "Every case has a hidden magical layer beneath."
+        ]
+      },
+      "rules": {
+        "mode": "append",
+        "items": [
+          "Revealing magic to mundane clients risks Veil enforcement.",
+          "Supernatural evidence is inadmissible in mundane court."
+        ]
+      },
+      "tone": "Noir mystery, supernatural investigation, Veil-adjacent cases.",
+      "tropes": {
+        "mode": "append",
+        "items": [
+          "Supernatural case",
+          "Veil-adjacent mystery",
+          "Magical evidence"
+        ]
+      }
+    },
+    "traits": {
+      "labelA": "Detective Method",
+      "labelB": "Case Type",
+      "optionsA": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "veil_clues",
+            "name": "Veil Clue Seeker",
+            "mult": 1.15,
+            "weight": 9
+          },
+          {
+            "id": "witness_talk",
+            "name": "Spirit Witness Talk",
+            "mult": 1.1,
+            "weight": 11
+          }
+        ]
+      },
+      "optionsB": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "cursed_object",
+            "name": "Cursed Object Expert",
+            "mult": 1.2,
+            "weight": 7
+          },
+          {
+            "id": "missing_person",
+            "name": "Missing Person Specialist",
+            "mult": 1.15,
+            "weight": 8
+          }
+        ]
+      }
+    },
+    "origins": {
+      "mode": "append",
+      "items": [
+        {
+          "name": "Ex-Police Detective",
+          "stage": 0,
+          "resources": {}
+        },
+        {
+          "name": "Veil Witness",
+          "stage": 1,
+          "resources": {}
+        }
+      ]
+    },
+    "pool": {
+      "bodies": [
+        "Noir Frame",
+        "Detective Build"
+      ],
+      "aptitudes": [
+        "Supernatural Investigation",
+        "Veil Lore"
+      ],
+      "techniques": [
+        "Veil Sight",
+        "Curse Trace"
+      ],
+      "professions": [
+        "Midnight Detective",
+        "Supernatural PI"
+      ],
+      "regions": [
+        "Downtown",
+        "Old Quarter"
+      ],
+      "places": [
+        "Detective Office",
+        "Veil Crossing"
+      ]
+    },
+    "skin": {
+      "badge": "🕵️",
+      "titles": {
+        "start": "Midnight Detective"
+      }
+    },
+    "mainId": "urban_fantasy"
+  },
+  "provenance": {
+    "legacyId": "midnight_detective",
+    "legacyCategory": "legacy-variant",
+    "sourceFile": "data/preset-variants.js",
+    "snapshotFile": "variants/midnight_detective.json",
+    "sourcePath": "",
+    "sourceHash": "baa83243186203f98d949bcd4de9f4f2a2ffe02762fb72b5c43f4cc6c172e006"
+  }
+}

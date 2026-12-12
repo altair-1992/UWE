@@ -1,0 +1,35 @@
+{
+  "legacyId": "mercenary_economy",
+  "category": "world-modifier",
+  "sourceFile": "engine/world-composition.js",
+  "owners": [],
+  "payload": {
+    "id": "mercenary_economy",
+    "name": "Mercenary Economy",
+    "description": "Contracted armed groups provide security, warfare and specialized force.",
+    "category": "politics",
+    "compatibleWorlds": "*",
+    "addsMechanics": [
+      "mercenary_contracts",
+      "private_armies"
+    ],
+    "ruleDirectives": [
+      "Mercenary groups respond to contracts, reputation, payment, loyalties and risks; they are not automatically loyal to employers."
+    ],
+    "tags": [
+      "mercenary",
+      "economy"
+    ],
+    "type": "creation_option",
+    "conflictsWith": [],
+    "requires": [],
+    "overrides": [],
+    "creationFields": [],
+    "categoryGroup": "political_economic",
+    "compatibilityMode": "warning",
+    "parameters": {
+      "intensity": "moderate",
+      "scope": "global"
+    }
+  }
+}

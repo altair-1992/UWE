@@ -1,0 +1,297 @@
+{
+  "manifestVersion": 1,
+  "application": "UWE",
+  "libraryModel": "modular-file-library",
+  "contentSchema": "../schemas/content-package.schema.json",
+  "presentationSchema": "../schemas/presentation-package.schema.json",
+  "loading": {
+    "mode": "build-time-bundle",
+    "runtimeStandalone": true,
+    "discovery": "manifest-driven"
+  },
+  "registries": [
+    {
+      "id": "foundations",
+      "path": "../libraries/foundations/",
+      "packageType": "foundation",
+      "files": []
+    },
+    {
+      "id": "variants",
+      "path": "../libraries/variants/",
+      "packageType": "variant",
+      "files": []
+    },
+    {
+      "id": "progression",
+      "path": "../libraries/progression/",
+      "packageType": "progression-framework",
+      "files": []
+    },
+    {
+      "id": "species",
+      "path": "../libraries/species/",
+      "packageType": "species",
+      "files": []
+    },
+    {
+      "id": "lineages",
+      "path": "../libraries/lineages/",
+      "packageType": "lineage",
+      "files": []
+    },
+    {
+      "id": "attributes",
+      "path": "../libraries/attributes/",
+      "packageType": "attribute-set",
+      "files": []
+    },
+    {
+      "id": "skills",
+      "path": "../libraries/skills/",
+      "packageType": "skill",
+      "files": []
+    },
+    {
+      "id": "abilities",
+      "path": "../libraries/abilities/",
+      "packageType": "ability",
+      "files": []
+    },
+    {
+      "id": "resources",
+      "path": "../libraries/resources/",
+      "packageType": "resource-model",
+      "files": []
+    },
+    {
+      "id": "professions",
+      "path": "../libraries/professions/",
+      "packageType": "profession",
+      "files": []
+    },
+    {
+      "id": "archetypes",
+      "path": "../libraries/archetypes/",
+      "packageType": "archetype",
+      "files": []
+    },
+    {
+      "id": "origins",
+      "path": "../libraries/origins/",
+      "packageType": "origin",
+      "files": []
+    },
+    {
+      "id": "organizations",
+      "path": "../libraries/organizations/",
+      "packageType": "organization",
+      "files": []
+    },
+    {
+      "id": "factions",
+      "path": "../libraries/factions/",
+      "packageType": "faction",
+      "files": []
+    },
+    {
+      "id": "lore",
+      "path": "../libraries/lore/",
+      "packageType": "lore-entry",
+      "files": []
+    },
+    {
+      "id": "canon",
+      "path": "../libraries/canon/",
+      "packageType": "canon-entry",
+      "files": []
+    },
+    {
+      "id": "world-rules",
+      "path": "../libraries/world-rules/",
+      "packageType": "world-rule",
+      "files": []
+    },
+    {
+      "id": "scenarios",
+      "path": "../libraries/scenarios/",
+      "packageType": "starting-scenario",
+      "files": []
+    },
+    {
+      "id": "events",
+      "path": "../libraries/events/",
+      "packageType": "event",
+      "files": []
+    },
+    {
+      "id": "encounters",
+      "path": "../libraries/encounters/",
+      "packageType": "encounter",
+      "files": []
+    },
+    {
+      "id": "advantages",
+      "path": "../libraries/advantages/",
+      "packageType": "advantage",
+      "files": []
+    },
+    {
+      "id": "narrative",
+      "path": "../libraries/narrative/",
+      "packageType": "narrative-profile",
+      "files": []
+    }
+  ],
+  "presentationRegistries": [
+    {
+      "id": "themes",
+      "path": "../presentation/themes/",
+      "files": [
+        "amoled-black.json",
+        "crimson-dark.json",
+        "cyber-neon.json",
+        "dark.json",
+        "forest-moss.json",
+        "light.json",
+        "midnight-blue.json",
+        "nord-frost.json",
+        "obsidian-slate.json",
+        "ocean-teal.json",
+        "rose-quartz.json",
+        "royal-purple.json",
+        "sepia-paper.json"
+      ],
+      "packageType": "theme"
+    },
+    {
+      "id": "icons",
+      "path": "../presentation/icons/",
+      "files": [],
+      "packageType": "icon-set"
+    },
+    {
+      "id": "emblems",
+      "path": "../presentation/emblems/",
+      "files": [],
+      "packageType": "emblem-set"
+    },
+    {
+      "id": "badges",
+      "path": "../presentation/badges/",
+      "files": [],
+      "packageType": "badge-set"
+    },
+    {
+      "id": "terminology",
+      "path": "../presentation/terminology/",
+      "files": [],
+      "packageType": "terminology"
+    },
+    {
+      "id": "navigation",
+      "path": "../presentation/navigation/",
+      "files": [],
+      "packageType": "navigation"
+    },
+    {
+      "id": "status-indicators",
+      "path": "../presentation/status-indicators/",
+      "files": [],
+      "packageType": "status-display"
+    },
+    {
+      "id": "progression-displays",
+      "path": "../presentation/progression-displays/",
+      "files": [],
+      "packageType": "progression-display"
+    },
+    {
+      "id": "resource-displays",
+      "path": "../presentation/resource-displays/",
+      "files": [],
+      "packageType": "resource-display"
+    },
+    {
+      "id": "archive",
+      "path": "../presentation/archive/",
+      "files": [],
+      "packageType": "archive-display"
+    },
+    {
+      "id": "overlays",
+      "path": "../presentation/overlays/",
+      "packageType": "presentation-overlay",
+      "files": [
+        "legacy-genre-accents.json"
+      ]
+    }
+  ],
+  "schemaIndex": "../schemas/schema-index.json",
+  "commonDefinitions": "../schemas/common-definitions.schema.json",
+  "crossReferenceSchema": "../schemas/cross-reference.schema.json",
+  "presentationSchemaIndex": "../schemas/presentation/schema-index.json",
+  "presentationRuntime": {
+    "registryEngine": "../engine/presentation-registry.js",
+    "legacyBridge": "../engine/legacy-presentation-adapter.js",
+    "compositionOrder": [
+      "global",
+      "foundation",
+      "variant",
+      "modifier",
+      "campaign",
+      "user"
+    ],
+    "readOnlyLegacyBridge": true
+  },
+  "packageFormat": {
+    "descriptor": "../schemas/package-descriptor.schema.json",
+    "descriptorFilename": "package.json",
+    "catalog": "package-catalog.json",
+    "versioningPolicy": "../schemas/PACKAGE-VERSIONING.md",
+    "versionScheme": "semver-2.0.0",
+    "schemaVersionIndependent": true,
+    "pathPolicy": {
+      "relativeToPackageRoot": true,
+      "forwardSlashesOnly": true,
+      "allowParentTraversal": false
+    },
+    "hashAlgorithm": "sha256",
+    "hashRequiredForReleaseLock": true,
+    "lockfile": "package-lock.json",
+    "lockSchema": "../schemas/package-lock.schema.json",
+    "dependencyResolver": "../engine/package-dependency-resolver.js",
+    "compatibilityResolver": "../engine/package-compatibility-resolver.js",
+    "diagnostics": "../engine/package-diagnostics.js",
+    "compositionEngine": "../engine/package-composer.js",
+    "compositionOrder": ["global", "foundation", "variant", "modifier", "campaign"],
+    "conflictPolicy": ["report", "reject", "require-resolution"],
+    "dependencyPolicy": {
+      "requiredMissing": "error",
+      "optionalMissing": "warning",
+      "dependencyOrder": "dependencies-first-topological",
+      "cycle": "error",
+      "versionConstraints": "all-declarations-must-match-single-installed-version"
+    },
+    "compatibilityPolicy": {
+      "technicalLoadabilitySeparate": true,
+      "foundationMismatch": "unavailable",
+      "variantMismatch": "add-with-caution",
+      "missingCapability": "unavailable",
+      "explicitExclusion": "unavailable",
+      "overrideRequiresExplicitPermission": true
+    },
+    "contributionLoader": "../engine/package-contribution-loader.js",
+    "contributionPolicy": {
+      "contentAndPresentationIndependent": true,
+      "filePathsRelativeToPackageRoot": true,
+      "provenanceInjected": true,
+      "prevalidateBeforeRegister": true,
+      "batchRollback": true,
+      "assetsDocumentationSchemasPreserved": true
+    }
+  },
+  "packageTemplates": [
+    "../libraries/_templates/foundation-template/package.json"
+  ]
+}

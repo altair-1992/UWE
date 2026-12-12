@@ -1,0 +1,182 @@
+{
+  "id": "content.story-premises.mystery",
+  "type": "story-premise",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Mystery",
+  "description": "Unanswered questions, clues and investigation threads drive the story forward.",
+  "tags": [
+    "investigation",
+    "legacy-migrated",
+    "story-premises"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/story-premises/mystery.json",
+    "legacyIds": [
+      "story-premises:mystery"
+    ],
+    "legacyCategory": "story-premises",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Story premise remains distinct from a starting scenario; source composition directives are preserved.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "premise": {
+      "name": "Mystery",
+      "description": "Unanswered questions, clues and investigation threads drive the story forward.",
+      "category": "exploration",
+      "categoryGroup": "special_conditions",
+      "compatibleWorlds": "*",
+      "requires": [],
+      "addsMechanics": [
+        "clue_tracking",
+        "investigation_threads"
+      ],
+      "conflictsWith": [],
+      "overrides": [],
+      "ruleDirectives": [],
+      "creationFields": [],
+      "compatibilityMode": "warning",
+      "parameters": {
+        "intensity": "moderate",
+        "scope": "global"
+      },
+      "legacyPayload": {
+        "id": "mystery",
+        "name": "Mystery",
+        "description": "Unanswered questions, clues and investigation threads drive the story forward.",
+        "type": "story_premise",
+        "compatibleWorlds": "*",
+        "addsMechanics": [
+          "clue_tracking",
+          "investigation_threads"
+        ],
+        "tags": [
+          "investigation"
+        ],
+        "category": "exploration",
+        "conflictsWith": [],
+        "requires": [],
+        "overrides": [],
+        "ruleDirectives": [],
+        "creationFields": [],
+        "categoryGroup": "special_conditions",
+        "compatibilityMode": "warning",
+        "parameters": {
+          "intensity": "moderate",
+          "scope": "global"
+        }
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "mystery",
+      "kind": "story-premise",
+      "payload": {
+        "id": "mystery",
+        "name": "Mystery",
+        "description": "Unanswered questions, clues and investigation threads drive the story forward.",
+        "type": "story_premise",
+        "compatibleWorlds": "*",
+        "addsMechanics": [
+          "clue_tracking",
+          "investigation_threads"
+        ],
+        "tags": [
+          "investigation"
+        ],
+        "category": "exploration",
+        "conflictsWith": [],
+        "requires": [],
+        "overrides": [],
+        "ruleDirectives": [],
+        "creationFields": [],
+        "categoryGroup": "special_conditions",
+        "compatibilityMode": "warning",
+        "parameters": {
+          "intensity": "moderate",
+          "scope": "global"
+        }
+      },
+      "provenance": {
+        "legacyId": "mystery",
+        "legacyCategory": "story-premise",
+        "sourceFile": "engine/world-composition.js",
+        "snapshotFile": "story-premises/mystery.json",
+        "sourcePath": "",
+        "sourceHash": "e6553f15290857e79a7b37893ffb5cc1c64a8dd5a2fe9dea1bb5a187f892de65"
+      }
+    },
+    "sourceHash": "d7e217e65ee6894e54529ec66ce85e402e25132848c272dda4e692893096825d",
+    "sourcePayloadHash": "e6553f15290857e79a7b37893ffb5cc1c64a8dd5a2fe9dea1bb5a187f892de65",
+    "legacyAliases": [
+      "mystery"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "story-premises",
+      "sourceFile": "mystery.json",
+      "sourceFields": [
+        "addsMechanics",
+        "category",
+        "categoryGroup",
+        "compatibilityMode",
+        "compatibleWorlds",
+        "conflictsWith",
+        "creationFields",
+        "description",
+        "id",
+        "name",
+        "overrides",
+        "parameters",
+        "requires",
+        "ruleDirectives",
+        "tags",
+        "type"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "2e908f3eabf1f496e627d23b4e297938a7fcd94f295bf4776217913d36455604"
+  }
+}

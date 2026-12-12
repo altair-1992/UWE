@@ -1,0 +1,263 @@
+{
+  "id": "content.progression-frameworks.tower_trials",
+  "type": "progression-framework",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Spire Tier",
+  "description": "",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/progression-frameworks/progression_tower_trials.json",
+    "legacyIds": [
+      "progression-framework:tower_trials"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5c-progression-framework-adapter-v1",
+    "notes": [
+      "Advancement model is classified as custom because the source does not explicitly declare a canonical model type.",
+      "Legacy baseNeed is preserved as an uninterpreted advancement rule; its runtime formula semantics are not inferred.",
+      "Original source record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation dependency is inferred from matching preset names; references are reconciled through a separate explicit map."
+    ]
+  },
+  "contributions": {
+    "framework": {
+      "advancementModel": "custom",
+      "tracks": [
+        {
+          "id": "tower_trials.primary",
+          "name": "Spire Tier",
+          "kind": "primary",
+          "stages": [
+            {
+              "id": "tower_trials.primary.stage-01",
+              "name": "Tutorial Climber (F1–F10)",
+              "order": 0
+            },
+            {
+              "id": "tower_trials.primary.stage-02",
+              "name": "Called Climber (F11–F30)",
+              "order": 1
+            },
+            {
+              "id": "tower_trials.primary.stage-03",
+              "name": "Elite Called (F31–F60)",
+              "order": 2
+            },
+            {
+              "id": "tower_trials.primary.stage-04",
+              "name": "Upper Contender (F61–F99)",
+              "order": 3
+            },
+            {
+              "id": "tower_trials.primary.stage-05",
+              "name": "Summit Ascendant",
+              "order": 4
+            },
+            {
+              "id": "tower_trials.primary.stage-06",
+              "name": "High Ascendant",
+              "order": 5
+            }
+          ]
+        }
+      ],
+      "advancementRules": [
+        {
+          "kind": "legacy-base-need",
+          "value": 110,
+          "interpretation": "preserved-uninterpreted"
+        }
+      ],
+      "customization": {
+        "legacyPresetName": "tower_trials"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "progression_tower_trials",
+      "kind": "definition",
+      "payload": {
+        "name": "Spire Tier",
+        "baseNeed": 110,
+        "stages": [
+          {
+            "name": "Tutorial Climber (F1–F10)"
+          },
+          {
+            "name": "Called Climber (F11–F30)"
+          },
+          {
+            "name": "Elite Called (F31–F60)"
+          },
+          {
+            "name": "Upper Contender (F61–F99)"
+          },
+          {
+            "name": "Summit Ascendant"
+          },
+          {
+            "name": "High Ascendant"
+          }
+        ]
+      },
+      "provenance": {
+        "legacyId": "tower_trials",
+        "legacyCategory": "legacy-preset",
+        "sourceFile": "data/presets.js",
+        "snapshotFile": "legacy-presets/tower_trials.json",
+        "sourcePath": "progression",
+        "sourceHash": "ef61bb362c3fa8aac2b1a004febda72435ffb9ecd159edad1d0f62d14cde629e",
+        "alternateSources": [
+          {
+            "legacyId": "tower_trials",
+            "legacyCategory": "legacy-progression-framework",
+            "sourceFile": "data/progression-frameworks.js",
+            "snapshotFile": "progression/tower_trials.json",
+            "sourcePath": "progression",
+            "sourceHash": "2763672099f787c72ff3a3ad222f0366a2a3a7022b829cba7a7ceb4d4e61343f"
+          }
+        ]
+      }
+    },
+    "sourceHash": "bd3ecbc7ec1fc6b3a6003064999a6b62361969a329152e631bf8b388a0ca52cc",
+    "sourcePayloadHash": "ddcc6144469a31635be947b11d7ccf634d2ebf6f825315209bd07a115d4aa410",
+    "legacyAliases": [
+      "tower_trials"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "progression-frameworks",
+      "stageCount": 6,
+      "baseNeedClassification": "preserved-uninterpreted",
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "progression",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-stage-transition",
+        "check-prerequisites",
+        "resolve-advancement",
+        "record-progression-event"
+      ],
+      "executionReadiness": "mechanically_complete_assumption_bounded",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true,
+      "resolvedDesignDecisions": [
+        "runtime-transition-values",
+        "priority-or-conflict-policy"
+      ]
+    },
+    "mechanizationSourceHash": "f97a69f54331be9e5e65a011790141126f50667149b52d2f1eda8d167b70eb2d",
+    "mechanicalCompletion": {
+      "completionVersion": "1.0.0",
+      "completionPhase": "H5.6k.1",
+      "completionMethod": "bounded_designed_completion",
+      "sourceFactsChanged": false,
+      "originalPayloadRetained": true,
+      "resolvedDecisions": [
+        {
+          "decision": "runtime-transition-values",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        },
+        {
+          "decision": "priority-or-conflict-policy",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        }
+      ],
+      "assumptions": [
+        "Generated behavior is a proposed standardized baseline, not recovered authorial intent.",
+        "No absent source fact, numerical resource pool, prerequisite, location coordinate, population or ownership is represented as source-defined.",
+        "Campaign-specific overrides may specialize this definition without changing the preserved legacy payload."
+      ],
+      "reviewStatus": "mechanically_complete_balance_or_context_review_required",
+      "requiresReview": true,
+      "transitionDefinition": {
+        "id": "content.progression-frameworks.tower_trials",
+        "domain": "progression",
+        "stateModel": "campaign-scoped-authoritative-state",
+        "transactional": true,
+        "aiPolicy": "may_propose_and_narrate_but_engine_validates_and_commits",
+        "idempotency": "same_event_id_applied_once",
+        "stageTransitions": [
+          {
+            "stageId": "tower_trials.primary.stage-01",
+            "nextStageId": "tower_trials.primary.stage-02",
+            "order": 0,
+            "gate": "explicit_advancement_rule_or_authorized_manual_approval"
+          },
+          {
+            "stageId": "tower_trials.primary.stage-02",
+            "nextStageId": "tower_trials.primary.stage-03",
+            "order": 1,
+            "gate": "explicit_advancement_rule_or_authorized_manual_approval"
+          },
+          {
+            "stageId": "tower_trials.primary.stage-03",
+            "nextStageId": "tower_trials.primary.stage-04",
+            "order": 2,
+            "gate": "explicit_advancement_rule_or_authorized_manual_approval"
+          },
+          {
+            "stageId": "tower_trials.primary.stage-04",
+            "nextStageId": "tower_trials.primary.stage-05",
+            "order": 3,
+            "gate": "explicit_advancement_rule_or_authorized_manual_approval"
+          },
+          {
+            "stageId": "tower_trials.primary.stage-05",
+            "nextStageId": "tower_trials.primary.stage-06",
+            "order": 4,
+            "gate": "explicit_advancement_rule_or_authorized_manual_approval"
+          },
+          {
+            "stageId": "tower_trials.primary.stage-06",
+            "nextStageId": null,
+            "order": 5,
+            "gate": "explicit_advancement_rule_or_authorized_manual_approval"
+          }
+        ],
+        "advancePolicy": {
+          "onlyNextOrderedStage": true,
+          "requirements": "evaluate_explicit_advancement_rules",
+          "uninterpretedLegacyRules": "preserve_as_data_and_do_not_execute_as_formula",
+          "missingRequirements": "authorized_manual_approval",
+          "skipStages": false,
+          "rollback": "explicit_campaign_event_only"
+        },
+        "conflictPolicy": "one progression transition per track per transaction; duplicate or competing transitions rejected"
+      },
+      "runtimeContract": "campaign-transition-v1"
+    }
+  }
+}

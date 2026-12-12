@@ -1,0 +1,197 @@
+{
+  "id": "content.character-traits.monk_scribe_traits",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "monk_scribe_traits",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "character-traits"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/character-traits/monk_scribe_traits.json",
+    "legacyIds": [
+      "character-traits:monk_scribe_traits"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "trait",
+      "name": "monk_scribe_traits",
+      "customFields": {
+        "legacyPayload": {
+          "labelA": "Scribe Duty",
+          "labelB": "Cloister Role",
+          "optionsA": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "illuminator",
+                "name": "Illuminated Manuscript Artist",
+                "mult": 1.25,
+                "weight": 6
+              },
+              {
+                "id": "chronicler",
+                "name": "Abbey Chronicler",
+                "mult": 1.2,
+                "weight": 7
+              }
+            ]
+          },
+          "optionsB": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "novice_brother",
+                "name": "Novice Brother",
+                "mult": 1.05,
+                "weight": 14
+              },
+              {
+                "id": "scriptorium_master",
+                "name": "Scriptorium Master",
+                "mult": 1.15,
+                "weight": 9
+              }
+            ]
+          }
+        },
+        "sourceCollection": "character-traits"
+      },
+      "mechanicalProfile": {
+        "domain": "trait",
+        "operationalLifecycle": [
+          "validate-content-contract",
+          "resolve-context",
+          "expose-content-to-caller",
+          "record-use"
+        ],
+        "candidateEffectFamilies": [],
+        "completionStatus": "definition_ready_handler_required",
+        "assumptionsRequireReview": true
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "monk_scribe_traits",
+      "kind": "definition",
+      "payload": {
+        "labelA": "Scribe Duty",
+        "labelB": "Cloister Role",
+        "optionsA": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "illuminator",
+              "name": "Illuminated Manuscript Artist",
+              "mult": 1.25,
+              "weight": 6
+            },
+            {
+              "id": "chronicler",
+              "name": "Abbey Chronicler",
+              "mult": 1.2,
+              "weight": 7
+            }
+          ]
+        },
+        "optionsB": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "novice_brother",
+              "name": "Novice Brother",
+              "mult": 1.05,
+              "weight": 14
+            },
+            {
+              "id": "scriptorium_master",
+              "name": "Scriptorium Master",
+              "mult": 1.15,
+              "weight": 9
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "legacyId": "monk_scribe",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/monk_scribe.json",
+        "sourcePath": "traits",
+        "sourceHash": "b9d8aa7a5ed62554275029965e451b7bd99024ed0a6fc77de99fd595bc2bec43"
+      }
+    },
+    "sourceHash": "1f49fffd3ccec8b021603f31d40457d2dacc8cbdde281bf7946d33e6a9380da2",
+    "sourcePayloadHash": "ff9aa336d7ee351015a67e2dc73a2891edf055a486fb867f07cd61eb9dd17887",
+    "legacyAliases": [
+      "monk_scribe_traits"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "character-traits",
+      "sourceFile": "monk_scribe_traits.json",
+      "sourceFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ],
+      "unmappedPayloadFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ]
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "trait",
+      "subtype": "trait",
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-content-contract",
+        "resolve-context",
+        "expose-content-to-caller",
+        "record-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "09a97ff10966a2ca12da98d96d7ce5d1248952dfcc27c04a3815ac03bb9db01e"
+  }
+}

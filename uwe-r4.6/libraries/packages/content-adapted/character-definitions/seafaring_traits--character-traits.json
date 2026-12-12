@@ -1,0 +1,233 @@
+{
+  "id": "content.character-traits.seafaring_traits",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "seafaring_traits",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "character-traits"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/character-traits/seafaring_traits.json",
+    "legacyIds": [
+      "character-traits:seafaring_traits"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "trait",
+      "name": "seafaring_traits",
+      "customFields": {
+        "legacyPayload": {
+          "labelA": "Seafarer's Calling",
+          "labelB": "Sea-God Mark",
+          "optionsA": [
+            {
+              "id": "navigator",
+              "name": "Navigator's Instinct",
+              "mult": 1.15,
+              "weight": 10
+            },
+            {
+              "id": "gunner",
+              "name": "Gunner's Eye",
+              "mult": 1.15,
+              "weight": 10
+            },
+            {
+              "id": "cutlass",
+              "name": "Cutlass Footwork",
+              "mult": 1.1,
+              "weight": 10
+            },
+            {
+              "id": "shipwright",
+              "name": "Shipwright's Hands",
+              "mult": 1.1,
+              "weight": 8
+            }
+          ],
+          "optionsB": [
+            {
+              "id": "none",
+              "name": "Unmarked",
+              "mult": 0.95,
+              "weight": 50
+            },
+            {
+              "id": "storm_touched",
+              "name": "Storm-Touched",
+              "mult": 1.25,
+              "weight": 12
+            },
+            {
+              "id": "tide_caller",
+              "name": "Tide-Caller Mark",
+              "mult": 1.3,
+              "weight": 10
+            },
+            {
+              "id": "deep_sight",
+              "name": "Deep-Sight",
+              "mult": 1.2,
+              "weight": 10
+            }
+          ]
+        },
+        "sourceCollection": "character-traits"
+      },
+      "mechanicalProfile": {
+        "domain": "trait",
+        "operationalLifecycle": [
+          "validate-content-contract",
+          "resolve-context",
+          "expose-content-to-caller",
+          "record-use"
+        ],
+        "candidateEffectFamilies": [],
+        "completionStatus": "definition_ready_handler_required",
+        "assumptionsRequireReview": true
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "seafaring_traits",
+      "kind": "definition",
+      "payload": {
+        "labelA": "Seafarer's Calling",
+        "labelB": "Sea-God Mark",
+        "optionsA": [
+          {
+            "id": "navigator",
+            "name": "Navigator's Instinct",
+            "mult": 1.15,
+            "weight": 10
+          },
+          {
+            "id": "gunner",
+            "name": "Gunner's Eye",
+            "mult": 1.15,
+            "weight": 10
+          },
+          {
+            "id": "cutlass",
+            "name": "Cutlass Footwork",
+            "mult": 1.1,
+            "weight": 10
+          },
+          {
+            "id": "shipwright",
+            "name": "Shipwright's Hands",
+            "mult": 1.1,
+            "weight": 8
+          }
+        ],
+        "optionsB": [
+          {
+            "id": "none",
+            "name": "Unmarked",
+            "mult": 0.95,
+            "weight": 50
+          },
+          {
+            "id": "storm_touched",
+            "name": "Storm-Touched",
+            "mult": 1.25,
+            "weight": 12
+          },
+          {
+            "id": "tide_caller",
+            "name": "Tide-Caller Mark",
+            "mult": 1.3,
+            "weight": 10
+          },
+          {
+            "id": "deep_sight",
+            "name": "Deep-Sight",
+            "mult": 1.2,
+            "weight": 10
+          }
+        ]
+      },
+      "provenance": {
+        "legacyId": "seafaring",
+        "legacyCategory": "legacy-preset",
+        "sourceFile": "data/presets.js",
+        "snapshotFile": "legacy-presets/seafaring.json",
+        "sourcePath": "traits",
+        "sourceHash": "f870111a45a269ce3688b6fa66f2bf01ffa1030646c8e92e7fa99eb91dfce688"
+      }
+    },
+    "sourceHash": "0baed5cf18c4401bc66561798899aac31425770f11f7b9c42daf42143df6e50d",
+    "sourcePayloadHash": "1911d92902726130617d6ee16d224f3e627c448d1a3cfd95c32272a2fab95bbd",
+    "legacyAliases": [
+      "seafaring_traits"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "character-traits",
+      "sourceFile": "seafaring_traits.json",
+      "sourceFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ],
+      "unmappedPayloadFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ]
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "trait",
+      "subtype": "trait",
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-content-contract",
+        "resolve-context",
+        "expose-content-to-caller",
+        "record-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "c1f7d4c6d5417e9de03a3559f4f32b7538520e8dfc74f43266193045a7b17d4f"
+  }
+}

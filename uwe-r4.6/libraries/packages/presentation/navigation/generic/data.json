@@ -1,0 +1,451 @@
+{
+  "id": "navigation.generic",
+  "type": "navigation",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "generic navigation",
+  "description": "Migrated Beta 2 presentation package: generic navigation.",
+  "provenance": {
+    "origin": "UWE Beta 2 legacy presentation",
+    "sourceFile": "data/genre-ui-dictionary.js",
+    "legacyIds": [
+      "genre-ui:generic:navigation"
+    ],
+    "notes": "H5.3 semantic presentation migration. Original source snapshots remain immutable; CSS/runtime authority is not switched in this phase."
+  },
+  "dependencies": [],
+  "compatibility": {},
+  "status": "legacy-preserved",
+  "tags": [
+    "presentation",
+    "legacy-migrated",
+    "navigation"
+  ],
+  "definition": {
+    "menus": {
+      "primary": [
+        {
+          "id": "story",
+          "labelKey": "nav.story",
+          "order": 0,
+          "icon": {
+            "assetId": "icon.generic.nav.story",
+            "glyphFallback": "📖",
+            "alt": "generic Story",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:generic"
+          }
+        },
+        {
+          "id": "status",
+          "labelKey": "nav.status",
+          "order": 1,
+          "icon": {
+            "assetId": "icon.generic.nav.status",
+            "glyphFallback": "📜",
+            "alt": "generic Status",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:generic"
+          }
+        },
+        {
+          "id": "atlas",
+          "labelKey": "nav.atlas",
+          "order": 2,
+          "icon": {
+            "assetId": "icon.generic.nav.atlas",
+            "glyphFallback": "🧭",
+            "alt": "generic Atlas",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:generic"
+          }
+        },
+        {
+          "id": "codex",
+          "labelKey": "nav.codex",
+          "order": 3,
+          "icon": {
+            "assetId": "icon.generic.nav.codex",
+            "glyphFallback": "📕",
+            "alt": "generic Codex",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:generic"
+          }
+        },
+        {
+          "id": "archive",
+          "labelKey": "nav.archive",
+          "order": 4,
+          "icon": {
+            "assetId": "icon.generic.nav.archive",
+            "glyphFallback": "🗃️",
+            "alt": "generic Archive",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:generic"
+          }
+        }
+      ],
+      "status": [
+        {
+          "id": "OVERVIEW",
+          "labelKey": "tab.status.overview",
+          "order": 0,
+          "icon": {
+            "assetId": "icon.generic.status.overview",
+            "glyphFallback": "📊",
+            "alt": "generic Overview",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:generic"
+          },
+          "enabled": true
+        },
+        {
+          "id": "DETAILS",
+          "labelKey": "tab.status.details",
+          "order": 1,
+          "icon": {
+            "assetId": "icon.generic.status.details",
+            "glyphFallback": "🎒",
+            "alt": "generic Gear & Bonds",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:generic"
+          },
+          "enabled": true
+        },
+        {
+          "id": "RELATIONSHIPS",
+          "labelKey": "tab.status.relationships",
+          "order": 2,
+          "icon": {
+            "assetId": "icon.generic.status.relationships",
+            "glyphFallback": "💞",
+            "alt": "generic Lovers & Bonds",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:generic"
+          },
+          "enabled": true
+        },
+        {
+          "id": "HOUSE",
+          "labelKey": "tab.status.house",
+          "order": 3,
+          "icon": {
+            "assetId": "icon.generic.status.house",
+            "glyphFallback": "🏛️",
+            "alt": "generic House & Assets",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:generic"
+          },
+          "enabled": true
+        },
+        {
+          "id": "TRIBULATION",
+          "labelKey": "tab.status.tribulation",
+          "order": 4,
+          "icon": {
+            "assetId": "icon.generic.status.tribulation",
+            "glyphFallback": "⚖️",
+            "alt": "generic Canon & Laws",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:generic"
+          },
+          "enabled": true
+        },
+        {
+          "id": "CHRONICLE",
+          "labelKey": "tab.status.chronicle",
+          "order": 5,
+          "icon": {
+            "assetId": "icon.generic.status.chronicle",
+            "glyphFallback": "🏅",
+            "alt": "generic Milestones",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:generic"
+          },
+          "enabled": true
+        },
+        {
+          "id": "SKILLS_GEAR",
+          "labelKey": "tab.status.skills.gear",
+          "order": 6,
+          "icon": {
+            "assetId": "icon.generic.status.skills.gear",
+            "glyphFallback": "⚔️",
+            "alt": "generic Arsenal & Arts",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:generic"
+          },
+          "enabled": true
+        },
+        {
+          "id": "CONTRACTS",
+          "labelKey": "tab.status.contracts",
+          "order": 7,
+          "icon": {
+            "assetId": "icon.generic.status.contracts",
+            "glyphFallback": "📜",
+            "alt": "generic Goals & Vows",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:generic"
+          },
+          "enabled": true
+        }
+      ],
+      "codex": [
+        {
+          "id": "LIBRARY",
+          "labelKey": "tab.codex.library",
+          "order": 0,
+          "icon": {
+            "assetId": "icon.generic.codex.library",
+            "glyphFallback": "📘",
+            "alt": "generic Entities",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:generic"
+          },
+          "enabled": true
+        },
+        {
+          "id": "GALLERY",
+          "labelKey": "tab.codex.gallery",
+          "order": 1,
+          "icon": {
+            "assetId": "icon.generic.codex.gallery",
+            "glyphFallback": "🤝",
+            "alt": "generic Bonds & Kin",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:generic"
+          },
+          "enabled": true
+        },
+        {
+          "id": "LEDGER",
+          "labelKey": "tab.codex.ledger",
+          "order": 2,
+          "icon": {
+            "assetId": "icon.generic.codex.ledger",
+            "glyphFallback": "📦",
+            "alt": "generic Gear & Arts",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:generic"
+          },
+          "enabled": true
+        },
+        {
+          "id": "LOCATIONS",
+          "labelKey": "tab.codex.locations",
+          "order": 3,
+          "icon": {
+            "assetId": "icon.generic.codex.locations",
+            "glyphFallback": "🧭",
+            "alt": "generic Places",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:generic"
+          },
+          "enabled": true
+        },
+        {
+          "id": "FACTIONS",
+          "labelKey": "tab.codex.factions",
+          "order": 4,
+          "icon": {
+            "assetId": "icon.generic.codex.factions",
+            "glyphFallback": "🏛️",
+            "alt": "generic Factions",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:generic"
+          },
+          "enabled": true
+        },
+        {
+          "id": "RUMORS",
+          "labelKey": "tab.codex.rumors",
+          "order": 5,
+          "icon": {
+            "assetId": "icon.generic.codex.rumors",
+            "glyphFallback": "🗝️",
+            "alt": "generic Secrets & Lore",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:generic"
+          },
+          "enabled": true
+        }
+      ],
+      "atlas": [
+        {
+          "id": "CHART",
+          "labelKey": "tab.atlas.chart",
+          "order": 0,
+          "icon": {
+            "assetId": "icon.generic.atlas.chart",
+            "glyphFallback": "🧭",
+            "alt": "generic Survey Chart",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:generic"
+          },
+          "enabled": true
+        },
+        {
+          "id": "MAP",
+          "labelKey": "tab.atlas.map",
+          "order": 1,
+          "icon": {
+            "assetId": "icon.generic.atlas.map",
+            "glyphFallback": "🗺️",
+            "alt": "generic Map View",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:generic"
+          },
+          "enabled": true
+        },
+        {
+          "id": "GEOGRAPHY",
+          "labelKey": "tab.atlas.geography",
+          "order": 2,
+          "icon": {
+            "assetId": "icon.generic.atlas.geography",
+            "glyphFallback": "🌍",
+            "alt": "generic Geography",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:generic"
+          },
+          "enabled": true
+        },
+        {
+          "id": "ROUTES",
+          "labelKey": "tab.atlas.routes",
+          "order": 3,
+          "icon": {
+            "assetId": "icon.generic.atlas.routes",
+            "glyphFallback": "🛤️",
+            "alt": "generic Travel Routes",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:generic"
+          },
+          "enabled": true
+        },
+        {
+          "id": "DOMAINS",
+          "labelKey": "tab.atlas.domains",
+          "order": 4,
+          "icon": {
+            "assetId": "icon.generic.atlas.domains",
+            "glyphFallback": "🏴",
+            "alt": "generic Controllers",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:generic"
+          },
+          "enabled": true
+        },
+        {
+          "id": "LOG_PLACE",
+          "labelKey": "tab.atlas.log.place",
+          "order": 5,
+          "icon": {
+            "assetId": "icon.generic.atlas.log.place",
+            "glyphFallback": "➕",
+            "alt": "generic Log Locale",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:generic"
+          },
+          "enabled": true
+        }
+      ],
+      "archive": [
+        {
+          "id": "TIMELINE",
+          "labelKey": "tab.archive.timeline",
+          "order": 0,
+          "icon": {
+            "assetId": "icon.generic.archive.timeline",
+            "glyphFallback": "🕒",
+            "alt": "generic Timeline",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:generic"
+          },
+          "enabled": true
+        },
+        {
+          "id": "CATEGORIES",
+          "labelKey": "tab.archive.categories",
+          "order": 1,
+          "icon": {
+            "assetId": "icon.generic.archive.categories",
+            "glyphFallback": "🏅",
+            "alt": "generic Milestones",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:generic"
+          },
+          "enabled": true
+        },
+        {
+          "id": "PLACES",
+          "labelKey": "tab.archive.places",
+          "order": 2,
+          "icon": {
+            "assetId": "icon.generic.archive.places",
+            "glyphFallback": "🗺️",
+            "alt": "generic Atlas Log",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:generic"
+          },
+          "enabled": true
+        },
+        {
+          "id": "CHRONICLE_STATS",
+          "labelKey": "tab.archive.chronicle.stats",
+          "order": 3,
+          "icon": {
+            "assetId": "icon.generic.archive.chronicle.stats",
+            "glyphFallback": "📈",
+            "alt": "generic World Pulse",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:generic"
+          },
+          "enabled": true
+        },
+        {
+          "id": "BONDS_LOG",
+          "labelKey": "tab.archive.bonds.log",
+          "order": 4,
+          "icon": {
+            "assetId": "icon.generic.archive.bonds.log",
+            "glyphFallback": "💞",
+            "alt": "generic Bond Ledger",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:generic"
+          },
+          "enabled": true
+        },
+        {
+          "id": "MEMORY_RECAPS",
+          "labelKey": "tab.archive.memory.recaps",
+          "order": 5,
+          "icon": {
+            "assetId": "icon.generic.archive.memory.recaps",
+            "glyphFallback": "🧠",
+            "alt": "generic Memory & Recaps",
+            "role": "navigation",
+            "sourceLegacyId": "genre-ui:generic"
+          },
+          "enabled": true
+        }
+      ]
+    },
+    "defaultMenuId": "primary",
+    "legacyLabels": {
+      "Story": "Story",
+      "Status": "Status",
+      "Atlas": "Atlas",
+      "Codex": "Codex",
+      "Archive": "Archive"
+    },
+    "legacyIcons": {
+      "Story": "📖",
+      "Status": "📜",
+      "Atlas": "🧭",
+      "Codex": "📕",
+      "Archive": "🗃️"
+    }
+  }
+}

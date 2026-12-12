@@ -1,0 +1,108 @@
+{
+  "id": "content.narrative-conventions.monk_scribe_tone",
+  "type": "narrative-convention",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Quiet cloistered life, illuminated manuscripts, hidden knowledge.",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "narrative-conventions"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/narrative-conventions/monk_scribe_tone.json",
+    "legacyIds": [
+      "narrative-conventions:monk_scribe_tone"
+    ],
+    "legacyCategory": "narrative-conventions",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Narrative convention is narration-only; no simulation or character mechanics are inferred.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "convention": {
+      "kind": "tone",
+      "value": "Quiet cloistered life, illuminated manuscripts, hidden knowledge.",
+      "text": "Quiet cloistered life, illuminated manuscripts, hidden knowledge.",
+      "application": "narrative-only",
+      "customFields": {
+        "type": "tone",
+        "text": "Quiet cloistered life, illuminated manuscripts, hidden knowledge."
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "monk_scribe_tone",
+      "kind": "definition",
+      "payload": {
+        "type": "tone",
+        "text": "Quiet cloistered life, illuminated manuscripts, hidden knowledge."
+      },
+      "provenance": {
+        "legacyId": "monk_scribe",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/monk_scribe.json",
+        "sourcePath": "lore.tone",
+        "sourceHash": "b9d8aa7a5ed62554275029965e451b7bd99024ed0a6fc77de99fd595bc2bec43"
+      }
+    },
+    "sourceHash": "3d6862e978bbddaed50449b3fd607b4d66ac67dc7a7d16aa86e9e80a92759a2d",
+    "sourcePayloadHash": "05d6e8c03480e6bf6a24a9f883b4c534a3d4429812e261b2f8a8281dab55b7f5",
+    "legacyAliases": [
+      "monk_scribe"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "narrative-conventions",
+      "sourceFile": "monk_scribe_tone.json",
+      "sourceFields": [
+        "text",
+        "type"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "9bcbbf5ca4c2da55adfab1818fe33551ed190bfd1a4bcbd2d605e2582a7a32e2"
+  }
+}

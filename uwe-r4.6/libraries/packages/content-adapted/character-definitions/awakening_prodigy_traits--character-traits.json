@@ -1,0 +1,197 @@
+{
+  "id": "content.character-traits.awakening_prodigy_traits",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "awakening_prodigy_traits",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "character-traits"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/character-traits/awakening_prodigy_traits.json",
+    "legacyIds": [
+      "character-traits:awakening_prodigy_traits"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "trait",
+      "name": "awakening_prodigy_traits",
+      "customFields": {
+        "legacyPayload": {
+          "labelA": "Awakened Power",
+          "labelB": "Control Level",
+          "optionsA": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "raw_power",
+                "name": "Raw Power",
+                "mult": 1.35,
+                "weight": 5
+              },
+              {
+                "id": "refined_power",
+                "name": "Refined Power",
+                "mult": 1.2,
+                "weight": 8
+              }
+            ]
+          },
+          "optionsB": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "poor_control",
+                "name": "Poor Control",
+                "mult": 0.9,
+                "weight": 14
+              },
+              {
+                "id": "power_limit",
+                "name": "Power Limiter",
+                "mult": 1.1,
+                "weight": 11
+              }
+            ]
+          }
+        },
+        "sourceCollection": "character-traits"
+      },
+      "mechanicalProfile": {
+        "domain": "trait",
+        "operationalLifecycle": [
+          "validate-content-contract",
+          "resolve-context",
+          "expose-content-to-caller",
+          "record-use"
+        ],
+        "candidateEffectFamilies": [],
+        "completionStatus": "definition_ready_handler_required",
+        "assumptionsRequireReview": true
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "awakening_prodigy_traits",
+      "kind": "definition",
+      "payload": {
+        "labelA": "Awakened Power",
+        "labelB": "Control Level",
+        "optionsA": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "raw_power",
+              "name": "Raw Power",
+              "mult": 1.35,
+              "weight": 5
+            },
+            {
+              "id": "refined_power",
+              "name": "Refined Power",
+              "mult": 1.2,
+              "weight": 8
+            }
+          ]
+        },
+        "optionsB": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "poor_control",
+              "name": "Poor Control",
+              "mult": 0.9,
+              "weight": 14
+            },
+            {
+              "id": "power_limit",
+              "name": "Power Limiter",
+              "mult": 1.1,
+              "weight": 11
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "legacyId": "awakening_prodigy",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/awakening_prodigy.json",
+        "sourcePath": "traits",
+        "sourceHash": "b7be8be75ca5fcc9e452c6b66e102a065e4bd22d1ca73083dfc86fd6ae19db0f"
+      }
+    },
+    "sourceHash": "9f67ba695adf830d76edad5672de31a967732f27061f2c0aa60df0311a9407f5",
+    "sourcePayloadHash": "0b6e002d91927804b6aa457e030e97d2b9ec784aed28798c45e257015dd3000c",
+    "legacyAliases": [
+      "awakening_prodigy_traits"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "character-traits",
+      "sourceFile": "awakening_prodigy_traits.json",
+      "sourceFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ],
+      "unmappedPayloadFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ]
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "trait",
+      "subtype": "trait",
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-content-contract",
+        "resolve-context",
+        "expose-content-to-caller",
+        "record-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "307cd1244dc1df8df3b1adfcacc54e14ed7446bb9c06d78fdb5f23b6bef82da1"
+  }
+}

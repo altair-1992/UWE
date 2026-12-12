@@ -1,0 +1,340 @@
+{
+  "id": "content.organization-rank-ladders.system_gates",
+  "type": "organization-rank-ladder",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "system gates institutional ranks",
+  "description": "Legacy faction/organization rank sequence.",
+  "tags": [
+    "institutional-ranks",
+    "legacy-migrated"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/faction-ranks/",
+    "legacyIds": [
+      "organization-rank-ladder:system_gates"
+    ],
+    "legacyCategory": "legacy-faction-ranks",
+    "transformation": "h5.5c-institutional-rank-ladder-adapter-v1",
+    "notes": [
+      "Institutional ranks are kept separate from character power progression.",
+      "Rank order follows the explicit legacy factionRanks[index] source path.",
+      "Original individual rank records are preserved in extensions.migrationRecords."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No organization ownership is inferred; source records identify the legacy preset but not a specific organization instance."
+    ]
+  },
+  "contributions": {
+    "rankLadder": {
+      "name": "system gates ranks",
+      "kind": "institutional",
+      "ranks": [
+        {
+          "id": "system_gates.institutional-rank-01",
+          "name": "Porter",
+          "order": 0,
+          "legacyRecordId": "progression_system_gates_rank_1",
+          "sourceHash": "9b9584a89d32fdb98869b4ceb8d8bc29197b69fa2576e6d0447d5351d37b5c1f"
+        },
+        {
+          "id": "system_gates.institutional-rank-02",
+          "name": "Strike Member",
+          "order": 1,
+          "legacyRecordId": "progression_system_gates_rank_2",
+          "sourceHash": "219b78e36bd490c003406bf0f05c83bb09fce9ab29e760bc86ed673ffd5d029f"
+        },
+        {
+          "id": "system_gates.institutional-rank-03",
+          "name": "Vice-Master",
+          "order": 2,
+          "legacyRecordId": "progression_system_gates_rank_3",
+          "sourceHash": "84150dfcf53e007a59423c9fc556e961ec69261615f8017f74e3260630526a07"
+        },
+        {
+          "id": "system_gates.institutional-rank-04",
+          "name": "Guild Master",
+          "order": 3,
+          "legacyRecordId": "progression_system_gates_rank_4",
+          "sourceHash": "702232cb23854a58b2330ff39c0bf41e3619b5602b7544677bb5d91704dadedf"
+        },
+        {
+          "id": "system_gates.institutional-rank-05",
+          "name": "National Authority",
+          "order": 4,
+          "legacyRecordId": "progression_system_gates_rank_5",
+          "sourceHash": "fb5a5992ea89f9da95ddff0b93c95fb53b31b8327ae1e00a077237aabb37f1ea"
+        }
+      ]
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecords": [
+      {
+        "id": "progression_system_gates_rank_1",
+        "kind": "definition",
+        "payload": {
+          "rank": "Porter"
+        },
+        "provenance": {
+          "legacyId": "system_gates",
+          "legacyCategory": "legacy-preset",
+          "sourceFile": "data/presets.js",
+          "snapshotFile": "legacy-presets/system_gates.json",
+          "sourcePath": "factionRanks[0]",
+          "sourceHash": "7dd86c2924363c89c82c938bddadf5604aa9cce990283b4334674a516f584062",
+          "alternateSources": [
+            {
+              "legacyId": "system_gates",
+              "legacyCategory": "legacy-progression-framework",
+              "sourceFile": "data/progression-frameworks.js",
+              "snapshotFile": "progression/system_gates.json",
+              "sourcePath": "factionRanks[0]",
+              "sourceHash": "e46b474770a1020219e2e0fffbc1d0057092fa1c8bcf7550651c2d2c838c366f"
+            }
+          ]
+        }
+      },
+      {
+        "id": "progression_system_gates_rank_2",
+        "kind": "definition",
+        "payload": {
+          "rank": "Strike Member"
+        },
+        "provenance": {
+          "legacyId": "system_gates",
+          "legacyCategory": "legacy-preset",
+          "sourceFile": "data/presets.js",
+          "snapshotFile": "legacy-presets/system_gates.json",
+          "sourcePath": "factionRanks[1]",
+          "sourceHash": "7dd86c2924363c89c82c938bddadf5604aa9cce990283b4334674a516f584062",
+          "alternateSources": [
+            {
+              "legacyId": "system_gates",
+              "legacyCategory": "legacy-progression-framework",
+              "sourceFile": "data/progression-frameworks.js",
+              "snapshotFile": "progression/system_gates.json",
+              "sourcePath": "factionRanks[1]",
+              "sourceHash": "e46b474770a1020219e2e0fffbc1d0057092fa1c8bcf7550651c2d2c838c366f"
+            }
+          ]
+        }
+      },
+      {
+        "id": "progression_system_gates_rank_3",
+        "kind": "definition",
+        "payload": {
+          "rank": "Vice-Master"
+        },
+        "provenance": {
+          "legacyId": "system_gates",
+          "legacyCategory": "legacy-preset",
+          "sourceFile": "data/presets.js",
+          "snapshotFile": "legacy-presets/system_gates.json",
+          "sourcePath": "factionRanks[2]",
+          "sourceHash": "7dd86c2924363c89c82c938bddadf5604aa9cce990283b4334674a516f584062",
+          "alternateSources": [
+            {
+              "legacyId": "system_gates",
+              "legacyCategory": "legacy-progression-framework",
+              "sourceFile": "data/progression-frameworks.js",
+              "snapshotFile": "progression/system_gates.json",
+              "sourcePath": "factionRanks[2]",
+              "sourceHash": "e46b474770a1020219e2e0fffbc1d0057092fa1c8bcf7550651c2d2c838c366f"
+            }
+          ]
+        }
+      },
+      {
+        "id": "progression_system_gates_rank_4",
+        "kind": "definition",
+        "payload": {
+          "rank": "Guild Master"
+        },
+        "provenance": {
+          "legacyId": "system_gates",
+          "legacyCategory": "legacy-preset",
+          "sourceFile": "data/presets.js",
+          "snapshotFile": "legacy-presets/system_gates.json",
+          "sourcePath": "factionRanks[3]",
+          "sourceHash": "7dd86c2924363c89c82c938bddadf5604aa9cce990283b4334674a516f584062",
+          "alternateSources": [
+            {
+              "legacyId": "system_gates",
+              "legacyCategory": "legacy-progression-framework",
+              "sourceFile": "data/progression-frameworks.js",
+              "snapshotFile": "progression/system_gates.json",
+              "sourcePath": "factionRanks[3]",
+              "sourceHash": "e46b474770a1020219e2e0fffbc1d0057092fa1c8bcf7550651c2d2c838c366f"
+            }
+          ]
+        }
+      },
+      {
+        "id": "progression_system_gates_rank_5",
+        "kind": "definition",
+        "payload": {
+          "rank": "National Authority"
+        },
+        "provenance": {
+          "legacyId": "system_gates",
+          "legacyCategory": "legacy-preset",
+          "sourceFile": "data/presets.js",
+          "snapshotFile": "legacy-presets/system_gates.json",
+          "sourcePath": "factionRanks[4]",
+          "sourceHash": "7dd86c2924363c89c82c938bddadf5604aa9cce990283b4334674a516f584062",
+          "alternateSources": [
+            {
+              "legacyId": "system_gates",
+              "legacyCategory": "legacy-progression-framework",
+              "sourceFile": "data/progression-frameworks.js",
+              "snapshotFile": "progression/system_gates.json",
+              "sourcePath": "factionRanks[4]",
+              "sourceHash": "e46b474770a1020219e2e0fffbc1d0057092fa1c8bcf7550651c2d2c838c366f"
+            }
+          ]
+        }
+      }
+    ],
+    "sourceHashes": [
+      "9b9584a89d32fdb98869b4ceb8d8bc29197b69fa2576e6d0447d5351d37b5c1f",
+      "219b78e36bd490c003406bf0f05c83bb09fce9ab29e760bc86ed673ffd5d029f",
+      "84150dfcf53e007a59423c9fc556e961ec69261615f8017f74e3260630526a07",
+      "702232cb23854a58b2330ff39c0bf41e3619b5602b7544677bb5d91704dadedf",
+      "fb5a5992ea89f9da95ddff0b93c95fb53b31b8327ae1e00a077237aabb37f1ea"
+    ],
+    "legacyAliases": [
+      "system_gates"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "faction-ranks",
+      "legacyPresetId": "system_gates",
+      "rankCount": 5,
+      "orderSource": "provenance.sourcePath factionRanks[index]"
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "organization",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-rank-and-authority",
+        "validate-membership-or-succession",
+        "apply-organizational-transition",
+        "record-organization-event"
+      ],
+      "executionReadiness": "mechanically_complete_assumption_bounded",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true,
+      "resolvedDesignDecisions": [
+        "runtime-transition-values",
+        "priority-or-conflict-policy"
+      ]
+    },
+    "mechanizationSourceHash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "mechanicalCompletion": {
+      "completionVersion": "1.0.0",
+      "completionPhase": "H5.6k.1",
+      "completionMethod": "bounded_designed_completion",
+      "sourceFactsChanged": false,
+      "originalPayloadRetained": true,
+      "resolvedDecisions": [
+        {
+          "decision": "runtime-transition-values",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        },
+        {
+          "decision": "priority-or-conflict-policy",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        }
+      ],
+      "assumptions": [
+        "Generated behavior is a proposed standardized baseline, not recovered authorial intent.",
+        "No absent source fact, numerical resource pool, prerequisite, location coordinate, population or ownership is represented as source-defined.",
+        "Campaign-specific overrides may specialize this definition without changing the preserved legacy payload."
+      ],
+      "reviewStatus": "mechanically_complete_balance_or_context_review_required",
+      "requiresReview": true,
+      "transitionDefinition": {
+        "id": "content.organization-rank-ladders.system_gates",
+        "domain": "organization",
+        "stateModel": "campaign-scoped-authoritative-state",
+        "transactional": true,
+        "aiPolicy": "may_propose_and_narrate_but_engine_validates_and_commits",
+        "idempotency": "same_event_id_applied_once",
+        "rankTransitions": [
+          {
+            "rankId": "system_gates.institutional-rank-01",
+            "order": 0,
+            "nextRankId": "system_gates.institutional-rank-02",
+            "previousRankId": null
+          },
+          {
+            "rankId": "system_gates.institutional-rank-02",
+            "order": 1,
+            "nextRankId": "system_gates.institutional-rank-03",
+            "previousRankId": "system_gates.institutional-rank-01"
+          },
+          {
+            "rankId": "system_gates.institutional-rank-03",
+            "order": 2,
+            "nextRankId": "system_gates.institutional-rank-04",
+            "previousRankId": "system_gates.institutional-rank-02"
+          },
+          {
+            "rankId": "system_gates.institutional-rank-04",
+            "order": 3,
+            "nextRankId": "system_gates.institutional-rank-05",
+            "previousRankId": "system_gates.institutional-rank-03"
+          },
+          {
+            "rankId": "system_gates.institutional-rank-05",
+            "order": 4,
+            "nextRankId": null,
+            "previousRankId": "system_gates.institutional-rank-04"
+          }
+        ],
+        "membershipTransitions": [
+          "apply",
+          "accept",
+          "reject",
+          "suspend",
+          "reinstate",
+          "leave",
+          "expel"
+        ],
+        "promotionPolicy": "requires_authorized_leader_or_delegated_authority_and_recorded_reason",
+        "demotionPolicy": "requires_authorized_review_and_recorded_reason",
+        "rankOrder": "preserve_explicit_legacy_order",
+        "characterPowerProgression": "independent_from_institutional_rank",
+        "conflictPolicy": "rank changes are serialized per organization; explicit authority and recorded reason required; competing changes reject with diagnostic"
+      },
+      "runtimeContract": "campaign-transition-v1"
+    }
+  }
+}

@@ -1,0 +1,197 @@
+{
+  "id": "content.character-traits.wuxia_traits",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "wuxia_traits",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "character-traits"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/character-traits/wuxia_traits.json",
+    "legacyIds": [
+      "character-traits:wuxia_traits"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "trait",
+      "name": "wuxia_traits",
+      "customFields": {
+        "legacyPayload": {
+          "labelA": "Chivalric Gift",
+          "labelB": "Wandering Trait",
+          "optionsA": [
+            {
+              "id": "wind_step",
+              "name": "Gale Lightness Art",
+              "mult": 1.2,
+              "weight": 10
+            },
+            {
+              "id": "flow_blade",
+              "name": "Flowing River Saber",
+              "mult": 1.18,
+              "weight": 10
+            },
+            {
+              "id": "keen_ear",
+              "name": "Wind-Listening Sense",
+              "mult": 1.15,
+              "weight": 9
+            }
+          ],
+          "optionsB": [
+            {
+              "id": "sworn_oath",
+              "name": "Unbreakable Oath",
+              "mult": 1.15,
+              "weight": 10
+            },
+            {
+              "id": "wine_poet",
+              "name": "Carefree Swordsman",
+              "mult": 1.1,
+              "weight": 10
+            }
+          ]
+        },
+        "sourceCollection": "character-traits"
+      },
+      "mechanicalProfile": {
+        "domain": "trait",
+        "operationalLifecycle": [
+          "validate-content-contract",
+          "resolve-context",
+          "expose-content-to-caller",
+          "record-use"
+        ],
+        "candidateEffectFamilies": [],
+        "completionStatus": "definition_ready_handler_required",
+        "assumptionsRequireReview": true
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "wuxia_traits",
+      "kind": "definition",
+      "payload": {
+        "labelA": "Chivalric Gift",
+        "labelB": "Wandering Trait",
+        "optionsA": [
+          {
+            "id": "wind_step",
+            "name": "Gale Lightness Art",
+            "mult": 1.2,
+            "weight": 10
+          },
+          {
+            "id": "flow_blade",
+            "name": "Flowing River Saber",
+            "mult": 1.18,
+            "weight": 10
+          },
+          {
+            "id": "keen_ear",
+            "name": "Wind-Listening Sense",
+            "mult": 1.15,
+            "weight": 9
+          }
+        ],
+        "optionsB": [
+          {
+            "id": "sworn_oath",
+            "name": "Unbreakable Oath",
+            "mult": 1.15,
+            "weight": 10
+          },
+          {
+            "id": "wine_poet",
+            "name": "Carefree Swordsman",
+            "mult": 1.1,
+            "weight": 10
+          }
+        ]
+      },
+      "provenance": {
+        "legacyId": "wuxia",
+        "legacyCategory": "legacy-preset",
+        "sourceFile": "data/presets.js",
+        "snapshotFile": "legacy-presets/wuxia.json",
+        "sourcePath": "traits",
+        "sourceHash": "be9baccd999675907c4a9fe5e771693849b5236e8d9d00b907ba6cc949fc0814"
+      }
+    },
+    "sourceHash": "a05c87848919fe85e6d4a3c3e8b3d10815d15fdaee4853abffec94491001633b",
+    "sourcePayloadHash": "62a7ac4d6823f47224ba1e8b40af4e1b4b20e413e824869d751d8603fb9e3381",
+    "legacyAliases": [
+      "wuxia_traits"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "character-traits",
+      "sourceFile": "wuxia_traits.json",
+      "sourceFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ],
+      "unmappedPayloadFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ]
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "trait",
+      "subtype": "trait",
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-content-contract",
+        "resolve-context",
+        "expose-content-to-caller",
+        "record-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "2f1f093a33b90e1d9707036103363b2970fb504d33bec2bc66ebe3618df8ad78"
+  }
+}

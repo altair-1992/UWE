@@ -1,0 +1,136 @@
+{
+  "id": "hidden_realm",
+  "kind": "variant-package-contribution",
+  "payload": {
+    "id": "hidden_realm",
+    "name": "Hidden Realm Expedition",
+    "tagline": "A sealed spirit realm has reopened — treasures and death await.",
+    "worldName": "Nine Firmaments Ascent — Hidden Realm Expedition",
+    "lore": {
+      "premise": "An ancient secret realm sealed for ten thousand years has cracked open. Sects rush in for inheritances, while you seek what lies at its heart.",
+      "canon": {
+        "mode": "append",
+        "items": [
+          "The secret realm opens once per century and closes without warning.",
+          "Inheritance treasures inside can skip entire realms of cultivation.",
+          "Realm beasts and ancient guardians protect every treasure."
+        ]
+      },
+      "rules": {
+        "mode": "append",
+        "items": [
+          "Time flows differently inside the realm; hours outside are days within.",
+          "Leaving before the realm closes traps you for another century."
+        ]
+      },
+      "tone": "Exploration-heavy, high-risk treasure hunt.",
+      "tropes": {
+        "mode": "append",
+        "items": [
+          "Sealed inheritance ruin",
+          "Realm spirit guardian",
+          "Intersecting sect expeditions"
+        ]
+      }
+    },
+    "traits": {
+      "labelA": "Realm Affinity",
+      "labelB": "Entrance Method",
+      "optionsA": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "spirit_tongue",
+            "name": "Realm-Speaker Affinity",
+            "mult": 1.2,
+            "weight": 8
+          },
+          {
+            "id": "ruin_sense",
+            "name": "Ancient Ruin Sense",
+            "mult": 1.15,
+            "weight": 10
+          }
+        ]
+      },
+      "optionsB": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "jade_token",
+            "name": "Broken Jade Token",
+            "mult": 1,
+            "weight": 12
+          },
+          {
+            "id": "blood_pact",
+            "name": "Blood Pact Entry",
+            "mult": 1.1,
+            "weight": 6
+          }
+        ]
+      }
+    },
+    "origins": {
+      "mode": "append",
+      "items": [
+        {
+          "name": "Realm-Born Orphan",
+          "stage": 0,
+          "resources": {
+            "spirit_stones": 40
+          }
+        },
+        {
+          "name": "Sect-Backed Treasure Hunter",
+          "stage": 1,
+          "resources": {
+            "spirit_stones": 200,
+            "contribution": 30
+          }
+        }
+      ]
+    },
+    "pool": {
+      "bodies": [
+        "Realm-Tempered Frame",
+        "Spirit-Sensitive Vessel"
+      ],
+      "aptitudes": [
+        "Realm Navigation",
+        "Inheritance Sensitivity"
+      ],
+      "techniques": [
+        "Realm Step",
+        "Ancient Script Reading"
+      ],
+      "professions": [
+        "Realm Explorer",
+        "Inheritance Seeker"
+      ],
+      "regions": [
+        "Hidden Spirit Realm",
+        "Ancient Ruin Depths"
+      ],
+      "places": [
+        "Realm Entrance Altar",
+        "Treasure Chamber"
+      ]
+    },
+    "skin": {
+      "badge": "🕳️",
+      "titles": {
+        "start": "Realm Walker"
+      }
+    },
+    "mainId": "cultivation"
+  },
+  "provenance": {
+    "legacyId": "hidden_realm",
+    "legacyCategory": "legacy-variant",
+    "sourceFile": "data/preset-variants.js",
+    "snapshotFile": "variants/hidden_realm.json",
+    "sourcePath": "",
+    "sourceHash": "40651ab93fb86e5d0d4a0d414001809ceac4d538c52ce595cc83ed358ce08b2d"
+  }
+}

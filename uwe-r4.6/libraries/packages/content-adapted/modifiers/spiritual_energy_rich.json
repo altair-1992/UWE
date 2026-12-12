@@ -1,0 +1,236 @@
+{
+  "id": "content.modifiers.spiritual_energy_rich",
+  "type": "world-modifier",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Abundant Spiritual Energy",
+  "description": "Ambient spiritual energy is plentiful, though its quality and distribution may vary.",
+  "tags": [
+    "cultivation",
+    "energy"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/modifiers/spiritual_energy_rich.json",
+    "legacyIds": [
+      "modifiers:spiritual_energy_rich"
+    ],
+    "legacyCategory": "world-modifier",
+    "transformation": "h5.4a-safe-modifier-envelope-v1",
+    "notes": [
+      "Original record is preserved byte-semantically in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "foundations": [
+      "cultivation",
+      "high_fantasy",
+      "custom"
+    ],
+    "notes": [
+      "Compatibility values retained as source values; identifier resolution is deferred to H5.4b."
+    ]
+  },
+  "contributions": {
+    "modifier": {
+      "scope": "mixed",
+      "contributions": {
+        "legacyPayload": {
+          "id": "spiritual_energy_rich",
+          "name": "Abundant Spiritual Energy",
+          "description": "Ambient spiritual energy is plentiful, though its quality and distribution may vary.",
+          "category": "metaphysical",
+          "compatibleWorlds": [
+            "cultivation",
+            "high_fantasy",
+            "custom"
+          ],
+          "addsMechanics": [
+            "spiritual_energy_abundance",
+            "regional_energy_variance"
+          ],
+          "ruleDirectives": [
+            "Spiritual energy is abundant but unevenly distributed; locations, resources and competition reflect local concentration."
+          ],
+          "tags": [
+            "cultivation",
+            "energy"
+          ],
+          "type": "creation_option",
+          "conflictsWith": [],
+          "requires": [],
+          "overrides": [],
+          "creationFields": [],
+          "categoryGroup": "metaphysical",
+          "compatibilityMode": "warning",
+          "parameters": {
+            "intensity": "moderate",
+            "scope": "global"
+          }
+        }
+      },
+      "compatibility": {
+        "mode": "warning",
+        "foundations": [
+          "cultivation",
+          "high_fantasy",
+          "custom"
+        ]
+      },
+      "conflicts": [],
+      "requirements": [],
+      "mergePolicy": {
+        "legacy": "add"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "spiritual_energy_rich",
+      "kind": "world-modifier",
+      "payload": {
+        "id": "spiritual_energy_rich",
+        "name": "Abundant Spiritual Energy",
+        "description": "Ambient spiritual energy is plentiful, though its quality and distribution may vary.",
+        "category": "metaphysical",
+        "compatibleWorlds": [
+          "cultivation",
+          "high_fantasy",
+          "custom"
+        ],
+        "addsMechanics": [
+          "spiritual_energy_abundance",
+          "regional_energy_variance"
+        ],
+        "ruleDirectives": [
+          "Spiritual energy is abundant but unevenly distributed; locations, resources and competition reflect local concentration."
+        ],
+        "tags": [
+          "cultivation",
+          "energy"
+        ],
+        "type": "creation_option",
+        "conflictsWith": [],
+        "requires": [],
+        "overrides": [],
+        "creationFields": [],
+        "categoryGroup": "metaphysical",
+        "compatibilityMode": "warning",
+        "parameters": {
+          "intensity": "moderate",
+          "scope": "global"
+        }
+      },
+      "provenance": {
+        "legacyId": "spiritual_energy_rich",
+        "legacyCategory": "world-modifier",
+        "sourceFile": "engine/world-composition.js",
+        "snapshotFile": "modifiers/spiritual_energy_rich.json",
+        "sourcePath": "",
+        "sourceHash": "184696f890031f5d1a9fe31e8ca5e0ed81f8aa15fda8e346b3355287005eb9b9"
+      }
+    },
+    "sourceHash": "157958f59671e23acfe08ffaa0493d4f12b0e2478a3b995e0e60cd97da712efa",
+    "sourcePayloadHash": "184696f890031f5d1a9fe31e8ca5e0ed81f8aa15fda8e346b3355287005eb9b9",
+    "rawLegacyAliases": [
+      "spiritual_energy_rich"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "world-system",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-compatibility",
+        "apply-modifier-policy",
+        "recompute-derived-world-capabilities",
+        "record-world-system-change"
+      ],
+      "executionReadiness": "mechanically_complete_assumption_bounded",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true,
+      "resolvedDesignDecisions": [
+        "runtime-transition-values",
+        "priority-or-conflict-policy"
+      ]
+    },
+    "mechanizationSourceHash": "1c8a81d64a747efbe2e5ad2fdfe59f27d4caadf02f5db21bcd8b79e84b6b4362",
+    "mechanicalCompletion": {
+      "completionVersion": "1.0.0",
+      "completionPhase": "H5.6k.1",
+      "completionMethod": "bounded_designed_completion",
+      "sourceFactsChanged": false,
+      "originalPayloadRetained": true,
+      "resolvedDecisions": [
+        {
+          "decision": "runtime-transition-values",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        },
+        {
+          "decision": "priority-or-conflict-policy",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        }
+      ],
+      "assumptions": [
+        "Generated behavior is a proposed standardized baseline, not recovered authorial intent.",
+        "No absent source fact, numerical resource pool, prerequisite, location coordinate, population or ownership is represented as source-defined.",
+        "Campaign-specific overrides may specialize this definition without changing the preserved legacy payload."
+      ],
+      "reviewStatus": "mechanically_complete_balance_or_context_review_required",
+      "requiresReview": true,
+      "transitionDefinition": {
+        "id": "content.modifiers.spiritual_energy_rich",
+        "domain": "world-system",
+        "stateModel": "campaign-scoped-authoritative-state",
+        "transactional": true,
+        "aiPolicy": "may_propose_and_narrate_but_engine_validates_and_commits",
+        "idempotency": "same_event_id_applied_once",
+        "activation": {
+          "mode": "campaign_configuration_toggle",
+          "default": "inactive_unless_selected_or_explicitly_enabled",
+          "stateField": "worldSystems.abundant_spiritual_energy.active"
+        },
+        "transitions": [
+          {
+            "event": "enable",
+            "from": [
+              false
+            ],
+            "to": true
+          },
+          {
+            "event": "disable",
+            "from": [
+              true
+            ],
+            "to": false
+          }
+        ],
+        "effects": "only declared feature contributions; no implied numeric effects",
+        "conflictPolicy": "merge_non_conflicting; same-key conflict resolved by campaign override > modifier > variant > foundation > global; equal-priority conflict blocks commit and emits diagnostic"
+      },
+      "runtimeContract": "campaign-transition-v1"
+    }
+  }
+}

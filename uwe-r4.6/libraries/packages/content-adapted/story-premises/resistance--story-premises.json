@@ -1,0 +1,179 @@
+{
+  "id": "content.story-premises.resistance",
+  "type": "story-premise",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Resistance",
+  "description": "The protagonist participates in organized opposition to an occupying or oppressive power.",
+  "tags": [
+    "conflict",
+    "legacy-migrated",
+    "story-premises"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/story-premises/resistance.json",
+    "legacyIds": [
+      "story-premises:resistance"
+    ],
+    "legacyCategory": "story-premises",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Story premise remains distinct from a starting scenario; source composition directives are preserved.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "premise": {
+      "name": "Resistance",
+      "description": "The protagonist participates in organized opposition to an occupying or oppressive power.",
+      "category": "conflict",
+      "categoryGroup": "conflict_threats",
+      "compatibleWorlds": "*",
+      "requires": [],
+      "addsMechanics": [
+        "premise_resistance"
+      ],
+      "conflictsWith": [],
+      "overrides": [],
+      "ruleDirectives": [],
+      "creationFields": [],
+      "compatibilityMode": "warning",
+      "parameters": {
+        "intensity": "moderate",
+        "scope": "global"
+      },
+      "legacyPayload": {
+        "id": "resistance",
+        "name": "Resistance",
+        "description": "The protagonist participates in organized opposition to an occupying or oppressive power.",
+        "type": "story_premise",
+        "category": "conflict",
+        "compatibleWorlds": "*",
+        "addsMechanics": [
+          "premise_resistance"
+        ],
+        "tags": [
+          "conflict"
+        ],
+        "conflictsWith": [],
+        "requires": [],
+        "overrides": [],
+        "ruleDirectives": [],
+        "creationFields": [],
+        "categoryGroup": "conflict_threats",
+        "compatibilityMode": "warning",
+        "parameters": {
+          "intensity": "moderate",
+          "scope": "global"
+        }
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "resistance",
+      "kind": "story-premise",
+      "payload": {
+        "id": "resistance",
+        "name": "Resistance",
+        "description": "The protagonist participates in organized opposition to an occupying or oppressive power.",
+        "type": "story_premise",
+        "category": "conflict",
+        "compatibleWorlds": "*",
+        "addsMechanics": [
+          "premise_resistance"
+        ],
+        "tags": [
+          "conflict"
+        ],
+        "conflictsWith": [],
+        "requires": [],
+        "overrides": [],
+        "ruleDirectives": [],
+        "creationFields": [],
+        "categoryGroup": "conflict_threats",
+        "compatibilityMode": "warning",
+        "parameters": {
+          "intensity": "moderate",
+          "scope": "global"
+        }
+      },
+      "provenance": {
+        "legacyId": "resistance",
+        "legacyCategory": "story-premise",
+        "sourceFile": "engine/world-composition.js",
+        "snapshotFile": "story-premises/resistance.json",
+        "sourcePath": "",
+        "sourceHash": "990c4cfe5a9cb432c6caf3dcdee0c132649dc8cd24f53e9ae75c1dc31b693ed4"
+      }
+    },
+    "sourceHash": "92b41fac8046ccf0e2a71d869f1e3089f33310356fedf82af9acc44b9525e103",
+    "sourcePayloadHash": "990c4cfe5a9cb432c6caf3dcdee0c132649dc8cd24f53e9ae75c1dc31b693ed4",
+    "legacyAliases": [
+      "resistance"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "story-premises",
+      "sourceFile": "resistance.json",
+      "sourceFields": [
+        "addsMechanics",
+        "category",
+        "categoryGroup",
+        "compatibilityMode",
+        "compatibleWorlds",
+        "conflictsWith",
+        "creationFields",
+        "description",
+        "id",
+        "name",
+        "overrides",
+        "parameters",
+        "requires",
+        "ruleDirectives",
+        "tags",
+        "type"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "ad5dec83b2176fae7dcea3caabbeecd182f54e848b9f3df9742691577bd15fd9"
+  }
+}

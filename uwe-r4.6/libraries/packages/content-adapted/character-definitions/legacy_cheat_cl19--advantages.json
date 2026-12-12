@@ -1,0 +1,211 @@
+{
+  "id": "content.advantages.legacy_cheat_cl19",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Time Loop / Rewind",
+  "description": "The protagonist can rewind, loop or anchor a limited portion of time.",
+  "tags": [
+    "legacy-migrated",
+    "advantages"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/advantages/legacy_cheat_cl19.json",
+    "legacyIds": [
+      "advantages:legacy_cheat_cl19"
+    ],
+    "legacyCategory": "special-advantage",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "advantage",
+      "name": "Time Loop / Rewind",
+      "description": "The protagonist can rewind, loop or anchor a limited portion of time.",
+      "customFields": {
+        "legacyPayload": {
+          "id": "legacy_cheat_cl19",
+          "name": "Time Loop / Rewind",
+          "category": "temporal",
+          "description": "The protagonist can rewind, loop or anchor a limited portion of time.",
+          "details": {
+            "overview": "The protagonist can rewind, loop or anchor a limited portion of time.",
+            "capabilities": "Retry events, preserve selected memories, establish checkpoints or rewind a bounded interval.",
+            "activation": "Define trigger, rewind window, anchor rules, retained information and whether others can remember.",
+            "progression": "Increase reliability, precision, anchor count or control over what is retained.",
+            "resources": "Each use may cost energy, lifespan, memory, stability or a scarce charge.",
+            "risks": "Temporal instability, accumulating anomalies, altered relationships, duplicate selves or external observers.",
+            "hooks": "Define what is restored and what persists; avoid vague universal time control."
+          },
+          "suggestedLimits": "Limited rewinds; only you remember; every loop costs something",
+          "growthStages": [
+            "One Rewind",
+            "Few Rewinds",
+            "Choice Points",
+            "Anchor Points",
+            "Master of Time"
+          ],
+          "compatibleWorlds": "*",
+          "conflictsWith": [],
+          "requires": [],
+          "effects": [],
+          "source": {
+            "type": "legacy_cheat_library",
+            "id": "cl19",
+            "index": 19
+          },
+          "custom": false
+        },
+        "sourceCollection": "advantages"
+      },
+      "mechanicalProfile": {
+        "domain": "advantage",
+        "operationalLifecycle": [
+          "validate-content-contract",
+          "resolve-context",
+          "expose-content-to-caller",
+          "record-use"
+        ],
+        "candidateEffectFamilies": [
+          "temporal"
+        ],
+        "completionStatus": "definition_ready_handler_required",
+        "assumptionsRequireReview": false
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "legacy_cheat_cl19",
+      "kind": "special-advantage",
+      "payload": {
+        "id": "legacy_cheat_cl19",
+        "name": "Time Loop / Rewind",
+        "category": "temporal",
+        "description": "The protagonist can rewind, loop or anchor a limited portion of time.",
+        "details": {
+          "overview": "The protagonist can rewind, loop or anchor a limited portion of time.",
+          "capabilities": "Retry events, preserve selected memories, establish checkpoints or rewind a bounded interval.",
+          "activation": "Define trigger, rewind window, anchor rules, retained information and whether others can remember.",
+          "progression": "Increase reliability, precision, anchor count or control over what is retained.",
+          "resources": "Each use may cost energy, lifespan, memory, stability or a scarce charge.",
+          "risks": "Temporal instability, accumulating anomalies, altered relationships, duplicate selves or external observers.",
+          "hooks": "Define what is restored and what persists; avoid vague universal time control."
+        },
+        "suggestedLimits": "Limited rewinds; only you remember; every loop costs something",
+        "growthStages": [
+          "One Rewind",
+          "Few Rewinds",
+          "Choice Points",
+          "Anchor Points",
+          "Master of Time"
+        ],
+        "compatibleWorlds": "*",
+        "conflictsWith": [],
+        "requires": [],
+        "effects": [],
+        "source": {
+          "type": "legacy_cheat_library",
+          "id": "cl19",
+          "index": 19
+        },
+        "custom": false
+      },
+      "provenance": {
+        "legacyId": "legacy_cheat_cl19",
+        "legacyCategory": "special-advantage",
+        "sourceFile": "engine/creation-extension-system.js",
+        "snapshotFile": "advantages/legacy_cheat_cl19.json",
+        "sourcePath": "",
+        "sourceHash": "6a8c9a4a85b2ac302aa2e291cf4c968e42531fd0e6a55079adda75423a979cc9"
+      }
+    },
+    "sourceHash": "6c2e6a2fa663a54fd807450f810f98c385cb2dea61e6a9dd828d76388ada5f99",
+    "sourcePayloadHash": "6a8c9a4a85b2ac302aa2e291cf4c968e42531fd0e6a55079adda75423a979cc9",
+    "legacyAliases": [
+      "legacy_cheat_cl19"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "advantages",
+      "sourceFile": "legacy_cheat_cl19.json",
+      "sourceFields": [
+        "category",
+        "compatibleWorlds",
+        "conflictsWith",
+        "custom",
+        "description",
+        "details",
+        "effects",
+        "growthStages",
+        "id",
+        "name",
+        "requires",
+        "source",
+        "suggestedLimits"
+      ],
+      "unmappedPayloadFields": [
+        "category",
+        "compatibleWorlds",
+        "conflictsWith",
+        "custom",
+        "details",
+        "effects",
+        "growthStages",
+        "requires",
+        "source",
+        "suggestedLimits"
+      ]
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "advantage",
+      "subtype": "advantage",
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "effects"
+        ],
+        "keywordCandidates": {
+          "tags": [
+            "temporal"
+          ],
+          "candidateEffectFamilies": [
+            "temporal"
+          ],
+          "evidence": "name-description-and-preserved-payload-keyword-match"
+        }
+      },
+      "executionLifecycle": [
+        "validate-content-contract",
+        "resolve-context",
+        "expose-content-to-caller",
+        "record-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "3e22fe4afb996162011e787e02882b6a4d9bfc96098548f0a5ff0e0182c1d670"
+  }
+}

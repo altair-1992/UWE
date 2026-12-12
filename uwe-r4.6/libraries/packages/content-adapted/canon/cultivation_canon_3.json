@@ -1,0 +1,111 @@
+{
+  "id": "content.canon.cultivation_canon_3",
+  "type": "canon-entry",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "cultivation_canon_3",
+  "description": "",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/canon/cultivation_canon_3.json",
+    "legacyIds": [
+      "canon:cultivation_canon_3"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5a-direct-text-semantic-adapter-v1",
+    "notes": [
+      "Original source record retained without field loss in extensions.migrationRecord.",
+      "Authority/domain/category defaults are explicitly marked as migration classifications, not asserted source facts."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Legacy compatibility was not inferred where no explicit structured references existed."
+    ]
+  },
+  "contributions": {
+    "entry": {
+      "key": "cultivation_canon_3",
+      "statement": "Realms must be crossed in order: Mortal Tempering, Qi Gathering, Foundation, Golden Core, Nascent Soul, Soul Transformation, Tribulation Transcendence, Immortal Ascension.",
+      "authority": "provisional",
+      "scope": "legacy-preset",
+      "source": {
+        "type": "legacy-migration",
+        "id": "cultivation"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "cultivation_canon_3",
+      "kind": "definition",
+      "payload": {
+        "text": "Realms must be crossed in order: Mortal Tempering, Qi Gathering, Foundation, Golden Core, Nascent Soul, Soul Transformation, Tribulation Transcendence, Immortal Ascension.",
+        "scope": "legacy-preset"
+      },
+      "provenance": {
+        "legacyId": "cultivation",
+        "legacyCategory": "legacy-preset",
+        "sourceFile": "data/presets.js",
+        "snapshotFile": "legacy-presets/cultivation.json",
+        "sourcePath": "lore.canon[2]",
+        "sourceHash": "5c1341a5acc5f29cdeb623581da3bfb91bc6024bbb0e0be9f490c265f1d0c9da"
+      }
+    },
+    "sourceHash": "a061eb884fd756bac5f7fdb56d1c7710c1fc912b3883d98ac5637c79519177e9",
+    "sourcePayloadHash": "cb4b5d4a615bb0abeb0fe84a51e8dc211d5c97ba0ff304a32bd409019739d635",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "canon",
+      "contributionKey": "entry",
+      "classification": "direct-text-field"
+    },
+    "rawLegacyAliases": [
+      "cultivation_canon_3"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "knowledge",
+      "subtype": null,
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "scope"
+        ],
+        "keywordCandidates": {
+          "tags": [
+            "transformation",
+            "cultivation",
+            "resource-cultivation"
+          ],
+          "candidateEffectFamilies": [
+            "transformation",
+            "cultivation",
+            "resource-cultivation"
+          ],
+          "evidence": "name-description-and-preserved-payload-keyword-match"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-authority-and-scope",
+        "retrieve-context",
+        "apply-canon-or-lore-constraint",
+        "record-knowledge-reference"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "7c4378a9cc34405fe799405b9ee185c0c6b3ddeb486f091177aa50c10a50543a"
+  }
+}

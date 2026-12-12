@@ -1,0 +1,108 @@
+{
+  "id": "content.narrative-conventions.guild_war_trope_4",
+  "type": "narrative-convention",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Bounty hunter",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "narrative-conventions"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/narrative-conventions/guild_war_trope_4.json",
+    "legacyIds": [
+      "narrative-conventions:guild_war_trope_4"
+    ],
+    "legacyCategory": "narrative-conventions",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Narrative convention is narration-only; no simulation or character mechanics are inferred.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "convention": {
+      "kind": "trope",
+      "value": "Bounty hunter",
+      "label": "Bounty hunter",
+      "application": "narrative-only",
+      "customFields": {
+        "type": "trope",
+        "value": "Bounty hunter"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "guild_war_trope_4",
+      "kind": "definition",
+      "payload": {
+        "type": "trope",
+        "value": "Bounty hunter"
+      },
+      "provenance": {
+        "legacyId": "guild_war",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/guild_war.json",
+        "sourcePath": "lore.tropes.items[3]",
+        "sourceHash": "cee5777f1d732ee2c65dc2d339102540ffba8eea155f9addd977e88ecf26249c"
+      }
+    },
+    "sourceHash": "b00477453f38ab250d1b06686e17a8600693cddff2f4e27948d21291e71301f8",
+    "sourcePayloadHash": "42377c91d3d98275bafdb1215fc5d7710077b223ddccc81026a1a97406d2553a",
+    "legacyAliases": [
+      "guild_war"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "narrative-conventions",
+      "sourceFile": "guild_war_trope_4.json",
+      "sourceFields": [
+        "type",
+        "value"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "42377c91d3d98275bafdb1215fc5d7710077b223ddccc81026a1a97406d2553a"
+  }
+}

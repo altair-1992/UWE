@@ -1,0 +1,131 @@
+{
+  "id": "night_court",
+  "kind": "variant-package-contribution",
+  "payload": {
+    "id": "night_court",
+    "name": "Night Court Emissary",
+    "tagline": "You serve a hidden fae court — politics in the Veil are bloodsport.",
+    "worldName": "Midnight Veil City — Night Court Emissary",
+    "lore": {
+      "premise": "You are an emissary of the Night Court, a fae power that trades in secrets and geases. The mortal city is your hunting ground, and the Veil keeps the mundane world blind.",
+      "canon": {
+        "mode": "append",
+        "items": [
+          "Night Court geases bind with absolute weight — breaking one invites the Hunt.",
+          "Veil sight lets you see the arcane layer over the city, but using it draws attention.",
+          "Covens and courts vie for control of leyline nodes and night markets."
+        ]
+      },
+      "rules": {
+        "mode": "append",
+        "items": [
+          "Revealing arcane power to mundane witnesses risks Veil enforcement.",
+          "Leyline nodes are contested territory — holding one grants steady aether income."
+        ]
+      },
+      "tone": "Neon-noir urban fantasy, court intrigue, hidden magic.",
+      "tropes": {
+        "mode": "append",
+        "items": [
+          "Hidden fae court",
+          "Veil enforcement",
+          "Leyline node war"
+        ]
+      }
+    },
+    "traits": {
+      "labelA": "Court Affiliation",
+      "labelB": "Veil Gift",
+      "optionsA": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "unseelie",
+            "name": "Unseelie Emissary",
+            "mult": 1.25,
+            "weight": 6
+          },
+          {
+            "id": "seelie",
+            "name": "Seelie Envoy",
+            "mult": 1.15,
+            "weight": 8
+          }
+        ]
+      },
+      "optionsB": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "veil_sight",
+            "name": "True Veil Sight",
+            "mult": 1.1,
+            "weight": 10
+          },
+          {
+            "id": "glamour",
+            "name": "Minor Glamour",
+            "mult": 1.05,
+            "weight": 12
+          }
+        ]
+      }
+    },
+    "origins": {
+      "mode": "append",
+      "items": [
+        {
+          "name": "Borrowed Mortal Identity",
+          "stage": 0,
+          "resources": {}
+        },
+        {
+          "name": "Exiled Court Noble",
+          "stage": 1,
+          "resources": {}
+        }
+      ]
+    },
+    "pool": {
+      "bodies": [
+        "Night-Runner Reflex Build",
+        "Sigil-Marked Physique"
+      ],
+      "aptitudes": [
+        "Veil Sight & Wards",
+        "Night-Court Diplomacy"
+      ],
+      "techniques": [
+        "Sigil Ward Snap",
+        "Shadow-Step Alley Dash"
+      ],
+      "professions": [
+        "Midnight Courier",
+        "Night-Court Enforcer"
+      ],
+      "regions": [
+        "Veil-Lit Downtown",
+        "Leyline Subway Hub"
+      ],
+      "places": [
+        "Lantern Alley Cafe",
+        "Subway Leyline Node"
+      ]
+    },
+    "skin": {
+      "badge": "🏛️",
+      "titles": {
+        "start": "Court Emissary"
+      }
+    },
+    "mainId": "urban_fantasy"
+  },
+  "provenance": {
+    "legacyId": "night_court",
+    "legacyCategory": "legacy-variant",
+    "sourceFile": "data/preset-variants.js",
+    "snapshotFile": "variants/night_court.json",
+    "sourcePath": "",
+    "sourceHash": "ba7b8f50a083f89c1c434a80353a07ae20bea69e749846aec1a8c0c09624032d"
+  }
+}

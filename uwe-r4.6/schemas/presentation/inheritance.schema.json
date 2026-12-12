@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "uwe://schemas/presentation/inheritance.schema.json",
+  "title": "UWE Presentation Inheritance and Override Contract",
+  "type": "object",
+  "required": [
+    "compositionOrder",
+    "mergeStrategies",
+    "conflictPolicy"
+  ],
+  "properties": {
+    "compositionOrder": {
+      "const": [
+        "global",
+        "foundation",
+        "variant",
+        "modifier",
+        "campaign",
+        "user"
+      ]
+    },
+    "mergeStrategies": {
+      "type": "object",
+      "required": [
+        "extend",
+        "replace",
+        "override",
+        "disable",
+        "reset"
+      ],
+      "properties": {
+        "extend": {
+          "const": "deep-merge-objects-and-append-unique-id-arrays"
+        },
+        "replace": {
+          "const": "replace-entire-target-value"
+        },
+        "override": {
+          "const": "set-exact-target-path"
+        },
+        "disable": {
+          "const": "mark-target-disabled-without-deleting-definition"
+        },
+        "reset": {
+          "const": "restore-value-from-next-lower-precedence-layer"
+        }
+      },
+      "additionalProperties": false
+    },
+    "conflictPolicy": {
+      "enum": [
+        "report",
+        "require-resolution",
+        "reject"
+      ]
+    },
+    "pathRules": {
+      "type": "object",
+      "required": [
+        "absolutePointer",
+        "stableSemanticIds",
+        "noGameplayPaths"
+      ],
+      "properties": {
+        "absolutePointer": {
+          "const": "JSON-Pointer"
+        },
+        "stableSemanticIds": {
+          "const": true
+        },
+        "noGameplayPaths": {
+          "const": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "arrayRules": {
+      "type": "object",
+      "properties": {
+        "default": {
+          "enum": [
+            "replace",
+            "append-unique-by-id",
+            "reject-implicit-merge"
+          ]
+        },
+        "identityField": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "provenance": {
+      "type": "boolean",
+      "const": true
+    }
+  },
+  "additionalProperties": false
+}

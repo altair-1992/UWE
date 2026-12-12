@@ -1,0 +1,197 @@
+{
+  "id": "content.character-traits.hidden_realm_traits",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "hidden_realm_traits",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "character-traits"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/character-traits/hidden_realm_traits.json",
+    "legacyIds": [
+      "character-traits:hidden_realm_traits"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "trait",
+      "name": "hidden_realm_traits",
+      "customFields": {
+        "legacyPayload": {
+          "labelA": "Realm Affinity",
+          "labelB": "Entrance Method",
+          "optionsA": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "spirit_tongue",
+                "name": "Realm-Speaker Affinity",
+                "mult": 1.2,
+                "weight": 8
+              },
+              {
+                "id": "ruin_sense",
+                "name": "Ancient Ruin Sense",
+                "mult": 1.15,
+                "weight": 10
+              }
+            ]
+          },
+          "optionsB": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "jade_token",
+                "name": "Broken Jade Token",
+                "mult": 1,
+                "weight": 12
+              },
+              {
+                "id": "blood_pact",
+                "name": "Blood Pact Entry",
+                "mult": 1.1,
+                "weight": 6
+              }
+            ]
+          }
+        },
+        "sourceCollection": "character-traits"
+      },
+      "mechanicalProfile": {
+        "domain": "trait",
+        "operationalLifecycle": [
+          "validate-content-contract",
+          "resolve-context",
+          "expose-content-to-caller",
+          "record-use"
+        ],
+        "candidateEffectFamilies": [],
+        "completionStatus": "definition_ready_handler_required",
+        "assumptionsRequireReview": true
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "hidden_realm_traits",
+      "kind": "definition",
+      "payload": {
+        "labelA": "Realm Affinity",
+        "labelB": "Entrance Method",
+        "optionsA": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "spirit_tongue",
+              "name": "Realm-Speaker Affinity",
+              "mult": 1.2,
+              "weight": 8
+            },
+            {
+              "id": "ruin_sense",
+              "name": "Ancient Ruin Sense",
+              "mult": 1.15,
+              "weight": 10
+            }
+          ]
+        },
+        "optionsB": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "jade_token",
+              "name": "Broken Jade Token",
+              "mult": 1,
+              "weight": 12
+            },
+            {
+              "id": "blood_pact",
+              "name": "Blood Pact Entry",
+              "mult": 1.1,
+              "weight": 6
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "legacyId": "hidden_realm",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/hidden_realm.json",
+        "sourcePath": "traits",
+        "sourceHash": "40651ab93fb86e5d0d4a0d414001809ceac4d538c52ce595cc83ed358ce08b2d"
+      }
+    },
+    "sourceHash": "c2d2e199a89105a695bb7cfecfc41ff85a0f125d4d23d6b4895cb5aaec4a76dd",
+    "sourcePayloadHash": "9ff1a39ce8b43f3abd4703f882a25403543550ea5ff9e6063420a9f902954160",
+    "legacyAliases": [
+      "hidden_realm_traits"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "character-traits",
+      "sourceFile": "hidden_realm_traits.json",
+      "sourceFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ],
+      "unmappedPayloadFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ]
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "trait",
+      "subtype": "trait",
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-content-contract",
+        "resolve-context",
+        "expose-content-to-caller",
+        "record-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "67c847e12b5b19640735a257d6471812bd563aa69445c8fa29dd8ec48b322d45"
+  }
+}

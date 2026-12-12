@@ -1,0 +1,123 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import vm from 'node:vm';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
+const read=p=>fs.readFileSync(path.join(root,p),'utf8');
+const context={console,Date,Math,structuredClone};
+vm.createContext(context);
+context.UWE_PROGRESSION_FRAMEWORKS={
+  cultivation_realm:{id:'cultivation_realm',name:'Cultivation Realm',category:'primary',compatibleWorlds:['cultivation','custom']},
+  martial_mastery:{id:'martial_mastery',name:'Martial Mastery',category:'primary_or_secondary',compatibleWorlds:['wuxia','cultivation','custom']},
+  system_rank:{id:'system_rank',name:'System / Hunter Rank',category:'primary',compatibleWorlds:['system_gates','custom']},
+  tower_floor:{id:'tower_floor',name:'Tower Floor Advancement',category:'primary',compatibleWorlds:['tower_trials','custom']},
+  arcane_mastery:{id:'arcane_mastery',name:'Arcane Mastery',category:'primary_or_secondary',compatibleWorlds:['high_fantasy','custom']},
+  technical_mastery:{id:'technical_mastery',name:'Technical Mastery',category:'primary_or_secondary',compatibleWorlds:['scifi','custom']},
+  survival_skills:{id:'survival_skills',name:'Survival Skills',category:'primary_or_secondary',compatibleWorlds:['post_apocalyptic','custom']},
+  skill_mastery:{id:'skill_mastery',name:'Skill Mastery',category:'secondary',compatibleWorlds:'*'},
+  social_reputation:{id:'social_reputation',name:'Reputation & Social Standing',category:'social',compatibleWorlds:'*'},
+  maritime_reputation:{id:'maritime_reputation',name:'Maritime Reputation',category:'social',compatibleWorlds:['seafaring','custom']}
+};
+vm.runInContext(read('data/progression-frameworks.js'),context,{filename:'data/progression-frameworks.js'});
+vm.runInContext(read('engine/progression-system.js'),context,{filename:'engine/progression-system.js'});
+const api=vm.runInContext(`({
+ UWE_PROGRESSION_SCHEMA_VERSION,UWE_PROGRESSION_FRAMEWORKS,UWE_LEGACY_PROGRESSION_FRAMEWORKS,
+ UWE_LEGACY_SOCIAL_FRAMEWORKS,UWE_LEGACY_PROGRESSION_SOURCE_MAP,UWE_LEGACY_PROGRESSION_DEFINITIONS,UWE_LEGACY_TECHNIQUE_LIBRARY,
+ UWE_LEGACY_VARIANT_PROGRESSION_AUDIT,UWE_PROGRESSION_FRAMEWORK_AUDIT,
+ validateUweProgressionFramework,registerUweCustomProgressionFramework,createUweProgressionTrack,normalizeUweProgressionState,
+ syncUweTechniqueProgression,appendUweProgressionEvent,getUweProgressionRequirement,getUweProgressionNextStages,addUweInstitutionalProgressionTrack,setUweInstitutionalProgressionRank,awardUweInstitutionalRank,
+ syncUweLegacyPrimaryProgression
+})`,context);
+assert.equal(api.UWE_PROGRESSION_SCHEMA_VERSION,1);
+assert.equal(Object.keys(api.UWE_LEGACY_PROGRESSION_DEFINITIONS).length,14,'all 14 legacy base presets must be extracted');
+assert.equal(Object.values(api.UWE_LEGACY_PROGRESSION_DEFINITIONS).reduce((n,p)=>n+p.origins.length,0),44,'all legacy origins must be retained');
+assert.equal(Object.values(api.UWE_LEGACY_PROGRESSION_DEFINITIONS).reduce((n,p)=>n+p.progression.stages.length,0),79,'all legacy primary stages must be retained');
+assert.equal(Object.values(api.UWE_LEGACY_PROGRESSION_DEFINITIONS).reduce((n,p)=>n+p.factionRanks.length,0),71,'all legacy faction ranks must be retained');
+assert.equal(api.UWE_LEGACY_VARIANT_PROGRESSION_AUDIT.length,88,'all 88 legacy variants must be accounted for');
+assert.equal(api.UWE_LEGACY_VARIANT_PROGRESSION_AUDIT.filter(v=>v.hasProgressionOverride).length,0,'variant-level direct progression overrides are not present in this source');
+assert.equal(api.UWE_LEGACY_VARIANT_PROGRESSION_AUDIT.filter(v=>v.hasFactionRankOverride).length,0,'variant-level direct faction-rank overrides are not present in this source');
+assert.equal(api.UWE_LEGACY_TECHNIQUE_LIBRARY.length,178,'all legacy variant technique-pool entries must be preserved');
+assert.equal(new Set(api.UWE_LEGACY_TECHNIQUE_LIBRARY.map(t=>t.id)).size,178,'legacy technique catalogue IDs must be unique');
+assert.equal(new Set(api.UWE_LEGACY_TECHNIQUE_LIBRARY.map(t=>t.name.toLowerCase())).size,172,'repeated technique names remain separate source entries');
+for(const [presetId,source] of Object.entries(api.UWE_LEGACY_PROGRESSION_DEFINITIONS)){
+ const primary=api.UWE_LEGACY_PROGRESSION_FRAMEWORKS[presetId];
+ const social=api.UWE_LEGACY_SOCIAL_FRAMEWORKS[presetId];
+ assert.ok(primary,`missing primary framework for ${presetId}`);
+ assert.ok(social,`missing institutional-rank template for ${presetId}`);
+ assert.equal(primary.trackType,'primary');assert.equal(primary.advancement.method,'experience');
+ assert.equal(primary.stages.length,source.progression.stages.length,`stage count changed for ${presetId}`);
+ assert.deepEqual(primary.stages.map(s=>s.name),source.progression.stages.map(s=>s.name));
+ assert.deepEqual(social.stages.map(s=>s.name),source.factionRanks);
+ assert.equal(primary.advancement.baseNeed,source.progression.baseNeed);
+ assert.equal(api.validateUweProgressionFramework(primary).length,0);
+ assert.equal(api.validateUweProgressionFramework(social).length,0);
+}
+const cultivation=api.UWE_LEGACY_PROGRESSION_FRAMEWORKS.cultivation;
+assert.equal(api.getUweProgressionRequirement(cultivation.id,0),120);
+assert.equal(api.getUweProgressionRequirement(cultivation.id,1),198);
+assert.equal(api.getUweProgressionRequirement(cultivation.id,2),327);
+assert.equal(api.getUweProgressionRequirement('legacy_time_timelines_progression',1),182);
+const state=api.normalizeUweProgressionState({}, {worldConfig:{id:'cultivation'},legacyStage:3,legacyXp:47,legacyOrigin:'Sect Orphan',characterProfile:{id:'character:protagonist',control:'player',progression:{stage:3}},playerControlled:[{id:'character:protagonist',control:'player',progression:{stage:3}},{id:'character:player-2',control:'player',progression:{stage:1}}],companions:[{id:'character:companion-1',control:'ai',progression:{stage:2}}]});
+assert.equal(state.characters['character:protagonist'].primary.frameworkId,'legacy_cultivation_progression');
+assert.equal(state.characters['character:protagonist'].primary.stageIndex,3);
+assert.equal(state.characters['character:protagonist'].primary.xp,47);
+assert.equal(state.characters['character:protagonist'].primary.metadata.legacyOrigin,'Sect Orphan');
+assert.ok(state.characters['character:player-2']);assert.ok(state.characters['character:companion-1']);
+assert.equal(state.characters['character:companion-1'].control,'ai');
+const techniqueState={worldConfig:{id:'post_apocalyptic__zombie',uiBase:'post_apocalyptic',variant:{mainId:'post_apocalyptic',variantId:'zombie'}},char:{stage:3,xp:47,characterProfile:{id:'character:protagonist',control:'player'}},party:{playerControlled:[],companions:[]},n:8,inventory:{techniques:[]}};
+const track=api.syncUweTechniqueProgression(techniqueState,{id:'bash',name:'Bash',mastery:4,exp:2});
+assert.equal(track.frameworkId,'skill_mastery');assert.equal(track.level,4);assert.equal(track.progress,2);
+assert.equal(track.metadata.legacySource.variantId,'zombie');
+const companionTechnique=api.syncUweTechniqueProgression(techniqueState,{id:'companion-bash',name:'Companion Bash',mastery:2,exp:1},'character:companion-1');
+assert.equal(companionTechnique.ownerId,'character:companion-1','technique progression must support non-protagonist owners');
+assert.ok(techniqueState.progressionState.characters['character:companion-1'].secondary.some(t=>t.metadata.techniqueId==='companion-bash')); 
+const event=api.appendUweProgressionEvent(techniqueState,{type:'technique_mastered',trackId:track.id,frameworkId:'skill_mastery',amount:1,description:'Sword Intent advanced.'});
+assert.equal(event.type,'technique_mastered');assert.equal(techniqueState.progressionState.events.length,1);
+const primaryState={worldConfig:{id:'cultivation'},char:{stage:4,xp:12},n:3};
+const primaryTrack=api.syncUweLegacyPrimaryProgression(primaryState,'stage_advanced',1,3);
+assert.equal(primaryTrack.stageIndex,4);assert.equal(primaryTrack.xp,12);
+assert.equal(primaryState.progressionState.events[0].type,'stage_advanced');
+const nextStages=api.getUweProgressionNextStages({frameworkId:cultivation.id,stageIndex:0,currentStageId:cultivation.stages[0].id});
+assert.equal(nextStages[0].id,cultivation.stages[1].id);
+const socialState={characters:{}};
+const sectTrack=api.addUweInstitutionalProgressionTrack(socialState,'character:protagonist','legacy_cultivation_institutional_ranks','sect:azure');
+const guildTrack=api.addUweInstitutionalProgressionTrack(socialState,'character:protagonist','legacy_cultivation_institutional_ranks','guild:alchemist');
+assert.notEqual(sectTrack.id,guildTrack.id);assert.equal(socialState.characters['character:protagonist'].social.length,2);
+assert.equal(api.addUweInstitutionalProgressionTrack(socialState,'character:protagonist','legacy_cultivation_institutional_ranks','sect:azure').id,sectTrack.id,'same institution should not create duplicate tracks');
+const rankUpdate=api.setUweInstitutionalProgressionRank(socialState,'character:protagonist','sect:azure',sectTrack.frameworkId?api.UWE_PROGRESSION_FRAMEWORKS[sectTrack.frameworkId].stages[1].id:'');
+assert.equal(rankUpdate.track.stageIndex,1);assert.equal(rankUpdate.event.type,'rank_awarded');
+const socialRuntimeState={worldConfig:{id:'cultivation'},char:{stage:0,xp:0},party:{playerControlled:[],companions:[]},n:2,progressionState:socialState};
+const rankAward=api.awardUweInstitutionalRank(socialRuntimeState,'character:protagonist','sect:azure',api.UWE_PROGRESSION_FRAMEWORKS[sectTrack.frameworkId].stages[2].id);
+assert.equal(rankAward.track.stageIndex,2);assert.equal(socialRuntimeState.progressionState.events.at(-1).type,'rank_awarded');
+const branch=api.registerUweCustomProgressionFramework({id:'custom_branching_test',name:'Custom Branching Test',trackType:'primary',structure:'branching',advancement:{method:'experience'},stages:[{id:'start',name:'Start',nextStageIds:['left','right']},{id:'left',name:'Left Path'},{id:'right',name:'Right Path'}]});
+assert.equal(api.getUweProgressionNextStages({frameworkId:branch.id,currentStageId:'start'}).length,2);
+const customCampaignState=api.normalizeUweProgressionState({}, {worldConfig:{id:'cultivation'},primaryFrameworkId:branch.id,legacyStage:0,legacyXp:0,characterProfile:{id:'character:protagonist',control:'player'}});
+assert.ok(customCampaignState.frameworkSnapshots[branch.id],'custom framework definition must be snapshotted into campaign progression state');
+delete api.UWE_PROGRESSION_FRAMEWORKS[branch.id];
+const restoredCustomState=api.normalizeUweProgressionState(customCampaignState,{worldConfig:{id:'cultivation'},primaryFrameworkId:branch.id,legacyStage:0,legacyXp:0,characterProfile:{id:'character:protagonist',control:'player'}});
+assert.ok(api.UWE_PROGRESSION_FRAMEWORKS[branch.id]&&restoredCustomState.characters['character:protagonist'].primary,'custom framework must restore from campaign snapshot');
+assert.throws(()=>api.registerUweCustomProgressionFramework({id:'custom_branching_test',name:'Collision',trackType:'primary',structure:'linear',advancement:{method:'experience'},stages:[{id:'x',name:'X'}]}),/already exists/);
+const bad=api.validateUweProgressionFramework({id:'bad',name:'Bad',trackType:'primary',structure:'linear',advancement:{method:'invalid'},stages:[{id:'x',name:'One'},{id:'x',name:'Two'}]});
+assert.ok(bad.some(x=>x.includes('Unknown advancement method')));assert.ok(bad.some(x=>x.includes('Duplicate stage ID')));
+const malformed=api.validateUweProgressionFramework({id:'bad_schema',name:'Bad Schema',trackType:'secondary',structure:'sideways',advancement:{method:'practice',growthRate:0},stages:[{id:'x',name:'X',requirements:'not-an-array',nextStageIds:'x'}],dependencies:[4]});
+assert.ok(malformed.some(x=>x.includes('Structure must be')));assert.ok(malformed.some(x=>x.includes('growthRate')));assert.ok(malformed.some(x=>x.includes('requirements must be an array')));assert.ok(malformed.some(x=>x.includes('nextStageIds must be an array')));assert.ok(malformed.some(x=>x.includes('dependencies entries')));
+const main=read('main.js'),stateSource=read('engine/state.js'),mechanics=read('engine/mechanics.js'),campaign=read('engine/campaign-creation.js'),build=read('build.mjs');
+assert.ok(main.includes('//@include data/progression-frameworks.js')&&main.includes('//@include engine/progression-system.js'));
+assert.ok(stateSource.includes('normalizeUweProgressionState(s.progressionState || {}'));
+assert.ok(mechanics.includes('syncUweLegacyPrimaryProgression(S,\'xp_awarded\',applied)'));
+assert.ok(mechanics.includes('syncUweTechniqueProgression(S,target)'));
+assert.ok(campaign.includes('progression:clone(worldComposition.selection.progression')&&campaign.includes('freshState.progressionState = normalizeUweProgressionState'));
+assert.ok(campaign.includes('preset.progression={frameworkId:selectedPrimaryFramework.id')&&campaign.includes('addUweInstitutionalProgressionTrack'));
+assert.ok(main.includes('Primary progression · character advancement')&&main.includes('Secondary progression · skill and technique mastery')&&main.includes('Social progression · rank or reputation'));
+assert.ok(main.includes('select.value=value;'),'framework dropdown must set its value after options are appended');
+assert.ok(main.includes('selectedPrimaryFramework?.stages?.length?selectedPrimaryFramework.stages'));
+assert.ok(main.includes('UWE_WORLD_FOUNDATIONS?.[foundationId]?.progression')&&main.includes('recommendedSecondary?.id')&&main.includes('recommendedSocial.id'),'foundation progression recommendations seed secondary/social defaults while primary runtime constraints remain respected'); 
+assert.ok(build.includes('UWE-v2.0-beta2-phase-H5.6l-content-integration.html'));
+console.log('PASS Phase F progression framework inventory: 14 base presets, 88 variants, 0 direct variant progression/rank overrides');
+console.log('PASS primary progression, institutional rank templates, exact legacy stage names and XP formula');
+console.log('PASS all 178 variant technique-pool entries preserved as secondary-skill catalogue records with provenance');
+console.log('PASS shared character tracks, player/AI party normalization, technique mastery adapter and progression events');
+console.log('PASS linear and branching next-stage resolution, custom framework validation and independent social tracks per institution');
+console.log('PASS state persistence integration, campaign snapshot integration and source wiring');
+console.log('PASS malformed framework validation and duplicate-stage detection');

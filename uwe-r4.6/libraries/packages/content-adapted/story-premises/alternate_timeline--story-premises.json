@@ -1,0 +1,183 @@
+{
+  "id": "content.story-premises.alternate_timeline",
+  "type": "story-premise",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Alternate Timeline",
+  "description": "The campaign explores a divergent history with different events and consequences.",
+  "tags": [
+    "temporal",
+    "legacy-migrated",
+    "story-premises"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/story-premises/alternate_timeline.json",
+    "legacyIds": [
+      "story-premises:alternate_timeline"
+    ],
+    "legacyCategory": "story-premises",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Story premise remains distinct from a starting scenario; source composition directives are preserved.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "premise": {
+      "name": "Alternate Timeline",
+      "description": "The campaign explores a divergent history with different events and consequences.",
+      "category": "temporal",
+      "categoryGroup": "special_conditions",
+      "compatibleWorlds": "*",
+      "requires": [],
+      "addsMechanics": [
+        "premise_alternate_timeline"
+      ],
+      "conflictsWith": [],
+      "overrides": [],
+      "ruleDirectives": [],
+      "creationFields": [],
+      "compatibilityMode": "warning",
+      "parameters": {
+        "intensity": "moderate",
+        "scope": "global"
+      },
+      "legacyPayload": {
+        "id": "alternate_timeline",
+        "name": "Alternate Timeline",
+        "description": "The campaign explores a divergent history with different events and consequences.",
+        "type": "story_premise",
+        "category": "temporal",
+        "compatibleWorlds": "*",
+        "addsMechanics": [
+          "premise_alternate_timeline"
+        ],
+        "tags": [
+          "temporal"
+        ],
+        "conflictsWith": [],
+        "requires": [],
+        "overrides": [],
+        "ruleDirectives": [],
+        "creationFields": [],
+        "categoryGroup": "special_conditions",
+        "compatibilityMode": "warning",
+        "parameters": {
+          "intensity": "moderate",
+          "scope": "global"
+        }
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "alternate_timeline",
+      "kind": "story-premise",
+      "payload": {
+        "id": "alternate_timeline",
+        "name": "Alternate Timeline",
+        "description": "The campaign explores a divergent history with different events and consequences.",
+        "type": "story_premise",
+        "category": "temporal",
+        "compatibleWorlds": "*",
+        "addsMechanics": [
+          "premise_alternate_timeline"
+        ],
+        "tags": [
+          "temporal"
+        ],
+        "conflictsWith": [],
+        "requires": [],
+        "overrides": [],
+        "ruleDirectives": [],
+        "creationFields": [],
+        "categoryGroup": "special_conditions",
+        "compatibilityMode": "warning",
+        "parameters": {
+          "intensity": "moderate",
+          "scope": "global"
+        }
+      },
+      "provenance": {
+        "legacyId": "alternate_timeline",
+        "legacyCategory": "story-premise",
+        "sourceFile": "engine/world-composition.js",
+        "snapshotFile": "story-premises/alternate_timeline.json",
+        "sourcePath": "",
+        "sourceHash": "7895482bbe2f4168dcecced5e22573a4909108dade76f8e7ef56ece6cc1339c0"
+      }
+    },
+    "sourceHash": "b0164857edef528c4fb7329b75b329bc9fe223ac2827b2fdda5aae438c491565",
+    "sourcePayloadHash": "7895482bbe2f4168dcecced5e22573a4909108dade76f8e7ef56ece6cc1339c0",
+    "legacyAliases": [
+      "alternate_timeline"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "story-premises",
+      "sourceFile": "alternate_timeline.json",
+      "sourceFields": [
+        "addsMechanics",
+        "category",
+        "categoryGroup",
+        "compatibilityMode",
+        "compatibleWorlds",
+        "conflictsWith",
+        "creationFields",
+        "description",
+        "id",
+        "name",
+        "overrides",
+        "parameters",
+        "requires",
+        "ruleDirectives",
+        "tags",
+        "type"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "context_inferred",
+      "confidence": "medium",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [
+            "temporal"
+          ],
+          "candidateEffectFamilies": [
+            "temporal"
+          ],
+          "evidence": "name-description-and-preserved-payload-keyword-match"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "e5e988e1f5bc6adfac6a9f6adc43fda1659f02482a9089bfbe36e3e48fe00744"
+  }
+}

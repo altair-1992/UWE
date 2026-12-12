@@ -1,0 +1,301 @@
+{
+  "id": "content.organization-rank-ladders.grimdark",
+  "type": "organization-rank-ladder",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "grimdark institutional ranks",
+  "description": "Legacy faction/organization rank sequence.",
+  "tags": [
+    "institutional-ranks",
+    "legacy-migrated"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/faction-ranks/",
+    "legacyIds": [
+      "organization-rank-ladder:grimdark"
+    ],
+    "legacyCategory": "legacy-faction-ranks",
+    "transformation": "h5.5c-institutional-rank-ladder-adapter-v1",
+    "notes": [
+      "Institutional ranks are kept separate from character power progression.",
+      "Rank order follows the explicit legacy factionRanks[index] source path.",
+      "Original individual rank records are preserved in extensions.migrationRecords."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No organization ownership is inferred; source records identify the legacy preset but not a specific organization instance."
+    ]
+  },
+  "contributions": {
+    "rankLadder": {
+      "name": "grimdark ranks",
+      "kind": "institutional",
+      "ranks": [
+        {
+          "id": "grimdark.institutional-rank-01",
+          "name": "Conscript",
+          "order": 0,
+          "legacyRecordId": "progression_grimdark_rank_1",
+          "sourceHash": "b1794ba30288b2e912f286ac370a52fc05a702f1b694c6fe0665a5fd95b93ca5"
+        },
+        {
+          "id": "grimdark.institutional-rank-02",
+          "name": "Cutthroat",
+          "order": 1,
+          "legacyRecordId": "progression_grimdark_rank_2",
+          "sourceHash": "4d2cd50c69bebb78685948979991e79545a3d38e90f492b353c65aff028624f9"
+        },
+        {
+          "id": "grimdark.institutional-rank-03",
+          "name": "Flag-Bearer",
+          "order": 2,
+          "legacyRecordId": "progression_grimdark_rank_3",
+          "sourceHash": "943c32070d73b9c69c18c0fbe52d6a7641474f6d65421b9f3d5b67f9d42aad33"
+        },
+        {
+          "id": "grimdark.institutional-rank-04",
+          "name": "War-Lord",
+          "order": 3,
+          "legacyRecordId": "progression_grimdark_rank_4",
+          "sourceHash": "ce3ceddbfe3d66ecba4f4f38d09f48aca2ce3725351011d02b52111c61dc0228"
+        }
+      ]
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecords": [
+      {
+        "id": "progression_grimdark_rank_1",
+        "kind": "definition",
+        "payload": {
+          "rank": "Conscript"
+        },
+        "provenance": {
+          "legacyId": "grimdark",
+          "legacyCategory": "legacy-preset",
+          "sourceFile": "data/presets.js",
+          "snapshotFile": "legacy-presets/grimdark.json",
+          "sourcePath": "factionRanks[0]",
+          "sourceHash": "cd02e5204b1e38508ba8da42edab36e36fac7b56d4b69bb7b5a5526b1db56a5e",
+          "alternateSources": [
+            {
+              "legacyId": "grimdark",
+              "legacyCategory": "legacy-progression-framework",
+              "sourceFile": "data/progression-frameworks.js",
+              "snapshotFile": "progression/grimdark.json",
+              "sourcePath": "factionRanks[0]",
+              "sourceHash": "f0632e6fca77ba70791ecd307eebbd49acad4b71dd20d5752e9b0c74d34295ea"
+            }
+          ]
+        }
+      },
+      {
+        "id": "progression_grimdark_rank_2",
+        "kind": "definition",
+        "payload": {
+          "rank": "Cutthroat"
+        },
+        "provenance": {
+          "legacyId": "grimdark",
+          "legacyCategory": "legacy-preset",
+          "sourceFile": "data/presets.js",
+          "snapshotFile": "legacy-presets/grimdark.json",
+          "sourcePath": "factionRanks[1]",
+          "sourceHash": "cd02e5204b1e38508ba8da42edab36e36fac7b56d4b69bb7b5a5526b1db56a5e",
+          "alternateSources": [
+            {
+              "legacyId": "grimdark",
+              "legacyCategory": "legacy-progression-framework",
+              "sourceFile": "data/progression-frameworks.js",
+              "snapshotFile": "progression/grimdark.json",
+              "sourcePath": "factionRanks[1]",
+              "sourceHash": "f0632e6fca77ba70791ecd307eebbd49acad4b71dd20d5752e9b0c74d34295ea"
+            }
+          ]
+        }
+      },
+      {
+        "id": "progression_grimdark_rank_3",
+        "kind": "definition",
+        "payload": {
+          "rank": "Flag-Bearer"
+        },
+        "provenance": {
+          "legacyId": "grimdark",
+          "legacyCategory": "legacy-preset",
+          "sourceFile": "data/presets.js",
+          "snapshotFile": "legacy-presets/grimdark.json",
+          "sourcePath": "factionRanks[2]",
+          "sourceHash": "cd02e5204b1e38508ba8da42edab36e36fac7b56d4b69bb7b5a5526b1db56a5e",
+          "alternateSources": [
+            {
+              "legacyId": "grimdark",
+              "legacyCategory": "legacy-progression-framework",
+              "sourceFile": "data/progression-frameworks.js",
+              "snapshotFile": "progression/grimdark.json",
+              "sourcePath": "factionRanks[2]",
+              "sourceHash": "f0632e6fca77ba70791ecd307eebbd49acad4b71dd20d5752e9b0c74d34295ea"
+            }
+          ]
+        }
+      },
+      {
+        "id": "progression_grimdark_rank_4",
+        "kind": "definition",
+        "payload": {
+          "rank": "War-Lord"
+        },
+        "provenance": {
+          "legacyId": "grimdark",
+          "legacyCategory": "legacy-preset",
+          "sourceFile": "data/presets.js",
+          "snapshotFile": "legacy-presets/grimdark.json",
+          "sourcePath": "factionRanks[3]",
+          "sourceHash": "cd02e5204b1e38508ba8da42edab36e36fac7b56d4b69bb7b5a5526b1db56a5e",
+          "alternateSources": [
+            {
+              "legacyId": "grimdark",
+              "legacyCategory": "legacy-progression-framework",
+              "sourceFile": "data/progression-frameworks.js",
+              "snapshotFile": "progression/grimdark.json",
+              "sourcePath": "factionRanks[3]",
+              "sourceHash": "f0632e6fca77ba70791ecd307eebbd49acad4b71dd20d5752e9b0c74d34295ea"
+            }
+          ]
+        }
+      }
+    ],
+    "sourceHashes": [
+      "b1794ba30288b2e912f286ac370a52fc05a702f1b694c6fe0665a5fd95b93ca5",
+      "4d2cd50c69bebb78685948979991e79545a3d38e90f492b353c65aff028624f9",
+      "943c32070d73b9c69c18c0fbe52d6a7641474f6d65421b9f3d5b67f9d42aad33",
+      "ce3ceddbfe3d66ecba4f4f38d09f48aca2ce3725351011d02b52111c61dc0228"
+    ],
+    "legacyAliases": [
+      "grimdark"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "faction-ranks",
+      "legacyPresetId": "grimdark",
+      "rankCount": 4,
+      "orderSource": "provenance.sourcePath factionRanks[index]"
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "organization",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-rank-and-authority",
+        "validate-membership-or-succession",
+        "apply-organizational-transition",
+        "record-organization-event"
+      ],
+      "executionReadiness": "mechanically_complete_assumption_bounded",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true,
+      "resolvedDesignDecisions": [
+        "runtime-transition-values",
+        "priority-or-conflict-policy"
+      ]
+    },
+    "mechanizationSourceHash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "mechanicalCompletion": {
+      "completionVersion": "1.0.0",
+      "completionPhase": "H5.6k.1",
+      "completionMethod": "bounded_designed_completion",
+      "sourceFactsChanged": false,
+      "originalPayloadRetained": true,
+      "resolvedDecisions": [
+        {
+          "decision": "runtime-transition-values",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        },
+        {
+          "decision": "priority-or-conflict-policy",
+          "resolution": "standardized_policy_or_baseline",
+          "status": "resolved_with_explicit_assumptions",
+          "requiresReview": true
+        }
+      ],
+      "assumptions": [
+        "Generated behavior is a proposed standardized baseline, not recovered authorial intent.",
+        "No absent source fact, numerical resource pool, prerequisite, location coordinate, population or ownership is represented as source-defined.",
+        "Campaign-specific overrides may specialize this definition without changing the preserved legacy payload."
+      ],
+      "reviewStatus": "mechanically_complete_balance_or_context_review_required",
+      "requiresReview": true,
+      "transitionDefinition": {
+        "id": "content.organization-rank-ladders.grimdark",
+        "domain": "organization",
+        "stateModel": "campaign-scoped-authoritative-state",
+        "transactional": true,
+        "aiPolicy": "may_propose_and_narrate_but_engine_validates_and_commits",
+        "idempotency": "same_event_id_applied_once",
+        "rankTransitions": [
+          {
+            "rankId": "grimdark.institutional-rank-01",
+            "order": 0,
+            "nextRankId": "grimdark.institutional-rank-02",
+            "previousRankId": null
+          },
+          {
+            "rankId": "grimdark.institutional-rank-02",
+            "order": 1,
+            "nextRankId": "grimdark.institutional-rank-03",
+            "previousRankId": "grimdark.institutional-rank-01"
+          },
+          {
+            "rankId": "grimdark.institutional-rank-03",
+            "order": 2,
+            "nextRankId": "grimdark.institutional-rank-04",
+            "previousRankId": "grimdark.institutional-rank-02"
+          },
+          {
+            "rankId": "grimdark.institutional-rank-04",
+            "order": 3,
+            "nextRankId": null,
+            "previousRankId": "grimdark.institutional-rank-03"
+          }
+        ],
+        "membershipTransitions": [
+          "apply",
+          "accept",
+          "reject",
+          "suspend",
+          "reinstate",
+          "leave",
+          "expel"
+        ],
+        "promotionPolicy": "requires_authorized_leader_or_delegated_authority_and_recorded_reason",
+        "demotionPolicy": "requires_authorized_review_and_recorded_reason",
+        "rankOrder": "preserve_explicit_legacy_order",
+        "characterPowerProgression": "independent_from_institutional_rank",
+        "conflictPolicy": "rank changes are serialized per organization; explicit authority and recorded reason required; competing changes reject with diagnostic"
+      },
+      "runtimeContract": "campaign-transition-v1"
+    }
+  }
+}

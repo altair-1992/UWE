@@ -1,0 +1,372 @@
+{
+  "id": "content.variants.hedge_knight",
+  "type": "variant",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Hedge Knight",
+  "description": "No liege, no keep — just a sword and the road.",
+  "tags": [
+    "h5.6a-reconciled",
+    "setting-variant",
+    "legacy-parent:medieval"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/variants/hedge_knight.json",
+    "legacyIds": [
+      "variants:hedge_knight",
+      "hedge_knight"
+    ],
+    "legacyCategory": "variant-package-contribution",
+    "transformation": "h5.6a-cross-foundation-taxonomy-adapter-v1",
+    "notes": [
+      "The legacy Medieval parent is a broad setting family; retain compatibility with both High Fantasy and Low Fantasy rather than arbitrarily selecting one.",
+      "Full original source record retained in extensions.migrationRecord.",
+      "Cross-foundation compatibility is permissive; campaign composition must validate conflicts before activation."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "foundations": [
+      "content.foundations.high_fantasy",
+      "content.foundations.low_fantasy"
+    ],
+    "notes": [
+      "The legacy Medieval parent is a broad setting family; retain compatibility with both High Fantasy and Low Fantasy rather than arbitrarily selecting one.",
+      "No foundation is silently selected as the sole parent."
+    ]
+  },
+  "contributions": {
+    "parentFoundations": [
+      "content.foundations.high_fantasy",
+      "content.foundations.low_fantasy"
+    ],
+    "mergePolicy": {
+      "content/lore/tropes": "add",
+      "content/canon": "add",
+      "content/worldRules": "add",
+      "content/traits/optionsA": "add",
+      "content/traits/optionsB": "add",
+      "content/origins": "add",
+      "content/characterPools": "extend"
+    },
+    "content": {
+      "lore": {
+        "premise": "You are a landless knight without a lord, selling your blade to whoever can pay. Honor is your only inheritance, and the road is your home.",
+        "tone": "Landless knight errant, tourney circuit, honor on the road.",
+        "tropes": {
+          "mode": "append",
+          "items": [
+            "Landless knight errant",
+            "Tourney circuit",
+            "Oath-bound honor"
+          ]
+        }
+      },
+      "canon": {
+        "mode": "append",
+        "items": [
+          "Hedge knights answer to no liege but are trusted by no one either.",
+          "Tournament purses and mercenary contracts are your only income.",
+          "A knight's word is their bond — break it and you are nothing."
+        ]
+      },
+      "worldRules": {
+        "mode": "append",
+        "items": [
+          "No keep means no levies; you fight alone or with hired retinue.",
+          "Tournament victory can win you a lord's notice — or a rival's enmity."
+        ]
+      },
+      "traits": {
+        "labelA": "Knightly Style",
+        "labelB": "Oath Focus",
+        "optionsA": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "lone_blade",
+              "name": "Lone Blade Way",
+              "mult": 1.25,
+              "weight": 6
+            },
+            {
+              "id": "shield_brother",
+              "name": "Shield-Brother Pact",
+              "mult": 1.15,
+              "weight": 8
+            }
+          ]
+        },
+        "optionsB": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "tourney_knight",
+              "name": "Tourney Champion",
+              "mult": 1.2,
+              "weight": 7
+            },
+            {
+              "id": "hedge_healer",
+              "name": "Field Medicine",
+              "mult": 1.05,
+              "weight": 12
+            }
+          ]
+        }
+      },
+      "origins": {
+        "mode": "append",
+        "items": [
+          {
+            "name": "Disgraced Squire",
+            "stage": 0,
+            "resources": {}
+          },
+          {
+            "name": "Freed Bondsman Knight",
+            "stage": 1,
+            "resources": {}
+          }
+        ]
+      },
+      "characterPools": {
+        "bodies": [
+          "Chainmail-Hardened Build",
+          "Squire & Rider Frame"
+        ],
+        "aptitudes": [
+          "Shield & Longsword Drill",
+          "Rhetoric & Oathcraft"
+        ],
+        "techniques": [
+          "Shield Wall & Thrust",
+          "Mounted Lance Charge"
+        ],
+        "professions": [
+          "Hedge Knight",
+          "Siege & Smith Artisan"
+        ],
+        "regions": [
+          "Borderland Earldom",
+          "King Highway"
+        ],
+        "places": [
+          "Keep Bailey",
+          "Wayfarer Arms Inn"
+        ]
+      },
+      "scenarioContext": {
+        "tagline": "No liege, no keep — just a sword and the road.",
+        "worldName": "Thornmarch Kingdoms — Hedge Knight"
+      }
+    },
+    "presentation": {
+      "skin": {
+        "badge": "⚔️",
+        "titles": {
+          "start": "Hedge Knight"
+        }
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "hedge_knight",
+      "kind": "variant-package-contribution",
+      "payload": {
+        "id": "hedge_knight",
+        "name": "Hedge Knight",
+        "tagline": "No liege, no keep — just a sword and the road.",
+        "worldName": "Thornmarch Kingdoms — Hedge Knight",
+        "lore": {
+          "premise": "You are a landless knight without a lord, selling your blade to whoever can pay. Honor is your only inheritance, and the road is your home.",
+          "canon": {
+            "mode": "append",
+            "items": [
+              "Hedge knights answer to no liege but are trusted by no one either.",
+              "Tournament purses and mercenary contracts are your only income.",
+              "A knight's word is their bond — break it and you are nothing."
+            ]
+          },
+          "rules": {
+            "mode": "append",
+            "items": [
+              "No keep means no levies; you fight alone or with hired retinue.",
+              "Tournament victory can win you a lord's notice — or a rival's enmity."
+            ]
+          },
+          "tone": "Landless knight errant, tourney circuit, honor on the road.",
+          "tropes": {
+            "mode": "append",
+            "items": [
+              "Landless knight errant",
+              "Tourney circuit",
+              "Oath-bound honor"
+            ]
+          }
+        },
+        "traits": {
+          "labelA": "Knightly Style",
+          "labelB": "Oath Focus",
+          "optionsA": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "lone_blade",
+                "name": "Lone Blade Way",
+                "mult": 1.25,
+                "weight": 6
+              },
+              {
+                "id": "shield_brother",
+                "name": "Shield-Brother Pact",
+                "mult": 1.15,
+                "weight": 8
+              }
+            ]
+          },
+          "optionsB": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "tourney_knight",
+                "name": "Tourney Champion",
+                "mult": 1.2,
+                "weight": 7
+              },
+              {
+                "id": "hedge_healer",
+                "name": "Field Medicine",
+                "mult": 1.05,
+                "weight": 12
+              }
+            ]
+          }
+        },
+        "origins": {
+          "mode": "append",
+          "items": [
+            {
+              "name": "Disgraced Squire",
+              "stage": 0,
+              "resources": {}
+            },
+            {
+              "name": "Freed Bondsman Knight",
+              "stage": 1,
+              "resources": {}
+            }
+          ]
+        },
+        "pool": {
+          "bodies": [
+            "Chainmail-Hardened Build",
+            "Squire & Rider Frame"
+          ],
+          "aptitudes": [
+            "Shield & Longsword Drill",
+            "Rhetoric & Oathcraft"
+          ],
+          "techniques": [
+            "Shield Wall & Thrust",
+            "Mounted Lance Charge"
+          ],
+          "professions": [
+            "Hedge Knight",
+            "Siege & Smith Artisan"
+          ],
+          "regions": [
+            "Borderland Earldom",
+            "King Highway"
+          ],
+          "places": [
+            "Keep Bailey",
+            "Wayfarer Arms Inn"
+          ]
+        },
+        "skin": {
+          "badge": "⚔️",
+          "titles": {
+            "start": "Hedge Knight"
+          }
+        },
+        "mainId": "medieval"
+      },
+      "provenance": {
+        "legacyId": "hedge_knight",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/hedge_knight.json",
+        "sourcePath": "",
+        "sourceHash": "68e32175863b415ed0a0097bc100ada8f639cdfd38b088f9503db9f5be07066e"
+      }
+    },
+    "sourceHash": "af90af68053b9cd780e6a4fc4d5fc6a81acd720ef585a90a2037ebd8f5a7aed8",
+    "sourcePayloadHash": "68e32175863b415ed0a0097bc100ada8f639cdfd38b088f9503db9f5be07066e",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "variants",
+      "legacyParent": "medieval",
+      "classification": "setting-variant",
+      "mappedKeys": [
+        "lore",
+        "canon",
+        "worldRules",
+        "traits",
+        "origins",
+        "characterPools",
+        "scenarioContext"
+      ],
+      "mergePolicyCoverage": [
+        "content/lore/tropes",
+        "content/canon",
+        "content/worldRules",
+        "content/traits/optionsA",
+        "content/traits/optionsB",
+        "content/origins",
+        "content/characterPools"
+      ],
+      "h5_6a": {
+        "taxonomyReason": "The legacy Medieval parent is a broad setting family; retain compatibility with both High Fantasy and Low Fantasy rather than arbitrarily selecting one.",
+        "runtimeActivation": "deferred-to-H5.6h"
+      }
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "world-variant",
+      "subtype": null,
+      "method": "context_inferred",
+      "confidence": "medium",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [
+            "weapon-technique"
+          ],
+          "candidateEffectFamilies": [
+            "weapon-technique"
+          ],
+          "evidence": "name-description-and-preserved-payload-keyword-match"
+        }
+      },
+      "executionLifecycle": [
+        "validate-parent-and-compatibility",
+        "compose-variant-contributions",
+        "resolve-merge-policy"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "adbf00659ffcef6e1053bab09c30d98801f4e06d8e8a20b416c5c36df3ac0c6f"
+  }
+}

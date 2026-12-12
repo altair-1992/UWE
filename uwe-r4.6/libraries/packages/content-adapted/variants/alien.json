@@ -1,0 +1,365 @@
+{
+  "id": "content.variants.alien",
+  "type": "variant",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Alien Occupation",
+  "description": "They came from the sky. Now they rule.",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/variants/alien.json",
+    "legacyIds": [
+      "variants:alien"
+    ],
+    "legacyCategory": "variant-package-contribution",
+    "transformation": "h5.5b-variant-multi-registry-adapter-v1",
+    "notes": [
+      "Legacy mainId was resolved by exact match to one foundation legacyPresetId.",
+      "Legacy append/replace modes were translated to explicit merge policies where present; unspecified merge behavior defaults to conflict.",
+      "Skin data is retained as presentation; original record remains in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [
+    {
+      "id": "content.foundations.post_apocalyptic",
+      "optional": false,
+      "reason": "Resolved legacy mainId parent foundation."
+    }
+  ],
+  "compatibility": {
+    "foundations": [
+      "content.foundations.post_apocalyptic"
+    ],
+    "notes": [
+      "Resolved from legacy mainId 'post_apocalyptic'."
+    ]
+  },
+  "contributions": {
+    "parentFoundations": [
+      "content.foundations.post_apocalyptic"
+    ],
+    "mergePolicy": {
+      "content/lore/tropes": "replace",
+      "content/canon": "add",
+      "content/worldRules": "add",
+      "content/traits/optionsA": "add",
+      "content/traits/optionsB": "add",
+      "content/origins": "add",
+      "content/characterPools": "extend"
+    },
+    "content": {
+      "lore": {
+        "premise": "Alien overlords now govern Earth from floating citadels. Human collaborators and resistance cells fight in the shadows.",
+        "tone": "Occupation resistance with alien mystery.",
+        "tropes": {
+          "mode": "replace",
+          "items": [
+            "Alien citadel",
+            "Human collaborator",
+            "Underground resistance",
+            "Xenotech artifact"
+          ]
+        }
+      },
+      "canon": {
+        "mode": "append",
+        "items": [
+          "Alien citadels hover over every major city.",
+          "Collaborators enjoy privileges; resistors live underground."
+        ]
+      },
+      "worldRules": {
+        "mode": "append",
+        "items": [
+          "Alien tech is forbidden to humans.",
+          "Resistance cells operate in secret."
+        ]
+      },
+      "traits": {
+        "labelA": "Status",
+        "labelB": "Faction",
+        "optionsA": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "collaborator",
+              "name": "Collaborator",
+              "mult": 1,
+              "weight": 1
+            },
+            {
+              "id": "resistor",
+              "name": "Resistance Fighter",
+              "mult": 1,
+              "weight": 1
+            }
+          ]
+        },
+        "optionsB": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "cell",
+              "name": "Resistance Cell",
+              "mult": 1,
+              "weight": 1
+            },
+            {
+              "id": "scavenger",
+              "name": "Xenotech Scavenger",
+              "mult": 1,
+              "weight": 1
+            }
+          ]
+        }
+      },
+      "origins": {
+        "mode": "append",
+        "items": [
+          {
+            "name": "Resistance Operative",
+            "stage": 0,
+            "resources": {}
+          },
+          {
+            "name": "Collaborator Aide",
+            "stage": 0,
+            "resources": {}
+          }
+        ]
+      },
+      "characterPools": {
+        "bodies": [
+          "Resistance Fighter",
+          "Lab Technician"
+        ],
+        "aptitudes": [
+          "Stealth",
+          "Alien Tech"
+        ],
+        "techniques": [
+          "Sabotage",
+          "Signal Jam"
+        ],
+        "professions": [
+          "Resistance",
+          "Scavenger"
+        ],
+        "regions": [
+          "Occupied City",
+          "Alien Citadel"
+        ],
+        "places": [
+          "Safe House",
+          "Resistance Base"
+        ]
+      },
+      "scenarioContext": {
+        "tagline": "They came from the sky. Now they rule.",
+        "worldName": "Ruinborn Wasteland — Alien Occupation"
+      }
+    }
+  },
+  "presentation": {
+    "skin": {
+      "badge": "👽",
+      "titles": {
+        "start": "Operative"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "alien",
+      "kind": "variant-package-contribution",
+      "payload": {
+        "id": "alien",
+        "name": "Alien Occupation",
+        "tagline": "They came from the sky. Now they rule.",
+        "worldName": "Ruinborn Wasteland — Alien Occupation",
+        "lore": {
+          "premise": "Alien overlords now govern Earth from floating citadels. Human collaborators and resistance cells fight in the shadows.",
+          "canon": {
+            "mode": "append",
+            "items": [
+              "Alien citadels hover over every major city.",
+              "Collaborators enjoy privileges; resistors live underground."
+            ]
+          },
+          "rules": {
+            "mode": "append",
+            "items": [
+              "Alien tech is forbidden to humans.",
+              "Resistance cells operate in secret."
+            ]
+          },
+          "tone": "Occupation resistance with alien mystery.",
+          "tropes": {
+            "mode": "replace",
+            "items": [
+              "Alien citadel",
+              "Human collaborator",
+              "Underground resistance",
+              "Xenotech artifact"
+            ]
+          }
+        },
+        "traits": {
+          "labelA": "Status",
+          "labelB": "Faction",
+          "optionsA": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "collaborator",
+                "name": "Collaborator",
+                "mult": 1,
+                "weight": 1
+              },
+              {
+                "id": "resistor",
+                "name": "Resistance Fighter",
+                "mult": 1,
+                "weight": 1
+              }
+            ]
+          },
+          "optionsB": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "cell",
+                "name": "Resistance Cell",
+                "mult": 1,
+                "weight": 1
+              },
+              {
+                "id": "scavenger",
+                "name": "Xenotech Scavenger",
+                "mult": 1,
+                "weight": 1
+              }
+            ]
+          }
+        },
+        "origins": {
+          "mode": "append",
+          "items": [
+            {
+              "name": "Resistance Operative",
+              "stage": 0,
+              "resources": {}
+            },
+            {
+              "name": "Collaborator Aide",
+              "stage": 0,
+              "resources": {}
+            }
+          ]
+        },
+        "pool": {
+          "bodies": [
+            "Resistance Fighter",
+            "Lab Technician"
+          ],
+          "aptitudes": [
+            "Stealth",
+            "Alien Tech"
+          ],
+          "techniques": [
+            "Sabotage",
+            "Signal Jam"
+          ],
+          "professions": [
+            "Resistance",
+            "Scavenger"
+          ],
+          "regions": [
+            "Occupied City",
+            "Alien Citadel"
+          ],
+          "places": [
+            "Safe House",
+            "Resistance Base"
+          ]
+        },
+        "skin": {
+          "badge": "👽",
+          "titles": {
+            "start": "Operative"
+          }
+        },
+        "mainId": "post_apocalyptic"
+      },
+      "provenance": {
+        "legacyId": "alien",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/alien.json",
+        "sourcePath": "",
+        "sourceHash": "7b950713b9b815d4035d2473d425755e243475cd99360d4ca1835c49f9521d26"
+      }
+    },
+    "sourceHash": "bfbacb24367a556f368438c1d0f4cc8fb2912aff35bbe6060a7d6fb286495279",
+    "sourcePayloadHash": "7b950713b9b815d4035d2473d425755e243475cd99360d4ca1835c49f9521d26",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "variants",
+      "legacyParent": "post_apocalyptic",
+      "classification": "multi-registry-contribution",
+      "mappedKeys": [
+        "lore",
+        "canon",
+        "worldRules",
+        "traits",
+        "origins",
+        "characterPools",
+        "scenarioContext"
+      ],
+      "mergePolicyCoverage": [
+        "content/lore/tropes",
+        "content/canon",
+        "content/worldRules",
+        "content/traits/optionsA",
+        "content/traits/optionsB",
+        "content/origins",
+        "content/characterPools"
+      ]
+    },
+    "rawLegacyAliases": [
+      "alien"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "world-variant",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-parent-and-compatibility",
+        "compose-variant-contributions",
+        "resolve-merge-policy"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "78634b2b1bbd50faf54b9e6f28895090ee55daedfc76a865f4f10b0e3777cb48"
+  }
+}

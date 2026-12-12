@@ -1,0 +1,203 @@
+{
+  "id": "content.character-traits.timeline_split_traits",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "timeline_split_traits",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "character-traits"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/character-traits/timeline_split_traits.json",
+    "legacyIds": [
+      "character-traits:timeline_split_traits"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "trait",
+      "name": "timeline_split_traits",
+      "customFields": {
+        "legacyPayload": {
+          "labelA": "Branch Side",
+          "labelB": "Split Cause",
+          "optionsA": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "alpha_branch",
+                "name": "Alpha Branch",
+                "mult": 1.1,
+                "weight": 10
+              },
+              {
+                "id": "beta_branch",
+                "name": "Beta Branch",
+                "mult": 1.1,
+                "weight": 10
+              }
+            ]
+          },
+          "optionsB": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "choice_weight",
+                "name": "Choice Weight",
+                "mult": 1.15,
+                "weight": 9
+              },
+              {
+                "id": "branch_echo",
+                "name": "Branch Echo",
+                "mult": 1.2,
+                "weight": 7
+              }
+            ]
+          }
+        },
+        "sourceCollection": "character-traits"
+      },
+      "mechanicalProfile": {
+        "domain": "trait",
+        "operationalLifecycle": [
+          "validate-content-contract",
+          "resolve-context",
+          "expose-content-to-caller",
+          "record-use"
+        ],
+        "candidateEffectFamilies": [
+          "temporal"
+        ],
+        "completionStatus": "definition_ready_handler_required",
+        "assumptionsRequireReview": false
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "timeline_split_traits",
+      "kind": "definition",
+      "payload": {
+        "labelA": "Branch Side",
+        "labelB": "Split Cause",
+        "optionsA": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "alpha_branch",
+              "name": "Alpha Branch",
+              "mult": 1.1,
+              "weight": 10
+            },
+            {
+              "id": "beta_branch",
+              "name": "Beta Branch",
+              "mult": 1.1,
+              "weight": 10
+            }
+          ]
+        },
+        "optionsB": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "choice_weight",
+              "name": "Choice Weight",
+              "mult": 1.15,
+              "weight": 9
+            },
+            {
+              "id": "branch_echo",
+              "name": "Branch Echo",
+              "mult": 1.2,
+              "weight": 7
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "legacyId": "timeline_split",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/timeline_split.json",
+        "sourcePath": "traits",
+        "sourceHash": "7f21173fa6e933cfa28de6eec718c931ab791f70f606e77435ff4d6fd6a5277b"
+      }
+    },
+    "sourceHash": "154aade50179eb8b0ac8635a94639f22481ff010d1ccc89e7fc31ca77e65d5d9",
+    "sourcePayloadHash": "fa1d7fc364203bc64a978b2a4b2e57df0648c42754b8ec2631950066b7dff3da",
+    "legacyAliases": [
+      "timeline_split_traits"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "character-traits",
+      "sourceFile": "timeline_split_traits.json",
+      "sourceFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ],
+      "unmappedPayloadFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ]
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "trait",
+      "subtype": "trait",
+      "method": "context_inferred",
+      "confidence": "medium",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [
+            "temporal"
+          ],
+          "candidateEffectFamilies": [
+            "temporal"
+          ],
+          "evidence": "name-description-and-preserved-payload-keyword-match"
+        }
+      },
+      "executionLifecycle": [
+        "validate-content-contract",
+        "resolve-context",
+        "expose-content-to-caller",
+        "record-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "4b7ddc693228824057f9266abf4a1031d3590226ec882d2b6ca55a21eb3f5aad"
+  }
+}

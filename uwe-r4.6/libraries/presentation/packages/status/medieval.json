@@ -1,0 +1,102 @@
+{
+  "id": "status.medieval",
+  "type": "status-display",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "medieval status display",
+  "description": "Migrated Beta 2 presentation package: medieval status display.",
+  "provenance": {
+    "origin": "UWE Beta 2 legacy presentation",
+    "sourceFile": "data/genre-ui-dictionary.js",
+    "legacyIds": [
+      "genre-ui:medieval:status"
+    ],
+    "notes": "H5.3 semantic presentation migration. Original source snapshots remain immutable; CSS/runtime authority is not switched in this phase."
+  },
+  "dependencies": [],
+  "compatibility": {},
+  "status": "legacy-preserved",
+  "tags": [
+    "presentation",
+    "legacy-migrated",
+    "status-display"
+  ],
+  "definition": {
+    "indicators": {
+      "identityheading": {
+        "labelKey": "status.identityheading",
+        "display": "text",
+        "visibility": "when-relevant"
+      },
+      "vitalsheading": {
+        "labelKey": "status.vitalsheading",
+        "display": "text",
+        "visibility": "when-relevant"
+      },
+      "detailsheading": {
+        "labelKey": "status.detailsheading",
+        "display": "text",
+        "visibility": "when-relevant"
+      },
+      "xplabel": {
+        "labelKey": "status.xplabel",
+        "display": "text",
+        "visibility": "when-relevant"
+      },
+      "loclabel": {
+        "labelKey": "status.loclabel",
+        "display": "text",
+        "visibility": "when-relevant"
+      }
+    },
+    "layouts": {
+      "legacyStatusTabs": [
+        {
+          "id": "OVERVIEW",
+          "icon": "🛡️",
+          "label": "Lordship"
+        },
+        {
+          "id": "DETAILS",
+          "icon": "⚔️",
+          "label": "Arms & Retinue"
+        },
+        {
+          "id": "RELATIONSHIPS",
+          "icon": "💞",
+          "label": "Consorts & Kin"
+        },
+        {
+          "id": "HOUSE",
+          "icon": "🏰",
+          "label": "Keep & Levies"
+        },
+        {
+          "id": "TRIBULATION",
+          "icon": "📜",
+          "label": "Oaths & Honor"
+        },
+        {
+          "id": "CHRONICLE",
+          "icon": "⚜️",
+          "label": "Battle Deeds"
+        },
+        {
+          "id": "GARRISON_SUPPLY",
+          "icon": "🌾",
+          "label": "Levies & Supply"
+        },
+        {
+          "id": "FEALTY_OATHS",
+          "icon": "🤝",
+          "label": "Fealty & Treaties"
+        }
+      ],
+      "headings": {
+        "identity": "⚜️ BIRTHRIGHT, OATH & TEMPER",
+        "vitals": "⚜️ PROWESS, LEVIES & COIN",
+        "details": "⚜️ ARMS, OATHS & RETINUE"
+      }
+    }
+  }
+}

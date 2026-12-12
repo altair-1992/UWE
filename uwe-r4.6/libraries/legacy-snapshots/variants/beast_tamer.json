@@ -1,0 +1,127 @@
+{
+  "legacyId": "beast_tamer",
+  "category": "legacy-variant",
+  "sourceFile": "data/preset-variants.js",
+  "owners": [
+    "isekai"
+  ],
+  "payload": {
+    "id": "beast_tamer",
+    "name": "Beast Tamer",
+    "tagline": "You speak to monsters. They listen.",
+    "worldName": "Another Life in Aethelgard — Beast Tamer",
+    "lore": {
+      "premise": "You carry the rare gift of beast speech and can bond with monsters instead of slaying them. Guilds and hunters see you as either an asset or a threat.",
+      "canon": {
+        "mode": "append",
+        "items": [
+          "Tamed beasts fight alongside you and grow with you.",
+          "The Beast Guild regulates all monster handling."
+        ]
+      },
+      "rules": {
+        "mode": "append",
+        "items": [
+          "Each bonded beast takes a share of your mana.",
+          "Wild beasts react to your bonded companions."
+        ]
+      },
+      "tone": "Companion-focused adventure.",
+      "tropes": {
+        "mode": "replace",
+        "items": [
+          "Legendary Beast",
+          "Beast Pact",
+          "Monster Nest",
+          "Guild Beast Exam"
+        ]
+      }
+    },
+    "traits": {
+      "labelA": "Beast Bond",
+      "labelB": "Tamer Role",
+      "optionsA": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "dragon",
+            "name": "Dragonkin Bond",
+            "mult": 1,
+            "weight": 1
+          },
+          {
+            "id": "wolf",
+            "name": "Dire Wolf Bond",
+            "mult": 1,
+            "weight": 1
+          }
+        ]
+      },
+      "optionsB": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "breeder",
+            "name": "Beast Breeder",
+            "mult": 1,
+            "weight": 1
+          },
+          {
+            "id": "ranger",
+            "name": "Wild Ranger",
+            "mult": 1,
+            "weight": 1
+          }
+        ]
+      }
+    },
+    "origins": {
+      "mode": "append",
+      "items": [
+        {
+          "name": "Village Tamer",
+          "stage": 0,
+          "resources": {}
+        },
+        {
+          "name": "Guild Apprentice",
+          "stage": 1,
+          "resources": {}
+        }
+      ]
+    },
+    "pool": {
+      "bodies": [
+        "Beast-Tamer Frame",
+        "Rider Build"
+      ],
+      "aptitudes": [
+        "Beast Speech",
+        "Monster Lore"
+      ],
+      "techniques": [
+        "Beast Call",
+        "Pack Command"
+      ],
+      "professions": [
+        "Beast Tamer",
+        "Monster Breeder"
+      ],
+      "regions": [
+        "Beast Forest",
+        "Guild Stables"
+      ],
+      "places": [
+        "Tamer Grounds",
+        "Monster Den"
+      ]
+    },
+    "skin": {
+      "badge": "🐺",
+      "titles": {
+        "start": "Tamer"
+      }
+    },
+    "mainId": "isekai"
+  }
+}

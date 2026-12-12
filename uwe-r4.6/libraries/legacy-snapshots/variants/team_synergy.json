@@ -1,0 +1,134 @@
+{
+  "legacyId": "team_synergy",
+  "category": "legacy-variant",
+  "sourceFile": "data/preset-variants.js",
+  "owners": [
+    "tower_trials"
+  ],
+  "payload": {
+    "id": "team_synergy",
+    "name": "Team Synergy",
+    "tagline": "Alone you climb slow — together you clear floors.",
+    "worldName": "The Infinite Tower — Team Synergy",
+    "lore": {
+      "premise": "You climb as part of a fixed team with complementary roles. Your strength comes from coordination, not individual power.",
+      "canon": {
+        "mode": "append",
+        "items": [
+          "Team roles (tank, DPS, support, scout) multiply effectiveness.",
+          "Shared loot and XP split among team members.",
+          "A broken team falls behind on the climb."
+        ]
+      },
+      "rules": {
+        "mode": "append",
+        "items": [
+          "Team synergy bonuses require all members present.",
+          "Solo play forfeits team buffs and shared resources."
+        ]
+      },
+      "tone": "Party coordination, role-based combat, shared progress.",
+      "tropes": {
+        "mode": "replace",
+        "items": [
+          "Party roles",
+          "Combo attacks",
+          "Team buff",
+          "Shared loot"
+        ]
+      }
+    },
+    "traits": {
+      "labelA": "Team Role",
+      "labelB": "Synergy Type",
+      "optionsA": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "tank",
+            "name": "Party Tank",
+            "mult": 1.15,
+            "weight": 9
+          },
+          {
+            "id": "dps",
+            "name": "Party DPS",
+            "mult": 1.25,
+            "weight": 6
+          },
+          {
+            "id": "support",
+            "name": "Party Support",
+            "mult": 1.1,
+            "weight": 10
+          }
+        ]
+      },
+      "optionsB": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "combo_strike",
+            "name": "Combo Strike",
+            "mult": 1.2,
+            "weight": 7
+          },
+          {
+            "id": "cover_fire",
+            "name": "Cover Fire",
+            "mult": 1.15,
+            "weight": 8
+          }
+        ]
+      }
+    },
+    "origins": {
+      "mode": "append",
+      "items": [
+        {
+          "name": "Party Vanguard",
+          "stage": 0,
+          "resources": {}
+        },
+        {
+          "name": "Team Scout",
+          "stage": 1,
+          "resources": {}
+        }
+      ]
+    },
+    "pool": {
+      "bodies": [
+        "Party-Coordinated Frame",
+        "Role-Specialized Build"
+      ],
+      "aptitudes": [
+        "Team Tactics & Baiting",
+        "Long-Range Precision"
+      ],
+      "techniques": [
+        "Resonance Strike",
+        "Party Barrier"
+      ],
+      "professions": [
+        "Vanguard",
+        "Current Shaper"
+      ],
+      "regions": [
+        "Floor 1 Test Ground",
+        "Guardian Trial Floor"
+      ],
+      "places": [
+        "Trial Arena",
+        "Ascendant Lounge"
+      ]
+    },
+    "skin": {
+      "badge": "👥",
+      "titles": {
+        "start": "Party Member"
+      }
+    },
+    "mainId": "tower_trials"
+  }
+}

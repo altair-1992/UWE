@@ -1,0 +1,197 @@
+{
+  "id": "content.character-traits.deep_diver_traits",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "deep_diver_traits",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "character-traits"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/character-traits/deep_diver_traits.json",
+    "legacyIds": [
+      "character-traits:deep_diver_traits"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "trait",
+      "name": "deep_diver_traits",
+      "customFields": {
+        "legacyPayload": {
+          "labelA": "Dive Role",
+          "labelB": "Depth Tolerance",
+          "optionsA": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "bell_tender",
+                "name": "Bell Tender",
+                "mult": 1.1,
+                "weight": 10
+              },
+              {
+                "id": "suit_diver",
+                "name": "Suit Diver",
+                "mult": 1.2,
+                "weight": 8
+              }
+            ]
+          },
+          "optionsB": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "wreck_map",
+                "name": "Wreck Map Holder",
+                "mult": 1.15,
+                "weight": 9
+              },
+              {
+                "id": "bends_survivor",
+                "name": "Bends Survivor",
+                "mult": 1.05,
+                "weight": 14
+              }
+            ]
+          }
+        },
+        "sourceCollection": "character-traits"
+      },
+      "mechanicalProfile": {
+        "domain": "trait",
+        "operationalLifecycle": [
+          "validate-content-contract",
+          "resolve-context",
+          "expose-content-to-caller",
+          "record-use"
+        ],
+        "candidateEffectFamilies": [],
+        "completionStatus": "definition_ready_handler_required",
+        "assumptionsRequireReview": true
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "deep_diver_traits",
+      "kind": "definition",
+      "payload": {
+        "labelA": "Dive Role",
+        "labelB": "Depth Tolerance",
+        "optionsA": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "bell_tender",
+              "name": "Bell Tender",
+              "mult": 1.1,
+              "weight": 10
+            },
+            {
+              "id": "suit_diver",
+              "name": "Suit Diver",
+              "mult": 1.2,
+              "weight": 8
+            }
+          ]
+        },
+        "optionsB": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "wreck_map",
+              "name": "Wreck Map Holder",
+              "mult": 1.15,
+              "weight": 9
+            },
+            {
+              "id": "bends_survivor",
+              "name": "Bends Survivor",
+              "mult": 1.05,
+              "weight": 14
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "legacyId": "deep_diver",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/deep_diver.json",
+        "sourcePath": "traits",
+        "sourceHash": "779535e1c06175ec8fd4363afe0ed3e135178ccd0d6dc246f88a25387d71a97e"
+      }
+    },
+    "sourceHash": "66f894be37fff8ff9e1c04bc93c50885ad800dc147f20be9af40514b6bc2b35a",
+    "sourcePayloadHash": "e50ed1dd8ec7ae570347162089586bd5c65eb3b008067bbf7ae7e40fbd8cd88a",
+    "legacyAliases": [
+      "deep_diver_traits"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "character-traits",
+      "sourceFile": "deep_diver_traits.json",
+      "sourceFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ],
+      "unmappedPayloadFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ]
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "trait",
+      "subtype": "trait",
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-content-contract",
+        "resolve-context",
+        "expose-content-to-caller",
+        "record-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "c316457fb24fb42bcde44f6de1759586c303179be70c99b4edd3ea3517038e98"
+  }
+}

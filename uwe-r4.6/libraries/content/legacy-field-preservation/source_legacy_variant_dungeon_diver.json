@@ -1,0 +1,131 @@
+{
+  "id": "source_legacy_variant_dungeon_diver",
+  "kind": "source-record-preservation",
+  "payload": {
+    "id": "dungeon_diver",
+    "name": "Dungeon Diver",
+    "tagline": "Delve deep, come back richer — or don't come back.",
+    "worldName": "Another Life in Aethelgard — Dungeon Diver",
+    "lore": {
+      "premise": "You dive into living dungeons that shift and grow. Adventurers risk their lives for cores and relics; you know how to read a dungeon's rhythm.",
+      "canon": {
+        "mode": "append",
+        "items": [
+          "Dungeons respawn and reconfigure between dives.",
+          "Dungeon cores and relics fund the adventurer economy."
+        ]
+      },
+      "rules": {
+        "mode": "append",
+        "items": [
+          "Going deeper raises danger and reward exponentially.",
+          "Party roles (tank, DPS, healer, scout) matter in a dive."
+        ]
+      },
+      "tone": "Delve-focused adventure.",
+      "tropes": {
+        "mode": "replace",
+        "items": [
+          "Living Dungeon",
+          "Dungeon Core",
+          "Respawn Trap",
+          "Deep Floor Boss"
+        ]
+      }
+    },
+    "traits": {
+      "labelA": "Dive Role",
+      "labelB": "Dungeon Affinity",
+      "optionsA": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "vanguard",
+            "name": "Vanguard",
+            "mult": 1,
+            "weight": 1
+          },
+          {
+            "id": "scout",
+            "name": "Dungeon Scout",
+            "mult": 1,
+            "weight": 1
+          }
+        ]
+      },
+      "optionsB": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "core",
+            "name": "Core Attuned",
+            "mult": 1,
+            "weight": 1
+          },
+          {
+            "id": "relic",
+            "name": "Relic Hunter",
+            "mult": 1,
+            "weight": 1
+          }
+        ]
+      }
+    },
+    "origins": {
+      "mode": "append",
+      "items": [
+        {
+          "name": "Rookie Diver",
+          "stage": 0,
+          "resources": {}
+        },
+        {
+          "name": "Deep-Floor Survivor",
+          "stage": 1,
+          "resources": {}
+        }
+      ]
+    },
+    "pool": {
+      "bodies": [
+        "Dive-Ready Frame",
+        "Delver Build"
+      ],
+      "aptitudes": [
+        "Dungeon Navigation",
+        "Core Sensing"
+      ],
+      "techniques": [
+        "Trap Sense",
+        "Core Strike"
+      ],
+      "professions": [
+        "Dungeon Diver",
+        "Relic Hunter"
+      ],
+      "regions": [
+        "Living Dungeon",
+        "Adventurer Town"
+      ],
+      "places": [
+        "Dungeon Entrance",
+        "Safe Floor Camp"
+      ]
+    },
+    "skin": {
+      "badge": "🕳️",
+      "titles": {
+        "start": "Diver"
+      }
+    },
+    "mainId": "isekai"
+  },
+  "provenance": {
+    "legacyId": "dungeon_diver",
+    "legacyCategory": "legacy-variant",
+    "sourceFile": "data/preset-variants.js",
+    "snapshotFile": "variants/dungeon_diver.json",
+    "sourcePath": "",
+    "sourceHash": "2eba6ac4477548d3637e1857b05c65127f798c90e01bc1f3fc332b4b2c7e34ef"
+  }
+}

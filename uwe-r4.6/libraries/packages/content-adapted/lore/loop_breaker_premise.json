@@ -1,0 +1,109 @@
+{
+  "id": "content.lore.loop_breaker_premise",
+  "type": "lore-entry",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Loop Breaker",
+  "description": "",
+  "tags": [],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/lore/loop_breaker_premise.json",
+    "legacyIds": [
+      "lore:loop_breaker_premise"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5a-direct-text-semantic-adapter-v1",
+    "notes": [
+      "Original source record retained without field loss in extensions.migrationRecord.",
+      "Authority/domain/category defaults are explicitly marked as migration classifications, not asserted source facts."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Legacy compatibility was not inferred where no explicit structured references existed."
+    ]
+  },
+  "contributions": {
+    "entry": {
+      "key": "loop_breaker_premise",
+      "title": "Loop Breaker",
+      "body": "You are trapped in a time loop, reliving the same period over and over. Each loop teaches you more, but escaping requires finding the trigger.",
+      "category": "variant",
+      "tags": [],
+      "visibility": "known",
+      "retrievalHints": [
+        "variant"
+      ]
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "loop_breaker_premise",
+      "kind": "definition",
+      "payload": {
+        "title": "Loop Breaker",
+        "text": "You are trapped in a time loop, reliving the same period over and over. Each loop teaches you more, but escaping requires finding the trigger.",
+        "scope": "variant"
+      },
+      "provenance": {
+        "legacyId": "loop_breaker",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/loop_breaker.json",
+        "sourcePath": "lore.premise",
+        "sourceHash": "a1d0a3255f5c50889bf4e4a90a7cd2abd2988fa7b8d48de056946759f85ef5bf"
+      }
+    },
+    "sourceHash": "d644c0b270ed3f7c069eb7ed5f2c7f476e634a0fb5aaaf299dbc55d948b1ca27",
+    "sourcePayloadHash": "5742d2ed87c3877ffd1f786e0b30cb20ddbf6c8a70a95bdc97041273d0a6e9ee",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "lore",
+      "contributionKey": "entry",
+      "classification": "direct-text-field"
+    },
+    "rawLegacyAliases": [
+      "loop_breaker_premise"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "knowledge",
+      "subtype": null,
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "scope"
+        ],
+        "keywordCandidates": {
+          "tags": [
+            "temporal"
+          ],
+          "candidateEffectFamilies": [
+            "temporal"
+          ],
+          "evidence": "name-description-and-preserved-payload-keyword-match"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-authority-and-scope",
+        "retrieve-context",
+        "apply-canon-or-lore-constraint",
+        "record-knowledge-reference"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "d5ee7e9846e0b792f3c853a061990def9777d405367e0e36ec557a0db525cf89"
+  }
+}

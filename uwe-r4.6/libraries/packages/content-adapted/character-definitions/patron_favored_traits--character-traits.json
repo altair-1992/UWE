@@ -1,0 +1,197 @@
+{
+  "id": "content.character-traits.patron_favored_traits",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "patron_favored_traits",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "character-traits"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/character-traits/patron_favored_traits.json",
+    "legacyIds": [
+      "character-traits:patron_favored_traits"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "trait",
+      "name": "patron_favored_traits",
+      "customFields": {
+        "legacyPayload": {
+          "labelA": "Patron Type",
+          "labelB": "Owed Debt",
+          "optionsA": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "retired_ranker",
+                "name": "Retired Ranker",
+                "mult": 1.2,
+                "weight": 8
+              },
+              {
+                "id": "hidden_ascendant",
+                "name": "Hidden Ascendant",
+                "mult": 1.3,
+                "weight": 5
+              }
+            ]
+          },
+          "optionsB": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "technique_debt",
+                "name": "Technique Debt",
+                "mult": 1.15,
+                "weight": 9
+              },
+              {
+                "id": "favor_debt",
+                "name": "Favor Debt",
+                "mult": 1.2,
+                "weight": 7
+              }
+            ]
+          }
+        },
+        "sourceCollection": "character-traits"
+      },
+      "mechanicalProfile": {
+        "domain": "trait",
+        "operationalLifecycle": [
+          "validate-content-contract",
+          "resolve-context",
+          "expose-content-to-caller",
+          "record-use"
+        ],
+        "candidateEffectFamilies": [],
+        "completionStatus": "definition_ready_handler_required",
+        "assumptionsRequireReview": true
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "patron_favored_traits",
+      "kind": "definition",
+      "payload": {
+        "labelA": "Patron Type",
+        "labelB": "Owed Debt",
+        "optionsA": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "retired_ranker",
+              "name": "Retired Ranker",
+              "mult": 1.2,
+              "weight": 8
+            },
+            {
+              "id": "hidden_ascendant",
+              "name": "Hidden Ascendant",
+              "mult": 1.3,
+              "weight": 5
+            }
+          ]
+        },
+        "optionsB": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "technique_debt",
+              "name": "Technique Debt",
+              "mult": 1.15,
+              "weight": 9
+            },
+            {
+              "id": "favor_debt",
+              "name": "Favor Debt",
+              "mult": 1.2,
+              "weight": 7
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "legacyId": "patron_favored",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/patron_favored.json",
+        "sourcePath": "traits",
+        "sourceHash": "bdfb4eff76c81afc8c33b11423c1e98686583fee0afd0189562ccf181a16e5ff"
+      }
+    },
+    "sourceHash": "7583a0e8928f134f443092dd13266afd53f7d87da5a001a6645557c24d7f6985",
+    "sourcePayloadHash": "5e0a40cb0533e36dc37cc1a4b317a44c32c8e7eb0806e12e2c60c4e46edeff00",
+    "legacyAliases": [
+      "patron_favored_traits"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "character-traits",
+      "sourceFile": "patron_favored_traits.json",
+      "sourceFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ],
+      "unmappedPayloadFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ]
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "trait",
+      "subtype": "trait",
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-content-contract",
+        "resolve-context",
+        "expose-content-to-caller",
+        "record-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "ba586aa7daa050b15c10f3933e0f89ef88141fb9b276586198c4a43c6aa164c4"
+  }
+}

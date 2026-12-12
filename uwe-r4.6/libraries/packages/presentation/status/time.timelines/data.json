@@ -1,0 +1,102 @@
+{
+  "id": "status.time.timelines",
+  "type": "status-display",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "time_timelines status display",
+  "description": "Migrated Beta 2 presentation package: time_timelines status display.",
+  "provenance": {
+    "origin": "UWE Beta 2 legacy presentation",
+    "sourceFile": "data/genre-ui-dictionary.js",
+    "legacyIds": [
+      "genre-ui:time_timelines:status"
+    ],
+    "notes": "H5.3 semantic presentation migration. Original source snapshots remain immutable; CSS/runtime authority is not switched in this phase."
+  },
+  "dependencies": [],
+  "compatibility": {},
+  "status": "legacy-preserved",
+  "tags": [
+    "presentation",
+    "legacy-migrated",
+    "status-display"
+  ],
+  "definition": {
+    "indicators": {
+      "identityheading": {
+        "labelKey": "status.identityheading",
+        "display": "text",
+        "visibility": "when-relevant"
+      },
+      "vitalsheading": {
+        "labelKey": "status.vitalsheading",
+        "display": "text",
+        "visibility": "when-relevant"
+      },
+      "detailsheading": {
+        "labelKey": "status.detailsheading",
+        "display": "text",
+        "visibility": "when-relevant"
+      },
+      "xplabel": {
+        "labelKey": "status.xplabel",
+        "display": "text",
+        "visibility": "when-relevant"
+      },
+      "loclabel": {
+        "labelKey": "status.loclabel",
+        "display": "text",
+        "visibility": "when-relevant"
+      }
+    },
+    "layouts": {
+      "legacyStatusTabs": [
+        {
+          "id": "OVERVIEW",
+          "icon": "👑",
+          "label": "Noble Status"
+        },
+        {
+          "id": "DETAILS",
+          "icon": "🪄",
+          "label": "Magic & Relics"
+        },
+        {
+          "id": "RELATIONSHIPS",
+          "icon": "💞",
+          "label": "Consorts & Bonds"
+        },
+        {
+          "id": "HOUSE",
+          "icon": "🏰",
+          "label": "House & Fiefs"
+        },
+        {
+          "id": "TRIBULATION",
+          "icon": "🔮",
+          "label": "Fate & Court"
+        },
+        {
+          "id": "CHRONICLE",
+          "icon": "📜",
+          "label": "Royal Deeds"
+        },
+        {
+          "id": "ARCANA_CIRCLES",
+          "icon": "✨",
+          "label": "Circles & Aura"
+        },
+        {
+          "id": "COURT_STANDING",
+          "icon": "⚜️",
+          "label": "Court & Titles"
+        }
+      ],
+      "headings": {
+        "identity": "⌛ IDENTITY, MEMORY & PURPOSE",
+        "vitals": "⌛ STATS, ANCHORS & DIVERGENCE",
+        "details": "⌛ SKILLS, KNOWLEDGE & ALLIES"
+      }
+    }
+  }
+}

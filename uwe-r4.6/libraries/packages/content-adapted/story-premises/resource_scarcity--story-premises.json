@@ -1,0 +1,179 @@
+{
+  "id": "content.story-premises.resource_scarcity",
+  "type": "story-premise",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Resource Scarcity",
+  "description": "Competition over essential resources shapes personal and social decisions.",
+  "tags": [
+    "survival",
+    "legacy-migrated",
+    "story-premises"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/story-premises/resource_scarcity.json",
+    "legacyIds": [
+      "story-premises:resource_scarcity"
+    ],
+    "legacyCategory": "story-premises",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Story premise remains distinct from a starting scenario; source composition directives are preserved.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "premise": {
+      "name": "Resource Scarcity",
+      "description": "Competition over essential resources shapes personal and social decisions.",
+      "category": "survival",
+      "categoryGroup": "special_conditions",
+      "compatibleWorlds": "*",
+      "requires": [],
+      "addsMechanics": [
+        "premise_resource_scarcity"
+      ],
+      "conflictsWith": [],
+      "overrides": [],
+      "ruleDirectives": [],
+      "creationFields": [],
+      "compatibilityMode": "warning",
+      "parameters": {
+        "intensity": "moderate",
+        "scope": "global"
+      },
+      "legacyPayload": {
+        "id": "resource_scarcity",
+        "name": "Resource Scarcity",
+        "description": "Competition over essential resources shapes personal and social decisions.",
+        "type": "story_premise",
+        "category": "survival",
+        "compatibleWorlds": "*",
+        "addsMechanics": [
+          "premise_resource_scarcity"
+        ],
+        "tags": [
+          "survival"
+        ],
+        "conflictsWith": [],
+        "requires": [],
+        "overrides": [],
+        "ruleDirectives": [],
+        "creationFields": [],
+        "categoryGroup": "special_conditions",
+        "compatibilityMode": "warning",
+        "parameters": {
+          "intensity": "moderate",
+          "scope": "global"
+        }
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "resource_scarcity",
+      "kind": "story-premise",
+      "payload": {
+        "id": "resource_scarcity",
+        "name": "Resource Scarcity",
+        "description": "Competition over essential resources shapes personal and social decisions.",
+        "type": "story_premise",
+        "category": "survival",
+        "compatibleWorlds": "*",
+        "addsMechanics": [
+          "premise_resource_scarcity"
+        ],
+        "tags": [
+          "survival"
+        ],
+        "conflictsWith": [],
+        "requires": [],
+        "overrides": [],
+        "ruleDirectives": [],
+        "creationFields": [],
+        "categoryGroup": "special_conditions",
+        "compatibilityMode": "warning",
+        "parameters": {
+          "intensity": "moderate",
+          "scope": "global"
+        }
+      },
+      "provenance": {
+        "legacyId": "resource_scarcity",
+        "legacyCategory": "story-premise",
+        "sourceFile": "engine/world-composition.js",
+        "snapshotFile": "story-premises/resource_scarcity.json",
+        "sourcePath": "",
+        "sourceHash": "3b872b55f618263a6463a00c7d763a477baef62ed07fd590dff90107ec0a53f6"
+      }
+    },
+    "sourceHash": "1a06dd1bc54b8f7ccb7e5686f3aa412ff3ed4a3733ac63ef6d258f42ce62f0ec",
+    "sourcePayloadHash": "3b872b55f618263a6463a00c7d763a477baef62ed07fd590dff90107ec0a53f6",
+    "legacyAliases": [
+      "resource_scarcity"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "story-premises",
+      "sourceFile": "resource_scarcity.json",
+      "sourceFields": [
+        "addsMechanics",
+        "category",
+        "categoryGroup",
+        "compatibilityMode",
+        "compatibleWorlds",
+        "conflictsWith",
+        "creationFields",
+        "description",
+        "id",
+        "name",
+        "overrides",
+        "parameters",
+        "requires",
+        "ruleDirectives",
+        "tags",
+        "type"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "514152a2c8b5e98c33d857c5a1c022248672f94e8e46df09fd97d51d0e557080"
+  }
+}

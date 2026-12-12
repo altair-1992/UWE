@@ -1,0 +1,127 @@
+{
+  "legacyId": "divine_chosen",
+  "category": "legacy-variant",
+  "sourceFile": "data/preset-variants.js",
+  "owners": [
+    "isekai"
+  ],
+  "payload": {
+    "id": "divine_chosen",
+    "name": "Divine Chosen",
+    "tagline": "The gods marked you. The temples want you.",
+    "worldName": "Another Life in Aethelgard — Divine Chosen",
+    "lore": {
+      "premise": "A god chose you as their oracle and marked you with divine power. Temples, inquisitors, and rival cults all want to claim you.",
+      "canon": {
+        "mode": "append",
+        "items": [
+          "Divine miracles draw attention from every faithful faction.",
+          "Oracle prophecies shape kingdom policy."
+        ]
+      },
+      "rules": {
+        "mode": "append",
+        "items": [
+          "Using miracles drains divine favor and needs rest.",
+          "Rival sects may see you as heresy or salvation."
+        ]
+      },
+      "tone": "Divine, awed, politically charged.",
+      "tropes": {
+        "mode": "replace",
+        "items": [
+          "Oracle Vision",
+          "Temple Sanctuary",
+          "Divine Mark",
+          "Heresy Trial"
+        ]
+      }
+    },
+    "traits": {
+      "labelA": "Divine Aspect",
+      "labelB": "Temple Role",
+      "optionsA": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "light",
+            "name": "Light-Bearer",
+            "mult": 1,
+            "weight": 1
+          },
+          {
+            "id": "storm",
+            "name": "Storm-Voice",
+            "mult": 1,
+            "weight": 1
+          }
+        ]
+      },
+      "optionsB": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "oracle",
+            "name": "Temple Oracle",
+            "mult": 1,
+            "weight": 1
+          },
+          {
+            "id": "paladin",
+            "name": "Divine Paladin",
+            "mult": 1,
+            "weight": 1
+          }
+        ]
+      }
+    },
+    "origins": {
+      "mode": "append",
+      "items": [
+        {
+          "name": "Village Oracle",
+          "stage": 0,
+          "resources": {}
+        },
+        {
+          "name": "Temple Novice",
+          "stage": 1,
+          "resources": {}
+        }
+      ]
+    },
+    "pool": {
+      "bodies": [
+        "Oracle Frame",
+        "Paladin Build"
+      ],
+      "aptitudes": [
+        "Miracles",
+        "Scripture"
+      ],
+      "techniques": [
+        "Divine Light",
+        "Blessed Strike"
+      ],
+      "professions": [
+        "Oracle",
+        "Paladin"
+      ],
+      "regions": [
+        "Holy City",
+        "Temple Grounds"
+      ],
+      "places": [
+        "Sanctuary",
+        "High Altar"
+      ]
+    },
+    "skin": {
+      "badge": "✨",
+      "titles": {
+        "start": "Chosen"
+      }
+    },
+    "mainId": "isekai"
+  }
+}

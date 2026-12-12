@@ -1,0 +1,1454 @@
+{
+  "id": "content.legacy-preset-bundles.blank",
+  "type": "legacy-preset-bundle",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Custom Genre Forge",
+  "description": "Clean, genre-neutral foundation for any setting, power system, or campaign style.",
+  "tags": [
+    "legacy-migrated",
+    "archival-bundle",
+    "non-activating"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/legacy-presets/blank.json",
+    "legacyIds": [
+      "legacy-presets:blank"
+    ],
+    "legacyCategory": "legacy-bundle",
+    "transformation": "h5.5g-legacy-preset-bundle-bridge-v1",
+    "notes": [
+      "This is an archival compatibility bundle, not a canonical foundation and not eligible for automatic runtime activation.",
+      "Its original fields are preserved and each field path is linked to the H5.2 extraction destination map.",
+      "Foundation mapping is explicit and may be ambiguous or intentionally absent."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Legacy bundle must not be silently substituted for a current foundation."
+    ]
+  },
+  "contributions": {
+    "bundle": {
+      "legacyPresetId": "blank",
+      "genre": "Custom Narrative & RPG",
+      "foundationResolution": {
+        "status": "mapped",
+        "candidates": [
+          "content.foundations.custom"
+        ],
+        "note": "Exact legacy ID match to a current foundation package."
+      },
+      "calendarRef": "content.calendars.blank",
+      "sourceFields": [
+        "attributes",
+        "calendar",
+        "defaultRules",
+        "description",
+        "factionRanks",
+        "genre",
+        "id",
+        "lore",
+        "name",
+        "narrationDirective",
+        "origins",
+        "progression",
+        "resources",
+        "traits"
+      ],
+      "fieldDestinations": [
+        {
+          "sourcePath": "",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_blank",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "attributes[0].base",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "blank_might",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[0].id",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "blank_might",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[0].name",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "blank_might",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[0]",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "blank_might",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[1].base",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "blank_agility",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[1].id",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "blank_agility",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[1].name",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "blank_agility",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[1]",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "blank_agility",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[2].base",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "blank_intellect",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[2].id",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "blank_intellect",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[2].name",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "blank_intellect",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[2]",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "blank_intellect",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[3].base",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "blank_will",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[3].id",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "blank_will",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[3].name",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "blank_will",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[3]",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "blank_will",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[4].base",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "blank_charm",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[4].id",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "blank_charm",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[4].name",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "blank_charm",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[4]",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "blank_charm",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_blank",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "calendar.daysPerYear",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "blank_calendar",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "calendar.minutesPerDay",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "blank_calendar",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "calendar.startYear",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "blank_calendar",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "calendar",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "blank_calendar",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "defaultRules",
+          "destinationCollection": "world-rules",
+          "destinationRecordId": "blank_default_rules",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "description",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_blank",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "factionRanks[0]",
+          "destinationCollection": "faction-ranks",
+          "destinationRecordId": "progression_blank_rank_1",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "factionRanks[1]",
+          "destinationCollection": "faction-ranks",
+          "destinationRecordId": "progression_blank_rank_2",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "factionRanks[2]",
+          "destinationCollection": "faction-ranks",
+          "destinationRecordId": "progression_blank_rank_3",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "factionRanks[3]",
+          "destinationCollection": "faction-ranks",
+          "destinationRecordId": "progression_blank_rank_4",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "factionRanks[4]",
+          "destinationCollection": "faction-ranks",
+          "destinationRecordId": "progression_blank_rank_5",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "factionRanks[5]",
+          "destinationCollection": "faction-ranks",
+          "destinationRecordId": "progression_blank_rank_6",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "factionRanks",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_blank",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "genre",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_blank",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "id",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_blank",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "lore.canon[0]",
+          "destinationCollection": "canon",
+          "destinationRecordId": "blank_canon_1",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "lore.canon",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_blank",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "lore.premise",
+          "destinationCollection": "lore",
+          "destinationRecordId": "blank_premise",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "lore.rules[0]",
+          "destinationCollection": "world-rules",
+          "destinationRecordId": "blank_rule_1",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "lore.rules[1]",
+          "destinationCollection": "world-rules",
+          "destinationRecordId": "blank_rule_2",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "lore.rules",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_blank",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "lore.tone",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_blank",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "lore.tropes[0]",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_blank",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "lore.tropes[1]",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_blank",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "lore.tropes[2]",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_blank",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "lore.tropes",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_blank",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "lore",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_blank",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "name",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_blank",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "narrationDirective",
+          "destinationCollection": "narrative-conventions",
+          "destinationRecordId": "blank_narration",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[0].name",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_blank_origin_1",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[0].resources.wealth",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_blank_origin_1",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[0].resources",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_blank_origin_1",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[0].stage",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_blank_origin_1",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[0]",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_blank_origin_1",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[1].name",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_blank_origin_2",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[1].resources.wealth",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_blank_origin_2",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[1].resources",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_blank_origin_2",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[1].stage",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_blank_origin_2",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[1]",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_blank_origin_2",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[2].name",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_blank_origin_3",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[2].resources.wealth",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_blank_origin_3",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[2].resources",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_blank_origin_3",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[2].stage",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_blank_origin_3",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[2]",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_blank_origin_3",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[3].name",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_blank_origin_4",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[3].resources.influence",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_blank_origin_4",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[3].resources.wealth",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_blank_origin_4",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[3].resources",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_blank_origin_4",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[3].stage",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_blank_origin_4",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[3]",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_blank_origin_4",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_blank",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "progression.baseNeed",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_blank",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.name",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_blank",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages[0].name",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_blank",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages[0]",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_blank",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages[1].name",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_blank",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages[1]",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_blank",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages[2].name",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_blank",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages[2]",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_blank",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages[3].name",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_blank",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages[3]",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_blank",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages[4].name",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_blank",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages[4]",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_blank",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages[5].name",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_blank",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages[5]",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_blank",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_blank",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_blank",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "resources[0].id",
+          "destinationCollection": "resources",
+          "destinationRecordId": "blank_wealth",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "resources[0].name",
+          "destinationCollection": "resources",
+          "destinationRecordId": "blank_wealth",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "resources[0].start",
+          "destinationCollection": "resources",
+          "destinationRecordId": "blank_wealth",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "resources[0]",
+          "destinationCollection": "resources",
+          "destinationRecordId": "blank_wealth",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "resources[1].id",
+          "destinationCollection": "resources",
+          "destinationRecordId": "blank_energy",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "resources[1].name",
+          "destinationCollection": "resources",
+          "destinationRecordId": "blank_energy",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "resources[1].start",
+          "destinationCollection": "resources",
+          "destinationRecordId": "blank_energy",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "resources[1]",
+          "destinationCollection": "resources",
+          "destinationRecordId": "blank_energy",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "resources[2].id",
+          "destinationCollection": "resources",
+          "destinationRecordId": "blank_influence",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "resources[2].name",
+          "destinationCollection": "resources",
+          "destinationRecordId": "blank_influence",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "resources[2].start",
+          "destinationCollection": "resources",
+          "destinationRecordId": "blank_influence",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "resources[2]",
+          "destinationCollection": "resources",
+          "destinationRecordId": "blank_influence",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "resources",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_blank",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "traits.labelA",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "blank_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.labelB",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "blank_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[0].id",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "blank_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[0].mult",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "blank_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[0].name",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "blank_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[0].weight",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "blank_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[0]",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "blank_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[1].id",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "blank_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[1].mult",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "blank_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[1].name",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "blank_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[1].weight",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "blank_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[1]",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "blank_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[2].id",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "blank_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[2].mult",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "blank_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[2].name",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "blank_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[2].weight",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "blank_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[2]",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "blank_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[3].id",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "blank_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[3].mult",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "blank_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[3].name",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "blank_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[3].weight",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "blank_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[3]",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "blank_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[4].id",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "blank_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[4].mult",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "blank_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[4].name",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "blank_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[4].weight",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "blank_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[4]",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "blank_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "blank_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[0].id",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "blank_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[0].mult",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "blank_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[0].name",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "blank_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[0].weight",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "blank_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[0]",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "blank_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[1].id",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "blank_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[1].mult",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "blank_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[1].name",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "blank_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[1].weight",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "blank_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[1]",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "blank_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[2].id",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "blank_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[2].mult",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "blank_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[2].name",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "blank_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[2].weight",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "blank_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[2]",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "blank_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[3].id",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "blank_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[3].mult",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "blank_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[3].name",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "blank_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[3].weight",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "blank_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[3]",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "blank_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "blank_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "blank_traits",
+          "classification": "semantic"
+        }
+      ],
+      "legacyPayload": {
+        "id": "blank",
+        "name": "Custom Genre Forge",
+        "genre": "Custom Narrative & RPG",
+        "description": "Clean, genre-neutral foundation for any setting, power system, or campaign style.",
+        "defaultRules": "Maintain grounded world consequences, consistent character motivations, and clear cause-and-effect.",
+        "narrationDirective": "Narrate with clear cause-and-effect, grounded sensory detail, and distinct character voices tailored to the protagonist's chosen world and persona.",
+        "lore": {
+          "premise": "A blank world waiting for your own rules. Build the setting, power system and tone you want; the narrator follows whatever you establish.",
+          "canon": [
+            "Nothing is fixed yet; whatever the player sets up in World Rules and the Genre Blend becomes canon."
+          ],
+          "rules": [
+            "Maintain grounded world consequences, consistent character motivations, and clear cause-and-effect.",
+            "Whatever power system or genre rules you define must be applied consistently, with costs and limits."
+          ],
+          "tone": "Flexible; follows the player's lead",
+          "tropes": [
+            "A defined power system with clear costs and limits",
+            "Factions and rivals shaped by the player",
+            "Choices that carry lasting world consequences"
+          ]
+        },
+        "calendar": {
+          "minutesPerDay": 1440,
+          "daysPerYear": 365,
+          "startYear": 1000
+        },
+        "progression": {
+          "name": "Tier",
+          "baseNeed": 100,
+          "stages": [
+            {
+              "name": "Initiate"
+            },
+            {
+              "name": "Adept"
+            },
+            {
+              "name": "Veteran"
+            },
+            {
+              "name": "Master"
+            },
+            {
+              "name": "Grandmaster"
+            },
+            {
+              "name": "Sovereign"
+            }
+          ]
+        },
+        "traits": {
+          "labelA": "Innate Aptitude",
+          "labelB": "Edge / Flaw",
+          "optionsA": [
+            {
+              "id": "keen_mind",
+              "name": "Keen Mind",
+              "mult": 1.15,
+              "weight": 10
+            },
+            {
+              "id": "iron_body",
+              "name": "Iron Body",
+              "mult": 1.15,
+              "weight": 10
+            },
+            {
+              "id": "silver_tongue",
+              "name": "Silver Tongue",
+              "mult": 1.1,
+              "weight": 10
+            },
+            {
+              "id": "shadow_foot",
+              "name": "Shadow Foot",
+              "mult": 1.12,
+              "weight": 9
+            },
+            {
+              "id": "relic_sense",
+              "name": "Relic Sense",
+              "mult": 1.15,
+              "weight": 8
+            }
+          ],
+          "optionsB": [
+            {
+              "id": "relentless",
+              "name": "Relentless Drive",
+              "mult": 1.1,
+              "weight": 10
+            },
+            {
+              "id": "cautious",
+              "name": "Cautious Planner",
+              "mult": 1.05,
+              "weight": 10
+            },
+            {
+              "id": "reckless_spark",
+              "name": "Reckless Spark",
+              "mult": 1.08,
+              "weight": 8
+            },
+            {
+              "id": "oathbound",
+              "name": "Oathbound Heart",
+              "mult": 1.1,
+              "weight": 9
+            }
+          ]
+        },
+        "attributes": [
+          {
+            "id": "might",
+            "name": "Might",
+            "base": 10
+          },
+          {
+            "id": "agility",
+            "name": "Agility",
+            "base": 10
+          },
+          {
+            "id": "intellect",
+            "name": "Intellect",
+            "base": 10
+          },
+          {
+            "id": "will",
+            "name": "Will",
+            "base": 10
+          },
+          {
+            "id": "charm",
+            "name": "Charm",
+            "base": 10
+          }
+        ],
+        "resources": [
+          {
+            "id": "wealth",
+            "name": "Wealth",
+            "start": 50
+          },
+          {
+            "id": "energy",
+            "name": "Stamina",
+            "start": 100
+          },
+          {
+            "id": "influence",
+            "name": "Influence",
+            "start": 10
+          }
+        ],
+        "factionRanks": [
+          "Outsider",
+          "Initiate",
+          "Member",
+          "Senior",
+          "Elder",
+          "Leader"
+        ],
+        "origins": [
+          {
+            "name": "Wanderer",
+            "stage": 0,
+            "resources": {
+              "wealth": 60
+            }
+          },
+          {
+            "name": "Scholar",
+            "stage": 0,
+            "resources": {
+              "wealth": 80
+            }
+          },
+          {
+            "name": "Frontier Guard",
+            "stage": 1,
+            "resources": {
+              "wealth": 40
+            }
+          },
+          {
+            "name": "Merchant Courier",
+            "stage": 0,
+            "resources": {
+              "wealth": 110,
+              "influence": 12
+            }
+          }
+        ]
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "blank",
+      "kind": "legacy-bundle",
+      "payload": {
+        "id": "blank",
+        "name": "Custom Genre Forge",
+        "genre": "Custom Narrative & RPG",
+        "description": "Clean, genre-neutral foundation for any setting, power system, or campaign style.",
+        "defaultRules": "Maintain grounded world consequences, consistent character motivations, and clear cause-and-effect.",
+        "narrationDirective": "Narrate with clear cause-and-effect, grounded sensory detail, and distinct character voices tailored to the protagonist's chosen world and persona.",
+        "lore": {
+          "premise": "A blank world waiting for your own rules. Build the setting, power system and tone you want; the narrator follows whatever you establish.",
+          "canon": [
+            "Nothing is fixed yet; whatever the player sets up in World Rules and the Genre Blend becomes canon."
+          ],
+          "rules": [
+            "Maintain grounded world consequences, consistent character motivations, and clear cause-and-effect.",
+            "Whatever power system or genre rules you define must be applied consistently, with costs and limits."
+          ],
+          "tone": "Flexible; follows the player's lead",
+          "tropes": [
+            "A defined power system with clear costs and limits",
+            "Factions and rivals shaped by the player",
+            "Choices that carry lasting world consequences"
+          ]
+        },
+        "calendar": {
+          "minutesPerDay": 1440,
+          "daysPerYear": 365,
+          "startYear": 1000
+        },
+        "progression": {
+          "name": "Tier",
+          "baseNeed": 100,
+          "stages": [
+            {
+              "name": "Initiate"
+            },
+            {
+              "name": "Adept"
+            },
+            {
+              "name": "Veteran"
+            },
+            {
+              "name": "Master"
+            },
+            {
+              "name": "Grandmaster"
+            },
+            {
+              "name": "Sovereign"
+            }
+          ]
+        },
+        "traits": {
+          "labelA": "Innate Aptitude",
+          "labelB": "Edge / Flaw",
+          "optionsA": [
+            {
+              "id": "keen_mind",
+              "name": "Keen Mind",
+              "mult": 1.15,
+              "weight": 10
+            },
+            {
+              "id": "iron_body",
+              "name": "Iron Body",
+              "mult": 1.15,
+              "weight": 10
+            },
+            {
+              "id": "silver_tongue",
+              "name": "Silver Tongue",
+              "mult": 1.1,
+              "weight": 10
+            },
+            {
+              "id": "shadow_foot",
+              "name": "Shadow Foot",
+              "mult": 1.12,
+              "weight": 9
+            },
+            {
+              "id": "relic_sense",
+              "name": "Relic Sense",
+              "mult": 1.15,
+              "weight": 8
+            }
+          ],
+          "optionsB": [
+            {
+              "id": "relentless",
+              "name": "Relentless Drive",
+              "mult": 1.1,
+              "weight": 10
+            },
+            {
+              "id": "cautious",
+              "name": "Cautious Planner",
+              "mult": 1.05,
+              "weight": 10
+            },
+            {
+              "id": "reckless_spark",
+              "name": "Reckless Spark",
+              "mult": 1.08,
+              "weight": 8
+            },
+            {
+              "id": "oathbound",
+              "name": "Oathbound Heart",
+              "mult": 1.1,
+              "weight": 9
+            }
+          ]
+        },
+        "attributes": [
+          {
+            "id": "might",
+            "name": "Might",
+            "base": 10
+          },
+          {
+            "id": "agility",
+            "name": "Agility",
+            "base": 10
+          },
+          {
+            "id": "intellect",
+            "name": "Intellect",
+            "base": 10
+          },
+          {
+            "id": "will",
+            "name": "Will",
+            "base": 10
+          },
+          {
+            "id": "charm",
+            "name": "Charm",
+            "base": 10
+          }
+        ],
+        "resources": [
+          {
+            "id": "wealth",
+            "name": "Wealth",
+            "start": 50
+          },
+          {
+            "id": "energy",
+            "name": "Stamina",
+            "start": 100
+          },
+          {
+            "id": "influence",
+            "name": "Influence",
+            "start": 10
+          }
+        ],
+        "factionRanks": [
+          "Outsider",
+          "Initiate",
+          "Member",
+          "Senior",
+          "Elder",
+          "Leader"
+        ],
+        "origins": [
+          {
+            "name": "Wanderer",
+            "stage": 0,
+            "resources": {
+              "wealth": 60
+            }
+          },
+          {
+            "name": "Scholar",
+            "stage": 0,
+            "resources": {
+              "wealth": 80
+            }
+          },
+          {
+            "name": "Frontier Guard",
+            "stage": 1,
+            "resources": {
+              "wealth": 40
+            }
+          },
+          {
+            "name": "Merchant Courier",
+            "stage": 0,
+            "resources": {
+              "wealth": 110,
+              "influence": 12
+            }
+          }
+        ]
+      },
+      "provenance": {
+        "legacyId": "blank",
+        "legacyCategory": "legacy-preset",
+        "sourceFile": "data/presets.js",
+        "snapshotFile": "legacy-presets/blank.json",
+        "sourcePath": "",
+        "sourceHash": "797f58a03521cca6955d91934a4704da14ceb0b441dde458b948b3511aa6fff8"
+      }
+    },
+    "sourceHash": "472a3be4155eb3488ac2a5723e5507b6f9424d124dc6ef88af14ed7d3c645d0d",
+    "sourcePayloadHash": "797f58a03521cca6955d91934a4704da14ceb0b441dde458b948b3511aa6fff8",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "legacy-presets",
+      "sourceFile": "blank.json",
+      "sourceFields": [
+        "attributes",
+        "calendar",
+        "defaultRules",
+        "description",
+        "factionRanks",
+        "genre",
+        "id",
+        "lore",
+        "name",
+        "narrationDirective",
+        "origins",
+        "progression",
+        "resources",
+        "traits"
+      ],
+      "fieldMappingCount": 152,
+      "fieldMappingClassification": {
+        "semantic": 131,
+        "preserved": 21
+      }
+    },
+    "rawLegacyAliases": [
+      "blank"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "composition",
+      "subtype": null,
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "attributes",
+          "progression",
+          "resources"
+        ],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-dependencies",
+        "validate-composition",
+        "compose-deterministically",
+        "emit-conflict-diagnostics"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "7e98c5cffd5399311052bf1e5a14633b84d5882b78eca263cbf0f39a14a43a96"
+  }
+}

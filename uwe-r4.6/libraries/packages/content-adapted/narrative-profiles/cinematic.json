@@ -1,0 +1,132 @@
+{
+  "id": "content.narrative-profiles.cinematic",
+  "type": "narrative-profile",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Cinematic",
+  "description": "Uses vivid scene framing, clear action beats and strong visual transitions.",
+  "tags": [
+    "visual",
+    "action"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/narrative-profiles/cinematic.json",
+    "legacyIds": [
+      "narrative-profile:cinematic"
+    ],
+    "legacyCategory": "narrative-profile",
+    "transformation": "h5.5d-narrative-profile-adapter-v1",
+    "notes": [
+      "Narrative profile is presentation-only; it does not modify world mechanics or simulation outcomes.",
+      "Required voice value \"unspecified\" is an adapter placeholder because no legacy voice field exists.",
+      "Legacy controls are preserved without reinterpreting their scale or semantics beyond their original keys."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation compatibility restriction is inferred from this source."
+    ]
+  },
+  "contributions": {
+    "profile": {
+      "name": "Cinematic",
+      "voice": "unspecified",
+      "tone": [],
+      "constraints": [],
+      "styleRefs": [],
+      "controls": {
+        "sceneDetail": 85,
+        "actionClarity": 90,
+        "pacing": 75
+      },
+      "legacyMetadata": {},
+      "adapterMetadata": {
+        "voiceStatus": "not-specified-in-legacy",
+        "voiceValueIsPlaceholder": true,
+        "toneStatus": "not-inferred-from-tags",
+        "controlsStatus": "preserved-exactly",
+        "presentationOnly": true
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "cinematic",
+      "kind": "narrative-profile",
+      "payload": {
+        "id": "cinematic",
+        "name": "Cinematic",
+        "description": "Uses vivid scene framing, clear action beats and strong visual transitions.",
+        "tags": [
+          "visual",
+          "action"
+        ],
+        "controls": {
+          "sceneDetail": 85,
+          "actionClarity": 90,
+          "pacing": 75
+        }
+      },
+      "provenance": {
+        "legacyId": "cinematic",
+        "legacyCategory": "narrative-profile",
+        "sourceFile": "engine/creation-extension-system.js",
+        "snapshotFile": "narrative/cinematic.json",
+        "sourcePath": "",
+        "sourceHash": "0941b125f30c348b5d431e5625e28458dd4c994a8a90eedced298fd33440c433"
+      }
+    },
+    "sourceHash": "5600868cc4d34a4d554aee298a43e9ef39dfa52b7827cdfd00d2b2c5532fcbf7",
+    "sourcePayloadHash": "0941b125f30c348b5d431e5625e28458dd4c994a8a90eedced298fd33440c433",
+    "legacyAliases": [
+      "cinematic"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "narrative-profiles",
+      "snapshotFile": "libraries/legacy-snapshots/narrative/cinematic.json",
+      "snapshotPayloadHash": "0941b125f30c348b5d431e5625e28458dd4c994a8a90eedced298fd33440c433",
+      "controlKeys": [
+        "actionClarity",
+        "pacing",
+        "sceneDetail"
+      ],
+      "controlMetricCount": 3,
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "528fbeacb6d843680d33f9a09f9250e7863850afa39380392eb39f2e00bf7905"
+  }
+}

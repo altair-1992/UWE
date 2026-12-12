@@ -1,0 +1,197 @@
+{
+  "id": "content.character-traits.trench_conscript_traits",
+  "type": "character-definition",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "trench_conscript_traits",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "character-traits"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/character-traits/trench_conscript_traits.json",
+    "legacyIds": [
+      "character-traits:trench_conscript_traits"
+    ],
+    "legacyCategory": "definition",
+    "transformation": "h5.5e-character-resource-adapter-v1",
+    "notes": [
+      "Definition kind is determined by the source collection; character-trait subtypes use explicit sourceField values only.",
+      "No effects, requirements, progression links or mechanics are inferred when absent from the source.",
+      "Complete original record is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No species, lineage, skill, progression or foundation dependency is inferred from a name or source preset alone."
+    ]
+  },
+  "contributions": {
+    "definition": {
+      "kind": "trait",
+      "name": "trench_conscript_traits",
+      "customFields": {
+        "legacyPayload": {
+          "labelA": "Trench Role",
+          "labelB": "Blight Tolerance",
+          "optionsA": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "flag_bearer",
+                "name": "Flag-Bearer",
+                "mult": 1.15,
+                "weight": 9
+              },
+              {
+                "id": "trench_raider",
+                "name": "Trench Raider",
+                "mult": 1.25,
+                "weight": 6
+              }
+            ]
+          },
+          "optionsB": {
+            "mode": "append",
+            "items": [
+              {
+                "id": "blight_scarred",
+                "name": "Blight-Scarred",
+                "mult": 1.05,
+                "weight": 14
+              },
+              {
+                "id": "hardened_nerves",
+                "name": "Hardened Nerves",
+                "mult": 1.1,
+                "weight": 10
+              }
+            ]
+          }
+        },
+        "sourceCollection": "character-traits"
+      },
+      "mechanicalProfile": {
+        "domain": "trait",
+        "operationalLifecycle": [
+          "validate-content-contract",
+          "resolve-context",
+          "expose-content-to-caller",
+          "record-use"
+        ],
+        "candidateEffectFamilies": [],
+        "completionStatus": "definition_ready_handler_required",
+        "assumptionsRequireReview": true
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "trench_conscript_traits",
+      "kind": "definition",
+      "payload": {
+        "labelA": "Trench Role",
+        "labelB": "Blight Tolerance",
+        "optionsA": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "flag_bearer",
+              "name": "Flag-Bearer",
+              "mult": 1.15,
+              "weight": 9
+            },
+            {
+              "id": "trench_raider",
+              "name": "Trench Raider",
+              "mult": 1.25,
+              "weight": 6
+            }
+          ]
+        },
+        "optionsB": {
+          "mode": "append",
+          "items": [
+            {
+              "id": "blight_scarred",
+              "name": "Blight-Scarred",
+              "mult": 1.05,
+              "weight": 14
+            },
+            {
+              "id": "hardened_nerves",
+              "name": "Hardened Nerves",
+              "mult": 1.1,
+              "weight": 10
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "legacyId": "trench_conscript",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/trench_conscript.json",
+        "sourcePath": "traits",
+        "sourceHash": "333c35b2cfec5e5e23ef5ac5738e28e9c9b1db6fcd6541b7b8ebce0c5ff67be1"
+      }
+    },
+    "sourceHash": "9f6b44d09522e738c0a96e91e075a861e50e1e14028be31e9aeaa224837836a2",
+    "sourcePayloadHash": "0dd5889fa1d4e3797095e7ccd3191c7c51f1bc170615584681572c87f273eba5",
+    "legacyAliases": [
+      "trench_conscript_traits"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "character-traits",
+      "sourceFile": "trench_conscript_traits.json",
+      "sourceFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ],
+      "unmappedPayloadFields": [
+        "labelA",
+        "labelB",
+        "optionsA",
+        "optionsB"
+      ]
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "trait",
+      "subtype": "trait",
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-content-contract",
+        "resolve-context",
+        "expose-content-to-caller",
+        "record-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "d02f472a3e3ad974c63b4c6176f33cf188d87d7adcf966cb6a52d6da8bb9c64b"
+  }
+}

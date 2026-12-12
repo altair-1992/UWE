@@ -1,0 +1,127 @@
+{
+  "legacyId": "nuclear_wasteland",
+  "category": "legacy-variant",
+  "sourceFile": "data/preset-variants.js",
+  "owners": [
+    "post_apocalyptic"
+  ],
+  "payload": {
+    "id": "nuclear_wasteland",
+    "name": "Nuclear Fallout",
+    "tagline": "The missiles flew. The world burned.",
+    "worldName": "Ruinborn Wasteland — Nuclear Fallout",
+    "lore": {
+      "premise": "Nuclear exchange reduced cities to glass and fallout. You survive in a radioactive wasteland scrounging for clean water and fuel.",
+      "canon": {
+        "mode": "append",
+        "items": [
+          "Fallout zones are lethal without rad gear.",
+          "Pre-fall bunkers hold guarded stockpiles."
+        ]
+      },
+      "rules": {
+        "mode": "append",
+        "items": [
+          "Rad exposure accumulates and causes lasting sickness.",
+          "Clean water and fuel are the real currency."
+        ]
+      },
+      "tone": "Grim radioactive survival.",
+      "tropes": {
+        "mode": "replace",
+        "items": [
+          "Fallout shelter",
+          "Rad-scorched ruins",
+          "Pre-fall relic",
+          "Wasteland trader"
+        ]
+      }
+    },
+    "traits": {
+      "labelA": "Rad Tolerance",
+      "labelB": "Survivor Role",
+      "optionsA": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "rad_hardy",
+            "name": "Rad-Hardy",
+            "mult": 1,
+            "weight": 1
+          },
+          {
+            "id": "rad_sensitive",
+            "name": "Rad-Sensitive",
+            "mult": 0.85,
+            "weight": 1
+          }
+        ]
+      },
+      "optionsB": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "scavenger",
+            "name": "Wasteland Scavenger",
+            "mult": 1,
+            "weight": 1
+          },
+          {
+            "id": "trader",
+            "name": "Caravan Trader",
+            "mult": 1,
+            "weight": 1
+          }
+        ]
+      }
+    },
+    "origins": {
+      "mode": "append",
+      "items": [
+        {
+          "name": "Bunker Dweller",
+          "stage": 0,
+          "resources": {}
+        },
+        {
+          "name": "Surface Nomad",
+          "stage": 0,
+          "resources": {}
+        }
+      ]
+    },
+    "pool": {
+      "bodies": [
+        "Rad-Hardened Build",
+        "Lean Nomad Frame"
+      ],
+      "aptitudes": [
+        "Rad Detection",
+        "Scrap Mechanics"
+      ],
+      "techniques": [
+        "Rad Flush",
+        "Jury-Rig Repair"
+      ],
+      "professions": [
+        "Scavenger",
+        "Mechanic"
+      ],
+      "regions": [
+        "Glass Crater",
+        "Fallout Belt"
+      ],
+      "places": [
+        "Bunker Vault",
+        "Trading Post"
+      ]
+    },
+    "skin": {
+      "badge": "☢️",
+      "titles": {
+        "start": "Survivor"
+      }
+    },
+    "mainId": "post_apocalyptic"
+  }
+}

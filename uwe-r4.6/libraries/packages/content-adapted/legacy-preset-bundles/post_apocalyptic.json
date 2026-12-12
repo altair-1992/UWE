@@ -1,0 +1,1294 @@
+{
+  "id": "content.legacy-preset-bundles.post_apocalyptic",
+  "type": "legacy-preset-bundle",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Ruinborn Wasteland",
+  "description": "Scorched highways, sunken vaults, raider warlords, rare clean water/fuel, and fragile frontier settlements.",
+  "tags": [
+    "legacy-migrated",
+    "archival-bundle",
+    "non-activating"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/legacy-presets/post_apocalyptic.json",
+    "legacyIds": [
+      "legacy-presets:post_apocalyptic"
+    ],
+    "legacyCategory": "legacy-bundle",
+    "transformation": "h5.5g-legacy-preset-bundle-bridge-v1",
+    "notes": [
+      "This is an archival compatibility bundle, not a canonical foundation and not eligible for automatic runtime activation.",
+      "Its original fields are preserved and each field path is linked to the H5.2 extraction destination map.",
+      "Foundation mapping is explicit and may be ambiguous or intentionally absent."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "Legacy bundle must not be silently substituted for a current foundation."
+    ]
+  },
+  "contributions": {
+    "bundle": {
+      "legacyPresetId": "post_apocalyptic",
+      "genre": "Post-Apocalyptic / Survival & Salvage",
+      "foundationResolution": {
+        "status": "mapped",
+        "candidates": [
+          "content.foundations.post_apocalyptic"
+        ],
+        "note": "Exact legacy ID match to a current foundation package."
+      },
+      "calendarRef": "content.calendars.post_apocalyptic",
+      "sourceFields": [
+        "attributes",
+        "calendar",
+        "defaultRules",
+        "description",
+        "factionRanks",
+        "genre",
+        "id",
+        "lore",
+        "name",
+        "narrationDirective",
+        "origins",
+        "progression",
+        "resources",
+        "traits"
+      ],
+      "fieldDestinations": [
+        {
+          "sourcePath": "",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_post_apocalyptic",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "attributes[0].base",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "post_apocalyptic_grit",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[0].id",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "post_apocalyptic_grit",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[0].name",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "post_apocalyptic_grit",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[0]",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "post_apocalyptic_grit",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[1].base",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "post_apocalyptic_scavenging",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[1].id",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "post_apocalyptic_scavenging",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[1].name",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "post_apocalyptic_scavenging",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[1]",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "post_apocalyptic_scavenging",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[2].base",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "post_apocalyptic_aim",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[2].id",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "post_apocalyptic_aim",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[2].name",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "post_apocalyptic_aim",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[2]",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "post_apocalyptic_aim",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[3].base",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "post_apocalyptic_streetwise",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[3].id",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "post_apocalyptic_streetwise",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[3].name",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "post_apocalyptic_streetwise",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes[3]",
+          "destinationCollection": "attributes",
+          "destinationRecordId": "post_apocalyptic_streetwise",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "attributes",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_post_apocalyptic",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "calendar.daysPerYear",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "post_apocalyptic_calendar",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "calendar.minutesPerDay",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "post_apocalyptic_calendar",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "calendar.startYear",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "post_apocalyptic_calendar",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "calendar",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "post_apocalyptic_calendar",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "defaultRules",
+          "destinationCollection": "world-rules",
+          "destinationRecordId": "post_apocalyptic_default_rules",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "description",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_post_apocalyptic",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "factionRanks[0]",
+          "destinationCollection": "faction-ranks",
+          "destinationRecordId": "progression_post_apocalyptic_rank_1",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "factionRanks[1]",
+          "destinationCollection": "faction-ranks",
+          "destinationRecordId": "progression_post_apocalyptic_rank_2",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "factionRanks[2]",
+          "destinationCollection": "faction-ranks",
+          "destinationRecordId": "progression_post_apocalyptic_rank_3",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "factionRanks[3]",
+          "destinationCollection": "faction-ranks",
+          "destinationRecordId": "progression_post_apocalyptic_rank_4",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "factionRanks[4]",
+          "destinationCollection": "faction-ranks",
+          "destinationRecordId": "progression_post_apocalyptic_rank_5",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "factionRanks",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_post_apocalyptic",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "genre",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_post_apocalyptic",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "id",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_post_apocalyptic",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "lore.canon[0]",
+          "destinationCollection": "canon",
+          "destinationRecordId": "post_apocalyptic_canon_1",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "lore.canon[1]",
+          "destinationCollection": "canon",
+          "destinationRecordId": "post_apocalyptic_canon_2",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "lore.canon[2]",
+          "destinationCollection": "canon",
+          "destinationRecordId": "post_apocalyptic_canon_3",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "lore.canon[3]",
+          "destinationCollection": "canon",
+          "destinationRecordId": "post_apocalyptic_canon_4",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "lore.canon[4]",
+          "destinationCollection": "canon",
+          "destinationRecordId": "post_apocalyptic_canon_5",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "lore.canon[5]",
+          "destinationCollection": "canon",
+          "destinationRecordId": "post_apocalyptic_canon_6",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "lore.canon",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_post_apocalyptic",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "lore.premise",
+          "destinationCollection": "lore",
+          "destinationRecordId": "post_apocalyptic_premise",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "lore.rules[0]",
+          "destinationCollection": "world-rules",
+          "destinationRecordId": "post_apocalyptic_rule_1",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "lore.rules[1]",
+          "destinationCollection": "world-rules",
+          "destinationRecordId": "post_apocalyptic_rule_2",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "lore.rules[2]",
+          "destinationCollection": "world-rules",
+          "destinationRecordId": "post_apocalyptic_rule_3",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "lore.rules[3]",
+          "destinationCollection": "world-rules",
+          "destinationRecordId": "post_apocalyptic_rule_4",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "lore.rules[4]",
+          "destinationCollection": "world-rules",
+          "destinationRecordId": "post_apocalyptic_rule_5",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "lore.rules",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_post_apocalyptic",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "lore.tone",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_post_apocalyptic",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "lore.tropes[0]",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_post_apocalyptic",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "lore.tropes[1]",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_post_apocalyptic",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "lore.tropes[2]",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_post_apocalyptic",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "lore.tropes[3]",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_post_apocalyptic",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "lore.tropes[4]",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_post_apocalyptic",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "lore.tropes",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_post_apocalyptic",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "lore",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_post_apocalyptic",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "name",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_post_apocalyptic",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "narrationDirective",
+          "destinationCollection": "narrative-conventions",
+          "destinationRecordId": "post_apocalyptic_narration",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[0].name",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_post_apocalyptic_origin_1",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[0].resources.rations",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_post_apocalyptic_origin_1",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[0].resources.scrap",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_post_apocalyptic_origin_1",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[0].resources",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_post_apocalyptic_origin_1",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[0].stage",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_post_apocalyptic_origin_1",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[0]",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_post_apocalyptic_origin_1",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[1].name",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_post_apocalyptic_origin_2",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[1].resources.fuel",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_post_apocalyptic_origin_2",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[1].resources.rations",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_post_apocalyptic_origin_2",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[1].resources.scrap",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_post_apocalyptic_origin_2",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[1].resources",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_post_apocalyptic_origin_2",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[1].stage",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_post_apocalyptic_origin_2",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[1]",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_post_apocalyptic_origin_2",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[2].name",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_post_apocalyptic_origin_3",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[2].resources.fuel",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_post_apocalyptic_origin_3",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[2].resources.rations",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_post_apocalyptic_origin_3",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[2].resources.scrap",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_post_apocalyptic_origin_3",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[2].resources",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_post_apocalyptic_origin_3",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[2].stage",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_post_apocalyptic_origin_3",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins[2]",
+          "destinationCollection": "origins",
+          "destinationRecordId": "progression_post_apocalyptic_origin_3",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "origins",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_post_apocalyptic",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "progression.baseNeed",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_post_apocalyptic",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.name",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_post_apocalyptic",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages[0].name",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_post_apocalyptic",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages[0]",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_post_apocalyptic",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages[1].name",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_post_apocalyptic",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages[1]",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_post_apocalyptic",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages[2].name",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_post_apocalyptic",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages[2]",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_post_apocalyptic",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages[3].name",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_post_apocalyptic",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages[3]",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_post_apocalyptic",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages[4].name",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_post_apocalyptic",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages[4]",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_post_apocalyptic",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression.stages",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_post_apocalyptic",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "progression",
+          "destinationCollection": "progression-frameworks",
+          "destinationRecordId": "progression_post_apocalyptic",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "resources[0].id",
+          "destinationCollection": "resources",
+          "destinationRecordId": "post_apocalyptic_scrap",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "resources[0].name",
+          "destinationCollection": "resources",
+          "destinationRecordId": "post_apocalyptic_scrap",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "resources[0].start",
+          "destinationCollection": "resources",
+          "destinationRecordId": "post_apocalyptic_scrap",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "resources[0]",
+          "destinationCollection": "resources",
+          "destinationRecordId": "post_apocalyptic_scrap",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "resources[1].id",
+          "destinationCollection": "resources",
+          "destinationRecordId": "post_apocalyptic_rations",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "resources[1].name",
+          "destinationCollection": "resources",
+          "destinationRecordId": "post_apocalyptic_rations",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "resources[1].start",
+          "destinationCollection": "resources",
+          "destinationRecordId": "post_apocalyptic_rations",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "resources[1]",
+          "destinationCollection": "resources",
+          "destinationRecordId": "post_apocalyptic_rations",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "resources[2].id",
+          "destinationCollection": "resources",
+          "destinationRecordId": "post_apocalyptic_fuel",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "resources[2].name",
+          "destinationCollection": "resources",
+          "destinationRecordId": "post_apocalyptic_fuel",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "resources[2].start",
+          "destinationCollection": "resources",
+          "destinationRecordId": "post_apocalyptic_fuel",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "resources[2]",
+          "destinationCollection": "resources",
+          "destinationRecordId": "post_apocalyptic_fuel",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "resources",
+          "destinationCollection": "legacy-field-preservation",
+          "destinationRecordId": "source_legacy_preset_post_apocalyptic",
+          "classification": "preserved"
+        },
+        {
+          "sourcePath": "traits.labelA",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "post_apocalyptic_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.labelB",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "post_apocalyptic_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[0].id",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "post_apocalyptic_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[0].mult",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "post_apocalyptic_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[0].name",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "post_apocalyptic_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[0].weight",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "post_apocalyptic_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[0]",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "post_apocalyptic_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[1].id",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "post_apocalyptic_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[1].mult",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "post_apocalyptic_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[1].name",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "post_apocalyptic_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[1].weight",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "post_apocalyptic_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[1]",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "post_apocalyptic_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[2].id",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "post_apocalyptic_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[2].mult",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "post_apocalyptic_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[2].name",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "post_apocalyptic_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[2].weight",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "post_apocalyptic_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA[2]",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "post_apocalyptic_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsA",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "post_apocalyptic_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[0].id",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "post_apocalyptic_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[0].mult",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "post_apocalyptic_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[0].name",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "post_apocalyptic_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[0].weight",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "post_apocalyptic_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[0]",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "post_apocalyptic_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[1].id",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "post_apocalyptic_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[1].mult",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "post_apocalyptic_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[1].name",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "post_apocalyptic_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[1].weight",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "post_apocalyptic_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB[1]",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "post_apocalyptic_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits.optionsB",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "post_apocalyptic_traits",
+          "classification": "semantic"
+        },
+        {
+          "sourcePath": "traits",
+          "destinationCollection": "character-traits",
+          "destinationRecordId": "post_apocalyptic_traits",
+          "classification": "semantic"
+        }
+      ],
+      "legacyPayload": {
+        "id": "post_apocalyptic",
+        "name": "Ruinborn Wasteland",
+        "genre": "Post-Apocalyptic / Survival & Salvage",
+        "description": "Scorched highways, sunken vaults, raider warlords, rare clean water/fuel, and fragile frontier settlements.",
+        "defaultRules": "Scarcity, radiation/hazards, and faction alliances dictate survival; every expedition is a calculated gamble.",
+        "narrationDirective": "Narrate with gritty wasteland survival realism: foreground scarcity of fuel/water/ammo, environmental hazards, makeshift gear, and tense settlement alliances.",
+        "lore": {
+          "premise": "Forty years after the Ashfall, cities lie in ruins and the sky is a permanent haze. Survivors live in enclaves, roaming crews and convoys, trading water, scrap and ammunition. Pre-collapse vaults and facilities hold both salvation and the secrets of what went wrong.",
+          "canon": [
+            "The Ashfall ended the old world; its cause is disputed (war, experiment, natural, unknown).",
+            "Water, clean food, fuel, medicine and ammunition are the real currencies; scrap is the working one.",
+            "Enclaves are walled communities with their own laws; convoys connect them; raiders prey on both.",
+            "Dead zones and toxic belts block travel; guides and filters are valuable.",
+            "Pre-collapse vaults, labs and caches remain, each with hazards and guards.",
+            "Mutated fauna and rare mutated humans exist; some survive what would kill others."
+          ],
+          "rules": [
+            "Scarcity is real; resources spent are gone and travel burns supplies.",
+            "Exposure, infection and injury have lasting effects without medicine.",
+            "Trust is rare; deals have terms, and betrayals have reasons.",
+            "Tech is scavenged and fragile; it breaks and needs parts.",
+            "Violence invites retaliation from crews and enclaves."
+          ],
+          "tone": "Bleak but human, with moments of hope",
+          "tropes": [
+            "Convoy escort",
+            "Vault expedition",
+            "Water raid",
+            "Enclave politics",
+            "Lone wanderer with a secret"
+          ]
+        },
+        "calendar": {
+          "minutesPerDay": 1440,
+          "daysPerYear": 365,
+          "startYear": 2148
+        },
+        "progression": {
+          "name": "Wasteland Tier",
+          "baseNeed": 100,
+          "stages": [
+            {
+              "name": "Scrap Drifter"
+            },
+            {
+              "name": "Road Scavenger"
+            },
+            {
+              "name": "Ruin Runner"
+            },
+            {
+              "name": "Warlord / Haven Warden"
+            },
+            {
+              "name": "Wasteland Legend"
+            }
+          ]
+        },
+        "traits": {
+          "labelA": "Wasteland Specialty",
+          "labelB": "Survival Edge",
+          "optionsA": [
+            {
+              "id": "tinker",
+              "name": "Scrap Tinker & Jury-Rigger",
+              "mult": 1.2,
+              "weight": 10
+            },
+            {
+              "id": "tracker",
+              "name": "Ash Tracker & Marksman",
+              "mult": 1.15,
+              "weight": 10
+            },
+            {
+              "id": "medic",
+              "name": "Field Medic & Chem-Brewer",
+              "mult": 1.15,
+              "weight": 9
+            }
+          ],
+          "optionsB": [
+            {
+              "id": "iron_gut",
+              "name": "Cast-Iron Stomach",
+              "mult": 1.15,
+              "weight": 10
+            },
+            {
+              "id": "cold_nerve",
+              "name": "Cold Wasteland Nerve",
+              "mult": 1.15,
+              "weight": 9
+            }
+          ]
+        },
+        "attributes": [
+          {
+            "id": "grit",
+            "name": "Grit & Endurance",
+            "base": 10
+          },
+          {
+            "id": "scavenging",
+            "name": "Salvage & Tech",
+            "base": 10
+          },
+          {
+            "id": "aim",
+            "name": "Marksmanship & Reflex",
+            "base": 10
+          },
+          {
+            "id": "streetwise",
+            "name": "Wasteland Streetwise",
+            "base": 10
+          }
+        ],
+        "resources": [
+          {
+            "id": "scrap",
+            "name": "Scrap & Parts",
+            "start": 80
+          },
+          {
+            "id": "rations",
+            "name": "Rations & Water",
+            "start": 12
+          },
+          {
+            "id": "fuel",
+            "name": "Fuel Cells",
+            "start": 5
+          }
+        ],
+        "factionRanks": [
+          "Drifter",
+          "Scavenger",
+          "Outrider",
+          "Quartermaster",
+          "Haven Chief"
+        ],
+        "origins": [
+          {
+            "name": "Bunker Outcast",
+            "stage": 0,
+            "resources": {
+              "scrap": 60,
+              "rations": 14
+            }
+          },
+          {
+            "name": "Convoy Mechanic",
+            "stage": 1,
+            "resources": {
+              "scrap": 150,
+              "rations": 10,
+              "fuel": 8
+            }
+          },
+          {
+            "name": "Ruin Diver",
+            "stage": 0,
+            "resources": {
+              "scrap": 110,
+              "rations": 8,
+              "fuel": 4
+            }
+          }
+        ]
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "post_apocalyptic",
+      "kind": "legacy-bundle",
+      "payload": {
+        "id": "post_apocalyptic",
+        "name": "Ruinborn Wasteland",
+        "genre": "Post-Apocalyptic / Survival & Salvage",
+        "description": "Scorched highways, sunken vaults, raider warlords, rare clean water/fuel, and fragile frontier settlements.",
+        "defaultRules": "Scarcity, radiation/hazards, and faction alliances dictate survival; every expedition is a calculated gamble.",
+        "narrationDirective": "Narrate with gritty wasteland survival realism: foreground scarcity of fuel/water/ammo, environmental hazards, makeshift gear, and tense settlement alliances.",
+        "lore": {
+          "premise": "Forty years after the Ashfall, cities lie in ruins and the sky is a permanent haze. Survivors live in enclaves, roaming crews and convoys, trading water, scrap and ammunition. Pre-collapse vaults and facilities hold both salvation and the secrets of what went wrong.",
+          "canon": [
+            "The Ashfall ended the old world; its cause is disputed (war, experiment, natural, unknown).",
+            "Water, clean food, fuel, medicine and ammunition are the real currencies; scrap is the working one.",
+            "Enclaves are walled communities with their own laws; convoys connect them; raiders prey on both.",
+            "Dead zones and toxic belts block travel; guides and filters are valuable.",
+            "Pre-collapse vaults, labs and caches remain, each with hazards and guards.",
+            "Mutated fauna and rare mutated humans exist; some survive what would kill others."
+          ],
+          "rules": [
+            "Scarcity is real; resources spent are gone and travel burns supplies.",
+            "Exposure, infection and injury have lasting effects without medicine.",
+            "Trust is rare; deals have terms, and betrayals have reasons.",
+            "Tech is scavenged and fragile; it breaks and needs parts.",
+            "Violence invites retaliation from crews and enclaves."
+          ],
+          "tone": "Bleak but human, with moments of hope",
+          "tropes": [
+            "Convoy escort",
+            "Vault expedition",
+            "Water raid",
+            "Enclave politics",
+            "Lone wanderer with a secret"
+          ]
+        },
+        "calendar": {
+          "minutesPerDay": 1440,
+          "daysPerYear": 365,
+          "startYear": 2148
+        },
+        "progression": {
+          "name": "Wasteland Tier",
+          "baseNeed": 100,
+          "stages": [
+            {
+              "name": "Scrap Drifter"
+            },
+            {
+              "name": "Road Scavenger"
+            },
+            {
+              "name": "Ruin Runner"
+            },
+            {
+              "name": "Warlord / Haven Warden"
+            },
+            {
+              "name": "Wasteland Legend"
+            }
+          ]
+        },
+        "traits": {
+          "labelA": "Wasteland Specialty",
+          "labelB": "Survival Edge",
+          "optionsA": [
+            {
+              "id": "tinker",
+              "name": "Scrap Tinker & Jury-Rigger",
+              "mult": 1.2,
+              "weight": 10
+            },
+            {
+              "id": "tracker",
+              "name": "Ash Tracker & Marksman",
+              "mult": 1.15,
+              "weight": 10
+            },
+            {
+              "id": "medic",
+              "name": "Field Medic & Chem-Brewer",
+              "mult": 1.15,
+              "weight": 9
+            }
+          ],
+          "optionsB": [
+            {
+              "id": "iron_gut",
+              "name": "Cast-Iron Stomach",
+              "mult": 1.15,
+              "weight": 10
+            },
+            {
+              "id": "cold_nerve",
+              "name": "Cold Wasteland Nerve",
+              "mult": 1.15,
+              "weight": 9
+            }
+          ]
+        },
+        "attributes": [
+          {
+            "id": "grit",
+            "name": "Grit & Endurance",
+            "base": 10
+          },
+          {
+            "id": "scavenging",
+            "name": "Salvage & Tech",
+            "base": 10
+          },
+          {
+            "id": "aim",
+            "name": "Marksmanship & Reflex",
+            "base": 10
+          },
+          {
+            "id": "streetwise",
+            "name": "Wasteland Streetwise",
+            "base": 10
+          }
+        ],
+        "resources": [
+          {
+            "id": "scrap",
+            "name": "Scrap & Parts",
+            "start": 80
+          },
+          {
+            "id": "rations",
+            "name": "Rations & Water",
+            "start": 12
+          },
+          {
+            "id": "fuel",
+            "name": "Fuel Cells",
+            "start": 5
+          }
+        ],
+        "factionRanks": [
+          "Drifter",
+          "Scavenger",
+          "Outrider",
+          "Quartermaster",
+          "Haven Chief"
+        ],
+        "origins": [
+          {
+            "name": "Bunker Outcast",
+            "stage": 0,
+            "resources": {
+              "scrap": 60,
+              "rations": 14
+            }
+          },
+          {
+            "name": "Convoy Mechanic",
+            "stage": 1,
+            "resources": {
+              "scrap": 150,
+              "rations": 10,
+              "fuel": 8
+            }
+          },
+          {
+            "name": "Ruin Diver",
+            "stage": 0,
+            "resources": {
+              "scrap": 110,
+              "rations": 8,
+              "fuel": 4
+            }
+          }
+        ]
+      },
+      "provenance": {
+        "legacyId": "post_apocalyptic",
+        "legacyCategory": "legacy-preset",
+        "sourceFile": "data/presets.js",
+        "snapshotFile": "legacy-presets/post_apocalyptic.json",
+        "sourcePath": "",
+        "sourceHash": "9971a4f3a6689de3aace9fa1c0f31e64e7f6ec9d3b686ddc6cdefa60834d5022"
+      }
+    },
+    "sourceHash": "2ba759b070780484537a89d32d3927b17969c7151068faf5f25e226083f283eb",
+    "sourcePayloadHash": "9971a4f3a6689de3aace9fa1c0f31e64e7f6ec9d3b686ddc6cdefa60834d5022",
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "legacy-presets",
+      "sourceFile": "post_apocalyptic.json",
+      "sourceFields": [
+        "attributes",
+        "calendar",
+        "defaultRules",
+        "description",
+        "factionRanks",
+        "genre",
+        "id",
+        "lore",
+        "name",
+        "narrationDirective",
+        "origins",
+        "progression",
+        "resources",
+        "traits"
+      ],
+      "fieldMappingCount": 134,
+      "fieldMappingClassification": {
+        "semantic": 111,
+        "preserved": 23
+      }
+    },
+    "rawLegacyAliases": [
+      "post_apocalyptic"
+    ],
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "composition",
+      "subtype": null,
+      "method": "source_defined_or_structured",
+      "confidence": "high",
+      "sourceEvidence": {
+        "explicitPayloadFields": [
+          "attributes",
+          "progression",
+          "resources"
+        ],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-dependencies",
+        "validate-composition",
+        "compose-deterministically",
+        "emit-conflict-diagnostics"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": false
+    },
+    "mechanizationSourceHash": "94f990fc928ae51e31bb081913bf67b59bbead862ed229b0b9c7bbe799c47975"
+  }
+}

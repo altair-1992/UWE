@@ -1,0 +1,162 @@
+{
+  "id": "content.cheat-presets.cl14",
+  "type": "cheat-preset",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Devour / Absorb",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "cheat-presets"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/cheat-presets/cl14.json",
+    "legacyIds": [
+      "cheat-presets:cl14"
+    ],
+    "legacyCategory": "cheat-presets",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "No geographic structure or spatial mechanics are inferred beyond source fields.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "cheatPreset": {
+      "name": "Devour / Absorb",
+      "category": "Body & Blood",
+      "limits": "Absorbed traits can taint you; hunger grows with power",
+      "stages": [
+        "Taste",
+        "Feed",
+        "Digest",
+        "Hunger",
+        "Devourer"
+      ],
+      "details": {
+        "overview": "The protagonist can absorb energy, matter, traits or abilities from external sources.",
+        "capabilities": "Consume, store, digest, purify, convert or selectively integrate eligible substances or traits.",
+        "activation": "Define valid targets, contact requirements, consent, preparation and digestion time.",
+        "progression": "Increase capacity, purity, selectivity, compatibility or the range of absorbable sources.",
+        "resources": "Requires suitable matter or energy; storage and digestion may have finite limits.",
+        "risks": "Toxicity, foreign instincts, corruption, incompatible traits, hunger or permanent changes.",
+        "hooks": "Specify what cannot be absorbed and whether absorbed minds or identities remain."
+      },
+      "customFields": {
+        "id": "cl14",
+        "cat": "Body & Blood",
+        "name": "Devour / Absorb",
+        "limits": "Absorbed traits can taint you; hunger grows with power",
+        "stages": [
+          "Taste",
+          "Feed",
+          "Digest",
+          "Hunger",
+          "Devourer"
+        ],
+        "details": {
+          "overview": "The protagonist can absorb energy, matter, traits or abilities from external sources.",
+          "capabilities": "Consume, store, digest, purify, convert or selectively integrate eligible substances or traits.",
+          "activation": "Define valid targets, contact requirements, consent, preparation and digestion time.",
+          "progression": "Increase capacity, purity, selectivity, compatibility or the range of absorbable sources.",
+          "resources": "Requires suitable matter or energy; storage and digestion may have finite limits.",
+          "risks": "Toxicity, foreign instincts, corruption, incompatible traits, hunger or permanent changes.",
+          "hooks": "Specify what cannot be absorbed and whether absorbed minds or identities remain."
+        }
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "cl14",
+      "kind": "cheat-template",
+      "payload": {
+        "id": "cl14",
+        "cat": "Body & Blood",
+        "name": "Devour / Absorb",
+        "limits": "Absorbed traits can taint you; hunger grows with power",
+        "stages": [
+          "Taste",
+          "Feed",
+          "Digest",
+          "Hunger",
+          "Devourer"
+        ],
+        "details": {
+          "overview": "The protagonist can absorb energy, matter, traits or abilities from external sources.",
+          "capabilities": "Consume, store, digest, purify, convert or selectively integrate eligible substances or traits.",
+          "activation": "Define valid targets, contact requirements, consent, preparation and digestion time.",
+          "progression": "Increase capacity, purity, selectivity, compatibility or the range of absorbable sources.",
+          "resources": "Requires suitable matter or energy; storage and digestion may have finite limits.",
+          "risks": "Toxicity, foreign instincts, corruption, incompatible traits, hunger or permanent changes.",
+          "hooks": "Specify what cannot be absorbed and whether absorbed minds or identities remain."
+        }
+      },
+      "provenance": {
+        "legacyId": "14",
+        "legacyCategory": "legacy-cheat-template",
+        "sourceFile": "data/cheat-library.js",
+        "snapshotFile": "cheats/14.json",
+        "sourcePath": "",
+        "sourceHash": "2aaecd5d38e68aeada5b0e2788d66fbe5a7e1f4e81a56a4e18e50275605176da"
+      }
+    },
+    "sourceHash": "5a34cc7fb181eb8bedfcc75d96626addb3e5d87c140b9a6cd500870942e0ce9c",
+    "sourcePayloadHash": "2aaecd5d38e68aeada5b0e2788d66fbe5a7e1f4e81a56a4e18e50275605176da",
+    "legacyAliases": [
+      "14"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "cheat-presets",
+      "sourceFile": "cl14.json",
+      "sourceFields": [
+        "cat",
+        "details",
+        "id",
+        "limits",
+        "name",
+        "stages"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "player-modifier",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "validate-permission-and-scope",
+        "apply-bounded-modifier",
+        "record-modifier-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": true,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "584900db374cf4cb3c5533486e9a9f4c9248e1b45f2efee833c9036d79115697"
+  }
+}

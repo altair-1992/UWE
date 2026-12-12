@@ -1,0 +1,108 @@
+{
+  "id": "content.narrative-conventions.demonic_path_trope_2",
+  "type": "narrative-convention",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "name": "Karmic debt counter",
+  "description": "",
+  "tags": [
+    "legacy-migrated",
+    "narrative-conventions"
+  ],
+  "provenance": {
+    "origin": "legacy-content-library",
+    "sourceFile": "libraries/content/narrative-conventions/demonic_path_trope_2.json",
+    "legacyIds": [
+      "narrative-conventions:demonic_path_trope_2"
+    ],
+    "legacyCategory": "narrative-conventions",
+    "transformation": "h5.5f-world-narrative-adapter-v1",
+    "notes": [
+      "Narrative convention is narration-only; no simulation or character mechanics are inferred.",
+      "Complete source wrapper is preserved in extensions.migrationRecord."
+    ]
+  },
+  "dependencies": [],
+  "compatibility": {
+    "notes": [
+      "No foundation, variant, organization or location dependency is inferred unless explicitly represented in the preserved source payload."
+    ]
+  },
+  "contributions": {
+    "convention": {
+      "kind": "trope",
+      "value": "Karmic debt counter",
+      "label": "Karmic debt counter",
+      "application": "narrative-only",
+      "customFields": {
+        "type": "trope",
+        "value": "Karmic debt counter"
+      }
+    }
+  },
+  "status": "legacy-preserved",
+  "extensions": {
+    "migrationRecord": {
+      "id": "demonic_path_trope_2",
+      "kind": "definition",
+      "payload": {
+        "type": "trope",
+        "value": "Karmic debt counter"
+      },
+      "provenance": {
+        "legacyId": "demonic_path",
+        "legacyCategory": "legacy-variant",
+        "sourceFile": "data/preset-variants.js",
+        "snapshotFile": "variants/demonic_path.json",
+        "sourcePath": "lore.tropes.items[1]",
+        "sourceHash": "17d68498338ffecb57f53904eda6c016f46a046e6ac4f36e3e7ab8269ce675ce"
+      }
+    },
+    "sourceHash": "f6d6089e2ed421e7c1199e392c0ef14ec6bae16e1ffb3c80874234ad3a3536f7",
+    "sourcePayloadHash": "1590f40894446e533c42d2b7555409940afa7c9225b9ed536c4c5bec77d3e0bc",
+    "legacyAliases": [
+      "demonic_path"
+    ],
+    "adapter": {
+      "version": 1,
+      "sourceCollection": "narrative-conventions",
+      "sourceFile": "demonic_path_trope_2.json",
+      "sourceFields": [
+        "type",
+        "value"
+      ],
+      "unmappedPayloadFields": []
+    },
+    "mechanization": {
+      "contractVersion": "1.0.0",
+      "domain": "narrative",
+      "subtype": null,
+      "method": "designed_completion",
+      "confidence": "low",
+      "sourceEvidence": {
+        "explicitPayloadFields": [],
+        "keywordCandidates": {
+          "tags": [],
+          "candidateEffectFamilies": [],
+          "evidence": "no reliable effect cue found"
+        }
+      },
+      "executionLifecycle": [
+        "resolve-context-and-priority",
+        "compose-instruction-set",
+        "supply-narrative-context",
+        "record-narrative-use"
+      ],
+      "executionReadiness": "definition_ready_handler_required",
+      "unresolvedDesignDecisions": [],
+      "statePolicy": {
+        "mutatesCampaignState": false,
+        "mutationMustBeValidatedByEngine": true,
+        "aiMayNarrateButCannotCommit": true
+      },
+      "originalPayloadRetained": true,
+      "requiresReview": true
+    },
+    "mechanizationSourceHash": "1590f40894446e533c42d2b7555409940afa7c9225b9ed536c4c5bec77d3e0bc"
+  }
+}

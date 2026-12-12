@@ -1,0 +1,132 @@
+{
+  "legacyId": "forest_outlaw",
+  "category": "legacy-variant",
+  "sourceFile": "data/preset-variants.js",
+  "owners": [
+    "medieval"
+  ],
+  "payload": {
+    "id": "forest_outlaw",
+    "name": "Forest Outlaw",
+    "tagline": "The greenwood shelters those the law hangs.",
+    "worldName": "Thornmarch Kingdoms — Forest Outlaw",
+    "lore": {
+      "premise": "You live beyond the king’s law in the deep woods, poaching deer, waylaying tax wagons, and answering to no sheriff. The forest feeds you — if you know its secrets.",
+      "canon": {
+        "mode": "append",
+        "items": [
+          "Forest law protects the king's deer more than the peasant's life.",
+          "Outlaw bands survive on stolen coin, hidden caches, and sympathetic villagers.",
+          "A bounty on your head grows with every tax wagon you stop."
+        ]
+      },
+      "rules": {
+        "mode": "append",
+        "items": [
+          "Poaching royal deer carries mutilation or the gallows.",
+          "Moving through greenwood without a guide means getting lost — or caught."
+        ]
+      },
+      "tone": "Greenwood banditry, poaching, bounty on your head.",
+      "tropes": {
+        "mode": "append",
+        "items": [
+          "Forest outlaw band",
+          "Royal deer poaching",
+          "Hidden forest cache"
+        ]
+      }
+    },
+    "traits": {
+      "labelA": "Bandit Role",
+      "labelB": "Woodcraft",
+      "optionsA": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "longbow_poacher",
+            "name": "Greenwood Longbow Poacher",
+            "mult": 1.25,
+            "weight": 6
+          },
+          {
+            "id": "bush_raider",
+            "name": "Tax Wagon Raider",
+            "mult": 1.2,
+            "weight": 7
+          }
+        ]
+      },
+      "optionsB": {
+        "mode": "append",
+        "items": [
+          {
+            "id": "tracker_ranger",
+            "name": "Woodland Tracker",
+            "mult": 1.1,
+            "weight": 12
+          },
+          {
+            "id": "outlaw_captain",
+            "name": "Bandit Camp Captain",
+            "mult": 1.15,
+            "weight": 9
+          }
+        ]
+      }
+    },
+    "origins": {
+      "mode": "append",
+      "items": [
+        {
+          "name": "Poacher’s Son",
+          "stage": 0,
+          "resources": {
+            "silver": 10
+          }
+        },
+        {
+          "name": "Declared Outlaw Knight",
+          "stage": 1,
+          "resources": {
+            "silver": 150,
+            "levies": 3
+          }
+        }
+      ]
+    },
+    "pool": {
+      "bodies": [
+        "Lean Ranger Frame",
+        "Greenwood Hardened Build"
+      ],
+      "aptitudes": [
+        "Longbow & Poacher Snare",
+        "Greenwood Tracking & Lore"
+      ],
+      "techniques": [
+        "Longbow Volley Shot",
+        "Forest Ambush & Vanish"
+      ],
+      "professions": [
+        "Forest Outlaw",
+        "Poacher & Trapper"
+      ],
+      "regions": [
+        "Royal Greenwood",
+        "Sheriff Wood March"
+      ],
+      "places": [
+        "Hidden Outlaw Camp",
+        "Forest Shrine Clearing"
+      ]
+    },
+    "skin": {
+      "badge": "🏹",
+      "titles": {
+        "start": "Forest Outlaw"
+      }
+    },
+    "mainId": "medieval"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "phase": "H5.6l",
+  "version": 1,
+  "principle": "Reusable definitions are integrated by stable IDs and typed relationships; campaign-specific relationships are created during campaign composition and are never fabricated during library registration.",
+  "domains": [
+    {"id":"character-identity","packages":["species","lineage","character-origin"],"consumers":["character-creation","character-state","campaign-initialization"],"relationshipContracts":["species-lineage-compatibility","origin-selection-constraints","origin-starting-state"]},
+    {"id":"character-capabilities","packages":["skill","ability","profession"],"consumers":["character-state","progression-engine","effect-system"],"relationshipContracts":["profession-skill-proficiency","ability-effect-handler","ability-requirement-and-scaling","progression-unlock"]},
+    {"id":"institutions","packages":["organization","organization-rank-ladder"],"consumers":["faction-engine","npc-engine","world-simulation"],"relationshipContracts":["membership","rank-authority","leadership-succession","territory-control","resource-ownership","diplomacy"]},
+    {"id":"geography","packages":["world-region","world-location"],"consumers":["atlas-engine","travel-engine","world-simulation"],"relationshipContracts":["region-location-containment","neighbor-and-route","access-control","ownership-and-condition"]},
+    {"id":"world-activity","packages":["event-encounter","organization","world-location","world-region"],"consumers":["event-engine","encounter-engine","world-simulation"],"relationshipContracts":["trigger-condition","target-and-location","validated-outcome","event-history","autonomous-simulation"]},
+    {"id":"campaign-opening","packages":["character-origin","starting-scenario","world-location","world-region","organization","event-encounter"],"consumers":["campaign-builder","creation-studio","campaign-state"],"relationshipContracts":["opening-location","starting-faction","initial-event","continuity-validation"]}
+  ],
+  "referencePolicy": {
+    "libraryRegistration": "Only explicit package dependencies and declared references are validated at library registration. Empty reference arrays are valid for reusable templates.",
+    "campaignComposition": "Required concrete references must be resolved when a campaign selects a scenario, origin, organization, location, event or other context-dependent package.",
+    "unresolvedReference": "Fail closed for required references; optional references produce diagnostics and may remain unbound.",
+    "noFabrication": "No coordinates, population values, rulers, faction membership, routes, events or character ties are invented to make a template appear connected."
+  },
+  "activationTiers": {
+    "catalogued-experimental": "Schema-valid, registered and available for inspection/testing; not campaign-selectable by default.",
+    "campaign-ready": "Requires explicit review approval, resolved campaign context, valid dependencies and supported runtime handlers.",
+    "legacy-review-required": "Generated completion has requiresReview=true; excluded from campaign-ready activation until reviewed."
+  }
+}
