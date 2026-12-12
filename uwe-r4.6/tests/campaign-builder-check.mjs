@@ -46,7 +46,16 @@ const preset = {
 const draft = {
   variantId: 'Standard', worldName: 'My World', presetLabel: 'Adventure', name: 'Mira Vale', age: 21,
   originName: 'Newcomer', body: 'Human', aptitude: 'Clever', profession: 'Scout', archetype: 'Curious',
-  region: 'North March', place: 'Greyhaven', startingSpouse: 'Alex Rowan', startingBondName: 'Alex Rowan',
+  region: 'North March', place: 'Greyhaven', realmDanger:'High',
+  factionName:'Northwatch Guild', factionRank:'Senior', factionStance:'Trusted',
+  startingSpouse: 'Alex Rowan', startingBondName: 'Alex Rowan', startingAsset:'The Greyhaven Trading Post',
+  characterAffiliations:[{id:'aff-northwatch',name:'Northwatch Guild',type:'Guild',role:'Senior Scout',status:'Member'}],
+  protagonistRelationships:[{id:'rel-tamsin',targetCharacterId:'character:companion-test',type:'Trusted Ally'}],
+  characterResources:{entries:[
+    {id:'resource:coins',name:'Silver Crowns',kind:'currency',category:'Currency',amount:'125',quantity:125},
+    {id:'resource:mill',name:'Old Mill',kind:'asset',category:'Property',value:'500',income:10,upkeep:2,quantity:1},
+    {id:'resource:signet',name:'Guild Signet',kind:'possession',category:'Equipment',quantity:1}
+  ],notes:'Inherited expedition supplies.'},
   worldPremise: 'An unsettled frontier.', openingNotes: 'Begin at dawn.',
   extras: { origin_detail: 'Raised near the old road' },
   importedLore: [{ id: 'lore-new', title: 'New lore' }],
@@ -58,6 +67,20 @@ const { build, context } = loadBuilder();
 const result = build(draft, preset, 'custom', [{ id: 'lore-old', title: 'Existing lore' }]);
 
 assert.equal(result.freshState.char.name, 'Mira Vale');
+assert.equal(result.freshState.options.faction,'Northwatch Guild');
+assert.equal(result.freshState.options.factionRank,'Senior');
+assert.equal(result.freshState.char.loc,'Greyhaven');
+assert.equal(result.freshState.atlas.places.start.region,'North March');
+assert.equal(result.freshState.atlas.places.start.danger,'High');
+assert.ok(result.freshState.char.characterProfile.affiliations.some(item=>item.name==='Northwatch Guild'));
+assert.ok(result.freshState.char.characterProfile.relationships.some(item=>item.targetCharacterId==='character:companion-test'));
+assert.equal(result.freshState.char.characterProfile.resources.entries.length,3);
+assert.equal(result.freshState.char.res.currency_resource_coins,125);
+assert.ok(result.freshState.economy.assets.some(item=>item.name==='Old Mill'&&item.incomePerCycle===10));
+assert.ok(result.freshState.inventory.items.some(item=>item.name==='Guild Signet'));
+assert.ok(result.freshState.economy.assets.some(item=>item.name==='The Greyhaven Trading Post'));
+assert.ok(result.beginPrompt.includes('Begin at dawn.'));
+
 assert.equal(result.freshState.party.companions.length,1);
 assert.equal(result.freshState.party.companions[0].control,'ai');
 assert.equal(result.freshState.party.companions[0].identity.name,'Tamsin Ashford');
