@@ -54,13 +54,18 @@
 - Kept the legacy `abilities` stage identifier mapped to `progression` for compatibility.
 - Added regression assertions that reject the old renderer alias and verify semantic ownership.
 
+### Increment 7 — Complete semantic renderer and guidance coverage
+- Added explicit regression assertions for Protagonist Archetype, Character Identity & Background and Review & Launch destinations.
+- Verified the legacy `abilities` and `opening` stage IDs still map to semantic destinations.
+- Updated stage navigation hints so Starting Situation, Special Advantages and Narrative Configuration describe their current field ownership accurately.
+
 ## Verification
 
-**Successful integrated run:** [48957187629](https://github.com/altair-1992/UWE/actions/runs/48957187629).
+**Successful integrated run:** [48957381510](https://github.com/altair-1992/UWE/actions/runs/48957381510).
 
 - RGS regression: 35 passed, 0 accepted baseline exceptions, 0 unaccepted failures.
 - Creation Studio and modifier preset contract checks passed.
-- Phase I3 Increment 3, 4, 5 and 6 semantic ownership checks passed.
+- Phase I3 Increment 3 through 7 semantic ownership checks passed.
 - Playwright Chromium loaded the standalone HTML over local HTTP; application boot, local storage, ten-stage navigation, Narrative Configuration/Starting Situation ownership and modifier preset dropdown checks passed.
 - Standalone HTML and complete source ZIP packaging passed; artifact upload succeeded.
 
@@ -74,4 +79,4 @@
 
 ## Exit assessment
 
-Increment 5, Increment 6 and the Playwright browser smoke checks passed in the integrated run above. Phase I3 remains open pending broader end-to-end acceptance across creation modes, persistence and mobile/WebView. Phase I and Phase R final acceptance remain open.
+Increments 5, 6 and 7 and the Playwright browser smoke checks passed in the integrated run above. Phase I3 remains open pending broader end-to-end acceptance across creation modes, persistence and mobile/WebView. Phase I and Phase R final acceptance remain open.
