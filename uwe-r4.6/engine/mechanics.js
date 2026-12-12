@@ -63,21 +63,36 @@
       const focused = /\b(train|practice|meditat|cultivat|study|research|learn)\b/.test(low);
       const applied = /\b(fight|spar|duel|attack|strike|cast|channel|craft|forge|brew|negotiate|bargain|heal|hunt|track|sneak|pickpocket)\b/.test(low);
       if (!focused && !applied) return [];
-      const skills = Array.isArray(S?.char?.characterProfile?.skills) ? S.char.characterProfile.skills : [];
-      const matches = skills.filter(skill => {
-        const id = String(skill?.id || '').trim();
-        const name = String(skill?.name || '').trim();
-        const acquisition = skill?.acquisitionState;
-        if (!id || !name || !['starting', undefined, null, ''].includes(acquisition)) return false;
-        return text.includes('[skill:' + id + ']') || low.includes(name.toLowerCase());
-      });
+      // Practice can be attributed to any active party member, but only when the
+      // player explicitly names that member's skill. Never infer a companion action.
+      const partyProfiles = [
+        ...(Array.isArray(S?.party?.playerControlled) ? S.party.playerControlled : []),
+        ...(Array.isArray(S?.party?.companions) ? S.party.companions : [])
+      ];
+      const profiles = [
+        { id: 'character:protagonist', profile: S?.char?.characterProfile },
+        ...partyProfiles.filter(profile => profile?.id && profile.id !== 'character:protagonist')
+          .map(profile => ({ id: String(profile.id), profile }))
+      ].filter(item => item.profile && Array.isArray(item.profile.skills));
       const events = [];
-      for (const skill of matches) {
-        const result = recordUweSkillPractice(S, { ...skill, acquisitionState: skill.acquisitionState || 'starting' }, {
-          amount: focused ? 5 : 2, source: 'player_gameplay_action'
+      for (const owner of profiles) {
+        const matches = owner.profile.skills.filter(skill => {
+          const id = String(skill?.id || '').trim();
+          const name = String(skill?.name || '').trim();
+          const acquisition = skill?.acquisitionState;
+          if (!id || !name || !['starting', undefined, null, ''].includes(acquisition)) return false;
+          return text.includes('[skill:' + id + ']') || low.includes(name.toLowerCase());
         });
-        if (result?.event) events.push(result.event);
-        if (result?.advanced) log.push('skill-mastery:' + String(skill.name || skill.id));
+        for (const skill of matches) {
+          const result = recordUweSkillPractice(S, { ...skill, acquisitionState: skill.acquisitionState || 'starting' }, {
+            ownerId: owner.id, amount: focused ? 5 : 2, source: 'player_gameplay_action'
+          });
+          if (result?.event) events.push(result.event);
+          if (result?.advanced) {
+            const ownerName = String(owner.profile.name || owner.profile.identity?.name || owner.id);
+            log.push('skill-mastery:' + ownerName + ':' + String(skill.name || skill.id));
+          }
+        }
       }
       return events;
     }
