@@ -69,7 +69,7 @@ assert.ok(mechanics.includes('result?.advancementEvent'), 'skill adapter returns
 assert.ok(mechanics.includes("'skill_mastery:' + String(skill.id) + ':' + String(result.track.level)"), 'mastery thresholds award deterministic skill-specific achievement IDs');
 assert.ok(mechanics.includes('awardUweProgressionAchievement(S, achievementId'), 'gameplay mastery events invoke the explicit achievement adapter');
 assert.ok(turns.includes("item?.type === 'stage_advanced'"), 'completed turns detect mastery advancement events');
-assert.ok(turns.includes("notify(event.description || 'A skill mastery stage advanced.', 'success')"), 'mastery advancement produces an in-game success notification');
+assert.ok(turns.includes("notify(event.description || (event.metadata?.abilityId ? 'A new ability has been unlocked.' : 'A skill mastery stage advanced.'), 'success')"), 'mastery advancement and ability unlocks produce in-game success notifications');
 assert.ok(turns.includes("item?.metadata?.abilityId"), 'newly unlocked abilities are surfaced through gameplay notifications');
 assert.ok(prompt.includes('canUweCharacterUseAbility(c.characterProfile, a.id)'), 'narration receives authoritative ability availability');
 assert.ok(prompt.includes('Only use abilities marked AVAILABLE'), 'locked abilities are explicitly prohibited in narration');
