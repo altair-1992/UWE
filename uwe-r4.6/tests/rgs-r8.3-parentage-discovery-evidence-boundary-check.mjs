@@ -1,0 +1,21 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import vm from 'node:vm';
+import { fileURLToPath } from 'node:url';
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
+const modules=['engine/relationship-schema.js','engine/relationship-events.js','engine/relationship-graph.js','engine/genealogy-engine.js','engine/relationship-knowledge.js','engine/relationship-rumours.js'];
+const source=modules.map(file=>fs.readFileSync(path.join(root,file),'utf8')).join('\\n');
+const context={Date,Math,String,Number,Object,Array,Set,Map,WeakMap,JSON};vm.createContext(context);
+vm.runInContext(`${source}\\n;globalThis.api={rgsNormalizeState,rgsRecordEvidence,rgsRecordParentageDiscovery,rgsGetKnowledge};`,context);
+const a=context.api,S={t:1,char:{name:'P'},rel:{},npcRecords:{},party:{playerControlled:[],companions:[]}};
+for(const id of ['custodian','child','outsider']){S.rel[id]={name:id};S.npcRecords[id]={id,name:id};}
+a.rgsNormalizeState(S);
+a.rgsRecordEvidence(S,{id:'sealed',factId:'parentage:child',description:'Secret birth record',secrecy:'secret',recordedByCharacterId:'custodian'},{actorCharacterId:'custodian',eventId:'ev-sealed'});
+a.rgsRecordEvidence(S,{id:'public',factId:'parentage:child',description:'Public registry',secrecy:'public'},{actorCharacterId:'custodian',eventId:'ev-public'});
+assert.equal(a.rgsRecordParentageDiscovery(S,{factId:'parentage:child',characterIds:['outsider'],evidenceIds:['sealed']},{eventId:'ev-denied'}).reason,'discovery_evidence_access_not_authorized');
+assert.equal(a.rgsGetKnowledge(S,'outsider','parentage:child'),null,'denied discovery must not create knowledge');
+assert.equal(a.rgsRecordParentageDiscovery(S,{factId:'parentage:other-child',characterIds:['outsider'],evidenceIds:['public']},{eventId:'ev-mismatch'}).reason,'discovery_evidence_fact_mismatch');
+assert.equal(a.rgsRecordParentageDiscovery(S,{factId:'parentage:child',characterIds:['outsider'],evidenceIds:['public']},{eventId:'ev-public-discovery'}).ok,true);
+assert.equal(a.rgsGetKnowledge(S,'outsider','parentage:child').state,'known');
+console.log('PASS RGS R8.3 parentage discovery evidence access and fact-scope boundary.');
