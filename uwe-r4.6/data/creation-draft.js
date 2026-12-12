@@ -480,6 +480,77 @@ function instantiateCampaignCreationTemplate(template, options = {}) {
   });
 }
 
+
+const UWE_CREATION_DRAFT_STORAGE_PREFIX = 'uwe_creation_draft_';
+const UWE_CREATION_TEMPLATE_STORAGE_PREFIX = 'uwe_creation_template_';
+
+function creationDraftStorageKey(draftId) {
+  return UWE_CREATION_DRAFT_STORAGE_PREFIX + String(draftId || '').replace(/[^a-zA-Z0-9:_-]/g, '_').slice(0, 180);
+}
+function creationTemplateStorageKey(templateId) {
+  return UWE_CREATION_TEMPLATE_STORAGE_PREFIX + String(templateId || '').replace(/[^a-zA-Z0-9:_-]/g, '_').slice(0, 180);
+}
+async function persistCreationDraftEnvelope(envelope) {
+  const issues = validateCreationDraftEnvelope(envelope);
+  if (issues.length) throw new Error(issues.map(issue => issue.message).join(' '));
+  if (typeof put !== 'function') throw new Error('UWE storage is unavailable; draft was not saved.');
+  const record = { k: creationDraftStorageKey(envelope.draftId), v: uweCreationClone(envelope) };
+  await put('kv', record);
+  return uweCreationClone(record.v);
+}
+async function loadCreationDraftEnvelope(draftId) {
+  if (typeof get !== 'function') throw new Error('UWE storage is unavailable; saved drafts cannot be loaded.');
+  const record = await get('kv', creationDraftStorageKey(draftId));
+  if (!record?.v) return null;
+  const issues = validateCreationDraftEnvelope(record.v);
+  if (issues.length) throw new Error('Saved creation draft is invalid: ' + issues.map(issue => issue.message).join(' '));
+  return uweCreationClone(record.v);
+}
+async function listCreationDraftEnvelopes() {
+  if (typeof all !== 'function') throw new Error('UWE storage is unavailable; saved drafts cannot be listed.');
+  const records = await all('kv');
+  return records.filter(row => String(row?.k || '').startsWith(UWE_CREATION_DRAFT_STORAGE_PREFIX) && row?.v)
+    .map(row => row.v).filter(envelope => validateCreationDraftEnvelope(envelope).length === 0)
+    .sort((a, b) => String(b.updatedAt || '').localeCompare(String(a.updatedAt || '')))
+    .map(uweCreationClone);
+}
+async function deleteCreationDraftEnvelope(draftId) {
+  if (typeof del !== 'function') throw new Error('UWE storage is unavailable; saved draft cannot be deleted.');
+  await del('kv', creationDraftStorageKey(draftId));
+  return true;
+}
+async function saveCreationDraftCheckpoint(envelope, label = 'Checkpoint', options = {}) {
+  const result = createCreationDraftCheckpoint(envelope, label, options);
+  await persistCreationDraftEnvelope(result.envelope);
+  return result;
+}
+async function persistCampaignCreationTemplate(template) {
+  if (!template || template.schema !== 'uwe.creation-template' || template.schemaVersion !== 1 || !template.templateId || !template.payload || typeof template.payload !== 'object')
+    throw new Error('Campaign creation template is invalid or unsupported.');
+  if (typeof put !== 'function') throw new Error('UWE storage is unavailable; template was not saved.');
+  await put('kv', { k: creationTemplateStorageKey(template.templateId), v: uweCreationClone(template) });
+  return uweCreationClone(template);
+}
+async function loadCampaignCreationTemplate(templateId) {
+  if (typeof get !== 'function') throw new Error('UWE storage is unavailable; saved templates cannot be loaded.');
+  const record = await get('kv', creationTemplateStorageKey(templateId));
+  const template = record?.v;
+  if (!template || template.schema !== 'uwe.creation-template' || template.schemaVersion !== 1 || !template.payload || typeof template.payload !== 'object')
+    return null;
+  return uweCreationClone(template);
+}
+async function listCampaignCreationTemplates() {
+  if (typeof all !== 'function') throw new Error('UWE storage is unavailable; saved templates cannot be listed.');
+  const records = await all('kv');
+  return records.filter(row => String(row?.k || '').startsWith(UWE_CREATION_TEMPLATE_STORAGE_PREFIX) && row?.v?.schema === 'uwe.creation-template')
+    .map(row => row.v).sort((a, b) => String(b.createdAt || '').localeCompare(String(a.createdAt || ''))).map(uweCreationClone);
+}
+async function deleteCampaignCreationTemplate(templateId) {
+  if (typeof del !== 'function') throw new Error('UWE storage is unavailable; saved template cannot be deleted.');
+  await del('kv', creationTemplateStorageKey(templateId));
+  return true;
+}
+
 // Keep the envelope's payload reference synchronized with the existing shared
 // draft object. This bridge is deliberately transitional and does not persist
 // campaign data or introduce a second mutable draft store.
