@@ -242,4 +242,34 @@ const makeState = () => ({
   console.log('PASS I5.2 runtime NPC development: enabled training advances to the next configured stage and records provenance');
 }
 
+// World elapsed-time integration advances the campaign-owned RGS social cycle once.
+{
+  const state = makeState();
+  state.rgs = { socialSimulation: {} };
+  const callsBefore = simApi.rgsCalls.length;
+  simApi.simulateWorldElapsed(state, 1440, {
+    backgroundSimRate: 24,
+    rgsMaxEventsPerCycle: 7,
+    rgsMaxReactionsPerCycle: 9,
+    rgsMaxCascadeObservers: 11
+  });
+  assert.equal(simApi.rgsCalls.length, callsBefore + 1, 'RGS social cycle is invoked once for the elapsed-time operation');
+  const options = simApi.rgsCalls.at(-1);
+  assert.equal(options.maxEvents, 7);
+  assert.equal(options.maxReactions, 9);
+  assert.equal(options.maxCascadeObservers, 11);
+  assert.equal(options.timestamp, '1440');
+  assert.equal(state.rgs.socialSimulation.lastWorldMinute, 1440);
+  assert.deepEqual(JSON.parse(JSON.stringify(state.rgs.socialSimulation.lastWorldCycleSummary)), {
+    processedEvents: 2, reactionsCreated: 3, cursor: 'rgs-cursor-2', cycles: 1
+  });
+  const callsAfterEnabled = simApi.rgsCalls.length;
+  simApi.simulateWorldElapsed(state, 2880, {
+    backgroundSimRate: 24,
+    relationshipSocialSimulation: false
+  });
+  assert.equal(simApi.rgsCalls.length, callsAfterEnabled, 'RGS cycle can be explicitly disabled');
+  console.log('PASS I5.4 runtime RGS bridge: bounded cycle options, timestamp and summary persist; explicit disable is respected');
+}
+
 console.log('I5 runtime simulation and composition checks complete.');
