@@ -2,7 +2,7 @@
 
 **Branch:** `src-r4.6`  
 **Scope:** I5.2 runtime simulation validation and I5.3 modifier composition validation  
-**Status:** Implemented; latest full CI run pending at report time.
+**Status:** Implemented and automated CI accepted on 2026-12-12.
 
 ## Runtime tests added
 
@@ -35,7 +35,15 @@ Run 237 (commit `21bf60ac055bf889ace7eb8199cdad43fa2d7c74`) passed:
 - IndexedDB transaction/reconnect, multi-context upgrade/recovery, and cross-tab save conflict checks.
 - Standalone app and source archive packaging/upload.
 
-Run 237 predates the monotonic-time source fix and its added regression case. A new workflow run is required to validate the latest commit before treating Batch 2 as fully accepted.
+Run 241 (commit `950e57451fa382ed1586582d00aa74fcaac62bce`) passed after the monotonic-time fix and regression case were included. All workflow steps completed successfully, including packaging.
+
+## Confirmed latest CI result
+
+- Workflow run: [UWE RGS source build #241](https://github.com/altair-1992/UWE/actions/runs/48980414254)
+- RGS regression: 35 passed, 0 accepted baseline exceptions, 0 unaccepted failures.
+- I5 source contracts and runtime fixtures: passed.
+- Standalone build, headless Chromium smoke, native IndexedDB, multi-context upgrade/recovery, and cross-tab save-conflict checks: passed.
+- Artifact: `UWE-v2.0-beta2-Phase-I5-Integration-build` (20,024,092 bytes; expires 2027-01-11).
 
 ## Remaining I5.2/I5.3 work
 
