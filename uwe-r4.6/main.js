@@ -2091,6 +2091,32 @@
       return payload;
     }
 
+    async function persistCurrentCreationDraft(draft, mode, quiet = true) {
+      const state = app.state;
+      const snapshot = JSON.stringify(draft);
+      if (state._creationDraftAutosaveSnapshot === snapshot) return false;
+      let envelope = syncCreationDraftEnvelope(state, draft, mode);
+      envelope = reviseCreationDraftEnvelope(envelope, { payload: draft }, { now: new Date().toISOString() });
+      envelope.payload = draft;
+      state._creationDraftEnvelope = envelope;
+      await persistCreationDraftEnvelope(envelope);
+      state._creationDraftAutosaveSnapshot = snapshot;
+      state._creationDraftAutosaveError = null;
+      state._creationDraftAutosaveAt = envelope.updatedAt;
+      if (!quiet) notify('Creation draft saved.');
+      return true;
+    }
+    function scheduleCreationDraftAutosave(draft, mode) {
+      if (app._creationDraftAutosaveTimer) clearTimeout(app._creationDraftAutosaveTimer);
+      app._creationDraftAutosaveTimer = setTimeout(async () => {
+        try { await persistCurrentCreationDraft(draft, mode, true); }
+        catch (error) {
+          app.state._creationDraftAutosaveError = error?.message || String(error);
+          console.warn('[CreationDraft] Autosave failed:', error);
+        }
+      }, 900);
+    }
+
     function renderCreationDraftLifecycleTools(draft) {
       const mode = app.setupMode === 'advanced' ? 'custom' : app.setupMode === 'ai' ? 'ai_assisted' : 'guided';
       const section = h('section', { class: 'card uwe-draft-lifecycle-tools' },
@@ -2101,9 +2127,7 @@
           h('button', { type: 'button', class: 'btn g', onclick: async event => {
             const button = event.currentTarget; button.disabled = true;
             try {
-              const envelope = syncCreationDraftEnvelope(app.state, draft, mode);
-              await persistCreationDraftEnvelope(envelope);
-              notify('Creation draft saved.');
+              await persistCurrentCreationDraft(draft, mode, false);
             } catch (error) { notify(error?.message || String(error), 'error'); }
             finally { button.disabled = false; }
           } }, 'Save draft'),
@@ -2117,6 +2141,7 @@
               const selected = drafts[Number(choice) - 1];
               if (!selected) { notify('That draft number is not valid.', 'error'); return; }
               applyLoadedCreationDraftEnvelope(selected);
+              app.state._creationDraftAutosaveSnapshot = JSON.stringify(app.state._setupDraft);
               app.paint();
               notify('Saved creation draft loaded.');
             } catch (error) { notify(error?.message || String(error), 'error'); }
@@ -2148,6 +2173,7 @@
               if (!selected) { notify('That checkpoint number is not valid.', 'error'); return; }
               const restored = restoreCreationDraftCheckpoint(envelope, selected.checkpointId);
               applyLoadedCreationDraftEnvelope(restored);
+              app.state._creationDraftAutosaveSnapshot = JSON.stringify(app.state._setupDraft);
               app.paint();
               notify('Checkpoint restored.');
             } catch (error) { notify(error?.message || String(error), 'error'); }
@@ -2176,6 +2202,7 @@
               if (!selected) { notify('That template number is not valid.', 'error'); return; }
               const loaded = instantiateCampaignCreationTemplate(selected, { mode });
               applyLoadedCreationDraftEnvelope(loaded);
+              app.state._creationDraftAutosaveSnapshot = JSON.stringify(app.state._setupDraft);
               app.paint();
               notify('Campaign template loaded into a new draft.');
             } catch (error) { notify(error?.message || String(error), 'error'); }
@@ -2872,6 +2899,19 @@
       );
       box.append(reviewToggle);
       if (app._creationReviewOpen || app._creationProposal) box.append(renderCreationReviewCard(draft, preset));
+      box.addEventListener('input', () => scheduleCreationDraftAutosave(draft, mode));
+      box.addEventListener('change', () => scheduleCreationDraftAutosave(draft, mode));
+      if (!app._creationDraftAutosavePageHook) {
+        app._creationDraftAutosavePageHook = true;
+        window.addEventListener('pagehide', () => {
+          if (app._creationDraftAutosaveTimer) clearTimeout(app._creationDraftAutosaveTimer);
+          const current = app.state?._setupDraft;
+          if (current) {
+            const currentMode = app.setupMode === 'advanced' ? 'custom' : app.setupMode === 'ai' ? 'ai_assisted' : 'guided';
+            persistCurrentCreationDraft(current, currentMode, true).catch(error => console.warn('[CreationDraft] Final save failed:', error));
+          }
+        });
+      }
       return box;
     }
 
