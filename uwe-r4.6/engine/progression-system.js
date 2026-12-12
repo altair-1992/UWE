@@ -304,8 +304,10 @@ function recordUweSkillPractice(S,skill,options={}) {
   const beforeLevel=track.level;track.progress+=amount;track.metadata={...track.metadata,skillId,skillName,totalPractice:(Number(track.metadata.totalPractice)||0)+amount,lastPracticeSource:String(options.source||'gameplay')};
   while(track.level<Math.max(1,framework.stages.length)&&track.progress>=getUweProgressionRequirement(frameworkId,Math.max(0,track.level-1))){track.progress-=getUweProgressionRequirement(frameworkId,Math.max(0,track.level-1));track.level++;track.stageIndex=Math.min(framework.stages.length-1,track.level-1);track.currentStageId=framework.stages[track.stageIndex]?.id||'';}
   track.updatedAt=new Date().toISOString();
+  const advanced=track.level>beforeLevel;
   const event=appendUweProgressionEvent(S,{type:'practice',trackId:track.id,ownerId,frameworkId,amount,description:`Practice recorded for ${skillName}.`,source:options.source||'skill_practice',metadata:{skillId,fromLevel:beforeLevel,toLevel:track.level}});
-  return {track,event,advanced:track.level>beforeLevel};
+  const advancementEvent=advanced?appendUweProgressionEvent(S,{type:'stage_advanced',trackId:track.id,ownerId,frameworkId,fromStageId:framework.stages[Math.max(0,beforeLevel-1)]?.id||'',toStageId:track.currentStageId,description:`${skillName} advanced to ${framework.stages[track.stageIndex]?.name||'a new mastery stage'}.`,source:options.source||'skill_practice',metadata:{skillId,fromLevel:beforeLevel,toLevel:track.level}}):null;
+  return {track,event,advancementEvent,advanced};
 }
 function unlockUweCharacterAbility(S,abilityId,options={}) {
   const id=String(abilityId||'').trim();if(!id)throw new Error('Ability ID is required.');
