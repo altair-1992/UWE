@@ -2113,6 +2113,12 @@
           speciesPanel, backgroundPanel, personalityPanel, profPanel
         );
       }
+      if (stageScope === 'affiliations') {
+        return h('section',{class:'uwe-character-architecture uwe-character-stage-affiliations'},affiliationsPanel);
+      }
+      if (stageScope === 'resources') {
+        return h('section',{class:'uwe-character-architecture uwe-character-stage-resources'},resourcePanel);
+      }
       if (stageScope === 'companions') {
         const companionAvailability = companionsEnabled
           ? companionPanel
