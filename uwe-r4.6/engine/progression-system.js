@@ -322,6 +322,47 @@ function canUweCharacterUseAbility(profile,abilityId) {
   const ability=Array.isArray(profile?.abilities)?profile.abilities.find(item=>item.id===String(abilityId||'')):null;
   return !!ability&&ability.acquisitionState==='starting';
 }
+
+function getUweProgressionHistory(S,options={}) {
+  const events=Array.isArray(S?.progressionState?.events)?S.progressionState.events:[];
+  const ownerId=options.ownerId?String(options.ownerId):'';
+  const limit=Math.max(1,Math.min(200,Math.floor(Number(options.limit)||50)));
+  return events.filter(event=>!ownerId||event.ownerId===ownerId)
+    .slice(-limit).reverse().map(event=>uweProgressionClone(event));
+}
+
+// Achievement IDs are explicit authoring contracts: an ability is unlocked only
+// when its unlockAchievementId matches, or its requirement contains
+// "achievement:<id>". Free-form narrative is never treated as proof.
+function awardUweProgressionAchievement(S,achievementId,options={}) {
+  const id=String(achievementId||'').trim();
+  if(!id)throw new Error('A stable achievement ID is required.');
+  const ownerId=String(options.ownerId||'character:protagonist');
+  const profiles=[
+    {id:'character:protagonist',profile:S?.char?.characterProfile},
+    ...[...(S?.party?.playerControlled||[]),...(S?.party?.companions||[])]
+      .filter(profile=>profile?.id&&profile.id!=='character:protagonist')
+      .map(profile=>({id:String(profile.id),profile}))
+  ].filter(item=>item.profile&&Array.isArray(item.profile.abilities));
+  const target=profiles.filter(item=>item.id===ownerId);
+  if(!target.length)throw new Error(`No ability profile found for ${ownerId}.`);
+  const event=appendUweProgressionEvent(S,{type:'achievement',ownerId,description:String(options.description||`Achievement earned: ${id}.`),source:options.source||'achievement_awarded',metadata:{achievementId:id}});
+  const unlocked=[];
+  for(const item of target)for(const ability of item.profile.abilities){
+    if(ability.acquisitionState==='starting')continue;
+    const requirement=String(ability.unlockRequirement||'');
+    const explicitId=String(ability.unlockAchievementId||'').trim();
+    const token=new RegExp(`(?:^|[\\s,;])achievement:${id.replace(/[.*+?^${}()|[\\]\\\\]/g,'\\\\function canUweCharacterUseAbility(profile,abilityId) {
+  const ability=Array.isArray(profile?.abilities)?profile.abilities.find(item=>item.id===String(abilityId||'')):null;
+  return !!ability&&ability.acquisitionState==='starting';
+}
+')}(?:$|[\\s,;])`,'i');
+    if(explicitId!==id&&!token.test(requirement))continue;
+    const result=unlockUweCharacterAbility(S,ability.id,{requirementMet:true,ownerId,source:`achievement:${id}`});
+    if(result.unlocked)unlocked.push(result.ability);
+  }
+  return {event,unlocked};
+}
 function appendUweProgressionEvent(S,raw) {
   if(!S)return null;
   if(!S.progressionState||typeof S.progressionState!=='object')S.progressionState=normalizeUweProgressionState({}, {worldConfig:S.worldConfig,legacyStage:S.char?.stage,legacyXp:S.char?.xp,legacyOrigin:S.char?.origin,primaryFrameworkId:S.worldComposition?.progression?.primary,secondaryFrameworkId:S.worldComposition?.progression?.secondary,socialFrameworkId:S.worldComposition?.progression?.social,characterProfile:S.char?.characterProfile,playerControlled:S.party?.playerControlled,companions:S.party?.companions});
