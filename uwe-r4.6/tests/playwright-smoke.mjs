@@ -150,6 +150,19 @@ try {
   assert.equal(await page.locator('.uwe-character-stage-identity .uwe-character-chip').filter({ hasText: 'Playwright Custom Background' }).count(), 1,
     'custom background selection survives semantic stage navigation');
 
+  await page.locator('.uwe-studio-mode').filter({ hasText: 'Guided' }).click();
+  await page.locator('.uwe-stage-link').filter({ hasText: 'World Foundation' }).click();
+  await page.waitForFunction(() => document.querySelector('.uwe-stage-heading h2')?.textContent.trim() === 'World Foundation');
+  assert.equal(await page.locator('.uwe-stage-link').nth(1).isDisabled(), true,
+    'Guided mode locks future stages before they are reached');
+  await page.getByRole('button', { name: /Continue guided setup/ }).click();
+  await page.waitForFunction(() => document.querySelector('.uwe-stage-heading h2')?.textContent.trim() === 'World Modifiers');
+  assert.equal(await page.locator('.uwe-stage-link').nth(2).isDisabled(), true,
+    'Guided mode unlocks the next stage while keeping later stages locked');
+  await page.getByRole('button', { name: /Previous stage/ }).click();
+  await page.waitForFunction(() => document.querySelector('.uwe-stage-heading h2')?.textContent.trim() === 'World Foundation');
+  await page.locator('.uwe-studio-mode').filter({ hasText: 'Custom' }).click();
+
   await page.locator('.uwe-stage-link').filter({ hasText: 'Review & Launch' }).click();
   await page.waitForTimeout(150);
   assert.match(await page.locator('body').innerText(), /Review|Launch|Campaign/i,
