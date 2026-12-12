@@ -366,13 +366,14 @@
                   h('div', { class: 'm', style: 'margin-top:4px' }, `Traits: ${c.traitA || 'None'} / ${c.traitB || 'None'} · Combat Power: ${powerRating(S)}`),
                   h('div', { class: 'm', style: 'margin-top:4px' }, `Known relationships: ${rels.length} · Inventory entries: ${items.length + techniques.length} · Milestones: ${milestones.length}`),
                   h('button',{type:'button',class:'btn sm g',onclick:()=>this.editCampaignCharacterProfile('character:protagonist')},'Edit Character Profile'),
+                  h('button',{type:'button',class:'btn sm g',onclick:()=>this.openCharacterRelationshipDossier('character:protagonist')},'Relationship Dossier'),
                   Object.values(c.extras || {}).length ? h('div', { class: 'm', style: 'margin-top:4px' }, Object.values(c.extras).map(x => `${x.label}: ${x.value}`).join(' · ')) : null
                 ]
               }),
               ((S.party?.playerControlled||[]).length>1||(S.party?.companions||[]).length) ? uwSection(this, {
                 id:'gp-party-profiles',icon:'👥',title:'PARTY CHARACTER PROFILES',open:true,
                 summary:`${Math.max(0,(S.party?.playerControlled||[]).length-1)} additional player character(s) · ${(S.party?.companions||[]).length} companion(s)`,
-                body:[h('div',{class:'uwe-party-profile-actions'},...(S.party?.playerControlled||[]).slice(1).map(profile=>h('button',{type:'button',class:'btn sm g',onclick:()=>this.editCampaignCharacterProfile(profile.id)},`Edit ${profile.identity?.name||'Protagonist 2'}`)),...(S.party?.companions||[]).map(profile=>h('button',{type:'button',class:'btn sm g',onclick:()=>this.editCampaignCharacterProfile(profile.id)},`Edit ${profile.identity?.name||'Companion'}`)))]
+                body:[h('div',{class:'uwe-party-profile-actions'},...(S.party?.playerControlled||[]).slice(1).map(profile=>h('button',{type:'button',class:'btn sm g',onclick:()=>this.editCampaignCharacterProfile(profile.id)},`Edit ${profile.identity?.name||'Protagonist 2'}`),h('button',{type:'button',class:'btn sm g',onclick:()=>this.openCharacterRelationshipDossier(profile.id)},`Dossier · ${profile.identity?.name||'Protagonist 2'}`)),...(S.party?.companions||[]).map(profile=>h('button',{type:'button',class:'btn sm g',onclick:()=>this.editCampaignCharacterProfile(profile.id)},`Edit ${profile.identity?.name||'Companion'}`),h('button',{type:'button',class:'btn sm g',onclick:()=>this.openCharacterRelationshipDossier(profile.id)},`Dossier · ${profile.identity?.name||'Companion'}`)))]
               }) : null,
               milestones.length ? uwSection(this, {
                 id: 'gp-recent-milestones', icon: '🏅', title: 'RECENT MILESTONES',
@@ -450,6 +451,7 @@
                     h('div', {}, h('strong', {}, relationshipText(d.name, relationshipText(r.name, 'Unknown character'))), h('div', { class: 'm', style: 'margin-top:3px' }, `${relationshipText(r.role, 'Known character')} · ${relationshipText(d.status, 'Active')}${identity ? ' · ' + identity : ''}`)),
                     h('div', { style: 'display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end' },
                       h('button', { class: 'btn g sm', type: 'button', onclick: () => this.editNpcDossier(id) }, 'Dossier'),
+                      h('button', { class: 'btn g sm', type: 'button', onclick: () => this.openCharacterRelationshipDossier(id) }, 'Relationship Dossier'),
                       h('button', { class: 'btn g sm', type: 'button', title: 'Fill blank dossier fields with AI (manual edit stays available)', onclick: () => this.autoFillDossier(id).catch(e => notify('⚠ ' + (e?.message || e), 'error')) }, '✨ Auto'),
                       h('button', { class: 'btn sm', type: 'button', onclick: () => this.editNpcBond(id) }, 'Bond'),
                       h('button', { class: 'btn sm', type: 'button', onclick: () => this.recordNpcLifeEvent(id) }, 'Life Event')
