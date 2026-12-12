@@ -66,3 +66,26 @@ const state=await context.get('kv','state');
 assert.equal(state.v.char.name,'Old','persisted state record restored');
 assert.equal((await context.all('turns')).some(x=>x.id==='new-turn'),false);
 console.log('PASS I4 executable campaign import rollback: all campaign stores, persisted state, in-memory state, profile and provider settings restored after a simulated post-write failure');
+
+
+// A clean import commits the new campaign but still refuses provider secrets/routing from the file.
+const validImport={
+  state:{char:{name:'Committed Campaign'}},
+  turns:[{id:'committed-turn',text:'committed'}],
+  ents:[{id:'committed-entity',name:'committed'}],
+  codex:[{id:'committed-codex',name:'committed'}],
+  cfg:{key:'UNTRUSTED-KEY',prov:'untrusted-provider',model:'untrusted-model',fontSize:18},
+  profile:{theme:'new'}
+};
+await app.importJSON({size:JSON.stringify(validImport).length,text:async()=>JSON.stringify(validImport)});
+assert.equal(app.state.char.name,'Committed Campaign');
+assert.deepEqual(Array.from(await context.all('turns'),x=>x.id),['committed-turn']);
+assert.deepEqual(Array.from(await context.all('ents'),x=>x.id),['committed-entity']);
+assert.deepEqual(Array.from(await context.all('codex'),x=>x.id),['committed-codex']);
+assert.equal(app.cfg.key,undefined);
+assert.equal(app.cfg.prov,undefined);
+assert.equal(app.cfg.model,undefined);
+assert.equal(app.cfg.fontSize,18,'safe non-provider configuration remains importable');
+assert.equal(app.profile.theme,'new');
+assert.equal((await context.get('kv','state')).v.char.name,'Committed Campaign');
+console.log('PASS I4 executable campaign import success: campaign replacement commits, safe preferences import, and provider credentials/routing remain excluded');
