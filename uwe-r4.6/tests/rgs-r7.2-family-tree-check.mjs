@@ -9,7 +9,8 @@ const S={char:{name:'Ari'},party:{playerControlled:[{id:'character:protagonist',
  p1:{id:'p1',parentCharacterId:'npc:parent',childCharacterId:'character:protagonist',type:'biological',status:'active',certainty:'confirmed'},
  p2:{id:'p2',parentCharacterId:'npc:grandparent',childCharacterId:'npc:parent',type:'biological',status:'active',certainty:'probable'},
  p3:{id:'p3',parentCharacterId:'character:protagonist',childCharacterId:'npc:child',type:'adoptive',status:'active',certainty:'confirmed'},
- p4:{id:'p4',parentCharacterId:'npc:disputed',childCharacterId:'character:protagonist',type:'legal',status:'disputed',certainty:'disputed'}
+ p4:{id:'p4',parentCharacterId:'npc:disputed',childCharacterId:'character:protagonist',type:'legal',status:'disputed',certainty:'disputed'},
+ p5:{id:'p5',parentCharacterId:null,childCharacterId:'character:protagonist',type:'gestational',status:'active',certainty:'unknown'}
 },parentageClaimsById:{
  claim1:{id:'claim1',childCharacterId:'character:protagonist',parentCharacterId:'',state:'proposed',type:'biological',certainty:'unknown',source:'Awaiting evidence'},
  claim2:{id:'claim2',childCharacterId:'character:protagonist',parentCharacterId:'npc:disputed',state:'disputed',type:'legal',certainty:'disputed',source:'Conflicting testimony'}
@@ -19,6 +20,7 @@ const ancestors=[{characterId:'npc:parent',generation:1,viaParentageId:'p1',type
 const descendants=[{characterId:'npc:child',generation:1,viaParentageId:'p3',type:'adoptive'}];
 const context={app,document,notify(){},rgsResolveCharacterId:(_s,id)=>({ok:true,id}),rgsEnsureState:s=>s.rgs,rgsGetAncestors:()=>ancestors,rgsGetDescendants:()=>descendants,rgsDossierCharacterName:(s,id)=>id==='character:protagonist'?'Ari':s.npcRecords[id]?.name||id};
 const source=fs.readFileSync(path.join(root,'app/family-tree.js'),'utf8');
+assert.match(source,/grid-template-columns:repeat\(auto-fit/,'family tree layout adapts to narrow screens');
 new Function(...Object.keys(context),source)(...Object.values(context));
 const before=JSON.stringify(S);
 app.openRgsFamilyTree('character:protagonist');
