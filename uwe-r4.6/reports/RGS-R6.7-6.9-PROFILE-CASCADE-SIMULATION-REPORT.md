@@ -29,7 +29,7 @@
 - Social attitude changes remain directional and separate from canonical relationship facts.
 
 ## Verification
-- Focused R6.7–R6.9 test covers profile weighting, minimum-fit gating, explainable decision metadata, action execution, explicit observer knowledge, relationship-scoped cascade candidates, cascade idempotency, JSON save/reload and world-loop integration hooks.
+- Focused R6.7–R6.9 test covers profile weighting, minimum-fit gating, explainable decision metadata, action execution, explicit observer knowledge, relationship-scoped cascade candidates, cascade idempotency, JSON save/reload and actual `simulateWorldElapsed` execution, including its disable switch and persisted cycle summary.
 - R6.1–R6.3 and R6.4–R6.6 regression tests pass in the local source workspace.
 - All 69 top-level `tests/*.mjs` tests pass in that workspace.
 - Syntax checks pass for the changed engine files and `node build.mjs` completes with all three existing distributable HTML targets.
