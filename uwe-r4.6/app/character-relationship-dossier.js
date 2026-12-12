@@ -129,7 +129,7 @@ Object.assign(app, {
       const caption=document.createElement('span');caption.textContent=labelText;
       const control=document.createElement('select');control.className='input';control.style.cssText='width:100%;padding:8px;box-sizing:border-box';
       for(const [value,label] of options){const option=document.createElement('option');option.value=value;option.textContent=label;control.append(option);}
-      wrap.append(caption,control);return control;
+      wrap.append(caption,control);control.labelElement=wrap;return control;
     };
     const controls=document.createElement('div');controls.style.cssText='display:flex;gap:8px;flex-wrap:wrap;align-items:end';
     const targetFilter=makeSelect('Related character',[['','All characters'],...[...roster].filter(([personId])=>personId!==id).sort((a,b)=>a[1].localeCompare(b[1])).map(([personId,label])=>[personId,label])]);
@@ -138,7 +138,7 @@ Object.assign(app, {
     const natureFilter=makeSelect('Nature of relationship',[['','All relationship types'],...relationshipTypes.filter(type=>type!=='parent_child').map(type=>[type,type.replaceAll('_',' ')])]);
     const statusFilter=makeSelect('Relationship status',[['','All statuses'],['active','Active'],['ended','Ended'],['annulled','Annulled'],['unknown','Unknown']]);
     const manageSelected=document.createElement('button');manageSelected.type='button';manageSelected.className='btn';manageSelected.textContent='Manage relationships';manageSelected.addEventListener('click',()=>{this.openRgsRelationshipManager(id,{targetCharacterId:targetFilter.value,relationshipType:natureFilter.value});});
-    controls.append(targetFilter,natureFilter,statusFilter,manageSelected);relationshipPanel.append(controls);
+    controls.append(targetFilter.labelElement,natureFilter.labelElement,statusFilter.labelElement,manageSelected);relationshipPanel.append(controls);
     const relationshipResults=document.createElement('div');relationshipResults.style.cssText='margin-top:10px';
     const renderRelationshipResults=()=>{
       relationshipResults.textContent='';
