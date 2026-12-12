@@ -43,7 +43,8 @@ const S = {
     eventJournal: [
       { id: 'event:trust', type: 'relationship.trust.changed', timestamp: '91', actorCharacterId: 'character:protagonist', payload: { participantCharacterIds: ['character:protagonist'] }, visibility: 'public' },
       { id: 'event:known-secret', type: 'relationship.secret.discovered', timestamp: '92', actorCharacterId: 'character:protagonist', payload: { factId: 'fact:known-secret-event', participantCharacterIds: ['character:protagonist'] }, visibility: 'secret' },
-      { id: 'event:hidden-secret', type: 'relationship.secret.discovered', timestamp: '93', actorCharacterId: 'character:protagonist', payload: { factId: 'fact:unknown-secret', participantCharacterIds: ['character:protagonist'] }, visibility: 'secret' },\n      { id: 'event:private-known', type: 'relationship.private.disclosed', timestamp: '94', actorCharacterId: 'npc:friend', payload: { subjectCharacterId: 'character:protagonist' }, visibility: 'private' }
+      { id: 'event:hidden-secret', type: 'relationship.secret.discovered', timestamp: '93', actorCharacterId: 'character:protagonist', payload: { factId: 'fact:unknown-secret', participantCharacterIds: ['character:protagonist'] }, visibility: 'secret' },
+      { id: 'event:private-known', type: 'relationship.private.disclosed', timestamp: '94', actorCharacterId: 'npc:friend', payload: { subjectCharacterId: 'character:protagonist' }, visibility: 'private' }
     ]
   }
 };
