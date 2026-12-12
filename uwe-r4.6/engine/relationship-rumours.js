@@ -31,6 +31,8 @@ function rgsRecordEvidence(S, input = {}, options = {}) {
     observedAt: String(input.observedAt ?? options.timestamp ?? S.t ?? 0).slice(0, 100),
     recordedAt: String(options.timestamp ?? S.t ?? 0).slice(0, 100),
     recordedByCharacterId: actorResolved.id,
+    custodianCharacterId: actorResolved.id,
+    accessCharacterIds: Array.isArray(input.accessCharacterIds) ? [...new Set(input.accessCharacterIds.map(String))].slice(0, 100) : [],
     tags: Array.isArray(input.tags) ? [...new Set(input.tags.slice(0, 20).map(x => String(x).slice(0, 60)))] : []
   };
   r.evidenceById[id] = evidence;
@@ -48,6 +50,7 @@ function rgsRecordEvidenceDiscovery(S, input = {}, options = {}) {
   for (const raw of recipients) {
     const owner = rgsResolveCharacterId(S, raw);
     if (!owner.ok) return { ok: false, reason: `recipient_${owner.reason}` };
+    if (evidence.secrecy !== 'public' && evidence.custodianCharacterId && owner.id !== evidence.custodianCharacterId && !(evidence.accessCharacterIds || []).includes(owner.id)) return { ok: false, reason: 'evidence_access_not_authorized' };
     if (!resolved.includes(owner.id)) resolved.push(owner.id);
   }
   const eventId = String(options.eventId || input.eventId || rgsCreateEventId()).slice(0, 180);
@@ -148,6 +151,52 @@ function rgsUpdateRumourStatus(S, rumourId, status, options = {}) {
   rumour.resolutionNote = String(options.reason || '').slice(0, 800);
   const event = rgsAppendDomainEvent(S, { id: eventId, type: 'relationship.rumour.status_changed', timestamp, actorCharacterId: options.actorCharacterId || '', payload: { rumourId: rumour.id, previousStatus: prior, status: next, reason: rumour.resolutionNote }, visibility: rumour.secrecy });
   return { ok: true, rumour, eventId, revision: event.revision };
+}
+
+// R5.2 — custody-aware evidence sharing. Public evidence is readable by all;
+// private/secret evidence is disclosed only by its custodian or a delegated custodian.
+function rgsShareEvidence(S, input = {}, options = {}) {
+  const r = rgsEnsureState(S), evidenceId = String(input.evidenceId || '').trim();
+  const evidence = r?.evidenceById?.[evidenceId];
+  if (!evidence) return { ok: false, reason: 'evidence_not_found' };
+  const actor = rgsResolveCharacterId(S, input.actorCharacterId || options.actorCharacterId);
+  if (!actor.ok) return { ok: false, reason: `actor_${actor.reason}` };
+  if (evidence.secrecy !== 'public' && evidence.custodianCharacterId !== actor.id && !(evidence.accessCharacterIds || []).includes(actor.id)) return { ok: false, reason: 'evidence_sharing_not_authorized' };
+  const recipients = Array.isArray(input.characterIds) ? input.characterIds : [];
+  if (!recipients.length) return { ok: false, reason: 'recipients_required' };
+  const resolved = [];
+  for (const raw of recipients) {
+    const recipient = rgsResolveCharacterId(S, raw);
+    if (!recipient.ok) return { ok: false, reason: `recipient_${recipient.reason}` };
+    if (!resolved.includes(recipient.id)) resolved.push(recipient.id);
+  }
+  const eventId = String(options.eventId || input.eventId || rgsCreateEventId()).slice(0, 180);
+  if (r.eventJournal.some(event => event.id === eventId)) return { ok: true, duplicate: true, eventId };
+  evidence.accessCharacterIds = [...new Set([...(evidence.accessCharacterIds || []), ...resolved])].slice(0, 100);
+  const discovered = rgsRecordEvidenceDiscovery(S, { evidenceId, characterIds: resolved, source: `shared_by:${actor.id}` }, { eventId: `${eventId}:discovery`, timestamp: options.timestamp ?? S.t ?? 0, actorCharacterId: actor.id });
+  if (!discovered.ok) return discovered;
+  const event = rgsAppendDomainEvent(S, { id: eventId, type: 'relationship.evidence.shared', timestamp: options.timestamp ?? S.t ?? 0, actorCharacterId: actor.id, payload: { evidenceId, characterIds: resolved }, visibility: evidence.secrecy === 'public' ? 'public' : evidence.secrecy });
+  return { ok: true, evidence, records: discovered.records, eventId, revision: event.revision };
+}
+
+// R5.3 — advisory evidence assessment. It never determines world truth or mutates genealogy.
+function rgsAssessEvidence(S, input = {}, options = {}) {
+  const r = rgsEnsureState(S), factId = String(input.factId || '').trim();
+  if (!factId) return { ok: false, reason: 'fact_id_required' };
+  const viewer = input.characterId ? rgsResolveCharacterId(S, input.characterId) : null;
+  if (input.characterId && !viewer?.ok) return { ok: false, reason: 'viewer_unknown' };
+  const canView = item => !viewer || item.secrecy === 'public' || item.custodianCharacterId === viewer.id || (item.accessCharacterIds || []).includes(viewer.id) || !!rgsGetKnowledge(S, viewer.id, `evidence:${item.id}`);
+  const ids = Array.isArray(input.evidenceIds) ? [...new Set(input.evidenceIds.map(String))].slice(0, 100) : Object.values(r.evidenceById).filter(item => item.factId === factId && canView(item)).map(item => item.id);
+  const evidence = ids.map(id => r.evidenceById[id]).filter(item => item && item.factId === factId && canView(item));
+  if (ids.length && evidence.length !== ids.length) return { ok: false, reason: 'invalid_or_mismatched_evidence' };
+  const authentic = evidence.filter(item => item.authenticity === 'authentic').length;
+  const forged = evidence.filter(item => item.authenticity === 'forged').length;
+  const contested = evidence.filter(item => item.authenticity === 'contested').length;
+  const independentSources = new Set(evidence.map(item => item.sourceCharacterId || item.recordedByCharacterId || item.id)).size;
+  const reliability = evidence.length ? Math.round(evidence.reduce((sum, item) => sum + Number(item.reliability || 0), 0) / evidence.length) : null;
+  const assessment = { id: String(input.id || `rgs_evidence_assessment_${rgsCreateEventId()}`).slice(0,180), factId, evidenceIds: evidence.map(item => item.id), evidenceCount: evidence.length, authenticCount: authentic, forgedCount: forged, contestedCount: contested, independentSourceCount: independentSources, meanReliability: reliability, contradictions: Array.isArray(input.contradictions) ? input.contradictions.slice(0,30).map(x => String(x).slice(0,500)) : [], limitations: ['Assessment is advisory, not a determination of world truth.', 'Reliability and authenticity are separate dimensions.', 'Corroboration depends on source independence and may be incomplete.'], assessedAt: String(options.timestamp ?? S.t ?? 0).slice(0,100) };
+  assessment.signal = !evidence.length ? 'insufficient_evidence' : forged === evidence.length ? 'forgery_concern' : contested || assessment.contradictions.length ? 'contested_evidence' : authentic && independentSources > 1 ? 'corroborated_evidence' : 'unresolved_evidence';
+  return { ok: true, assessment };
 }
 
 function rgsGetRumour(S, rumourId) {
