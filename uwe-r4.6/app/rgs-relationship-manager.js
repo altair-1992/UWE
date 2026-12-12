@@ -95,14 +95,14 @@ Object.assign(app, {
         const visibility=select([['public','Public'],['private','Private'],['secret','Secret'],['unknown','Unknown']],edge.secrecy?.level||'public');
         const recognition=select([['recognised','Recognised'],['unrecognised','Unrecognised'],['contested','Contested'],['unknown','Unknown']],edge.publicRecognition?.status||'unknown');
         const partnershipStatus=edge.partnership?select([['active','Active'],['separated','Separated'],['former','Former'],['annulled','Annulled'],['unknown','Unknown']],edge.partnership.status||'active'):null;
-        const save=button('Save relationship changes',()=>{
+        const save=button('Save relationship changes',async()=>{
           const changes={notes:notes.value,subtype:subtype.value,secrecy:{...(edge.secrecy||{}),level:visibility.value},publicRecognition:{...(edge.publicRecognition||{}),status:recognition.value}};
           if(partnershipStatus){changes.status=partnershipStatus.value==='former'?'ended':partnershipStatus.value==='annulled'?'annulled':'active';changes.partnership={...edge.partnership,status:partnershipStatus.value};}
           await commitMutation(()=>rgsUpdateRelationship(S,edge.id,changes,{timestamp:S.t,actorCharacterId:focusId}),'Relationship updated.','Relationship update failed');
         });
         edit.append(grid(rgsManagerField('Subtype',subtype),rgsManagerField('Visibility',visibility),rgsManagerField('Public recognition',recognition),...(partnershipStatus?[rgsManagerField('Partnership status',partnershipStatus)]:[]),rgsManagerField('Notes',notes)),save);
         edit.scrollIntoView?.({block:'nearest'});
-      }),button('End',()=>{
+      }),button('End',async()=>{
         if(typeof confirm==='function'&&!confirm(`End relationship with ${rgsDossierCharacterName(S,other)}?`))return;
         await commitMutation(()=>rgsEndRelationship(S,edge.id,{timestamp:S.t,actorCharacterId:focusId}),'Relationship ended.','Could not end relationship');
       },'btn danger'));
@@ -114,7 +114,7 @@ Object.assign(app, {
     const subtype=rgsManagerInput('','Optional subtype');
     const visibility=select([['public','Public'],['private','Private'],['secret','Secret'],['unknown','Unknown']],'public');
     const notes=rgsManagerInput('','Context / notes');
-    const add=button('Create relationship',()=>{
+    const add=button('Create relationship',async()=>{
       if(from.value===to.value){notify('Choose two different characters.','error');return;}
       await commitMutation(()=>rgsCreateRelationship(S,{fromCharacterId:from.value,toCharacterId:to.value,type:type.value,subtype:subtype.value,notes:notes.value,secrecy:{level:visibility.value}},{timestamp:S.t,actorCharacterId:focusId,visibility:visibility.value}),'Relationship created.','Relationship was not created');
     });
@@ -133,10 +133,10 @@ Object.assign(app, {
         const edit=section(`Edit parentage · ${edge.id}`),n=rgsManagerInput(edge.notes,'Parentage notes');
         const v=select([['public','Public'],['private','Private'],['secret','Secret'],['unknown','Unknown']],edge.secrecy?.level||'public');
         const certainty=select([['confirmed','Confirmed'],['probable','Probable'],['suspected','Suspected'],['disputed','Disputed'],['unknown','Unknown']],edge.certainty||'confirmed');
-        edit.append(grid(rgsManagerField('Notes',n),rgsManagerField('Visibility',v),rgsManagerField('Certainty',certainty)),button('Save parentage changes',()=>{
+        edit.append(grid(rgsManagerField('Notes',n),rgsManagerField('Visibility',v),rgsManagerField('Certainty',certainty)),button('Save parentage changes',async()=>{
           await commitMutation(()=>rgsUpdateParentage(S,edge.id,{notes:n.value,secrecy:{...(edge.secrecy||{}),level:v.value},certainty:certainty.value},{timestamp:S.t,actorCharacterId:focusId}),'Parentage updated.','Parentage update failed');
         }));
-      }),button('End',()=>{
+      }),button('End',async()=>{
         if(typeof confirm==='function'&&!confirm('End this parentage record?'))return;
         await commitMutation(()=>rgsEndParentage(S,edge.id,{timestamp:S.t,actorCharacterId:focusId}),'Parentage record ended.','Could not end parentage');
       },'btn danger'));
@@ -148,7 +148,7 @@ Object.assign(app, {
     const certainty=select([['confirmed','Confirmed'],['probable','Probable'],['suspected','Suspected'],['disputed','Disputed'],['unknown','Unknown']],'confirmed');
     const pvisibility=select([['public','Public'],['private','Private'],['secret','Secret'],['unknown','Unknown']],'public');
     const pnotes=rgsManagerInput('','Parentage context / notes');
-    const createParentage=button('Create parentage',()=>{
+    const createParentage=button('Create parentage',async()=>{
       if(parent.value===child.value){notify('Choose different parent and child characters.','error');return;}
       await commitMutation(()=>rgsCreateParentage(S,{parentCharacterId:parent.value,childCharacterId:child.value,type:ptype.value,certainty:certainty.value,secrecy:{level:pvisibility.value},notes:pnotes.value},{timestamp:S.t,actorCharacterId:focusId,visibility:pvisibility.value}),'Parentage recorded.','Parentage was not created');
     });
