@@ -15,12 +15,18 @@ assert.ok(main.includes('modifierPresetCustomized:!!composition.modifierPresetId
 assert.ok(presets.includes('function validateUweWorldModifierPreset')&&presets.includes('Unknown modifier ID'),'preset IDs are validated against the canonical modifier registry');
 assert.ok(presets.includes('function resolveUweWorldModifierPreset')&&presets.includes('resolveUweWorldComposition'),'presets use the canonical composition resolver');
 assert.ok(presets.includes('function saveUweCustomWorldModifierPreset'),'custom presets have a persistence path');
-const match=composition.match(/const UWE_WORLD_MODIFIERS = \{([\\s\\S]*?)\\n\};/);
+const match=composition.match(/const UWE_WORLD_MODIFIERS = \{([\s\S]*?)\n\};/);
 assert.ok(match,'canonical modifier registry exists');
-const ids=[...match[1].matchAll(/^\\s{2}([a-z][a-z0-9_]*):\\s*\\{/gm)].map(x=>x[1]);
+const ids=[...match[1].matchAll(/^\s{2}([a-z][a-z0-9_]*):\s*\{/gm)].map(x=>x[1]);
 assert.equal(ids.length,102,'canonical built-in modifier count remains 102');
 const builtins=[...presets.matchAll(/^  ([a-z][a-z0-9_]*): \{ id:/gm)].map(x=>x[1]);
 assert.equal(builtins.length,11,'eleven curated built-in modifier presets are registered');
-for(const id of builtins){const section=presets.slice(presets.indexOf(`  ${id}: {`));const line=section.slice(0,section.indexOf('},')+2);const list=line.match(/modifiers:\[([^\]]*)\]/);assert.ok(list,`preset ${id} has a modifier list`);for(const item of list[1].matchAll(/'([a-z0-9_]+)'/g))assert.ok(ids.includes(item[1]),`preset ${id} uses existing modifier ${item[1]}`);}
+for(const id of builtins){
+  const section=presets.slice(presets.indexOf(`  ${id}: {`));
+  const line=section.slice(0,section.indexOf('},')+2);
+  const list=line.match(/modifiers:\[([^\]]*)\]/);
+  assert.ok(list,`preset ${id} has a modifier list`);
+  for(const item of list[1].matchAll(/'([a-z0-9_]+)'/g))assert.ok(ids.includes(item[1]),`preset ${id} uses existing modifier ${item[1]}`);
+}
 assert.ok(draft.includes('clone(input.worldComposition)'),'CreationDraft preserves modifier preset metadata inside worldComposition');
 console.log('PASS Phase I modifier preset contract: canonical IDs, preset dropdown, confirmation diff, custom save, composition resolver and draft persistence.');
