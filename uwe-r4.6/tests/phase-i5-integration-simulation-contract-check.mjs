@@ -67,5 +67,11 @@ assert.ok(mechanics.includes("S?.party?.companions"), 'party companion skill pro
 assert.ok(turns.includes('recordUweGameplaySkillPractice(this.state, cleanInput, outLog)'), 'completed player turns invoke the gameplay skill-practice adapter');
 assert.ok(prompt.includes('canUweCharacterUseAbility(c.characterProfile, a.id)'), 'narration receives authoritative ability availability');
 assert.ok(prompt.includes('Only use abilities marked AVAILABLE'), 'locked abilities are explicitly prohibited in narration');
+const paint = read('app/paint.js');
+assert.ok(paint.includes("id: 'PROGRESSION', label: 'PROGRESSION'"), 'Status includes a dedicated progression view');
+assert.ok(paint.includes("getUweProgressionHistory(S, { ownerId: selectedOwner, limit: 30 })"), 'progression view filters history by selected character');
+assert.ok(paint.includes("id: 'gp-skill-mastery'"), 'progression view renders per-skill mastery progress');
+assert.ok(paint.includes("id: 'gp-ability-unlocks'"), 'progression view renders ability availability and requirements');
+assert.ok(paint.includes("id: 'gp-progression-history'"), 'progression view renders advancement history');
 console.log('PASS I5.4 gameplay progression: explicit skill attribution and completed-turn integration');
 console.log('NOTE: these source contracts do not prove all modifier combinations, deterministic runtime outcomes, live providers, or physical-device behavior.');
