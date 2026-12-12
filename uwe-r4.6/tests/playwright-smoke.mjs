@@ -37,6 +37,8 @@ page.on('pageerror', error => pageErrors.push(error.stack || error.message));
 page.on('console', message => { if (message.type() === 'error') consoleErrors.push(message.text()); });
 
 try {
+  const sourceLines = fs.readFileSync(appPath, 'utf8').split('\n');
+  console.log('Standalone HTML source around reported line:', JSON.stringify(sourceLines.slice(16554, 16562).map((line, index) => ({ line: 16555 + index, text: line.slice(0, 700) })), null, 2));
   const response = await page.goto(`http://127.0.0.1:${address.port}/`, {
     waitUntil: 'domcontentloaded',
     timeout: 20000
@@ -50,7 +52,7 @@ try {
     readyState: document.readyState,
     bodyText: document.body.innerText,
     browserErrors: window.__uweBrowserErrors || [],
-    failingSourceLines: (() => { const lines = document.documentElement.outerHTML.split('\\n'); return lines.slice(16554, 16562).map((line, index) => ({ line: 16555 + index, text: line.slice(0, 500) })); })(),
+    failingSourceLines: (() => { const lines = document.documentElement.outerHTML.split('\n'); return lines.slice(16554, 16562).map((line, index) => ({ line: 16555 + index, text: line.slice(0, 500) })); })(),
     bodyChildren: document.body.children.length,
     storageAvailable: (() => {
       try {
