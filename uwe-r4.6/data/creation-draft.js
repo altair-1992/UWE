@@ -319,6 +319,50 @@ function transitionCreationDraft(raw, fromPreset, toPreset, nextVariantId = 'Sta
 
 // Issues are structured so Guided/Custom/AI-assisted views can share one review
 // surface. Most creator fields are intentionally optional and free-form.
+// Phase I6: validate starting-context records against the party identities in the
+// same canonical draft. Free-text NPC names remain supported; only explicit IDs
+// are required to resolve to a declared party member.
+function validateStartingSituationDraft(draft) {
+  const issues = [];
+  if (!draft || typeof draft !== 'object') return issues;
+  const companions = Array.isArray(draft.companions) ? draft.companions : [];
+  const players = Array.isArray(draft.additionalPlayerCharacters) ? draft.additionalPlayerCharacters : [];
+  const knownPartyIds = new Set(['character:protagonist', ...companions, ...players]
+    .map(item => typeof item === 'string' ? item : item?.id)
+    .filter(Boolean).map(String));
+  const affiliations = Array.isArray(draft.characterAffiliations) ? draft.characterAffiliations : [];
+  const affiliationNames = new Set();
+  for (let index = 0; index < affiliations.length; index += 1) {
+    const item = affiliations[index];
+    if (!item || typeof item !== 'object' || Array.isArray(item)) {
+      issues.push({level:'error',code:'starting.affiliation.record',message:`Affiliation ${index + 1} must be a record.`});
+      continue;
+    }
+    const name = String(item.name || '').trim();
+    const hasDetails = ['type','role','status','loyalty','notes'].some(key => String(item[key] || '').trim());
+    if (!name && hasDetails) issues.push({level:'error',code:'starting.affiliation.name',message:`Give affiliation ${index + 1} an organization or group name, or remove the empty record.`});
+    if (name) {
+      const key = name.toLocaleLowerCase();
+      if (affiliationNames.has(key)) issues.push({level:'warning',code:'starting.affiliation.duplicate',message:`“${name}” appears more than once in starting affiliations.`});
+      affiliationNames.add(key);
+    }
+  }
+  const relationships = Array.isArray(draft.protagonistRelationships) ? draft.protagonistRelationships : [];
+  const relationshipTargets = new Set();
+  for (let index = 0; index < relationships.length; index += 1) {
+    const item = relationships[index];
+    if (!item || typeof item !== 'object') continue;
+    const targetId = String(item.targetCharacterId || '').trim();
+    if (targetId && !knownPartyIds.has(targetId)) {
+      issues.push({level:'error',code:'starting.relationship.target',message:`Starting relationship ${index + 1} refers to an undeclared party character (${targetId}). Add that character or clear the target reference.`});
+    }
+    if (targetId && relationshipTargets.has(targetId)) issues.push({level:'warning',code:'starting.relationship.duplicate',message:`More than one protagonist relationship targets ${targetId}; review for duplicates.`});
+    if (targetId) relationshipTargets.add(targetId);
+    if (!targetId && !String(item.name || '').trim()) issues.push({level:'error',code:'starting.relationship.identity',message:`Starting relationship ${index + 1} needs either a party target or a person’s name.`});
+  }
+  return issues;
+}
+
 function validateCreationDraft(draft, preset) {
   const issues = [];
   if (!draft || typeof draft !== 'object' || Array.isArray(draft)) {
@@ -331,6 +375,7 @@ function validateCreationDraft(draft, preset) {
   if (!Number.isFinite(age) || age < 1 || age > 100000) {
     issues.push({ level: 'error', code: 'protagonist.age', message: 'Starting age must be between 1 and 100,000.' });
   }
+  issues.push(...validateStartingSituationDraft(draft));
   if (typeof validateUwePartyDraft === 'function') {
     for (const issue of validateUwePartyDraft({ configuration:draft.partyConfiguration || 'single', members:[] })) {
       if (issue.level === 'error') issues.push({ level:'error', code:issue.code, message:issue.message });
