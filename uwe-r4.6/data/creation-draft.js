@@ -587,6 +587,14 @@ async function listCreationDraftEnvelopes() {
     .sort((a, b) => String(b.updatedAt || '').localeCompare(String(a.updatedAt || '')))
     .map(uweCreationClone);
 }
+function findRecoverableCreationDraftEnvelopes(envelopes, currentDraftId, limit = 5) {
+  const max = Math.max(1, Math.min(20, Number(limit) || 5));
+  return (Array.isArray(envelopes) ? envelopes : [])
+    .filter(item => item && item.draftId !== currentDraftId && validateCreationDraftEnvelope(item).length === 0)
+    .sort((a, b) => String(b.updatedAt || '').localeCompare(String(a.updatedAt || '')))
+    .slice(0, max)
+    .map(uweCreationClone);
+}
 async function deleteCreationDraftEnvelope(draftId) {
   if (typeof del !== 'function') throw new Error('UWE storage is unavailable; saved draft cannot be deleted.');
   await del('kv', creationDraftStorageKey(draftId));
