@@ -56,21 +56,25 @@ async function run(){
   assert((await readAll('turns')).some(x=>x.id==='turn-before'),'Initial campaign fixture was persisted.');
   let failed=false;
   try{
-   await replaceCampaignData({turns:[{id:'turn-after'}],ents:[{name:'invalid row without keyPath id'}],codex:[{id:'lore-after'}]},{campaign:'after'});
+   await replaceCampaignData({turns:[{id:'turn-after'}],ents:[{name:'invalid row without keyPath id'}],codex:[{id:'lore-after'}]},{campaign:'after'}, {}, 0);
   }catch(error){failed=true;log('EXPECTED ABORT: '+(error?.message||String(error)));}
   assert(failed,'Invalid candidate caused the replacement transaction to fail.');
   assert((await readAll('turns')).some(x=>x.id==='turn-before'),'Failed replacement preserved original turns.');
   assert((await readAll('ents')).some(x=>x.id==='npc-before'),'Failed replacement preserved original entities.');
   assert((await readAll('codex')).some(x=>x.id==='lore-before'),'Failed replacement preserved original codex.');
   assert((await readAll('kv')).find(x=>x.k==='state')?.v?.campaign==='before','Failed replacement preserved original campaign state.');
-  const committed=await replaceCampaignData({turns:[{id:'turn-after',text:'new turn'}],ents:[{id:'npc-after',name:'New NPC'}],codex:[{id:'lore-after',title:'New lore'}]},{campaign:'after'});
-  assert(committed===true,'Valid campaign replacement committed successfully.');
+  const committed=await replaceCampaignData({turns:[{id:'turn-after',text:'new turn'}],ents:[{id:'npc-after',name:'New NPC'}],codex:[{id:'lore-after',title:'New lore'}]},{campaign:'after'}, {}, 0);
+  assert(committed===1,'Valid campaign replacement committed and advanced campaign revision to 1.');
   assert((await readAll('turns')).length===1 && (await readAll('turns'))[0].id==='turn-after','Successful replacement replaced turns.');
   assert((await readAll('ents')).length===1 && (await readAll('ents'))[0].id==='npc-after','Successful replacement replaced entities.');
   assert((await readAll('codex')).length===1 && (await readAll('codex'))[0].id==='lore-after','Successful replacement replaced codex.');
   const kv=await readAll('kv');
   assert(kv.find(x=>x.k==='state')?.v?.campaign==='after','Successful replacement updated campaign state.');
   assert(kv.find(x=>x.k==='cfg')?.v?.theme==='dark','Unrelated settings key was preserved.');
+  assert(kv.find(x=>x.k==='campaignRevision')?.v===1,'Campaign replacement revision advanced atomically.');
+  let staleRejected=false;try{await replaceCampaignData({turns:[{id:'stale'}],ents:[],codex:[]},{campaign:'stale'}, {}, 0);}catch(error){staleRejected=error?.code==='UWE_SAVE_CONFLICT';}
+  assert(staleRejected,'Stale replacement revision is rejected without overwriting the committed campaign.');
+  assert((await readAll('turns'))[0]?.id==='turn-after','Stale replacement leaves committed campaign records unchanged.');
   const db=await openIDB();db.close();idbHandlePromise=null;
   memStore.kv.clear();memStore.turns.clear();memStore.ents.clear();memStore.codex.clear();
   const turnsAfterRestart=await readAll('turns');const stateAfterRestart=(await readAll('kv')).find(x=>x.k==='state');

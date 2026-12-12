@@ -36,20 +36,22 @@
     async function snapshotCampaignRecords() {
       return {
         stateRecord: await get('kv', 'state'),
+        campaignRevision: await get('kv', 'campaignRevision'),
         turns: await all('turns'),
         ents: await all('ents'),
         codex: await all('codex')
       };
     }
 
-    async function restoreCampaignRecords(snapshot) {
+    async function restoreCampaignRecords(snapshot, expectedRevision = app._campaignRevision ?? 0) {
       const current = await snapshotCampaignRecords();
-      try {
-        const restoredAtomically = await replaceCampaignData({
-          turns: snapshot.turns || [], ents: snapshot.ents || [], codex: snapshot.codex || []
-        }, snapshot.stateRecord ? snapshot.stateRecord.v : null, current);
-        if (restoredAtomically) return;
-      } catch (_) { /* continue with the explicit backend-agnostic restoration below */ }
+      const restoredAtomically = await replaceCampaignData({
+        turns: snapshot.turns || [], ents: snapshot.ents || [], codex: snapshot.codex || []
+      }, snapshot.stateRecord ? snapshot.stateRecord.v : null, current, expectedRevision);
+      if (restoredAtomically !== false) {
+        app._campaignRevision = restoredAtomically;
+        return;
+      }
       const failures = [];
       for (const store of ['turns', 'ents', 'codex']) {
         try {
@@ -60,25 +62,35 @@
       try {
         if (snapshot.stateRecord) await put('kv', snapshot.stateRecord);
         else await del('kv', 'state');
-      } catch (err) { failures.push(`state: ${err?.message || err}`); }
+        app._campaignRevision = await putCampaignSnapshot([
+          { k: 'state', v: snapshot.stateRecord ? clone(snapshot.stateRecord.v) : null }
+        ], expectedRevision);
+      } catch (err) { failures.push(`state/revision: ${err?.message || err}`); }
       if (failures.length) throw new Error(failures.join('; '));
     }
 
     async function replaceCampaignRecords(next, nextState) {
       const prepared = prepareCampaignRecords(next);
       const previous = await snapshotCampaignRecords();
+      const expectedRevision = Math.max(0, Number(app._campaignRevision ?? previous.campaignRevision?.v) || 0);
       try {
-        const atomic = nextState ? await replaceCampaignData(prepared, nextState, previous) : false;
-        if (!atomic) {
+        const atomic = nextState !== undefined && nextState !== null
+          ? await replaceCampaignData(prepared, nextState, previous, expectedRevision)
+          : false;
+        if (atomic !== false) {
+          app._campaignRevision = atomic;
+        } else {
           for (const store of ['turns', 'ents', 'codex']) {
             for (const row of previous[store]) await del(store, row.id);
             for (const row of prepared[store]) await put(store, row);
           }
-          if (nextState) await put('kv', { k: 'state', v: clone(nextState) });
+          if (nextState !== undefined && nextState !== null) await put('kv', { k: 'state', v: clone(nextState) });
+          app._campaignRevision = await putCampaignSnapshot([{ k: 'state', v: clone(nextState) }], expectedRevision);
         }
         return previous;
       } catch (err) {
-        try { await restoreCampaignRecords(previous); }
+        if (err?.code === 'UWE_SAVE_CONFLICT') throw err;
+        try { await restoreCampaignRecords(previous, app._campaignRevision ?? expectedRevision); }
         catch (rollbackErr) {
           throw new Error(`Campaign replacement failed (${err?.message || err}); automatic rollback also failed (${rollbackErr?.message || rollbackErr}). Do not close this tab; export/recover the stored campaign before continuing.`);
         }
@@ -183,7 +195,7 @@
           notify('Save imported');
         } catch (err) {
           try {
-            await restoreCampaignRecords(previous);
+            await restoreCampaignRecords(previous, this._campaignRevision ?? 0);
             this.state = previousState;
             this._recoveryMode = previousRecovery.mode;
             this._recoveryBackupExported = previousRecovery.backupExported;

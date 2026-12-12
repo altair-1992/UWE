@@ -198,7 +198,7 @@
     // Atomically replaces campaign stores and the state record when IndexedDB is
     // available. Returns false for non-IDB backends so the caller can use its
     // snapshot-and-rollback fallback. Settings/profile/undo keys are untouched.
-    async function replaceCampaignData(next, nextState, previous = {}) {
+    async function replaceCampaignData(next, nextState, previous = {}, expectedRevision) {
       const backend = getStorageSystem();
       if (backend !== 'indexeddb' && backend !== 'indexeddb_only') return false;
       const db = await openIDB();
@@ -206,21 +206,40 @@
         if (backend === 'indexeddb_only') throw new Error('IndexedDB is unavailable; campaign replacement was not started.');
         return false;
       }
-      const stores = ['turns', 'ents', 'codex', 'kv'];
+      const expected = Math.max(0, Number(expectedRevision ?? previous.campaignRevision?.v) || 0);
+      let nextRevision = expected + 1;
       await new Promise((resolve, reject) => {
-        let tx;
+        let tx, conflict = false;
         try {
-          tx = db.transaction(stores, 'readwrite');
-          for (const store of ['turns', 'ents', 'codex']) {
-            const objectStore = tx.objectStore(store);
-            objectStore.clear();
-            for (const row of (next[store] || [])) objectStore.put(clone(row));
-          }
-          if (nextState === undefined || nextState === null) tx.objectStore('kv').delete('state');
-          else tx.objectStore('kv').put({ k: 'state', v: clone(nextState) });
+          tx = db.transaction(['turns', 'ents', 'codex', 'kv'], 'readwrite');
+          const kv = tx.objectStore('kv');
+          const revisionRequest = kv.get('campaignRevision');
+          revisionRequest.onsuccess = () => {
+            const current = Math.max(0, Number(revisionRequest.result?.v) || 0);
+            if (current !== expected) {
+              conflict = true;
+              try { tx.abort(); } catch (_) {}
+              return;
+            }
+            nextRevision = current + 1;
+            for (const store of ['turns', 'ents', 'codex']) {
+              const objectStore = tx.objectStore(store);
+              objectStore.clear();
+              for (const row of (next[store] || [])) objectStore.put(clone(row));
+            }
+            if (nextState === undefined || nextState === null) kv.delete('state');
+            else kv.put({ k: 'state', v: clone(nextState) });
+            kv.put({ k: 'campaignRevision', v: nextRevision });
+          };
+          revisionRequest.onerror = () => { try { tx.abort(); } catch (_) {} };
           tx.oncomplete = () => resolve(true);
-          tx.onerror = () => reject(tx.error || new Error('Atomic campaign replacement failed.'));
-          tx.onabort = () => reject(tx.error || new Error('Atomic campaign replacement was aborted.'));
+          tx.onerror = tx.onabort = () => {
+            if (conflict) {
+              const error = new Error('This campaign was changed in another UWE tab. Reload the campaign before replacing or importing it.');
+              error.code = 'UWE_SAVE_CONFLICT';
+              reject(error);
+            } else reject(tx.error || new Error('Atomic campaign replacement failed.'));
+          };
         } catch (err) {
           try { tx?.abort(); } catch (_) {}
           reject(err);
@@ -228,16 +247,12 @@
       });
       for (const store of ['turns', 'ents', 'codex']) {
         memStore[store].clear();
-        for (const row of (next[store] || [])) {
-          memStore[store].set(row.id, clone(row));
-        }
+        for (const row of (next[store] || [])) memStore[store].set(row.id, clone(row));
         if (backend !== 'indexeddb_only') {
           for (const row of (previous[store] || [])) {
             try { localStorage.removeItem(`uwe15_${store}_${row.id}`); localStorage.removeItem(`uwe14a_${store}_${row.id}`); localStorage.removeItem(`uwe13c_${store}_${row.id}`); } catch (_) {}
           }
-          for (const row of (next[store] || [])) {
-            safeLocalStorageSet(`uwe15_${store}_${row.id}`, JSON.stringify(localMirrorValue(store, row)));
-          }
+          for (const row of (next[store] || [])) safeLocalStorageSet(`uwe15_${store}_${row.id}`, JSON.stringify(localMirrorValue(store, row)));
         }
       }
       if (nextState === undefined || nextState === null) {
@@ -250,8 +265,11 @@
         memStore.kv.set('state', stateRecord);
         if (backend !== 'indexeddb_only') safeLocalStorageSet('uwe15_kv_state', JSON.stringify(localMirrorValue('kv', stateRecord)));
       }
+      const revisionRecord = { k: 'campaignRevision', v: nextRevision };
+      memStore.kv.set('campaignRevision', revisionRecord);
+      if (backend !== 'indexeddb_only') safeLocalStorageSet('uwe15_kv_campaignRevision', JSON.stringify(revisionRecord));
       invalidateStoreReadCache();
-      return true;
+      return nextRevision;
     }
 
     // Atomic optimistic compare-and-write for the primary campaign snapshot.
