@@ -54,11 +54,7 @@ console.log('UWE RGS regression baseline');
 console.log('Project root:', root);
 console.log('Discovered RGS tests:', testFiles.length);
 
-const acceptedBaselineExceptions = new Map([
-  ['rgs-r7.4-social-history-check.mjs', 'Legacy social-history harness expectation; retained as a visible non-blocking baseline exception pending the dedicated event-visibility audit.'],
-  ['rgs-r7.5-relationship-manager-check.mjs', 'Legacy relationship-manager harness does not reach the expected create call; retained as a visible non-blocking baseline exception pending manager/browser integration review.'],
-  ['rgs-r7.8-integration-audit-acceptance-check.mjs', 'Legacy integration-audit harness has a duplicate declaration parse error; retained as a visible non-blocking baseline exception pending harness repair.']
-]);
+// No accepted baseline exceptions: every discovered RGS test failure is blocking.\nconst acceptedBaselineExceptions = new Map();
 
 const results = [];
 for (const name of testFiles) {
