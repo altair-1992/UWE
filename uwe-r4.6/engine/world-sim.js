@@ -651,5 +651,20 @@
 
       sim.events = sim.events.slice(-120);
       sim.lastSimulatedMinute = target;
+      // RGS is campaign-owned. Process only its durable domain journal, never ambient
+      // world-simulation proposals; bounded work keeps large catch-up intervals safe.
+      if (S.rgs && typeof rgsRunSocialSimulationCycle === 'function' && cfg.relationshipSocialSimulation !== false) {
+        const rgsCycle = rgsRunSocialSimulationCycle(S, {
+          maxEvents: cl(Math.floor(Number(cfg.rgsMaxEventsPerCycle) || 30), 1, 100),
+          maxReactions: cl(Math.floor(Number(cfg.rgsMaxReactionsPerCycle) || 40), 1, 200),
+          maxCascadeObservers: cl(Math.floor(Number(cfg.rgsMaxCascadeObservers) || 30), 1, 100),
+          timestamp: String(target)
+        });
+        if (rgsCycle.ok) {
+          const social = S.rgs.socialSimulation || (S.rgs.socialSimulation = {});
+          social.lastWorldMinute = target;
+          social.lastWorldCycleSummary = { processedEvents: rgsCycle.processedEvents, reactionsCreated: rgsCycle.reactionsCreated, cursor: rgsCycle.cursor, cycles: rgsCycle.cycles };
+        }
+      }
       return generated;
     }
