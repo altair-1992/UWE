@@ -31,4 +31,31 @@ assert.equal(state._creationDraftEnvelope.mode, 'custom');
 assert.equal(state._creationDraftEnvelope.payload, draft);
 assert.throws(() => call('reviseCreationDraftEnvelope', env, { mode: 'invalid' }), /Invalid creation mode/);
 assert.throws(() => call('instantiateCampaignCreationTemplate', { schema: 'bad' }), /invalid or unsupported/);
-console.log('Phase I2 envelope lifecycle: PASS');
+
+const kv = new Map();
+const storageContext = {
+  console, Date, Math, JSON,
+  put: async (store, record) => { if (store !== 'kv') throw new Error('unexpected store'); kv.set(record.k, JSON.parse(JSON.stringify(record))); },
+  get: async (store, key) => kv.get(key) ? JSON.parse(JSON.stringify(kv.get(key))) : undefined,
+  all: async store => [...kv.values()].map(value => JSON.parse(JSON.stringify(value))),
+  del: async (store, key) => kv.delete(key)
+};
+vm.createContext(storageContext);
+vm.runInContext(source, storageContext);
+const persisted = await storageContext.persistCreationDraftEnvelope(env);
+assert.equal(persisted.draftId, env.draftId);
+const reloaded = await storageContext.loadCreationDraftEnvelope(env.draftId);
+assert.equal(reloaded.payload.name, env.payload.name);
+const savedCheckpoint = await storageContext.saveCreationDraftCheckpoint(reloaded, 'Before next edit');
+assert.equal(savedCheckpoint.envelope.checkpoints.length, reloaded.checkpoints.length + 1);
+assert.equal((await storageContext.loadCreationDraftEnvelope(env.draftId)).checkpoints.length, 1);
+const templateToSave = storageContext.createCampaignCreationTemplate(reloaded, { name: 'Persistent template', templateId: 'template:test' });
+await storageContext.persistCampaignCreationTemplate(templateToSave);
+assert.equal((await storageContext.loadCampaignCreationTemplate('template:test')).name, 'Persistent template');
+assert.equal((await storageContext.listCampaignCreationTemplates()).length, 1);
+assert.equal((await storageContext.listCreationDraftEnvelopes()).length, 1);
+await storageContext.deleteCampaignCreationTemplate('template:test');
+await storageContext.deleteCreationDraftEnvelope(env.draftId);
+assert.equal(await storageContext.loadCampaignCreationTemplate('template:test'), null);
+assert.equal(await storageContext.loadCreationDraftEnvelope(env.draftId), null);
+console.log('Phase I2 envelope lifecycle and durable storage: PASS');
