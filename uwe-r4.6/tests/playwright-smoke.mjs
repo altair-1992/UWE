@@ -94,6 +94,8 @@ try {
   await modifierPreset.waitFor({ state: 'visible' });
   assert.ok(await modifierPreset.locator('option').count() >= 12,
     'modifier preset dropdown contains Manual Selection and built-in presets');
+  assert.deepEqual(pageErrors, [], 'no uncaught JavaScript errors during Creation Studio navigation');
+  assert.deepEqual(consoleErrors, [], 'no browser console errors during Creation Studio navigation');
 
 
   console.log('PASS Playwright standalone browser smoke test');
