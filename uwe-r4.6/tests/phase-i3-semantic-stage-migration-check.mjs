@@ -31,3 +31,12 @@ assert.doesNotMatch(openingRenderer,/narrative-style|UWE_NARRATIVE_PROFILES|narr
 console.log('Phase I3 increment 5 checks passed: narrative style is independently owned; starting scenario, opening event and hook remain under Starting Situation.');
 
 console.log('Phase I3 increment 6 checks passed: Progression & Abilities now owns a dedicated semantic renderer rather than an abilities alias.');
+
+assert.match(source,/stageRenderers\.archetype\s*=\s*\(\)\s*=>\s*appendNonNull\(panel,\s*renderCharacterArchitectureControls\(draft,\s*'archetype'\)/,'Protagonist Archetype has a distinct semantic renderer');
+assert.match(source,/stageRenderers\.identity\s*=\s*\(\)\s*=>\s*appendNonNull\(panel,\s*renderCharacterArchitectureControls\(draft,\s*'identity'\)/,'Character Identity & Background has a distinct semantic renderer');
+assert.match(source,/stageRenderers\.review\s*=\s*\(\)\s*=>\s*\{\s*openCreationReview\(\);\s*\}/,'Review & Launch owns the campaign review entry point');
+assert.match(source,/const legacyStageMap\s*=\s*\{[^}]*abilities:'progression'[^}]*opening:'narrative'/,'Legacy stage identifiers remain mapped to semantic destinations');
+assert.match(block,/name:'Starting Situation & Affiliations',\s*hint:'Choose starting location, origin, affiliations, party relationships and opening circumstances\.'/,'Starting Situation guidance reflects migrated field ownership');
+assert.match(block,/name:'Special Advantages',\s*hint:'Configure unique advantages, custom character\/world options and special permissions\.'/,'Special Advantages guidance no longer claims to own progression traits or starting assets');
+assert.match(block,/name:'Narrative Configuration',\s*hint:'Set narrative style, prose preferences, pacing and scene emphasis\.'/,'Narrative Configuration guidance reflects its dedicated style controls');
+console.log('Phase I3 increment 7 checks passed: archetype, identity and review destinations are explicit; all semantic stage guidance matches field ownership.');
