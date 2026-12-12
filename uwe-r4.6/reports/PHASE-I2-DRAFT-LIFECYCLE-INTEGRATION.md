@@ -35,3 +35,19 @@
 3. Move controls in small increments while preserving draft fields and callbacks.
 4. Add stage-transition, mode-switch, and field-preservation regression tests.
 5. Remove old stage renderers only after each replacement has parity and all references are accounted for.
+
+
+## Subsequent implementation update — durable lifecycle and Creation Studio controls
+
+**Branch:** `src-r4.6`
+
+The lifecycle primitives now have durable browser-storage adapters using the application's backend-agnostic `kv` store (IndexedDB with the existing LocalStorage fallback policy):
+
+- Save, load, list and delete versioned CreationDraft envelopes.
+- Save and restore immutable checkpoints; checkpoint snapshots are persisted with the envelope.
+- Save, load, list and delete reusable campaign templates.
+- Creation Studio now exposes Save Draft, Load Draft, Save Checkpoint, Restore Checkpoint, Save Template and Load Template actions.
+- Loading a saved draft or template restores its selected base preset and variant before repainting the studio.
+- Regression coverage verifies envelope validation, persistence, checkpoint recovery, template isolation, listing/deletion, and reload through a fresh storage context.
+
+**Remaining I2 scope:** richer management UI (search/rename/retention and safer selection than numbered prompts), autosave/debounced recovery, semantic draft diff, and AI proposal conflict/rebase handling. These are not claimed complete in this increment.
