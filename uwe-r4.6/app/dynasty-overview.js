@@ -12,6 +12,10 @@ function rgsDynastyRecordKnownTo(S, characterId, factId, record, eventType, even
   if (!event) return false;
   // A private/secret record is known to its recorded author, but not to other characters.
   if (event.actorCharacterId && event.actorCharacterId === characterId) return true;
+  // An explicit private/secret record setting is stricter than a public journal
+  // event. Only legacy records without their own visibility field inherit the
+  // event's visibility.
+  if (['private', 'secret'].includes(visibility)) return false;
   return event.visibility === 'public';
 }
 function rgsDynastyDisplayName(S, id) {
