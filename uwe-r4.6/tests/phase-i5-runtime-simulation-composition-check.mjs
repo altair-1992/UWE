@@ -46,15 +46,17 @@ const unknownModifier = composition.resolveUweWorldComposition({ worldId: 'culti
 assert.equal(unknownModifier.valid, false, 'unknown modifier is rejected');
 assert.ok(unknownModifier.issues.some(issue => issue.code === 'unknown_modifier'));
 
-const academy = composition.modifiers.academy;
-assert.ok(academy, 'academy modifier fixture exists');
-const missingRequirement = (academy.requires || []).find(id => !['academy'].includes(id));
-if (missingRequirement) {
-  const result = composition.resolveUweWorldComposition({ worldId: 'cultivation', modifiers: ['academy'] });
+const requiredModifier = Object.entries(composition.modifiers).find(([, option]) =>
+  Array.isArray(option.requires) && option.requires.length
+);
+assert.ok(requiredModifier, 'at least one modifier declares a prerequisite');
+{
+  const [id, option] = requiredModifier;
+  const missingRequirement = option.requires.find(required => ![id].includes(required));
+  assert.ok(missingRequirement, 'fixture has a prerequisite not selected by itself');
+  const result = composition.resolveUweWorldComposition({ worldId: 'custom', modifiers: [id] });
   assert.equal(result.valid, false, 'modifier with unmet prerequisite is rejected');
   assert.ok(result.issues.some(issue => issue.code === 'missing_requirement' && issue.requiredId === missingRequirement));
-} else {
-  console.log('NOTE academy modifier has no unmet prerequisite; generic requirement fixture skipped');
 }
 
 const conflictPair = Object.entries(composition.modifiers).find(([id, option]) =>
