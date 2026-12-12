@@ -1,6 +1,6 @@
 # RGS R8.3 — Event History and Profile Relationship Controls
 
-**Status:** Implemented; CI verification pending.  
+**Status:** Implemented; CI build passed. The RGS regression runner reports 31 passed, 2 accepted baseline exceptions and 0 unaccepted failures (33 total).  
 **Branch:** `src-r4.6`
 
 ## Event/history visibility correction
@@ -41,7 +41,7 @@ The separation is deliberate:
 
 - R7.1 dossier test now checks for the in-profile selectors and relationship controls.
 - R7.4 social-history test now checks visibility of a private event involving the character, known secret event visibility, and hidden unknown secret event suppression.
-- The three user-accepted baseline exceptions remain separately classified by the regression runner; they are not counted as passes.
+- The original R7.4 social-history failure is now fixed and passes. The remaining R7.5 and R7.8 baseline failures are accepted, non-blocking exceptions and are not counted as passes.
 
 ## Remaining R8.3 audit
 
