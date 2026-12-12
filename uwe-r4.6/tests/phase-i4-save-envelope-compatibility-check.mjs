@@ -150,3 +150,35 @@ await assert.rejects(
 );
 assert.equal(app.state.char.name,stableName,'unparseable JSON must not replace active state');
 console.log('PASS I4 Increment 22 adversarial envelope corpus: duplicate IDs and malformed rows independently rejected in turns/entities/codex; malformed JSON rejected; all pre-existing campaign stores remain unchanged');
+
+
+// Increment 23: a failure after the campaign-store replacement must restore the
+// complete prior campaign, including all three record stores and persisted state.
+const rollbackSnapshot={
+  name:app.state.char.name,
+  state:await context.get('kv','state'),
+  turns:Array.from(await context.all('turns'),row=>row.id),
+  ents:Array.from(await context.all('ents'),row=>row.id),
+  codex:Array.from(await context.all('codex'),row=>row.id)
+};
+let failNextSave=true;
+app.save=async function(){
+  if(failNextSave){failNextSave=false;throw new Error('simulated post-replacement save failure');}
+  await context.put('kv',{k:'state',v:this.state});
+};
+const replacement={
+  state:{char:{name:'Replacement campaign'}},
+  turns:[{id:901,text:'replacement turn'}],
+  ents:[{id:'replacement-entity',name:'Replacement'}],
+  codex:[{id:'replacement-entry',title:'Replacement'}]
+};
+await assert.rejects(
+  app.importJSON({size:JSON.stringify(replacement).length,text:async()=>JSON.stringify(replacement)}),
+  /simulated post-replacement save failure/
+);
+assert.equal(app.state.char.name,rollbackSnapshot.name,'failed post-write import restores active state');
+assert.equal((await context.get('kv','state')).v.char.name,rollbackSnapshot.name,'failed post-write import restores persisted state');
+assert.deepEqual(Array.from(await context.all('turns'),row=>row.id),rollbackSnapshot.turns,'failed import restores turn history');
+assert.deepEqual(Array.from(await context.all('ents'),row=>row.id),rollbackSnapshot.ents,'failed import restores entity records');
+assert.deepEqual(Array.from(await context.all('codex'),row=>row.id),rollbackSnapshot.codex,'failed import restores codex records');
+console.log('PASS I4 Increment 23 rollback contract: simulated failure after campaign-store replacement restores in-memory and persisted state plus turns/entities/codex');
