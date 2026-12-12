@@ -30,7 +30,9 @@ console.log('PASS I5.1 integration contracts: composition, modifier metadata, im
 assert.match(simulation, /function updateNpcAges\(/, 'calendar aging has a dedicated update function');
 assert.match(simulation, /function simulateSettlementEconomyTick\(/, 'settlement economy has a dedicated tick');
 assert.match(simulation, /function simulateWorldElapsed\(S, targetMinute, cfg = \{\}\)/, 'world simulation exposes a single elapsed-time entry point');
-assert.match(simulation, /const target = Math\.max\(0, Number\(targetMinute\) \|\| 0\)/, 'elapsed target is normalized and cannot be negative');
+assert.match(simulation, /const requestedTarget = Math\.max\(0, Number\(targetMinute\) \|\| 0\)/, 'requested elapsed target is normalized and cannot be negative');
+assert.match(simulation, /const target = Math\.max\(requestedTarget, sim\.lastSimulatedMinute\)/, 'effective elapsed target cannot rewind the simulation cursor');
+assert.match(simulation, /const from = sim\.lastSimulatedMinute/, 'tick selection begins at the monotonic simulation cursor');
 assert.match(simulation, /updateNpcAges\(S, target\)/, 'calendar aging occurs before optional background simulation');
 assert.match(simulation, /cfg\.backgroundSim === false/, 'background simulation can be disabled independently');
 assert.match(simulation, /maxCatchupDays/, 'elapsed catch-up work is bounded');
