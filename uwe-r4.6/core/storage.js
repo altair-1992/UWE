@@ -210,27 +210,32 @@
       let nextRevision = expected + 1;
       const stores = ['turns', 'ents', 'codex', 'kv'];
       await new Promise((resolve, reject) => {
-        let tx, conflict = false;
+        let tx, conflict = false, writeError = null;
         try {
           tx = db.transaction(stores, 'readwrite');
           const kv = tx.objectStore('kv');
           const revisionRequest = kv.get('campaignRevision');
           revisionRequest.onsuccess = () => {
-            const current = Math.max(0, Number(revisionRequest.result?.v) || 0);
-            if (current !== expected) {
-              conflict = true;
+            try {
+              const current = Math.max(0, Number(revisionRequest.result?.v) || 0);
+              if (current !== expected) {
+                conflict = true;
+                try { tx.abort(); } catch (_) {}
+                return;
+              }
+              nextRevision = current + 1;
+              for (const store of ['turns', 'ents', 'codex']) {
+                const objectStore = tx.objectStore(store);
+                objectStore.clear();
+                for (const row of (next[store] || [])) objectStore.put(clone(row));
+              }
+              if (nextState === undefined || nextState === null) kv.delete('state');
+              else kv.put({ k: 'state', v: clone(nextState) });
+              kv.put({ k: 'campaignRevision', v: nextRevision });
+            } catch (error) {
+              writeError = error;
               try { tx.abort(); } catch (_) {}
-              return;
             }
-            nextRevision = current + 1;
-            for (const store of ['turns', 'ents', 'codex']) {
-              const objectStore = tx.objectStore(store);
-              objectStore.clear();
-              for (const row of (next[store] || [])) objectStore.put(clone(row));
-            }
-            if (nextState === undefined || nextState === null) kv.delete('state');
-            else kv.put({ k: 'state', v: clone(nextState) });
-            kv.put({ k: 'campaignRevision', v: nextRevision });
           };
           revisionRequest.onerror = () => { try { tx.abort(); } catch (_) {} };
           tx.oncomplete = () => resolve(true);
@@ -239,7 +244,7 @@
               const error = new Error('This campaign was changed in another UWE tab. Reload the campaign before replacing or importing it.');
               error.code = 'UWE_SAVE_CONFLICT';
               reject(error);
-            } else reject(tx.error || new Error('Atomic campaign replacement failed.'));
+            } else reject(writeError || tx.error || new Error('Atomic campaign replacement failed.'));
           };
         } catch (err) {
           try { tx?.abort(); } catch (_) {}
