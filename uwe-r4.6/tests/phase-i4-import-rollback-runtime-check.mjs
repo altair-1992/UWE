@@ -89,3 +89,18 @@ assert.equal(app.cfg.fontSize,18,'safe non-provider configuration remains import
 assert.equal(app.profile.theme,'new');
 assert.equal((await context.get('kv','state')).v.char.name,'Committed Campaign');
 console.log('PASS I4 executable campaign import success: campaign replacement commits, safe preferences import, and provider credentials/routing remain excluded');
+
+const revisionBeforeStaleImport = await context.get('kv', 'campaignRevision');
+const campaignBeforeStaleImport = (await context.get('kv', 'state')).v.char.name;
+const staleTurnIds = Array.from(await context.all('turns'), row => row.id);
+app._campaignRevision = Math.max(0, Number(revisionBeforeStaleImport?.v) || 0) - 1;
+const staleIncoming = { state:{char:{name:'Must Not Replace'}}, turns:[{id:'stale-import-turn'}], ents:[], codex:[] };
+await assert.rejects(
+  app.importJSON({size:JSON.stringify(staleIncoming).length,text:async()=>JSON.stringify(staleIncoming)}),
+  error => error?.code === 'UWE_SAVE_CONFLICT'
+);
+assert.equal((await context.get('kv','state')).v.char.name,campaignBeforeStaleImport,'stale import leaves persisted state unchanged');
+assert.deepEqual(Array.from(await context.all('turns'),row=>row.id),staleTurnIds,'stale import leaves turns unchanged');
+assert.equal((await context.get('kv','campaignRevision')).v,revisionBeforeStaleImport.v,'stale import does not advance revision');
+console.log('PASS I4 stale import preflight: a stale LocalStorage-backed tab is rejected before campaign records are modified');
+
