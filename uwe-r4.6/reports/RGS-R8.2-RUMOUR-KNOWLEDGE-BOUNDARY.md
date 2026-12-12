@@ -29,7 +29,7 @@ Assertions cover:
 ## Verification status
 - Source-level change committed to `src-r4.6`.
 - The new R8.2 regression test passed in GitHub Actions under Node 22.
-- The full existing RGS runner executed 31 tests: 28 passed and 3 failed. The failures are in the pre-existing R7.4 social-history, R7.5 relationship-manager and R7.8 integration-audit checks; none is the new R8.2 test. These failures remain open and are not attributed to this change without further investigation.
+- The full existing RGS runner executed 31 tests: 28 passed and 3 failed. The failures are in the other R7.4 social-history, R7.5 relationship-manager and R7.8 integration-audit checks; none is the new R8.2 test. These failures remain open and are not attributed to this change without further investigation.
 - The application HTML builder completed successfully and generated all three configured standalone HTML outputs.
 - Real-browser and Android WebView acceptance remain open.
 
