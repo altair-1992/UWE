@@ -65,6 +65,9 @@ jobs:
       - name: Run I5 relationship event continuity fixtures
         working-directory: uwe-r4.6
         run: node tests/phase-i5-relationship-event-continuity-check.mjs
+      - name: Run I5 diagnostics and bounded large-world performance checks
+        working-directory: uwe-r4.6
+        run: node tests/phase-i5-diagnostics-performance-check.mjs
       - name: Build standalone application HTML
         working-directory: uwe-r4.6
         run: node build.mjs
