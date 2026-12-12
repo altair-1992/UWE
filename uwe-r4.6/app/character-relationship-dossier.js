@@ -52,7 +52,7 @@ Object.assign(app, {
       const factId = payload.factId || payload.relationshipFactId || payload.parentageFactId ||
         (payload.relationshipId ? `relationship:${payload.relationshipId}` : '') ||
         (payload.parentageId ? `parentage:${payload.parentageId}` : '');
-      return event.actorCharacterId === id || knowsFact(factId) || knowsFact(event.id) || knowsFact(`event:${event.id}`);
+      return knowsFact(factId) || knowsFact(event.id) || knowsFact(`event:${event.id}`);
     };
     const sourceVisible = sourceEventId => {
       const source = (rgs.eventJournal || []).find(event => event.id === sourceEventId);
@@ -103,7 +103,7 @@ Object.assign(app, {
       ['Social dynamics', dynamics.map(item => [`${rgsDossierCharacterName(S, item.fromCharacterId)} → ${rgsDossierCharacterName(S, item.toCharacterId)}`, rgsDossierText(item)])],
       ['Trust, affection & respect history', socialHistory.slice(-150).reverse().map(item => [`${item.timestamp || 'Undated'} · ${rgsDossierCharacterName(S, item.fromCharacterId)} → ${rgsDossierCharacterName(S, item.toCharacterId)}`, `Source: ${item.sourceEventId} · ${rgsDossierText(item.effects)}`])],
       ['NPC reaction history', reactions.slice(-100).reverse().map(item => [item.reactionType || item.id, `${item.status} · ${item.createdAt || 'Undated'} · ${item.outcome || item.intent?.summary || 'No outcome recorded'} · Source event: ${item.sourceEventId}`])],
-      ['Recorded event history', events.slice(-100).reverse().map(event => [event.type, `${event.timestamp || 'Undated'} · ${rgsDossierText(event.payload)}`])]
+      ['Recorded event history', events.slice(-100).reverse().map(event => [`${event.type} · ${event.id}`, `${event.timestamp || 'Undated'} · ${rgsDossierText(event.payload)}`])]
     ];
     const overlay = document.createElement('div');
     overlay.setAttribute('role', 'presentation');
@@ -133,13 +133,13 @@ Object.assign(app, {
     };
     const controls=document.createElement('div');controls.style.cssText='display:flex;gap:8px;flex-wrap:wrap;align-items:end';
     const targetFilter=makeSelect('Related character',[['','All characters'],...[...roster].filter(([personId])=>personId!==id).sort((a,b)=>a[1].localeCompare(b[1])).map(([personId,label])=>[personId,label])]);
-    const natureFilter=makeSelect('Nature of relationship',[['','All relationship types'],...RGS_RELATIONSHIP_TYPES.filter(type=>type!=='parent_child').map(type=>[type,type.replaceAll('_',' ')])]);
+    for(const edge of direct){const other=edge.fromCharacterId===id?edge.toCharacterId:edge.fromCharacterId;if(!roster.has(other))roster.set(other,rgsDossierCharacterName(S,other));}\n    const relationshipTypes=typeof RGS_RELATIONSHIP_TYPES!=='undefined'?RGS_RELATIONSHIP_TYPES:['spouse','sibling','family','friend','ally','mentor','master_servant','master_disciple','lord_vassal','guardian_ward','employer_employee','commander_subordinate','romantic','business_partner','betrothed','rival','enemy','colleague','other'];\n    const natureFilter=makeSelect('Nature of relationship',[['','All relationship types'],...relationshipTypes.filter(type=>type!=='parent_child').map(type=>[type,type.replaceAll('_',' ')])]);
     const statusFilter=makeSelect('Relationship status',[['','All statuses'],['active','Active'],['ended','Ended'],['annulled','Annulled'],['unknown','Unknown']]);
     const manageSelected=document.createElement('button');manageSelected.type='button';manageSelected.className='btn';manageSelected.textContent='Manage relationships';manageSelected.addEventListener('click',()=>{this.openRgsRelationshipManager(id,{targetCharacterId:targetFilter.value,relationshipType:natureFilter.value});});
     controls.append(targetFilter,natureFilter,statusFilter,manageSelected);relationshipPanel.append(controls);
     const relationshipResults=document.createElement('div');relationshipResults.style.cssText='margin-top:10px';
     const renderRelationshipResults=()=>{
-      relationshipResults.replaceChildren();
+      relationshipResults.textContent='';
       const rows=direct.filter(edge=>(!targetFilter.value || (edge.fromCharacterId===id?edge.toCharacterId:edge.fromCharacterId)===targetFilter.value) && (!natureFilter.value || edge.type===natureFilter.value) && (!statusFilter.value || edge.status===statusFilter.value));
       const count=document.createElement('div');count.textContent=`${rows.length} matching relationship record${rows.length===1?'':'s'}`;count.style.cssText='font-size:12px;opacity:.7;margin-bottom:5px';relationshipResults.append(count);
       if(!rows.length){const empty=document.createElement('p');empty.textContent='No relationship records match these selections.';empty.style.cssText='font-size:13px;opacity:.7';relationshipResults.append(empty);}
