@@ -112,6 +112,12 @@ const achievementResult=api.awardUweProgressionAchievement(companionRuntime,'arc
 assert.equal(achievementResult.unlocked.length,1,'matching achievement IDs unlock explicitly gated companion abilities');
 assert.equal(achievementResult.unlocked[0].id,'eagle_eye');
 assert.equal(api.canUweCharacterUseAbility(companionRuntime.party.companions[0],'eagle_eye'),true);
+const duplicateAward=api.awardUweProgressionAchievement(companionRuntime,'archery_trial',{ownerId:'character:companion-1',source:'duplicate_fixture'});
+assert.equal(duplicateAward.unlocked.length,0,'re-awarding an existing achievement must not repeat ability unlocks');
+assert.equal(api.getUweProgressionHistory(companionRuntime,{ownerId:'character:companion-1',limit:10}).length,3,'achievement IDs are recorded once per character');
+const masteryUnlockRuntime={worldConfig:{id:'cultivation'},char:{stage:0,xp:0,characterProfile:{id:'character:protagonist',skills:[{id:'sword',name:'Swordsmanship',acquisitionState:'starting'}],abilities:[{id:'blade_aura',name:'Blade Aura',acquisitionState:'locked',unlockRequirement:'achievement:skill_mastery:sword:1'}]}},party:{playerControlled:[],companions:[]},n:9};
+const masteryUnlock=api.awardUweProgressionAchievement(masteryUnlockRuntime,'skill_mastery:sword:1',{ownerId:'character:protagonist',source:'skill_mastery_threshold'});
+assert.equal(masteryUnlock.unlocked[0].id,'blade_aura','a deterministic skill mastery achievement can satisfy an explicitly authored ability gate');
 assert.equal(api.getUweProgressionHistory(companionRuntime,{ownerId:'character:companion-1',limit:10}).length,3,'history returns companion-scoped practice, achievement and unlock events');
 assert.equal(api.awardUweProgressionAchievement(companionRuntime,'unrelated_badge',{ownerId:'character:companion-1'}).unlocked.length,0,'unrelated achievements cannot unlock abilities');
 
