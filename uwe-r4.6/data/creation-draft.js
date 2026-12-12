@@ -414,6 +414,405 @@ function validateCreationDraftEnvelope(envelope) {
   if (!Array.isArray(envelope.checkpoints) || !Array.isArray(envelope.proposals)) issues.push({ level: 'error', code: 'creation.envelope.collections', message: 'Checkpoint and proposal collections must be arrays.' });
   return issues;
 }
+
+function diffCreationDraftPayload(base, next, path = '') {
+  const changes = [];
+  const isObject = value => value !== null && typeof value === 'object' && !Array.isArray(value);
+  if (isObject(base) && isObject(next)) {
+    const keys = [...new Set([...Object.keys(base), ...Object.keys(next)])].sort();
+    for (const key of keys) {
+      const childPath = path ? path + '.' + key : key;
+      if (!(key in next)) changes.push({ path: childPath, before: uweCreationClone(base[key]), after: undefined, kind: 'removed' });
+      else if (!(key in base)) changes.push({ path: childPath, before: undefined, after: uweCreationClone(next[key]), kind: 'added' });
+      else changes.push(...diffCreationDraftPayload(base[key], next[key], childPath));
+    }
+    return changes;
+  }
+  if (JSON.stringify(base) !== JSON.stringify(next))
+    changes.push({ path: path || '
+  const issues = validateCreationDraftEnvelope(envelope);
+  if (issues.length) throw new Error(issues.map(issue => issue.message).join(' '));
+  const next = uweCreationClone(envelope);
+  if (patch.payload !== undefined) next.payload = uweCreationClone(patch.payload);
+  if (patch.mode !== undefined) {
+    if (!UWE_CREATION_MODE_IDS.includes(patch.mode)) throw new Error('Invalid creation mode.');
+    next.mode = patch.mode;
+  }
+  if (patch.activeStage !== undefined) {
+    if (!UWE_CREATION_STAGE_IDS.includes(patch.activeStage)) throw new Error('Invalid creation stage.');
+    next.activeStage = patch.activeStage;
+  }
+  next.revision += 1;
+  next.updatedAt = options.now || new Date().toISOString();
+  return next;
+}
+function createCreationDraftCheckpoint(envelope, label = 'Checkpoint', options = {}) {
+  const issues = validateCreationDraftEnvelope(envelope);
+  if (issues.length) throw new Error(issues.map(issue => issue.message).join(' '));
+  const checkpoint = {
+    checkpointId: uweCreationId('checkpoint'),
+    label: String(label || 'Checkpoint').trim().slice(0, 100) || 'Checkpoint',
+    revision: envelope.revision,
+    createdAt: options.now || new Date().toISOString(),
+    activeStage: envelope.activeStage,
+    mode: envelope.mode,
+    payload: uweCreationClone(envelope.payload)
+  };
+  const next = uweCreationClone(envelope);
+  next.checkpoints.push(checkpoint);
+  next.updatedAt = checkpoint.createdAt;
+  return { envelope: next, checkpoint: uweCreationClone(checkpoint) };
+}
+function restoreCreationDraftCheckpoint(envelope, checkpointId, options = {}) {
+  const issues = validateCreationDraftEnvelope(envelope);
+  if (issues.length) throw new Error(issues.map(issue => issue.message).join(' '));
+  const checkpoint = envelope.checkpoints.find(item => item.checkpointId === checkpointId);
+  if (!checkpoint) throw new Error('Checkpoint was not found.');
+  const next = reviseCreationDraftEnvelope(envelope, {
+    payload: checkpoint.payload, mode: checkpoint.mode, activeStage: checkpoint.activeStage
+  }, options);
+  next.metadata = { ...next.metadata, source: 'restored' };
+  return next;
+}
+function createCampaignCreationTemplate(envelope, options = {}) {
+  const issues = validateCreationDraftEnvelope(envelope);
+  if (issues.length) throw new Error(issues.map(issue => issue.message).join(' '));
+  return {
+    schema: 'uwe.creation-template', schemaVersion: 1,
+    templateId: String(options.templateId || uweCreationId('template')),
+    name: String(options.name || 'Untitled campaign template').trim().slice(0, 120),
+    createdAt: options.now || new Date().toISOString(),
+    sourceDraftId: envelope.draftId,
+    payload: uweCreationClone(envelope.payload)
+  };
+}
+function instantiateCampaignCreationTemplate(template, options = {}) {
+  if (!template || template.schema !== 'uwe.creation-template' || template.schemaVersion !== 1 || !template.payload || typeof template.payload !== 'object' || Array.isArray(template.payload))
+    throw new Error('Campaign creation template is invalid or unsupported.');
+  return createCreationDraftEnvelope(template.payload, {
+    mode: options.mode || 'guided', activeStage: 'foundation', source: 'template',
+    templateId: template.templateId, parentDraftId: template.sourceDraftId, now: options.now
+  });
+}
+
+
+const UWE_CREATION_DRAFT_STORAGE_PREFIX = 'uwe_creation_draft_';
+const UWE_CREATION_TEMPLATE_STORAGE_PREFIX = 'uwe_creation_template_';
+
+function creationDraftStorageKey(draftId) {
+  return UWE_CREATION_DRAFT_STORAGE_PREFIX + String(draftId || '').replace(/[^a-zA-Z0-9:_-]/g, '_').slice(0, 180);
+}
+function creationTemplateStorageKey(templateId) {
+  return UWE_CREATION_TEMPLATE_STORAGE_PREFIX + String(templateId || '').replace(/[^a-zA-Z0-9:_-]/g, '_').slice(0, 180);
+}
+async function persistCreationDraftEnvelope(envelope) {
+  const issues = validateCreationDraftEnvelope(envelope);
+  if (issues.length) throw new Error(issues.map(issue => issue.message).join(' '));
+  if (typeof put !== 'function') throw new Error('UWE storage is unavailable; draft was not saved.');
+  const record = { k: creationDraftStorageKey(envelope.draftId), v: uweCreationClone(envelope) };
+  await put('kv', record);
+  return uweCreationClone(record.v);
+}
+async function loadCreationDraftEnvelope(draftId) {
+  if (typeof get !== 'function') throw new Error('UWE storage is unavailable; saved drafts cannot be loaded.');
+  const record = await get('kv', creationDraftStorageKey(draftId));
+  if (!record?.v) return null;
+  const issues = validateCreationDraftEnvelope(record.v);
+  if (issues.length) throw new Error('Saved creation draft is invalid: ' + issues.map(issue => issue.message).join(' '));
+  return uweCreationClone(record.v);
+}
+async function listCreationDraftEnvelopes() {
+  if (typeof all !== 'function') throw new Error('UWE storage is unavailable; saved drafts cannot be listed.');
+  const records = await all('kv');
+  return records.filter(row => String(row?.k || '').startsWith(UWE_CREATION_DRAFT_STORAGE_PREFIX) && row?.v)
+    .map(row => row.v).filter(envelope => validateCreationDraftEnvelope(envelope).length === 0)
+    .sort((a, b) => String(b.updatedAt || '').localeCompare(String(a.updatedAt || '')))
+    .map(uweCreationClone);
+}
+async function deleteCreationDraftEnvelope(draftId) {
+  if (typeof del !== 'function') throw new Error('UWE storage is unavailable; saved draft cannot be deleted.');
+  await del('kv', creationDraftStorageKey(draftId));
+  return true;
+}
+async function saveCreationDraftCheckpoint(envelope, label = 'Checkpoint', options = {}) {
+  const result = createCreationDraftCheckpoint(envelope, label, options);
+  await persistCreationDraftEnvelope(result.envelope);
+  return result;
+}
+async function persistCampaignCreationTemplate(template) {
+  if (!template || template.schema !== 'uwe.creation-template' || template.schemaVersion !== 1 || !template.templateId || !template.payload || typeof template.payload !== 'object')
+    throw new Error('Campaign creation template is invalid or unsupported.');
+  if (typeof put !== 'function') throw new Error('UWE storage is unavailable; template was not saved.');
+  await put('kv', { k: creationTemplateStorageKey(template.templateId), v: uweCreationClone(template) });
+  return uweCreationClone(template);
+}
+async function loadCampaignCreationTemplate(templateId) {
+  if (typeof get !== 'function') throw new Error('UWE storage is unavailable; saved templates cannot be loaded.');
+  const record = await get('kv', creationTemplateStorageKey(templateId));
+  const template = record?.v;
+  if (!template || template.schema !== 'uwe.creation-template' || template.schemaVersion !== 1 || !template.payload || typeof template.payload !== 'object')
+    return null;
+  return uweCreationClone(template);
+}
+async function listCampaignCreationTemplates() {
+  if (typeof all !== 'function') throw new Error('UWE storage is unavailable; saved templates cannot be listed.');
+  const records = await all('kv');
+  return records.filter(row => String(row?.k || '').startsWith(UWE_CREATION_TEMPLATE_STORAGE_PREFIX) && row?.v?.schema === 'uwe.creation-template')
+    .map(row => row.v).sort((a, b) => String(b.createdAt || '').localeCompare(String(a.createdAt || ''))).map(uweCreationClone);
+}
+async function deleteCampaignCreationTemplate(templateId) {
+  if (typeof del !== 'function') throw new Error('UWE storage is unavailable; saved template cannot be deleted.');
+  await del('kv', creationTemplateStorageKey(templateId));
+  return true;
+}
+
+// Keep the envelope's payload reference synchronized with the existing shared
+// draft object. This bridge is deliberately transitional and does not persist
+// campaign data or introduce a second mutable draft store.
+function syncCreationDraftEnvelope(state, draft, mode = 'guided') {
+  if (!state || !draft || typeof draft !== 'object') return null;
+  const modeMap = { basic: 'guided', advanced: 'custom', ai: 'ai_assisted' };
+  const canonicalMode = UWE_CREATION_MODE_IDS.includes(mode) ? mode : (modeMap[mode] || 'guided');
+  let envelope = state._creationDraftEnvelope;
+  if (!envelope || envelope.schema !== UWE_CREATION_ENVELOPE_SCHEMA || envelope.payload !== draft) {
+    const previous = envelope;
+    envelope = createCreationDraftEnvelope(draft, {
+      draftId: previous?.draftId,
+      mode: canonicalMode,
+      activeStage: previous?.activeStage,
+      source: previous?.metadata?.source || 'user'
+    });
+    envelope.payload = draft;
+    if (previous) {
+      envelope.createdAt = previous.createdAt;
+      envelope.revision = previous.revision + 1;
+      envelope.checkpoints = uweCreationClone(previous.checkpoints || []);
+      envelope.proposals = uweCreationClone(previous.proposals || []);
+    }
+    state._creationDraftEnvelope = envelope;
+  } else if (envelope.mode !== canonicalMode) {
+    state._creationDraftEnvelope = reviseCreationDraftEnvelope(envelope, { mode: canonicalMode });
+    state._creationDraftEnvelope.payload = draft;
+  }
+  return state._creationDraftEnvelope;
+}
+, before: uweCreationClone(base), after: uweCreationClone(next), kind: 'changed' });
+  return changes;
+}
+function rebaseCreationDraftProposal(basePayload, localPayload, proposedPayload) {
+  const baseToProposal = diffCreationDraftPayload(basePayload, proposedPayload);
+  const baseToLocal = diffCreationDraftPayload(basePayload, localPayload);
+  const conflicts = [];
+  const safe = [];
+  const overlaps = (a, b) => a === b || a.startsWith(b + '.') || b.startsWith(a + '.');
+  for (const change of baseToProposal) {
+    const localChange = baseToLocal.find(item => overlaps(item.path, change.path));
+    if (localChange && JSON.stringify(localChange.after) !== JSON.stringify(change.after)) {
+      conflicts.push({ path: change.path, base: change.before, local: localChange.after, proposed: change.after });
+    } else safe.push(change);
+  }
+  const rebased = uweCreationClone(localPayload);
+  for (const change of safe) {
+    const parts = change.path.split('.');
+    if (parts[0] === '
+  const issues = validateCreationDraftEnvelope(envelope);
+  if (issues.length) throw new Error(issues.map(issue => issue.message).join(' '));
+  const next = uweCreationClone(envelope);
+  if (patch.payload !== undefined) next.payload = uweCreationClone(patch.payload);
+  if (patch.mode !== undefined) {
+    if (!UWE_CREATION_MODE_IDS.includes(patch.mode)) throw new Error('Invalid creation mode.');
+    next.mode = patch.mode;
+  }
+  if (patch.activeStage !== undefined) {
+    if (!UWE_CREATION_STAGE_IDS.includes(patch.activeStage)) throw new Error('Invalid creation stage.');
+    next.activeStage = patch.activeStage;
+  }
+  next.revision += 1;
+  next.updatedAt = options.now || new Date().toISOString();
+  return next;
+}
+function createCreationDraftCheckpoint(envelope, label = 'Checkpoint', options = {}) {
+  const issues = validateCreationDraftEnvelope(envelope);
+  if (issues.length) throw new Error(issues.map(issue => issue.message).join(' '));
+  const checkpoint = {
+    checkpointId: uweCreationId('checkpoint'),
+    label: String(label || 'Checkpoint').trim().slice(0, 100) || 'Checkpoint',
+    revision: envelope.revision,
+    createdAt: options.now || new Date().toISOString(),
+    activeStage: envelope.activeStage,
+    mode: envelope.mode,
+    payload: uweCreationClone(envelope.payload)
+  };
+  const next = uweCreationClone(envelope);
+  next.checkpoints.push(checkpoint);
+  next.updatedAt = checkpoint.createdAt;
+  return { envelope: next, checkpoint: uweCreationClone(checkpoint) };
+}
+function restoreCreationDraftCheckpoint(envelope, checkpointId, options = {}) {
+  const issues = validateCreationDraftEnvelope(envelope);
+  if (issues.length) throw new Error(issues.map(issue => issue.message).join(' '));
+  const checkpoint = envelope.checkpoints.find(item => item.checkpointId === checkpointId);
+  if (!checkpoint) throw new Error('Checkpoint was not found.');
+  const next = reviseCreationDraftEnvelope(envelope, {
+    payload: checkpoint.payload, mode: checkpoint.mode, activeStage: checkpoint.activeStage
+  }, options);
+  next.metadata = { ...next.metadata, source: 'restored' };
+  return next;
+}
+function createCampaignCreationTemplate(envelope, options = {}) {
+  const issues = validateCreationDraftEnvelope(envelope);
+  if (issues.length) throw new Error(issues.map(issue => issue.message).join(' '));
+  return {
+    schema: 'uwe.creation-template', schemaVersion: 1,
+    templateId: String(options.templateId || uweCreationId('template')),
+    name: String(options.name || 'Untitled campaign template').trim().slice(0, 120),
+    createdAt: options.now || new Date().toISOString(),
+    sourceDraftId: envelope.draftId,
+    payload: uweCreationClone(envelope.payload)
+  };
+}
+function instantiateCampaignCreationTemplate(template, options = {}) {
+  if (!template || template.schema !== 'uwe.creation-template' || template.schemaVersion !== 1 || !template.payload || typeof template.payload !== 'object' || Array.isArray(template.payload))
+    throw new Error('Campaign creation template is invalid or unsupported.');
+  return createCreationDraftEnvelope(template.payload, {
+    mode: options.mode || 'guided', activeStage: 'foundation', source: 'template',
+    templateId: template.templateId, parentDraftId: template.sourceDraftId, now: options.now
+  });
+}
+
+
+const UWE_CREATION_DRAFT_STORAGE_PREFIX = 'uwe_creation_draft_';
+const UWE_CREATION_TEMPLATE_STORAGE_PREFIX = 'uwe_creation_template_';
+
+function creationDraftStorageKey(draftId) {
+  return UWE_CREATION_DRAFT_STORAGE_PREFIX + String(draftId || '').replace(/[^a-zA-Z0-9:_-]/g, '_').slice(0, 180);
+}
+function creationTemplateStorageKey(templateId) {
+  return UWE_CREATION_TEMPLATE_STORAGE_PREFIX + String(templateId || '').replace(/[^a-zA-Z0-9:_-]/g, '_').slice(0, 180);
+}
+async function persistCreationDraftEnvelope(envelope) {
+  const issues = validateCreationDraftEnvelope(envelope);
+  if (issues.length) throw new Error(issues.map(issue => issue.message).join(' '));
+  if (typeof put !== 'function') throw new Error('UWE storage is unavailable; draft was not saved.');
+  const record = { k: creationDraftStorageKey(envelope.draftId), v: uweCreationClone(envelope) };
+  await put('kv', record);
+  return uweCreationClone(record.v);
+}
+async function loadCreationDraftEnvelope(draftId) {
+  if (typeof get !== 'function') throw new Error('UWE storage is unavailable; saved drafts cannot be loaded.');
+  const record = await get('kv', creationDraftStorageKey(draftId));
+  if (!record?.v) return null;
+  const issues = validateCreationDraftEnvelope(record.v);
+  if (issues.length) throw new Error('Saved creation draft is invalid: ' + issues.map(issue => issue.message).join(' '));
+  return uweCreationClone(record.v);
+}
+async function listCreationDraftEnvelopes() {
+  if (typeof all !== 'function') throw new Error('UWE storage is unavailable; saved drafts cannot be listed.');
+  const records = await all('kv');
+  return records.filter(row => String(row?.k || '').startsWith(UWE_CREATION_DRAFT_STORAGE_PREFIX) && row?.v)
+    .map(row => row.v).filter(envelope => validateCreationDraftEnvelope(envelope).length === 0)
+    .sort((a, b) => String(b.updatedAt || '').localeCompare(String(a.updatedAt || '')))
+    .map(uweCreationClone);
+}
+async function deleteCreationDraftEnvelope(draftId) {
+  if (typeof del !== 'function') throw new Error('UWE storage is unavailable; saved draft cannot be deleted.');
+  await del('kv', creationDraftStorageKey(draftId));
+  return true;
+}
+async function saveCreationDraftCheckpoint(envelope, label = 'Checkpoint', options = {}) {
+  const result = createCreationDraftCheckpoint(envelope, label, options);
+  await persistCreationDraftEnvelope(result.envelope);
+  return result;
+}
+async function persistCampaignCreationTemplate(template) {
+  if (!template || template.schema !== 'uwe.creation-template' || template.schemaVersion !== 1 || !template.templateId || !template.payload || typeof template.payload !== 'object')
+    throw new Error('Campaign creation template is invalid or unsupported.');
+  if (typeof put !== 'function') throw new Error('UWE storage is unavailable; template was not saved.');
+  await put('kv', { k: creationTemplateStorageKey(template.templateId), v: uweCreationClone(template) });
+  return uweCreationClone(template);
+}
+async function loadCampaignCreationTemplate(templateId) {
+  if (typeof get !== 'function') throw new Error('UWE storage is unavailable; saved templates cannot be loaded.');
+  const record = await get('kv', creationTemplateStorageKey(templateId));
+  const template = record?.v;
+  if (!template || template.schema !== 'uwe.creation-template' || template.schemaVersion !== 1 || !template.payload || typeof template.payload !== 'object')
+    return null;
+  return uweCreationClone(template);
+}
+async function listCampaignCreationTemplates() {
+  if (typeof all !== 'function') throw new Error('UWE storage is unavailable; saved templates cannot be listed.');
+  const records = await all('kv');
+  return records.filter(row => String(row?.k || '').startsWith(UWE_CREATION_TEMPLATE_STORAGE_PREFIX) && row?.v?.schema === 'uwe.creation-template')
+    .map(row => row.v).sort((a, b) => String(b.createdAt || '').localeCompare(String(a.createdAt || ''))).map(uweCreationClone);
+}
+async function deleteCampaignCreationTemplate(templateId) {
+  if (typeof del !== 'function') throw new Error('UWE storage is unavailable; saved template cannot be deleted.');
+  await del('kv', creationTemplateStorageKey(templateId));
+  return true;
+}
+
+// Keep the envelope's payload reference synchronized with the existing shared
+// draft object. This bridge is deliberately transitional and does not persist
+// campaign data or introduce a second mutable draft store.
+function syncCreationDraftEnvelope(state, draft, mode = 'guided') {
+  if (!state || !draft || typeof draft !== 'object') return null;
+  const modeMap = { basic: 'guided', advanced: 'custom', ai: 'ai_assisted' };
+  const canonicalMode = UWE_CREATION_MODE_IDS.includes(mode) ? mode : (modeMap[mode] || 'guided');
+  let envelope = state._creationDraftEnvelope;
+  if (!envelope || envelope.schema !== UWE_CREATION_ENVELOPE_SCHEMA || envelope.payload !== draft) {
+    const previous = envelope;
+    envelope = createCreationDraftEnvelope(draft, {
+      draftId: previous?.draftId,
+      mode: canonicalMode,
+      activeStage: previous?.activeStage,
+      source: previous?.metadata?.source || 'user'
+    });
+    envelope.payload = draft;
+    if (previous) {
+      envelope.createdAt = previous.createdAt;
+      envelope.revision = previous.revision + 1;
+      envelope.checkpoints = uweCreationClone(previous.checkpoints || []);
+      envelope.proposals = uweCreationClone(previous.proposals || []);
+    }
+    state._creationDraftEnvelope = envelope;
+  } else if (envelope.mode !== canonicalMode) {
+    state._creationDraftEnvelope = reviseCreationDraftEnvelope(envelope, { mode: canonicalMode });
+    state._creationDraftEnvelope.payload = draft;
+  }
+  return state._creationDraftEnvelope;
+}
+) continue;
+    let target = rebased;
+    for (const part of parts.slice(0, -1)) {
+      if (!target[part] || typeof target[part] !== 'object' || Array.isArray(target[part])) target[part] = {};
+      target = target[part];
+    }
+    const leaf = parts[parts.length - 1];
+    if (change.kind === 'removed') delete target[leaf];
+    else target[leaf] = uweCreationClone(change.after);
+  }
+  return { payload: rebased, applied: safe.map(item => item.path), conflicts };
+}
+function createCreationDraftProposal(envelope, proposedPayload, options = {}) {
+  const issues = validateCreationDraftEnvelope(envelope);
+  if (issues.length) throw new Error(issues.map(issue => issue.message).join(' '));
+  return {
+    proposalId: uweCreationId('proposal'),
+    label: String(options.label || 'AI proposal').slice(0, 100),
+    createdAt: options.now || new Date().toISOString(),
+    baseRevision: envelope.revision,
+    basePayload: uweCreationClone(envelope.payload),
+    proposedPayload: uweCreationClone(proposedPayload)
+  };
+}
+function rebaseCreationDraftProposalOntoEnvelope(envelope, proposal, options = {}) {
+  const result = rebaseCreationDraftProposal(proposal.basePayload, envelope.payload, proposal.proposedPayload);
+  if (result.conflicts.length) return { ...result, envelope: uweCreationClone(envelope) };
+  const next = reviseCreationDraftEnvelope(envelope, { payload: result.payload }, options);
+  next.proposals = (next.proposals || []).filter(item => item.proposalId !== proposal.proposalId);
+  return { ...result, envelope: next };
+}
+
 function reviseCreationDraftEnvelope(envelope, patch = {}, options = {}) {
   const issues = validateCreationDraftEnvelope(envelope);
   if (issues.length) throw new Error(issues.map(issue => issue.message).join(' '));
