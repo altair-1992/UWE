@@ -9,7 +9,7 @@ const source=modules.map(file=>fs.readFileSync(path.join(root,file),'utf8')).joi
 const context={Date,Math,String,Number,Object,Array,Set,Map,WeakMap,JSON};vm.createContext(context);
 vm.runInContext(`${source}\n;globalThis.api={rgsNormalizeState,rgsRecordEvidence,rgsRecordParentageDiscovery,rgsGetKnowledge};`,context);
 const a=context.api,S={t:1,char:{name:'P'},rel:{},npcRecords:{},party:{playerControlled:[],companions:[]}};
-for(const id of ['custodian','child','outsider']){S.rel[id]={name:id};S.npcRecords[id]={id,name:id};}
+for(const id of ['custodian','child','outsider','other-child']){S.rel[id]={name:id};S.npcRecords[id]={id,name:id};}
 a.rgsNormalizeState(S);
 a.rgsRecordEvidence(S,{id:'sealed',factId:'parentage:child',description:'Secret birth record',secrecy:'secret',recordedByCharacterId:'custodian'},{actorCharacterId:'custodian',eventId:'ev-sealed'});
 a.rgsRecordEvidence(S,{id:'public',factId:'parentage:child',description:'Public registry',secrecy:'public'},{actorCharacterId:'custodian',eventId:'ev-public'});
