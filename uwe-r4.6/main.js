@@ -2251,6 +2251,32 @@
           h('button', { type: 'button', class: 'btn g', onclick: async event => {
             const button = event.currentTarget; button.disabled = true;
             try {
+              const drafts = await listCreationDraftEnvelopes();
+              if (!drafts.length) { notify('No saved creation drafts found.'); return; }
+              const choice = prompt('Manage which saved draft? Enter its number:\\n' + drafts.map((item, index) => `${index + 1}. ${item.payload?.worldName || item.payload?.name || 'Untitled'}`).join('\\n'));
+              if (choice === null) return;
+              const selected = drafts[Number(choice) - 1];
+              if (!selected) { notify('That draft number is not valid.', 'error'); return; }
+              const action = prompt('Enter R to rename or D to delete this saved draft:', 'R');
+              if (action === null) return;
+              if (action.trim().toLowerCase() === 'r') {
+                const name = prompt('New draft name:', selected.payload?.worldName || selected.payload?.name || 'Untitled');
+                if (name === null) return;
+                selected.payload.worldName = String(name).trim().slice(0, 120) || selected.payload.worldName;
+                selected.revision += 1; selected.updatedAt = new Date().toISOString();
+                await persistCreationDraftEnvelope(selected);
+              } else if (action.trim().toLowerCase() === 'd') {
+                if (!confirm(`Delete saved draft \"${selected.payload?.worldName || selected.payload?.name || 'Untitled'}\"?`)) return;
+                await deleteCreationDraftEnvelope(selected.draftId);
+              } else { notify('Choose R to rename or D to delete.', 'error'); return; }
+              app.state._creationDraftRecovery = (app.state._creationDraftRecovery || []).filter(item => item.draftId !== selected.draftId);
+              notify('Saved draft management changes completed.'); app.paint();
+            } catch (error) { notify(error?.message || String(error), 'error'); }
+            finally { button.disabled = false; }
+          } }, 'Manage saved drafts'),
+          h('button', { type: 'button', class: 'btn g', onclick: async event => {
+            const button = event.currentTarget; button.disabled = true;
+            try {
               const label = prompt('Checkpoint name:', 'Before changes');
               if (label === null) return;
               const envelope = syncCreationDraftEnvelope(app.state, draft, mode);
