@@ -30,6 +30,12 @@ const api=vm.runInContext(`({
  syncUweLegacyPrimaryProgression,recordUweSkillPractice,unlockUweCharacterAbility,canUweCharacterUseAbility,awardUweProgressionAchievement,getUweProgressionHistory
 })`,context);
 assert.equal(api.UWE_PROGRESSION_SCHEMA_VERSION,1);
+const primaryAchievementRuntime={worldConfig:{id:'cultivation'},char:{stage:1,xp:240,characterProfile:{id:'character:protagonist',identity:{name:'Astra'},abilities:[{id:'realm_burst',name:'Realm Burst',acquisitionState:'locked',unlockRequirement:'achievement:primary_stage:cultivation_realm:1'}]}},party:{playerControlled:[],companions:[]},n:4};
+api.syncUweLegacyPrimaryProgression(primaryAchievementRuntime,'stage_advanced',120,0);
+assert.ok(primaryAchievementRuntime.progressionState.events.some(item=>item.type==='achievement'&&item.ownerId==='character:protagonist'&&item.metadata.achievementId==='primary_stage:cultivation_realm:1'),'primary progression breakthrough records a stable achievement');
+assert.equal(api.canUweCharacterUseAbility(primaryAchievementRuntime.char.characterProfile,'realm_burst'),true,'primary progression achievement unlocks an explicitly gated ability');
+const persistedPrimary=api.normalizeUweProgressionState(JSON.parse(JSON.stringify(primaryAchievementRuntime.progressionState)),{worldConfig:{id:'cultivation'},legacyStage:1,legacyXp:240,characterProfile:primaryAchievementRuntime.char.characterProfile});
+assert.ok(persistedPrimary.events.some(item=>item.type==='achievement'&&item.metadata.achievementId==='primary_stage:cultivation_realm:1'),'primary breakthrough achievement survives save/load normalization');
 assert.equal(Object.keys(api.UWE_LEGACY_PROGRESSION_DEFINITIONS).length,14,'all 14 legacy base presets must be extracted');
 assert.equal(Object.values(api.UWE_LEGACY_PROGRESSION_DEFINITIONS).reduce((n,p)=>n+p.origins.length,0),44,'all legacy origins must be retained');
 assert.equal(Object.values(api.UWE_LEGACY_PROGRESSION_DEFINITIONS).reduce((n,p)=>n+p.progression.stages.length,0),79,'all legacy primary stages must be retained');
