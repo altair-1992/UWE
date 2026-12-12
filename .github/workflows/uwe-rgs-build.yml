@@ -68,6 +68,9 @@ jobs:
       - name: Smoke-test standalone app in headless Chromium
         working-directory: uwe-r4.6
         run: node tests/headless-smoke-check.mjs "$UWE_CHROME_BIN" dist/UWE-v2.0-beta2-phase-H5.6l-content-integration.html
+      - name: Run native IndexedDB transaction and reconnect acceptance
+        working-directory: uwe-r4.6
+        run: node tests/phase-i4-indexeddb-browser-check.mjs "$UWE_CHROME_BIN" tests/phase-i4-increment-7-indexeddb-acceptance.html
       - name: Package standalone application
         working-directory: uwe-r4.6
         run: |
