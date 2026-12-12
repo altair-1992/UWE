@@ -57,6 +57,16 @@ const conflict = call('rebaseCreationDraftProposal', basePayload, { ...basePaylo
 assert.equal(conflict.conflicts.length, 1);
 assert.equal(conflict.conflicts[0].path, 'age');
 assert.equal(conflict.payload.age, 25);
+const resolvedConflict = call('resolveCreationDraftProposalConflicts', conflict, { age: 'proposed' });
+assert.equal(resolvedConflict.payload.age, 26);
+assert.deepEqual(Array.from(resolvedConflict.decisions, item => item.choice), ['proposed']);
+const keptConflict = call('resolveCreationDraftProposalConflicts', conflict, { age: 'local' });
+assert.equal(keptConflict.payload.age, 25);
+const nestedConflict = call('rebaseCreationDraftProposal', basePayload,
+  { ...basePayload, origin: { town: 'Local', mentor: 'Mira' } },
+  { ...basePayload, origin: { town: 'Proposed', mentor: 'Mira' } });
+const resolvedNested = call('resolveCreationDraftProposalConflicts', nestedConflict, { 'origin.town': 'proposed' });
+assert.equal(resolvedNested.payload.origin.town, 'Proposed');
 
 
 const kv = new Map();
