@@ -227,7 +227,7 @@ const makeState = () => ({
     id: 'npc1', name: 'Training NPC', status: 'Active', ageBase: 20, ageAnchorMinute: 0,
     development: {
       enabled: true, stageId: 'novice', trainingHoursPerDay: 16,
-      requiredHoursPerStage: 10, aptitude: 100, discipline: 100,
+      requiredHoursPerStage: 15, aptitude: 100, discipline: 100,
       progress: 0, lastTickMinute: 0
     }
   };
