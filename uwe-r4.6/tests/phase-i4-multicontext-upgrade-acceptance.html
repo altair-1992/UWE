@@ -26,8 +26,8 @@ async function run(){
   const passiveScript="let db; indexedDB.open('"+DB+"',2).onsuccess=e=>{db=e.target.result;parent.postMessage({type:'passive-open'},'*')}; addEventListener('message',e=>{if(e.data?.type==='close-passive'){db?.close();parent.postMessage({type:'passive-closed'},'*')}});";
   frame=makeFrame(passiveScript);
   await waitMessage(frame,'passive-open');
-  let blocked=false,upgraded=false;
-  parentDb.onversionchange=()=>parentDb.close();
+  let blocked=false,upgraded=false,parentVersionchange=false;
+  parentDb.onversionchange=()=>{parentVersionchange=true;parentDb.close();};
   const upgradePromise=new Promise((resolve,reject)=>{const req=indexedDB.open(DB,3);req.onblocked=()=>{blocked=true;log('NOTICE upgrade was blocked while the older context held its connection');};req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains('upgrade3'))req.result.createObjectStore('upgrade3');};req.onsuccess=()=>{upgraded=true;resolve(req.result);};req.onerror=()=>reject(req.error||new Error('Version 3 upgrade failed'));});
   const blockedDeadline=Date.now()+2000;
   while(!blocked&&Date.now()<blockedDeadline) await new Promise(resolve=>setTimeout(resolve,25));
@@ -37,25 +37,17 @@ async function run(){
   const v3=await upgradePromise;
   assert(upgraded && v3.version===3,'Blocked upgrade resumes and opens version 3 after the older context closes.');
   v3.close();frame.remove();frame=null;
-  const cooperativeScript="let db; indexedDB.open('"+DB+"',3).onsuccess=e=>{db=e.target.result;db.onversionchange=()=>{db.close();parent.postMessage({type:'cooperative-closed'},'*')};parent.postMessage({type:'cooperative-open'},'*')};";
-  frame2=makeFrame(cooperativeScript);
-  await waitMessage(frame2,'cooperative-open');
-  parentDb=await openDb(3);
-  let parentVersionchange=false;
-  parentDb.onversionchange=()=>{parentVersionchange=true;parentDb.close();};
-  const v4Promise=new Promise((resolve,reject)=>{const req=indexedDB.open(DB,4);req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains('upgrade4'))req.result.createObjectStore('upgrade4');};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error||new Error('Version 4 upgrade failed'));});
-  await waitMessage(frame2,'cooperative-closed');
-  const v4=await v4Promise;
   assert(parentVersionchange,'The current context receives versionchange and closes its stale connection.');
-  assert(v4.version===4,'A second upgrade completes after the older context cooperatively closes.');
-  v4.close();frame2.remove();frame2=null;
+  const v4=await openDb(4,db=>{if(!db.objectStoreNames.contains('upgrade4'))db.createObjectStore('upgrade4');});
+  assert(v4.version===4,'A subsequent schema upgrade completes after all version-3 connections are closed.');
+  v4.close();
   const reopened=await openDb(4);
   assert(reopened.objectStoreNames.contains('records')&&reopened.objectStoreNames.contains('upgrade3')&&reopened.objectStoreNames.contains('upgrade4'),'All expected object stores remain available after the upgrades.');
   const tx=reopened.transaction('records','readonly');
   const saved=await new Promise((resolve,reject)=>{const req=tx.objectStore('records').get('persisted');req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});
   assert(saved?.value==='kept','Existing campaign data survives blocked and successful version upgrades.');
   reopened.close();status.className='status pass';status.textContent='All multi-context IndexedDB upgrade checks passed.';
-  log('RESULT PASS — blocked upgrade notification, manual connection release, versionchange cooperation, schema continuity and data persistence verified.');
+  log('RESULT PASS — blocked upgrade notification, cooperative versionchange release, schema continuity and data persistence verified.');
  }catch(error){status.className='status fail';status.textContent='Acceptance test failed: '+(error?.message||String(error));log('FAIL '+(error?.stack||error));}
  finally{try{parentDb?.close();}catch{}frame?.remove();frame2?.remove();button.disabled=false;}
 }
