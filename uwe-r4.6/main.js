@@ -798,6 +798,7 @@
       // Transitional Phase I envelope wraps the existing authoritative draft;
       // all legacy controls continue editing this same payload object.
       syncCreationDraftEnvelope(S, S._setupDraft, app.setupMode || 'basic');
+      if (S._creationDraftAutosaveSnapshot === undefined) S._creationDraftAutosaveSnapshot = JSON.stringify(S._setupDraft);
       return S._setupDraft;
     }
 
@@ -2160,6 +2161,7 @@
       state._creationDraftEnvelope = envelope;
       await persistCreationDraftEnvelope(envelope);
       state._creationDraftAutosaveSnapshot = snapshot;
+      state._creationDraftAutosavePendingSnapshot = null;
       state._creationDraftAutosaveError = null;
       state._creationDraftAutosaveAt = envelope.updatedAt;
       updateCreationDraftAutosaveStatus(`Saved · ${new Date(envelope.updatedAt).toLocaleTimeString()}`, state);
@@ -2168,6 +2170,7 @@
     }
     function scheduleCreationDraftAutosave(draft, mode) {
       if (app._creationDraftAutosaveTimer) clearTimeout(app._creationDraftAutosaveTimer);
+      app.state._creationDraftAutosavePendingSnapshot = JSON.stringify(draft);
       updateCreationDraftAutosaveStatus('Unsaved changes · saving shortly');
       app._creationDraftAutosaveTimer = setTimeout(async () => {
         try { await persistCurrentCreationDraft(draft, mode, true); }
@@ -3078,9 +3081,20 @@
       if (app._creationReviewOpen || app._creationProposal) box.append(renderCreationReviewCard(draft, preset));
       box.addEventListener('input', () => scheduleCreationDraftAutosave(draft, mode));
       box.addEventListener('change', () => scheduleCreationDraftAutosave(draft, mode));
+      if (!app._creationDraftAutosaveMonitor) {
+        app._creationDraftAutosaveMonitor = setInterval(() => {
+          const current = app.state?._setupDraft;
+          if (!current || !document.querySelector('.uwe-creation-studio')) return;
+          const snapshot = JSON.stringify(current);
+          if (snapshot !== app.state._creationDraftAutosaveSnapshot && snapshot !== app.state._creationDraftAutosavePendingSnapshot) {
+            scheduleCreationDraftAutosave(current, app.setupMode === 'advanced' ? 'custom' : app.setupMode === 'ai' ? 'ai_assisted' : 'guided');
+          }
+        }, 1500);
+      }
       if (!app._creationDraftAutosavePageHook) {
         app._creationDraftAutosavePageHook = true;
         window.addEventListener('pagehide', () => {
+          if (app._creationDraftAutosaveMonitor) clearInterval(app._creationDraftAutosaveMonitor);
           if (app._creationDraftAutosaveTimer) clearTimeout(app._creationDraftAutosaveTimer);
           const current = app.state?._setupDraft;
           if (current) {
