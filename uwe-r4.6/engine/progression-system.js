@@ -345,12 +345,13 @@ function awardUweProgressionAchievement(S,achievementId,options={}) {
     ...[...(S?.party?.playerControlled||[]),...(S?.party?.companions||[])]
       .filter(profile=>profile?.id&&profile.id!=='character:protagonist')
       .map(profile=>({id:String(profile.id),profile}))
-  ].filter(item=>item.profile&&Array.isArray(item.profile.abilities));
+  ].filter(item=>item.profile);
   const target=profiles.find(item=>item.id===ownerId);
-  if(!target)throw new Error(`No ability profile found for ${ownerId}.`);
-  const event=appendUweProgressionEvent(S,{type:'achievement',ownerId,description:String(options.description||`Achievement earned: ${id}.`),source:options.source||'achievement_awarded',metadata:{achievementId:id}});
+  if(!target)throw new Error(`No character profile found for ${ownerId}.`);
+  const existing=(S?.progressionState?.events||[]).find(item=>item.type==='achievement'&&item.ownerId===ownerId&&item.metadata?.achievementId===id);
+  const event=existing||appendUweProgressionEvent(S,{type:'achievement',ownerId,description:String(options.description||`Achievement earned: ${id}.`),source:options.source||'achievement_awarded',metadata:{achievementId:id}});
   const unlocked=[];
-  for(const ability of target.profile.abilities){
+  for(const ability of (Array.isArray(target.profile.abilities)?target.profile.abilities:[])){
     if(ability.acquisitionState==='starting')continue;
     const requirement=String(ability.unlockRequirement||'');
     const explicitId=String(ability.unlockAchievementId||'').trim();
