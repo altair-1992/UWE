@@ -95,14 +95,15 @@ for(const input of malformedInputs){
 
 const nested={
   name:'Tarin',
-  background:{notes:'Found in the old quarter',familyHistory:{guardian:'Aunt Sera'},previousOccupations:['Courier','Guide']},
+  background:{notes:'Found in the old quarter',familyHistory:'Raised by Aunt Sera',legacyFamilyTree:{guardian:'Aunt Sera'},previousOccupations:['Courier','Guide']},
   extras:{token:{value:'kept as text',metadata:{source:'old-save'}}},
   relationships:[{id:'r1',name:'Sela',type:'Sibling',notes:'Trusted'}],
   opaqueLegacyPayload:{version:4,flags:['a','b']}
 };
 const nestedBefore=JSON.stringify(nested);
 const nestedProfile=vm.runInContext(`migrateLegacyUweCharacterRecord(${JSON.stringify(nested)})`,context);
-assert.equal(nestedProfile.background.familyHistory.guardian,'Aunt Sera');
+assert.equal(nestedProfile.background.familyHistory,'Raised by Aunt Sera');
+assert.equal(nestedProfile.background.legacyFamilyTree.guardian,'Aunt Sera','unknown nested background metadata must survive via the non-destructive spread');
 assert.deepEqual(Array.from(nestedProfile.background.previousOccupations),['Courier','Guide']);
 assert.equal(nestedProfile.customFields.find(x=>x.id==='token').value,'kept as text');
 assert.ok(nestedProfile.legacyMigration.unmappedFields.includes('opaqueLegacyPayload'));
