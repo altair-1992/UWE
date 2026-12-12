@@ -2983,6 +2983,7 @@
 
     //@include app/character-profile-editor.js
     //@include app/character-relationship-dossier.js
+    //@include app/rgs-relationship-manager.js
 
     //@include app/family-tree.js
 
