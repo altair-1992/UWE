@@ -23,7 +23,7 @@ const pending=new Map(),errors=[];
 function send(method,params={}){
  const id=++nextId;
  return new Promise((resolve,reject)=>{
-  const timer=setTimeout(()=>{pending.delete(id);reject(new Error('CDP command timed out: '+method));},15000);
+  const timer=setTimeout(()=>{pending.delete(id);reject(new Error('CDP command timed out: '+method));},35000);
   pending.set(id,{resolve,reject,timer});ws.send(JSON.stringify({id,method,params}));
  });
 }
