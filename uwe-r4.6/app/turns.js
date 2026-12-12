@@ -87,7 +87,12 @@
 
           if (!cleanInput.startsWith('[BEGIN]')) {
             trainTechniques(this.state, cleanInput, outLog);
-            if (typeof recordUweGameplaySkillPractice === 'function') recordUweGameplaySkillPractice(this.state, cleanInput, outLog);
+            if (typeof recordUweGameplaySkillPractice === 'function') {
+              const progressionEvents = recordUweGameplaySkillPractice(this.state, cleanInput, outLog);
+              for (const event of progressionEvents.filter(item => item?.type === 'stage_advanced')) {
+                if (typeof notify === 'function') notify(event.description || 'A skill mastery stage advanced.', 'success');
+              }
+            }
           }
           checkPromotion(this.state, outLog);
           scanStyleCooldown(this.state, outText, this.cfg);   // S16: record watched words used this turn
