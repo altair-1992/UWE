@@ -288,7 +288,7 @@ function rgsGetAncestors(S, characterId, options = {}) {
     for (const node of frontier) {
       if (node.generation >= maxDepth) continue;
       for (const edge of Object.values(r.parentageById)) {
-      if (edge.status !== 'active' || edge.childCharacterId !== node.id || (options.types && !options.types.includes(edge.type))) continue;
+      if (edge.status !== 'active' || (!options.includeSecret && edge.secrecy?.level === 'secret') || edge.childCharacterId !== node.id || (options.types && !options.types.includes(edge.type))) continue;
       if (visited.has(edge.parentCharacterId)) continue;
       visited.add(edge.parentCharacterId);
       const item = { characterId: edge.parentCharacterId, generation: node.generation + 1, viaParentageId: edge.id, type: edge.type };
@@ -311,7 +311,7 @@ function rgsGetDescendants(S, characterId, options = {}) {
     for (const node of frontier) {
       if (node.generation >= maxDepth) continue;
       for (const edge of Object.values(r.parentageById)) {
-      if (edge.status !== 'active' || edge.parentCharacterId !== node.id || (options.types && !options.types.includes(edge.type))) continue;
+      if (edge.status !== 'active' || (!options.includeSecret && edge.secrecy?.level === 'secret') || edge.parentCharacterId !== node.id || (options.types && !options.types.includes(edge.type))) continue;
       if (visited.has(edge.childCharacterId)) continue;
       visited.add(edge.childCharacterId);
       const item = { characterId: edge.childCharacterId, generation: node.generation + 1, viaParentageId: edge.id, type: edge.type };
@@ -414,21 +414,23 @@ function rgsNormalizeDomainRecords(S) {
 // loading a save into a new runtime).
 const RGS_GENEALOGY_INDEX_CACHE = new WeakMap();
 
-function rgsGetGenealogyIndex(S) {
+function rgsGetGenealogyIndex(S, options = {}) {
   const r = rgsEnsureState(S);
   if (!r) return { revision: -1, parentsByChild: new Map(), childrenByParent: new Map(), spousesByCharacter: new Map() };
   const revision = `${Number(r.projectionMetadata?.genealogyRevision) || 0}:${Number(r.projectionMetadata?.relationshipRevision) || 0}`;
+  const includeSecret = options.includeSecret === true;
+  const cacheKey = `${revision}:secret=${includeSecret ? 1 : 0}`;
   const cached = RGS_GENEALOGY_INDEX_CACHE.get(S);
-  if (cached?.revision === revision) return cached;
-  const index = { revision, parentsByChild: new Map(), childrenByParent: new Map(), spousesByCharacter: new Map() };
+  if (cached?.revision === cacheKey) return cached;
+  const index = { revision: cacheKey, parentsByChild: new Map(), childrenByParent: new Map(), spousesByCharacter: new Map() };
   const add = (map, key, value) => { if (!map.has(key)) map.set(key, []); map.get(key).push(value); };
   for (const edge of Object.values(r.parentageById || {})) {
-    if (edge?.status !== 'active') continue;
+    if (edge?.status !== 'active' || (!includeSecret && edge.secrecy?.level === 'secret')) continue;
     add(index.parentsByChild, edge.childCharacterId, edge);
     add(index.childrenByParent, edge.parentCharacterId, edge);
   }
   for (const edge of Object.values(r.relationshipsById || {})) {
-    if (edge?.status !== 'active' || edge.type !== 'spouse') continue;
+    if (edge?.status !== 'active' || edge.type !== 'spouse' || (!includeSecret && edge.secrecy?.level === 'secret')) continue;
     add(index.spousesByCharacter, edge.fromCharacterId, edge.toCharacterId);
     add(index.spousesByCharacter, edge.toCharacterId, edge.fromCharacterId);
   }
@@ -498,7 +500,7 @@ function rgsGetStepRelations(S, characterId, options = {}) {
 function rgsGetInLaws(S, characterId) {
   const resolved = rgsResolveCharacterId(S, characterId);
   if (!resolved.ok) return { spouseFamily: [], siblingInLaws: [], childInLaws: [] };
-  const index = rgsGetGenealogyIndex(S), id = resolved.id;
+  const index = rgsGetGenealogyIndex(S, options), id = resolved.id;
   const spouseFamily = new Set(), siblingInLaws = new Set(), childInLaws = new Set();
   for (const spouseId of index.spousesByCharacter.get(id) || []) {
     for (const edge of index.parentsByChild.get(spouseId) || []) spouseFamily.add(edge.parentCharacterId);
