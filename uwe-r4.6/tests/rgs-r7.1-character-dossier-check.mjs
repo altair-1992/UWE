@@ -45,7 +45,7 @@ app.openCharacterRelationshipDossier('character:protagonist');
 assert.equal(document.body.children.length, 1, 'dossier overlay opens');
 const overlay = document.body.children[0];
 const rendered = overlay.textContent;
-for (const label of ['Ari', 'Direct relationships & history', 'Parentage facts', 'Derived kinship', 'Character knowledge', 'Rumours (separate from established facts)', 'Evidence & provenance (not automatic truth)', 'Emotional state (not partnership status)', 'Social dynamics', 'Recorded event history']) {
+for (const label of ['Ari', 'Relationship status', 'Related character', 'Nature of relationship', 'Relationship status', 'Manage relationships', 'Direct relationships & history', 'Parentage facts', 'Derived kinship', 'Character knowledge', 'Rumours (separate from established facts)', 'Evidence & provenance (not automatic truth)', 'Emotional state (not partnership status)', 'Social dynamics', 'Recorded event history']) {
   assert.ok(rendered.includes(label), `dossier includes ${label}`);
 }
 assert.ok(rendered.includes('secret:origin'), 'character knowledge is shown separately');
