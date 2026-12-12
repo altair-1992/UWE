@@ -35,6 +35,7 @@ jobs:
         run: |
           node tests/creation-composition-ui-check.mjs
           node tests/world-modifier-presets-check.mjs
+          node tests/phase-i3-semantic-stage-migration-check.mjs
       - name: Build standalone application HTML
         working-directory: uwe-r4.6
         run: node build.mjs
