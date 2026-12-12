@@ -62,6 +62,8 @@ const prompt = read('app/prompt-and-patch.js');
 assert.ok(mechanics.includes('function recordUweGameplaySkillPractice('), 'mechanics exposes a gameplay-to-skill-practice adapter');
 assert.ok(mechanics.includes("text.includes('[skill:' + id + ']') || low.includes(name.toLowerCase())"), 'skill practice requires an explicit skill ID or exact skill name');
 assert.ok(mechanics.includes('if (!focused && !applied) return [];'), 'non-productive turns cannot award skill practice');
+assert.ok(mechanics.includes("ownerId: owner.id, amount: focused ? 5 : 2"), 'explicitly named skills can advance on party members as well as the protagonist');
+assert.ok(mechanics.includes("S?.party?.companions"), 'party companion skill profiles are included in the practice adapter');
 assert.ok(turns.includes('recordUweGameplaySkillPractice(this.state, cleanInput, outLog)'), 'completed player turns invoke the gameplay skill-practice adapter');
 assert.ok(prompt.includes('canUweCharacterUseAbility(c.characterProfile, a.id)'), 'narration receives authoritative ability availability');
 assert.ok(prompt.includes('Only use abilities marked AVAILABLE'), 'locked abilities are explicitly prohibited in narration');
