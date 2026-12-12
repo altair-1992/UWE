@@ -23,6 +23,7 @@ function rgsNormalizeParentage(raw, id, S) {
     originEventId: String(raw.originEventId || '').slice(0, 180), notes: String(raw.notes || '').slice(0, 1200),
     source: String(raw.source || '').slice(0, 500),
     evidence: Array.isArray(raw.evidence) ? raw.evidence.slice(0, 30).map(item => String(item).slice(0, 300)) : [],
+    evidenceIds: Array.isArray(raw.evidenceIds) ? [...new Set(raw.evidenceIds.map(String))].slice(0, 50) : [],
     assertedByCharacterId: String(raw.assertedByCharacterId || '').slice(0, 180),
     validFrom: String(raw.validFrom ?? raw.createdAt ?? '').slice(0, 100),
     validTo: String(raw.validTo || '').slice(0, 100),
@@ -134,6 +135,10 @@ function rgsCreateParentageClaim(S, input = {}, options = {}) {
   const state = String(input.state || 'proposed').toLowerCase();
   if (!RGS_PARENTAGE_CLAIM_STATES.includes(state)) return { ok: false, reason: 'invalid_parentage_claim_state' };
   const timestamp = String(options.timestamp ?? S.t ?? 0);
+  const evidenceIds = Array.isArray(input.evidenceIds) ? [...new Set(input.evidenceIds.map(String))].slice(0, 50) : [];
+  const evidenceStore = r.evidenceById || {};
+  if (evidenceIds.some(evidenceId => !evidenceStore[evidenceId])) return { ok: false, reason: 'parentage_claim_evidence_not_found' };
+  if (evidenceIds.some(evidenceId => evidenceStore[evidenceId].factId !== `parentage:${child.id}` && evidenceStore[evidenceId].factId !== `parentage-claim:${id}` && evidenceStore[evidenceId].factId !== `parentage:${parent.id}:${child.id}`)) return { ok: false, reason: 'parentage_claim_evidence_fact_mismatch' };
   const assertedBy = input.assertedByCharacterId ? rgsResolveCharacterId(S, input.assertedByCharacterId) : { ok: true, id: '' };
   if (!assertedBy.ok) return { ok: false, reason: `assertor_${assertedBy.reason}` };
   const claim = {
@@ -144,6 +149,7 @@ function rgsCreateParentageClaim(S, input = {}, options = {}) {
     assertedByCharacterId: assertedBy.id,
     source: String(input.source || '').slice(0, 500),
     evidence: Array.isArray(input.evidence) ? input.evidence.slice(0, 30).map(item => String(item).slice(0, 300)) : [],
+    evidenceIds,
     targetParentageId: String(input.targetParentageId || '').slice(0, 180),
     supersedesParentageId: String(input.supersedesParentageId || '').slice(0, 180),
     correctionReason: String(input.correctionReason || '').slice(0, 500),
@@ -228,7 +234,7 @@ function rgsResolveParentageClaim(S, claimId, decision, options = {}) {
     const result = rgsCreateParentage(S, {
       id: options.parentageId || `rgs_parentage_from_claim_${id}`,
       parentCharacterId: claim.parentCharacterId, childCharacterId: claim.childCharacterId,
-      type: claim.type, certainty: claim.certainty === 'unknown' ? 'probable' : claim.certainty,
+      type: claim.type, certainty: claim.certainty === 'unknown' ? 'probable' : claim.certainty, evidenceIds: claim.evidenceIds || [],
       source: claim.source, evidence: claim.evidence, assertedByCharacterId: claim.assertedByCharacterId,
       validFrom: claim.createdAt, notes: `Accepted parentage claim ${id}`
     }, { eventId: `${eventId}:edge`, timestamp, actorCharacterId: options.actorCharacterId, visibility: options.visibility });
@@ -252,19 +258,22 @@ function rgsRecordParentageDiscovery(S, input = {}, options = {}) {
     if (!owner.ok) return { ok: false, reason: `recipient_${owner.reason}` };
     if (!resolved.includes(owner.id)) resolved.push(owner.id);
   }
+  const r = rgsEnsureState(S);
+  const evidenceIds = Array.isArray(input.evidenceIds) ? [...new Set(input.evidenceIds.map(String))].slice(0, 50) : [];
+  if (evidenceIds.some(id => !r.evidenceById?.[id])) return { ok: false, reason: 'discovery_evidence_not_found' };
+  const evidenceDescriptions = evidenceIds.map(id => r.evidenceById[id].description);
   const state = String(input.state || 'known').toLowerCase();
   if (!RGS_KNOWLEDGE_STATES.includes(state)) return { ok: false, reason: 'invalid_knowledge_state' };
   const eventId = String(options.eventId || input.eventId || rgsCreateEventId()).slice(0, 180);
-  const r = rgsEnsureState(S);
   if (r.eventJournal.some(event => event.id === eventId)) return { ok: true, duplicate: true, eventId };
   const timestamp = String(options.timestamp ?? S.t ?? 0);
   const records = [];
   for (const characterId of resolved) {
-    const result = rgsSetKnowledge(S, { characterId, factId, state, confidence: input.confidence ?? (state === 'known' ? 100 : 50), source: input.source || 'parentage_discovery', evidence: input.evidence || [], discoveredAt: timestamp }, { timestamp });
+    const result = rgsSetKnowledge(S, { characterId, factId, state, confidence: input.confidence ?? (state === 'known' ? 100 : 50), source: input.source || 'parentage_discovery', evidence: [...(Array.isArray(input.evidence) ? input.evidence : []), ...evidenceDescriptions], discoveredAt: timestamp }, { timestamp });
     if (!result.ok) return result;
     records.push(result.record);
   }
-  const journal = rgsParentageEvent(S, eventId, 'genealogy.parentage.discovered', timestamp, { factId, characterIds: resolved, state, evidence: input.evidence || [] }, options);
+  const journal = rgsParentageEvent(S, eventId, 'genealogy.parentage.discovered', timestamp, { factId, characterIds: resolved, state, evidenceIds, evidence: [...(Array.isArray(input.evidence) ? input.evidence : []), ...evidenceDescriptions] }, options);
   return { ok: true, records, eventId, revision: journal.revision };
 }
 
@@ -376,7 +385,7 @@ function rgsNormalizeDomainRecords(S) {
     if (!child.ok || !parent.ok || (parent.id && parent.id === child.id) || !RGS_PARENTAGE_TYPES.includes(type) || !RGS_PARENTAGE_CLAIM_STATES.includes(state)) continue;
     claims[id] = { ...raw, id, childCharacterId: child.id, parentCharacterId: parent.id, type, state,
       certainty: ['confirmed','probable','suspected','disputed','unknown'].includes(raw.certainty) ? raw.certainty : 'unknown',
-      evidence: Array.isArray(raw.evidence) ? raw.evidence.slice(0, 30).map(item => String(item).slice(0, 300)) : [] };
+      evidence: Array.isArray(raw.evidence) ? raw.evidence.slice(0, 30).map(item => String(item).slice(0, 300)) : [], evidenceIds: Array.isArray(raw.evidenceIds) ? [...new Set(raw.evidenceIds.map(String))].slice(0,50) : [] };
   }
   r.parentageClaimsById = claims;
   for (const [id, raw] of Object.entries(r.housesById)) {
