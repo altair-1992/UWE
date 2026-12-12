@@ -362,11 +362,25 @@ try {
     app.save = async () => { throw new Error('Playwright simulated campaign save failure'); };
   });
   await rollbackCard.getByRole('button', { name: 'Start Campaign' }).click();
-  await rollbackPage.waitForFunction(
-    () => document.querySelector('#toast')?.textContent.includes('previous campaign was restored'),
-    null,
-    { timeout: 20000 }
-  );
+  try {
+    await rollbackPage.waitForFunction(
+      () => document.querySelector('#toast')?.textContent.includes('previous campaign was restored'),
+      null,
+      { timeout: 20000 }
+    );
+  } catch (error) {
+    const diagnostic = await rollbackPage.evaluate(() => ({
+      toast: document.querySelector('#toast')?.textContent || '',
+      quickStartActive: app._quickStartActive,
+      character: app.state.char,
+      worldName: app.state.worldConfig?.name,
+      playCalled: app.__rollbackPlayCalled,
+      buttonText: document.querySelector('.uwe-quick-start-actions .btn:not(.g)')?.textContent || '',
+      quickStartVisible: !!document.querySelector('.uwe-quick-start-card')
+    }));
+    console.log('Campaign rollback diagnostic:', JSON.stringify(diagnostic, null, 2));
+    throw error;
+  }
   const rollbackAfter = await rollbackPage.evaluate(async () => {
     const db = await new Promise((resolve, reject) => {
       const request = indexedDB.open('uwe_v15_db', 2);
