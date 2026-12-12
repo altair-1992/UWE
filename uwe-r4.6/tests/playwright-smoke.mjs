@@ -123,10 +123,8 @@ try {
   await identityPanel.locator('textarea[placeholder^="Describe appearance"]').fill('Silver eyes, weathered travel coat and a distinctive scar.');
   await identityPanel.locator('textarea[placeholder="Family history, formative events, education, hardships, achievements…"]').fill('Raised among travelling archivists; learned to preserve oral histories.');
 
-  const backgroundPanel = identityPanel.locator('.uwe-character-builder-panel').filter({ hasText: 'Life before the campaign' });
-  await backgroundPanel.locator('input[placeholder="Add a custom background…"]').fill('Playwright Custom Background');
-  await backgroundPanel.getByRole('button', { name: 'Add custom' }).click();
-  await backgroundPanel.locator('.uwe-character-chip').filter({ hasText: 'Playwright Custom Background' }).waitFor({ state: 'attached' });
+  assert.equal(await identityPanel.locator('textarea[placeholder^="Describe appearance"]').inputValue(), 'Silver eyes, weathered travel coat and a distinctive scar.',
+    'appearance input accepts text before navigation');
 
   await page.locator('.uwe-stage-link').filter({ hasText: 'World Foundation' }).click();
   await page.waitForFunction(() => document.querySelector('.uwe-stage-heading h2')?.textContent.trim() === 'World Foundation');
@@ -141,7 +139,15 @@ try {
     'appearance notes survive semantic stage navigation');
   assert.equal(await identityReloaded.locator('textarea[placeholder="Family history, formative events, education, hardships, achievements…"]').inputValue(), 'Raised among travelling archivists; learned to preserve oral histories.',
     'background notes survive semantic stage navigation');
-  assert.equal(await identityReloaded.locator('.uwe-character-chip').filter({ hasText: 'Playwright Custom Background' }).count(), 1,
+  const backgroundPanel = identityReloaded.locator('.uwe-character-builder-panel').filter({ hasText: 'Life before the campaign' });
+  await backgroundPanel.locator('input[placeholder="Add a custom background…"]').fill('Playwright Custom Background');
+  await backgroundPanel.getByRole('button', { name: 'Add custom' }).click();
+  await backgroundPanel.locator('.uwe-character-chip').filter({ hasText: 'Playwright Custom Background' }).waitFor({ state: 'attached' });
+  await page.locator('.uwe-stage-link').filter({ hasText: 'World Foundation' }).click();
+  await page.waitForFunction(() => document.querySelector('.uwe-stage-heading h2')?.textContent.trim() === 'World Foundation');
+  await page.locator('.uwe-stage-link').filter({ hasText: 'Character Identity & Background' }).click();
+  await page.waitForFunction(() => document.querySelector('.uwe-stage-heading h2')?.textContent.trim() === 'Character Identity & Background');
+  assert.equal(await page.locator('.uwe-character-stage-identity .uwe-character-chip').filter({ hasText: 'Playwright Custom Background' }).count(), 1,
     'custom background selection survives semantic stage navigation');
 
   await page.locator('.uwe-stage-link').filter({ hasText: 'Review & Launch' }).click();
