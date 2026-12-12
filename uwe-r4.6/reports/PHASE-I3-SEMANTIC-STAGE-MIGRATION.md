@@ -27,6 +27,8 @@
 
 ## Verification
 
+- Latest integrated run: [48954349164](https://github.com/altair-1992/UWE/actions/runs/48954349164) — 35/35 RGS tests passed, Phase I3 semantic-stage checks passed, modifier preset checks passed, standalone HTML and source ZIP packaging passed.
+
 - Increment 3 adds explicit assertions for Special Advantages ownership and Starting Situation ownership. These run in the CI workflow with the existing Phase I3 migration test.
 
 - `node --check main.js`: passed.
