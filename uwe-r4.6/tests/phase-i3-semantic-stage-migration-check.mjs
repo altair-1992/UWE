@@ -18,13 +18,16 @@ const identityRenderer=source.slice(source.indexOf('identity: () => {'),source.i
 assert.doesNotMatch(identityRenderer,/renderAdaptiveCreationFields\(draft,preset\)|renderCheatCard\(draft,preset\)/,'Identity no longer renders special advantage controls');
 console.log('Phase I3 increment 3 checks passed: Special Advantages and Starting Situation have independent semantic ownership.');
 
-const progressionRenderer=source.slice(source.indexOf('abilities: () => {'),source.indexOf('location: () => {'));
+const progressionRenderer=source.slice(source.indexOf('progression: () => {'),source.indexOf('location: () => {'));
 assert.doesNotMatch(progressionRenderer,/profCombo|itemCombo|L\.profession|L\.gear/,'Progression & Abilities no longer owns profession or starting equipment controls');
 assert.match(source,/const startingGear = makeDropdownWithTextInput\(schema\.gear,[\s\S]*?h\('label',\{\},L\.gear\),startingGear\.element/,'Starting Situation owns the starting equipment selector');
-assert.match(source,/stageRenderers\.progression = stageRenderers\.abilities/,'Progression & Abilities remains a dedicated semantic stage mapping');
+assert.match(source,/progression: \(\) => \{[\s\S]*?Progression Frameworks[\s\S]*?Starting Attributes & Traits/,'Progression & Abilities owns its own advancement and attribute renderer');
+assert.doesNotMatch(source,/stageRenderers\.progression\s*=\s*stageRenderers\.abilities/,'Progression & Abilities no longer aliases the legacy abilities renderer');
 console.log('Phase I3 increment 4 checks passed: progression owns advancement and abilities; profession and starting gear belong to their semantic stages.');
 
 assert.match(source,/stageRenderers\.starting_situation\s*=\s*\(\)\s*=>\s*\{\s*stageRenderers\.location\(\);\s*stageRenderers\.origin\(\);\s*stageRenderers\.bonds\(\);\s*stageRenderers\.opening\(\);/,'Starting Situation includes opening scenario, event and hook controls');
 const openingRenderer=source.slice(source.indexOf('opening: () => {'),source.indexOf('};\n        // Until the remaining mixed legacy sections'));
 assert.doesNotMatch(openingRenderer,/narrative-style|UWE_NARRATIVE_PROFILES|narrativeControls/,'Starting Situation opening renderer no longer owns narrative style controls');
 console.log('Phase I3 increment 5 checks passed: narrative style is independently owned; starting scenario, opening event and hook remain under Starting Situation.');
+
+console.log('Phase I3 increment 6 checks passed: Progression & Abilities now owns a dedicated semantic renderer rather than an abilities alias.');
