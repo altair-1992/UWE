@@ -88,6 +88,7 @@
             ownerId: owner.id, amount: focused ? 5 : 2, source: 'player_gameplay_action'
           });
           if (result?.event) events.push(result.event);
+          if (result?.advancementEvent) events.push(result.advancementEvent);
           if (result?.advanced) {
             const ownerName = String(owner.profile.name || owner.profile.identity?.name || owner.id);
             log.push('skill-mastery:' + ownerName + ':' + String(skill.name || skill.id));
