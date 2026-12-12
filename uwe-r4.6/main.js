@@ -2588,6 +2588,7 @@
           });
           const scenarioResult = resolveUweWorldComposition({ ...(draft.worldComposition || {}), worldId:draft.worldFoundationId || foundationIdForWorld(getWorld(app.state), draft) });
           const scenarioErrors = scenarioResult.issues.filter(issue => issue.severity === 'error');
+          appendNonNull(panel,
             wrapCreationSection('starting-scenario','Starting Scenario',h('section', { class:'uwe-scenario-picker', 'aria-label':'Starting scenarios' },
               h('div', { class:'hdr-kicker' }, 'STARTING SCENARIO'), h('h3', {}, 'Where does the story begin?'),
               h('p', {}, 'Choose one opening situation, or leave it unset and write your own.'),
