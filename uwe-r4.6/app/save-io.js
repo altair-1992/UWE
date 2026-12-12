@@ -43,7 +43,7 @@
       };
     }
 
-    async function restoreCampaignRecords(snapshot, expectedRevision, owner = null) {
+    async function restoreCampaignRecords(snapshot, expectedRevision, owner = (typeof app !== 'undefined' ? app : null)) {
       const revision = Math.max(0, Number(expectedRevision ?? owner?._campaignRevision ?? snapshot.campaignRevision?.v) || 0);
       const current = await snapshotCampaignRecords();
       const restoredAtomically = await replaceCampaignData({
