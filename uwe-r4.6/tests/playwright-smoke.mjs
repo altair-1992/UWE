@@ -108,8 +108,11 @@ try {
   ];
   for (const stageName of expectedStageHeadings) {
     await page.locator('.uwe-stage-link').filter({ hasText: stageName }).click();
+    await page.waitForFunction(expected => {
+      const heading = document.querySelector('.uwe-stage-heading h2');
+      return heading && heading.textContent.trim() === expected;
+    }, stageName, { timeout: 10000 });
     const heading = page.locator('.uwe-stage-heading h2');
-    await heading.waitFor({ state: 'visible' });
     assert.equal((await heading.innerText()).trim(), stageName, `stage heading renders: ${stageName}`);
   }
   await page.locator('.uwe-stage-link').filter({ hasText: 'Review & Launch' }).click();
