@@ -119,6 +119,17 @@ const masteryUnlockRuntime={worldConfig:{id:'cultivation'},char:{stage:0,xp:0,ch
 const masteryUnlock=api.awardUweProgressionAchievement(masteryUnlockRuntime,'skill_mastery:sword:1',{ownerId:'character:protagonist',source:'skill_mastery_threshold'});
 assert.equal(masteryUnlock.unlocked[0].id,'blade_aura','a deterministic skill mastery achievement can satisfy an explicitly authored ability gate');
 assert.equal(api.getUweProgressionHistory(companionRuntime,{ownerId:'character:companion-1',limit:10}).length,3,'history returns companion-scoped practice, achievement and unlock events');
+const practiceMilestoneRuntime={worldConfig:{id:'cultivation'},char:{stage:0,xp:0,characterProfile:{id:'character:protagonist',control:'player',skills:[{id:'alchemy',name:'Alchemy',acquisitionState:'starting'}],abilities:[{id:'master_alchemist',name:'Master Alchemist',acquisitionState:'locked',unlockRequirement:'achievement:skill_practice:alchemy:sessions_10'}]}},party:{playerControlled:[],companions:[]},n:10};
+for(let index=0;index<10;index++) api.recordUweSkillPractice(practiceMilestoneRuntime,{id:'alchemy',name:'Alchemy',acquisitionState:'starting'},{amount:2,source:'crafting'});
+assert.equal(practiceMilestoneRuntime.progressionState.events.filter(item=>item.type==='practice'&&item.metadata.skillId==='alchemy').length,10,'repeat practice persists ten independently attributable sessions');
+const practiceMilestone=api.awardUweProgressionAchievement(practiceMilestoneRuntime,'skill_practice:alchemy:sessions_10',{ownerId:'character:protagonist',source:'skill_practice_milestone'});
+assert.equal(practiceMilestone.event.metadata.achievementId,'skill_practice:alchemy:sessions_10','practice milestone has a stable persisted achievement ID');
+assert.equal(practiceMilestone.unlocked[0].id,'master_alchemist','explicit ability gates can depend on repeat-practice milestones');
+api.awardUweProgressionAchievement(practiceMilestoneRuntime,'skill_practice:alchemy:sessions_10',{ownerId:'character:protagonist',source:'duplicate_milestone'});
+assert.equal(practiceMilestoneRuntime.progressionState.events.filter(item=>item.type==='achievement'&&item.metadata.achievementId==='skill_practice:alchemy:sessions_10').length,1,'repeat milestone award remains idempotent');
+const persistedPracticeState=api.normalizeUweProgressionState(JSON.parse(JSON.stringify(practiceMilestoneRuntime.progressionState)),{worldConfig:{id:'cultivation'},characterProfile:practiceMilestoneRuntime.char.characterProfile});
+assert.equal(persistedPracticeState.events.filter(item=>item.type==='practice'&&item.metadata.skillId==='alchemy').length,10,'practice session history survives progression state serialization and normalization');
+assert.ok(persistedPracticeState.events.some(item=>item.type==='achievement'&&item.metadata.achievementId==='skill_practice:alchemy:sessions_10'),'achievement history survives progression state serialization and normalization');
 assert.equal(api.awardUweProgressionAchievement(companionRuntime,'unrelated_badge',{ownerId:'character:companion-1'}).unlocked.length,0,'unrelated achievements cannot unlock abilities');
 
 const branch=api.registerUweCustomProgressionFramework({id:'custom_branching_test',name:'Custom Branching Test',trackType:'primary',structure:'branching',advancement:{method:'experience'},stages:[{id:'start',name:'Start',nextStageIds:['left','right']},{id:'left',name:'Left Path'},{id:'right',name:'Right Path'}]});
