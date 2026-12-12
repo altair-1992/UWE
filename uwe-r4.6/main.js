@@ -2950,7 +2950,7 @@
               h('p',{class:'m'},'Record memberships, organizational roles and standing separately from personal relationships.'),
               h('label',{},L.faction),factionCombo.element,
               h('label',{},L.rank),rankCombo.element,
-              renderSchemaExtras(draft,preset,'unmapped'),
+              renderSchemaExtras(draft, preset, 'unmapped'),
               renderCharacterArchitectureControls(draft,'affiliations')
             ),'Factions, guilds, houses, institutions and other memberships','🏛️',true),
             wrapCreationSection('starting-resources','Starting Resources',renderCharacterArchitectureControls(draft,'resources'),'Currency, property, equipment, services, obligations and other starting resources','💰',true),
