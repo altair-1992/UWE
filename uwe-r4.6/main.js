@@ -75,6 +75,8 @@
     // User-authored modifier registry must load before Creation Studio renderers reference it.
     //@include engine/world-modifier-library.js
 
+    //@include data/world-modifier-presets.js
+
     // starting bodies/aptitudes/techniques/professions offered for a preset
     function getPresetCreationPool(preset) {
       const id = preset?.id || 'blank';
@@ -389,6 +391,60 @@
       const selected = Array.isArray(composition.modifiers) ? [...composition.modifiers] : [];
       const result = resolveUweWorldComposition({ worldId, modifiers:selected, modifierParameters:composition.modifierParameters || {}, premises:composition.premises || [] });
       const modifierRegistry = { ...UWE_WORLD_MODIFIERS, ...UWE_USER_WORLD_MODIFIERS };
+      const presetOptions = getUweWorldModifierPresetOptions();
+      const currentPresetId = composition.modifierPresetId || 'custom';
+      const selectedPreset = getUweWorldModifierPreset(currentPresetId);
+      const presetSelect = h('select', {
+        class:'uwe-modifier-preset-select',
+        'aria-label':'Choose a world modifier preset',
+        onchange:event => {
+          const nextId = event.target.value;
+          const nextPreset = getUweWorldModifierPreset(nextId);
+          if (!nextPreset) return;
+          const currentIds = Array.isArray(composition.modifiers) ? composition.modifiers : [];
+          const nextIds = [...nextPreset.modifiers];
+          const added = nextIds.filter(id => !currentIds.includes(id));
+          const removed = currentIds.filter(id => !nextIds.includes(id));
+          const describe = ids => ids.map(id => getUweWorldModifier(id)?.name || id).join(', ') || 'None';
+          if ((added.length || removed.length) && currentIds.length) {
+            const message = `Apply “${nextPreset.name}”?\\n\\nAdded: ${describe(added)}\\nRemoved: ${describe(removed)}\\n\\nYour current modifier selection will be replaced. You can continue to edit the selection after applying.`;
+            if (!confirm(message)) { event.target.value = currentPresetId; return; }
+          }
+          const nextParameters = {};
+          for (const id of nextIds) {
+            nextParameters[id] = {
+              ...(composition.modifierParameters?.[id] || {}),
+              ...(nextPreset.modifierParameters?.[id] || {}),
+              intensity: nextPreset.modifierParameters?.[id]?.intensity || composition.modifierParameters?.[id]?.intensity || 'moderate',
+              scope: nextPreset.modifierParameters?.[id]?.scope || composition.modifierParameters?.[id]?.scope || 'global'
+            };
+          }
+          draft.worldComposition = {
+            ...composition,
+            modifiers:nextIds,
+            modifierParameters:nextParameters,
+            modifierPresetId:nextId,
+            modifierPresetCustomized:false
+          };
+          app.paint();
+        }
+      }, ...presetOptions.map(option => h('option',{value:option.id},option.name)));
+      presetSelect.value = presetOptions.some(option=>option.id===currentPresetId) ? currentPresetId : 'custom';
+      const presetSaveButton = h('button',{type:'button',class:'uwe-modifier-preset-save',onclick:()=>{
+        const name=prompt('Name for this modifier preset:','My World Modifier Preset');
+        if(!name?.trim())return;
+        const description=prompt('Explain what this preset is designed to create:','A custom combination of world modifiers.')||'';
+        const saved=saveUweCustomWorldModifierPreset({name,description,modifiers:selected,modifierParameters:composition.modifierParameters||{}});
+        if(!saved.valid){notify(saved.errors.join(' '),'error');return;}
+        draft.worldComposition={...composition,modifierPresetId:saved.preset.id,modifierPresetCustomized:false};
+        notify('Custom modifier preset saved.');app.paint();
+      }},'Save current as preset');
+      const presetSummary = selectedPreset ? h('div',{class:'uwe-modifier-preset-description'},
+        h('strong',{},selectedPreset.name),
+        h('p',{},selectedPreset.description),
+        h('small',{},selectedPreset.modifiers.length ? `${selectedPreset.modifiers.length} preselected modifiers` : 'No preselected modifiers')
+      ) : h('div',{class:'uwe-modifier-preset-description'},'Custom modifier selection. Choose a preset to load a curated starting combination.');
+
       const statusOrder = ['recommended','available','caution','unavailable'];
       const statusLabels = { recommended:'Recommended', available:'Available', caution:'Add with Caution', unavailable:'Unavailable' };
       const grouped = Object.fromEntries(statusOrder.map(status => [status, []]));
@@ -430,7 +486,7 @@
           onclick:() => {
             const next = new Set(selected);
             if (next.has(option.id)) next.delete(option.id); else next.add(option.id);
-            draft.worldComposition = { ...composition, modifiers:[...next] };
+            draft.worldComposition = { ...composition, modifiers:[...next], modifierPresetCustomized:!!composition.modifierPresetId };
             app.paint();
           }
         },
@@ -489,17 +545,22 @@
           h('span', { class:'uwe-modifier-selected-label' }, 'SELECTED'),
           ...selected.map(id => {
             const option=getUweWorldModifier(id), params=composition.modifierParameters?.[id] || option?.parameters || {intensity:'moderate',scope:'global'};
-            const update=(key,value)=>{const modifierParameters={...(composition.modifierParameters||{}),[id]:{...params,[key]:value}};draft.worldComposition={...composition,modifierParameters};app.paint();};
+            const update=(key,value)=>{const modifierParameters={...(composition.modifierParameters||{}),[id]:{...params,[key]:value}};draft.worldComposition={...composition,modifierParameters,modifierPresetCustomized:!!composition.modifierPresetId};app.paint();};
             return h('div',{class:'uwe-modifier-selected-item'},
               h('button', { type:'button', class:'uwe-modifier-chip', 'aria-label':`Remove ${option?.name || id}`, onclick:() => {
                 const modifierParameters={...(composition.modifierParameters||{})};delete modifierParameters[id];
-                draft.worldComposition = { ...composition, modifiers:selected.filter(x => x !== id), modifierParameters }; app.paint();
+                draft.worldComposition = { ...composition, modifiers:selected.filter(x => x !== id), modifierParameters, modifierPresetCustomized:!!composition.modifierPresetId }; app.paint();
               } }, h('span', {}, option?.name || id), h('span', { 'aria-hidden':'true' }, '×')),
               h('label',{},'Intensity',h('select',{value:params.intensity||'moderate',onchange:event=>update('intensity',event.target.value)},...['low','moderate','high','pervasive'].map(v=>h('option',{value:v,selected:(params.intensity||'moderate')===v},v)))),
               h('label',{},'Scope',h('select',{value:params.scope||'global',onchange:event=>update('scope',event.target.value)},...['local','regional','global'].map(v=>h('option',{value:v,selected:(params.scope||'global')===v},v))))
             );
           })
         ) : h('div', { class:'uwe-modifier-empty' }, 'No modifiers selected. Your foundation will define the baseline world rules.'),
+        h('div',{class:'uwe-modifier-preset-panel'},
+          h('label',{},'Modifier preset',presetSelect),
+          presetSummary,
+          presetSaveButton
+        ),
         h('div',{class:'uwe-modifier-filters'},searchInput,categorySelect),
         statusTabs,
         modifierGroups,
