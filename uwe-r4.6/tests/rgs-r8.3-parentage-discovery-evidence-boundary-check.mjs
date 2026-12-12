@@ -7,7 +7,7 @@ const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const modules=['engine/relationship-schema.js','engine/relationship-events.js','engine/relationship-graph.js','engine/genealogy-engine.js','engine/relationship-knowledge.js','engine/relationship-rumours.js'];
 const source=modules.map(file=>fs.readFileSync(path.join(root,file),'utf8')).join('\n');
 const context={Date,Math,String,Number,Object,Array,Set,Map,WeakMap,JSON};vm.createContext(context);
-vm.runInContext(`${source}\\n;globalThis.api={rgsNormalizeState,rgsRecordEvidence,rgsRecordParentageDiscovery,rgsGetKnowledge};`,context);
+vm.runInContext(`${source}\n;globalThis.api={rgsNormalizeState,rgsRecordEvidence,rgsRecordParentageDiscovery,rgsGetKnowledge};`,context);
 const a=context.api,S={t:1,char:{name:'P'},rel:{},npcRecords:{},party:{playerControlled:[],companions:[]}};
 for(const id of ['custodian','child','outsider']){S.rel[id]={name:id};S.npcRecords[id]={id,name:id};}
 a.rgsNormalizeState(S);
