@@ -132,8 +132,8 @@ Object.assign(app, {
       wrap.append(caption,control);control.labelElement=wrap;return control;
     };
     const controls=document.createElement('div');controls.style.cssText='display:flex;gap:8px;flex-wrap:wrap;align-items:end';
-    const targetFilter=makeSelect('Related character',[['','All characters'],...[...roster].filter(([personId])=>personId!==id).sort((a,b)=>a[1].localeCompare(b[1])).map(([personId,label])=>[personId,label])]);
     for(const edge of direct){const other=edge.fromCharacterId===id?edge.toCharacterId:edge.fromCharacterId;if(!roster.has(other))roster.set(other,rgsDossierCharacterName(S,other));}
+    const targetFilter=makeSelect('Related character',[['','All characters'],...[...roster].filter(([personId])=>personId!==id).sort((a,b)=>a[1].localeCompare(b[1])).map(([personId,label])=>[personId,label])]);
     const relationshipTypes=typeof RGS_RELATIONSHIP_TYPES!=='undefined'?RGS_RELATIONSHIP_TYPES:['spouse','sibling','family','friend','ally','mentor','master_servant','master_disciple','lord_vassal','guardian_ward','employer_employee','commander_subordinate','romantic','business_partner','betrothed','rival','enemy','colleague','other'];
     const natureFilter=makeSelect('Nature of relationship',[['','All relationship types'],...relationshipTypes.filter(type=>type!=='parent_child').map(type=>[type,type.replaceAll('_',' ')])]);
     const statusFilter=makeSelect('Relationship status',[['','All statuses'],['active','Active'],['ended','Ended'],['annulled','Annulled'],['unknown','Unknown']]);
