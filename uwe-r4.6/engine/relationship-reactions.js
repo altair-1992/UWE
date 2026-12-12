@@ -52,6 +52,10 @@ function rgsEvaluateReactionEvent(S, input = {}, options = {}) {
   for (const characterId of candidates) for (const rule of rules) {
     if (created.length >= maxCreated) break;
     if (rule.characterId !== '*' && rule.characterId !== characterId) continue;
+    if (rule.cooldown > 0) {
+      const last = Object.values(r.reactionsById).filter(x => x.characterId === characterId && x.ruleId === rule.id && x.status === 'acted').sort((a,b) => (b.executedCycle || 0) - (a.executedCycle || 0))[0];
+      if (last && r.socialSimulation.cycles - Number(last.executedCycle || 0) < rule.cooldown) { skipped.push({ characterId, ruleId: rule.id, reason: 'rule_cooldown_active' }); continue; }
+    }
     const id = `rgs_reaction:${event.id}:${characterId}:${rule.id}`;
     if (r.reactionsById[id]) continue;
     const gate = rgsGetReactionKnowledge(S, characterId, event, rule, input);
@@ -108,4 +112,122 @@ function rgsRunSocialSimulationCycle(S, options = {}) {
     if (result.ok) { created.push(...result.reactions.slice(0, maxReactions-created.length)); skipped.push(...result.skipped); }
   }
   return { ok: true, processedEvents: processedThrough-start, cursor: r.socialSimulation.eventCursor, reactionsCreated: created.length, reactions: created, skipped, cycles: r.socialSimulation.cycles };
+}
+
+
+// R6.4 — execute an NPC intent only through a caller-supplied domain validator.
+function rgsEnsureSocialDevelopmentState(S) {
+  const r = rgsEnsureState(S);
+  for (const key of ['emotionalStateByCharacterId','emotionalEffectJournal','socialDynamicsById','socialEffectJournal']) {
+    if (!r[key] || typeof r[key] !== 'object' || Array.isArray(r[key])) r[key] = {};
+  }
+  return r;
+}
+function rgsIsPlayerControlledCharacter(S, characterId) {
+  if (characterId === 'character:protagonist' || characterId === 'player' || characterId === 'protagonist') return true;
+  return (Array.isArray(S?.party?.playerControlled) ? S.party.playerControlled : []).some(x => x?.id === characterId || x?.entityId === characterId);
+}
+function rgsExecuteReaction(S, reactionId, options = {}) {
+  const r = rgsEnsureSocialDevelopmentState(S), reaction = r?.reactionsById?.[String(reactionId || '')];
+  if (!reaction) return { ok: false, reason: 'reaction_not_found' };
+  if (reaction.status !== 'queued' && reaction.status !== 'considered') return { ok: false, reason: 'reaction_not_executable' };
+  if (rgsIsPlayerControlledCharacter(S, reaction.characterId)) return { ok: false, reason: 'player_controlled_actor' };
+  const event = r.eventJournal.find(x => x.id === reaction.sourceEventId);
+  if (!event) return { ok: false, reason: 'source_event_missing' };
+  const knowledge = rgsGetKnowledge(S, reaction.characterId, reaction.knowledgeFactId), rule = r.reactionRulesById[reaction.ruleId];
+  if (!knowledge || !rule || !rule.requiredKnowledgeStates.includes(knowledge.state) || Number(knowledge.confidence || 0) < rule.minConfidence) return { ok: false, reason: 'reaction_knowledge_no_longer_valid' };
+  if (reaction.expiresAt && options.now !== undefined && Number.isFinite(Number(reaction.expiresAt)) && Number(options.now) > Number(reaction.expiresAt)) {
+    rgsUpdateReactionStatus(S, reaction.id, 'expired', { timestamp: options.timestamp });
+    return { ok: false, reason: 'reaction_expired' };
+  }
+  if (typeof options.executeAction !== 'function') return { ok: false, reason: 'validated_action_executor_required' };
+  const proposal = Object.freeze({ reactionId: reaction.id, characterId: reaction.characterId, reactionType: reaction.reactionType, intent: Object.freeze({ ...(reaction.intent || {}) }), sourceEventId: reaction.sourceEventId, knowledge: Object.freeze({ factId: reaction.knowledgeFactId, state: knowledge.state, confidence: knowledge.confidence }) });
+  let outcome;
+  try { outcome = options.executeAction(proposal); } catch (error) { return { ok: false, reason: 'action_executor_failed', error: String(error?.message || error).slice(0, 300) }; }
+  if (!outcome || outcome.ok !== true) return { ok: false, reason: 'action_rejected', outcome: outcome || null };
+  const validation = rgsValidateReactionConsequenceInput(S, reaction, outcome);
+  if (!validation.ok) return { ok: false, reason: 'invalid_reaction_consequences', details: validation };
+  const timestamp = String(options.timestamp ?? S.t ?? 0).slice(0, 100);
+  reaction.status = 'acted'; reaction.executedAt = timestamp; reaction.executedCycle = r.socialSimulation.cycles;
+  reaction.actionEventId = String(outcome.eventId || '').slice(0, 180);
+  reaction.outcome = String(outcome.summary || 'Validated NPC action executed.').slice(0, 800);
+  r.revision += 1;
+  const eventResult = rgsAppendDomainEvent(S, { id: options.eventId || `rgs_reaction_executed:${reaction.id}`, type: 'relationship.npc_reaction.executed', timestamp, actorCharacterId: reaction.characterId, payload: { reactionId: reaction.id, sourceEventId: reaction.sourceEventId, reactionType: reaction.reactionType, actionEventId: reaction.actionEventId }, visibility: 'private' });
+  if (!eventResult.ok) return { ok: false, reason: 'reaction_execution_event_failed', reaction };
+  const consequences = (outcome.emotionalEffects || outcome.socialEffects) ? rgsApplyReactionConsequences(S, reaction.id, outcome, { timestamp }) : { ok: true, skipped: true };
+  if (!consequences.ok) return { ok: false, reason: 'reaction_consequences_failed_after_execution', reaction, event: eventResult.event, outcome, consequences };
+  return { ok: true, reaction, event: eventResult.event, outcome, consequences };
+}
+
+const RGS_EMOTION_DIMENSIONS = Object.freeze(['stress','anger','fear','grief','joy','hope']);
+const RGS_SOCIAL_DIMENSIONS = Object.freeze(['affectionDelta','trustDelta','respectDelta','resentmentDelta','fearDelta']);
+function rgsClampSocialValue(value) { return Math.max(0, Math.min(100, Number(value) || 0)); }
+function rgsApplyEmotionalEffects(S, input = {}, options = {}) {
+  const r = rgsEnsureSocialDevelopmentState(S), owner = rgsResolveCharacterId(S, input.characterId);
+  if (!owner.ok) return { ok: false, reason: 'invalid_character' };
+  const sourceEventId = String(input.sourceEventId || options.eventId || '').slice(0,180);
+  if (!sourceEventId) return { ok: false, reason: 'source_event_required' };
+  const id = `${owner.id}|${sourceEventId}`;
+  if (r.emotionalEffectJournal[id]) return { ok: true, duplicate: true, state: r.emotionalStateByCharacterId[owner.id] || null };
+  const effects = input.effects && typeof input.effects === 'object' ? input.effects : {}, clean = {};
+  for (const [key, raw] of Object.entries(effects)) if (RGS_EMOTION_DIMENSIONS.includes(key)) {
+    const delta = Math.max(-25, Math.min(25, Number(raw) || 0)); if (delta) clean[key] = delta;
+  }
+  if (!Object.keys(clean).length) return { ok: false, reason: 'valid_emotional_effect_required' };
+  const state = r.emotionalStateByCharacterId[owner.id] || { characterId: owner.id, stress:0, anger:0, fear:0, grief:0, joy:0, hope:0, updatedAt:'' };
+  for (const [key,delta] of Object.entries(clean)) state[key] = rgsClampSocialValue(state[key] + delta);
+  state.updatedAt = String(options.timestamp ?? S.t ?? 0).slice(0,100);
+  r.emotionalStateByCharacterId[owner.id] = state;
+  r.emotionalEffectJournal[id] = { id, characterId:owner.id, sourceEventId, effects:clean, timestamp:state.updatedAt };
+  r.revision += 1;
+  return { ok:true, state, effects:clean, revision:r.revision };
+}
+function rgsGetEmotionalState(S, characterId) {
+  const owner = rgsResolveCharacterId(S, characterId);
+  return owner.ok ? rgsEnsureSocialDevelopmentState(S).emotionalStateByCharacterId[owner.id] || null : null;
+}
+function rgsApplySocialEffects(S, input = {}, options = {}) {
+  const r = rgsEnsureSocialDevelopmentState(S), from = rgsResolveCharacterId(S,input.fromCharacterId), to = rgsResolveCharacterId(S,input.toCharacterId);
+  if (!from.ok || !to.ok || from.id === to.id) return { ok:false, reason:'invalid_social_pair' };
+  const sourceEventId = String(input.sourceEventId || options.eventId || '').slice(0,180);
+  if (!sourceEventId) return { ok:false, reason:'source_event_required' };
+  const pairId = `${from.id}|${to.id}`, journalId = `${pairId}|${sourceEventId}`;
+  if (r.socialEffectJournal[journalId]) return { ok:true, duplicate:true, dynamics:r.socialDynamicsById[pairId] };
+  const effects = input.effects && typeof input.effects === 'object' ? input.effects : {}, clean = {};
+  for (const [key,raw] of Object.entries(effects)) if (RGS_SOCIAL_DIMENSIONS.includes(key)) {
+    const delta = Math.max(-20,Math.min(20,Number(raw)||0)); if (delta) clean[key] = delta;
+  }
+  if (!Object.keys(clean).length) return { ok:false, reason:'valid_social_effect_required' };
+  const dynamics = r.socialDynamicsById[pairId] || { id:pairId,fromCharacterId:from.id,toCharacterId:to.id,affectionDelta:0,trustDelta:0,respectDelta:0,resentmentDelta:0,fearDelta:0,updatedAt:'' };
+  for (const [key,delta] of Object.entries(clean)) dynamics[key] = Math.max(-100,Math.min(100,Number(dynamics[key])+delta||delta));
+  dynamics.updatedAt = String(options.timestamp ?? S.t ?? 0).slice(0,100);
+  r.socialDynamicsById[pairId] = dynamics;
+  r.socialEffectJournal[journalId] = { id:journalId,sourceEventId,fromCharacterId:from.id,toCharacterId:to.id,effects:clean,timestamp:dynamics.updatedAt };
+  r.revision += 1;
+  return { ok:true,dynamics,effects:clean,revision:r.revision };
+}
+function rgsGetSocialDynamics(S, fromCharacterId, toCharacterId) {
+  const from = rgsResolveCharacterId(S,fromCharacterId), to = rgsResolveCharacterId(S,toCharacterId);
+  return from.ok && to.ok ? rgsEnsureSocialDevelopmentState(S).socialDynamicsById[`${from.id}|${to.id}`] || null : null;
+}
+function rgsValidateReactionConsequenceInput(S, reaction, outcome = {}) {
+  if (outcome.emotionalEffects && !Object.entries(outcome.emotionalEffects).some(([key,value]) => RGS_EMOTION_DIMENSIONS.includes(key) && Number(value)!==0)) return {ok:false,reason:'valid_emotional_effect_required'};
+  for (const effect of (Array.isArray(outcome.socialEffects)?outcome.socialEffects.slice(0,10):[])) {
+    const from=rgsResolveCharacterId(S,effect?.fromCharacterId),to=rgsResolveCharacterId(S,effect?.toCharacterId);
+    if (!from.ok || !to.ok || from.id===to.id || !Object.entries(effect?.effects||{}).some(([key,value])=>RGS_SOCIAL_DIMENSIONS.includes(key)&&Number(value)!==0)) return {ok:false,reason:'invalid_social_effect'};
+  }
+  return {ok:true};
+}
+function rgsApplyReactionConsequences(S, reactionId, outcome = {}, options = {}) {
+  const r=rgsEnsureSocialDevelopmentState(S), reaction=r.reactionsById[String(reactionId||'')];
+  if (!reaction || reaction.status!=='acted') return {ok:false,reason:'executed_reaction_required'};
+  const validation=rgsValidateReactionConsequenceInput(S,reaction,outcome); if (!validation.ok) return validation;
+  const sourceEventId=`reaction:${reaction.id}`;
+  const emotional=outcome.emotionalEffects?rgsApplyEmotionalEffects(S,{characterId:reaction.characterId,sourceEventId,effects:outcome.emotionalEffects},options):{ok:true,skipped:true};
+  if (!emotional.ok) return emotional;
+  const social=[];
+  for (const effect of (Array.isArray(outcome.socialEffects)?outcome.socialEffects.slice(0,10):[])) {
+    const result=rgsApplySocialEffects(S,{...effect,sourceEventId},options); if (!result.ok) return result; social.push(result);
+  }
+  return {ok:true,emotional,social};
 }
