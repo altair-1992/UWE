@@ -18,20 +18,12 @@ const server = http.createServer((req, res) => {
   if (req.method !== 'GET' || (req.url !== '/' && req.url !== '/index.html')) {
     res.writeHead(404); res.end('Not found'); return;
   }
-  res.writeHead(200, {
-    'content-type': 'text/html; charset=utf-8',
-    'content-length': htmlContent.length,
-    'cache-control': 'no-store'
-  });
+  res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'content-length': htmlContent.length, 'cache-control': 'no-store' });
   res.end(htmlContent);
 });
 const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'uwe-headless-'));
-let chrome;
-let ws;
-let stderr = '';
-let nextId = 0;
-const pending = new Map();
-const runtimeErrors = [];
+let chrome, ws, stderr = '', nextId = 0;
+const pending = new Map(), runtimeErrors = [];
 
 function send(method, params = {}) {
   const id = ++nextId;
@@ -43,14 +35,9 @@ function send(method, params = {}) {
 }
 
 try {
-  await new Promise((resolve, reject) => {
-    server.once('error', reject);
-    server.listen(0, '127.0.0.1', resolve);
-  });
-  const address = server.address();
-  const url = 'http://127.0.0.1:' + address.port + '/';
+  await new Promise((resolve, reject) => { server.once('error', reject); server.listen(0, '127.0.0.1', resolve); });
+  const address = server.address(), url = 'http://127.0.0.1:' + address.port + '/';
   const portFile = path.join(profile, 'DevToolsActivePort');
-
   chrome = spawn(browser, [
     '--headless', '--no-sandbox', '--disable-gpu', '--disable-dev-shm-usage',
     '--no-first-run', '--no-default-browser-check', '--disable-background-networking',
@@ -66,26 +53,30 @@ try {
     await new Promise(resolve => setTimeout(resolve, 100));
   }
   if (!fs.existsSync(portFile)) throw new Error('Timed out waiting for Chrome DevTools endpoint: ' + stderr);
-  const [port, browserPath] = fs.readFileSync(portFile, 'utf8').trim().split(/\r?\n/);
-  const endpoint = 'ws://127.0.0.1:' + port + browserPath;
+  const [port] = fs.readFileSync(portFile, 'utf8').trim().split(/\r?\n/);
+  let target;
+  const targetDeadline = Date.now() + 10000;
+  while (Date.now() < targetDeadline && !target) {
+    const response = await fetch('http://127.0.0.1:' + port + '/json/list');
+    const targets = await response.json();
+    target = targets.find(item => item.type === 'page' && item.url === url);
+    if (!target) await new Promise(resolve => setTimeout(resolve, 100));
+  }
+  if (!target?.webSocketDebuggerUrl) throw new Error('Chrome did not expose a DevTools page target for ' + url + ': ' + stderr);
 
-  ws = new WebSocket(endpoint);
+  ws = new WebSocket(target.webSocketDebuggerUrl);
   await new Promise((resolve, reject) => {
-    const timer = setTimeout(() => reject(new Error('Timed out connecting to Chrome DevTools.')), 10000);
+    const timer = setTimeout(() => reject(new Error('Timed out connecting to the page DevTools target.')), 10000);
     ws.addEventListener('open', () => { clearTimeout(timer); resolve(); }, { once: true });
-    ws.addEventListener('error', () => { clearTimeout(timer); reject(new Error('Could not connect to Chrome DevTools: ' + stderr)); }, { once: true });
+    ws.addEventListener('error', () => { clearTimeout(timer); reject(new Error('Could not connect to page DevTools: ' + stderr)); }, { once: true });
   });
   ws.addEventListener('message', event => {
     let message;
     try { message = JSON.parse(event.data); } catch { return; }
-    if (message.method === 'Runtime.exceptionThrown') {
-      runtimeErrors.push(message.params.exceptionDetails?.text || 'Uncaught browser exception');
-    }
+    if (message.method === 'Runtime.exceptionThrown') runtimeErrors.push(message.params.exceptionDetails?.text || 'Uncaught browser exception');
     if (message.id && pending.has(message.id)) {
-      const item = pending.get(message.id);
-      pending.delete(message.id); clearTimeout(item.timer);
-      if (message.error) item.reject(new Error(message.error.message));
-      else item.resolve(message.result || {});
+      const item = pending.get(message.id); pending.delete(message.id); clearTimeout(item.timer);
+      if (message.error) item.reject(new Error(message.error.message)); else item.resolve(message.result || {});
     }
   });
 
@@ -100,17 +91,11 @@ try {
         if (document.readyState === 'complete' && app && app.innerHTML.trim().length > 40) break;
         await new Promise(resolve => setTimeout(resolve, 100));
       }
-      return {
-        title: document.title,
-        readyState: document.readyState,
-        url: location.href,
-        appFound: !!app,
-        appHtmlLength: app ? app.innerHTML.trim().length : 0,
-        appTextLength: app ? (app.innerText || '').trim().length : 0
-      };
+      return { title: document.title, readyState: document.readyState, url: location.href,
+        appFound: !!app, appHtmlLength: app ? app.innerHTML.trim().length : 0,
+        appTextLength: app ? (app.innerText || '').trim().length : 0 };
     })()`,
-    awaitPromise: true,
-    returnByValue: true
+    awaitPromise: true, returnByValue: true
   });
   const result = evaluation.result?.value;
   if (!result) throw new Error('Chrome did not return browser evaluation results: ' + JSON.stringify(evaluation.exceptionDetails || {}));
