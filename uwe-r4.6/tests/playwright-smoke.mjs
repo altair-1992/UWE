@@ -11,9 +11,9 @@ const pageErrors = [];
 page.on('pageerror', error => pageErrors.push(error.message));
 
 try {
-  const response = await page.goto(pathToFileURL(appPath).href, { waitUntil: 'load', timeout: 60000 });
+  const response = await page.goto(pathToFileURL(appPath).href, { waitUntil: 'commit', timeout: 15000 });
   assert.equal(response, null, 'file:// navigation should not require a network response');
-  await page.waitForTimeout(1500);
+  await page.waitForTimeout(3000);
 
   const title = await page.title();
   const bodyText = await page.locator('body').innerText();
