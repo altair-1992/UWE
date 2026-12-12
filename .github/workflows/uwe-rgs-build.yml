@@ -61,9 +61,11 @@ jobs:
           node tests/phase-i4-import-rollback-runtime-check.mjs
           node tests/phase-i4-save-envelope-compatibility-check.mjs
           node tests/phase-i4-combined-17-20-acceptance-check.mjs
-      - name: Run Phase I6 starting situation validation contracts
+      - name: Run Phase I6 starting situation renderer and validation contracts
         working-directory: uwe-r4.6
-        run: node tests/phase-i6-starting-situation-validation-check.mjs
+        run: |
+          node tests/phase-i6-starting-situation-renderer-check.mjs
+          node tests/phase-i6-starting-situation-validation-check.mjs
       - name: Run grouped Phase I5 integration and simulation contracts
         working-directory: uwe-r4.6
         run: node tests/phase-i5-integration-simulation-contract-check.mjs
