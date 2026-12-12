@@ -18,7 +18,7 @@ Canonical assessment records and historical fact snapshots are not mutated.
 
 ## Regression coverage
 
-Extended `tests/rgs-r4-legitimacy-check.mjs` to check private assessment access, explicit knowledge, secret parentage redaction, and withholding of the aggregate outcome.
+Extended `tests/rgs-r4-legitimacy-check.mjs` to check private assessment access, explicit knowledge, secret parentage redaction, withholding of the aggregate outcome, and JSON save/reload normalization of viewer knowledge and redaction.
 
 ## Verification boundary
 
