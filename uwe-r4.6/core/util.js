@@ -80,11 +80,17 @@
     // tiny DOM builder h(tag, attrs, ...children); on* attrs become handlers; all UI is built with it
     const h = (tag, attrs = {}, ...children) => {
       const el = document.createElement(tag);
+      const tagName = String(tag).toLowerCase();
+      let textareaValue;
       for (const [k, v] of Object.entries(attrs || {})) {
         if (k.startsWith('on') && typeof v === 'function') {
           el[k.toLowerCase()] = v;
         } else if (k === 'class') {
           el.className = v;
+        } else if (k === 'value' && tagName === 'textarea') {
+          // Textareas do not initialize their live value from a value attribute.
+          // Store it and apply after children so rerendered controlled fields retain draft text.
+          textareaValue = String(v ?? '');
         } else if (v !== false && v !== null && v !== undefined && !isPlaceholderText(v) && typeof v !== 'object') {
           el.setAttribute(k, String(v));
         }
@@ -97,5 +103,6 @@
           if (text) el.append(text);
         }
       }
+      if (tagName === 'textarea' && textareaValue !== undefined) el.value = textareaValue;
       return el;
     };
