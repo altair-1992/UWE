@@ -19,6 +19,8 @@ function rgsRegisterReactionRule(S, input = {}) {
     minConfidence: Math.max(0, Math.min(100, Number(input.minConfidence ?? 0) || 0)),
     enabled: input.enabled !== false,
     cooldown: Math.max(0, Math.floor(Number(input.cooldown) || 0)),
+    profileWeights: input.profileWeights && typeof input.profileWeights === 'object' ? { traits: { ...(input.profileWeights.traits || {}) }, motivations: { ...(input.profileWeights.motivations || {}) }, temperaments: { ...(input.profileWeights.temperaments || {}) } } : { traits: {}, motivations: {}, temperaments: {} },
+    minProfileFit: Math.max(-100, Math.min(100, Number(input.minProfileFit ?? -100) || 0)),
     createdAt: String(input.createdAt ?? S.t ?? 0).slice(0, 100)
   };
   if (!rule.requiredKnowledgeStates.length) return { ok: false, reason: 'knowledge_state_required' };
@@ -26,6 +28,36 @@ function rgsRegisterReactionRule(S, input = {}) {
   if (prior && JSON.stringify(prior) === JSON.stringify(rule)) return { ok: true, duplicate: true, rule: prior };
   r.reactionRulesById[id] = rule; r.revision += 1;
   return { ok: true, rule, revision: r.revision };
+}
+
+function rgsReactionProfileToken(value) {
+  if (value && typeof value === 'object') return String(value.id || value.name || '').trim().toLowerCase();
+  return String(value || '').trim().toLowerCase();
+}
+function rgsGetCharacterReactionProfile(S, characterId) {
+  const dossier = S?.npcRecords?.[characterId];
+  if (dossier?.characterProfile && typeof dossier.characterProfile === 'object') return dossier.characterProfile;
+  const party = [...(Array.isArray(S?.party?.playerControlled) ? S.party.playerControlled : []), ...(Array.isArray(S?.party?.companions) ? S.party.companions : [])];
+  const member = party.find(x => x?.id === characterId || x?.entityId === characterId);
+  return member || null;
+}
+function rgsScoreReactionProfile(S, characterId, rule) {
+  const profile = rgsGetCharacterReactionProfile(S, characterId);
+  if (!profile) return { score: 0, matched: { traits: [], motivations: [], temperaments: [] }, profileAvailable: false };
+  const personality = profile.personality && typeof profile.personality === 'object' ? profile.personality : {};
+  const tokens = {
+    traits: (Array.isArray(personality.traits) ? personality.traits : []).map(rgsReactionProfileToken).filter(Boolean),
+    motivations: (Array.isArray(profile.motivations) ? profile.motivations : []).map(rgsReactionProfileToken).filter(Boolean),
+    temperaments: [rgsReactionProfileToken(personality.temperament || profile.temperament)].filter(Boolean)
+  };
+  const matched = { traits: [], motivations: [], temperaments: [] };
+  let score = 0;
+  for (const category of Object.keys(tokens)) for (const token of tokens[category]) {
+    const weights = rule.profileWeights?.[category] || {};
+    const key = Object.keys(weights).find(x => x.toLowerCase() === token);
+    if (key) { score += Math.max(-50, Math.min(50, Number(weights[key]) || 0)); matched[category].push(key); }
+  }
+  return { score: Math.max(-100, Math.min(100, score)), matched, profileAvailable: true };
 }
 
 function rgsGetReactionKnowledge(S, characterId, event, rule, input = {}) {
@@ -60,7 +92,9 @@ function rgsEvaluateReactionEvent(S, input = {}, options = {}) {
     if (r.reactionsById[id]) continue;
     const gate = rgsGetReactionKnowledge(S, characterId, event, rule, input);
     if (!gate.ok) { skipped.push({ characterId, ruleId: rule.id, reason: gate.reason }); continue; }
-    const reaction = { id, sourceEventId: event.id, characterId, ruleId: rule.id, reactionType: rule.reactionType, priority: rule.priority, knowledgeFactId: gate.factId, knowledgeState: gate.knowledge.state, knowledgeConfidence: gate.knowledge.confidence, status: 'queued', createdAt: String(options.timestamp ?? S.t ?? event.timestamp).slice(0,100), expiresAt: String(input.expiresAt || '').slice(0,100), intent: input.intent && typeof input.intent === 'object' ? { ...input.intent } : {} };
+    const profileFit = rgsScoreReactionProfile(S, characterId, rule);
+    if (profileFit.score < rule.minProfileFit) { skipped.push({ characterId, ruleId: rule.id, reason: 'profile_fit_below_threshold', profileFit: profileFit.score }); continue; }
+    const reaction = { id, sourceEventId: event.id, characterId, ruleId: rule.id, reactionType: rule.reactionType, priority: rule.priority, profileFit: profileFit.score, profileMatches: profileFit.matched, profileAvailable: profileFit.profileAvailable, decisionScore: rule.priority + profileFit.score, knowledgeFactId: gate.factId, knowledgeState: gate.knowledge.state, knowledgeConfidence: gate.knowledge.confidence, status: 'queued', createdAt: String(options.timestamp ?? S.t ?? event.timestamp).slice(0,100), expiresAt: String(input.expiresAt || '').slice(0,100), intent: input.intent && typeof input.intent === 'object' ? { ...input.intent } : {} };
     r.reactionsById[id] = reaction; created.push(reaction);
   }
   if (created.length) r.revision += 1;
@@ -69,7 +103,7 @@ function rgsEvaluateReactionEvent(S, input = {}, options = {}) {
 
 function rgsListReactions(S, filters = {}) {
   const r = rgsEnsureState(S); if (!r) return [];
-  return Object.values(r.reactionsById).filter(x => (!filters.characterId || x.characterId === filters.characterId) && (!filters.status || x.status === filters.status) && (!filters.sourceEventId || x.sourceEventId === filters.sourceEventId)).sort((a,b) => b.priority-a.priority || a.createdAt.localeCompare(b.createdAt));
+  return Object.values(r.reactionsById).filter(x => (!filters.characterId || x.characterId === filters.characterId) && (!filters.status || x.status === filters.status) && (!filters.sourceEventId || x.sourceEventId === filters.sourceEventId)).sort((a,b) => (b.decisionScore ?? b.priority)-(a.decisionScore ?? a.priority) || a.createdAt.localeCompare(b.createdAt));
 }
 
 function rgsUpdateReactionStatus(S, reactionId, status, options = {}) {
@@ -98,6 +132,7 @@ function rgsRunSocialSimulationCycle(S, options = {}) {
     const candidates = options.characterIdsByEvent?.[event.id] || [...(event.payload?.participantCharacterIds || []), ...(event.payload?.witnessedCharacterIds || [])];
     const result = rgsEvaluateReactionEvent(S, { eventId: event.id, characterIds: candidates, maxReactions: maxReactions-created.length }, { timestamp: options.timestamp });
     if (result.ok) { created.push(...result.reactions); skipped.push(...result.skipped); }
+    if (event.type === 'relationship.npc_reaction.executed') { const cascade = rgsApplySocialCascadeForEvent(S, event, { maxObservers: options.maxCascadeObservers, timestamp: options.timestamp }); if (cascade.ok) skipped.push(...cascade.skipped); }
     // If the cap was reached, retry this event next cycle so remaining candidates/rules are not lost.
     if (created.length >= maxReactions) { processedThrough = i; break; }
     processedThrough = i + 1;
@@ -114,6 +149,44 @@ function rgsRunSocialSimulationCycle(S, options = {}) {
   return { ok: true, processedEvents: processedThrough-start, cursor: r.socialSimulation.eventCursor, reactionsCreated: created.length, reactions: created, skipped, cycles: r.socialSimulation.cycles };
 }
 
+
+// R6.8 — social cascades require explicit knowledge of the reaction itself.
+function rgsRegisterSocialCascadeRule(S, input = {}) {
+  const r = rgsEnsureState(S);
+  if (!r || !input.id || !Array.isArray(input.eventTypes) || !input.eventTypes.length) return { ok: false, reason: 'invalid_cascade_rule' };
+  const dimensions = ['affectionDelta', 'trustDelta', 'respectDelta', 'resentmentDelta', 'fearDelta'];
+  const effects = {};
+  for (const key of dimensions) if (Number(input.effects?.[key])) effects[key] = Math.max(-20, Math.min(20, Number(input.effects[key])));
+  if (!Object.keys(effects).length) return { ok: false, reason: 'cascade_effect_required' };
+  const rule = { id: String(input.id).slice(0, 180), eventTypes: [...new Set(input.eventTypes.map(x => String(x).slice(0, 80)))].slice(0, 20), requiredKnowledgeStates: (Array.isArray(input.requiredKnowledgeStates) ? input.requiredKnowledgeStates : ['known']).filter(x => RGS_REACTION_KNOWLEDGE_STATES.includes(x)), minConfidence: Math.max(0, Math.min(100, Number(input.minConfidence) || 0)), effects, enabled: input.enabled !== false };
+  if (!rule.requiredKnowledgeStates.length) return { ok: false, reason: 'cascade_knowledge_state_required' };
+  r.socialCascadeRulesById ||= {}; r.socialCascadeRulesById[rule.id] = rule; r.revision += 1;
+  return { ok: true, rule, revision: r.revision };
+}
+function rgsApplySocialCascadeForEvent(S, event, options = {}) {
+  const r = rgsEnsureState(S);
+  if (!r || !event || event.type !== 'relationship.npc_reaction.executed') return { ok: true, cascades: [], skipped: [] };
+  const reaction = r.reactionsById?.[event.payload?.reactionId];
+  if (!reaction) return { ok: false, reason: 'reaction_record_missing' };
+  const factId = String(event.payload?.reactionFactId || `reaction:${reaction.id}`);
+  const linked = typeof rgsListRelationships === 'function' ? rgsListRelationships(S, { characterId: reaction.characterId, status: 'active', includeSecret: false }) : [];
+  const observers = new Set([...(Array.isArray(options.observerCharacterIds) ? options.observerCharacterIds : []), ...linked.map(edge => edge.fromCharacterId === reaction.characterId ? edge.toCharacterId : edge.fromCharacterId)]);
+  const rules = Object.values(r.socialCascadeRulesById || {}).filter(rule => rule.enabled && rule.eventTypes.includes(event.type));
+  const cascades = [], skipped = [];
+  const cap = Math.max(1, Math.min(100, Math.floor(Number(options.maxObservers) || 30)));
+  for (const observerId of [...observers].slice(0, cap)) {
+    if (observerId === reaction.characterId) continue;
+    const knowledge = rgsGetKnowledge(S, observerId, factId);
+    if (!knowledge) { skipped.push({ observerId, reason: 'observer_unaware_of_reaction' }); continue; }
+    for (const rule of rules) {
+      if (!rule.requiredKnowledgeStates.includes(knowledge.state) || Number(knowledge.confidence || 0) < rule.minConfidence) { skipped.push({ observerId, ruleId: rule.id, reason: 'observer_knowledge_ineligible' }); continue; }
+      const result = rgsApplySocialEffects(S, { fromCharacterId: observerId, toCharacterId: reaction.characterId, sourceEventId: `cascade:${event.id}:${rule.id}`, effects: rule.effects }, { timestamp: options.timestamp ?? event.timestamp });
+      if (result.ok) cascades.push({ observerId, ruleId: rule.id, result });
+      else skipped.push({ observerId, ruleId: rule.id, reason: result.reason });
+    }
+  }
+  return { ok: true, cascades, skipped };
+}
 
 // R6.4 — execute an NPC intent only through a caller-supplied domain validator.
 function rgsEnsureSocialDevelopmentState(S) {
@@ -152,7 +225,7 @@ function rgsExecuteReaction(S, reactionId, options = {}) {
   reaction.actionEventId = String(outcome.eventId || '').slice(0, 180);
   reaction.outcome = String(outcome.summary || 'Validated NPC action executed.').slice(0, 800);
   r.revision += 1;
-  const eventResult = rgsAppendDomainEvent(S, { id: options.eventId || `rgs_reaction_executed:${reaction.id}`, type: 'relationship.npc_reaction.executed', timestamp, actorCharacterId: reaction.characterId, payload: { reactionId: reaction.id, sourceEventId: reaction.sourceEventId, reactionType: reaction.reactionType, actionEventId: reaction.actionEventId }, visibility: 'private' });
+  const eventResult = rgsAppendDomainEvent(S, { id: options.eventId || `rgs_reaction_executed:${reaction.id}`, type: 'relationship.npc_reaction.executed', timestamp, actorCharacterId: reaction.characterId, payload: { reactionId: reaction.id, sourceEventId: reaction.sourceEventId, reactionType: reaction.reactionType, actionEventId: reaction.actionEventId, reactionFactId: `reaction:${reaction.id}` }, visibility: 'private' });
   if (!eventResult.ok) return { ok: false, reason: 'reaction_execution_event_failed', reaction };
   const consequences = (outcome.emotionalEffects || outcome.socialEffects) ? rgsApplyReactionConsequences(S, reaction.id, outcome, { timestamp }) : { ok: true, skipped: true };
   if (!consequences.ok) return { ok: false, reason: 'reaction_consequences_failed_after_execution', reaction, event: eventResult.event, outcome, consequences };
