@@ -326,7 +326,7 @@ function rgsGetDescendants(S, characterId, options = {}) {
 function rgsGetSiblings(S, characterId, options = {}) {
   const resolved = rgsResolveCharacterId(S, characterId);
   if (!resolved.ok) return [];
-  const index = rgsGetGenealogyIndex(S), parentIds = new Set((index.parentsByChild.get(resolved.id) || []).map(edge => edge.parentCharacterId));
+  const index = rgsGetGenealogyIndex(S, options), parentIds = new Set((index.parentsByChild.get(resolved.id) || []).map(edge => edge.parentCharacterId));
   const matches = new Map();
   for (const parentId of parentIds) for (const edge of index.childrenByParent.get(parentId) || []) {
     if (edge.childCharacterId === resolved.id) continue;
@@ -441,9 +441,9 @@ function rgsGetGenealogyIndex(S, options = {}) {
 function rgsGetCousins(S, characterId, options = {}) {
   const resolved = rgsResolveCharacterId(S, characterId);
   if (!resolved.ok) return [];
-  const index = rgsGetGenealogyIndex(S), ownId = resolved.id;
+  const index = rgsGetGenealogyIndex(S, options), ownId = resolved.id;
   const ownParents = index.parentsByChild.get(ownId) || [];
-  const ownSiblings = new Set(rgsGetSiblings(S, ownId).map(item => item.characterId));
+  const ownSiblings = new Set(rgsGetSiblings(S, ownId, options).map(item => item.characterId));
   const result = new Map();
   for (const parentEdge of ownParents) {
     const parentId = parentEdge.parentCharacterId;
@@ -480,7 +480,7 @@ function rgsGetStepRelations(S, characterId, options = {}) {
   const index = rgsGetGenealogyIndex(S, options), id = resolved.id;
   const parents = new Set((index.parentsByChild.get(id) || []).map(edge => edge.parentCharacterId));
   const children = new Set((index.childrenByParent.get(id) || []).map(edge => edge.childCharacterId));
-  const siblings = new Set(rgsGetSiblings(S, id).map(item => item.characterId));
+  const siblings = new Set(rgsGetSiblings(S, id, options).map(item => item.characterId));
   const stepParents = new Set(), stepChildren = new Set(), stepSiblings = new Set();
   for (const parentId of parents) for (const spouseId of index.spousesByCharacter.get(parentId) || []) {
     if (!parents.has(spouseId) && spouseId !== id) stepParents.add(spouseId);
@@ -497,7 +497,7 @@ function rgsGetStepRelations(S, characterId, options = {}) {
   return { stepParents: [...stepParents], stepChildren: [...stepChildren], stepSiblings: [...stepSiblings] };
 }
 
-function rgsGetInLaws(S, characterId) {
+function rgsGetInLaws(S, characterId, options = {}) {
   const resolved = rgsResolveCharacterId(S, characterId);
   if (!resolved.ok) return { spouseFamily: [], siblingInLaws: [], childInLaws: [] };
   const index = rgsGetGenealogyIndex(S, options), id = resolved.id;
@@ -505,9 +505,9 @@ function rgsGetInLaws(S, characterId) {
   for (const spouseId of index.spousesByCharacter.get(id) || []) {
     for (const edge of index.parentsByChild.get(spouseId) || []) spouseFamily.add(edge.parentCharacterId);
     for (const edge of index.childrenByParent.get(spouseId) || []) spouseFamily.add(edge.childCharacterId);
-    for (const sibling of rgsGetSiblings(S, spouseId)) spouseFamily.add(sibling.characterId);
+    for (const sibling of rgsGetSiblings(S, spouseId, options)) spouseFamily.add(sibling.characterId);
   }
-  for (const sibling of rgsGetSiblings(S, id)) for (const spouseId of index.spousesByCharacter.get(sibling.characterId) || []) siblingInLaws.add(spouseId);
+  for (const sibling of rgsGetSiblings(S, id, options)) for (const spouseId of index.spousesByCharacter.get(sibling.characterId) || []) siblingInLaws.add(spouseId);
   for (const childId of index.childrenByParent.get(id) || []) for (const spouseId of index.spousesByCharacter.get(childId.childCharacterId) || []) childInLaws.add(spouseId);
   spouseFamily.delete(id); siblingInLaws.delete(id); childInLaws.delete(id);
   return { spouseFamily: [...spouseFamily], siblingInLaws: [...siblingInLaws], childInLaws: [...childInLaws] };
