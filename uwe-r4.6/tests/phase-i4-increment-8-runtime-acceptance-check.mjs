@@ -70,19 +70,25 @@ const proposalStart = main.indexOf('    const CREATION_PROPOSAL_FIELDS = [');
 const proposalEnd = main.indexOf('\n    function openCreationReview()', proposalStart);
 assert.ok(proposalStart >= 0 && proposalEnd > proposalStart, 'actual proposal apply function can be isolated');
 const proposalSource = main.slice(proposalStart, proposalEnd);
+const draftDataSource = fs.readFileSync(path.join(root, 'data/creation-draft.js'), 'utf8');
+const proposalDraft = { name: 'Ari', age: 27, characterBackgroundDetails: { familyHistory: 'Preserve this' }, worldName: 'Manual world name', presetLabel: 'Old genre', worldRules: 'Old rules', worldPremise: 'Old description' };
 const proposalContext = {
   app: {
-    state: { worldConfig: { id: 'world-old', name: 'Old', genre: 'Old genre', defaultRules: 'Old rules', description: 'Old description', calendar: { year: 1 } }, _setupDraft: { name: 'Ari', age: 27, characterBackgroundDetails: { familyHistory: 'Preserve this' }, worldName: 'Manual world name' } },
-    _creationProposal: { preset: { id: 'world-ai', name: 'AI name', genre: 'AI genre', defaultRules: 'AI rules', description: 'AI description', calendar: { year: 99 } }, selected: { name: true, genre: false, defaultRules: true, description: false, calendar: false } },
+    state: { worldConfig: { id: 'world-old', name: 'Old', genre: 'Old genre', defaultRules: 'Old rules', description: 'Old description', calendar: { year: 1 } }, _setupDraft: proposalDraft },
+    setupMode: 'ai',
+    _creationProposal: { preset: { id: 'world-ai', name: 'AI name', genre: 'AI genre', defaultRules: 'AI rules', description: 'AI description', calendar: { year: 99 } }, baseDraftPayload: structuredClone(proposalDraft), baseRevision: 0, selected: { name: true, genre: false, defaultRules: true, description: false, calendar: false }, conflictChoices: {} },
     applyAppearance() {}, paint() {}
   },
   clone: value => value === undefined ? undefined : structuredClone(value),
   getWorld: state => state.worldConfig,
   ensureSetupDraft: state => state._setupDraft,
-  notify() {}, String
+  persistCurrentCreationDraft: async () => true,
+  notify() {}, String, Date, Math, JSON
 };
 vm.createContext(proposalContext);
-vm.runInContext(`${proposalSource}\nglobalThis.__applyProposal = applyCreationProposal;`, proposalContext);
+vm.runInContext(draftDataSource, proposalContext);
+proposalContext.app.state._creationDraftEnvelope = proposalContext.createCreationDraftEnvelope(proposalDraft, { mode: 'ai_assisted' });
+vm.runInContext(`${proposalSource}\\nglobalThis.__applyProposal = applyCreationProposal;`, proposalContext);
 proposalContext.__applyProposal();
 assert.equal(proposalContext.app.state.worldConfig.name, 'AI name');
 assert.equal(proposalContext.app.state.worldConfig.genre, 'Old genre', 'unchecked proposal field remains unchanged');
