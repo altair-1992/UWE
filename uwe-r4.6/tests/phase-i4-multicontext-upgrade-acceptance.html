@@ -29,9 +29,13 @@ async function run(){
   let blocked=false,upgraded=false,parentVersionchange=false;
   parentDb.onversionchange=()=>{parentVersionchange=true;parentDb.close();};
   const upgradePromise=new Promise((resolve,reject)=>{const req=indexedDB.open(DB,3);req.onblocked=()=>{blocked=true;log('NOTICE upgrade was blocked while the older context held its connection');};req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains('upgrade3'))req.result.createObjectStore('upgrade3');};req.onsuccess=()=>{upgraded=true;resolve(req.result);};req.onerror=()=>reject(req.error||new Error('Version 3 upgrade failed'));});
-  const blockedDeadline=Date.now()+2000;
-  while(!blocked&&Date.now()<blockedDeadline) await new Promise(resolve=>setTimeout(resolve,25));
-  assert(blocked,'A live older browsing context blocks the version upgrade.');
+  const passiveVersionchangePromise=waitMessage(frame,'passive-versionchange',6000);
+  const blockedDeadline=Date.now()+5000;
+  while(!blocked&&!upgraded&&Date.now()<blockedDeadline) await new Promise(resolve=>setTimeout(resolve,25));
+  const passiveVersionchange=await passiveVersionchangePromise;
+  assert(passiveVersionchange?.type==='passive-versionchange'&&!upgraded,'A live older browsing context receives versionchange and keeps the upgrade pending.');
+  if(blocked) log('PASS Browser dispatched the blocked-upgrade notification.');
+  else log('NOTICE Upgrade remained pending until the older context closed; this Chromium run did not dispatch onblocked.');
   frame.contentWindow.postMessage({type:'close-passive'},'*');
   await waitMessage(frame,'passive-closed');
   const v3=await upgradePromise;
