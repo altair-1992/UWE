@@ -9,7 +9,7 @@ assert.match(source,/modifiers:\s*\(\)\s*=>\s*\{[\s\S]*?renderWorldModifierPicke
 assert.match(source,/premise:\s*\(\)\s*=>\s*\{[\s\S]*?renderStoryPremisePicker\(draft\)[\s\S]*?renderCampaignObjectivePicker/);
 assert.match(source,/stageRenderers\.starting_situation\s*=\s*\(\)\s*=>\s*\{\s*stageRenderers\.location\(\);\s*stageRenderers\.origin\(\);\s*stageRenderers\.bonds\(\);\s*appendNonNull\(panel,\s*wrapCreationSection\('starting-companions'/);
 assert.match(source,/stageRenderers\.advantages\s*=\s*\(\)\s*=>\s*appendNonNull\(panel,[\s\S]*?renderAdaptiveCreationFields\(draft,preset\),[\s\S]*?renderCheatCard\(draft,preset\)/);
-assert.match(source,/stageRenderers\.narrative\s*=\s*stageRenderers\.opening/);
+assert.match(source,/stageRenderers\.narrative\s*=\s*\(\)\s*=>\s*\{[\s\S]*?UWE_NARRATIVE_PROFILES[\s\S]*?wrapCreationSection\('narrative-style'/,'Narrative Configuration has an independent renderer for narrative profiles and controls');
 console.log('Phase I3 semantic stage migration checks passed: ten canonical stages registered; foundation, modifiers and premise are independently rendered; legacy controls remain reachable through semantic mappings.');
 
 assert.match(source,/stageRenderers\.advantages\s*=\s*\(\)\s*=>\s*appendNonNull\(panel,[\s\S]*?renderAdaptiveCreationFields\(draft,preset\),[\s\S]*?renderCheatCard\(draft,preset\)/,'Special Advantages owns adaptive character details, unique advantages and secret inheritance');
@@ -23,3 +23,8 @@ assert.doesNotMatch(progressionRenderer,/profCombo|itemCombo|L\.profession|L\.ge
 assert.match(source,/const startingGear = makeDropdownWithTextInput\(schema\.gear,[\s\S]*?h\('label',\{\},L\.gear\),startingGear\.element/,'Starting Situation owns the starting equipment selector');
 assert.match(source,/stageRenderers\.progression = stageRenderers\.abilities/,'Progression & Abilities remains a dedicated semantic stage mapping');
 console.log('Phase I3 increment 4 checks passed: progression owns advancement and abilities; profession and starting gear belong to their semantic stages.');
+
+assert.match(source,/stageRenderers\.starting_situation\s*=\s*\(\)\s*=>\s*\{\s*stageRenderers\.location\(\);\s*stageRenderers\.origin\(\);\s*stageRenderers\.bonds\(\);\s*stageRenderers\.opening\(\);/,'Starting Situation includes opening scenario, event and hook controls');
+const openingRenderer=source.slice(source.indexOf('opening: () => {'),source.indexOf('};\n        // Until the remaining mixed legacy sections'));
+assert.doesNotMatch(openingRenderer,/narrative-style|UWE_NARRATIVE_PROFILES|narrativeControls/,'Starting Situation opening renderer no longer owns narrative style controls');
+console.log('Phase I3 increment 5 checks passed: narrative style is independently owned; starting scenario, opening event and hook remain under Starting Situation.');
