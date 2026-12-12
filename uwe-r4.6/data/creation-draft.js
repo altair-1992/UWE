@@ -468,6 +468,25 @@ function rebaseCreationDraftProposalOntoEnvelope(envelope, proposal, options = {
   next.proposals = (next.proposals || []).filter(item => item.proposalId !== proposal.proposalId);
   return { ...result, envelope: next };
 }
+function resolveCreationDraftProposalConflicts(rebaseResult, choices = {}) {
+  const payload = uweCreationClone(rebaseResult?.payload || {});
+  const decisions = [];
+  for (const conflict of rebaseResult?.conflicts || []) {
+    const choice = choices[conflict.path] === 'proposed' ? 'proposed' : 'local';
+    decisions.push({ path: conflict.path, choice });
+    if (choice !== 'proposed') continue;
+    const parts = String(conflict.path).split('.');
+    let target = payload;
+    for (const part of parts.slice(0, -1)) {
+      if (!target[part] || typeof target[part] !== 'object' || Array.isArray(target[part])) target[part] = {};
+      target = target[part];
+    }
+    const leaf = parts[parts.length - 1];
+    if (conflict.proposed === undefined) delete target[leaf];
+    else target[leaf] = uweCreationClone(conflict.proposed);
+  }
+  return { payload, decisions };
+}
 function reviseCreationDraftEnvelope(envelope, patch = {}, options = {}) {
   const issues = validateCreationDraftEnvelope(envelope);
   if (issues.length) throw new Error(issues.map(issue => issue.message).join(' '));
