@@ -11,7 +11,7 @@ function log(s){document.querySelector('#log').textContent+=s+'\\n';}
 function assert(ok,msg){if(!ok)throw new Error(msg);log('PASS '+msg);}
 function openDb(version,upgrade){return new Promise((resolve,reject)=>{const req=indexedDB.open(DB,version);req.onupgradeneeded=()=>{if(upgrade)upgrade(req.result);};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error||new Error('open failed'));});}
 function deleteDb(){return new Promise((resolve,reject)=>{const req=indexedDB.deleteDatabase(DB);req.onsuccess=resolve;req.onerror=()=>reject(req.error);req.onblocked=()=>reject(new Error('Cleanup blocked by a leftover test connection'));});}
-function makeFrame(script){const frame=document.createElement('iframe');frame.style.cssText='position:absolute;width:2px;height:2px;left:-10000px;top:-10000px;border:0';frame.srcdoc='<script>'+script+'</scr'+'ipt>';document.body.append(frame);return frame;}
+function makeFrame(script){const frame=document.createElement('iframe');frame.style.cssText='position:fixed;width:320px;height:120px;left:0;bottom:0;opacity:0.01;pointer-events:none;border:0';frame.srcdoc='<script>'+script+'</scr'+'ipt>';document.body.append(frame);return frame;}
 const receivedMessages=[];window.addEventListener('message',event=>receivedMessages.push(event));
 function waitMessage(frame,type,timeout=5000){const prior=receivedMessages.findIndex(event=>event.source===frame.contentWindow&&event.data?.type===type);if(prior>=0)return Promise.resolve(receivedMessages.splice(prior,1)[0].data);return new Promise((resolve,reject)=>{const timer=setTimeout(()=>{window.removeEventListener('message',handler);reject(new Error('Timed out waiting for context message: '+type));},timeout);function handler(event){if(event.source!==frame.contentWindow||event.data?.type!==type)return;clearTimeout(timer);window.removeEventListener('message',handler);resolve(event.data); }window.addEventListener('message',handler);});}
 async function run(){
@@ -28,8 +28,10 @@ async function run(){
   await waitMessage(frame,'passive-open');
   let blocked=false,upgraded=false,parentVersionchange=false;
   parentDb.onversionchange=()=>{parentVersionchange=true;parentDb.close();};
+  // Register the cross-context observer before requesting the upgrade so even
+  // an immediately dispatched versionchange cannot race the message waiter.
+  const passiveVersionchangePromise=waitMessage(frame,'passive-versionchange',15000);
   const upgradePromise=new Promise((resolve,reject)=>{const req=indexedDB.open(DB,3);req.onblocked=()=>{blocked=true;log('NOTICE upgrade was blocked while the older context held its connection');};req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains('upgrade3'))req.result.createObjectStore('upgrade3');};req.onsuccess=()=>{upgraded=true;resolve(req.result);};req.onerror=()=>reject(req.error||new Error('Version 3 upgrade failed'));});
-  const passiveVersionchangePromise=waitMessage(frame,'passive-versionchange',10000);
   const blockedDeadline=Date.now()+5000;
   while(!blocked&&!upgraded&&Date.now()<blockedDeadline) await new Promise(resolve=>setTimeout(resolve,25));
   const passiveVersionchange=await passiveVersionchangePromise;
