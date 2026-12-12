@@ -5,10 +5,10 @@ import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const modules = ['engine/relationship-schema.js','engine/relationship-events.js','engine/relationship-graph.js','engine/genealogy-engine.js','engine/relationship-kinship.js','engine/relationship-knowledge.js','engine/relationship-rumours.js','engine/relationship-reactions.js'];
-const source = modules.map(file => fs.readFileSync(path.join(root,file),'utf8')).join('\\n');
+const source = modules.map(file => fs.readFileSync(path.join(root,file),'utf8')).join('\n');
 const context = { Date, Math, String, Number, Object, Array, Set, Map, WeakMap, JSON };
 vm.createContext(context);
-vm.runInContext(`${source}\\n;globalThis.api={rgsNormalizeState,rgsAppendDomainEvent,rgsSetKnowledge,rgsRegisterReactionRule,rgsEvaluateReactionEvent,rgsExecuteReaction,rgsRegisterSocialCascadeRule,rgsApplySocialCascadeForEvent,rgsRunSocialSimulationCycle,rgsGetSocialDynamics};`,context);
+vm.runInContext(`${source}\n;globalThis.api={rgsNormalizeState,rgsAppendDomainEvent,rgsSetKnowledge,rgsRegisterReactionRule,rgsEvaluateReactionEvent,rgsExecuteReaction,rgsRegisterSocialCascadeRule,rgsApplySocialCascadeForEvent,rgsRunSocialSimulationCycle,rgsGetSocialDynamics};`,context);
 const a=context.api;
 const S={t:'minute-100',char:{name:'Player'},rel:{},npcRecords:{},party:{playerControlled:[],companions:[]}};
 for(const id of ['npc-a','npc-observer','npc-unaware']) { S.rel[id]={name:id}; S.npcRecords[id]={id,name:id}; }
