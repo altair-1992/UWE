@@ -50,6 +50,7 @@ try {
     readyState: document.readyState,
     bodyText: document.body.innerText,
     browserErrors: window.__uweBrowserErrors || [],
+    failingSourceLines: (() => { const lines = document.documentElement.outerHTML.split('\\n'); return lines.slice(16554, 16562).map((line, index) => ({ line: 16555 + index, text: line.slice(0, 500) })); })(),
     bodyChildren: document.body.children.length,
     storageAvailable: (() => {
       try {
@@ -61,7 +62,7 @@ try {
       }
     })()
   }));
-  console.log('Playwright diagnostics:', JSON.stringify({ title: result.title, bodyText: result.bodyText.slice(0, 1200), browserErrors: result.browserErrors, pageErrors, consoleErrors }, null, 2));
+  console.log('Playwright diagnostics:', JSON.stringify({ title: result.title, bodyText: result.bodyText.slice(0, 1200), browserErrors: result.browserErrors, failingSourceLines: result.failingSourceLines, pageErrors, consoleErrors }, null, 2));
   assert.match(result.title, /Universal World Engine|UWE/i, 'application title is present');
   assert.ok(result.bodyText.trim().length > 40, 'application rendered visible body content');
   assert.match(result.bodyText, /Universal World Engine|Creation|World|Campaign|UWE/i, 'recognizable application shell rendered');
