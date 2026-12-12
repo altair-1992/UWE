@@ -189,7 +189,7 @@ try {
   const quickResult = await quickPage.evaluate(() => ({
     name: app.state.char?.name,
     age: app.state.char?.age0,
-    foundationId: app.state._setupDraft?.worldFoundationId,
+    foundationId: app.state.worldComposition?.foundationId,
     quickStartActive: app._quickStartActive === true
   }));
   assert.equal(quickResult.name, 'Playwright QuickStart Hero', 'Quick Start commits the entered protagonist name');
