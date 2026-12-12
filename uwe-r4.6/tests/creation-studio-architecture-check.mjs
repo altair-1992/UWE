@@ -18,7 +18,7 @@ const checks = [
 let failed = false;
 const lifecycleChecks = [
   ['Creation Studio exposes saved draft, checkpoint and template actions', /function renderCreationDraftLifecycleTools[\s\S]*?Save draft[\s\S]*?Load draft[\s\S]*?Save checkpoint[\s\S]*?Restore checkpoint[\s\S]*?Save template[\s\S]*?Load template/.test(main)],
-  ['loading a draft or template restores its preset and variant configuration', /function applyLoadedCreationDraftEnvelope[\s\S]*?PRESETS\\[payload\\.presetId\\][\s\S]*?resolveVariantPreset/.test(main)],
+  ['loading a draft or template restores its preset and variant configuration', /function applyLoadedCreationDraftEnvelope[\s\S]*?PRESETS\[payload\.presetId\][\s\S]*?resolveVariantPreset/.test(main)],
 ];
 for (const [label, ok] of lifecycleChecks) { console.log(`${ok?'PASS':'FAIL'} ${label}`); if (!ok) failed = true; }
 for (const [label, ok] of checks) { console.log(`${ok?'PASS':'FAIL'} ${label}`); if (!ok) failed = true; }
