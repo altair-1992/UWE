@@ -30,7 +30,9 @@ const S={t:100,char:{name:'Ari'},rel:{},npcRecords:{
  'npc:secret-child':{id:'npc:secret-child',name:'Secret Child'},
  'npc:secret-sibling':{id:'npc:secret-sibling',name:'Secret Sibling'},
  'npc:secret-spouse':{id:'npc:secret-spouse',name:'Secret Spouse'},
- 'npc:stepchild':{id:'npc:stepchild',name:'Secret Stepchild'}
+ 'npc:stepchild':{id:'npc:stepchild',name:'Secret Stepchild'},
+ 'npc:declared-secret-sibling':{id:'npc:declared-secret-sibling',name:'Declared Secret Sibling'},
+ 'npc:declared-secret-cousin':{id:'npc:declared-secret-cousin',name:'Declared Secret Cousin'}
 },party:{playerControlled:[{id:'character:protagonist',control:'player',identity:{name:'Ari'}}],companions:[]}};
 const app={state:S};
 const context={app,document,notify(){},console,Date,Math,JSON,Object,Array,String,Number,Set,Map,WeakMap,Promise,
@@ -50,6 +52,8 @@ for(const result of [publicParent,secretParent,publicChild,secretChild,secretSib
 const r=context.rgsEnsureState(S);
 r.parentageClaimsById['claim-secret']={id:'claim-secret',parentCharacterId:'npc:secret-parent',childCharacterId:'character:protagonist',type:'biological',state:'proposed',certainty:'suspected',secrecy:{level:'secret'},source:'Hidden testimony'};
 r.relationshipsById['spouse-secret']={id:'spouse-secret',fromCharacterId:'character:protagonist',toCharacterId:'npc:secret-spouse',type:'spouse',status:'active',secrecy:{level:'secret'}};
+r.relationshipsById['sibling-secret']={id:'sibling-secret',fromCharacterId:'character:protagonist',toCharacterId:'npc:declared-secret-sibling',type:'sibling',status:'active',secrecy:{level:'secret'}};
+r.relationshipsById['cousin-secret']={id:'cousin-secret',fromCharacterId:'character:protagonist',toCharacterId:'npc:declared-secret-cousin',type:'family',subtype:'cousin',status:'active',secrecy:{level:'secret'}};
 r.parentageById['p-stepchild']={id:'p-stepchild',parentCharacterId:'npc:secret-spouse',childCharacterId:'npc:stepchild',type:'biological',status:'active',certainty:'confirmed',secrecy:{level:'public'}};
 r.projectionMetadata.relationshipRevision=(Number(r.projectionMetadata.relationshipRevision)||0)+1;
 r.projectionMetadata.genealogyRevision=(Number(r.projectionMetadata.genealogyRevision)||0)+1;
@@ -64,6 +68,14 @@ assert.ok(!context.rgsGetKinshipBetween(S,'character:protagonist','npc:secret-pa
 assert.ok(context.rgsGetKinshipBetween(S,'character:protagonist','npc:secret-parent',{includeSecret:true}).relations.some(x=>x.code==='parent'));
 assert.ok(!context.rgsGetKinshipBetween(S,'character:protagonist','npc:secret-sibling').relations.some(x=>x.code==='sibling'));
 assert.ok(context.rgsGetKinshipBetween(S,'character:protagonist','npc:secret-sibling',{includeSecret:true}).relations.some(x=>x.code==='sibling'));
+assert.ok(!context.rgsGetKinshipBetween(S,'character:protagonist','npc:declared-secret-sibling').relations.some(x=>x.code==='sibling'));
+assert.ok(context.rgsGetKinshipBetween(S,'character:protagonist','npc:declared-secret-sibling',{includeSecret:true}).relations.some(x=>x.code==='sibling'));
+assert.ok(!context.rgsGetKinshipBetween(S,'character:protagonist','npc:declared-secret-cousin').relations.some(x=>x.code==='cousin'));
+assert.ok(context.rgsGetKinshipBetween(S,'character:protagonist','npc:declared-secret-cousin',{includeSecret:true}).relations.some(x=>x.code==='cousin'));
+assert.ok(!context.rgsGetCousins(S,'character:protagonist').some(x=>x.characterId==='npc:declared-secret-cousin'));
+assert.ok(context.rgsGetCousins(S,'character:protagonist',{includeSecret:true}).some(x=>x.characterId==='npc:declared-secret-cousin'));
+assert.ok(!context.rgsGetInLaws(S,'character:protagonist').spouseFamily.includes('npc:secret-spouse'));
+assert.ok(context.rgsGetInLaws(S,'character:protagonist',{includeSecret:true}).spouseFamily.includes('npc:secret-spouse'));
 assert.ok(!context.rgsGetKinshipBetween(S,'character:protagonist','npc:secret-spouse').relations.some(x=>x.code==='spouse'));
 assert.ok(context.rgsGetKinshipBetween(S,'character:protagonist','npc:secret-spouse',{includeSecret:true}).relations.some(x=>x.code==='spouse'));
 assert.ok(!context.rgsGetStepRelations(S,'character:protagonist').stepChildren.includes('npc:stepchild'));
@@ -79,7 +91,7 @@ app.openRgsFamilyTree('character:protagonist');
 assert.equal(document.body.children.length,1);
 const treeText=document.body.children[0].textContent;
 assert.ok(treeText.includes('Public Parent')&&treeText.includes('Public Child'));
-for(const secret of ['Secret Parent','Secret Child','Secret Sibling','Secret Spouse','Secret Stepchild','claim-secret'])assert.ok(!treeText.includes(secret),'family tree hides '+secret);
+for(const secret of ['Secret Parent','Secret Child','Secret Sibling','Secret Spouse','Secret Stepchild','Declared Secret Sibling','Declared Secret Cousin','claim-secret'])assert.ok(!treeText.includes(secret),'family tree hides '+secret);
 assert.ok(treeText.includes('Direct parentage: 1'),'secret parentage is not included in direct-parent count');
 document.body.children[0].remove();document.body.children=[];
 
