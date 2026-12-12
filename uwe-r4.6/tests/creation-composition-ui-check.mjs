@@ -19,7 +19,7 @@ const checks = [
   ['starting scenarios are visible in the opening stage', /opening:\s*\(\)\s*=>\s*\{[\s\S]*?uwe-scenario-picker/.test(wizard)],
   ['modifier, premise and scenario cards collapse on narrow screens', css.includes('.uwe-modifier-grid,.uwe-premise-grid,.uwe-scenario-grid{grid-template-columns:1fr')],
   ['new controls have visible keyboard focus styling', css.includes('.uwe-modifier-card:focus-visible,.uwe-premise-card:focus-visible,.uwe-scenario-card:focus-visible')],
-  ['modifier and premise selections update the shared draft', main.includes('draft.worldComposition = { ...composition, modifiers:[...next] }') && main.includes('draft.worldComposition={...composition,premises:[...next]}')],
+  ['modifier and premise selections update the shared draft', main.includes('draft.worldComposition = { ...composition, modifiers:[...next], modifierPresetCustomized:!!composition.modifierPresetId }') && main.includes('draft.worldComposition={...composition,premises:[...next]}')],
   ['premise and scenario requirement errors are visible in their own stages', main.includes('Premise requirements') && main.includes('Starting scenario requirements')],
   ['live blueprint summarizes modifiers, premises and starting scenario', main.includes('WORLD SYSTEMS') && main.includes('STORY PREMISE') && main.includes('STARTING SCENARIO')],
   ['campaign objectives and opening events have dedicated pickers', main.includes('renderCampaignObjectivePicker') && main.includes('renderOpeningEventPicker')],
