@@ -66,6 +66,8 @@ assert.ok(mechanics.includes("ownerId: owner.id, amount: focused ? 5 : 2"), 'exp
 assert.ok(mechanics.includes("S?.party?.companions"), 'party companion skill profiles are included in the practice adapter');
 assert.ok(turns.includes('recordUweGameplaySkillPractice(this.state, cleanInput, outLog)'), 'completed player turns invoke the gameplay skill-practice adapter');
 assert.ok(mechanics.includes('result?.advancementEvent'), 'skill adapter returns mastery advancement events to the turn layer');
+assert.ok(mechanics.includes("'skill_mastery:' + String(skill.id) + ':' + String(result.track.level)"), 'mastery thresholds award deterministic skill-specific achievement IDs');
+assert.ok(mechanics.includes('awardUweProgressionAchievement(S, achievementId'), 'gameplay mastery events invoke the explicit achievement adapter');
 assert.ok(turns.includes("item?.type === 'stage_advanced'"), 'completed turns detect mastery advancement events');
 assert.ok(turns.includes("notify(event.description || 'A skill mastery stage advanced.', 'success')"), 'mastery advancement produces an in-game success notification');
 assert.ok(prompt.includes('canUweCharacterUseAbility(c.characterProfile, a.id)'), 'narration receives authoritative ability availability');
