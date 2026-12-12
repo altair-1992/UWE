@@ -2326,7 +2326,7 @@
           );
         
           },
-          abilities: () => {
+          progression: () => {
           const optsA = preset.traits?.optionsA || [];
           const optsB = preset.traits?.optionsB || [];
 
@@ -2619,7 +2619,6 @@
         stageRenderers.identity = () => appendNonNull(panel,
           renderCharacterArchitectureControls(draft, 'identity')
         );
-        stageRenderers.progression = stageRenderers.abilities;
         stageRenderers.starting_situation = () => {
           stageRenderers.location(); stageRenderers.origin(); stageRenderers.bonds(); stageRenderers.opening();
           appendNonNull(panel,
