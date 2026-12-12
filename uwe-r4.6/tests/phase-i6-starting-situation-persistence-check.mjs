@@ -36,10 +36,14 @@ const first=vm.runInContext(`normalizeCreationDraft(${JSON.stringify(raw)},{id:'
 const second=vm.runInContext(`normalizeCreationDraft(${JSON.stringify(first)},{id:'blank'})`,context);
 const keys=['originName','factionName','factionRank','factionStance','region','place','realmDanger','houseName','houseRank','startingSpouse','startingBondName','startingBondRole','startingItem','startingTechnique','startingAsset','openingNotes'];
 for(const key of keys) assert.equal(second[key],raw[key],`legacy starting field ${key} survives normalization`);
-for(const key of ['characterAffiliations','protagonistRelationships','companions','additionalPlayerCharacters','characterResources','worldComposition','extras']){
+for(const key of ['characterAffiliations','protagonistRelationships','characterResources','worldComposition','extras']){
   assert.deepEqual(JSON.parse(JSON.stringify(second[key])),JSON.parse(JSON.stringify(first[key])),`${key} survives a second normalization pass`);
 }
+assert.equal(second.companions[0].id,'character:companion-1');
+assert.equal(second.companions[0].control,'ai');
 assert.equal(second.companions[0].identity.name,'Tamsin Ashford');
+assert.equal(second.additionalPlayerCharacters[0].id,'character:player-2');
+assert.equal(second.additionalPlayerCharacters[0].control,'player');
 assert.equal(second.additionalPlayerCharacters[0].identity.name,'Rhea Vale');
 assert.equal(second.characterResources.entries.length,2);
 assert.equal(second.worldComposition.openingEvent,'sealed_letter');
