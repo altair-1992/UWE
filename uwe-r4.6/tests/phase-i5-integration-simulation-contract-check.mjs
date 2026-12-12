@@ -1,0 +1,48 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const read = file => fs.readFileSync(path.join(root, file), 'utf8');
+const composition = read('engine/world-composition.js');
+const simulation = read('engine/world-sim.js');
+const storage = read('core/storage.js');
+const saveIO = read('app/save-io.js');
+
+// I5.1 — authoritative system boundaries and integration entry points.
+assert.match(composition, /const UWE_WORLD_FOUNDATIONS\s*=/, 'canonical foundation registry exists');
+assert.match(composition, /const UWE_WORLD_MODIFIERS\s*=/, 'canonical modifier registry exists');
+assert.match(composition, /function resolveUweWorldComposition\(/, 'composition has one explicit resolver');
+assert.match(composition, /conflictsWith\s*:/, 'modifier conflict metadata remains represented');
+assert.match(composition, /requires\s*:/, 'modifier prerequisite metadata remains represented');
+assert.match(composition, /warnings\s*:\s*issues\.filter\(x\s*=>\s*x\.severity\s*===\s*'warning'\)/, 'soft warnings remain distinguishable from blocking issues');
+assert.match(saveIO, /async importJSON\(file\)/, 'campaign import has an explicit entry point');
+assert.match(saveIO, /prepareCampaignRecords\(/, 'campaign records are prepared before replacement');
+assert.match(saveIO, /normalizeState\(data\.state\)/, 'imported campaign state is normalized before replacement');
+assert.match(storage, /function replaceCampaignData\(/, 'IndexedDB campaign replacement has a dedicated transaction boundary');
+assert.match(storage, /db\.transaction\(stores, 'readwrite'\)/, 'campaign records and revision use a read-write transaction');
+assert.match(storage, /UWE_SAVE_CONFLICT/, 'stale campaign writes are surfaced as explicit conflicts');
+console.log('PASS I5.1 integration contracts: composition, modifier metadata, import preflight and transactional campaign persistence');
+
+// I5.2 — elapsed simulation boundaries. These are structural assertions;
+// deterministic state-level behavior is scheduled for the next test batch.
+assert.match(simulation, /function updateNpcAges\(/, 'calendar aging has a dedicated update function');
+assert.match(simulation, /function simulateSettlementEconomyTick\(/, 'settlement economy has a dedicated tick');
+assert.match(simulation, /function simulateWorldElapsed\(S, targetMinute, cfg = \{\}\)/, 'world simulation exposes a single elapsed-time entry point');
+assert.match(simulation, /const target = Math\.max\(0, Number\(targetMinute\) \|\| 0\)/, 'elapsed target is normalized and cannot be negative');
+assert.match(simulation, /updateNpcAges\(S, target\)/, 'calendar aging occurs before optional background simulation');
+assert.match(simulation, /cfg\.backgroundSim === false/, 'background simulation can be disabled independently');
+assert.match(simulation, /maxCatchupDays/, 'elapsed catch-up work is bounded');
+assert.match(simulation, /lastEconomyMinute/, 'settlement economy tracks the last processed minute');
+assert.match(simulation, /1000000000000/, 'settlement stock has an explicit upper bound');
+console.log('PASS I5.2 simulation boundary contracts: target normalization, aging, background toggle, catch-up cap and bounded economy');
+
+// I5.3 — keep the authoritative mechanics boundary explicit.
+assert.match(composition, /ruleDirectives/, 'composition exposes authored rule directives');
+assert.match(composition, /addsMechanics/, 'composition records mechanic declarations');
+assert.match(composition, /compatibilityNotes/, 'composition exposes compatibility explanations');
+assert.match(composition, /warnings:/, 'composition exposes non-blocking warnings');
+assert.match(saveIO, /Never import API credentials or provider routing\/model settings/, 'campaign import does not take ownership of provider credentials');
+console.log('PASS I5.3 composition boundary contracts: typed declarations and compatibility feedback remain explicit');
+console.log('NOTE: these source contracts do not prove all modifier combinations, deterministic runtime outcomes, live providers, or physical-device behavior.');
