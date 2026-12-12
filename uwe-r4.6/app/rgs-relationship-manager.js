@@ -67,14 +67,14 @@ Object.assign(app, {
       const detail=rgsManagerNode('div',`ID: ${edge.id} · Direction: ${edge.fromCharacterId===focusId?'outgoing':'incoming'} · Visibility: ${edge.secrecy?.level||'unknown'} · ${edge.notes||'No notes'}`);
       detail.style.cssText='font-size:12px;opacity:.75;margin:4px 0';
       const actions=rgsManagerNode('div');actions.style.cssText='display:flex;gap:6px;flex-wrap:wrap';
-      actions.append(button('Edit',()=>{
+      if(edge.status==='active') actions.append(button('Edit',()=>{
         const edit=section(`Edit relationship · ${edge.id}`);
         const notes=rgsManagerInput(edge.notes,'Relationship notes');
         const subtype=rgsManagerInput(edge.subtype,'Subtype');
         const visibility=select([['public','Public'],['private','Private'],['secret','Secret'],['unknown','Unknown']],edge.secrecy?.level||'public');
         const recognition=select([['recognised','Recognised'],['unrecognised','Unrecognised'],['contested','Contested'],['unknown','Unknown']],edge.publicRecognition?.status||'unknown');
         const save=button('Save relationship changes',()=>{
-          const result=rgsUpdateRelationship(S,edge.id,{notes:notes.value,subtype:subtype.value,secrecy:{...(edge.secrecy||{}),level:visibility.value},publicRecognition:{...(edge.publicRecognition||{}),status:recognition.value}},{timestamp:S.t});
+          const result=rgsUpdateRelationship(S,edge.id,{notes:notes.value,subtype:subtype.value,secrecy:{...(edge.secrecy||{}),level:visibility.value},publicRecognition:{...(edge.publicRecognition||{}),status:recognition.value}},{timestamp:S.t,actorCharacterId:focusId});
           if(!result.ok){notify(`Relationship update failed: ${result.reason}`,'error');return;}
           notify('Relationship updated.','success');overlay.remove();this.openRgsRelationshipManager(focusId);
         });
@@ -96,7 +96,7 @@ Object.assign(app, {
     const notes=rgsManagerInput('','Context / notes');
     const add=button('Create relationship',()=>{
       if(from.value===to.value){notify('Choose two different characters.','error');return;}
-      const result=rgsCreateRelationship(S,{fromCharacterId:from.value,toCharacterId:to.value,type:type.value,subtype:subtype.value,notes:notes.value,secrecy:{level:visibility.value}},{timestamp:S.t});
+      const result=rgsCreateRelationship(S,{fromCharacterId:from.value,toCharacterId:to.value,type:type.value,subtype:subtype.value,notes:notes.value,secrecy:{level:visibility.value}},{timestamp:S.t,actorCharacterId:focusId});
       if(!result.ok){notify(`Relationship was not created: ${result.reason}`,'error');return;}
       notify('Relationship created.','success');overlay.remove();this.openRgsRelationshipManager(focusId);
     });
@@ -111,12 +111,12 @@ Object.assign(app, {
       const detail=rgsManagerNode('div',`ID: ${edge.id} · Certainty: ${edge.certainty} · Legal: ${edge.legalRecognition} · Visibility: ${edge.secrecy?.level||'unknown'}`);
       detail.style.cssText='font-size:12px;opacity:.75;margin:4px 0';row.append(detail);
       const actions=rgsManagerNode('div');actions.style.cssText='display:flex;gap:6px;flex-wrap:wrap';
-      actions.append(button('Edit notes / visibility',()=>{
+      if(edge.status==='active') actions.append(button('Edit notes / visibility',()=>{
         const edit=section(`Edit parentage · ${edge.id}`),n=rgsManagerInput(edge.notes,'Parentage notes');
         const v=select([['public','Public'],['private','Private'],['secret','Secret'],['unknown','Unknown']],edge.secrecy?.level||'public');
         const certainty=select([['confirmed','Confirmed'],['probable','Probable'],['suspected','Suspected'],['disputed','Disputed'],['unknown','Unknown']],edge.certainty||'confirmed');
         edit.append(grid(rgsManagerField('Notes',n),rgsManagerField('Visibility',v),rgsManagerField('Certainty',certainty)),button('Save parentage changes',()=>{
-          const result=rgsUpdateParentage(S,edge.id,{notes:n.value,secrecy:{...(edge.secrecy||{}),level:v.value},certainty:certainty.value},{timestamp:S.t});
+          const result=rgsUpdateParentage(S,edge.id,{notes:n.value,secrecy:{...(edge.secrecy||{}),level:v.value},certainty:certainty.value},{timestamp:S.t,actorCharacterId:focusId});
           if(!result.ok){notify(`Parentage update failed: ${result.reason}`,'error');return;}
           notify('Parentage updated.','success');overlay.remove();this.openRgsRelationshipManager(focusId);
         }));
@@ -136,7 +136,7 @@ Object.assign(app, {
     const pnotes=rgsManagerInput('','Parentage context / notes');
     const createParentage=button('Create parentage',()=>{
       if(parent.value===child.value){notify('Choose different parent and child characters.','error');return;}
-      const result=rgsCreateParentage(S,{parentCharacterId:parent.value,childCharacterId:child.value,type:ptype.value,certainty:certainty.value,secrecy:{level:pvisibility.value},notes:pnotes.value},{timestamp:S.t,visibility:pvisibility.value});
+      const result=rgsCreateParentage(S,{parentCharacterId:parent.value,childCharacterId:child.value,type:ptype.value,certainty:certainty.value,secrecy:{level:pvisibility.value},notes:pnotes.value},{timestamp:S.t,actorCharacterId:focusId,visibility:pvisibility.value});
       if(!result.ok){notify(`Parentage was not created: ${result.reason}`,'error');return;}
       notify('Parentage recorded.','success');overlay.remove();this.openRgsRelationshipManager(focusId);
     });
