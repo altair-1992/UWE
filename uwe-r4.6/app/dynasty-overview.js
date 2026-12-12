@@ -38,7 +38,21 @@ Object.assign(app, {
     const allClaims = Object.values(r.inheritanceClaimsById || {});
     const allAssessments = Object.values(r.successionAssessmentsById || {});
     const claims = allClaims.filter(record => rgsDynastyRecordKnownTo(S, viewerId, `inheritance-claim:${record.id}`, record, 'dynasty.inheritance.claim.created', 'claimId'));
-    const assessments = allAssessments.filter(record => rgsDynastyRecordKnownTo(S, viewerId, `succession-assessment:${record.id}`, record, 'dynasty.succession.assessed', 'assessmentId'));
+    const assessments = allAssessments.filter(record => rgsDynastyRecordKnownTo(S, viewerId, `succession-assessment:${record.id}`, record, 'dynasty.succession.assessed', 'assessmentId')).map(record => {
+      // An assessment can be known while some of its underlying claimant records
+      // remain private. Do not let its candidate list or aggregate outcome reveal
+      // hidden claims indirectly.
+      const candidates = Array.isArray(record.candidates) ? record.candidates : [];
+      const visibleCandidates = candidates.filter(candidate => {
+        const claim = candidate.claimId ? r.inheritanceClaimsById?.[candidate.claimId] :
+          allClaims.find(item => item.claimantCharacterId === candidate.claimantCharacterId &&
+            item.subjectCharacterId === record.subjectCharacterId && item.houseId === record.houseId &&
+            (!record.titleId || item.titleId === record.titleId));
+        return !!claim && rgsDynastyRecordKnownTo(S, viewerId, `inheritance-claim:${claim.id}`, claim, 'dynasty.inheritance.claim.created', 'claimId');
+      });
+      if (visibleCandidates.length === candidates.length) return record;
+      return { ...record, outcome: 'unknown', provisionalSuccessorCharacterId: '', candidates: visibleCandidates, partiallyRedacted: true };
+    });
     const rulings = Object.values(r.successionRulingsById || {}).filter(record => rgsDynastyRecordKnownTo(S, viewerId, `succession-ruling:${record.id}`, record, 'dynasty.succession.ruled', 'rulingId'));
     const overlay = document.createElement('div');
     overlay.setAttribute('role','presentation');
@@ -65,7 +79,7 @@ Object.assign(app, {
     for(const claim of claims){const card=make('article',undefined,claimSection,'border:1px solid var(--line,#526273);border-radius:9px;padding:9px;margin:6px 0');make('strong','Claim '+(claim.id||''),card);make('div',(claim.status||'unknown')+' · '+(claim.basis||'unspecified basis')+' · '+(claim.houseId||'no house')+(claim.titleId?' · '+claim.titleId:''),card,'font-size:12px;opacity:.75');person(card,claim.claimantCharacterId,'Claimant');person(card,claim.subjectCharacterId,'Claim concerning');if(claim.notes)make('p',claim.notes,card,'font-size:12px;margin:5px 0 0');}
     empty(claimSection,'No inheritance claims are recorded.');
     const assessmentSection=section('Succession assessments');
-    for(const item of assessments){const card=make('article',undefined,assessmentSection,'border:1px solid var(--line,#526273);border-radius:9px;padding:9px;margin:6px 0');make('strong',(item.outcome||'unknown').replaceAll('_',' '),card);make('div','Assessment '+(item.id||'')+' · House '+(item.houseId||'')+(item.titleId?' · Title '+item.titleId:''),card,'font-size:12px;opacity:.75');person(card,item.subjectCharacterId,'Succession subject');for(const candidate of item.candidates||[]){const row=make('div',undefined,card,'border-top:1px solid rgba(127,145,165,.15);padding:5px 0;margin-top:5px');make('div',rgsDynastyDisplayName(S,candidate.claimantCharacterId)+' · '+(candidate.outcome||'unknown'),row,'font-size:13px');for(const reason of candidate.reasons||[])make('div',reason,row,'font-size:11px;opacity:.7');}}
+    for(const item of assessments){const card=make('article',undefined,assessmentSection,'border:1px solid var(--line,#526273);border-radius:9px;padding:9px;margin:6px 0');make('strong',(item.outcome||'unknown').replaceAll('_',' '),card);make('div','Assessment '+(item.id||'')+' · House '+(item.houseId||'')+(item.titleId?' · Title '+item.titleId:''),card,'font-size:12px;opacity:.75');person(card,item.subjectCharacterId,'Succession subject');if(item.partiallyRedacted)make('div','Some claimant details are withheld because this character has not learned the underlying claims.',card,'font-size:11px;opacity:.7');for(const candidate of item.candidates||[]){const row=make('div',undefined,card,'border-top:1px solid rgba(127,145,165,.15);padding:5px 0;margin-top:5px');make('div',rgsDynastyDisplayName(S,candidate.claimantCharacterId)+' · '+(candidate.outcome||'unknown'),row,'font-size:13px');for(const reason of candidate.reasons||[])make('div',reason,row,'font-size:11px;opacity:.7');}}
     empty(assessmentSection,'No succession assessments are recorded.');
     const rulingSection=section('Recorded succession rulings');
     for(const ruling of rulings){const card=make('article',undefined,rulingSection,'border:1px solid var(--line,#526273);border-radius:9px;padding:9px;margin:6px 0');make('strong',ruling.decision||'Ruling',card);make('div','Ruling '+(ruling.id||'')+' · '+(ruling.effectiveAt||'date unknown'),card,'font-size:12px;opacity:.75');person(card,ruling.successorCharacterId,'Recorded successor');if(ruling.authority)make('div','Authority: '+ruling.authority,card,'font-size:12px');if(ruling.reason)make('p',ruling.reason,card,'font-size:12px;margin:5px 0 0');}
