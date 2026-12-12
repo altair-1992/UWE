@@ -50,11 +50,13 @@
 
 ## Verification
 
-- RGS regression suite: 35 passed in the latest previously successful integrated build.
-- Creation Studio and modifier preset contract checks: passed in the latest previously successful integrated build.
-- Phase I3 semantic stage checks now include Increment 5 and are wired into GitHub Actions.
-- Playwright Chromium smoke testing has been added to the build workflow. The initial runner attempts were cancelled during browser startup/navigation; a follow-up changed the test to serve the standalone HTML over local HTTP. A successful Playwright run is still required before treating browser verification as passed.
-- Standalone HTML and source ZIP packaging remain part of the workflow after the browser test.
+**Successful integrated run:** [48956972410](https://github.com/altair-1992/UWE/actions/runs/48956972410).
+
+- RGS regression: 35 passed, 0 accepted baseline exceptions, 0 unaccepted failures.
+- Creation Studio and modifier preset contract checks passed.
+- Phase I3 Increment 3, 4 and 5 semantic ownership checks passed.
+- Playwright Chromium launched the standalone HTML over local HTTP; application boot, local storage, ten-stage navigation, Narrative Configuration/Starting Situation ownership and modifier preset dropdown checks passed.
+- Standalone HTML and complete source ZIP packaging passed; artifact upload succeeded.
 
 ## Remaining Phase I work
 
@@ -66,4 +68,4 @@
 
 ## Exit assessment
 
-Increment 5 is implemented in source and regression assertions have been added. The latest successful CI build has not yet validated this increment or the Playwright smoke test. Phase I3 remains open pending a successful integrated run and end-to-end acceptance. Phase I and Phase R final acceptance remain open.
+Increment 5 and the Playwright browser smoke checks passed in the integrated run above. Phase I3 remains open pending broader end-to-end acceptance across creation modes, persistence and mobile/WebView. Phase I and Phase R final acceptance remain open.
