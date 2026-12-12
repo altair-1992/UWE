@@ -275,8 +275,13 @@
             };
             request.onerror = () => { try { tx.abort(); } catch (_) {} };
             tx.oncomplete = () => {
-              for (const record of records) memStore.kv.set(record.k, clone(record));
-              memStore.kv.set('campaignRevision', { k: 'campaignRevision', v: nextRevision });
+              for (const record of records) {
+                memStore.kv.set(record.k, clone(record));
+                if (backend !== 'indexeddb_only') safeLocalStorageSet(`uwe15_kv_${record.k}`, JSON.stringify(localMirrorValue('kv', record)));
+              }
+              const revisionRecord = { k: 'campaignRevision', v: nextRevision };
+              memStore.kv.set('campaignRevision', revisionRecord);
+              if (backend !== 'indexeddb_only') safeLocalStorageSet('uwe15_kv_campaignRevision', JSON.stringify(revisionRecord));
               invalidateStoreReadCache('kv'); resolve(nextRevision);
             };
             tx.onerror = tx.onabort = () => {

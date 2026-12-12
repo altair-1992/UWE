@@ -14,7 +14,7 @@ function extract(start, end) {
 }
 assert.ok(template.includes('__OPEN_IDB__') && template.includes('__REPLACE_CAMPAIGN_DATA__'), 'template has both generation placeholders');
 assert.ok(generated.includes(extract('    function openIDB() {', '    // IndexedDB write, one record')), 'browser page embeds the exact current openIDB helper');
-assert.ok(generated.includes(extract('    async function replaceCampaignData(next, nextState, previous = {}) {', '    // backend-agnostic bulk write')), 'browser page embeds the exact current campaign replacement helper');
+assert.ok(generated.includes(extract('    async function replaceCampaignData(next, nextState, previous = {}) {', '    // Atomic optimistic compare-and-write')), 'browser page embeds the exact current campaign replacement helper');
 assert.ok(generated.includes("const backend = 'indexeddb_only'"), 'test exercises strict IndexedDB-only behavior');
 assert.ok(generated.includes("name:'invalid row without keyPath id'"), 'test injects a keyPath failure to force a transaction abort');
 assert.ok(generated.includes('closing and reopening the database connection'), 'test checks persistence across a cold database reconnect');
