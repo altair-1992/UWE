@@ -73,12 +73,15 @@ Object.assign(app, {
         const subtype=rgsManagerInput(edge.subtype,'Subtype');
         const visibility=select([['public','Public'],['private','Private'],['secret','Secret'],['unknown','Unknown']],edge.secrecy?.level||'public');
         const recognition=select([['recognised','Recognised'],['unrecognised','Unrecognised'],['contested','Contested'],['unknown','Unknown']],edge.publicRecognition?.status||'unknown');
+        const partnershipStatus=edge.partnership?select([['active','Active'],['separated','Separated'],['former','Former'],['annulled','Annulled'],['unknown','Unknown']],edge.partnership.status||'active'):null;
         const save=button('Save relationship changes',()=>{
-          const result=rgsUpdateRelationship(S,edge.id,{notes:notes.value,subtype:subtype.value,secrecy:{...(edge.secrecy||{}),level:visibility.value},publicRecognition:{...(edge.publicRecognition||{}),status:recognition.value}},{timestamp:S.t,actorCharacterId:focusId});
+          const changes={notes:notes.value,subtype:subtype.value,secrecy:{...(edge.secrecy||{}),level:visibility.value},publicRecognition:{...(edge.publicRecognition||{}),status:recognition.value}};
+          if(partnershipStatus){changes.status=partnershipStatus.value==='former'?'ended':partnershipStatus.value==='annulled'?'annulled':'active';changes.partnership={...edge.partnership,status:partnershipStatus.value};}
+          const result=rgsUpdateRelationship(S,edge.id,changes,{timestamp:S.t,actorCharacterId:focusId});
           if(!result.ok){notify(`Relationship update failed: ${result.reason}`,'error');return;}
           notify('Relationship updated.','success');overlay.remove();this.openRgsRelationshipManager(focusId);
         });
-        edit.append(grid(rgsManagerField('Subtype',subtype),rgsManagerField('Visibility',visibility),rgsManagerField('Public recognition',recognition),rgsManagerField('Notes',notes)),save);
+        edit.append(grid(rgsManagerField('Subtype',subtype),rgsManagerField('Visibility',visibility),rgsManagerField('Public recognition',recognition),...(partnershipStatus?[rgsManagerField('Partnership status',partnershipStatus)]:[]),rgsManagerField('Notes',notes)),save);
         edit.scrollIntoView?.({block:'nearest'});
       }),button('End',()=>{
         if(typeof confirm==='function'&&!confirm(`End relationship with ${rgsDossierCharacterName(S,other)}?`))return;
