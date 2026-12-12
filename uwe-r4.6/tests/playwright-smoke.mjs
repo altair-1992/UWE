@@ -326,6 +326,51 @@ try {
   assert.deepEqual(idbErrors, [], 'native IndexedDB acceptance harness has no uncaught JavaScript errors');
   await idbPage.close();
 
+  const rollbackPage = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
+  await rollbackPage.goto(`http://127.0.0.1:${address.port}/`, { waitUntil: 'domcontentloaded', timeout: 20000 });
+  await rollbackPage.getByRole('button', { name: 'Start with Quick Start' }).click();
+  const rollbackCard = rollbackPage.locator('.uwe-quick-start-card');
+  await rollbackCard.waitFor({ state: 'visible' });
+  await rollbackPage.locator('.uwe-foundation-card').first().click();
+  await rollbackCard.locator('input[placeholder="Character name"]').fill('Playwright Rollback Hero');
+  await rollbackCard.locator('input[type="number"]').fill('31');
+  const rollbackBefore = await rollbackPage.evaluate(async () => ({
+    name: app.state.char?.name,
+    worldName: app.state.worldConfig?.name,
+    turns: (await all('turns')).map(item => item.id).sort(),
+    entities: (await all('ents')).map(item => item.id).sort(),
+    codex: (await all('codex')).map(item => item.id).sort()
+  }));
+  await rollbackPage.evaluate(() => {
+    app.__rollbackPlayCalled = false;
+    app.play = async () => { app.__rollbackPlayCalled = true; };
+    app.save = async () => { throw new Error('Playwright simulated campaign save failure'); };
+  });
+  await rollbackCard.getByRole('button', { name: 'Start Campaign' }).click();
+  await rollbackPage.waitForFunction(
+    () => document.querySelector('#toast')?.textContent.includes('previous campaign was restored'),
+    null,
+    { timeout: 20000 }
+  );
+  const rollbackAfter = await rollbackPage.evaluate(async () => ({
+    name: app.state.char?.name,
+    worldName: app.state.worldConfig?.name,
+    turns: (await all('turns')).map(item => item.id).sort(),
+    entities: (await all('ents')).map(item => item.id).sort(),
+    codex: (await all('codex')).map(item => item.id).sort(),
+    quickStartActive: app._quickStartActive,
+    playCalled: app.__rollbackPlayCalled
+  }));
+  assert.equal(rollbackAfter.name, rollbackBefore.name, 'failed campaign save restores the previous in-memory character');
+  assert.equal(rollbackAfter.worldName, rollbackBefore.worldName, 'failed campaign save restores the previous world configuration');
+  assert.deepEqual(rollbackAfter.turns, rollbackBefore.turns, 'failed campaign save restores previous turn records');
+  assert.deepEqual(rollbackAfter.entities, rollbackBefore.entities, 'failed campaign save restores previous entity records');
+  assert.deepEqual(rollbackAfter.codex, rollbackBefore.codex, 'failed campaign save restores previous codex records');
+  assert.equal(rollbackAfter.quickStartActive, true, 'Quick Start remains open after a failed launch for recovery');
+  assert.equal(rollbackAfter.playCalled, false, 'gameplay does not start after a failed campaign save');
+  await rollbackPage.close();
+
+
 
 
 
