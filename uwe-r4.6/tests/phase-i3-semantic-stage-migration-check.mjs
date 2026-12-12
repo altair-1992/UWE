@@ -11,3 +11,9 @@ assert.match(source,/stageRenderers\.starting_situation\s*=\s*\(\)\s*=>\s*\{\s*s
 assert.match(source,/stageRenderers\.advantages\s*=\s*stageRenderers\.bonds/);
 assert.match(source,/stageRenderers\.narrative\s*=\s*stageRenderers\.opening/);
 console.log('Phase I3 semantic stage migration checks passed: ten canonical stages registered; foundation, modifiers and premise are independently rendered; legacy controls remain reachable through semantic mappings.');
+
+assert.match(source,/stageRenderers\.advantages\s*=\s*\(\)\s*=>\s*appendNonNull\(panel,[\s\S]*?renderAdaptiveCreationFields\(draft,preset\),[\s\S]*?renderCheatCard\(draft,preset\)/,'Special Advantages owns adaptive character details, unique advantages and secret inheritance');
+assert.match(source,/stageRenderers\.starting_situation\s*=\s*\(\)\s*=>\s*\{\s*stageRenderers\.location\(\);\s*stageRenderers\.origin\(\);\s*stageRenderers\.bonds\(\);/,'Starting Situation owns starting location, origin, family/social bonds and holdings');
+const identityRenderer=source.slice(source.indexOf('identity: () => {'),source.indexOf('origin: () => {'));
+assert.doesNotMatch(identityRenderer,/renderAdaptiveCreationFields\(draft,preset\)|renderCheatCard\(draft,preset\)/,'Identity no longer renders special advantage controls');
+console.log('Phase I3 increment 3 checks passed: Special Advantages and Starting Situation have independent semantic ownership.');
