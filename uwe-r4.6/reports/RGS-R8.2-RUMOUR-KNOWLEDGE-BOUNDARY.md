@@ -1,0 +1,36 @@
+# RGS R8.2 — Rumour Listing Knowledge-Boundary Audit
+
+## Finding
+The R8 secrecy audit identified a disclosure defect in `rgsListRumours`.
+
+The function applied the character-knowledge filter only after the secret-visibility filter, but its previous implementation allowed the knowledge check to be bypassed by passing `includeSecret: true`. The Knowledge & Evidence Manager calls the listing function with both a character ID and `includeSecret: true`. As a result, a character-scoped view could include secret rumours that the selected character had never learned.
+
+This violated the RGS invariant that character knowledge is distinct from world truth and that characters must not magically know hidden facts.
+
+## Production change
+Updated:
+- `engine/relationship-rumours.js`
+
+The character-specific knowledge check now remains mandatory whenever a `characterId` is supplied. `includeSecret: true` only overrides the default secrecy-level filter; it does not grant knowledge to a character.
+
+An unscoped internal query may still explicitly request secret rumours with `includeSecret: true`. This is intentionally distinct from a character-facing projection.
+
+## Regression coverage
+Added:
+- `tests/rgs-r8.2-rumour-knowledge-boundary-check.mjs`
+
+Assertions cover:
+- An uninformed character cannot list a secret rumour in the default view.
+- An uninformed character cannot list it when `includeSecret: true` is supplied.
+- The custodian and explicitly informed recipient can list it in the secret-inclusive character view.
+- An unscoped internal query excludes secret rumours by default and includes them only with the explicit override.
+- No knowledge record is implicitly granted by listing.
+
+## Verification status
+- Source-level change committed to `src-r4.6`.
+- Regression test committed for execution by the repository RGS runner.
+- Node test execution and full HTML build have not yet been run in this environment; do not treat this increment as runtime-accepted.
+- Real-browser and Android WebView acceptance remain open.
+
+## Remaining R8 audit
+Continue with evidence disclosure and assessment, event/history projections, NPC reactions and social consequences, and dynasty/succession summaries. In each case, preserve the distinction between public knowledge, character-specific knowledge, and trusted world-truth inspection.
