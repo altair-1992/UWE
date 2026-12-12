@@ -2176,6 +2176,7 @@
         try { await persistCurrentCreationDraft(draft, mode, true); }
         catch (error) {
           app.state._creationDraftAutosaveError = error?.message || String(error);
+          app.state._creationDraftAutosavePendingSnapshot = null;
           updateCreationDraftAutosaveStatus('Save failed · use Save draft to retry');
           console.warn('[CreationDraft] Autosave failed:', error);
         }
