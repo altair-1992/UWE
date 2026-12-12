@@ -10,7 +10,10 @@ const S={char:{name:'Ari'},party:{playerControlled:[{id:'character:protagonist',
  p2:{id:'p2',parentCharacterId:'npc:grandparent',childCharacterId:'npc:parent',type:'biological',status:'active',certainty:'probable'},
  p3:{id:'p3',parentCharacterId:'character:protagonist',childCharacterId:'npc:child',type:'adoptive',status:'active',certainty:'confirmed'},
  p4:{id:'p4',parentCharacterId:'npc:disputed',childCharacterId:'character:protagonist',type:'legal',status:'disputed',certainty:'disputed'}
-},parentageClaimsById:{claim1:{id:'claim1',subjectCharacterId:'character:protagonist',status:'unresolved',type:'biological',notes:'Awaiting evidence'}}}};
+},parentageClaimsById:{
+ claim1:{id:'claim1',childCharacterId:'character:protagonist',parentCharacterId:'',state:'proposed',type:'biological',certainty:'unknown',source:'Awaiting evidence'},
+ claim2:{id:'claim2',childCharacterId:'character:protagonist',parentCharacterId:'npc:disputed',state:'disputed',type:'legal',certainty:'disputed',source:'Conflicting testimony'}
+}}};
 const app={state:S};
 const ancestors=[{characterId:'npc:parent',generation:1,viaParentageId:'p1',type:'biological'},{characterId:'npc:grandparent',generation:2,viaParentageId:'p2',type:'biological'}];
 const descendants=[{characterId:'npc:child',generation:1,viaParentageId:'p3',type:'adoptive'}];
@@ -22,7 +25,7 @@ app.openRgsFamilyTree('character:protagonist');
 assert.equal(document.body.children.length,1,'family tree opens');
 let overlay=document.body.children[0];
 let rendered=overlay.textContent;
-for(const text of ['Family tree','Ancestors · upward generations','Generation −1','Generation −2','Ari','Mira','Sena','Descendants · downward generations','Ren','Other recorded parentage','disputed','Awaiting evidence']) assert.ok(rendered.includes(text),'renders '+text);
+for(const text of ['Family tree','Ancestors · upward generations','Generation −1','Generation −2','Ari','Mira','Sena','Descendants · downward generations','Ren','Other recorded parentage','disputed','proposed','Unknown / unrecorded parent','Awaiting evidence','Conflicting testimony']) assert.ok(rendered.includes(text),'renders '+text);
 assert.equal(overlay.children[0].attributes.role,'dialog','dialog semantics present');
 assert.ok(overlay.textContent.includes('Open dossier'),'character dossier navigation exists');
 const select=overlay.children[0].children[0].children[1].children.find(x=>x.tag==='label')?.children[0];
