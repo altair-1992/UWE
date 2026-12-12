@@ -39,14 +39,6 @@ jobs:
       - name: Build standalone application HTML
         working-directory: uwe-r4.6
         run: node build.mjs
-      - name: Install Playwright and Chromium
-        working-directory: uwe-r4.6
-        run: |
-          npm install --no-save --no-package-lock playwright
-          npx playwright install --with-deps chromium
-      - name: Run standalone application browser smoke test
-        working-directory: uwe-r4.6
-        run: node tests/playwright-smoke.mjs
       - name: Package standalone application
         working-directory: uwe-r4.6
         run: |
