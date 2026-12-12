@@ -26,7 +26,7 @@ function rgsManagerSelect(values, selected) {
   return select;
 }
 Object.assign(app, {
-  openRgsRelationshipManager(characterId) {
+  openRgsRelationshipManager(characterId, options = {}) {
     const S = this.state;
     if (typeof rgsEnsureState !== 'function' || typeof rgsCreateRelationship !== 'function' || typeof rgsCreateParentage !== 'function') {
       notify('RGS relationship editing services are unavailable.', 'error'); return;
@@ -109,8 +109,8 @@ Object.assign(app, {
       row.append(heading,detail,actions);relationshipSection.append(row);
     }
     const addRelationship=section('Add a relationship');
-    const from=select(personOptions,focusId),to=select(personOptions,personOptions.find(x=>x[0]!==focusId)?.[0]||focusId);
-    const type=select(['spouse','sibling','family','friend','ally','mentor','master_servant','master_disciple','lord_vassal','guardian_ward','employer_employee','commander_subordinate','romantic','business_partner','betrothed','rival','enemy','colleague','other'].map(x=>[x,x.replaceAll('_',' ')]),'friend');
+    const from=select(personOptions,focusId),to=select(personOptions,personOptions.some(x=>x[0]===options.targetCharacterId&&x[0]!==focusId)?options.targetCharacterId:(personOptions.find(x=>x[0]!==focusId)?.[0]||focusId));
+    const type=select(['spouse','sibling','family','friend','ally','mentor','master_servant','master_disciple','lord_vassal','guardian_ward','employer_employee','commander_subordinate','romantic','business_partner','betrothed','rival','enemy','colleague','other'].map(x=>[x,x.replaceAll('_',' ')]),RGS_RELATIONSHIP_TYPES.includes(options.relationshipType)?options.relationshipType:'friend');
     const subtype=rgsManagerInput('','Optional subtype');
     const visibility=select([['public','Public'],['private','Private'],['secret','Secret'],['unknown','Unknown']],'public');
     const notes=rgsManagerInput('','Context / notes');
