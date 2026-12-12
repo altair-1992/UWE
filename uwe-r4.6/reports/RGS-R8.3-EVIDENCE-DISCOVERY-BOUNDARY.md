@@ -1,7 +1,7 @@
 # RGS R8.3 — Evidence and Parentage Discovery Boundary Audit
 
 **Branch:** `src-r4.6`  
-**Status:** Focused source fix committed and regression verified. Latest complete CI suite: 31 passed, 2 accepted baseline exceptions, 0 unaccepted failures (33 total).  
+**Status:** Focused source fixes committed and regression verified. Latest complete CI suite: 35 passed, 0 accepted baseline exceptions, 0 unaccepted failures (35 total).  
 **Scope:** Evidence visibility, custody, sharing, assessment, parentage discovery and knowledge projection.
 
 ## Confirmed behaviour
@@ -30,15 +30,9 @@ The function now:
 
 Added regression test: `tests/rgs-r8.3-parentage-discovery-evidence-boundary-check.mjs`.
 
-## Three accepted baseline exceptions
+## Regression baseline repair
 
-At the user's direction, the three pre-existing RGS regression failures are now classified by the runner as **accepted, non-blocking baseline exceptions**. They are not represented as passing tests, and their raw exit failures remain visible in the log.
-
-- `rgs-r7.4-social-history-check.mjs` — legacy social-history harness expectation; event-visibility audit remains open.
-- `rgs-r7.5-relationship-manager-check.mjs` — legacy harness does not reach the expected create call; manager/browser integration review remains open.
-- `rgs-r7.8-integration-audit-acceptance-check.mjs` — duplicate declaration parse error in the legacy harness; harness repair remains open.
-
-The regression runner now reports separate counts for passed tests, accepted baseline exceptions and unaccepted failures. Any unaccepted failure or HTML build failure still produces a non-zero exit.
+The R7.4 social-history, R7.5 relationship-manager and R7.8 integration-audit harness defects have been repaired. The regression runner no longer carries accepted-exception entries: every discovered `rgs-*.mjs` test is blocking. All 35 tests pass with zero accepted or unaccepted failures.
 
 ## Remaining R8.3 audit
 
