@@ -322,6 +322,7 @@
           const c = S.char;
           const st = getStage(S);
           const tabs = statusTabsFor(gDict.statusTabs || []);
+          if (!tabs.some(tab => tab.id === 'PROGRESSION')) tabs.push({ id: 'PROGRESSION', label: 'PROGRESSION' });
           if (!tabs.some(t => t.id === this.statusMode)) this.statusMode = tabs[0]?.id || 'OVERVIEW';
           const mode = this.statusMode;
           normalizeRelationshipRecords(S);
@@ -394,6 +395,62 @@
                 summary: `${gearRows.length} entries`,
                 body: [uwItemList(gearRows, 'No equipment or techniques recorded.')]
               })
+            );
+          } else if (mode === 'PROGRESSION') {
+            const progressionProfiles = [
+              { id: 'character:protagonist', profile: S.char?.characterProfile || { identity: { name: S.char?.name || 'Protagonist' }, skills: [], abilities: [] }, fallbackName: S.char?.name || 'Protagonist' },
+              ...(Array.isArray(S.party?.playerControlled) ? S.party.playerControlled : []),
+              ...(Array.isArray(S.party?.companions) ? S.party.companions : [])
+            ].filter((item, index, all) => item?.id && all.findIndex(other => other.id === item.id) === index);
+            const selectedOwner = progressionProfiles.some(item => item.id === this.progressionOwnerId) ? this.progressionOwnerId : 'character:protagonist';
+            this.progressionOwnerId = selectedOwner;
+            const selected = progressionProfiles.find(item => item.id === selectedOwner) || progressionProfiles[0];
+            const selectedProfile = selected?.profile || {};
+            const progressionRecord = getUweCharacterProgressionRecord(S, selectedOwner);
+            const masteryTracks = Array.isArray(progressionRecord.secondary) ? progressionRecord.secondary.filter(track => track.metadata?.adapter === 'skill_practice') : [];
+            const skills = Array.isArray(selectedProfile.skills) ? selectedProfile.skills : [];
+            const skillRows = skills.map(skill => {
+              const track = masteryTracks.find(item => item.metadata?.skillId === skill.id);
+              const level = Number(track?.level || 1);
+              const progress = Number(track?.progress || 0);
+              const framework = UWE_PROGRESSION_FRAMEWORKS[track?.frameworkId || 'skill_mastery'];
+              const threshold = framework ? getUweProgressionRequirement(framework.id, Math.max(0, level - 1)) : 100;
+              const stage = framework?.stages?.[Math.max(0, level - 1)]?.name || 'Novice';
+              return h('div', { class: 'uw-list-row' },
+                h('div', { style: 'display:flex;justify-content:space-between;gap:10px;align-items:center' },
+                  h('strong', {}, skill.name || skill.id || 'Unnamed skill'),
+                  h('span', { class: 'm' }, stage)
+                ),
+                h('div', { class: 'm' }, `${progress} / ${threshold} practice · ${skill.proficiency || 'Untrained'}`),
+                h('div', { class: 'uw-progress-track', style: 'height:6px;background:var(--line);border-radius:8px;overflow:hidden;margin-top:6px' },
+                  h('div', { style: `height:100%;width:${Math.max(0,Math.min(100,threshold?progress/threshold*100:0))}%;background:var(--accent)` })
+                )
+              );
+            });
+            const abilityRows = (Array.isArray(selectedProfile.abilities) ? selectedProfile.abilities : []).map(ability =>
+              h('div', { class: 'uw-list-row', style: 'display:flex;justify-content:space-between;gap:10px;align-items:flex-start' },
+                h('div', {}, h('strong', {}, ability.name || ability.id), ability.unlockRequirement ? h('div', { class: 'm' }, `Requirement: ${ability.unlockRequirement}`) : null),
+                h('span', { class: 'm' }, ability.acquisitionState === 'starting' ? 'Available' : 'Locked')
+              )
+            );
+            const history = getUweProgressionHistory(S, { ownerId: selectedOwner, limit: 30 });
+            const historyRows = history.map(event => ({
+              title: event.description || event.type || 'Progression event',
+              meta: [event.type, event.source, event.turn != null ? `Turn ${event.turn}` : ''].filter(Boolean).join(' · '),
+              detail: event.metadata?.skillId ? `Skill: ${event.metadata.skillId}` : event.metadata?.achievementId ? `Achievement: ${event.metadata.achievementId}` : ''
+            }));
+            appendNonNull(main,
+              h('div', { class: 'card' },
+                h('div', { class: 'hdr-kicker' }, 'CHARACTER PROGRESSION'),
+                h('div', { class: 'm', style: 'margin:4px 0 10px' }, 'Skill mastery, gated abilities and recorded advancement events. Progress is awarded through qualifying gameplay actions.'),
+                h('label', { class: 'field-label', for: 'uwe-progression-owner' }, 'Character'),
+                h('select', { id: 'uwe-progression-owner', class: 'field-input', value: selectedOwner, onchange: event => { this.progressionOwnerId = event.target.value; this.paint(); } },
+                  ...progressionProfiles.map(item => h('option', { value: item.id, selected: item.id === selectedOwner }, item.profile?.identity?.name || item.identity?.name || item.profile?.name || item.name || item.fallbackName || item.id))
+                )
+              ),
+              uwSection(this, { id: 'gp-skill-mastery', icon: '📈', title: 'SKILL MASTERY', open: true, summary: `${skillRows.length} skills`, body: [skillRows.length ? h('div', { class: 'uw-list' }, ...skillRows) : h('div', { class: 'm' }, 'No skills are configured for this character yet.')] }),
+              uwSection(this, { id: 'gp-ability-unlocks', icon: '🔓', title: 'ABILITIES', open: true, summary: `${abilityRows.length} abilities`, body: [abilityRows.length ? h('div', { class: 'uw-list' }, ...abilityRows) : h('div', { class: 'm' }, 'No abilities are configured for this character yet.')] }),
+              uwSection(this, { id: 'gp-progression-history', icon: '🏅', title: 'PROGRESSION HISTORY', open: true, summary: `${historyRows.length} events`, body: [uwTimeline(historyRows, 'No progression events recorded yet.')] })
             );
           } else if (mode === 'RELATIONSHIPS') {
             const relTab = this.relSubtab === 'ALL_ROMANTIC' ? 'ROMANTIC' : (this.relSubtab || 'ALL');
