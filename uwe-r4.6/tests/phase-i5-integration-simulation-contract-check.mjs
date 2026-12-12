@@ -68,6 +68,8 @@ assert.ok(mechanics.includes("S?.party?.companions"), 'party companion skill pro
 assert.ok(turns.includes('recordUweGameplaySkillPractice(this.state, cleanInput, outLog)'), 'completed player turns invoke the gameplay skill-practice adapter');
 assert.ok(mechanics.includes('result?.advancementEvent'), 'skill adapter returns mastery advancement events to the turn layer');
 assert.ok(mechanics.includes("'skill_mastery:' + String(skill.id) + ':' + String(result.track.level)"), 'mastery thresholds award deterministic skill-specific achievement IDs');
+assert.ok(mechanics.includes("'primary_stage:' + frameworkId + ':' + String(c.stage)"), 'authoritative primary breakthroughs award stable stage-specific achievements');
+assert.ok(mechanics.includes("source: 'primary_stage_breakthrough'"), 'primary breakthrough achievements retain deterministic provenance');
 assert.ok(mechanics.includes('awardUweProgressionAchievement(S, achievementId'), 'gameplay mastery events invoke the explicit achievement adapter');
 assert.ok(mechanics.includes("const practiceMilestones = [1, 10, 25, 50]"), 'repeat practice awards bounded deterministic milestones');
 assert.ok(mechanics.includes("'skill_practice:' + String(skill.id) + ':sessions_' + threshold"), 'practice milestones use stable skill-specific achievement IDs');
