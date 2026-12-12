@@ -24,6 +24,7 @@ assert.equal(document.body.children.length,1);
 const overlay=document.body.children[0], rendered=overlay.textContent;
 for(const value of ['Houses & dynasties','House Vale','Hold the Dawn','North Keep','High Crown','Mira','Tarin','contested','Conflicting evidence.','appointed','Council','Recorded settlement.']) assert.ok(rendered.includes(value),'renders '+value);
 assert.equal(overlay.children[0].attributes.role,'dialog');
+assert.ok(rendered.includes('Knowledge perspective: Ari'),'shows the selected character knowledge perspective');
 assert.ok(rendered.includes('Open dossier'));
 assert.equal(JSON.stringify(S),before,'overview does not mutate canonical dynasty records');
 assert.ok(!rendered.includes('Hidden succession claimant evidence.'));
