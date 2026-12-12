@@ -87,7 +87,7 @@ function rgsGetKinshipBetween(S, characterId, otherCharacterId, options = {}) {
     const candidate = { ancestorId, degree, removed, ownGeneration: ownPath.generation, otherGeneration: otherPath.generation };
     if (!cousinCandidate || degree + removed < cousinCandidate.degree + cousinCandidate.removed) cousinCandidate = candidate;
   }
-  const declaredFamilyEdges = Object.values(r.relationshipsById || {}).filter(edge => edge.status === 'active' && edge.type === 'family' && ((edge.fromCharacterId === focal.id && edge.toCharacterId === other.id) || (edge.toCharacterId === focal.id && edge.fromCharacterId === other.id)));
+  const declaredFamilyEdges = Object.values(r.relationshipsById || {}).filter(edge => edge.status === 'active' && (options.includeSecret === true || edge.secrecy?.level !== 'secret') && edge.type === 'family' && ((edge.fromCharacterId === focal.id && edge.toCharacterId === other.id) || (edge.toCharacterId === focal.id && edge.fromCharacterId === other.id)));
   const declaredCousin = declaredFamilyEdges.some(edge => edge.subtype === 'cousin');
   if (cousinCandidate) {
     const label = `${rgsKinshipOrdinal(cousinCandidate.degree)} cousin${cousinCandidate.removed ? ` ${cousinCandidate.removed} time${cousinCandidate.removed === 1 ? '' : 's'} removed` : ''}`;
