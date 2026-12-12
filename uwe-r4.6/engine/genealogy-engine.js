@@ -338,7 +338,7 @@ function rgsGetSiblings(S, characterId, options = {}) {
   // the campaign has not established the underlying parentage. Parentage-derived
   // full/half status takes precedence whenever shared-parent evidence exists.
   for (const edge of Object.values(rgsEnsureState(S)?.relationshipsById || {})) {
-    if (edge?.status !== 'active' || edge.type !== 'sibling') continue;
+    if (edge?.status !== 'active' || edge.type !== 'sibling' || (!options.includeSecret && edge.secrecy?.level === 'secret')) continue;
     const otherId = edge.fromCharacterId === resolved.id ? edge.toCharacterId : edge.toCharacterId === resolved.id ? edge.fromCharacterId : '';
     if (!otherId) continue;
     if (!matches.has(otherId)) matches.set(otherId, { characterId:otherId, sharedParentIds:[], declared:true, declaredSubtype:edge.subtype || 'sibling' });
@@ -467,7 +467,7 @@ function rgsGetCousins(S, characterId, options = {}) {
   // A declared cousin link is a direct social/family fact; include it without
   // inventing missing grandparent or parent records.
   for (const edge of Object.values(rgsEnsureState(S)?.relationshipsById || {})) {
-    if (edge?.status !== 'active' || edge.type !== 'family' || edge.subtype !== 'cousin') continue;
+    if (edge?.status !== 'active' || edge.type !== 'family' || edge.subtype !== 'cousin' || (!options.includeSecret && edge.secrecy?.level === 'secret')) continue;
     const cousinId = edge.fromCharacterId === ownId ? edge.toCharacterId : edge.toCharacterId === ownId ? edge.fromCharacterId : '';
     if (cousinId && cousinId !== ownId && !result.has(cousinId)) result.set(cousinId, { characterId:cousinId, viaParentCharacterIds:[], sharedGrandparentIds:[], declared:true });
   }
