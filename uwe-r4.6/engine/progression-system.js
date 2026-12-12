@@ -278,6 +278,47 @@ function syncUweLegacyPrimaryProgression(S,eventType='',amount=0,fromStageIndex=
   return record.primary;
 }
 
+function getUweCharacterProgressionRecord(S,ownerId='character:protagonist') {
+  if(!S)throw new Error('Campaign state is required.');
+  if(!S.progressionState||typeof S.progressionState!=='object')S.progressionState=normalizeUweProgressionState({}, {worldConfig:S.worldConfig,legacyStage:S.char?.stage,legacyXp:S.char?.xp,legacyOrigin:S.char?.origin,primaryFrameworkId:S.worldComposition?.progression?.primary,secondaryFrameworkId:S.worldComposition?.progression?.secondary,socialFrameworkId:S.worldComposition?.progression?.social,characterProfile:S.char?.characterProfile,playerControlled:S.party?.playerControlled,companions:S.party?.companions});
+  const id=String(ownerId||'character:protagonist');
+  return S.progressionState.characters[id]||(S.progressionState.characters[id]={ownerId:id,control:id.startsWith('character:companion')?'ai':'player',primary:null,secondary:[],social:[],secondaryFrameworkIds:['skill_mastery']});
+}
+function recordUweSkillPractice(S,skill,options={}) {
+  const skillId=String(skill?.id||skill?.skillId||'').trim();
+  const skillName=String(skill?.name||skill?.skillName||skillId).trim();
+  if(!skillId||!skillName)throw new Error('A stable skill ID and name are required.');
+  const acquisition=['starting','future','locked'].includes(skill.acquisitionState)?skill.acquisitionState:'starting';
+  if(acquisition!=='starting'&&options.unlock!==true)throw new Error('Future or locked skills cannot gain active practice before they are unlocked.');
+  const ownerId=String(options.ownerId||'character:protagonist');
+  const record=getUweCharacterProgressionRecord(S,ownerId);if(!Array.isArray(record.secondary))record.secondary=[];
+  const frameworkId=String(options.frameworkId||record.secondaryFrameworkIds?.[0]||'skill_mastery');
+  const framework=UWE_PROGRESSION_FRAMEWORKS[frameworkId];
+  if(!framework||framework.trackType!=='secondary')throw new Error('Skill mastery requires a secondary progression framework.');
+  let track=record.secondary.find(item=>item.metadata?.skillId===skillId);
+  if(!track){track=createUweProgressionTrack(frameworkId,{id:`track:${ownerId}:skill:${uweProgressionSlug(skillId,'skill')}`,ownerId,metadata:{skillId,skillName,adapter:'skill_practice'}});record.secondary.push(track);}
+  const amount=Math.max(0,Math.min(100000,Number(options.amount??1)||0));
+  const beforeLevel=track.level;track.progress+=amount;track.metadata={...track.metadata,skillId,skillName,totalPractice:(Number(track.metadata.totalPractice)||0)+amount,lastPracticeSource:String(options.source||'gameplay')};
+  while(track.level<Math.max(1,framework.stages.length)&&track.progress>=getUweProgressionRequirement(frameworkId,Math.max(0,track.level-1))){track.progress-=getUweProgressionRequirement(frameworkId,Math.max(0,track.level-1));track.level++;track.stageIndex=Math.min(framework.stages.length-1,track.level-1);track.currentStageId=framework.stages[track.stageIndex]?.id||'';}
+  track.updatedAt=new Date().toISOString();
+  const event=appendUweProgressionEvent(S,{type:'practice',trackId:track.id,ownerId,frameworkId,amount,description:`Practice recorded for ${skillName}.`,source:options.source||'skill_practice',metadata:{skillId,fromLevel:beforeLevel,toLevel:track.level}});
+  return {track,event,advanced:track.level>beforeLevel};
+}
+function unlockUweCharacterAbility(S,abilityId,options={}) {
+  const id=String(abilityId||'').trim();if(!id)throw new Error('Ability ID is required.');
+  const ownerId=String(options.ownerId||'character:protagonist');const profile=ownerId==='character:protagonist'?S?.char?.characterProfile:(S?.party?.playerControlled||[]).concat(S?.party?.companions||[]).find(item=>item?.id===ownerId);
+  if(!profile||!Array.isArray(profile.abilities))throw new Error(`No ability profile found for ${ownerId}.`);
+  const ability=profile.abilities.find(item=>item.id===id);if(!ability)throw new Error(`Unknown ability: ${id}`);
+  if(ability.acquisitionState==='starting')return {ability,unlocked:false,alreadyAvailable:true};
+  if(options.requirementMet!==true)throw new Error('Ability unlock requirement has not been confirmed.');
+  const previous=ability.acquisitionState;ability.acquisitionState='starting';ability.unlockedAt=String(options.unlockedAt||new Date().toISOString());ability.unlockSource=String(options.source||'progression');
+  const event=appendUweProgressionEvent(S,{type:'achievement',ownerId,description:`Ability unlocked: ${ability.name}.`,source:options.source||'ability_unlock',metadata:{abilityId:id,previousState:previous,requirement:String(ability.unlockRequirement||'')}});
+  return {ability,event,unlocked:true};
+}
+function canUweCharacterUseAbility(profile,abilityId) {
+  const ability=Array.isArray(profile?.abilities)?profile.abilities.find(item=>item.id===String(abilityId||'')):null;
+  return !!ability&&ability.acquisitionState==='starting';
+}
 function appendUweProgressionEvent(S,raw) {
   if(!S)return null;
   if(!S.progressionState||typeof S.progressionState!=='object')S.progressionState=normalizeUweProgressionState({}, {worldConfig:S.worldConfig,legacyStage:S.char?.stage,legacyXp:S.char?.xp,legacyOrigin:S.char?.origin,primaryFrameworkId:S.worldComposition?.progression?.primary,secondaryFrameworkId:S.worldComposition?.progression?.secondary,socialFrameworkId:S.worldComposition?.progression?.social,characterProfile:S.char?.characterProfile,playerControlled:S.party?.playerControlled,companions:S.party?.companions});
