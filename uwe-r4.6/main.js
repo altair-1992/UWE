@@ -2648,8 +2648,8 @@
             });
             const narrativeSection = h('section',{class:'uwe-scenario-picker uwe-narrative-picker','aria-label':'Narrative style'},h('div',{class:'hdr-kicker'},'NARRATIVE STYLE'),h('h3',{},'How should the story be told?'),h('p',{},'Select one or more presentation styles. These guide prose, pacing and scene emphasis; they do not alter simulation rules or outcomes.'),selectedNarrativeIds.length?h('div',{class:'uwe-catalogue-selected'},h('strong',{},'Selected styles'),h('span',{},selectedNarrativeIds.map(id=>UWE_NARRATIVE_PROFILES?.[id]?.name||id).join(' · ')),h('button',{type:'button',class:'btn sm',onclick:()=>{draft.worldComposition={...(draft.worldComposition||{}),narrativeStyles:[],narrativeControls:{}};app.paint();}},'Clear')):h('div',{class:'uwe-catalogue-empty'},'No style selected; balanced default will be used.'),h('div',{class:'uwe-scenario-grid'},...narrativeCards),narrativeControlInputs.length?h('div',{class:'uwe-narrative-controls'},h('strong',{},'Fine-tune selected styles'),...narrativeControlInputs):null);
             appendNonNull(panel,
-              wrapCreationSection('narrative-style','Narrative Style',narrativeSection,`${selectedNarrativeIds.length} selected`,'✍️',selectedNarrativeIds.length>0),
-  
+              wrapCreationSection('narrative-style','Narrative Style',narrativeSection,`${selectedNarrativeIds.length} selected`,'✍️',selectedNarrativeIds.length>0)
+            );
         };
         stageRenderers.review = () => { openCreationReview(); };
         const renderActiveStage = stageRenderers[app.setupStep];
