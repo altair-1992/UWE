@@ -87,10 +87,11 @@ async function seedOriginal(){
       }
       const expected = Math.max(0, Number(expectedRevision ?? previous.campaignRevision?.v) || 0);
       let nextRevision = expected + 1;
+      const stores = ['turns', 'ents', 'codex', 'kv'];
       await new Promise((resolve, reject) => {
         let tx, conflict = false;
         try {
-          tx = db.transaction(['turns', 'ents', 'codex', 'kv'], 'readwrite');
+          tx = db.transaction(stores, 'readwrite');
           const kv = tx.objectStore('kv');
           const revisionRequest = kv.get('campaignRevision');
           revisionRequest.onsuccess = () => {
