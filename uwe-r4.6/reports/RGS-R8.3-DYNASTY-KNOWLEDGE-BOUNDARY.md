@@ -17,7 +17,8 @@ The legitimacy engine is a world-truth evaluator: it derives legitimacy from can
 - Rulings use `succession-ruling:<rulingId>`.
 - Knowledge states `known`, `suspected`, `believed` and `disputed` can expose a record. `unaware` does not.
 - Records explicitly marked public are visible.
-- Existing event-journal records are checked. A private/secret record is visible to its recorded author; public rulings remain visible to all characters.
+- Existing event-journal records are checked. A private/secret record is visible to its recorded author.
+- An explicit private/secret record setting takes precedence over a public event-journal entry. Only legacy records without their own visibility field inherit event visibility.
 - Assessment candidates and reasons are only rendered after the assessment itself passes the visibility check.
 
 ### Authoritative management surface
