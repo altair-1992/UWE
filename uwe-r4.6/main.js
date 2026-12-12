@@ -399,6 +399,7 @@
         'aria-label':'Choose a world modifier preset',
         onchange:event => {
           const nextId = event.target.value;
+          if(nextId==='custom') { draft.worldComposition={...composition,modifierPresetId:'',modifierPresetCustomized:false}; app.paint(); return; }
           const nextPreset = getUweWorldModifierPreset(nextId);
           if (!nextPreset) return;
           const currentIds = Array.isArray(composition.modifiers) ? composition.modifiers : [];
