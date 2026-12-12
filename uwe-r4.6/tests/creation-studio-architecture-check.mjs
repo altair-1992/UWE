@@ -19,6 +19,7 @@ const checks = [
 let failed = false;
 const lifecycleChecks = [
   ['Creation Studio autosaves edits after input and change events', /function scheduleCreationDraftAutosave[\s\S]*?setTimeout[\s\S]*?900/.test(main) && /box.addEventListener\('input'[\s\S]*?scheduleCreationDraftAutosave/.test(main)],
+  ['Creation Studio autosave monitor catches programmatic edits and retries failed writes', main.includes('_creationDraftAutosaveMonitor') && main.includes('_creationDraftAutosavePendingSnapshot = null')],
   ['draft lifecycle supports semantic diffs and AI proposal rebase', /function diffCreationDraftPayload[\s\S]*?function rebaseCreationDraftProposal[\s\S]*?function createCreationDraftProposal/.test(draftSource)],
 
   ['Creation Studio exposes saved draft, checkpoint and template actions', /function renderCreationDraftLifecycleTools[\s\S]*?Save draft[\s\S]*?Load draft[\s\S]*?Save checkpoint[\s\S]*?Restore checkpoint[\s\S]*?Save template[\s\S]*?Load template/.test(main)],
