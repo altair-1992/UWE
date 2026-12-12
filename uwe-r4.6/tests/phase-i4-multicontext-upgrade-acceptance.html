@@ -11,26 +11,26 @@ function log(s){document.querySelector('#log').textContent+=s+'\\n';}
 function assert(ok,msg){if(!ok)throw new Error(msg);log('PASS '+msg);}
 function openDb(version,upgrade){return new Promise((resolve,reject)=>{const req=indexedDB.open(DB,version);req.onupgradeneeded=()=>{if(upgrade)upgrade(req.result);};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error||new Error('open failed'));});}
 function deleteDb(){return new Promise((resolve,reject)=>{const req=indexedDB.deleteDatabase(DB);req.onsuccess=resolve;req.onerror=()=>reject(req.error);req.onblocked=()=>reject(new Error('Cleanup blocked by a leftover test connection'));});}
-function makeFrame(script){const frame=document.createElement('iframe');frame.style.cssText='position:fixed;width:320px;height:120px;left:0;bottom:0;opacity:0.01;pointer-events:none;border:0';frame.srcdoc='<script>'+script+'</scr'+'ipt>';document.body.append(frame);return frame;}
+function makeWorker(script){const url=URL.createObjectURL(new Blob([script],{type:'text/javascript'}));const worker=new Worker(url);worker._uweUrl=url;return worker;}
 const receivedMessages=[];window.addEventListener('message',event=>receivedMessages.push(event));
-function waitMessage(frame,type,timeout=5000){const prior=receivedMessages.findIndex(event=>event.source===frame.contentWindow&&event.data?.type===type);if(prior>=0)return Promise.resolve(receivedMessages.splice(prior,1)[0].data);return new Promise((resolve,reject)=>{const timer=setTimeout(()=>{window.removeEventListener('message',handler);reject(new Error('Timed out waiting for context message: '+type));},timeout);function handler(event){if(event.source!==frame.contentWindow||event.data?.type!==type)return;clearTimeout(timer);window.removeEventListener('message',handler);resolve(event.data); }window.addEventListener('message',handler);});}
+function waitWorker(worker,type,timeout=5000){return new Promise((resolve,reject)=>{const timer=setTimeout(()=>{worker.removeEventListener('message',handler);reject(new Error('Timed out waiting for worker message: '+type));},timeout);function handler(event){if(event.data?.type!==type)return;clearTimeout(timer);worker.removeEventListener('message',handler);resolve(event.data);}worker.addEventListener('message',handler);});}
 async function run(){
  const button=document.querySelector('#run'),status=document.querySelector('#status');button.disabled=true;document.querySelector('#log').textContent='';
- let parentDb,frame,frame2;
+ let parentDb,worker;
  try{
   assert(!!indexedDB,'Native IndexedDB is available.');
   await deleteDb();
   parentDb=await openDb(2,db=>db.createObjectStore('records',{keyPath:'id'}));
   parentDb.transaction('records','readwrite').objectStore('records').put({id:'persisted',value:'kept'});
   await new Promise((resolve,reject)=>{const tx=parentDb.transaction('records','readonly');const req=tx.objectStore('records').get('persisted');req.onsuccess=()=>{try{assert(req.result?.value==='kept','Initial database and fixture are ready.');resolve();}catch(e){reject(e);}};req.onerror=()=>reject(req.error);});
-  const passiveScript="let db; indexedDB.open('"+DB+"',2).onsuccess=e=>{db=e.target.result;db.onversionchange=()=>parent.postMessage({type:'passive-versionchange'},'*');parent.postMessage({type:'passive-open'},'*')}; addEventListener('message',e=>{if(e.data?.type==='close-passive'){db?.close();parent.postMessage({type:'passive-closed'},'*')}});";
-  frame=makeFrame(passiveScript);
-  await waitMessage(frame,'passive-open');
+  const passiveScript="let db; indexedDB.open('"+DB+"',2).onsuccess=e=>{db=e.target.result;db.onversionchange=()=>postMessage({type:'passive-versionchange'});postMessage({type:'passive-open'})}; onmessage=e=>{if(e.data?.type==='close-passive'){db?.close();postMessage({type:'passive-closed'})}};";
+  worker=makeWorker(passiveScript);
+  await waitWorker(worker,'passive-open');
   let blocked=false,upgraded=false,parentVersionchange=false;
   parentDb.onversionchange=()=>{parentVersionchange=true;parentDb.close();};
   // Register the cross-context observer before requesting the upgrade so even
   // an immediately dispatched versionchange cannot race the message waiter.
-  const passiveVersionchangePromise=waitMessage(frame,'passive-versionchange',15000);
+  const passiveVersionchangePromise=waitWorker(worker,'passive-versionchange',15000);
   const upgradePromise=new Promise((resolve,reject)=>{const req=indexedDB.open(DB,3);req.onblocked=()=>{blocked=true;log('NOTICE upgrade was blocked while the older context held its connection');};req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains('upgrade3'))req.result.createObjectStore('upgrade3');};req.onsuccess=()=>{upgraded=true;resolve(req.result);};req.onerror=()=>reject(req.error||new Error('Version 3 upgrade failed'));});
   const blockedDeadline=Date.now()+5000;
   while(!blocked&&!upgraded&&Date.now()<blockedDeadline) await new Promise(resolve=>setTimeout(resolve,25));
@@ -38,11 +38,11 @@ async function run(){
   assert(passiveVersionchange?.type==='passive-versionchange'&&!upgraded,'A live older browsing context receives versionchange and keeps the upgrade pending.');
   if(blocked) log('PASS Browser dispatched the blocked-upgrade notification.');
   else log('NOTICE Upgrade remained pending until the older context closed; this Chromium run did not dispatch onblocked.');
-  frame.contentWindow.postMessage({type:'close-passive'},'*');
-  await waitMessage(frame,'passive-closed');
+  worker.postMessage({type:'close-passive'});
+  await waitWorker(worker,'passive-closed');
   const v3=await upgradePromise;
   assert(upgraded && v3.version===3,'Blocked upgrade resumes and opens version 3 after the older context closes.');
-  v3.close();frame.remove();frame=null;
+  v3.close();worker.terminate();URL.revokeObjectURL(worker._uweUrl);worker=null;
   assert(parentVersionchange,'The current context receives versionchange and closes its stale connection.');
   const v4=await openDb(4,db=>{if(!db.objectStoreNames.contains('upgrade4'))db.createObjectStore('upgrade4');});
   assert(v4.version===4,'A subsequent schema upgrade completes after all version-3 connections are closed.');
@@ -55,7 +55,7 @@ async function run(){
   reopened.close();status.className='status pass';status.textContent='All multi-context IndexedDB upgrade checks passed.';
   log('RESULT PASS — blocked upgrade notification, cooperative versionchange release, schema continuity and data persistence verified.');
  }catch(error){status.className='status fail';status.textContent='Acceptance test failed: '+(error?.message||String(error));log('FAIL '+(error?.stack||error));}
- finally{try{parentDb?.close();}catch{}frame?.remove();frame2?.remove();button.disabled=false;}
+ finally{try{parentDb?.close();}catch{}if(worker){worker.terminate();URL.revokeObjectURL(worker._uweUrl);}button.disabled=false;}
 }
 document.querySelector('#run').addEventListener('click',run);
 </script></body></html>
