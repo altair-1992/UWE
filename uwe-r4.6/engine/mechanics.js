@@ -60,9 +60,24 @@
       const text = String(input || '').trim();
       if (!text || /^\[BEGIN\]/i.test(text)) return [];
       const low = text.toLowerCase();
-      const focused = /\b(train|practice|meditat|cultivat|study|research|learn)\b/.test(low);
-      const applied = /\b(fight|spar|duel|attack|strike|cast|channel|craft|forge|brew|negotiate|bargain|heal|hunt|track|sneak|pickpocket)\b/.test(low);
+      const focused = /\b(train|practice|meditat|cultivat|study|research|learn|rehearse|drill)\b/.test(low);
+      // Attribute practice only to a declared gameplay action category. These
+      // tags describe the player's submitted action, not an AI narrative guess.
+      const actionCategories = [
+        ['combat', /\b(fight|spar|duel|attack|strike|cast|channel|parry|block|shoot|defend)\b/],
+        ['crafting', /\b(craft|forge|brew|smith|sew|cook|enchant|refine|repair|build|assemble)\b/],
+        ['social', /\b(negotiate|bargain|persuade|debate|mediate|intimidate|perform|teach|lead)\b/],
+        ['healing', /\b(heal|treat|diagnos|bandage|stabiliz|resuscitat|tend)\b/],
+        ['exploration', /\b(explore|scout|survey|map|navigate|climb|swim|traverse)\b/],
+        ['investigation', /\b(investigat|inspect|examine|interrogate|decipher|analy[sz]e|research|search)\b/],
+        ['stealth', /\b(sneak|hide|infiltrat|pickpocket|lockpick|disguise|evade)\b/],
+        ['survival', /\b(hunt|track|forage|gather|fish|camp|forage|purif|shelter)\b/],
+        ['travel', /\b(travel|journey|march|ride|sail|hike|trek|pilot|drive)\b/]
+      ];
+      const action = actionCategories.find(([, pattern]) => pattern.test(low));
+      const applied = Boolean(action);
       if (!focused && !applied) return [];
+      const actionType = focused ? 'training' : action[0];
       // Practice can be attributed to any active party member, but only when the
       // player explicitly names that member's skill. Never infer a companion action.
       const partyProfiles = [
@@ -85,7 +100,7 @@
         });
         for (const skill of matches) {
           const result = recordUweSkillPractice(S, { ...skill, acquisitionState: skill.acquisitionState || 'starting' }, {
-            ownerId: owner.id, amount: focused ? 5 : 2, source: 'player_gameplay_action'
+            ownerId: owner.id, amount: focused ? 5 : 2, source: 'player_gameplay_action:' + actionType
           });
           if (result?.event) events.push(result.event);
           if (result?.advancementEvent) events.push(result.advancementEvent);
