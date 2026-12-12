@@ -2,6 +2,13 @@
 
 ## Implemented
 
+### Increment 4 — Progression & Abilities boundary cleanup
+- Removed the duplicate legacy profession selector from the Progression & Abilities renderer; profession selection remains in the dedicated character architecture/profile controls.
+- Moved starting equipment selection out of Progression & Abilities into Starting Situation & Affiliations, alongside other starting assets and affiliations.
+- Kept primary, secondary and social progression framework selection, starting attributes/aptitudes, traits and starting technique in Progression & Abilities.
+- Added regression assertions for this ownership boundary.
+
+
 ### Increment 3 — Special Advantages and Starting Situation ownership
 - Moved adaptive world/character detail fields, the unrestricted custom advantage editor, and secret inheritance editor out of the mixed Identity renderer into the dedicated Special Advantages stage.
 - Moved the legacy family/house, spouse/partner, ally/mentor/rival and starting asset controls into Starting Situation & Affiliations, alongside location, origin, faction and rank.
@@ -29,6 +36,8 @@
 - Added `tests/phase-i3-semantic-stage-migration-check.mjs` to verify the ten-stage catalogue, first three independent renderers, and preservation mappings.
 
 ## Remaining work / limitations
+- Progression & Abilities has had its obvious profession/equipment leakage removed, but its remaining controls still need a full parity and data-flow audit.
+
 - Progression & Abilities still needs its own dedicated renderer; it currently reuses the former abilities renderer and has not yet been audited for mixed identity/advantage fields.
 - Narrative Configuration still maps to the former opening renderer and requires a focused ownership audit.
 
