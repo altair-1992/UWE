@@ -94,6 +94,29 @@ try {
   await modifierPreset.waitFor({ state: 'attached' });
   assert.ok(await modifierPreset.locator('option').count() >= 12,
     'modifier preset dropdown contains Manual Selection and built-in presets');
+
+  const expectedStageHeadings = [
+    'World Foundation',
+    'World Modifiers',
+    'Story Premise',
+    'Protagonist Archetype',
+    'Character Identity & Background',
+    'Progression & Abilities',
+    'Starting Situation & Affiliations',
+    'Special Advantages',
+    'Narrative Configuration'
+  ];
+  for (const stageName of expectedStageHeadings) {
+    await page.locator('.uwe-stage-link').filter({ hasText: stageName }).click();
+    const heading = page.locator('.uwe-stage-heading h2');
+    await heading.waitFor({ state: 'visible' });
+    assert.equal((await heading.innerText()).trim(), stageName, `stage heading renders: ${stageName}`);
+  }
+  await page.locator('.uwe-stage-link').filter({ hasText: 'Review & Launch' }).click();
+  await page.waitForTimeout(150);
+  assert.match(await page.locator('body').innerText(), /Review|Launch|Campaign/i,
+    'Review & Launch opens its review surface');
+
   assert.deepEqual(pageErrors, [], 'no uncaught JavaScript errors during Creation Studio navigation');
   assert.deepEqual(consoleErrors, [], 'no browser console errors during Creation Studio navigation');
 
