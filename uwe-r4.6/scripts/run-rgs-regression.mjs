@@ -71,12 +71,14 @@ if (shouldBuild) {
 }
 
 const passed = results.filter(item => item.ok).length;
-const failed = results.length - passed;
+const accepted = results.filter(item => !item.ok && acceptedBaselineExceptions.has(item.name)).length;
+const failed = results.length - passed - accepted;
 console.log('\n' + '='.repeat(78));
 console.log('RGS REGRESSION SUMMARY');
-console.log(`Tests: ${passed} passed / ${failed} failed / ${results.length} total`);
+console.log(`Tests: ${passed} passed / ${accepted} accepted baseline exceptions / ${failed} unaccepted failures / ${results.length} total`);
 for (const item of results.filter(item => !item.ok)) {
-  console.log(`FAIL  ${item.name} (exit=${item.code ?? 'spawn-error'})`);
+  const reason = acceptedBaselineExceptions.get(item.name);
+  console.log(`${reason ? 'ACCEPT' : 'FAIL'}  ${item.name} (exit=${item.code ?? 'spawn-error'})${reason ? ' — ' + reason : ''}`);
 }
 if (buildResult) console.log('HTML build:', buildResult.ok ? 'PASS' : 'FAIL');
 else console.log('HTML build: SKIPPED (--no-build)');
