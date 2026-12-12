@@ -2211,9 +2211,9 @@
           { id:'archetype', icon:'🎭', name:'Protagonist Archetype', hint:'Choose the protagonist role and core build direction.' },
           { id:'identity', icon:'🧑', name:'Character Identity & Background', hint:'Set name, age, identity, appearance, personality and background.' },
           { id:'progression', icon:'📈', name:'Progression & Abilities', hint:'Configure advancement, attributes, abilities, techniques and starting gear.' },
-          { id:'starting_situation', icon:'🧭', name:'Starting Situation & Affiliations', hint:'Choose starting location, origin, faction and opening circumstances.' },
-          { id:'advantages', icon:'✦', name:'Special Advantages', hint:'Configure advantages, traits, relationships and starting assets.' },
-          { id:'narrative', icon:'✍️', name:'Narrative Configuration', hint:'Set narrative style, scenario, opening event and story hook.' },
+          { id:'starting_situation', icon:'🧭', name:'Starting Situation & Affiliations', hint:'Choose starting location, origin, affiliations, party relationships and opening circumstances.' },
+          { id:'advantages', icon:'✦', name:'Special Advantages', hint:'Configure unique advantages, custom character/world options and special permissions.' },
+          { id:'narrative', icon:'✍️', name:'Narrative Configuration', hint:'Set narrative style, prose preferences, pacing and scene emphasis.' },
           { id:'review', icon:'✓', name:'Review & Launch', hint:'Review the campaign blueprint and validate it before launch.' }
         ];
         const legacyStageMap = { world:'foundation', canon:'premise', abilities:'progression', location:'starting_situation', origin:'starting_situation', bonds:'advantages', opening:'narrative' };
