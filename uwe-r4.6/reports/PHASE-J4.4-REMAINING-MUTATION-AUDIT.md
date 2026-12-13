@@ -89,3 +89,8 @@ The first GitHub Actions run reached the J4 test and failed on an existing asser
 ## CI revalidation trigger
 
 The full source-build workflow is being rerun after the J4.4 handler and test corrections. Release artifacts are to be distributed only from the resulting successful workflow artifact, not from older beta2 dist files.
+
+
+## CI follow-up — IndexedDB CDP startup race
+
+The J4 command-handler contract suite and grouped I5 integration/simulation/performance suites passed in run 651. The standalone build also completed and passed its headless startup smoke test. The run then failed in the native IndexedDB browser acceptance harness before artifact packaging: CDP reported `Execution context was destroyed` while the harness evaluated the page during its initial document load. The harness now attaches CDP first, explicitly navigates to the acceptance page, and waits for `Page.loadEventFired` before evaluating the test controls. This is a harness synchronization correction; the acceptance scenarios remain enabled and no Playwright dependency is introduced.
