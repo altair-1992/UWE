@@ -12,7 +12,7 @@ const context={console,JSON,Math,Number,String,Object,Array,Set,Map,structuredCl
 vm.createContext(context);
 vm.runInContext(read('engine/state.js'),context,{filename:'state.js'});
 vm.runInContext(read('engine/campaign-state-contract.js'),context,{filename:'campaign-state-contract.js'});
-vm.runInContext(read('engine/world-sim.js'),context,{filename:'world-sim.js'});
+vm.runInContext(read('engine/world-sim.js')+'\nglobalThis.__world={findWorldEventCauses};',context,{filename:'world-sim.js'});
 vm.runInContext(read('engine/campaign-events.js')+'\nglobalThis.__events={normalizeCampaignEventState,normalizeCampaignEventRecord,queueCampaignEvent,processCampaignEvent,projectCampaignEventsForViewer,validateCampaignEventPreconditions};',context,{filename:'campaign-events.js'});
 const api=context.__events;
 const contract=vm.runInContext('validateUweCampaignStateContract',context);
@@ -49,6 +49,8 @@ assert.equal(state.campaignEvents.history[0].status,'applied');
 assert.equal(api.processCampaignEvent(state,'event:join-guild',handler).duplicate,true);
 assert.equal(state.counter,2,'duplicate application must not repeat consequences');
 
+assert.deepEqual(Array.from(context.__world.findWorldEventCauses({history:[{id:'legacy-world-id',campaignEventId:'event:canonical-cause',actor:'Mira',location:'Greyhaven'}]},{actor:'Mira'})),['event:canonical-cause']);
+assert.deepEqual(Array.from(context.__world.findWorldEventCauses({history:[{id:'legacy-world-id',actor:'Mira',location:'Greyhaven'}]},{actor:'Mira'})),['legacy-world-id']);
 const worldState=makeState();
 const worldQueued=api.queueCampaignEvent(worldState,{id:'event:world-join',type:'world_sim.confirmed',minute:50,visibility:'public',consequence:{type:'world_sim',payload:{type:'faction_membership',factionId:'guild',npcId:'npc1',action:'join'}}});
 assert.equal(worldQueued.ok,true);
