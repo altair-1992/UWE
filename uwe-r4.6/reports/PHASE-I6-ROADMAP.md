@@ -2,7 +2,7 @@
 
 **Branch:** `src-r4.6`  
 **Baseline:** accepted Phase I5 source/build baseline  
-**Status:** I6.1–I6.5 implementation and automated contracts are in place; I6.6 Guided/Custom parity and final packaging acceptance are being completed
+**Status:** I6.1–I6.6 automated implementation and acceptance complete on `src-r4.6`; physical-device and live-provider checks remain external release gates
 
 ## Objective
 
@@ -28,7 +28,13 @@ This is partial implementation, not a clean I6 completion: the stage still compo
 | `startingItem`, `startingTechnique`, `startingAsset` | Legacy starting equipment/economy fields | Inventory, technique and economy asset records | Existing launch mapping remains authoritative. |
 | `worldComposition.startingScenario`, `openingEvent`, `customStartingScenarioText`, `openingNotes` | World-composition and legacy opening fields | Initial campaign context and narrative prompt | Scenario compatibility is separately resolved by the composition engine. |
 
-The I6.5 persistence contract now verifies repeated normalization, checkpoint restoration, JSON template export/import and durable envelope/template reload in a fresh execution context. Legacy flat fields, affiliations, party records, resource entries, opening-situation selections and preset extension data survive. This complements the existing I2 autosave/checkpoint/template lifecycle and I4 campaign save/load contracts.\n\nThe I6.4 audit confirmed the existing pure campaign candidate builder already maps the selected location/danger, faction/rank, structured affiliations, person-to-person links, starting resource entries, currency balances, inventory/economy assets and opening notes into the candidate runtime state. The campaign-builder fixture now exercises those mappings together, including a party relationship to a declared companion.\n\nThe I6.2 renderer now separates starting location, origin/background, organizational affiliations, structured starting resources, family/personal bonds, starting assets/equipment, companions, party relationships, starting scenario, opening event and custom opening hook. It reuses the existing affiliation and resource editors and preserves the legacy faction/rank fields. A renderer contract test checks the semantic sections and retained draft-backed editors.\n\nThe validation layer now checks structured affiliation and party record shapes, duplicate stable IDs, relationship target integrity and self-links, starting resource record shape, supported resource kinds (`currency`, `asset`, `possession`, `information`, `influence`, `privilege`, `obligation`), non-negative quantities/currency/asset income/upkeep, and duplicate affiliation/resource guidance. Free-text NPC relationships and free-text location/organization names remain supported; ambiguous location or faction-rank context receives non-blocking guidance. Validation is included in `validateCreationDraft`, so the existing pure campaign-candidate builder rejects invalid data before launch.
+The I6.5 persistence contract now verifies repeated normalization, checkpoint restoration, JSON template export/import and durable envelope/template reload in a fresh execution context. Legacy flat fields, affiliations, party records, resource entries, opening-situation selections and preset extension data survive. This complements the existing I2 autosave/checkpoint/template lifecycle and I4 campaign save/load contracts.
+
+The I6.4 audit confirmed the existing pure campaign candidate builder already maps the selected location/danger, faction/rank, structured affiliations, person-to-person links, starting resource entries, currency balances, inventory/economy assets and opening notes into the candidate runtime state. The campaign-builder fixture now exercises those mappings together, including a party relationship to a declared companion.
+
+The I6.2 renderer now separates starting location, origin/background, organizational affiliations, structured starting resources, family/personal bonds, starting assets/equipment, companions, party relationships, starting scenario, opening event and custom opening hook. It reuses the existing affiliation and resource editors and preserves the legacy faction/rank fields. A renderer contract test checks the semantic sections and retained draft-backed editors.
+
+The validation layer now checks structured affiliation and party record shapes, duplicate stable IDs, relationship target integrity and self-links, starting resource record shape, supported resource kinds (`currency`, `asset`, `possession`, `information`, `influence`, `privilege`, `obligation`), non-negative quantities/currency/asset income/upkeep, and duplicate affiliation/resource guidance. Free-text NPC relationships and free-text location/organization names remain supported; ambiguous location or faction-rank context receives non-blocking guidance. Validation is included in `validateCreationDraft`, so the existing pure campaign-candidate builder rejects invalid data before launch.
 
 ## Work packages
 
@@ -38,8 +44,8 @@ The I6.5 persistence contract now verifies repeated normalization, checkpoint re
 | I6.2 | Separate the I6 renderer into coherent sections: starting place and circumstances; origin/background; resources and starting assets; affiliations; party and initial relationships; opening situation. | **Implemented and CI-verified**; renderer contract confirms semantic sections and retained CreationDraft-backed editors. |
 | I6.3 | Validate references and coherence: selected location/region, organization membership, character links, ranks/statuses and foundation/modifier constraints. | **Expanded validation CI-verified** for malformed party/affiliation/resource records, stable/duplicate IDs, relationship targets/self-links, supported resource kinds, numeric currency/quantity/asset values, duplicate guidance and ambiguous free-text context. Place and organization names remain free text where no authoritative registry exists. |
 | I6.4 | Integrate the validated starting context into campaign launch and initial runtime state. | **Campaign candidate-builder integration fixture passes CI** for location/danger, faction/rank, affiliations, party links, currency, resources, inventory/economy assets and opening prompt. |
-| I6.5 | Verify draft autosave, checkpoint, template, export/import, migration and save/reload round-trips. | **CI-verified**: repeated normalization, checkpoint restore, JSON template export/import, and durable envelope/template reload in a fresh execution context preserve the starting-situation data. Existing I2 autosave and I4 campaign save/load contracts remain in the full pipeline. |
-| I6.6 | Guided/Custom UI acceptance, standalone build, smoke test and source packaging. | Guided/Custom/AI-assisted shared-draft parity contract added; final CI acceptance pending. |
+| I6.5 | Verify draft autosave, checkpoint, template, export/import, migration and save/reload round-trips. | **CI-verified**: repeated normalization, checkpoint restore, JSON template export/import, durable envelope/template reload in a fresh execution context, and native IndexedDB campaign save/reload preserve starting location, affiliations, party relationships and resource records. Existing I2 autosave and I4 campaign save/load contracts also pass in the full pipeline. |
+| I6.6 | Guided/Custom UI acceptance, standalone build, smoke test and source packaging. | **CI-verified**: Guided/Custom/AI-assisted mode adapters reuse the same CreationDraft and semantic stage renderer; standalone build, headless smoke test and source packaging pass. |
 
 ## Invariants
 
@@ -60,5 +66,6 @@ I6 is complete only when the stage owns its renderer and validation, launch cons
 ## Latest continuation batch
 
 - Strengthened I6.3 validation and added negative/positive fixtures for party records, affiliations, resource kinds and numeric fields.
-- Added I6.5 checkpoint/template serialization and fresh-context durable reload acceptance.
+- Added I6.5 checkpoint/template serialization, fresh-context durable reload, and IndexedDB campaign save/reload acceptance for starting-context data.
 - Added I6.6 source contract ensuring Basic/Guided, Advanced/Custom and AI-assisted mode adapters reuse the same CreationDraft and semantic Starting Situation renderer.
+- Final standalone HTML, source ZIP, headless smoke and IndexedDB browser checks passed in workflow run `49067536420`.
