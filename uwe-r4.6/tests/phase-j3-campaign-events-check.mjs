@@ -147,14 +147,14 @@ assert.equal(persisted.counter,1,'applied events remain idempotent after save/lo
 
 const orderedEvents=makeState();
 for(const id of ['event:z','event:a'])api.queueCampaignEvent(orderedEvents,{id,type:'ordered',minute:50,consequence:{type:'test.order',payload:{}}});
-const order=[];
-const orderedBatch=api.processDueCampaignEvents(orderedEvents,{'test.order':(candidate,event)=>{order.push(event.id);return {ok:true};}},1);
+const orderHandler={'test.order':(candidate,event)=>{candidate.order=[...(candidate.order||[]),event.id];return {ok:true};}};
+const orderedBatch=api.processDueCampaignEvents(orderedEvents,orderHandler,1);
 assert.equal(orderedBatch.processed,1);
-assert.deepEqual(order,['event:a'],'due event batches are ordered deterministically by minute and ID');
+assert.deepEqual(Array.from(orderedEvents.order),['event:a'],'due event batches are ordered deterministically by minute and ID');
 assert.equal(orderedBatch.deferred,1);
-const remainingBatch=api.processDueCampaignEvents(orderedEvents,{'test.order':(candidate,event)=>{order.push(event.id);return {ok:true};}},1);
+const remainingBatch=api.processDueCampaignEvents(orderedEvents,orderHandler,1);
 assert.equal(remainingBatch.processed,1);
-assert.deepEqual(order,['event:a','event:z']);
+assert.deepEqual(Array.from(orderedEvents.order),['event:a','event:z']);
 
 const invalidState=makeState();
 invalidState.campaignEvents.history=[{id:'dup',type:'x',minute:1,status:'applied'}];
