@@ -88,6 +88,31 @@ function registerUweCampaignCommandHandlers() {
     if(!S.entityWriteOutbox.some(item=>item?.id===id))S.entityWriteOutbox.push({id,type:'npc',name,eventId:event.id});
     return {ok:true,applied:true,npcId:id,name};
   });
+  registerCampaignEventHandler('npc.dossier_update',(S,event)=>{
+    const payload=event.consequence.payload||{},id=campaignCommandText(payload.npcId,180),dossier=S?.npcRecords?.[id];
+    const updates=payload.updates;
+    const allowed=new Set(['age','ageBase','ageAnchorMinute','aliases','nameOrder','surname','familyStatus','gender','species','appearance','personality','ambition','background','progression','abilities','faction','location','history','status','updatedClock']);
+    if(!id||!dossier||!updates||typeof updates!=='object'||Array.isArray(updates))return {ok:false,reason:'invalid_npc_dossier_update'};
+    for(const [key,value] of Object.entries(updates)){
+      if(!allowed.has(key))return {ok:false,reason:'unsupported_npc_dossier_field'};
+      if(key==='age'||key==='ageBase'||key==='ageAnchorMinute'){
+        if(value!==null&&(!Number.isFinite(Number(value))||Number(value)<0||Number(value)>100000000000))return {ok:false,reason:'invalid_npc_dossier_age'};
+      }else if(typeof value!=='string'||value.length>(key==='history'?2000:1000))return {ok:false,reason:'invalid_npc_dossier_value'};
+    }
+    if(updates.age!==undefined&&updates.age!==null&&updates.ageBase!==updates.age)return {ok:false,reason:'npc_age_anchor_mismatch'};
+    const profile=payload.characterProfile;
+    if(profile!==undefined&&(!profile||typeof profile!=='object'||Array.isArray(profile)||String(profile.id||id)!==id))return {ok:false,reason:'invalid_npc_character_profile'};
+    const development=payload.development;
+    if(development!==undefined&&(!development||typeof development!=='object'||Array.isArray(development)))return {ok:false,reason:'invalid_npc_development'};
+    Object.assign(dossier,updates);
+    if(profile!==undefined)dossier.characterProfile=profile;
+    if(development!==undefined)dossier.development=development;
+    const sim=S.worldSim&&typeof S.worldSim==='object'?S.worldSim:(S.worldSim={});
+    if(!sim.npcProfiles||typeof sim.npcProfiles!=='object')sim.npcProfiles={};
+    const prior=sim.npcProfiles[id]||{};
+    sim.npcProfiles[id]={...prior,goal:dossier.ambition||prior.goal||'',faction:dossier.faction||prior.faction||''};
+    return {ok:true,applied:true,npcId:id,updatedFields:Object.keys(updates)};
+  });
   registerCampaignEventHandler('npc.lifecycle_record',(S,event)=>{
     const payload=event.consequence.payload||{},id=campaignCommandText(payload.npcId,180),type=campaignCommandText(payload.type,80),clock=campaignCommandText(payload.clock,80),detail=campaignCommandText(payload.detail,600);
     const dossier=S?.npcRecords?.[id];

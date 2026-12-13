@@ -12,7 +12,7 @@ for (const [label,source,needles] of [
  ['shared identity controls',main,['makeGenderSelect','makeSpeciesSelect','speciesDetailsCard(draft.species)','makeGenderSelect(companion.identity.gender','makeSpeciesSelect(player2.identity.species']],
  ['relationship schema',character,['targetCharacterId:boundedText','trustLevel:Math.max','disposition:boundedText','description:boundedText']],
  ['post-launch dropdowns',profileEditor,['options:[...new Set','Object.values(UWE_SPECIES_LIBRARY)']],
- ['NPC dropdowns',npcEditor,["key==='gender'","key==='species'","profile.identity.species=dossier.species"]],
+ ['NPC dropdowns',npcEditor,["key==='gender'","key==='species'","profile.identity.species=nextDossier.species"]],
  ['select-capable dialogs',dialogs,['Array.isArray(f.options)','optionDescriptions','el.addEventListener(\'change\',refresh)']]
 ]) for (const needle of needles) assert.ok(source.includes(needle),`${label}: missing ${needle}`);
 assert.ok(!/Gender',h\('input'/.test(main),'No free-text gender field should remain in character creation');

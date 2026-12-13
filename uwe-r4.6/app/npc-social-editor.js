@@ -140,40 +140,56 @@
           } else updates[key] = answer.trim();
         }
         const previousProgression = String(dossier.progression || '');
-        Object.assign(dossier, updates, { updatedClock: formatClock(this.state, this.state.t || 0) });
-        if (dossier.characterProfile && typeof normalizeUweCharacter === 'function') {
-          const profile=dossier.characterProfile;
-          profile.identity ||= {};profile.identity.name=dossier.name;profile.identity.age=dossier.age;profile.identity.gender=dossier.gender;profile.identity.species=dossier.species||'';
-          profile.appearance ||= {};profile.appearance.description=dossier.appearance||'';
-          profile.personality ||= {};profile.personality.notes=dossier.personality||'';profile.personality.temperament=dossier.personality||'';
-          profile.motivations=dossier.ambition?[dossier.ambition]:[];
-          profile.background ||= {};profile.background.notes=dossier.background||'';
-          profile.progression ||= {};profile.progression.stage=dossier.progression||'';
-          profile.skills=dossier.abilities?[{id:'legacy_npc_abilities',name:'Known abilities',category:'Custom',proficiency:'Untrained',notes:dossier.abilities}]:[];
-          profile.affiliations=dossier.faction?[{id:'legacy_npc_affiliation',name:dossier.faction,type:'Other',status:'Member'}]:[];
-          profile.history=dossier.history?[{type:'Legacy history',detail:dossier.history}]:[];
-          dossier.characterProfile=normalizeUweCharacter(profile,{id,entityId:id,control:'ai'});
+        const nextDossier = { ...dossier, ...updates, updatedClock: formatClock(this.state, this.state.t || 0) };
+        let nextProfile = dossier.characterProfile;
+        if (nextProfile && typeof normalizeUweCharacter === 'function') {
+          const profile=clone(nextProfile);
+          profile.identity ||= {};profile.identity.name=nextDossier.name;profile.identity.age=nextDossier.age;profile.identity.gender=nextDossier.gender;profile.identity.species=nextDossier.species||'';
+          profile.appearance ||= {};profile.appearance.description=nextDossier.appearance||'';
+          profile.personality ||= {};profile.personality.notes=nextDossier.personality||'';profile.personality.temperament=nextDossier.personality||'';
+          profile.motivations=nextDossier.ambition?[nextDossier.ambition]:[];
+          profile.background ||= {};profile.background.notes=nextDossier.background||'';
+          profile.progression ||= {};profile.progression.stage=nextDossier.progression||'';
+          profile.skills=nextDossier.abilities?[{id:'legacy_npc_abilities',name:'Known abilities',category:'Custom',proficiency:'Untrained',notes:nextDossier.abilities}]:[];
+          profile.affiliations=nextDossier.faction?[{id:'legacy_npc_affiliation',name:nextDossier.faction,type:'Other',status:'Member'}]:[];
+          profile.history=nextDossier.history?[{type:'Legacy history',detail:nextDossier.history}]:[];
+          nextProfile=normalizeUweCharacter(profile,{id,entityId:id,control:'ai'});
         }
+        let nextDevelopment = dossier.development ? clone(dossier.development) : undefined;
         if (Object.prototype.hasOwnProperty.call(updates, 'progression') && updates.progression !== previousProgression) {
           const configuredStages = Array.isArray(getWorld(this.state).progression?.stages) ? getWorld(this.state).progression.stages : [];
           const matchedStageIndex = configuredStages.findIndex(stage => String(stage.name || '').trim().toLocaleLowerCase() === String(updates.progression || '').trim().toLocaleLowerCase());
-          dossier.development = dossier.development || {};
+          nextDevelopment = nextDevelopment || {};
           if (matchedStageIndex >= 0) {
-            dossier.development.stageId = String(configuredStages[matchedStageIndex].id || `stage_${matchedStageIndex + 1}`);
-            dossier.development.progress = 0;
-            dossier.development.lastTickMinute = Math.max(0, Number(this.state.t) || 0);
+            nextDevelopment.stageId = String(configuredStages[matchedStageIndex].id || `stage_${matchedStageIndex + 1}`);
+            nextDevelopment.progress = 0;
+            nextDevelopment.lastTickMinute = Math.max(0, Number(this.state.t) || 0);
           } else {
-            dossier.development.enabled = false;
-            dossier.development.stageId = '';
-            dossier.development.progress = 0;
+            nextDevelopment.enabled = false;
+            nextDevelopment.stageId = '';
+            nextDevelopment.progress = 0;
           }
         }
-        const sim = normalizeWorldSimulation(this.state);
-        const simProfile = sim.npcProfiles[id] || {};
-        sim.npcProfiles[id] = { ...simProfile, goal: dossier.ambition || simProfile.goal || '', faction: dossier.faction || simProfile.faction || '' };
-        await this.save();
-        this.paint();
-        notify(`${dossier.name}'s dossier updated`);
+        const snapshot = clone(this.state);
+        const revision = Math.max(0, Number(this.state.campaignEvents?.revision) || 0);
+        const minute = Math.max(0, Math.floor(Number(this.state.t) || 0));
+        const eventId = `manual-npc-dossier:${stableNameSlug(id, 'npc')}:${minute}:${revision}`;
+        try {
+          const queued = queueCampaignEvent(this.state, {
+            id:eventId,type:'gameplay.manual_npc_dossier_edit',minute,actorId:'character:protagonist',
+            participantIds:['character:protagonist',id],visibility:'private',
+            consequence:{type:'gameplay.patch.batch',payload:{operations:[{type:'npc.dossier_update',payload:{npcId:id,updates:{...updates,updatedClock:formatClock(this.state,this.state.t||0)},...(nextProfile?{characterProfile:nextProfile}:{}),...(nextDevelopment?{development:nextDevelopment}:{})}}]}}
+          });
+          if (!queued?.ok) throw new Error(queued?.reason || 'event_queue_rejected');
+          const applied = processCampaignEvent(this.state,eventId);
+          if (!applied?.ok) throw new Error(applied?.reason || 'event_processing_rejected');
+          await this.save();
+          this.paint();
+          notify(`${dossier.name}'s dossier updated`);
+        } catch (error) {
+          this.state = snapshot;
+          notify(`NPC dossier update failed: ${error?.message || error}. The unsaved change was rolled back.`, 'error');
+        }
       },
 
       // edit NPC growth/stage data

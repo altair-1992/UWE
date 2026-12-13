@@ -14,6 +14,19 @@ const createdState={t:12,char:{name:'Player'},rel:{},npcRecords:{},entityWriteOu
 const created=createHandler(createdState,{id:'create-event',consequence:{payload:{npcId:'npc:mina',name:'Mina',role:'friend',clock:'Minute 12'}}});
 assert.equal(created.ok,true);assert.equal(createdState.rel['npc:mina'].role,'friend');assert.equal(createdState.npcRecords['npc:mina'].status,'Active');assert.equal(createdState.entityWriteOutbox[0].id,'npc:mina');
 assert.equal(createHandler(createdState,{id:'create-event-2',consequence:{payload:{npcId:'npc:mina',name:'Mina',role:'friend'}}}).ok,false);
+const updateHandler=handlers['npc.dossier_update'];
+assert.equal(typeof updateHandler,'function','NPC dossier update typed command is registered');
+const updateState={t:90,npcRecords:{'npc:mina':{id:'npc:mina',name:'Mina',age:20,progression:'Novice',ambition:'Explore',faction:'North Guild'}},worldSim:{npcProfiles:{'npc:mina':{goal:'Old goal',faction:'Old faction'}}}};
+const update=updateHandler(updateState,{id:'dossier-update-1',consequence:{payload:{npcId:'npc:mina',updates:{age:21,ageBase:21,ageAnchorMinute:90,ambition:'Protect the valley',faction:'Wayfarers',updatedClock:'Minute 90'},development:{enabled:false,stageId:'',progress:0}}}});
+assert.equal(update.ok,true);
+assert.equal(updateState.npcRecords['npc:mina'].age,21);
+assert.equal(updateState.npcRecords['npc:mina'].development.enabled,false);
+assert.equal(updateState.worldSim.npcProfiles['npc:mina'].goal,'Protect the valley');
+assert.equal(updateState.worldSim.npcProfiles['npc:mina'].faction,'Wayfarers');
+const updateBefore=structuredClone(updateState);
+const rejectedUpdate=updateHandler(updateState,{id:'dossier-update-bad',consequence:{payload:{npcId:'npc:mina',updates:{internalFlags:{admin:true}}}}});
+assert.equal(rejectedUpdate.ok,false,'unsupported dossier fields must be rejected');
+assert.equal(JSON.stringify(updateState),JSON.stringify(updateBefore),'invalid dossier update must not mutate campaign state');
 const handler=handlers['npc.lifecycle_record'];
 assert.equal(typeof handler,'function','NPC lifecycle typed command is registered');
 const state={t:500,rel:{'npc:mina':{name:'Mina',status:'Active'}},npcRecords:{'npc:mina':{id:'npc:mina',name:'Mina',status:'Active',history:'Earlier entry'}},worldSim:{events:[],totalEvents:0}};
@@ -29,3 +42,6 @@ console.log('PASS J4.4 duplicate NPC dossier creation is rejected');
 console.log('PASS J4.4 NPC lifecycle typed command updates dossier, bond status, history, and world chronicle');
 console.log('PASS J4.4 invalid NPC lifecycle command is rejected without mutation');
 console.log('PASS J4.4 progression breakthrough lifecycle command updates canonical progression data');
+
+console.log('PASS J4.4 NPC dossier update typed command synchronizes dossier, development, and simulation profile');
+console.log('PASS J4.4 unsupported NPC dossier fields are rejected without mutation');
