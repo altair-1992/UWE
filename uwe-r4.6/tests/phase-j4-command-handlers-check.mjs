@@ -84,3 +84,5 @@ assert.equal(conflict.inventory.items.length,0,'item identity conflicts roll bac
 console.log('PASS J4 typed character, location, inventory, economy and relationship handlers');
 console.log('PASS J4 mixed command batches commit atomically and replay exactly once');
 console.log('PASS J4 unknown operations and conflicting IDs fail closed without partial state mutation');
+
+assert.ok(read('main.js').includes('//@include engine/campaign-command-handlers.js'),'typed domain handlers are included in the standalone build');
