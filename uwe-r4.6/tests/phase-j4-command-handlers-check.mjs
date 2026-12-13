@@ -58,7 +58,8 @@ const operations=[
   {type:'character.cheat_stage_advance',payload:{stage:'Awakening'}},
   {type:'style.name_add',payload:{name:'Greyhaven'}},
   {type:'relationship.bond_upsert',payload:{name:'Ilyra Venn',role:'ally',affectionDelta:4,trustDelta:6,note:'Trusted scout',family:{name:'Tarin Venn',relation:'sibling'}}},
-  {type:'relationship.bond_upsert',payload:{name:'Selene Ardent',role:'spouse'}}
+  {type:'relationship.bond_upsert',payload:{name:'Selene Ardent',role:'spouse'}},
+  {type:'family.child_add',payload:{name:'Ari Venn',age:4,aptitude:'Awakening'}}
 ];
 const queued=api.queueCampaignEvent(world,{id:'event:gameplay-turn-50',type:'gameplay.patch',minute:50,actorId:'character:protagonist',participantIds:['character:protagonist'],visibility:'private',consequence:{type:'gameplay.patch.batch',payload:{operations}}});
 assert.equal(queued.ok,true);
@@ -96,6 +97,11 @@ assert.equal(world.rgs.socialDynamicsById['character:protagonist|npc:ilyra-venn'
 assert.equal(world.entityWriteOutbox.length,2);
 assert.equal(world.rgs.relationshipsById['bond_selene-ardent'].type,'spouse');
 assert.equal(world.family.spouses[0].entityId,'npc:selene-ardent');
+assert.equal(world.family.children[0].entityId,'npc:ari-venn');
+assert.equal(world.family.children[0].age,4);
+assert.equal(world.rgs.parentageById['family_parentage_ari-venn'].type,'social');
+assert.equal(world.rgs.parentageById['family_parentage_ari-venn'].geneticContribution,false);
+assert.equal(world.entityWriteOutbox.length,3);
 assert.equal(world.campaignEvents.history[0].status,'applied');
 assert.equal(api.processCampaignEvent(world,'event:gameplay-turn-50').duplicate,true);
 assert.equal(world.char.xp,25,'replaying the same batch must not repeat character effects');
