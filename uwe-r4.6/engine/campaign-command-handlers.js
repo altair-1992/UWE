@@ -36,7 +36,10 @@ function registerUweCampaignCommandHandlers() {
   registerCampaignEventHandler('atlas.place_register',(S,event)=>{
     const name=campaignCommandText(event.consequence.payload.name,120);
     if(!name||typeof registerAtlasPlace!=='function')return {ok:false,reason:'invalid_place'};
-    const place=registerAtlasPlace(S,{name,parentId:campaignCommandText(event.consequence.payload.parentId,120),visited:event.consequence.payload.visited!==false});
+    let parentId=campaignCommandText(event.consequence.payload.parentId,120);
+    const parentName=campaignCommandText(event.consequence.payload.parentName,120);
+    if(parentName){const parent=registerAtlasPlace(S,{name:parentName,visited:true});if(!parent)return {ok:false,reason:'parent_place_registration_failed'};parentId=parent.id;}
+    const place=registerAtlasPlace(S,{name,parentId,visited:event.consequence.payload.visited!==false});
     if(!place)return {ok:false,reason:'place_registration_failed'};
     if(event.consequence.payload.setCurrent!==false&&S.char)S.char.loc=place.name;
     return {ok:true,applied:true,placeId:place.id,name:place.name};
@@ -47,12 +50,12 @@ function registerUweCampaignCommandHandlers() {
     if(!S.inventory||typeof S.inventory!=='object')S.inventory={items:[],techniques:[]};
     if(!Array.isArray(S.inventory.items))S.inventory.items=[];
     const id=campaignCommandText(payload.id,180)||('item:'+event.id);
-    const existing=S.inventory.items.find(item=>item?.id===id);
-    if(existing)return existing.name===name?{ok:true,duplicate:true,itemId:id}:{ok:false,reason:'item_id_conflict'};
-    const quantity=Math.floor(campaignCommandNumber(payload.quantity,1,999)??1);
-    const item={id,name,category:campaignCommandText(payload.category,60)||'Miscellaneous',description:campaignCommandText(payload.description,500),quantity,powerBonus:campaignCommandNumber(payload.powerBonus,0,1000)??0};
+    const existing=S.inventory.items.find(item=>item?.id===id||String(item?.name||'').toLowerCase()===name.toLowerCase());
+    if(existing)return String(existing.name||'').toLowerCase()===name.toLowerCase()?{ok:true,duplicate:true,itemId:existing.id||id,name}:{ok:false,reason:'item_id_conflict'};
+    const quantity=Math.floor(campaignCommandNumber(payload.qty??payload.quantity,1,9999)??1);
+    const item={id,name,category:campaignCommandText(payload.category,60)||'Miscellaneous',description:campaignCommandText(payload.description,500),qty:quantity,powerBonus:campaignCommandNumber(payload.powerBonus,-10000,10000)??5,equipped:payload.equipped===true};
     S.inventory.items.push(item);
-    return {ok:true,applied:true,itemId:id};
+    return {ok:true,applied:true,itemId:id,name};
   });
   registerCampaignEventHandler('inventory.technique_add',(S,event)=>{
     const payload=event.consequence.payload||{},name=campaignCommandText(payload.name,120);
@@ -60,10 +63,10 @@ function registerUweCampaignCommandHandlers() {
     if(!S.inventory||typeof S.inventory!=='object')S.inventory={items:[],techniques:[]};
     if(!Array.isArray(S.inventory.techniques))S.inventory.techniques=[];
     const id=campaignCommandText(payload.id,180)||('technique:'+event.id);
-    const existing=S.inventory.techniques.find(item=>item?.id===id);
-    if(existing)return existing.name===name?{ok:true,duplicate:true,techniqueId:id}:{ok:false,reason:'technique_id_conflict'};
-    S.inventory.techniques.push({id,name,description:campaignCommandText(payload.description,500),rank:campaignCommandText(payload.rank,40)||'Unranked',mastery:campaignCommandNumber(payload.mastery,0,100)??0});
-    return {ok:true,applied:true,techniqueId:id};
+    const existing=S.inventory.techniques.find(item=>item?.id===id||String(item?.name||'').toLowerCase()===name.toLowerCase());
+    if(existing)return String(existing.name||'').toLowerCase()===name.toLowerCase()?{ok:true,duplicate:true,techniqueId:existing.id||id,name}:{ok:false,reason:'technique_id_conflict'};
+    S.inventory.techniques.push({id,name,description:campaignCommandText(payload.description,500),kind:campaignCommandText(payload.kind,40)||'Art',rank:campaignCommandText(payload.rank,40)||'Tier I',mastery:campaignCommandNumber(payload.mastery,0,10000)??1,powerBonus:campaignCommandNumber(payload.powerBonus,-10000,10000)??8});
+    return {ok:true,applied:true,techniqueId:id,name};
   });
   registerCampaignEventHandler('economy.market_mood',(S,event)=>{
     const mood=campaignCommandText(event.consequence.payload.mood,80);
