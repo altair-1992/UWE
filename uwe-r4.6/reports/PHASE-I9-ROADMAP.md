@@ -32,11 +32,11 @@ Provide one trustworthy final review of the campaign candidate before launch. Su
 | Increment | Scope | Exit evidence |
 |---|---|---|
 | I9.1 | Audit review, shared validation, pure candidate construction and transactional launch. | **Baseline recorded** above. |
-| I9.2 | Expand review summary and show blocking errors separately from warnings/compatibility notes. | **Implemented**: review now shows launch preflight issues and adds party, affiliations, relationships, advantages, resources/assets and narrative preferences to the candidate summary. UI contract added; CI pending. |
-| I9.3 | Consolidate launch preflight for composition, starting context, advantages, party, progression and narrative preferences. | **Shared validation expanded** to include world-composition/narrative compatibility issues; candidate builder still rejects blocking errors before commit. Acceptance test added; CI pending. |
-| I9.4 | Harden launch transaction with draft persistence, duplicate-submission guard and rollback guarantees. | **Implemented**: latest draft is persisted before candidate creation; duplicate launches are guarded; durable records commit before in-memory state and prior records/state/undo history are restored on persistence failure. Contract test added; CI pending. |
-| I9.5 | Verify backup/export/import, save/load, autosave and draft recovery around failed/aborted launch. | Lifecycle acceptance preserves the draft and active campaign across simulated failure. |
-| I9.6 | Guided/Custom/AI-assisted review parity and standalone launch acceptance. | UI contract, headless smoke, IndexedDB transaction/reconnect and source packaging pass together. |
+| I9.2 | Expand review summary and show blocking errors separately from warnings/compatibility notes. | **Implemented and CI-verified**: review shows blockers and warnings in separate groups and summarizes party, affiliations, relationships, structured and legacy abilities, resources/assets, narrative preferences and opening context. |
+| I9.3 | Consolidate launch preflight for composition, starting context, advantages, party, progression and narrative preferences. | **CI-verified** shared validation includes world-composition/narrative compatibility; candidate builder rejects blocking errors before commit. |
+| I9.4 | Harden launch transaction with draft persistence, duplicate-submission guard and rollback guarantees. | **CI-verified** dynamic transaction tests cover pre-launch draft persistence, durable-before-memory commit order, duplicate-submit protection and rollback of records/state/undo history. |
+| I9.5 | Verify backup/export/import, save/load, autosave and draft recovery around failed/aborted launch. | **CI-verified** simulated post-commit failure restores the previous campaign while the latest CreationDraft remains persisted and recoverable. Existing save/export/import and autosave suites remain in the full pipeline. |
+| I9.6 | Guided/Custom/AI-assisted review parity and standalone launch acceptance. | Shared-draft review parity contract added; final UI/build/smoke/package acceptance pending current workflow run. |
 
 ## Invariants
 
@@ -60,3 +60,10 @@ I9 is complete only when review displays the whole candidate and all validation 
 - Final review now displays blockers separately from non-blocking warnings and includes the party, affiliations, relationships, structured advantages, starting resources/assets and narrative preferences.
 - `validateCreationDraft()` now includes world-composition compatibility and narrative preference issues, so review can expose warnings before launch rather than hiding them in a candidate-builder error.
 - Launch persists the latest draft first, ignores duplicate submissions while pending, commits campaign records before in-memory state, and retains the existing rollback path for records/state/undo history.
+
+
+## Latest continuation batch
+
+- Review validation now displays blockers and non-blocking warnings in separate sections and includes all legacy and structured starting features.
+- Added dynamic launch transaction tests for successful commit order, post-commit failure rollback, draft recoverability and duplicate-submit protection.
+- Guided/Custom/AI-assisted review parity is covered by the final I9 UI contract.
