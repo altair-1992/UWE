@@ -85,7 +85,7 @@ assert.equal(rollback.campaignEvents.history[0].status,'rejected');
 
 const unknown=state();
 api.queueCampaignEvent(unknown,{id:'event:unknown-operation',type:'gameplay.patch',minute:50,consequence:{type:'gameplay.patch.batch',payload:{operations:[{type:'unknown.domain.change',payload:{}}]}}});
-assert.equal(api.processCampaignEvent(unknown,'event:unknown-operation').reason,'operation_rejected');
+assert.equal(api.processCampaignEvent(unknown,'event:unknown-operation').reason,'unknown_operation');
 assert.equal(unknown.char.xp,10);
 
 const conflict=state();
