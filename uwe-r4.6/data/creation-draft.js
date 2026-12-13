@@ -90,6 +90,15 @@ function normalizeCreationDraft(raw, preset) {
       })) : {};
   out.worldComposition.narrativeStyles = Array.isArray(out.worldComposition.narrativeStyles) ? [...new Set(out.worldComposition.narrativeStyles.map(String))].slice(0,12) : [];
   out.worldComposition.narrativeControls = out.worldComposition.narrativeControls && typeof out.worldComposition.narrativeControls === 'object' ? Object.fromEntries(Object.entries(out.worldComposition.narrativeControls).filter(([key,value]) => /^[a-zA-Z][a-zA-Z0-9_]{0,39}$/.test(key) && Number.isFinite(Number(value))).slice(0,40).map(([key,value]) => [key,Math.max(0,Math.min(100,Number(value)))])) : {};
+  const rawNarrativePreferences=input.worldComposition?.narrativePreferences&&typeof input.worldComposition.narrativePreferences==='object'&&!Array.isArray(input.worldComposition.narrativePreferences)?input.worldComposition.narrativePreferences:{};
+  const defaultNarrativeContent={violence:'moderate',romance:'fade_to_black',horror:'atmospheric',language:'natural'};
+  out.worldComposition.narrativePreferences={
+    perspective:'second_person',tense:'present',viewpoint:'protagonist_limited',dialogueStyle:'natural',playerAgency:'strict',
+    content:{...defaultNarrativeContent},
+    avoidThemes:[],notes:'',
+    ...clone(rawNarrativePreferences),
+    content:rawNarrativePreferences.content===undefined?defaultNarrativeContent:(rawNarrativePreferences.content&&typeof rawNarrativePreferences.content==='object'&&!Array.isArray(rawNarrativePreferences.content)?{...defaultNarrativeContent,...clone(rawNarrativePreferences.content)}:clone(rawNarrativePreferences.content))
+  };
   out.partyConfiguration = typeof UWE_PARTY_CONFIGURATIONS !== 'undefined' && Object.prototype.hasOwnProperty.call(UWE_PARTY_CONFIGURATIONS, input.partyConfiguration) ? input.partyConfiguration : 'single';
   out.quickStartGenerated = input.quickStartGenerated === true;
   out.characterArchetypes = Array.isArray(input.characterArchetypes) ? [...new Set(input.characterArchetypes.map(String))].slice(0,20) : (input.archetype ? [String(input.archetype).toLowerCase().replace(/[^a-z0-9]+/g,'_')] : []);
