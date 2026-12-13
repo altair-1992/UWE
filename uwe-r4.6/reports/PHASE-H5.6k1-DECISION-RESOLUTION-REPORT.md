@@ -58,3 +58,8 @@ This phase resolves missing decision slots with complete, standardized proposals
 
 ## Validation
 See `PHASE-H5.6k1-TEST-SUMMARY.txt` for exact test and file counts. Browser and physical Android acceptance testing were not performed.
+
+
+## Subsequent CI acceptance update (2026-12-13)
+
+The H5 regression runner passed this decision-resolution test in workflow `49070144325`; the full H5 suite passed 27/27. The 1,359 generated completion packages retain their review flags and remain ineligible for campaign activation until explicitly reviewed. No source migration payloads or source hashes were rewritten.
