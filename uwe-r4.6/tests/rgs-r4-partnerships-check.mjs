@@ -64,7 +64,7 @@ assert.equal(S.rgs.relationshipsById['secret-betrothal'].publicRecognition.statu
 
 // Existing campaign relationship editor exposes the R4.1 lifecycle and recognition controls.
 assert.match(editorSource, /commitSocialMutation\('relationship\.create'/);
-assert.match(editorSource, /rgsChangePartnershipStatus\(this.state/);
+assert.match(editorSource, /commitSocialMutation\('relationship\.partnership_status'/);
 assert.match(editorSource, /Partnership status: separated, former \(divorced \/ ended\), annulled/);
 assert.match(stateSource, /'spouse', 'romantic', 'betrothed'/);
 assert.match(stateSource, /'spouse', 'romantic', 'betrothed', 'sibling'/);
