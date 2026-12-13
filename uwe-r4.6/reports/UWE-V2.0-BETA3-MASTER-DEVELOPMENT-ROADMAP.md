@@ -209,6 +209,8 @@ Beta 3 should make the created world behave as a coherent, evolving simulation. 
 
 ### Phase J — Gameplay architecture and campaign-state integration
 
+**Status:** J1 source audit baseline recorded; J1–J4 implementation not yet started. See reports/PHASE-J-ROADMAP.md.
+
 **Goal:** establish the authoritative runtime model that connects existing systems.
 
 - **J1 Authoritative campaign state:** define canonical campaign state, system-owned state modules, validation boundaries, derived projections, event history and versioned save compatibility.
