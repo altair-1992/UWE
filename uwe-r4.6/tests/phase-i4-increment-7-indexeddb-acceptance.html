@@ -174,7 +174,7 @@ async function run(){
   assert((await readAll('ents')).some(x=>x.id==='npc-before'),'Failed replacement preserved original entities.');
   assert((await readAll('codex')).some(x=>x.id==='lore-before'),'Failed replacement preserved original codex.');
   assert((await readAll('kv')).find(x=>x.k==='state')?.v?.campaign==='before','Failed replacement preserved original campaign state.');
-  const startingSituationState={campaign:'after',char:{loc:'Greyhaven',res:{currency_coin:125},characterProfile:{affiliations:[{id:'aff-northwatch',name:'Northwatch Guild',role:'Senior Scout'}],relationships:[{id:'rel-tamsin',targetCharacterId:'character:companion-1'}],resources:{entries:[{id:'resource:coins',name:'Silver Crowns',kind:'currency',quantity:1,amount:'125'},{id:'resource:mill',name:'Old Mill',kind:'asset',quantity:1,income:'10',upkeep:'2'}]}}},atlas:{places:{start:{region:'North March',danger:'High'}}},economy:{assets:[{id:'resource:mill',name:'Old Mill',incomePerCycle:10,upkeepPerCycle:2}]},inventory:{items:[{id:'resource:signet',name:'Guild Signet',kind:'possession'}]}};
+  const startingSituationState={campaign:'after',char:{loc:'Greyhaven',res:{currency_coin:125},characterProfile:{affiliations:[{id:'aff-northwatch',name:'Northwatch Guild',role:'Senior Scout'}],relationships:[{id:'rel-tamsin',targetCharacterId:'character:companion-1'}],specialAdvantages:[{id:'adv-soul-brand',definitionId:'custom_soul_brand',name:'Soul Brand',category:'spiritual',startingStage:'Dormant',overrides:{restriction:'Requires consent'}}],resources:{entries:[{id:'resource:coins',name:'Silver Crowns',kind:'currency',quantity:1,amount:'125'},{id:'resource:mill',name:'Old Mill',kind:'asset',quantity:1,income:'10',upkeep:'2'}]}}},atlas:{places:{start:{region:'North March',danger:'High'}}},economy:{assets:[{id:'resource:mill',name:'Old Mill',incomePerCycle:10,upkeepPerCycle:2}]},inventory:{items:[{id:'resource:signet',name:'Guild Signet',kind:'possession'}]}};
   const committed=await replaceCampaignData({turns:[{id:'turn-after',text:'new turn'}],ents:[{id:'npc-after',name:'New NPC'}],codex:[{id:'lore-after',title:'New lore'}]},startingSituationState, {}, 0);
   assert(committed===1,'Valid campaign replacement committed and advanced campaign revision to 1.');
   assert((await readAll('turns')).length===1 && (await readAll('turns'))[0].id==='turn-after','Successful replacement replaced turns.');
@@ -185,6 +185,7 @@ async function run(){
   assert(kv.find(x=>x.k==='state')?.v?.char?.characterProfile?.affiliations?.[0]?.name==='Northwatch Guild','Starting organizational affiliations survive campaign save.');
   assert(kv.find(x=>x.k==='state')?.v?.char?.characterProfile?.relationships?.[0]?.targetCharacterId==='character:companion-1','Starting party relationships survive campaign save.');
   assert(kv.find(x=>x.k==='state')?.v?.char?.characterProfile?.resources?.entries?.[1]?.name==='Old Mill','Structured starting resources survive campaign save.');
+  assert(kv.find(x=>x.k==='state')?.v?.char?.characterProfile?.specialAdvantages?.[0]?.definitionId==='custom_soul_brand','Structured special advantages survive campaign save.');
   assert(kv.find(x=>x.k==='state')?.v?.atlas?.places?.start?.region==='North March','Starting location survives campaign save.');
   assert(kv.find(x=>x.k==='cfg')?.v?.theme==='dark','Unrelated settings key was preserved.');
   assert(kv.find(x=>x.k==='campaignRevision')?.v===1,'Campaign replacement revision advanced atomically.');
@@ -196,6 +197,7 @@ async function run(){
   const turnsAfterRestart=await readAll('turns');const stateAfterRestart=(await readAll('kv')).find(x=>x.k==='state');
   assert(turnsAfterRestart[0]?.id==='turn-after' && stateAfterRestart?.v?.campaign==='after','Committed campaign survives closing and reopening the database connection.');
   assert(stateAfterRestart?.v?.char?.characterProfile?.affiliations?.[0]?.name==='Northwatch Guild' && stateAfterRestart?.v?.char?.characterProfile?.resources?.entries?.[1]?.name==='Old Mill','Starting affiliations and resources survive IndexedDB reconnect and reload.');
+  assert(stateAfterRestart?.v?.char?.characterProfile?.specialAdvantages?.[0]?.name==='Soul Brand','Special advantages survive IndexedDB reconnect and reload.');
   status.className='status pass';status.textContent='All browser IndexedDB acceptance checks passed.';
   log('RESULT: PASS — native IndexedDB transaction abort, atomic replacement, unrelated-key preservation, and reconnect persistence verified.');
  }catch(error){status.className='status fail';status.textContent='Acceptance test failed: '+(error?.message||String(error));log('FAIL '+(error?.stack||error));}
