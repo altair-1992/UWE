@@ -102,6 +102,8 @@ function registerUweCampaignCommandHandlers() {
     const socialEffects={};if(delta(payload.affectionDelta))socialEffects.affectionDelta=delta(payload.affectionDelta);if(delta(payload.trustDelta))socialEffects.trustDelta=delta(payload.trustDelta);
     if(Object.keys(socialEffects).length){const social=rgsApplySocialEffects(S,{fromCharacterId:'character:protagonist',toCharacterId:npcId,effects:socialEffects,sourceEventId:event.id},{timestamp:Number(S.t)||event.minute||0});if(!social?.ok)return {ok:false,reason:social?.reason||'bond_social_effect_failed'};}
     if((activeRole==='wife'||activeRole==='spouse')&&typeof syncSpouseRecord==='function')syncSpouseRecord(S,npcId,name,activeRole==='wife'?'Wife':'Spouse');
+    if(!Array.isArray(S.entityWriteOutbox))S.entityWriteOutbox=[];
+    if(!S.entityWriteOutbox.some(item=>item?.id===npcId))S.entityWriteOutbox.push({id:npcId,type:'npc',name:S.rel[npcId].name,eventId:event.id});
     let familyTieId='';
     if(payload.family&&typeof ensureFamilyTie==='function')familyTieId=ensureFamilyTie(S,npcId,payload.family)||'';
     return {ok:true,applied:true,npcId,name,role:activeRole,relationshipId,familyTieId};
