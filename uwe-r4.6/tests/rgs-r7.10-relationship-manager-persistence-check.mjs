@@ -29,6 +29,15 @@ let saveCount=0,failSave=false;
 const notices=[];
 const calls=[];
 const app={state,async save(){saveCount++;if(failSave)throw new Error('storage quota exceeded');}};
+app.commitRgsMutation=(type,payload)=>{
+ if(type==='relationship.create')return createRelationship(app.state,payload);
+ if(type==='relationship.update')return updateRelationship(app.state,payload.relationshipId,payload.changes);
+ if(type==='relationship.end')return endRelationship(app.state,payload.relationshipId);
+ if(type==='parentage.create')return createParentage(app.state,payload);
+ if(type==='parentage.update')return updateParentage(app.state,payload.parentageId,payload.changes);
+ if(type==='parentage.end')return endParentage(app.state,payload.parentageId);
+ return {ok:false,reason:'unsupported'};
+};
 const clone=value=>structuredClone(value);
 const notify=(...args)=>notices.push(args);
 const resolve=(_s,id)=>['character:protagonist','npc:friend'].includes(id)?{ok:true,id}:{ok:false,reason:'missing'};
@@ -99,9 +108,7 @@ assert.equal(JSON.stringify(app.state),before,'failed save restores complete pre
 assert.ok(notices.some(x=>String(x[0]).includes('unsaved change was rolled back')),'failed save reports rollback');
 assert.equal(activeCount(app.state.rgs.relationshipsById),1,'failed relationship creation leaves no unsaved record');
 
-for(const action of ['rgsCreateRelationship','rgsUpdateRelationship','rgsEndRelationship','rgsCreateParentage','rgsUpdateParentage','rgsEndParentage']){
- assert.ok(source.includes(action),'manager uses canonical operation '+action);
-}
+assert.ok(source.includes('commitRgsMutation(mutationType,payload,focusId'),'manager routes edits through campaign transactions');
 assert.ok(source.includes('await this.save()'),'manager persists successful RGS operations');
 assert.ok(source.includes('this.state=snapshot'),'manager rolls back failed persistence');
 assert.ok(main.includes('//@include app/rgs-relationship-manager.js'),'manager is included in application bundle');

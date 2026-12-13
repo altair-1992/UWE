@@ -37,6 +37,26 @@ const context={
  rgsCorrectRumour:(s,input,options)=>{calls.push({kind:'correctRumour',input,options});return{ok:true};},
  rgsRetractRumour:(s,input,options)=>{calls.push({kind:'retractRumour',input,options});return{ok:true};}
 };
+context.app.asyncSave = true;
+context.app.save = async()=>true;
+context.app.commitRgsMutation=(type,payload,actorId)=>{
+ const options={actorCharacterId:actorId,timestamp:S.t};
+ const map={
+  'knowledge.set':()=>context.rgsSetKnowledge(S,payload,options),
+  'evidence.record':()=>context.rgsRecordEvidence(S,payload,options),
+  'evidence.share':()=>context.rgsShareEvidence(S,payload,options),
+  'parentage.claim':()=>context.rgsCreateParentageClaim(S,payload,options),
+  'parentage.dispute':()=>context.rgsDisputeParentage(S,payload.parentageId,payload,options),
+  'parentage.claim_resolve':()=>context.rgsResolveParentageClaim(S,payload.claimId,payload.decision,options),
+  'parentage.discovery':()=>context.rgsRecordParentageDiscovery(S,payload,options),
+  'rumour.create':()=>context.rgsCreateRumour(S,payload,options),
+  'rumour.transmit':()=>context.rgsTransmitRumour(S,payload,options),
+  'rumour.status':()=>context.rgsUpdateRumourStatus(S,payload.rumourId,payload.status,options),
+  'rumour.correct':()=>context.rgsCorrectRumour(S,payload,options),
+  'rumour.retract':()=>context.rgsRetractRumour(S,payload,options)
+ };
+ return map[type]?.()||{ok:false};
+};
 new Function(...Object.keys(context),source)(...Object.values(context));
 context.app.openRgsKnowledgeEvidenceManager('character:protagonist');
 function find(root,label){if(root.tag==='button'&&root.textContent===label)return root;for(const x of root.children){const found=find(x,label);if(found)return found;}return null;}
