@@ -1,5 +1,37 @@
 // Curated world-modifier presets. These are a convenience layer over the canonical
 // modifier registry; they do not replace foundations, legacy variants or modifier data.
+// Variant-to-modifier recommendations are suggestions only. Changing a variant never
+// silently replaces a user's existing modifier selection.
+const UWE_VARIANT_MODIFIER_PRESET_DEFAULTS = {
+  post_apocalyptic:'monster_apocalypse',isekai:'high_magic',cultivation:'cultivation_world',wuxia:'cultivation_world',
+  urban_fantasy:'high_magic',scifi:'technological_advancement',medieval:'political_intrigue',grimdark:'dark_fantasy',
+  system_gates:'monster_apocalypse',tower_trials:'high_magic',seafaring:'balanced_world',time_timelines:'balanced_world',shounen:'high_magic'
+};
+const UWE_VARIANT_MODIFIER_PRESET_OVERRIDES = {
+  'post_apocalyptic:alien':'technological_advancement','post_apocalyptic:resource_wars':'political_intrigue','post_apocalyptic:eco_collapse':'balanced_world','post_apocalyptic:cryo_revival':'technological_advancement',
+  'isekai:slowlife':'balanced_world','isekai:villain_reincarnation':'political_intrigue','isekai:demon_lord':'dark_fantasy','isekai:merchant_reincarnation':'political_intrigue','isekai:frontier_settler':'balanced_world','isekai:divine_chosen':'divine_conflict',
+  'cultivation:demonic_path':'dark_fantasy','cultivation:hidden_realm':'mythological_world','cultivation:qi_deviation':'dark_fantasy','cultivation:tribulation_breakthrough':'divine_conflict','cultivation:sect_war':'political_intrigue','cultivation:modern_cultivation':'high_magic',
+  'wuxia:beggar_gang':'political_intrigue','wuxia:oath_blade':'dark_fantasy','wuxia:mountain_hermit':'balanced_world','wuxia:jianghu_dispatch':'political_intrigue',
+  'urban_fantasy:night_court':'political_intrigue','urban_fantasy:veil_hunter':'dark_fantasy','urban_fantasy:covens_war':'political_intrigue','urban_fantasy:midnight_detective':'dark_fantasy','urban_fantasy:veil_horror':'dark_fantasy','urban_fantasy:cold_case_detective':'balanced_world','urban_fantasy:veil_exorcist':'divine_conflict',
+  'scifi:corp_agent':'political_intrigue','scifi:rim_smuggler':'balanced_world','scifi:drift_colonist':'balanced_world','scifi:android_witness':'technological_advancement','scifi:station_commander':'technological_advancement',
+  'medieval:hedge_knight':'balanced_world','medieval:royal_inquisitor':'divine_conflict','medieval:court_spymaster':'political_intrigue','medieval:monk_scribe':'balanced_world','medieval:wandering_minstrel':'balanced_world','medieval:blacksmith_guildmaster':'balanced_world','medieval:forest_outlaw':'dark_fantasy','medieval:templar_knight':'divine_conflict','medieval:village_healer':'balanced_world','medieval:merchant_prince':'political_intrigue','medieval:grave_robber':'dark_fantasy','medieval:high_fantasy':'mythological_world',
+  'grimdark:relic_inquisitor':'divine_conflict','grimdark:ash_reaver':'dark_fantasy','grimdark:iron_inquisitor':'dark_fantasy','grimdark:plague_doctor':'dark_fantasy',
+  'system_gates:shadow_sovereign':'dark_fantasy','system_gates:hunters_academy':'high_magic','system_gates:guild_war':'political_intrigue',
+  'tower_trials:sponsor_backed':'political_intrigue','tower_trials:floor_guardian':'monster_apocalypse','tower_trials:team_synergy':'balanced_world','tower_trials:patron_favored':'divine_conflict',
+  'seafaring:pirate_code':'political_intrigue','seafaring:navy_privateer':'political_intrigue','seafaring:sea_witch':'mythological_world',
+  'time_timelines:paradox_self':'mythological_world','time_timelines:timeline_split':'mythological_world',
+  'shounen:club_rival':'balanced_world','shounen:power_of_friendship':'balanced_world','shounen:academy_tournament':'high_magic','shounen:awakening_prodigy':'high_magic','shounen:vmmorpg':'technological_advancement'
+};
+function getUweRecommendedModifierPresetForVariant(mainPresetId,variantId) {
+  const mainId=String(mainPresetId||''),variant=String(variantId||'');
+  if(!variant||variant==='Standard'||variant==='standard')return null;
+  const presetId=UWE_VARIANT_MODIFIER_PRESET_OVERRIDES[`${mainId}:${variant}`]||UWE_VARIANT_MODIFIER_PRESET_DEFAULTS[mainId]||'';
+  const preset=presetId?getUweWorldModifierPreset(presetId):null;
+  if(!preset)return null;
+  const variantRecord=typeof getVariant==='function'?getVariant(mainId,variant):null;
+  return {presetId:preset.id,preset,variantId:variant,variantName:variantRecord?.name||variant.replace(/_/g,' '),reason:`Suggested for ${variantRecord?.name||variant.replace(/_/g,' ')}. ${preset.description}`};
+}
+
 const UWE_WORLD_MODIFIER_PRESET_STORAGE_KEY = 'uwe_custom_world_modifier_presets_v1';
 const UWE_WORLD_MODIFIER_PRESET_SCHEMA_VERSION = 1;
 
