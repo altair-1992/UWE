@@ -1,7 +1,7 @@
 # Phase J — Gameplay Architecture and Campaign-State Integration
 
 **Branch:** src-r4.6  
-**Status:** J1 audit baseline recorded; canonical state ownership metadata and schema version 1 implemented; CI acceptance pending.
+**Status:** J1 implementation in place; J2.1–J2.2 shared calendar service implemented; automated acceptance pending.
 
 ## Objective
 
@@ -41,7 +41,7 @@ Establish one authoritative runtime model that connects the existing character, 
 | Increment | Scope | Exit evidence |
 |---|---|---|
 | J1 | Authoritative campaign state: canonical namespaces, system-owned state modules, validation boundaries, derived projections, event history and versioned save compatibility. | **Implemented in the first increment**: root S remains canonical; ownership/projection metadata added; campaignStateVersion=1 is normalized and future versions fail closed; normalizeState enforces the read-only contract validator. CI acceptance pending. |
-| J2 | Universal time and calendar: date/time, calendars, schedules, aging, travel duration, seasons and scheduled events. | One monotonic minute source; deterministic conversion and scheduling tests; no duplicate clock authority. |
+| J2 | Universal time and calendar: date/time, calendars, schedules, aging, travel duration, seasons and scheduled events. | **Initial implementation added**: shared pure calendar service; duration parsing, clock formatting, protagonist/NPC aging, NPC day periods and catch-up budget now use campaign calendar parameters. Custom calendar contract test added; CI pending. |
 | J3 | Event and consequence engine: event identity, participants, preconditions, consequences, visibility, history and deterministic application. | Idempotent event application, causal links, viewer-safe projections and replay/reload tests. |
 | J4 | System integration contracts: characters, relationships, organizations, locations, economy, progression and world events exchange validated changes. | Contract tests for accepted/rejected commands, transaction boundaries and cross-system consequences. |
 
@@ -89,6 +89,14 @@ Phase J is complete only when one canonical state/clock contract is documented a
 - No common pure helper converts elapsed minutes to a calendar date, day-of-year, optional month/season or schedule occurrence.
 - NPC and protagonist aging already share the same conceptual calendar formula but duplicate its implementation.
 - No universal schedule occurrence contract exists for travel, NPC routines and world events.
+
+### J2 implementation update
+
+- Added engine/time-service.js as a pure calendar service. It reads the existing campaign calendar and never stores or advances campaign time.
+- Centralized elapsed-year conversion for protagonist and NPC aging.
+- Added optional month and season interpretation, custom minutes-per-hour formatting, calendar-aware duration conversion, four equal day-period windows, daily schedule occurrence calculation and catch-up budget calculation.
+- Routed formatClock, estimateStepMins, NPC age/period logic and bounded world-simulation catch-up through the shared service. Existing 1,440-minute/60-minute-hour/365-day worlds retain their previous behavior.
+- Added phase-j2-time-calendar-check.mjs covering custom calendar date/month/season boundaries, durations, aging, clock formatting, schedule determinism and catch-up budgets.
 
 ### J2 implementation order
 
