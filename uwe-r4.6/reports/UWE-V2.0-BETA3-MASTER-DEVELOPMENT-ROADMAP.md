@@ -28,10 +28,10 @@ The following is a working status assessment based on the latest project handoff
 
 | Area | Working status | Remaining gate |
 |---|---|---|
-| Phase H — modular content/library migration | H5.6 work substantially progressed | Final catalog activation, parity, dependency, provenance and integration acceptance |
-| Phase I — Creation Studio redesign | I1–I9 and B2-I2 implementation and automated acceptance complete on `src-r4.6`; all ten semantic Creation Studio stages and variant-specific modifier recommendations are regression-protected | Proceed to B2-R relationship-system acceptance; H final integration and physical-device/WebView/live-provider checks remain external release gates |
+| Phase H — modular content/library migration | H5.1–H5.6 automated migration/integration accepted; 27 H regression tests pass, 172 authored packages are schema/hash/dependency validated and catalogued as experimental | Campaign-specific package approval/activation, full-browser UI, Android/WebView and long-duration balance checks remain external release gates |
+| Phase I — Creation Studio redesign | I1–I9 and B2-I2 implementation and automated acceptance complete on `src-r4.6`; all ten semantic stages and variant-specific modifier recommendations are regression-protected | Proceed to Beta 2 release-candidate integration; physical-device/WebView and live-provider checks remain external release gates |
 | Phase R — relationship systems | R0–R8 implementation and 35/35 discovered RGS Node regression tests pass on src-r4.6; RGS regression is now a blocking CI gate | Full-browser Link Party Member acceptance, historical owner-save migration, Android/WebView and live-provider privacy checks remain external release gates |
-| Beta 2 integration | Not release-ready until H, I and R gates close | Integrated campaign creation, persistence, compatibility and release candidate validation |
+| Beta 2 integration | H, I and R automated acceptance gates closed; H catalog remains experimental until context-specific approval | Integrated campaign creation, per-package activation approval, historical-save compatibility, full-browser/mobile and live-provider release validation |
 | Beta 3 gameplay redesign | Proposed; not yet an implementation claim | Confirm architecture and implement phases J–U in dependency order |
 
 ### Phase I semantic stages
@@ -53,18 +53,15 @@ The stage model must own its own data, validation, completion state and navigati
 
 ## 3. Beta 2 completion plan
 
-### B2-H — Phase H final library integration
+### B2-H — Phase H final library integration — AUTOMATED ACCEPTANCE CLOSED
 
-Close the remaining library migration and integration work:
+- All 27 discovered H5 migration/schema/package tests pass in blocking CI; the presentation JSON Schema test validates 225 packages with 0 errors.
+- The 172 authored H5.6 packages have stable descriptors, payload hashes, source provenance, validated category schemas, resolved dependencies and declared references.
+- All 3,827 mechanical decision slots are resolved; generated legacy completions remain explicitly review-gated.
+- 172 authored packages remain experimental, 0 are canonical active and 0 are campaign-selectable by default. This is deliberate: promotion requires campaign context, explicit review approval and supported runtime handlers; no blanket activation is permitted.
+- See reports/B2-H-LIBRARY-INTEGRATION-ACCEPTANCE.md and reports/PHASE-H5.6l-CONTENT-INTEGRATION-REPORT.md.
 
-- Verify intended runtime content is discoverable through validated registries.
-- Confirm package/catalog activation safeguards and dependency resolution.
-- Check cross-library references and missing-reference reporting.
-- Verify content parity against the legacy source and document intentional differences.
-- Preserve provenance, migration traceability and stable identifiers.
-- Run integration tests across all migrated libraries and legacy compatibility paths.
-
-**Exit criteria:** no unexplained content loss; no unresolved required dependencies; stable registry lookup; migration traceability; legacy compatibility tests pass.
+**External release gates:** approve only the packages needed by a selected campaign, then verify full-browser package discovery/activation, Android/WebView and long-duration campaign balance.
 
 ### B2-I — Phase I Creation Studio redesign
 
