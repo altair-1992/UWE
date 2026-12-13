@@ -368,17 +368,14 @@
         const role = BOND_TYPES.includes(roleInput.trim().toLowerCase()) ? roleInput.trim().toLowerCase() : 'acquaintance';
         const aff = Number(affInput), trust = Number(trustInput);
         if (!Number.isFinite(aff) || !Number.isFinite(trust)) { notify('Affection and trust must be numeric'); return; }
-        rel.role = role;
-        rel.manualRole = true;
-        rel.affection = cl(Math.round(aff), 0, 100);
-        rel.trust = cl(Math.round(trust), 0, 100);
-        rel.stance = stance.trim().slice(0, 100);
-        rel.notes = notes.trim().slice(0, 1200);
-        rel.status = rel.status || 'Known';
-        normalizeNpcDossiers(this.state);
-        await this.save();
-        this.paint();
-        notify(`Relationship with ${rel.name} updated`);
+        const S=this.state,snapshot=clone(S),minute=Math.max(0,Math.floor(Number(S.t)||0)),revision=Math.max(0,Number(S.campaignEvents?.revision)||0);
+        const eventId=`manual-npc-bond:${stableNameSlug(id,'npc')}:${minute}:${revision}`;
+        try{
+          const queued=queueCampaignEvent(S,{id:eventId,type:'gameplay.manual_npc_bond_update',minute,actorId:'character:protagonist',participantIds:['character:protagonist',id],visibility:'private',consequence:{type:'npc.bond_update',payload:{npcId:id,role,affection:cl(Math.round(aff),0,100),trust:cl(Math.round(trust),0,100),stance:stance.trim().slice(0,100),notes:notes.trim().slice(0,1200)}}});
+          if(!queued?.ok)throw new Error(queued?.reason||'event_queue_rejected');
+          const applied=processCampaignEvent(S,eventId);if(!applied?.ok)throw new Error(applied?.reason||'event_processing_rejected');
+          await this.save();this.paint();notify(`Relationship with ${rel.name} updated`);
+        }catch(error){this.state=snapshot;notify(`Relationship update failed: ${error?.message||error}. The change was rolled back.`,'error');}
       },
 
       // Add a link between any registered campaign characters: protagonist,

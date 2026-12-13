@@ -1,0 +1,11 @@
+import fs from 'node:fs';import path from 'node:path';import vm from 'node:vm';import assert from 'node:assert/strict';import {fileURLToPath} from 'node:url';
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..'),handlers={};
+const context={console,JSON,Math,Number,String,Object,Array,Set,Map,BOND_TYPES:['acquaintance','friend','ally','mentor','rival','enemy','spouse','romantic'],ROMANTIC_BOND_ROLES:new Set(['romantic']),formatClock:(_S,m)=>String(m),stableNameSlug:v=>String(v).toLowerCase().replace(/[^a-z0-9]+/g,'-'),registerCampaignEventHandler:(t,f)=>handlers[t]=f,rgsCreateRelationship:(S,v)=>{S.rgs.relationshipsById[v.id]=v;return {ok:true};},rgsUpdateRelationship:(S,id,v)=>{S.rgs.relationshipsById[id]={...S.rgs.relationshipsById[id],...v};return {ok:true};},rgsApplySocialEffects:(S,v)=>{S.rgs.effects.push(v);return {ok:true};},syncSpouseRecord:()=>{}};
+vm.createContext(context);vm.runInContext(fs.readFileSync(path.join(root,'engine/campaign-command-handlers.js'),'utf8'),context);
+const S={t:10,char:{id:'character:protagonist'},rel:{'npc:mina':{name:'Mina',role:'friend',affection:20,trust:30}},npcRecords:{'npc:mina':{id:'npc:mina',name:'Mina'}},rgs:{relationshipsById:{},effects:[]}};
+const event={id:'bond-1',minute:10,consequence:{payload:{npcId:'npc:mina',role:'spouse',affection:45,trust:55,stance:'Committed',notes:'Manual update'}}};
+const result=handlers['npc.bond_update'](S,event);
+assert.equal(result.ok,true);assert.equal(S.rel['npc:mina'].affection,45);assert.equal(S.rel['npc:mina'].trust,55);assert.equal(S.rel['npc:mina'].manualRole,true);assert.equal(S.rgs.relationshipsById.bond_mina.type,'spouse');assert.equal(S.rgs.effects.length,1);
+const invalid=handlers['npc.bond_update'](S,{...event,id:'bond-bad',consequence:{payload:{...event.consequence.payload,affection:101}}});
+assert.equal(invalid.ok,false);assert.equal(S.rel['npc:mina'].affection,45);
+console.log('PASS J4.4 manual NPC bond edits use typed campaign transaction, RGS edge/social journal, validation and stable IDs');

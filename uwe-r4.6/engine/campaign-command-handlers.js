@@ -88,6 +88,27 @@ function registerUweCampaignCommandHandlers() {
     if(!S.entityWriteOutbox.some(item=>item?.id===id))S.entityWriteOutbox.push({id,type:'npc',name,eventId:event.id});
     return {ok:true,applied:true,npcId:id,name};
   });
+  registerCampaignEventHandler('npc.bond_update',(S,event)=>{
+    const p=event.consequence.payload||{},id=campaignCommandText(p.npcId,180),rel=S?.rel?.[id],dossier=S?.npcRecords?.[id];
+    if(!id||!rel||!dossier||!S?.char||typeof rgsCreateRelationship!=='function'||typeof rgsUpdateRelationship!=='function'||typeof rgsApplySocialEffects!=='function')return {ok:false,reason:'invalid_npc_bond_update'};
+    const role=campaignCommandText(p.role,40).toLowerCase(),stance=campaignCommandText(p.stance,100),notes=campaignCommandText(p.notes,1200);
+    if(!Array.isArray(BOND_TYPES)||!BOND_TYPES.includes(role))return {ok:false,reason:'invalid_npc_bond_role'};
+    const affection=campaignCommandNumber(p.affection,0,100),trust=campaignCommandNumber(p.trust,0,100);
+    if(affection===null||trust===null)return {ok:false,reason:'invalid_npc_bond_score'};
+    const previousAffection=campaignCommandNumber(rel.affection,0,100)??0,previousTrust=campaignCommandNumber(rel.trust,0,100)??0;
+    const type=['wife','spouse'].includes(role)?'spouse':ROMANTIC_BOND_ROLES?.has(role)?'romantic':['ally','friend','mentor','rival','enemy'].includes(role)?role:'other';
+    const relationshipId='bond_'+stableNameSlug(id,'npc').replace(/^-|-$/g,'');
+    const existing=S.rgs?.relationshipsById?.[relationshipId];
+    const input={type,subtype:role,notes,status:'active',secrecy:{level:'private'}};
+    const edge=existing?rgsUpdateRelationship(S,relationshipId,input,{eventId:event.id+':edge',timestamp:Number(S.t)||event.minute||0}):rgsCreateRelationship(S,{...input,id:relationshipId,fromCharacterId:'character:protagonist',toCharacterId:id,start:formatClock(S,S.t||0)},{eventId:event.id+':edge',timestamp:Number(S.t)||event.minute||0,actorCharacterId:'character:protagonist'});
+    if(!edge?.ok)return {ok:false,reason:edge?.reason||'bond_edge_update_failed'};
+    const effects={};if(affection!==previousAffection)effects.affectionDelta=affection-previousAffection;if(trust!==previousTrust)effects.trustDelta=trust-previousTrust;
+    if(Object.keys(effects).length){const social=rgsApplySocialEffects(S,{fromCharacterId:'character:protagonist',toCharacterId:id,effects,sourceEventId:event.id},{timestamp:Number(S.t)||event.minute||0});if(!social?.ok)return {ok:false,reason:social?.reason||'bond_effect_update_failed'};}
+    S.rel[id]={...rel,role,manualRole:true,affection,trust,stance,notes,status:rel.status||'Known',updatedClock:formatClock(S,S.t||0)};
+    dossier.name=S.rel[id].name||dossier.name;
+    if(['wife','spouse'].includes(role)&&typeof syncSpouseRecord==='function')syncSpouseRecord(S,id,dossier.name,role==='wife'?'Wife':'Spouse');
+    return {ok:true,applied:true,npcId:id,relationshipId,affection,trust};
+  });
   registerCampaignEventHandler('npc.dossier_update',(S,event)=>{
     const payload=event.consequence.payload||{},id=campaignCommandText(payload.npcId,180),dossier=S?.npcRecords?.[id];
     const updates=payload.updates;
