@@ -1,0 +1,88 @@
+# Phase J5 — Gameplay Event Integration
+
+**Status:** J5 kickoff / contract design  
+**Branch:** `j5-gameplay-event-integration-r4.6`  
+**Baseline:** `src-r4.6` at `16ee84d1b654790d030eea55a1a228ca1faf8fbc`  
+**Scope:** connect validated gameplay actions to existing campaign systems without allowing narration text or untrusted model output to mutate campaign state directly.
+
+## Repository baseline
+
+This branch is based on the identified current source branch, `src-r4.6`, rather than the older `main` branch. Preserve the complete `uwe-r4.6/` source tree and its existing IDs, save formats, package contracts and runtime behavior. The source branch includes the current J4 integration audit; inspect the actual J4.4 implementation and tests before modifying runtime code.
+
+## Existing systems to integrate
+
+The source tree includes the turn transaction, AI patch pipeline, progression system, world simulation, mechanics/effect registry, package system and experimental event/encounter content. J5 must integrate these existing systems rather than create parallel character, inventory, progression, economy or world-state models.
+
+## Target architecture
+
+1. **Narrative proposal:** narration is never authoritative state mutation.
+2. **Structured action intent:** AI patches may propose bounded, typed actions; the sanitizer accepts only documented fields and values.
+3. **Validation:** resolve stable actor/target IDs; check authority, prerequisites, allowed effects, resource bounds, conflicts and campaign context. Missing or ambiguous targets never create entities implicitly.
+4. **Deterministic dispatch:** route validated actions to existing domain APIs. No model output or content package may execute arbitrary code.
+5. **Event ledger:** append a versioned, auditable gameplay-event record with ID, type, actor, targets, source, turn, validated payload, outcome and applied-effect references. Keep this distinct from the progression-event ledger.
+6. **Transactional commit:** dispatch inside the existing turn transaction. Hard failures restore campaign state. Retries and replay must be idempotent.
+7. **Narration feedback:** only applied outcomes may be narrated as completed facts; rejected proposals remain explicitly rejected.
+
+## Event envelope (proposed contract)
+
+- `schemaVersion`: integer, initially 1.
+- `id`: stable event identifier and deduplication key.
+- `type`: registered event type only.
+- `actorId`: existing campaign character/entity ID.
+- `targetIds`: zero or more existing target IDs.
+- `source`: controlled label (player command, validated AI patch, world simulation, system).
+- `turn`: campaign turn index.
+- `payload`: bounded JSON validated by the registered type handler.
+- `status`: proposed, rejected, applied or failed.
+- `effects`: references to domain mutations actually applied.
+- `createdAt`: ISO timestamp.
+
+Never persist arbitrary executable content, free-form handler names, provider credentials or unbounded model payloads.
+
+## J5 subphases and exit gates
+
+### J5.1 — Event contract and dispatcher foundation
+- Finalize envelope, type registry, validation result and idempotency rules.
+- Implement pure validation/normalization helpers and deterministic dispatcher boundary.
+- Test malformed envelopes, unknown types, duplicate IDs, invalid actors/targets and bounded payloads.
+- **Exit gate:** invalid events are side-effect free; valid events resolve only registered handlers.
+
+### J5.2 — AI patch and player-action integration
+- Extend the existing AI patch schema through its sanitizer; preserve legacy fields.
+- Separate proposed actions from applied outcomes.
+- Route player commands through explicit validated command handlers.
+- **Exit gate:** prose-only claims do not mutate state; malformed/unsupported proposals are safely rejected.
+
+### J5.3 — Domain handler integration
+- Connect supported handlers to existing resource/inventory, relationship, world-simulation and progression APIs.
+- Reuse the progression-event API for progression audit records; do not duplicate progression state.
+- Resolve event/encounter definitions through existing package activation and mechanical validation gates.
+- **Exit gate:** focused tests cover preconditions, state deltas, event records and failure behavior.
+
+### J5.4 — Turn transaction, persistence and replay
+- Dispatch within the existing transaction and rollback boundary.
+- Persist the gameplay-event ledger; normalize legacy saves to an empty ledger.
+- Add idempotent replay/redo/edit-turn behavior and bounded retention.
+- **Exit gate:** failed turns leave no partial effects; save/load and replay do not double-apply effects.
+
+### J5.5 — End-to-end gameplay acceptance
+- Test representative character, social, progression, economy/inventory and world events.
+- Test conflicting, stale, duplicated, unauthorized and malformed events.
+- Verify logs and prompt context distinguish proposed, rejected and applied events.
+- Run full regression suite and standalone build; report browser/device checks separately.
+- **Exit gate:** automated tests/build pass with no legacy save, storage-key, preset/variant-ID or transaction regression.
+
+## Non-goals and safety constraints
+
+- Do not convert all narrative text into mechanics.
+- Do not allow arbitrary function or effect-handler selection by the model.
+- Do not grant ranks, achievements, resources, items, relationships or world changes without validated prerequisites.
+- Do not silently change legacy save schemas, storage keys, preset/variant IDs or campaign identity.
+- Do not treat Node tests as browser/device acceptance.
+- Do not activate experimental content packages by default.
+
+## Current checkpoint
+
+- J5 planning contract recorded on top of `src-r4.6`.
+- Runtime dispatcher, patch-schema changes, domain handlers and tests are **not yet implemented**.
+- Next: audit the current J4.4 source and test coverage on `src-r4.6`, then implement J5.1 without replacing existing systems.
