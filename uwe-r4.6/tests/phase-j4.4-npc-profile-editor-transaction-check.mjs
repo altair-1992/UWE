@@ -1,0 +1,16 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import assert from 'node:assert/strict';
+import {fileURLToPath} from 'node:url';
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
+const source=fs.readFileSync(path.join(root,'app/npc-social-editor.js'),'utf8');
+const start=source.indexOf('async editNpcDossier(id)');
+const end=source.indexOf('// edit NPC growth/stage data',start);
+assert.ok(start>=0&&end>start,'NPC dossier editor method is present');
+const method=source.slice(start,end);
+assert.match(method,/let baseProfile = dossier\.characterProfile \|\| null/,'missing profile is prepared in a local variable');
+assert.doesNotMatch(method,/dossier\.characterProfile\s*=/,'opening or cancelling the editor must not mutate the dossier');
+assert.match(method,/type:'npc\.dossier_update'/,'profile changes commit through the typed dossier command');
+assert.match(method,/characterProfile:nextProfile/,'the prepared shared profile is included in the typed command');
+console.log('PASS J4.4 NPC dossier editor does not mutate shared profile before confirmation');
+console.log('PASS J4.4 NPC dossier editor commits profile synchronization through campaign command');

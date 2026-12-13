@@ -85,8 +85,11 @@
         if (!dossier) return;
         // A full shared character profile is created only when a previously minor
         // NPC is opened for detailed editing. Compact NPCs remain lazily represented.
-        if (!dossier.characterProfile && typeof normalizeUweCharacter === 'function') {
-          dossier.characterProfile = normalizeUweCharacter({
+        // Build a missing shared profile locally. Do not mutate campaign state before
+        // the user confirms the form and the typed dossier command commits.
+        let baseProfile = dossier.characterProfile || null;
+        if (!baseProfile && typeof normalizeUweCharacter === 'function') {
+          baseProfile = normalizeUweCharacter({
             id, entityId:id, control:'ai',
             identity:{name:dossier.name,age:dossier.age,gender:dossier.gender},
             appearance:{description:dossier.appearance||''},
@@ -141,7 +144,7 @@
         }
         const previousProgression = String(dossier.progression || '');
         const nextDossier = { ...dossier, ...updates, updatedClock: formatClock(this.state, this.state.t || 0) };
-        let nextProfile = dossier.characterProfile;
+        let nextProfile = baseProfile;
         if (nextProfile && typeof normalizeUweCharacter === 'function') {
           const profile=clone(nextProfile);
           profile.identity ||= {};profile.identity.name=nextDossier.name;profile.identity.age=nextDossier.age;profile.identity.gender=nextDossier.gender;profile.identity.species=nextDossier.species||'';
