@@ -43,6 +43,12 @@ try{
  await new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(new Error('DevTools page connection timed out')),10000);ws.addEventListener('open',()=>{clearTimeout(timer);resolve();},{once:true});ws.addEventListener('error',()=>{clearTimeout(timer);reject(new Error('DevTools page connection failed: '+stderr));},{once:true});});
  ws.addEventListener('message',event=>{let m;try{m=JSON.parse(event.data);}catch{return;}if(m.method==='Runtime.exceptionThrown')errors.push(m.params.exceptionDetails?.text||'Uncaught browser exception');if(m.id&&pending.has(m.id)){const p=pending.get(m.id);pending.delete(m.id);clearTimeout(p.timer);m.error?p.reject(new Error(m.error.message)):p.resolve(m.result||{});}});
  await send('Runtime.enable');await send('Page.enable');
+ // The initial target can be discovered before its first document finishes loading.
+ // Navigate only after the CDP session is attached, then wait for that document's load
+ // event so Runtime.evaluate cannot be invalidated by the initial context replacement.
+ const pageLoaded=new Promise((resolve,reject)=>{const timer=setTimeout(()=>{ws.removeEventListener('message',handler);reject(new Error('Page load timed out'));},15000);function handler(event){let message;try{message=JSON.parse(event.data);}catch{return;}if(message.method!=='Page.loadEventFired')return;clearTimeout(timer);ws.removeEventListener('message',handler);resolve();}ws.addEventListener('message',handler);});
+ await send('Page.navigate',{url});
+ await pageLoaded;
  const evaluation=await send('Runtime.evaluate',{expression:`(async()=>{
   const controlsDeadline=Date.now()+10000;
   let button,status;
