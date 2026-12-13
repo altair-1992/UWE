@@ -75,6 +75,37 @@ function registerUweCampaignCommandHandlers() {
     S.economy.marketMood=mood;
     return {ok:true,applied:true,mood};
   });
+  registerCampaignEventHandler('relationship.bond_upsert',(S,event)=>{
+    const payload=event.consequence.payload||{},name=campaignCommandText(payload.name,100);
+    if(!name||!S?.char||typeof stableNameSlug!=='function'||typeof rgsCreateRelationship!=='function'||typeof rgsApplySocialEffects!=='function')return {ok:false,reason:'invalid_bond'};
+    const slug=stableNameSlug(name,'npc').replace(/^-|-$/g,'');if(!slug)return {ok:false,reason:'invalid_bond_name'};
+    const npcId='npc:'+slug;
+    if(!S.rel||typeof S.rel!=='object')S.rel={};
+    if(!S.npcRecords||typeof S.npcRecords!=='object')S.npcRecords={};
+    const previous=S.rel[npcId]||{},requestedRole=campaignCommandText(payload.role,40).toLowerCase();
+    const role=Array.isArray(BOND_TYPES)&&BOND_TYPES.includes(requestedRole)?requestedRole:(previous.role||'ally');
+    const activeRole=previous.manualRole?previous.role:role;
+    const delta=(value)=>campaignCommandNumber(value,-100,100)??0;
+    const affection=Math.max(0,Math.min(100,(Number(previous.affection)||55)+delta(payload.affectionDelta)));
+    const trust=Math.max(0,Math.min(100,(Number(previous.trust)||55)+delta(payload.trustDelta)));
+    const stance=campaignCommandText(payload.stance,60)||previous.stance||(ROMANTIC_BOND_ROLES?.has(activeRole)?'Deeply Attached':'Allied');
+    const note=campaignCommandText(payload.note,240)||previous.notes||'';
+    S.rel[npcId]={...previous,name:previous.name||name,role:activeRole,stance,affection,trust,status:'Active',notes:note,updatedClock:formatClock(S,S.t||0)};
+    S.npcRecords[npcId]={...(S.npcRecords[npcId]||{}),id:npcId,name:S.rel[npcId].name,status:S.npcRecords[npcId]?.status||'Active'};
+    const romantic=ROMANTIC_BOND_ROLES?.has(activeRole),type=activeRole==='wife'||activeRole==='spouse'?'spouse':romantic?'romantic':(['ally','friend','mentor','rival','enemy'].includes(activeRole)?activeRole:'other');
+    const relationshipId='bond_'+slug,existing=S.rgs?.relationshipsById?.[relationshipId];
+    const relationshipInput={type,subtype:activeRole,notes:note,status:'active',secrecy:{level:'private'},publicRecognition:{status:'unknown'}};
+    const relationship=existing
+      ? rgsUpdateRelationship(S,relationshipId,relationshipInput,{eventId:event.id+':relationship',timestamp:Number(S.t)||event.minute||0})
+      : rgsCreateRelationship(S,{...relationshipInput,id:relationshipId,fromCharacterId:'character:protagonist',toCharacterId:npcId,start:formatClock(S,S.t||0)},{eventId:event.id+':relationship',timestamp:Number(S.t)||event.minute||0,actorCharacterId:'character:protagonist'});
+    if(!relationship?.ok)return {ok:false,reason:relationship?.reason||'bond_relationship_failed'};
+    const socialEffects={};if(delta(payload.affectionDelta))socialEffects.affectionDelta=delta(payload.affectionDelta);if(delta(payload.trustDelta))socialEffects.trustDelta=delta(payload.trustDelta);
+    if(Object.keys(socialEffects).length){const social=rgsApplySocialEffects(S,{fromCharacterId:'character:protagonist',toCharacterId:npcId,effects:socialEffects,sourceEventId:event.id},{timestamp:Number(S.t)||event.minute||0});if(!social?.ok)return {ok:false,reason:social?.reason||'bond_social_effect_failed'};}
+    if((activeRole==='wife'||activeRole==='spouse')&&typeof syncSpouseRecord==='function')syncSpouseRecord(S,npcId,name,activeRole==='wife'?'Wife':'Spouse');
+    let familyTieId='';
+    if(payload.family&&typeof ensureFamilyTie==='function')familyTieId=ensureFamilyTie(S,npcId,payload.family)||'';
+    return {ok:true,applied:true,npcId,name,role:activeRole,relationshipId,familyTieId};
+  });
   registerCampaignEventHandler('character.milestone_add',(S,event)=>{
     const payload=event.consequence.payload||{},title=campaignCommandText(payload.title,180),detail=campaignCommandText(payload.detail,1200);
     if(!title||!S?.char||typeof addMilestone!=='function')return {ok:false,reason:'invalid_milestone'};
