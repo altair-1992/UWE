@@ -18,6 +18,11 @@ const valid=validate({
   companions:[{id:'character:companion-1',identity:{name:'Tamsin'}}],
   additionalPlayerCharacters:[{id:'character:player-2',identity:{name:'Rhea'}}],
   characterAffiliations:[{id:'aff-1',name:'The Wayfarers',type:'Guild',role:'Scout',status:'Member'}],
+  characterResources:{entries:[
+    {id:'resource:influence',name:'Contact Network',kind:'influence',quantity:1},
+    {id:'resource:privilege',name:'Guild Access',kind:'privilege',quantity:1},
+    {id:'resource:oath',name:'Expedition Oath',kind:'obligation',quantity:1}
+  ]},
   protagonistRelationships:[
     {id:'rel-1',targetCharacterId:'character:companion-1',type:'Ally',trustLevel:65},
     {id:'rel-2',name:'Old Mentor',type:'Mentor'}
