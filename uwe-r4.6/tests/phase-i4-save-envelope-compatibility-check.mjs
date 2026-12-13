@@ -16,8 +16,14 @@ function makeHarness(){
     setItem(k,v){entries.set(String(k),String(v));},
     removeItem(k){entries.delete(String(k));}
   };
+  const capture={blob:null,anchor:null};
+  class CapturedBlob { constructor(parts,options){this.parts=parts;this.type=options?.type||'';capture.blob=this;} }
   const context={
     localStorage,
+    Blob:CapturedBlob,
+    document:{createElement:()=>{capture.anchor={clicked:false,click(){this.clicked=true;}};return capture.anchor;}},
+    URL:{createObjectURL:()=> 'blob:uwe-test',revokeObjectURL:()=>{}},
+    setTimeout:()=>0,
     app:{cfg:{storageBackend:'localstorage'},state:{char:{name:'Existing campaign'}},profile:{theme:'existing'},undoStack:[]},
     clone:v=>v===undefined?undefined:structuredClone(v),
     scrubPlaceholderData:v=>v,
@@ -37,9 +43,9 @@ function makeHarness(){
   app.applyAppearance=()=>{};
   app.paint=()=>{};
   app.save=async function(){await context.put('kv',{k:'state',v:this.state});};
-  return {context,app};
+  return {context,app,capture};
 }
-const {context,app}=makeHarness();
+const {context,app,capture}=makeHarness();
 
 // Contract fixture A: pre-dataSchema envelope shape. This is deliberately a
 // compatibility fixture, not a claim that it came from a user's historical file.
@@ -88,7 +94,12 @@ const current={
     socialLinks:[{id:'kin-1',fromId:'character:protagonist',toId:'npc:ilyra',type:'sibling'}],
     npcRecords:{'npc:ilyra':{id:'npc:ilyra',name:'Ilyra Thorn'}},
     family:{houseName:'Thorn',children:[]},
-    campaignFlags:{chapter3:true,secretRoute:'open'}
+    campaignFlags:{chapter3:true,secretRoute:'open'},
+    campaignEvents:{
+      schemaVersion:1,revision:4,
+      pending:[{id:'event:pending-save',type:'campaign.test',minute:133,createdMinute:132,actorId:'character:protagonist',participantIds:['npc:ilyra'],visibility:'secret',visibleToCharacterIds:['character:spy'],causeEventIds:['event:applied-save'],preconditions:[],consequence:{type:'test.noop',payload:{retain:true}},status:'pending',appliedMinute:null,outcome:null,rejectionReason:''}],
+      history:[{id:'event:applied-save',type:'campaign.test',minute:100,createdMinute:100,actorId:'character:protagonist',participantIds:[],visibility:'public',visibleToCharacterIds:[],causeEventIds:[],preconditions:[],consequence:{type:'test.noop',payload:{}},status:'applied',appliedMinute:120,outcome:{ok:true},rejectionReason:''}]
+    }
   },
   cfg:{fontSize:19,key:'bad',url:'https://attacker.invalid',model:'bad-model',prov:'bad-provider'},
   profile:{theme:'midnight',fontFamily:'serif'},
@@ -100,6 +111,17 @@ await app.importJSON({size:JSON.stringify(current).length,text:async()=>JSON.str
 assert.equal(app.state.char.name,'Mira Thorn');
 assert.equal(app.state.socialLinks[0].type,'sibling');
 assert.equal(app.state.campaignFlags.secretRoute,'open');
+assert.equal(app.state.campaignEvents.pending[0].id,'event:pending-save');
+assert.equal(app.state.campaignEvents.history[0].status,'applied');
+await app.exportJSON();
+assert.ok(capture.blob,'campaign export creates a JSON payload');
+const exported=JSON.parse(capture.blob.parts[0]);
+assert.equal(exported.state.campaignEvents.schemaVersion,1);
+assert.equal(exported.state.campaignEvents.pending[0].id,'event:pending-save');
+assert.equal(exported.state.campaignEvents.pending[0].visibility,'secret');
+assert.equal(exported.state.campaignEvents.history[0].id,'event:applied-save');
+assert.equal(exported.state.campaignEvents.history[0].appliedMinute,120);
+assert.equal(capture.anchor.clicked,true);
 assert.deepEqual(Array.from(await context.all('turns'),x=>x.id),[10,11]);
 assert.equal((await context.all('ents'))[0].id,'npc:ilyra');
 assert.equal((await context.all('codex'))[0].id,'codex:thorn');
