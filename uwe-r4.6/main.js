@@ -1291,6 +1291,70 @@
       return wrapCreationSection('adaptive-details','Adaptive World & Character Details',card,`${resolved.fields.length} fields · ${essentialCount} essential`,'🧩',essentialCount>0);
     }
 
+    // Structured multi-select advantages coexist with the unrestricted legacy cheat editor.
+    // Definitions remain data-only; this editor never executes arbitrary effect payloads.
+    function renderSpecialAdvantagesEditor(draft, preset) {
+      draft.specialAdvantages=Array.isArray(draft.specialAdvantages)?draft.specialAdvantages:[];
+      const registry=typeof UWE_SPECIAL_ADVANTAGES!=='undefined'?UWE_SPECIAL_ADVANTAGES:{};
+      const definitions=Object.values(registry).sort((a,b)=>String(a.category||'').localeCompare(String(b.category||''))||String(a.name||'').localeCompare(String(b.name||'')));
+      const selectedIds=new Set(draft.specialAdvantages.map(item=>String(item?.definitionId||'')));
+      const categoryLabels={knowledge:'Knowledge',talent:'Talent',physiology:'Physiology',spiritual:'Spiritual',equipment:'Equipment',authority:'Authority',system:'Systems',economic:'Economic',social:'Social',unique:'Unique',temporal:'Temporal',companion:'Companions'};
+      const groups={};
+      for(const definition of definitions)(groups[definition.category||'unique']||=[]).push(definition);
+      const selector=h('select',{class:'uwe-select','aria-label':'Choose a special advantage'},h('option',{value:''},'Choose a registered advantage…'),...Object.entries(groups).map(([category,items])=>h('optgroup',{label:categoryLabels[category]||category},...items.map(item=>h('option',{value:item.id},item.name)))));
+      const addSelected=()=>{
+        const id=selector.value;if(!id)return;
+        if(selectedIds.has(id)){notify('That special advantage is already selected.');return;}
+        if(draft.cheat?.enabled&&draft.cheat.advantageId===id){notify('This advantage is already represented by the legacy cheat editor.');return;}
+        const definition=registry[id];if(!definition){notify('That advantage definition is no longer available.');return;}
+        const stages=Array.isArray(definition.growthStages)?definition.growthStages:(Array.isArray(definition.stages)?definition.stages:[]);
+        draft.specialAdvantages.push({id:`special-advantage:${id}`,definitionId:id,name:definition.name||id,category:definition.category||'unique',startingStage:stages[0]||'',notes:'',overrides:{},customDefinition:definition.custom?clone(definition):null,source:definition.custom?'user_authored':'registry'});
+        selector.value='';app.paint();
+      };
+      const cards=draft.specialAdvantages.map((record,index)=>{
+        const definition=record.customDefinition||registry[record.definitionId]||{};
+        const stages=Array.isArray(definition.growthStages)?definition.growthStages:(Array.isArray(definition.stages)?definition.stages:[]);
+        const stageControl=stages.length?h('select',{value:record.startingStage||stages[0],onchange:event=>{record.startingStage=event.target.value;}} ,...stages.map(stage=>h('option',{value:stage},stage))):h('input',{value:record.startingStage||'',placeholder:'Starting stage / rank',oninput:event=>{record.startingStage=event.target.value;}});
+        const notes=h('textarea',{style:'min-height:64px',value:record.notes||'',placeholder:'Personal notes, conditions or interpretation…',oninput:event=>{record.notes=event.target.value;}});
+        const overrideDescription=h('textarea',{style:'min-height:64px',value:record.overrides?.description||'',placeholder:'Optional campaign-specific adaptation (does not change the registry definition)…',oninput:event=>{record.overrides={...(record.overrides||{}),description:event.target.value};}});
+        const requirements=(definition.requires||[]).map(id=>registry[id]?.name||id).join(', ');
+        const conflicts=(definition.conflictsWith||[]).map(id=>registry[id]?.name||id).join(', ');
+        return h('article',{class:'card uwe-special-advantage-card',style:'padding:12px;margin:10px 0'},
+          h('div',{class:'row',style:'align-items:center;justify-content:space-between'},h('div',{},h('strong',{},record.name||definition.name||record.definitionId),h('div',{class:'m',style:'font-size:11px'},categoryLabels[record.category||definition.category]||record.category||definition.category||'Unique')),h('button',{type:'button',class:'btn sm',onclick:()=>{draft.specialAdvantages.splice(index,1);app.paint();}},'Remove')),
+          definition.description?h('p',{class:'m',style:'font-size:12px'},definition.description):null,
+          requirements?h('p',{class:'m',style:'font-size:11px'},'Requires: '+requirements):null,
+          conflicts?h('p',{class:'m',style:'font-size:11px'},'Incompatible with: '+conflicts):null,
+          h('label',{},'Starting stage'),stageControl,
+          h('label',{},'Personal notes'),notes,
+          h('label',{},'Campaign-specific adaptation'),overrideDescription
+        );
+      });
+      const composer=draft.specialAdvantageComposer&&typeof draft.specialAdvantageComposer==='object'?draft.specialAdvantageComposer:(draft.specialAdvantageComposer={name:'',category:'unique',description:''});
+      const customName=h('input',{value:composer.name||'',placeholder:'Custom advantage name',oninput:event=>{composer.name=event.target.value;}});
+      const categories=['knowledge','talent','physiology','spiritual','equipment','authority','system','economic','social','unique','temporal','companion'];
+      const customCategory=h('select',{value:composer.category||'unique',onchange:event=>{composer.category=event.target.value;}},...categories.map(category=>h('option',{value:category},categoryLabels[category]||category)));
+      const customDescription=h('textarea',{style:'min-height:72px',value:composer.description||'',placeholder:'Describe the custom advantage and its narrative scope…',oninput:event=>{composer.description=event.target.value;}});
+      const createCustom=h('button',{type:'button',class:'btn',onclick:()=>{
+        const name=String(composer.name||'').trim();if(!name){notify('Enter a name for the custom advantage.');return;}
+        const base='custom_'+name.toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_+|_+$/g,'').slice(0,60);
+        let id=base||'custom_advantage',suffix=2;while(registry[id])id=base+'_'+suffix++;
+        const definition={id,name,category:categories.includes(composer.category)?composer.category:'unique',description:String(composer.description||'').slice(0,2000),compatibleWorlds:'*',requires:[],conflictsWith:[],growthStages:[],maxInstances:1,costs:[],effects:[],creationFields:[]};
+        try{
+          const registered=registerUweCustomAdvantage(definition);
+          draft.specialAdvantages.push({id:'special-advantage:'+id,definitionId:id,name,category:registered.category,startingStage:'',notes:'',overrides:{},customDefinition:clone(registered),source:'user_authored'});
+          draft.specialAdvantageComposer={name:'',category:'unique',description:''};app.paint();
+        }catch(error){notify('Could not add custom advantage: '+(error?.message||String(error)));}
+      }},'Add custom advantage');
+      return h('section',{class:'card uwe-special-advantages-editor',style:'padding:12px;margin:10px 0'},
+        h('div',{class:'hdr-kicker'},'REGISTERED & CUSTOM ADVANTAGES'),
+        h('h3',{},'Starting advantages and exceptional permissions'),
+        h('p',{class:'m',style:'font-size:12px'},'Select multiple registered advantages or create a bounded custom definition. Requirements and conflicts are validated before launch. Registry effects remain descriptive data unless a supported game system consumes them.'),
+        h('div',{class:'row',style:'align-items:end'},h('div',{style:'flex:1'},h('label',{},'Advantage catalogue'),selector),h('button',{type:'button',class:'btn',onclick:addSelected},'Add selected')),
+        cards.length?h('div',{},...cards):h('div',{class:'uwe-catalogue-empty'},'No structured special advantages selected yet.'),
+        h('div',{class:'card',style:'padding:10px;margin-top:12px'},h('div',{class:'hdr-kicker'},'CREATE A CUSTOM ADVANTAGE'),h('label',{},'Name'),customName,h('label',{},'Category'),customCategory,h('label',{},'Description'),customDescription,createCustom)
+      );
+    }
+
     // Independent creation panels: unrestricted legacy-style custom cheat and secret inheritance.
     function renderCheatCard(draft, preset) {
       const schema = getCreationSchema(preset);
@@ -2962,6 +3026,7 @@
         // Special advantages have their own semantic owner. Starting family,
         // social bonds and holdings remain with the starting situation.
         stageRenderers.advantages = () => appendNonNull(panel,
+          renderSpecialAdvantagesEditor(draft,preset),
           renderAdaptiveCreationFields(draft,preset),
           renderCheatCard(draft,preset)
         );
