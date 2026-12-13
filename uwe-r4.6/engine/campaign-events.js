@@ -35,8 +35,9 @@ function normalizeCampaignEventRecord(raw,defaults={}) {
 function normalizeCampaignEventState(S) {
   if(!S||typeof S!=='object'||Array.isArray(S))return null;
   if(!S.campaignEvents||typeof S.campaignEvents!=='object'||Array.isArray(S.campaignEvents))S.campaignEvents={};
-  const state=S.campaignEvents,incoming=Math.max(0,Math.floor(Number(state.schemaVersion)||0));
-  if(incoming>UWE_CAMPAIGN_EVENT_SCHEMA_VERSION)throw new Error(`Campaign event schema version ${incoming} is newer than this runtime supports.`);
+  const state=S.campaignEvents,rawVersion=state.schemaVersion===undefined?0:Number(state.schemaVersion);
+  if(!Number.isInteger(rawVersion)||rawVersion<0)throw new Error('Campaign event schema version must be a non-negative integer.');
+  if(rawVersion>UWE_CAMPAIGN_EVENT_SCHEMA_VERSION)throw new Error(`Campaign event schema version ${rawVersion} is newer than this runtime supports.`);
   state.schemaVersion=UWE_CAMPAIGN_EVENT_SCHEMA_VERSION;
   state.revision=Math.max(0,Math.floor(Number(state.revision)||0));
   const pending=Array.isArray(state.pending)?state.pending:[];
@@ -91,13 +92,13 @@ function queueCampaignEvent(S,input) {
   if(Array.isArray(input.causeEventIds)&&input.causeEventIds.some(causeId=>campaignEventText(causeId,180)===id))return {ok:false,reason:'self_causation'};
   const existing=state.pending.find(event=>event.id===id)||state.history.find(event=>event.id===id);
   if(existing)return {ok:true,duplicate:true,eventId:id,status:existing.status};
+  if(state.pending.length>=UWE_CAMPAIGN_EVENT_LIMITS.pending)return {ok:false,reason:'pending_event_limit_reached'};
   const event=normalizeCampaignEventRecord(input,{minute:S.t,status:'pending'});
   if(!event||event.status!=='pending')return {ok:false,reason:'invalid_event_shape'};
   if(event.causeEventIds.some(causeId=>causeId===id))return {ok:false,reason:'self_causation'};
   const causality=validateCampaignEventCausality(S,event);
   if(!causality.ok)return {ok:false,reason:'invalid_cause_event',failures:causality.failures};
   state.pending.push(event);
-  state.pending=state.pending.slice(-UWE_CAMPAIGN_EVENT_LIMITS.pending);
   state.revision+=1;
   return {ok:true,event,revision:state.revision};
 }
