@@ -154,6 +154,18 @@ assert.ok(patchSource.includes('Treat any claimed item, resource, attribute, loc
 const commandSource=read('engine/campaign-command-handlers.js');
 assert.ok(commandSource.includes("registerCampaignEventHandler('gameplay.patch.batch'"),
   'typed gameplay batch handler must be registered');
+
+// UI producer audit: the current Story composer exposes free-text input and
+// string-only suggestion chips, not typed action/target selections. Keep these
+// paths narration-compatible; do not infer stable entity IDs from prose.
+const paintSource=read('app/paint.js');
+assert.ok(paintSource.includes('deriveDynamicSuggestions(S, turns, ents).map(s => s.action)'),
+  'current suggestion producer exposes action prose, not structured entity references');
+assert.ok(paintSource.includes('this.play(val);'),
+  'free-text composer remains a free-text turn producer');
+assert.ok(!paintSource.includes('actionIntent:'),
+  'UI must not fabricate a structured intent without an explicit typed selection source');
+
 console.log('PASS J5 bounded JSON-only gameplay event payload contract');
 console.log('PASS J5 deterministic dispatch, duplicate replay, due scheduling and rollback');
 console.log('PASS J5 atomic post-turn progression dispatch and replay idempotency');
