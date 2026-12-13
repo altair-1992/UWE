@@ -1712,8 +1712,12 @@
         ['Affiliations', (state.char?.characterProfile?.affiliations||[]).map(item=>[item.name,item.role].filter(Boolean).join(' · ')).join(' | ')||'None selected'],
         ['Initial relationships', (state.char?.characterProfile?.relationships||[]).map(item=>[item.name||item.targetCharacterId,item.type].filter(Boolean).join(' · ')).join(' | ')||'None selected'],
         ['Special advantages', (state.char?.characterProfile?.specialAdvantages||[]).map(item=>[item.name,item.startingStage].filter(Boolean).join(' · ')).join(' | ')||'No structured advantages'],
+        ['Legacy special ability', state.char?.cheat?.enabled?(state.char.cheat.name||state.char.cheat.type||'Enabled'):'None'],
+        ['Secret inheritance', state.char?.secretInheritance?.enabled?(state.char.secretInheritance.name||state.char.secretInheritance.type||'Enabled'):'None'],
         ['Starting resources', (state.char?.characterProfile?.resources?.entries||[]).map(item=>[item.name,item.amount?'amount '+item.amount:'',item.quantity!==undefined?'qty '+item.quantity:''].filter(Boolean).join(' · ')).join(' | ')||'No structured resources'],
         ['Starting assets & equipment', [...(state.economy?.assets||[]).map(item=>item.name),...(state.inventory?.items||[]).map(item=>item.name)].filter(Boolean).join(' · ')||'None recorded'],
+        ['Starting item & technique', [draft.startingItem,draft.startingTechnique].filter(Boolean).join(' · ')||'None selected'],
+        ['Opening scenario & event', [state.worldComposition?.startingScenario,state.worldComposition?.openingEvent].filter(Boolean).join(' · ')||'Unspecified'],
         ['Narrative preferences', (()=>{const p=state.worldComposition?.narrativePreferences||{};return [p.perspective,p.tense,p.viewpoint,p.dialogueStyle,'agency: '+(p.playerAgency||'strict')].filter(Boolean).join(' · ');})()],
         ['Opening notes', String(draft.openingNotes || 'No additional opening notes').slice(0, 500)]
       ];
