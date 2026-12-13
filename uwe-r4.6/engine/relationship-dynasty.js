@@ -1,12 +1,15 @@
 // RGS R0 house and inheritance records. These are canonical dynasty facts/claims;
 // succession resolution is deliberately separate from parentage and recognition.
-function rgsUpsertHouse(S, input) {
+function rgsUpsertHouse(S, input, options = {}) {
   const r = rgsEnsureState(S), id = String(input?.id || '').trim().slice(0, 180), name = String(input?.name || '').trim().slice(0, 160);
   if (!r || !id || !name) return { ok: false, reason: 'invalid_house' };
+  const eventId=String(options.eventId||input.eventId||'').slice(0,180);
+  if(eventId&&r.eventJournal.some(event=>event.id===eventId))return {ok:true,duplicate:true,eventId,house:r.housesById[id]||null};
   const prior = r.housesById[id] || {};
   r.housesById[id] = { ...prior, id, name, houseType: String(input.houseType || prior.houseType || 'house').slice(0, 60), motto: String(input.motto ?? prior.motto ?? '').slice(0, 300), seat: String(input.seat ?? prior.seat ?? '').slice(0, 180), foundedAt: String(input.foundedAt ?? prior.foundedAt ?? '').slice(0, 100), successionPolicy: input.successionPolicy && typeof input.successionPolicy === 'object' ? JSON.parse(JSON.stringify(input.successionPolicy)) : (prior.successionPolicy || null), notes: String(input.notes ?? prior.notes ?? '').slice(0, 1200) };
+  if(eventId)r.eventJournal.push({id:eventId,type:'dynasty.house.upserted',timestamp:String(options.timestamp??S.t??0),actorCharacterId:String(options.actorCharacterId||''),payload:{houseId:id,name},visibility:'private',processed:true});
   r.revision += 1;
-  return { ok: true, house: r.housesById[id], revision: r.revision };
+  return { ok: true, house: r.housesById[id], eventId, revision: r.revision };
 }
 function rgsCreateInheritanceClaim(S, input) {
   const r = rgsEnsureState(S), claimant = rgsResolveCharacterId(S, input?.claimantCharacterId);
@@ -98,14 +101,18 @@ function rgsNormalizeSuccessionRecords(S) {
 }
 function rgsUpsertSuccessionTitle(S, input = {}, options = {}) {
   const r = rgsEnsureState(S), id = rgsSuccessionText(input.id, 180), houseId = rgsSuccessionText(input.houseId, 180);
+  const eventId=rgsSuccessionText(options.eventId||input.eventId,180);
+  if(eventId&&r?.eventJournal?.some(event=>event.id===eventId))return {ok:true,duplicate:true,eventId,title:r.successionTitlesById[id]||null};
   if (!r || !id || !houseId || !r.housesById[houseId]) return { ok: false, reason: 'invalid_title_or_house' };
   const holder = input.currentHolderCharacterId ? rgsResolveCharacterId(S, input.currentHolderCharacterId) : { ok: true, id: '' };
   if (!holder.ok) return { ok: false, reason: 'invalid_title_holder' };
   const prior = r.successionTitlesById[id] || {};
   const title = { ...prior, id, houseId, name: rgsSuccessionText(input.name || prior.name, 180), titleType: rgsSuccessionText(input.titleType || prior.titleType || 'title', 60), currentHolderCharacterId: holder.id || prior.currentHolderCharacterId || '', status: ['active', 'vacant', 'abolished', 'disputed'].includes(input.status) ? input.status : (prior.status || 'active'), successionPolicy: input.successionPolicy && typeof input.successionPolicy === 'object' ? JSON.parse(JSON.stringify(input.successionPolicy)) : (prior.successionPolicy || null), history: Array.isArray(prior.history) ? prior.history : [], updatedAt: String(options.timestamp ?? S.t ?? 0) };
   if (!title.name) return { ok: false, reason: 'title_name_required' };
-  r.successionTitlesById[id] = title; r.revision += 1;
-  return { ok: true, title, revision: r.revision };
+  r.successionTitlesById[id] = title;
+  if(eventId)r.eventJournal.push({id:eventId,type:'dynasty.title.upserted',timestamp:String(options.timestamp??S.t??0),actorCharacterId:String(options.actorCharacterId||''),payload:{titleId:id,houseId,name:title.name},visibility:'private',processed:true});
+  r.revision += 1;
+  return { ok: true, title, eventId, revision: r.revision };
 }
 function rgsGetSuccessionRelationship(S, claimantId, subjectId) {
   if (claimantId === subjectId) return { relationshipClass: 'incumbent', generation: 0, parentageTypes: [] };
