@@ -1,7 +1,12 @@
 import fs from 'node:fs';import path from 'node:path';import vm from 'node:vm';import assert from 'node:assert/strict';import {fileURLToPath} from 'node:url';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..'),handlers={},calls=[];
 const names=['rgsSetKnowledge','rgsRecordEvidence','rgsShareEvidence','rgsCreateParentageClaim','rgsDisputeParentage','rgsResolveParentageClaim','rgsRecordParentageDiscovery','rgsCreateRumour','rgsTransmitRumour','rgsUpdateRumourStatus','rgsCorrectRumour','rgsRetractRumour'];
-const context={console,JSON,Math,Number,String,Object,Array,Set,Map,registerCampaignEventHandler:(t,f)=>handlers[t]=f};
+const context={console,JSON,Math,Number,String,Object,Array,Set,Map,registerCampaignEventHandler:(t,f)=>handlers[t]=f,
+ rgsUpsertHouse:(S,p,o)=>{calls.push(['house',p,o]);return {ok:true,house:{id:p.id}};},
+ rgsUpsertSuccessionTitle:(S,p,o)=>{calls.push(['title',p,o]);return {ok:true,title:{id:p.id}};},
+ rgsCreateInheritanceClaim:(S,p)=>{calls.push(['inheritance',p]);return {ok:true,claim:{id:p.id}};},
+ rgsAssessSuccession:(S,p,policy,o)=>{calls.push(['assessment',p,policy,o]);return {ok:true,assessment:{id:'assessment-1'}};}
+};
 for(const name of names)context[name]=(...args)=>{calls.push([name,...args]);return {ok:true,record:{id:'record'},evidence:{id:'evidence'},rumour:{id:'rumour'},claim:{id:'claim'}};};
 vm.createContext(context);vm.runInContext(fs.readFileSync(path.join(root,'engine/campaign-command-handlers.js'),'utf8'),context);
 const S={t:90};
@@ -21,6 +26,16 @@ const cases=[
 ];
 for(const [type,payload] of cases){const out=handlers['gameplay.manual_rgs_mutation'](S,{id:'evt-'+type,minute:90,actorId:'character:protagonist',consequence:{payload:{type,payload}}});assert.equal(out.ok,true,type+' should route to its RGS operation');}
 assert.equal(calls.length,cases.length);
+for(const [type,payload] of [
+ ['house.upsert',{id:'house-a',name:'House A'}],
+ ['title.upsert',{id:'title-a',houseId:'house-a',name:'Crown'}],
+ ['inheritance.claim_create',{id:'claim-a',claimantCharacterId:'npc:a',subjectCharacterId:'npc:b',houseId:'house-a'}],
+ ['succession.assess',{houseId:'house-a',subjectCharacterId:'npc:b',policy:{id:'default'}}]
+]){
+ const out=handlers['gameplay.manual_rgs_mutation'](S,{id:'evt-'+type,minute:90,actorId:'character:protagonist',consequence:{payload:{type,payload}}});
+ assert.equal(out.ok,true,type+' should route to its dynasty operation');
+}
+
 assert.equal(handlers['gameplay.manual_rgs_mutation'](S,{id:'bad',consequence:{payload:{type:'arbitrary.raw_write',payload:{}}}}).ok,false);
 const rel=fs.readFileSync(path.join(root,'app/rgs-relationship-manager.js'),'utf8');
 const kem=fs.readFileSync(path.join(root,'app/rgs-knowledge-evidence-manager.js'),'utf8');
