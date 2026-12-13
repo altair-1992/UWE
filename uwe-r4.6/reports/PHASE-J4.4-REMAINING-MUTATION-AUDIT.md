@@ -143,3 +143,20 @@ The UI retains the existing confirmation prompts and history-preserving RGS oper
 Commit chain: `f1d4e22` (typed handlers), `cbd8ceb` (editor migration), `aad8491` (regression fixture), `e1256d2` (CI wiring), `320ac1d` (legacy source-contract updates), `aea79b6` (correction validation).
 
 Workflow run `49090226988` completed successfully on commit `aea79b6`. It passed the blocking RGS regression suite, Phase J4 cross-domain contracts, Phase J4.4 NPC lifecycle/profile transaction contracts, I5 integration suites, standalone HTML build, headless Chromium startup, native IndexedDB transaction/reconnect, multi-context upgrade/recovery, cross-tab save-conflict acceptance, and artifact packaging/upload. The editor transaction migration is CI-verified. J4.4 remains open only for the wider cross-application mutation-path audit and any gaps it identifies; the save/reload and browser persistence acceptance suites are now green.
+
+
+## Cross-application RGS writer audit — 2026-12-13
+
+The follow-on audit found three additional write surfaces beyond the NPC social editor:
+
+- Standalone relationship manager: relationship create/update/end, partnership lifecycle, and parentage create/update/end.
+- Knowledge/evidence manager: character knowledge, evidence record/share, parentage claims/disputes/resolution/discovery, and rumour create/transmit/status/correction/retraction.
+- Dynasty manager: house/title upsert, inheritance claim creation, and succession assessment.
+
+All three now use the shared `commitRgsMutation` UI adapter and the allow-listed `gameplay.manual_rgs_mutation` campaign event handler. The handler validates operation type, applies the canonical RGS domain service to the campaign event candidate, and the UI persists the accepted result with rollback on save failure. House and succession-title upserts now accept event IDs and append journal entries so they are retry-safe. Relationship-manager partnership status changes use the dedicated partnership lifecycle API, preserving former/separated/annulled history rather than flattening the status into a generic record update. Relationship subtype edits are included in the typed update allowlist.
+
+The app-source audit covered the RGS-capable app modules and found no remaining direct manual RGS mutation calls in the migrated editors. Read-only RGS resolution, normalization and query calls remain direct by design.
+
+Regression additions: `phase-j4.4-rgs-admin-mutation-transaction-check.mjs` covers knowledge, evidence, parentage, rumour, relationship, partnership, house, title, inheritance and succession command dispatch, and rejects unsupported command types. Legacy UI tests now mock the transaction adapter and continue to verify persistence, rollback and visibility boundaries.
+
+Workflow run `49091392918` completed successfully on commit `537d4c5`. It passed the blocking RGS suite, J4 cross-domain and J4.4 transaction contracts, I5 integration/runtime checks, standalone HTML build, headless Chromium smoke test, IndexedDB transaction/recovery, cross-tab save-conflict acceptance, and source/app packaging.
