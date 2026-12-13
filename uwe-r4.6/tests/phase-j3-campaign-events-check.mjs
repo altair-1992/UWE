@@ -42,7 +42,9 @@ assert.equal(state.campaignEvents.history[0].status,'applied');
 assert.equal(api.processCampaignEvent(state,'event:join-guild',handler).duplicate,true);
 assert.equal(state.counter,2,'duplicate application must not repeat consequences');
 
+const stateBeforeProjection=structuredClone(state);
 const visible=api.projectCampaignEventsForViewer(state,'character:protagonist');
+assert.deepEqual(state,stateBeforeProjection,'viewer-safe event projection must be read-only');
 assert.equal(visible.length,1);
 assert.equal(api.projectCampaignEventsForViewer(state,'character:outsider').length,0);
 const publicState=makeState();
