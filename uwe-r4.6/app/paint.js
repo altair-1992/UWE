@@ -610,6 +610,7 @@
         } else if (this.tab === 'World') {
           const sim = normalizeWorldSimulation(S);
           const events = [...sim.events].reverse();
+          const visibleCampaignEvents = typeof projectCampaignEventsForViewer === 'function' ? projectCampaignEventsForViewer(S, 'character:protagonist').slice(-20).reverse() : [];
           const knownNPCs = Object.values(S.rel || {}).filter(r => r && r.name);
           const factionName = String(S.options?.faction || '').trim() || 'Unaffiliated';
           const rgsPendingEvents = Array.isArray(S.rgs?.pendingEvents) ? S.rgs.pendingEvents.length : 0;
@@ -653,6 +654,17 @@
                 ? 'Relationship events are queued for the next enabled social-simulation cycle. Secret and private event payloads are not displayed in this summary.'
                 : 'No relationship events are waiting in the processing queue.')
             ),
+              h('div', { class: 'hdr-kicker', style: 'margin:12px 0 8px' }, 'CAMPAIGN EVENT JOURNAL'),
+              h('div', { class: 'm', style: 'margin-bottom:8px' }, 'Only events visible to the protagonist are listed here. Private and secret payloads are filtered before rendering.'),
+              ...(visibleCampaignEvents.length ? visibleCampaignEvents.map(event => h('div', { class: 'uwe-event-row', style: 'padding:8px 0;border-bottom:1px solid var(--line)' },
+                h('div', { class: 'row', style: 'align-items:center;justify-content:space-between;gap:8px' },
+                  h('strong', {}, event.type || 'Campaign event'),
+                  h('span', { class: 'm' }, String(event.status || 'pending').toUpperCase())
+                ),
+                h('div', { class: 'm', style: 'margin-top:3px' }, `${formatClock(S, event.minute)} · ${event.actorId || 'System'} · ${event.visibility} visibility`),
+                h('div', { class: 'm', style: 'margin-top:3px' }, `Participants: ${(event.participantIds || []).join(', ') || 'None'} · Consequence: ${event.consequence?.type || 'Unspecified'}`),
+                event.rejectionReason ? h('div', { class: 'm', style: 'margin-top:3px' }, `Rejected: ${event.rejectionReason}`) : null
+              )) : [h('div', { class: 'm' }, 'No campaign events are visible to the protagonist yet.')]),
               h('div', { class: 'hdr-kicker', style: 'margin-bottom:8px' }, 'WORLD HISTORY & CAUSAL TIMELINE'),
               h('div', { class: 'm', style: 'margin-bottom:8px' }, 'Confirmed events are retained here independently of the short activity feed. Proposed or dismissed reports do not enter the chronicle. Related earlier events are linked when the simulation can identify a shared faction, settlement or location.'),
               h('div', { class: 'row', style: 'margin-bottom:8px' },
