@@ -54,6 +54,7 @@ assert.equal(api.getUweCampaignStateOwnership('socialLinks').authority,'compatib
 assert.ok(Array.from(api.UWE_CAMPAIGN_STATE_PROJECTIONS).some(item=>item.path==='socialLinks'&&item.source==='rgs.relationshipsById'));
 assert.ok(stateSource.includes('normalizeCampaignStateVersion(s);'));
 assert.ok(stateSource.includes('normalizeCampaignStateVersion(S);'));
+assert.ok(stateSource.includes('validateUweCampaignStateContract(s)'),'normalizeState enforces the ownership contract after canonical normalization');
 console.log('PASS J1 campaign aggregate has one explicit schema version and rejects unsupported future versions');
 console.log('PASS J1 canonical state ownership and compatibility projections are explicit and validated read-only');
 console.log('PASS J1 world clock and simulation cursor are distinct; cursor-ahead saves surface a migration warning');
