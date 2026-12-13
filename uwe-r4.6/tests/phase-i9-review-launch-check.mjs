@@ -24,7 +24,7 @@ const reviewStageStart=main.indexOf('stageRenderers.review =');
 const reviewStageEnd=main.indexOf('stageRenderers.',reviewStageStart+20);
 assert.ok(reviewStageStart>=0&&reviewStageEnd>reviewStageStart&&main.slice(reviewStageStart,reviewStageEnd).includes('renderCreationReviewCard(draft,preset)'),'semantic review stage mounts the same canonical review in the Creation Studio');
 const modeStart=main.indexOf('function setCreationMode(mode)');
-const modeEnd=main.indexOf('\\n    function ',modeStart+20);
+const modeEnd=main.indexOf('\n    function ',modeStart+20);
 assert.ok(modeStart>=0&&modeEnd>modeStart&&main.slice(modeStart,modeEnd).includes('S._setupDraft = normalizeCreationDraft(draft, getWorld(S));'),'Guided/Custom/AI-assisted modes keep the same canonical draft through final review');
 
 const launchStart=main.indexOf('async function launchCampaignFromDraft');
