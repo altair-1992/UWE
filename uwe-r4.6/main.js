@@ -402,7 +402,7 @@
         h('option',{value:'custom'},'Manual selection'),
         variantRecommendation?h('optgroup',{label:`Recommended for ${variantRecommendation.variantName}`},h('option',{value:variantRecommendation.presetId},`★ ${variantRecommendation.preset.name}`)):null,
         h('optgroup',{label:'All modifier presets'},...allPresetOptions.filter(option=>option.id!==variantRecommendation?.presetId).map(option=>h('option',{value:option.id},option.name)))
-      ];
+      ].filter(Boolean);
       const presetSelect = h('select', {
         class:'uwe-modifier-preset-select',
         'aria-label':'Choose a world modifier preset',
