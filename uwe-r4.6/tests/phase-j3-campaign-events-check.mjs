@@ -94,7 +94,7 @@ assert.ok(Array.from(validation.issues).some(issue=>issue.code==='campaign_state
 const before=structuredClone(state);
 const validContract=contract(state);
 assert.equal(validContract.valid,true);
-assert.deepEqual(state,before,'campaign event contract validation must be read-only');
+assert.equal(JSON.stringify(state),JSON.stringify(before),'campaign event contract validation must be read-only');
 console.log('PASS J3 campaign event queue: stable IDs, duplicate suppression, causal IDs and visibility projections');
 console.log('PASS J3 consequence application: preconditions, idempotency and applied/rejected history');
 console.log('PASS J3 consequence isolation: rejected or throwing handlers cannot leak partial mutations');
