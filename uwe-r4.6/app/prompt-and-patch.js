@@ -189,68 +189,61 @@
         const idleK = isIdleInput(userInput) ? MECHANIC_LIMITS.idleGainScale : 1;   // idle turns get tiny XP/resource gains
 
         if (parsedPatch && typeof parsedPatch === 'object') {
+          const patchOperations = [];
           if (c && Number.isFinite(Number(parsedPatch.xpDelta))) {
-            const g = awardXP(S, parsedPatch.xpDelta > 0 ? Math.round(parsedPatch.xpDelta * idleK) : parsedPatch.xpDelta);
-            log.push(`xp${g >= 0 ? '+' : ''}${g}`);
+            const delta = parsedPatch.xpDelta > 0 ? Math.round(parsedPatch.xpDelta * idleK) : parsedPatch.xpDelta;
+            patchOperations.push({type:'character.xp_award',payload:{delta}});
           }
           if (c && Number.isFinite(Number(parsedPatch.tensionDelta))) {
-            const td = cl(Math.round(Number(parsedPatch.tensionDelta)), -25, 25);
-            c.tension = cl((Number(c.tension) || 0) + td, 0, 100);
-            log.push(`tension${td >= 0 ? '+' : ''}${td}`);
+            patchOperations.push({type:'character.tension_delta',payload:{delta:cl(Math.round(Number(parsedPatch.tensionDelta)),-25,25)}});
           }
           if (c && parsedPatch.loc && typeof parsedPatch.loc === 'string') {
-            let parentId;
-            if (parsedPatch.locParent && parsedPatch.locParent !== parsedPatch.loc) {   // nested location: make sure its container exists on the Atlas
-              const par = registerAtlasPlace(S, { name: parsedPatch.locParent });
-              if (par) { par.visited = true; parentId = par.id; }
-            }
-            registerAtlasPlace(S, { name: parsedPatch.loc, visited: true, parentId });
-            log.push(`loc:${parsedPatch.loc}`);
+            patchOperations.push({type:'atlas.place_register',payload:{name:parsedPatch.loc,parentName:parsedPatch.locParent||'',visited:true,setCurrent:true}});
           }
           if (c && parsedPatch.res && typeof parsedPatch.res === 'object') {
-            for (const [rk, rv] of Object.entries(parsedPatch.res)) {
-              const applied = applyResourceDelta(S, rk, rv > 0 ? Math.round(rv * idleK) : rv);
-              if (applied !== null && applied !== 0) log.push(`${resLabel(S, rk)}${applied >= 0 ? '+' : ''}${applied}`);
+            for (const [resourceId, value] of Object.entries(parsedPatch.res)) {
+              patchOperations.push({type:'character.resource_delta',payload:{resourceId,delta:value>0?Math.round(value*idleK):value}});
             }
           }
           if (c && parsedPatch.attrs && typeof parsedPatch.attrs === 'object') {
-            for (const [ak, av] of Object.entries(parsedPatch.attrs)) {
-              const applied = applyAttributeDelta(S, ak, av);
-              if (applied !== null && applied !== 0) log.push(`${attrLabel(S, ak)}${applied >= 0 ? '+' : ''}${applied}`);
-            }
+            for (const [attributeId, delta] of Object.entries(parsedPatch.attrs)) patchOperations.push({type:'character.attribute_delta',payload:{attributeId,delta}});
           }
           if (Array.isArray(parsedPatch.items)) {
-            for (const it of parsedPatch.items) {
-              const nm = typeof it === 'string' ? it : it?.name;
-              if (nm && !S.inventory.items.some(x => String(x?.name || '').toLowerCase() === String(nm).toLowerCase())) {
-                S.inventory.items.push({
-                  id: `item_${Date.now()}_${S.inventory.items.length}`,
-                  name: nm,
-                  category: it?.category || 'Gear',
-                  powerBonus: Number(it?.powerBonus) || 5,
-                  qty: Number(it?.qty) || 1,
-                  equipped: !!it?.equipped
-                });
-                log.push(`item:+${nm}`);
-              }
+            for (const item of parsedPatch.items) {
+              const name=typeof item==='string'?item:item?.name;
+              if(name)patchOperations.push({type:'inventory.item_add',payload:{name,category:item?.category||'Gear',powerBonus:item?.powerBonus,qty:item?.qty,equipped:item?.equipped}});
             }
           }
           if (Array.isArray(parsedPatch.techniques)) {
-            for (const tc of parsedPatch.techniques) {
-              const nm = typeof tc === 'string' ? tc : tc?.name;
-              if (nm && !S.inventory.techniques.some(x => String(x?.name || '').toLowerCase() === String(nm).toLowerCase())) {
-                S.inventory.techniques.push({
-                  id: `tech_${Date.now()}_${S.inventory.techniques.length}`,
-                  name: nm,
-                  kind: tc?.kind || 'Art',
-                  rank: tc?.rank || 'Tier I',
-                  mastery: Number(tc?.mastery) || 1,
-                  powerBonus: Number(tc?.powerBonus) || 8
-                });
-                log.push(`art:+${nm}`);
+            for (const technique of parsedPatch.techniques) {
+              const name=typeof technique==='string'?technique:technique?.name;
+              if(name)patchOperations.push({type:'inventory.technique_add',payload:{name,kind:technique?.kind||'Art',rank:technique?.rank||'Tier I',mastery:technique?.mastery,powerBonus:technique?.powerBonus}});
+            }
+          }
+          if (parsedPatch.marketMood) patchOperations.push({type:'economy.market_mood',payload:{mood:parsedPatch.marketMood}});
+
+          let patchAccepted=true;
+          if(patchOperations.length){
+            const patchEventId=`gameplay:turn:${S.n}:patch`;
+            const queued=queueCampaignEvent(S,{id:patchEventId,type:'gameplay.patch',minute:S.t,actorId:'character:protagonist',participantIds:['character:protagonist'],visibility:'private',consequence:{type:'gameplay.patch.batch',payload:{operations:patchOperations}}});
+            const processed=queued.ok?processCampaignEvent(S,patchEventId):queued;
+            patchAccepted=!!processed.ok;
+            if(!patchAccepted)log.push(`patch:rejected:${processed.reason||'unknown'}`);
+            else{
+              for(const entry of processed.result?.results||[]){
+                const result=entry.result||{};
+                if(entry.type==='character.xp_award'&&result.amount)log.push(`xp${result.amount>=0?'+':''}${result.amount}`);
+                else if(entry.type==='character.tension_delta'&&result.delta)log.push(`tension${result.delta>=0?'+':''}${result.delta}`);
+                else if(entry.type==='character.resource_delta'&&result.delta)log.push(`${resLabel(S,patchOperations.find(op=>op.type===entry.type&&op.payload.resourceId)?.payload.resourceId||'resource')}${result.delta>=0?'+':''}${result.delta}`);
+                else if(entry.type==='character.attribute_delta'&&result.delta)log.push(`${attrLabel(S,patchOperations.find(op=>op.type===entry.type&&op.payload.attributeId)?.payload.attributeId||'attribute')}${result.delta>=0?'+':''}${result.delta}`);
+                else if(entry.type==='atlas.place_register')log.push(`loc:${result.name}`);
+                else if(entry.type==='inventory.item_add'&&!result.duplicate)log.push(`item:+${result.name}`);
+                else if(entry.type==='inventory.technique_add'&&!result.duplicate)log.push(`art:+${result.name}`);
+                else if(entry.type==='economy.market_mood')log.push(`market:${result.mood}`);
               }
             }
           }
+          if(patchAccepted){
           if (parsedPatch.cheat && S.char?.cheat) {
             // the AI may only move the cheat to a stage the player's list defines (case-insensitive match)
             const cheatStages = S.char.cheat.stages || CHEAT_DEFAULT_STAGES;
@@ -331,14 +324,14 @@
               if (!S.style.names.includes(nm)) S.style.names.push(nm);
             }
           }
-          if (parsedPatch.marketMood) {
-            S.economy.marketMood = String(parsedPatch.marketMood);
-          }
           if (Array.isArray(parsedPatch.nextChoices) && parsedPatch.nextChoices.length) {
             S.nextChoices = parsedPatch.nextChoices
               .map(x => String(x || '').trim())
               .filter(Boolean)
               .slice(0, 4);
+          } else {
+            S.nextChoices = [];
+          }
           } else {
             S.nextChoices = [];
           }
