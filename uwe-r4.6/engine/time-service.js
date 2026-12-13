@@ -52,10 +52,38 @@ function uweCalendarPeriodAt(minute,source) {
   const c=uweCalendarConfig(source),fraction=(Math.max(0,Number(minute)||0)%c.minutesPerDay)/c.minutesPerDay;
   return fraction<.25?'Night':fraction<.5?'Morning':fraction<.75?'Afternoon':'Evening';
 }
+function uweNormalizeScheduleRecord(raw,source) {
+  if(!raw||typeof raw!=='object'||Array.isArray(raw))return null;
+  const c=uweCalendarConfig(source),minute=Number(raw.minuteOfDay);
+  if(!Number.isInteger(minute)||minute<0||minute>=c.minutesPerDay)return null;
+  const days=Array.isArray(raw.daysOfWeek)?[...new Set(raw.daysOfWeek.map(Number).filter(day=>Number.isInteger(day)&&day>=0&&day<=6))].sort((a,b)=>a-b):[];
+  return {id:String(raw.id||'').slice(0,100),minuteOfDay:minute,daysOfWeek:days,activity:String(raw.activity||raw.label||'').trim().slice(0,200)};
+}
+function uweScheduleOccursOnDay(schedule,dayIndex) {
+  const days=Array.isArray(schedule?.daysOfWeek)?schedule.daysOfWeek:[];
+  return !days.length||days.includes(((Math.floor(Number(dayIndex)||0)%7)+7)%7);
+}
+function uweNextScheduleOccurrence(fromMinute,schedule,source) {
+  const c=uweCalendarConfig(source),from=Math.max(0,Math.floor(Number(fromMinute)||0)),record=typeof schedule==='number'?{minuteOfDay:schedule}:uweNormalizeScheduleRecord(schedule,source);
+  if(!record)return null;
+  const firstDay=Math.floor(from/c.minutesPerDay);
+  for(let offset=0;offset<=7;offset++){
+    const day=firstDay+offset,candidate=day*c.minutesPerDay+record.minuteOfDay;
+    if(candidate>from&&uweScheduleOccursOnDay(record,day))return candidate;
+  }
+  return null;
+}
 function uweNextDailyScheduleMinute(fromMinute,minuteOfDay,source) {
-  const c=uweCalendarConfig(source),from=Math.max(0,Math.floor(Number(fromMinute)||0)),slot=Math.max(0,Math.min(c.minutesPerDay-1,Math.floor(Number(minuteOfDay)||0)));
-  const dayStart=Math.floor(from/c.minutesPerDay)*c.minutesPerDay,candidate=dayStart+slot;
-  return candidate>from?candidate:candidate+c.minutesPerDay;
+  return uweNextScheduleOccurrence(fromMinute,{minuteOfDay},source);
+}
+function uweScheduleWindowActive(minute,window,source) {
+  const c=uweCalendarConfig(source),record=window&&typeof window==='object'?window:{};
+  const current=Math.max(0,Math.floor(Number(minute)||0))%c.minutesPerDay;
+  const start=Math.max(0,Math.min(c.minutesPerDay-1,Math.floor(Number(record.startMinuteOfDay)||0)));
+  const end=Math.max(0,Math.min(c.minutesPerDay-1,Math.floor(Number(record.endMinuteOfDay)||0)));
+  const day=Math.floor(Math.max(0,Number(minute)||0)/c.minutesPerDay);
+  if(Array.isArray(record.daysOfWeek)&&record.daysOfWeek.length&&!uweScheduleOccursOnDay(record,day))return false;
+  return start<=end?(current>=start&&current<end):(current>=start||current<end);
 }
 function uweCalendarCatchupMinutes(days,source) {
   const c=uweCalendarConfig(source);
