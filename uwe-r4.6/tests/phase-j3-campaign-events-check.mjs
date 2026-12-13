@@ -66,6 +66,15 @@ assert.equal(worldState.worldSim.history[0].campaignEventId,'world:proposal-1');
 
 assert.equal(api.processCampaignEvent(worldState,'world:proposal-1').duplicate,true);
 assert.deepEqual(Array.from(worldState.worldSim.factions.guild.members),['npc1'],'world consequences must apply exactly once');
+const scheduledWorld=makeState();
+scheduledWorld.worldSim.events=[{id:'proposal-future',minute:60,actor:'Night Watcher',location:'Greyhaven',summary:'A patrol is dispatched.',canonStatus:'unconfirmed',consequence:{type:'faction_membership',factionId:'guild',npcId:'npc1',action:'join'},causeEventIds:[]}];
+api.queueCampaignEvent(scheduledWorld,{id:'world:proposal-future',type:'world_sim.confirmed',minute:60,visibility:'public',consequence:{type:'world_sim',payload:{type:'faction_membership',factionId:'guild',npcId:'npc1',action:'join'}}});
+assert.equal(api.processDueCampaignEvents(scheduledWorld).processed,0);
+assert.equal(scheduledWorld.worldSim.events[0].canonStatus,'unconfirmed');
+scheduledWorld.t=60;
+assert.equal(api.processDueCampaignEvents(scheduledWorld).processed,1);
+assert.equal(scheduledWorld.worldSim.events[0].canonStatus,'confirmed');
+assert.equal(scheduledWorld.worldSim.history[0].campaignEventId,'world:proposal-future');
 
 const stateBeforeProjection=structuredClone(state);
 const visible=api.projectCampaignEventsForViewer(state,'character:protagonist');
