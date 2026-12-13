@@ -859,12 +859,14 @@
 
       if (data.calendar && typeof data.calendar === 'object') {
         const cal = data.calendar;
-        out.calendar = {
-          ...(out.calendar || {}),
-          minutesPerDay: cl(Math.round(Number(cal.minutesPerDay) || out.calendar?.minutesPerDay || 1440), 60, 100000),
-          daysPerYear: cl(Math.round(Number(cal.daysPerYear) || out.calendar?.daysPerYear || 365), 1, 10000),
-          startYear: cl(Math.round(Number(cal.startYear) || out.calendar?.startYear || 1000), -1000000, 1000000)
-        };
+        out.calendar = typeof uweNormalizeCalendarDefinition === 'function'
+          ? uweNormalizeCalendarDefinition(cal, out.calendar)
+          : {
+              ...(out.calendar || {}),
+              minutesPerDay: cl(Math.round(Number(cal.minutesPerDay) || out.calendar?.minutesPerDay || 1440), 60, 100000),
+              daysPerYear: cl(Math.round(Number(cal.daysPerYear) || out.calendar?.daysPerYear || 365), 1, 10000),
+              startYear: cl(Math.round(Number(cal.startYear) || out.calendar?.startYear || 1000), -1000000, 1000000)
+            };
       }
 
       if (data.progression && typeof data.progression === 'object') {
