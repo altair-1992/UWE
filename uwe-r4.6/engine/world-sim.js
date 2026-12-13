@@ -90,9 +90,13 @@
       for (const [id, rel] of Object.entries(S.rel || {})) {
         if (!rel || !String(rel.name || '').trim()) continue;
         const old = sim.npcProfiles[id] && typeof sim.npcProfiles[id] === 'object' ? sim.npcProfiles[id] : {};
+        const scheduleEntries = Array.isArray(old.scheduleEntries) && typeof uweNormalizeScheduleWindowRecord === 'function'
+          ? old.scheduleEntries.slice(0, 32).map(entry => uweNormalizeScheduleWindowRecord(entry, S)).filter(Boolean)
+          : [];
         sim.npcProfiles[id] = {
           goal: String(old.goal || '').slice(0, 240),
           schedule: String(old.schedule || '').slice(0, 320),
+          scheduleEntries,
           faction: String(old.faction || '').slice(0, 100),
           priority: cl(Math.round(Number(old.priority) || 2), 1, 5),
           behaviour: ['balanced','ambitious','cautious','social','independent'].includes(String(old.behaviour || '').toLowerCase()) ? String(old.behaviour).toLowerCase() : 'balanced',
@@ -276,9 +280,13 @@
     }
 
     // what an NPC profile normally does in a period
-    function worldSimScheduledActivity(profile, period) {
+    function worldSimScheduledActivity(profile, period, minute = null, S = null) {
+      if (Number.isFinite(Number(minute)) && Array.isArray(profile?.scheduleEntries)) {
+        const scheduled = profile.scheduleEntries.find(entry => typeof uweScheduleWindowActive === 'function' && uweScheduleWindowActive(minute, entry, S));
+        if (scheduled) return String(scheduled.activity || '').slice(0, 200);
+      }
       const schedule = String(profile?.schedule || '');
-      const match = schedule.split(/[;\n]+/).map(x => x.trim()).find(x => x.toLowerCase().startsWith(period.toLowerCase() + ':'));
+      const match = schedule.split(/[;\\n]+/).map(x => x.trim()).find(x => x.toLowerCase().startsWith(period.toLowerCase() + ':'));
       return match ? match.slice(match.indexOf(':') + 1).trim().slice(0, 160) : '';
     }
 
@@ -286,7 +294,7 @@
     // and personality settings. Decisions create reports only; they do not
     // silently mutate relationships, inventory, resources or faction status.
     // seeded choice of an NPC action
-    function worldSimNpcDecision(npc, period, seed) {
+    function worldSimNpcDecision(npc, period, seed, minute = null, S = null) {
       const p = npc.profile || {};
       const role = String(npc.role || '').toLowerCase();
       const goal = String(p.goal || '').toLowerCase();
@@ -309,7 +317,7 @@
       let roll = worldSimHash(`${seed}|npc_decision|${npc.id}`) % total;
       let chosen = options[0];
       for (const item of options) { roll -= Math.max(1, item.weight); if (roll < 0) { chosen = item; break; } }
-      const scheduled = worldSimScheduledActivity(p, period);
+      const scheduled = worldSimScheduledActivity(p, period, minute, S);
       return { action: scheduled || chosen.action, focus: focus || (goal ? String(p.goal).slice(0, 100) : 'personal priorities'), behaviour };
     }
 
@@ -529,7 +537,7 @@
         if (npcList.length && (pick % 100) < 70) {
           const npc = npcList[pick % npcList.length];
           const period = worldSimPeriod(minute, S);
-          const decision = worldSimNpcDecision(npc, period, seed);
+          const decision = worldSimNpcDecision(npc, period, seed, minute, S);
           const goalText = npc.profile.goal ? ` Their stated goal is: ${npc.profile.goal}.` : '';
           event = {
             id: `sim_${tick}_${npc.id}`, minute, clock: formatClock(S, minute), kind: 'npc_activity',
