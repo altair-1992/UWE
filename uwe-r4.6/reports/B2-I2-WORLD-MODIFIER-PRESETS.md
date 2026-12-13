@@ -58,4 +58,4 @@ B2-I2 is complete when every registered variant has an explained recommendation,
 
 
 - Full B2-I2 preset, variant mapping, custom storage, composition resolver, standalone smoke and source packaging contracts passed in workflow `49069712085` (commit `90d1656969fe4df8e74a16ee9092cb396c3e185a`).
-- The artifact from that run predates the final B2-I2 artifact label update; a packaging-only workflow is running with the corrected B2-I2 label.
+- Final standalone/source artifact: `UWE-v2.0-beta2-B2-I2-World-Modifier-Presets-build` (artifact ID `16656534528`), workflow `49069789666`.
