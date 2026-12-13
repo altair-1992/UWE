@@ -690,6 +690,8 @@
       return deriveSkin(id, w.skin);
     }
 
+    //@include engine/time-service.js
+
     //@include engine/world-sim.js
     //@include engine/relationship-schema.js
 
