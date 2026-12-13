@@ -3,9 +3,10 @@
 // ------------------------------------------------------------
     // in-world minutes -> 'Year N, Day N, HH:MM' using the world's calendar
     function formatClock(S, mins = 0) {
-      return typeof uweFormatCalendarClock === 'function'
-        ? uweFormatCalendarClock(S, mins)
-        : 'Year 1000, Day 1, 00:00';
+      if (typeof uweFormatCalendarClock === 'function') return uweFormatCalendarClock(S, mins);
+      const W = getWorld(S), mpd = W.calendar?.minutesPerDay || 1440, dpy = W.calendar?.daysPerYear || 365;
+      const totalDays = Math.floor(Math.max(0, Number(mins) || 0) / mpd), mm = Math.floor(Math.max(0, Number(mins) || 0) % mpd);
+      return `Year ${(W.calendar?.startYear ?? 1000) + Math.floor(totalDays / dpy)}, Day ${(totalDays % dpy) + 1}, ${String(Math.floor(mm / 60)).padStart(2, '0')}:${String(mm % 60).padStart(2, '0')}`;
     }
 
     // Deterministic, bounded background simulation. This creates low-impact
@@ -266,9 +267,12 @@
 
     // time-of-day bucket for NPC routines
     function worldSimPeriod(minute, S) {
-      return typeof uweCalendarPeriodAt === 'function'
-        ? uweCalendarPeriodAt(minute, S)
-        : 'Night';
+      if (typeof uweCalendarPeriodAt === 'function') return uweCalendarPeriodAt(minute, S);
+      const mpd = getWorld(S).calendar?.minutesPerDay || 1440, mins = Math.floor(Math.max(0, minute) % mpd), hour = Math.floor(mins / 60);
+      if (hour < 6) return 'Night';
+      if (hour < 12) return 'Morning';
+      if (hour < 18) return 'Afternoon';
+      return 'Evening';
     }
 
     // what an NPC profile normally does in a period
@@ -317,9 +321,10 @@
       if (!Number.isFinite(baseAge) || baseAge < 0) return null;
       const anchor = Math.max(0, Number(dossier.ageAnchorMinute) || 0);
       const elapsedMinutes = Math.max(0, (Math.max(0, Number(atMinute) || 0) - anchor));
+      const W = getWorld(S);
       const elapsedYears = typeof uweCalendarElapsedYears === 'function'
         ? Math.floor(uweCalendarElapsedYears(elapsedMinutes, S))
-        : Math.floor(elapsedMinutes / (1440 * 365));
+        : Math.floor(elapsedMinutes / (Math.max(1, Number(W.calendar?.minutesPerDay) || 1440) * Math.max(1, Number(W.calendar?.daysPerYear) || 365)));
       return cl(Math.floor(baseAge) + elapsedYears, 0, 100000);
     }
 
@@ -485,9 +490,10 @@
       }
 
       const intervalHours = cl(Math.round(Number(cfg.backgroundSimRate) || 6), 1, 24);
-      const interval = intervalHours * uweCalendarConfig(S).minutesPerHour;
+      const interval = intervalHours * (typeof uweCalendarConfig === 'function' ? uweCalendarConfig(S).minutesPerHour : 60);
       const maxDays = cl(Math.round(Number(cfg.maxCatchupDays) || 14), 1, 90);
-      const maxTicks = Math.max(1, Math.ceil(uweCalendarCatchupMinutes(maxDays, S) / interval));
+      const catchupMinutes = typeof uweCalendarCatchupMinutes === 'function' ? uweCalendarCatchupMinutes(maxDays, S) : maxDays * 1440;
+      const maxTicks = Math.max(1, Math.ceil(catchupMinutes / interval));
       let firstTick = Math.floor(from / interval) + 1;
       const lastTick = Math.floor(target / interval);
       const totalTicks = Math.max(0, lastTick - firstTick + 1);
@@ -509,7 +515,7 @@
 
       for (let tick = firstTick; tick <= lastTick; tick++) {
         const minute = tick * interval;
-        const seed = `${worldId}|${tick}|${Math.floor(minute / uweCalendarConfig(S).minutesPerDay)}`;
+        const seed = `${worldId}|${tick}|${Math.floor(minute / (typeof uweCalendarConfig === 'function' ? uweCalendarConfig(S).minutesPerDay : 1440))}`;
         const roll = worldSimHash(seed) % 100;
         sim.totalTicks++;
         // Opted-in NPCs train and may advance even on ticks with no ambient event.
