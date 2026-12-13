@@ -86,11 +86,15 @@ function registerUweCampaignCommandHandlers() {
     const role=Array.isArray(BOND_TYPES)&&BOND_TYPES.includes(requestedRole)?requestedRole:(previous.role||'ally');
     const activeRole=previous.manualRole?previous.role:role;
     const delta=(value)=>campaignCommandNumber(value,-100,100)??0;
-    const affection=Math.max(0,Math.min(100,(Number(previous.affection)||55)+delta(payload.affectionDelta)));
-    const trust=Math.max(0,Math.min(100,(Number(previous.trust)||55)+delta(payload.trustDelta)));
+    const initialAffection=campaignCommandNumber(payload.initialAffection,0,100),initialTrust=campaignCommandNumber(payload.initialTrust,0,100);
+    const affectionBase=Number.isFinite(Number(previous.affection))?Number(previous.affection):(initialAffection??55);
+    const trustBase=Number.isFinite(Number(previous.trust))?Number(previous.trust):(initialTrust??55);
+    const affection=Math.max(0,Math.min(100,affectionBase+delta(payload.affectionDelta)));
+    const trust=Math.max(0,Math.min(100,trustBase+delta(payload.trustDelta)));
     const stance=campaignCommandText(payload.stance,60)||previous.stance||(ROMANTIC_BOND_ROLES?.has(activeRole)?'Deeply Attached':'Allied');
     const note=campaignCommandText(payload.note,240)||previous.notes||'';
-    S.rel[npcId]={...previous,name:previous.name||name,role:activeRole,stance,affection,trust,status:'Active',notes:note,updatedClock:formatClock(S,S.t||0)};
+    const requestedStatus=campaignCommandText(payload.status,30);const status=['Active','Established','Known','Background'].includes(requestedStatus)?requestedStatus:'Active';
+    S.rel[npcId]={...previous,name:previous.name||name,role:activeRole,stance,affection,trust,status,notes:note,updatedClock:formatClock(S,S.t||0)};
     S.npcRecords[npcId]={...(S.npcRecords[npcId]||{}),id:npcId,name:S.rel[npcId].name,status:S.npcRecords[npcId]?.status||'Active'};
     const romantic=ROMANTIC_BOND_ROLES?.has(activeRole),type=activeRole==='wife'||activeRole==='spouse'?'spouse':romantic?'romantic':(['ally','friend','mentor','rival','enemy'].includes(activeRole)?activeRole:'other');
     const relationshipId='bond_'+slug,existing=S.rgs?.relationshipsById?.[relationshipId];
