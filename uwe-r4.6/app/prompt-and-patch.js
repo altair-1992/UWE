@@ -188,6 +188,7 @@
         log.push(`+${stepMins}m`);
         const idleK = isIdleInput(userInput) ? MECHANIC_LIMITS.idleGainScale : 1;   // idle turns get tiny XP/resource gains
 
+        let patchRejectionReason = '';
         if (parsedPatch && typeof parsedPatch === 'object') {
           const patchOperations = [];
           if (c && Number.isFinite(Number(parsedPatch.xpDelta))) {
@@ -246,7 +247,7 @@
             const queued=queueCampaignEvent(S,{id:patchEventId,type:'gameplay.patch',minute:S.t,actorId:'character:protagonist',participantIds:['character:protagonist'],visibility:'private',consequence:{type:'gameplay.patch.batch',payload:{operations:patchOperations}}});
             const processed=queued.ok?processCampaignEvent(S,patchEventId):queued;
             patchAccepted=!!processed.ok;
-            if(!patchAccepted)log.push(`patch:rejected:${processed.reason||'unknown'}`);
+            if(!patchAccepted){patchRejectionReason=String(processed.reason||'unknown').slice(0,120);log.push(`patch:rejected:${patchRejectionReason}`);}
             else{
               for(const entry of processed.result?.results||[]){
                 const result=entry.result||{};
@@ -292,6 +293,9 @@
           }
         }
 
+        if (patchRejectionReason) {
+          cleanText += `\n\n[System notice: The proposed gameplay changes were rejected by the rules engine (${patchRejectionReason}). None of the changes in that patch were applied. Treat any claimed item, resource, attribute, location, relationship or progression changes from that proposal as unconfirmed.]`;
+        }
         if (nameClashes.length && this.cfg?.styleRules?.names !== false) this.pendingNameClash = nameClashes;
         return { text: cleanText, log };
       },
