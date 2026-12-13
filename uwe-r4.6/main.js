@@ -2538,6 +2538,10 @@
     function renderWizard() {
       const S = app.state;
       const draft = ensureSetupDraft(S);
+      // Autosave listeners below must use the active Creation Studio mode.
+      // Keep the mapping local to this render so event callbacks never depend
+      // on an undeclared/free `mode` identifier.
+      const mode = app.setupMode === 'advanced' ? 'custom' : app.setupMode === 'ai' ? 'ai_assisted' : 'guided';
       const preset = getWorld(S);
       const foundation = UWE_WORLD_FOUNDATIONS[draft.worldFoundationId] || UWE_WORLD_FOUNDATIONS[foundationIdForWorld(preset, draft)];
       const pool = getPresetCreationPool(preset);

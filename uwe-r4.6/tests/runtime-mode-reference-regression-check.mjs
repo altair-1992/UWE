@@ -1,0 +1,10 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+const source = fs.readFileSync(new URL('../main.js', import.meta.url), 'utf8');
+const start = source.indexOf('function renderWizard() {');
+assert.ok(start >= 0, 'renderWizard exists');
+const end = source.indexOf('\n    function ', start + 1);
+const body = source.slice(start, end < 0 ? undefined : end);
+assert.match(body, /const mode = app\.setupMode === 'advanced' \? 'custom' : app\.setupMode === 'ai' \? 'ai_assisted' : 'guided';/, 'renderWizard defines the normalized draft mode in its own scope');
+assert.equal((body.match(/scheduleCreationDraftAutosave\(draft, mode\)/g) || []).length, 2, 'both input and change autosave listeners use the locally scoped mode');
+console.log('PASS runtime mode reference regression: Creation Studio input/change autosave handlers use a locally scoped normalized mode.');
