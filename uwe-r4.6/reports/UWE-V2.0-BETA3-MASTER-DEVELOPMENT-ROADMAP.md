@@ -124,20 +124,6 @@ Complete the ten semantic stages and shared CreationDraft lifecycle.
 - Validate all launch-critical references and show warnings separately from blocking errors.
 - Commit the validated candidate atomically; preserve draft recovery and save/load compatibility.
 
-#### I7 — Special Advantages
-- Configure advantages, special traits, unique permissions and other supported exceptional starting features.
-- Validate costs, prerequisites, limits and incompatibilities through the existing rules layer.
-
-#### I8 — Narrative Configuration
-- Configure tone, perspective, narrative boundaries, content preferences and AI behavior settings supported by the existing engine.
-- Keep narrative preferences separate from canonical simulation facts.
-
-#### I9 — Review & Launch
-- Present a complete review of the campaign candidate.
-- Run final validation and explain blocking issues.
-- Commit the candidate atomically into a new campaign.
-- Verify first-load behavior and save/reload.
-
 ### B2-I2 — World modifier presets
 
 Implement presets as a curated convenience layer over the existing modifier registry—not as a replacement for world foundations, variants or modifier mechanics.
