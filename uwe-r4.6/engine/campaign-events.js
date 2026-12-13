@@ -130,9 +130,10 @@ function processCampaignEvent(S,eventId,handlers=UWE_CAMPAIGN_EVENT_HANDLERS) {
   }
 }
 function projectCampaignEventsForViewer(S,viewerCharacterId) {
-  const viewer=campaignEventText(viewerCharacterId,180),state=normalizeCampaignEventState(S);
-  if(!state)return [];
-  return [...state.history,...state.pending].filter(event=>{
+  const viewer=campaignEventText(viewerCharacterId,180),state=S?.campaignEvents;
+  if(!state||typeof state!=='object'||Array.isArray(state))return [];
+  const history=Array.isArray(state.history)?state.history:[],pending=Array.isArray(state.pending)?state.pending:[];
+  return [...history,...pending].filter(event=>{
     if(event.visibility==='public')return true;
     if(event.visibility==='private')return !!viewer&&(event.actorId===viewer||event.participantIds.includes(viewer)||event.visibleToCharacterIds.includes(viewer));
     return !!viewer&&event.visibleToCharacterIds.includes(viewer);
