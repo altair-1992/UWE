@@ -258,17 +258,23 @@
         return cl(Math.round(converted), 1, 5256000);
       }
       const rules = [
-        [/\b(overnight|sleep|till morning|until morning|until dawn)\b/, 480],
-        [/\b(retreat|seclusion|closed-door)\b/, 10080],
-        [/\b(fight|attack|duel|strike|slash|ambush|dodge|parry|shoot|block|charge)/, 5],
-        [/\b(?:meditat|cultivat|practice|study|forge|brew|craft|refine)|\btrain(?:s|ed|ing)?\b(?!\s+(?:station|schedule|tracks?|cars?|tickets?|platform|conductor))/, 240],
-        [/\b(travel|journey|march|ride|sail|hike|head to|trek|depart)/, 180],
-        [/\b(wait|rest|recover|heal)\b/, 120],
-        [/\b(search|examine|investigate|inspect|explore|scout|look)/, 30],
-        [/\b(shop|buy|sell|trade|eat|drink)/, 30],
-        [/\b(talk|ask|say|speak|greet|whisper|reply|answer|negotiate|bargain)/, 15]
+        [/\b(overnight|sleep|till morning|until morning|until dawn)\b/, {value:8,unit:'hours'}],
+        [/\b(retreat|seclusion|closed-door)\b/, {value:7,unit:'days'}],
+        [/\b(fight|attack|duel|strike|slash|ambush|dodge|parry|shoot|block|charge)/, {value:5,unit:'minutes'}],
+        [/\b(?:meditat|cultivat|practice|study|forge|brew|craft|refine)|\btrain(?:s|ed|ing)?\b(?!\s+(?:station|schedule|tracks?|cars?|tickets?|platform|conductor))/, {value:4,unit:'hours'}],
+        [/\b(travel|journey|march|ride|sail|hike|head to|trek|depart)/, {value:3,unit:'hours'}],
+        [/\b(wait|rest|recover|heal)\b/, {value:2,unit:'hours'}],
+        [/\b(search|examine|investigate|inspect|explore|scout|look)/, {value:30,unit:'minutes'}],
+        [/\b(shop|buy|sell|trade|eat|drink)/, {value:30,unit:'minutes'}],
+        [/\b(talk|ask|say|speak|greet|whisper|reply|answer|negotiate|bargain)/, {value:15,unit:'minutes'}]
       ];
-      for (const [re, mins] of rules) if (re.test(low)) return mins;
+      const source = calendarSource || (typeof app !== 'undefined' ? app.state : null);
+      for (const [re, duration] of rules) if (re.test(low)) {
+        const mins = typeof uweDurationToMinutes === 'function'
+          ? uweDurationToMinutes(duration.value, duration.unit, source)
+          : duration.value * (duration.unit === 'hours' ? 60 : duration.unit === 'days' ? 1440 : 1);
+        return cl(Math.round(mins),1,5256000);
+      }
       return cl(Math.round(num(app.cfg.simAdvanceMinutes, 20)), 1, 10080);
     }
     // promotes the stage while XP is enough
