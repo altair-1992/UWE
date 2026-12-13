@@ -1,0 +1,28 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import assert from 'node:assert/strict';
+import { fileURLToPath } from 'node:url';
+
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
+const main=fs.readFileSync(path.join(root,'main.js'),'utf8');
+const start=main.indexOf('function renderSpecialAdvantagesEditor');
+const end=main.indexOf('function renderCheatCard',start);
+assert.ok(start>=0&&end>start,'structured special advantage editor is present');
+const editor=main.slice(start,end);
+assert.ok(editor.includes('UWE_SPECIAL_ADVANTAGES'),'editor reads the canonical advantage registry');
+assert.ok(editor.includes('draft.specialAdvantages.push'),'editor supports multiple selected advantages');
+assert.ok(editor.includes('registerUweCustomAdvantage'),'editor can create bounded custom definitions');
+assert.ok(editor.includes('customDefinition:clone(registered)'),'custom definition is snapshotted into the canonical draft');
+assert.ok(editor.includes('record.startingStage'),'selected advantage starting stages are editable');
+assert.ok(editor.includes('record.overrides'),'campaign-specific adaptation is stored separately from registry data');
+assert.ok(editor.includes('draft.specialAdvantages.splice(index,1)'),'selected advantages can be removed without mutating registry definitions');
+assert.ok(editor.includes('effects remain descriptive data unless a supported game system consumes them'),'UI does not imply arbitrary effect execution');
+assert.ok(!editor.includes('eval(')&&!editor.includes('new Function'),'custom definitions do not execute arbitrary JavaScript');
+const stageStart=main.indexOf('stageRenderers.advantages =');
+const stageEnd=main.indexOf('stageRenderers.narrative =',stageStart);
+const stage=main.slice(stageStart,stageEnd);
+assert.ok(stage.includes('renderSpecialAdvantagesEditor(draft,preset)'),'the structured editor is mounted in the semantic Advantages stage');
+assert.ok(stage.includes('renderAdaptiveCreationFields(draft,preset)'),'adaptive fields remain available');
+assert.ok(stage.includes('renderCheatCard(draft,preset)'),'legacy cheat and separate Secret Inheritance editor remain available');
+console.log('PASS I7.6 registered multi-select, custom definitions, starting stages and campaign overrides are exposed in the Advantages stage');
+console.log('PASS I7.6 legacy cheat, Secret Inheritance and adaptive fields remain available without arbitrary code execution');
