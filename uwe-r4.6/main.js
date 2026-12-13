@@ -718,6 +718,8 @@
 
     //@include engine/relationship-dynasty.js
 
+    //@include engine/campaign-events.js
+
     //@include engine/state.js
 
     //@include engine/campaign-state-contract.js
