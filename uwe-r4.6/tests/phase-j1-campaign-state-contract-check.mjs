@@ -55,6 +55,7 @@ assert.ok(Array.from(invalid.issues).some(issue=>issue.code==='campaign_state.pr
 
 assert.equal(api.getUweCampaignStateOwnership('t').authority,'canonical');
 assert.equal(api.getUweCampaignStateOwnership('rgs').authority,'canonical');
+assert.equal(api.getUweCampaignStateOwnership('campaignEvents').authority,'canonical');
 assert.equal(api.getUweCampaignStateOwnership('socialLinks').authority,'compatibility_projection');
 assert.ok(Array.from(api.UWE_CAMPAIGN_STATE_PROJECTIONS).some(item=>item.path==='socialLinks'&&item.source==='rgs.relationshipsById'));
 assert.ok(stateSource.includes('normalizeCampaignStateVersion(s);'));
