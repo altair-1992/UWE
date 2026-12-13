@@ -21,6 +21,7 @@ const S={t:90};
 const cases=[
  ['relationship.create',{fromCharacterId:'npc:a',toCharacterId:'npc:b',type:'friend',subtype:'childhood'}],
  ['relationship.update',{relationshipId:'rel-1',changes:{notes:'edited',subtype:'trusted'}}],
+ ['relationship.update_partnership',{relationshipId:'part-1',changes:{notes:'edited',subtype:'trusted'},status:'annulled'}],
  ['relationship.end',{relationshipId:'rel-1'}],
  ['relationship.partnership_status',{relationshipId:'part-1',status:'annulled'}],
  ['parentage.create',{parentCharacterId:'npc:a',childCharacterId:'npc:b',type:'social'}],
