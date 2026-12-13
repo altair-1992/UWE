@@ -2,7 +2,7 @@
 
 **Branch:** `src-r4.6`  
 **Baseline commit:** `bea8fccaa999ea16939032e8a415a8c052d9a5cc`  
-**Status:** Audit recorded; implementation not yet accepted.
+**Status:** J4.4 implementation and acceptance tests complete; broader Phase J4 acceptance remains separate.
 
 ## Purpose
 
@@ -20,7 +20,7 @@ The current `engine/campaign-command-handlers.js` and `app/prompt-and-patch.js` 
 
 The batch executes against the campaign event candidate state. Unknown or rejected operations abort the whole candidate transaction.
 
-## Remaining direct mutation paths observed in gameplay patch intake
+## Baseline direct mutation paths observed before J4.4 migration
 
 The latest `app/prompt-and-patch.js` still performs these effects outside the typed batch:
 
@@ -160,3 +160,19 @@ The app-source audit covered the RGS-capable app modules and found no remaining 
 Regression additions: `phase-j4.4-rgs-admin-mutation-transaction-check.mjs` covers knowledge, evidence, parentage, rumour, relationship, partnership, house, title, inheritance and succession command dispatch, and rejects unsupported command types. Legacy UI tests now mock the transaction adapter and continue to verify persistence, rollback and visibility boundaries.
 
 Workflow run `49091552971` completed successfully on commit `7824856`. It passed the blocking RGS suite, J4 cross-domain and J4.4 transaction contracts, I5 integration/runtime checks, standalone HTML build, headless Chromium smoke test, IndexedDB transaction/recovery, cross-tab save-conflict acceptance, and source/app packaging.
+
+
+## J4.4 final acceptance — 2026-12-13
+
+The baseline mutation paths listed above were migrated in successive increments. In addition to the gameplay patch handlers, all manually invoked RGS mutation surfaces in the application were audited and routed through campaign transactions:
+
+- NPC social editor: bond update, relationship create/update, parentage create/claim/dispute/correct/update/end, relationship end and partnership lifecycle.
+- Standalone RGS relationship manager: relationship and partnership updates, relationship end, parentage create/update/end.
+- RGS knowledge/evidence manager: character knowledge, evidence record/share, parentage claim/dispute/resolution/discovery, rumour create/transmit/status/correction/retraction.
+- Dynasty manager: house/title upsert, inheritance claim creation and succession assessment.
+
+The shared manual RGS transaction handler is allow-listed. It applies existing RGS/dynasty domain APIs to the campaign event candidate; unsupported operations fail closed. House/title upserts are event-ID idempotent and journaled. The UI adapters save accepted state and restore the previous aggregate if persistence fails. No direct manual RGS mutation API calls remain in the audited application editor modules; read-only resolution, normalization and query calls remain direct.
+
+**Final verification:** workflow run `49091552971` completed successfully on commit `7824856d36e2dbcd4f60d31dae893abdaf6cab67`. The run passed the blocking RGS regression suite, Phase J4/J4.4 contracts, I5 integration/runtime checks, standalone HTML build, headless Chromium smoke test, native IndexedDB transaction/reconnect, multi-context upgrade/recovery, cross-tab save-conflict acceptance, and app/source artifact packaging.
+
+**J4.4 is accepted.** This does not mark all of Phase J4 or Phase J complete: the remaining J4 system-integration scope and its final aggregate acceptance still need to be reconciled against the official roadmap.
