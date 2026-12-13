@@ -948,10 +948,11 @@ Enter JOIN or LEAVE:`, 'JOIN');
             e.canonStatus === 'unconfirmed' ? h('div', { style: 'display:flex;gap:6px;margin-top:7px' },
               h('button', { type: 'button', class: 'btn g sm', onclick: async () => {
                 const campaignEventId = 'world:' + String(e.id || '').slice(0, 160);
+                const campaignCauseEventIds = Array.isArray(e.causeEventIds) ? e.causeEventIds.filter(id => (S.campaignEvents?.history || []).some(item => item.id === id && item.status === 'applied')) : [];
                 const queued = queueCampaignEvent(S, {
                   id: campaignEventId, type: 'world_sim.confirmed', minute: e.minute,
                   actorId: e.actorId || '', participantIds: Array.isArray(e.participantIds) ? e.participantIds : [],
-                  visibility: 'public', causeEventIds: Array.isArray(e.causeEventIds) ? e.causeEventIds.filter(id => (S.campaignEvents?.history || []).some(item => item.id === id && item.status === 'applied')) : [],
+                  visibility: 'public', causeEventIds: campaignCauseEventIds,
                   consequence: { type: 'world_sim', payload: e.consequence && typeof e.consequence === 'object' ? e.consequence : {} }
                 });
                 const processed = queued.ok ? processCampaignEvent(S, campaignEventId) : queued;
@@ -963,7 +964,7 @@ Enter JOIN or LEAVE:`, 'JOIN');
                 const consequenceOutcome = processed.result || processed.event?.outcome || {};
                 savedEvent.consequenceApplied = !!processed.ok && consequenceOutcome.applied !== false && !!savedEvent.consequence?.type;
                 savedEvent.consequenceError = processed.ok ? '' : String(processed.reason || 'event_rejected');
-                savedEvent.campaignEventId = campaignEventId;
+                savedEvent.campaignEventId = campaignEventId; savedEvent.campaignCauseEventIds = campaignCauseEventIds;
                 recordWorldChronicle(updatedSim, savedEvent); await this.save(); this.paint();
               } }, 'Confirm as Canon'),
               h('button', { type: 'button', class: 'btn g sm', onclick: async () => { e.canonStatus = 'dismissed'; await this.save(); this.paint(); } }, 'Dismiss')
