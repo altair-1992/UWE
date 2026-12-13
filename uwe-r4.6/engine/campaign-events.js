@@ -1,0 +1,139 @@
+// J3: canonical cross-domain campaign event lifecycle.
+// Relationship-domain events remain in S.rgs; this journal coordinates validated
+// campaign events across domains without creating a second campaign-state root.
+const UWE_CAMPAIGN_EVENT_SCHEMA_VERSION = 1;
+const UWE_CAMPAIGN_EVENT_LIMITS = Object.freeze({pending:500,history:1000,participants:32,causes:16,preconditions:24});
+
+function campaignEventText(value,max=180) {
+  if(value===null||value===undefined||typeof value==='object')return '';
+  return String(value).trim().slice(0,max);
+}
+function campaignEventIds(values,limit=32) {
+  return Array.isArray(values)?[...new Set(values.map(value=>campaignEventText(value,180)).filter(Boolean))].slice(0,limit):[];
+}
+function normalizeCampaignEventRecord(raw,defaults={}) {
+  if(!raw||typeof raw!=='object'||Array.isArray(raw))return null;
+  const id=campaignEventText(raw.id,180),type=campaignEventText(raw.type,100);
+  const minute=Number(raw.minute??raw.createdMinute??defaults.minute??0);
+  const consequence=raw.consequence&&typeof raw.consequence==='object'&&!Array.isArray(raw.consequence)?raw.consequence:null;
+  if(!id||!type||!Number.isFinite(minute)||minute<0||!consequence||!campaignEventText(consequence.type,100))return null;
+  const status=['pending','applied','rejected'].includes(raw.status)?raw.status:(defaults.status||'pending');
+  const visibility=['public','private','secret'].includes(raw.visibility)?raw.visibility:'private';
+  const createdMinute=Number(raw.createdMinute??minute),appliedMinute=raw.appliedMinute===null||raw.appliedMinute===undefined?null:Number(raw.appliedMinute);
+  return {
+    id,type,minute:Math.floor(minute),createdMinute:Number.isFinite(createdMinute)&&createdMinute>=0?Math.floor(createdMinute):Math.floor(minute),
+    actorId:campaignEventText(raw.actorId,180),participantIds:campaignEventIds(raw.participantIds,UWE_CAMPAIGN_EVENT_LIMITS.participants),
+    visibility,visibleToCharacterIds:campaignEventIds(raw.visibleToCharacterIds,UWE_CAMPAIGN_EVENT_LIMITS.participants),
+    causeEventIds:campaignEventIds(raw.causeEventIds,UWE_CAMPAIGN_EVENT_LIMITS.causes).filter(causeId=>causeId!==id),
+    preconditions:Array.isArray(raw.preconditions)?raw.preconditions.slice(0,UWE_CAMPAIGN_EVENT_LIMITS.preconditions).filter(item=>item&&typeof item==='object'&&!Array.isArray(item)).map(item=>({...item})):[],
+    consequence:{...consequence,type:campaignEventText(consequence.type,100),payload:consequence.payload&&typeof consequence.payload==='object'&&!Array.isArray(consequence.payload)?{...consequence.payload}:{}},
+    status,appliedMinute:Number.isFinite(appliedMinute)&&appliedMinute>=0?Math.floor(appliedMinute):null,
+    outcome:raw.outcome&&typeof raw.outcome==='object'&&!Array.isArray(raw.outcome)?{...raw.outcome}:null,
+    rejectionReason:campaignEventText(raw.rejectionReason,240)
+  };
+}
+function normalizeCampaignEventState(S) {
+  if(!S||typeof S!=='object'||Array.isArray(S))return null;
+  if(!S.campaignEvents||typeof S.campaignEvents!=='object'||Array.isArray(S.campaignEvents))S.campaignEvents={};
+  const state=S.campaignEvents,incoming=Math.max(0,Math.floor(Number(state.schemaVersion)||0));
+  if(incoming>UWE_CAMPAIGN_EVENT_SCHEMA_VERSION)throw new Error(`Campaign event schema version ${incoming} is newer than this runtime supports.`);
+  state.schemaVersion=UWE_CAMPAIGN_EVENT_SCHEMA_VERSION;
+  state.revision=Math.max(0,Math.floor(Number(state.revision)||0));
+  const pending=Array.isArray(state.pending)?state.pending:[];
+  const history=Array.isArray(state.history)?state.history:[];
+  const seen=new Set();
+  state.pending=pending.map(raw=>normalizeCampaignEventRecord(raw,{minute:S.t,status:'pending'})).filter(event=>{
+    if(!event||event.status!=='pending'||seen.has(event.id))return false;
+    seen.add(event.id);return true;
+  }).slice(-UWE_CAMPAIGN_EVENT_LIMITS.pending);
+  state.history=history.map(raw=>normalizeCampaignEventRecord(raw,{minute:S.t,status:'applied'})).filter(event=>{
+    if(!event||event.status==='pending'||seen.has(event.id))return false;
+    seen.add(event.id);return true;
+  }).slice(-UWE_CAMPAIGN_EVENT_LIMITS.history);
+  return state;
+}
+function validateCampaignEventPreconditions(S,event) {
+  const failures=[];
+  for(const condition of event?.preconditions||[]){
+    const type=campaignEventText(condition?.type,80),id=campaignEventText(condition?.entityId||condition?.id,180);
+    let ok=false;
+    if(type==='clock_at_or_after')ok=Number(S?.t)>=Number(condition.minute);
+    else if(type==='entity_exists'){
+      const kind=campaignEventText(condition.entityType,40);
+      if(kind==='character')ok=id==='character:protagonist'?!!S?.char:!!(S?.party?.playerControlled||[]).some(x=>x?.id===id)||!!(S?.party?.companions||[]).some(x=>x?.id===id)||!!S?.npcRecords?.[id]||!!S?.rel?.[id];
+      else if(kind==='npc')ok=!!S?.npcRecords?.[id]||!!S?.rel?.[id];
+      else if(kind==='faction')ok=!!S?.worldSim?.factions?.[id];
+      else if(kind==='settlement')ok=!!S?.worldSim?.settlements?.[id];
+      else if(kind==='place')ok=!!S?.atlas?.places?.[id];
+      else ok=false;
+    }else if(type==='relationship_exists')ok=!!S?.rgs?.relationshipsById?.[id];
+    else if(type==='event_applied')ok=!!S?.campaignEvents?.history?.some(item=>item.id===id&&item.status==='applied');
+    if(!ok)failures.push({type:type||'unknown',id,reason:'precondition_failed'});
+  }
+  return {ok:failures.length===0,failures};
+}
+function queueCampaignEvent(S,input) {
+  const state=normalizeCampaignEventState(S);
+  if(!state||!input||typeof input!=='object')return {ok:false,reason:'invalid_event'};
+  const id=campaignEventText(input.id,180);
+  if(!id)return {ok:false,reason:'missing_stable_event_id'};
+  const existing=state.pending.find(event=>event.id===id)||state.history.find(event=>event.id===id);
+  if(existing)return {ok:true,duplicate:true,eventId:id,status:existing.status};
+  const event=normalizeCampaignEventRecord(input,{minute:S.t,status:'pending'});
+  if(!event||event.status!=='pending')return {ok:false,reason:'invalid_event_shape'};
+  if(event.causeEventIds.some(causeId=>causeId===id))return {ok:false,reason:'self_causation'};
+  state.pending.push(event);
+  state.pending=state.pending.slice(-UWE_CAMPAIGN_EVENT_LIMITS.pending);
+  state.revision+=1;
+  return {ok:true,event,revision:state.revision};
+}
+function registerCampaignEventHandler(type,handler) {
+  const key=campaignEventText(type,100);
+  if(!key||typeof handler!=='function')return false;
+  UWE_CAMPAIGN_EVENT_HANDLERS[key]=handler;
+  return true;
+}
+const UWE_CAMPAIGN_EVENT_HANDLERS = Object.create(null);
+function processCampaignEvent(S,eventId,handlers=UWE_CAMPAIGN_EVENT_HANDLERS) {
+  const state=normalizeCampaignEventState(S),id=campaignEventText(eventId,180);
+  if(!state||!id)return {ok:false,reason:'invalid_event_id'};
+  const prior=state.history.find(event=>event.id===id);
+  if(prior)return {ok:true,duplicate:true,status:prior.status,event:prior};
+  const index=state.pending.findIndex(event=>event.id===id);
+  if(index<0)return {ok:false,reason:'pending_event_not_found'};
+  const pending=state.pending[index];
+  const preflight=validateCampaignEventPreconditions(S,pending);
+  const reject=(reason,details={})=>{
+    const rejected={...pending,status:'rejected',appliedMinute:null,rejectionReason:reason,outcome:details};
+    state.pending.splice(index,1);state.history.push(rejected);state.history=state.history.slice(-UWE_CAMPAIGN_EVENT_LIMITS.history);state.revision+=1;
+    return {ok:false,reason,event:rejected,...details};
+  };
+  if(!preflight.ok)return reject('precondition_failed',{failures:preflight.failures});
+  const handler=handlers?.[pending.consequence.type];
+  if(typeof handler!=='function')return reject('handler_not_found',{consequenceType:pending.consequence.type});
+  const candidate=typeof clone==='function'?clone(S):JSON.parse(JSON.stringify(S));
+  try{
+    const result=handler(candidate,pending);
+    if(result===false||result?.ok===false)return reject(result?.reason||'consequence_rejected',{handlerResult:result?.data||null});
+    const candidateEvents=normalizeCampaignEventState(candidate);
+    const candidateIndex=candidateEvents.pending.findIndex(event=>event.id===id);
+    if(candidateIndex<0)return {ok:false,reason:'handler_removed_pending_event'};
+    const [applied]=candidateEvents.pending.splice(candidateIndex,1);
+    const completed={...applied,status:'applied',appliedMinute:Math.max(0,Math.floor(Number(candidate.t)||0)),outcome:result&&typeof result==='object'?{...result}:null,rejectionReason:''};
+    candidateEvents.history.push(completed);candidateEvents.history=candidateEvents.history.slice(-UWE_CAMPAIGN_EVENT_LIMITS.history);candidateEvents.revision+=1;
+    for(const key of Object.keys(S))delete S[key];
+    Object.assign(S,candidate);
+    return {ok:true,event:completed,result};
+  }catch(error){
+    return {ok:false,reason:'handler_error',message:campaignEventText(error?.message||error,240)};
+  }
+}
+function projectCampaignEventsForViewer(S,viewerCharacterId) {
+  const viewer=campaignEventText(viewerCharacterId,180),state=normalizeCampaignEventState(S);
+  if(!state)return [];
+  return [...state.history,...state.pending].filter(event=>{
+    if(event.visibility==='public')return true;
+    if(event.visibility==='private')return !!viewer&&(event.actorId===viewer||event.participantIds.includes(viewer)||event.visibleToCharacterIds.includes(viewer));
+    return !!viewer&&event.visibleToCharacterIds.includes(viewer);
+  }).map(event=>typeof clone==='function'?clone(event):JSON.parse(JSON.stringify(event)));
+}
