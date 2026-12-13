@@ -105,6 +105,41 @@ assert.ok(!turnSource.includes('trainTechniques(this.state'),'turn flow must not
 assert.ok(!turnSource.includes('recordUweGameplaySkillPractice(this.state'),'turn flow must not directly mutate skill progression');
 assert.ok(!turnSource.includes('checkPromotion(this.state'),'turn flow must not directly advance stages');
 
+// Structured player-action intent validation: stable IDs only; never create missing targets.
+const actionState=makeState();
+actionState.rel={'npc:scout':{name:'Scout',role:'ally'}};
+actionState.npcRecords={'npc:scout':{id:'npc:scout',name:'Scout',status:'Active'}};
+actionState.party={companions:[{id:'companion:guard',name:'Guard'}]};
+actionState.inventory={items:[{id:'item:rope',name:'Rope'}],techniques:[]};
+const actionBefore=JSON.stringify(actionState);
+api.queueCampaignEvent(actionState,{id:'j5:action:valid',type:'gameplay.player_action',minute:10,
+  actorId:'character:protagonist',participantIds:['character:protagonist'],visibility:'private',
+  consequence:{type:'gameplay.player_action.validate',payload:{intent:{actionType:'talk',actorId:'character:protagonist',targetIds:['npc:scout']}}}});
+const validAction=api.processCampaignEvent(actionState,'j5:action:valid');
+assert.equal(validAction.ok,true,'valid structured player action should pass');
+assert.equal(validAction.result.validated,true);
+assert.deepEqual(JSON.parse(JSON.stringify(validAction.result.intent)),{actionType:'talk',actorId:'character:protagonist',targetIds:['npc:scout']});
+assert.equal(JSON.stringify({...actionState,campaignEvents:undefined}),JSON.stringify({...JSON.parse(actionBefore),campaignEvents:undefined}),
+  'intent validation must not mutate gameplay state');
+for(const [id,intent,reason] of [
+  ['actor',{actionType:'talk',actorId:'npc:unknown',targetIds:['npc:scout']},'unknown_actor'],
+  ['target',{actionType:'talk',actorId:'character:protagonist',targetIds:['npc:missing']},'unknown_target'],
+  ['kind',{actionType:'delete_campaign',actorId:'character:protagonist',targetIds:[]},'unsupported_action_type'],
+  ['required',{actionType:'attack',actorId:'character:protagonist',targetIds:[]},'target_required']
+]){
+  const eventId='j5:action:'+id;
+  api.queueCampaignEvent(actionState,{id:eventId,type:'gameplay.player_action',minute:10,
+    actorId:'character:protagonist',visibility:'private',
+    consequence:{type:'gameplay.player_action.validate',payload:{intent}}});
+  const rejected=api.processCampaignEvent(actionState,eventId);
+  assert.equal(rejected.ok,false,id+' intent must be rejected');
+  assert.equal(rejected.reason,reason,id+' rejection reason');
+}
+const turnSourceForIntent=read('app/turns.js');
+assert.ok(turnSourceForIntent.includes('opts.actionIntent !== undefined'),'turn flow accepts explicit structured player intent');
+assert.ok(turnSourceForIntent.includes('gameplay.player_action.validate'),'turn flow validates intent through the canonical event engine');
+assert.ok(turnSourceForIntent.includes('if (!checkedAction.ok || !checkedAction.result?.validated)'),'rejected player intent aborts before narration');
+
 const patchSource=read('app/prompt-and-patch.js');
 assert.ok(patchSource.includes("consequence:{type:'gameplay.patch.batch',payload:{operations:patchOperations}}"),
   'AI gameplay proposals must be wrapped in the typed atomic batch');
@@ -122,4 +157,5 @@ assert.ok(commandSource.includes("registerCampaignEventHandler('gameplay.patch.b
 console.log('PASS J5 bounded JSON-only gameplay event payload contract');
 console.log('PASS J5 deterministic dispatch, duplicate replay, due scheduling and rollback');
 console.log('PASS J5 atomic post-turn progression dispatch and replay idempotency');
+console.log('PASS J5 structured player action actor/target validation and safe rejection');
 console.log('PASS J5 private event projection and AI/player gameplay transaction integration contracts');
