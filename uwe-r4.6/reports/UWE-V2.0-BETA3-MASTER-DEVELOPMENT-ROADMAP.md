@@ -29,7 +29,7 @@ The following is a working status assessment based on the latest project handoff
 | Area | Working status | Remaining gate |
 |---|---|---|
 | Phase H — modular content/library migration | H5.6 work substantially progressed | Final catalog activation, parity, dependency, provenance and integration acceptance |
-| Phase I — Creation Studio redesign | I1–I8 implementation and automated acceptance complete on `src-r4.6`; progression, starting situation, special advantages and narrative configuration are regression-protected | Proceed to I9 — Review & Launch; retain physical-device/WebView and live-provider acceptance as external release gates |
+| Phase I — Creation Studio redesign | I1–I9 implementation and automated acceptance complete on `src-r4.6`; all ten semantic Creation Studio stages are regression-protected | Phase I automated work closed; proceed to B2-I2 — World Modifier Presets. Physical-device/WebView and live-provider checks remain external release gates |
 | Phase R — relationship systems | Core implementation substantially complete | Full acceptance, end-to-end integration and regression sign-off |
 | Beta 2 integration | Not release-ready until H, I and R gates close | Integrated campaign creation, persistence, compatibility and release candidate validation |
 | Beta 3 gameplay redesign | Proposed; not yet an implementation claim | Confirm architecture and implement phases J–U in dependency order |
@@ -119,10 +119,12 @@ Complete the ten semantic stages and shared CreationDraft lifecycle.
 - Checkpoint/template lifecycle, IndexedDB save/reload, UI contract, standalone smoke and source packaging pass on `src-r4.6`.
 - See `reports/PHASE-I8-ROADMAP.md` for detailed acceptance evidence.
 
-#### I9 — Review & Launch
-- Provide a final coherent review of selected world, protagonist, party, advantages, starting situation and narrative configuration.
-- Validate all launch-critical references and show warnings separately from blocking errors.
-- Commit the validated candidate atomically; preserve draft recovery and save/load compatibility.
+#### I9 — Review & Launch — AUTOMATED ACCEPTANCE CLOSED
+- Final review summarizes world, protagonist, party, affiliations, relationships, legacy and structured advantages, resources/assets, narrative preferences and opening context.
+- Blocking errors and non-blocking warnings are displayed separately; blockers prevent launch.
+- Launch persists the latest draft, guards duplicate submissions, commits records before in-memory state and restores records/state/undo history on failure.
+- Dynamic transaction tests verify commit order, rollback and draft recovery; Guided/Custom/AI-assisted review parity, standalone smoke, IndexedDB and source packaging pass on `src-r4.6`.
+- See `reports/PHASE-I9-ROADMAP.md` for acceptance evidence.
 
 ### B2-I2 — World modifier presets
 
