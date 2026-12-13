@@ -2,6 +2,14 @@ import fs from 'node:fs';import path from 'node:path';import vm from 'node:vm';i
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..'),handlers={},calls=[];
 const names=['rgsSetKnowledge','rgsRecordEvidence','rgsShareEvidence','rgsCreateParentageClaim','rgsDisputeParentage','rgsResolveParentageClaim','rgsRecordParentageDiscovery','rgsCreateRumour','rgsTransmitRumour','rgsUpdateRumourStatus','rgsCorrectRumour','rgsRetractRumour'];
 const context={console,JSON,Math,Number,String,Object,Array,Set,Map,registerCampaignEventHandler:(t,f)=>handlers[t]=f,
+ rgsCreateRelationship:(S,p,o)=>{calls.push(['relationship.create',p,o]);return {ok:true,relationship:{id:p.id}};},
+ rgsCreatePartnership:(S,p,o)=>{calls.push(['partnership.create',p,o]);return {ok:true,relationship:{id:p.id}};},
+ rgsUpdateRelationship:(S,id,p,o)=>{calls.push(['relationship.update',id,p,o]);return {ok:true};},
+ rgsEndRelationship:(S,id,o)=>{calls.push(['relationship.end',id,o]);return {ok:true};},
+ rgsChangePartnershipStatus:(S,id,status,o)=>{calls.push(['partnership.status',id,status,o]);return {ok:true};},
+ rgsCreateParentage:(S,p,o)=>{calls.push(['parentage.create',p,o]);return {ok:true,parentage:{id:p.id}};},
+ rgsUpdateParentage:(S,id,p,o)=>{calls.push(['parentage.update',id,p,o]);return {ok:true};},
+ rgsEndParentage:(S,id,o)=>{calls.push(['parentage.end',id,o]);return {ok:true};},
  rgsUpsertHouse:(S,p,o)=>{calls.push(['house',p,o]);return {ok:true,house:{id:p.id}};},
  rgsUpsertSuccessionTitle:(S,p,o)=>{calls.push(['title',p,o]);return {ok:true,title:{id:p.id}};},
  rgsCreateInheritanceClaim:(S,p)=>{calls.push(['inheritance',p]);return {ok:true,claim:{id:p.id}};},
@@ -11,6 +19,13 @@ for(const name of names)context[name]=(...args)=>{calls.push([name,...args]);ret
 vm.createContext(context);vm.runInContext(fs.readFileSync(path.join(root,'engine/campaign-command-handlers.js'),'utf8'),context);
 const S={t:90};
 const cases=[
+ ['relationship.create',{fromCharacterId:'npc:a',toCharacterId:'npc:b',type:'friend',subtype:'childhood'}],
+ ['relationship.update',{relationshipId:'rel-1',changes:{notes:'edited',subtype:'trusted'}}],
+ ['relationship.end',{relationshipId:'rel-1'}],
+ ['relationship.partnership_status',{relationshipId:'part-1',status:'annulled'}],
+ ['parentage.create',{parentCharacterId:'npc:a',childCharacterId:'npc:b',type:'social'}],
+ ['parentage.update',{parentageId:'parent-1',changes:{notes:'updated',certainty:'probable'}}],
+ ['parentage.end',{parentageId:'parent-1'}],
  ['knowledge.set',{characterId:'npc:a',factId:'fact:a',state:'known'}],
  ['evidence.record',{factId:'fact:a',description:'signed record'}],
  ['evidence.share',{evidenceId:'ev-1',actorCharacterId:'npc:a',characterIds:['npc:b']}],
