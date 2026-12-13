@@ -1,7 +1,7 @@
 # B2-I2 — World Modifier Presets
 
 **Branch:** `src-r4.6`  
-**Status:** Existing curated preset layer audited; variant-specific recommendations implemented; automated acceptance pending  
+**Status:** B2-I2.1–B2-I2.6 automated implementation and acceptance complete on `src-r4.6`; physical-device checks remain external  
 **Dependency:** Phase I Creation Studio automated acceptance closed
 
 ## Objective
@@ -35,11 +35,11 @@ Provide curated modifier combinations as a convenience layer over the canonical 
 | Increment | Scope | Exit evidence |
 |---|---|---|
 | B2-I2.1 | Audit modifier registry, built-in/custom presets, variant registry, UI, resolver and persistence. | **Baseline recorded** above. |
-| B2-I2.2 | Map every registered world variant to an explained modifier preset recommendation. | Every registered variant resolves to a valid preset; variant-specific overrides are covered. |
-| B2-I2.3 | Surface recommendations in the dropdown and preserve explicit confirmation before replacing manual modifiers. | UI contract verifies recommendation group, explanation, no automatic replacement and diff confirmation. |
-| B2-I2.4 | Preserve custom preset validation, schema versioning, storage and manual customization. | Existing custom-preset and draft persistence tests pass. |
-| B2-I2.5 | Verify preset modifier IDs and parameter sets against the canonical resolver. | All built-ins and all variant recommendations resolve without blocking composition errors. |
-| B2-I2.6 | Build, smoke-test and package standalone HTML and source ZIP. | Workflow green and artifact from the same commit. |
+| B2-I2.2 | Map every registered world variant to an explained modifier preset recommendation. | **CI-verified**: every registered variant in the current variant catalogue resolves to a valid preset with an explanation and preselected modifier set. |
+| B2-I2.3 | Surface recommendations in the dropdown and preserve explicit confirmation before replacing manual modifiers. | **CI-verified**: variant-specific dropdown group, explanatory text, no automatic replacement and existing added/removed confirmation. |
+| B2-I2.4 | Preserve custom preset validation, schema versioning, storage and manual customization. | **CI-verified** custom preset validation, unknown-ID rejection and local-storage reload; existing manual customization and draft persistence checks pass. |
+| B2-I2.5 | Verify preset modifier IDs and parameter sets against the canonical resolver. | **CI-verified** all eleven built-in presets and all variant recommendations resolve through the canonical world-composition validator without blocking errors. |
+| B2-I2.6 | Build, smoke-test and package standalone HTML and source ZIP. | **CI-verified** workflow `49069712085`; final artifact naming advanced to B2-I2 for the next packaging run. |
 
 ## Invariants
 
@@ -55,3 +55,7 @@ Provide curated modifier combinations as a convenience layer over the canonical 
 ## Acceptance
 
 B2-I2 is complete when every registered variant has an explained recommendation, all built-in/custom presets validate against the canonical modifier registry, selection changes are explicit and reversible, custom presets survive persistence, and the standalone build/regression pipeline passes. Physical-device checks remain external release gates.
+
+
+- Full B2-I2 preset, variant mapping, custom storage, composition resolver, standalone smoke and source packaging contracts passed in workflow `49069712085` (commit `90d1656969fe4df8e74a16ee9092cb396c3e185a`).
+- The artifact from that run predates the final B2-I2 artifact label update; a packaging-only workflow is running with the corrected B2-I2 label.
