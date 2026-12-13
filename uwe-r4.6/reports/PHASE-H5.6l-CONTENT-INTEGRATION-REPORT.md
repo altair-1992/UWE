@@ -83,3 +83,10 @@ Not performed: browser UI acceptance testing, physical Android testing, or long-
 
 ## Phase H exit status
 The H5.6 content library and package integration work is complete. The package catalog is now populated with validated experimental baselines. Canonical campaign activation remains a separate, context-dependent approval step rather than a blanket migration operation.
+
+
+## Subsequent CI acceptance update (2026-12-13)
+
+The new blocking H5 regression runner executed all 27 tests under tests/phase-h5* in GitHub Actions workflow `49070144325`: **27 passed, 0 failed**. The Python presentation schema test validated 225 packages with 0 errors. The H5.6l integration test revalidated 172 descriptors/payloads, hashes, strict category schemas, dependency/reference checks and the deliberate 0-campaign-selectable activation policy. The same workflow passed the blocking RGS suite, standalone HTML build, headless Chromium smoke and native IndexedDB acceptance.
+
+The H5 runner is now part of the blocking workflow; browser UI acceptance, Android/WebView and long-duration campaign balance checks remain external release gates. Campaign activation remains per-package and context-dependent; no blanket promotion was performed.
