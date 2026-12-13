@@ -1,0 +1,65 @@
+# Phase J4.4 — Remaining Gameplay Mutation Integration Audit
+
+**Branch:** `src-r4.6`  
+**Baseline commit:** `bea8fccaa999ea16939032e8a415a8c052d9a5cc`  
+**Status:** Audit recorded; implementation not yet accepted.
+
+## Purpose
+
+Continue J4 after the J4.3 migration of core sanitized gameplay effects into the canonical `S.campaignEvents` transaction. This increment must not create another event queue or state root.
+
+## Existing transactional coverage
+
+The current `engine/campaign-command-handlers.js` and `app/prompt-and-patch.js` route the following through `gameplay.patch.batch`:
+
+- Character XP, tension, resource and attribute deltas.
+- Atlas place registration and protagonist location.
+- Inventory item and technique additions.
+- Economy market mood and asset additions.
+- RGS relationship creation through the RGS API.
+
+The batch executes against the campaign event candidate state. Unknown or rejected operations abort the whole candidate transaction.
+
+## Remaining direct mutation paths observed in gameplay patch intake
+
+The latest `app/prompt-and-patch.js` still performs these effects outside the typed batch:
+
+1. **Special advantage / cheat stage:** validates a one-stage advancement against the character's declared stage list, then updates `S.char.cheat.stage`; milestone notes are also added directly.
+2. **Milestones:** `addMilestone(S, ...)` is called directly for AI-proposed milestones.
+3. **Relationship compatibility records:** `S.rel[npcId]` is updated directly for bonds, including affection, trust, role, stance, notes and timestamps.
+4. **Spouse compatibility:** `syncSpouseRecord` updates family/spouse representations after bond changes.
+5. **Family ties:** `ensureFamilyTie` creates family records and hidden social links outside the generic batch.
+6. **Children:** `S.family.children` is updated directly.
+7. **Style names:** `S.style.names` is normalized and mutated directly.
+8. **Next choices:** `S.nextChoices` is assigned directly. This is turn presentation state rather than a durable world consequence and should remain outside the campaign event journal unless its ownership is explicitly changed.
+
+The bond path also writes an entity record through asynchronous `put('ents', ...)`. That durable side effect must not be performed inside a candidate-state handler unless it is moved behind the same transaction boundary or made safely replayable after commit.
+
+## J4.4 implementation order
+
+1. Trace the authoritative RGS APIs and compatibility projection rules for bond creation, affection/trust changes and family ties.
+2. Trace genealogy/child creation, spouse synchronization and their persistence contract. Do not create duplicate family or relationship records.
+3. Add typed handlers that invoke the existing domain APIs against the candidate aggregate; preserve viewer visibility and knowledge restrictions.
+4. Add explicit stable participant IDs and deterministic event IDs. Avoid display-name identity where a canonical ID exists.
+5. Keep IndexedDB/entity writes outside handlers until an atomic post-commit/outbox contract exists; ensure retry cannot duplicate or lose durable records.
+6. Decide whether cheat-stage advancement is a progression/advantage domain command or remains a specialized bounded API. Preserve its one-stage-only rule.
+7. Keep transient `nextChoices` presentation state out of durable campaign consequences.
+
+## Acceptance requirements
+
+- Positive and invalid-input tests for each new command.
+- Duplicate event replay does not repeat relationship, family or progression effects.
+- Mixed batches commit all candidate changes or none.
+- RGS visibility, evidence and viewer-specific knowledge tests remain passing.
+- Family/spouse compatibility projections are consistent after save/reload.
+- No handler performs IndexedDB or other external side effects before candidate commit.
+- Existing RGS, H5, I6–I9, J1–J3, J4 command, standalone smoke and IndexedDB suites remain passing.
+- Update the J roadmap only after implementation and CI evidence exist.
+
+## Explicit non-goals
+
+- Do not create a second relationship graph or family tree.
+- Do not treat names as canonical identity.
+- Do not put UI-only next-choice suggestions into the durable event journal.
+- Do not bypass RGS privacy or genealogy validation.
+- Do not claim J4 or Phase J complete based only on the presence of handlers.
