@@ -37,11 +37,11 @@ Give exceptional starting features a clear, validated owner in Creation Studio. 
 | Increment | Scope | Exit evidence |
 |---|---|---|
 | I7.1 | Audit existing advantage, cheat, secret-inheritance, adaptive-field, extension-registry and launch fields. | **Baseline recorded** above; current gaps and compatibility invariants identified. |
-| I7.2 | Define a canonical structured starting-advantage collection and non-destructive adapter from the legacy cheat record. | **Initial canonical draft collection implemented** with bounded records, stable IDs, registry definition IDs, per-selection overrides and optional custom-definition snapshots. Normalization contract added; legacy cheat and Secret Inheritance remain intact. CI acceptance pending. |
-| I7.3 | Define and validate compatibility, requirements, conflicts, costs and limits using existing registries/rules. | **Initial registry validation implemented** for known/custom definition IDs, duplicate selections, required advantages, conflicts, foundation compatibility, growth stages and bounded non-negative cost metadata. Blocking issues and adaptation warnings are distinguished; no effect execution is implied. CI acceptance pending. |
-| I7.4 | Integrate validated advantages into campaign candidate construction and runtime character profile. | Candidate fixture proves selected advantages and their source/details reach the correct runtime owner exactly once. |
-| I7.5 | Verify autosave, checkpoint, templates, import/export, migration and campaign save/reload. | Legacy and structured advantage records survive round-trips and reload. |
-| I7.6 | Refine Guided/Custom UI, explain preset/registry options, and complete acceptance/build packaging. | Mode parity, UI contract, standalone smoke test and source ZIP from the same tested commit. |
+| I7.2 | Define a canonical structured starting-advantage collection and non-destructive adapter from the legacy cheat record. | **Implemented and CI-verified** with bounded records, stable IDs, registry definition IDs, per-selection overrides and optional custom-definition snapshots. Legacy cheat and Secret Inheritance remain intact. |
+| I7.3 | Define and validate compatibility, requirements, conflicts, costs and limits using existing registries/rules. | **Implemented and CI-verified** for known/custom IDs, duplicates, requirements, conflicts, foundation compatibility, growth stages and bounded non-negative cost metadata. Blocking issues and adaptation warnings are distinct; effect execution is not implied. |
+| I7.4 | Integrate validated advantages into campaign candidate construction and runtime character profile. | **Candidate-builder fixture passes CI**; selected definitions, custom snapshots, starting stages and adaptive fields reach the protagonist profile. |
+| I7.5 | Verify autosave, checkpoint, templates, import/export, migration and campaign save/reload. | **Checkpoint/template/durable draft lifecycle fixture added**, plus native IndexedDB campaign save/reload assertions for structured advantages. CI acceptance pending. |
+| I7.6 | Refine Guided/Custom UI, explain preset/registry options, and complete acceptance/build packaging. | **Structured multi-select and custom-definition editor implemented** in the semantic Advantages stage; UI contract added. CI acceptance pending. |
 
 ## Invariants
 
@@ -69,3 +69,11 @@ I7 is complete only when multiple structured advantages can be authored and vali
 - Added `validateUweSpecialAdvantageSelection()` and integrated it into `validateCreationDraft`, so missing requirements, explicit conflicts, unknown definitions, duplicate IDs and invalid starting stages block launch. Foundation mismatch remains a warning.
 - Expanded custom advantage schema validation for stable requirement/conflict IDs, compatible-world lists, growth stages, maximum instances and bounded cost records.
 - Updated adaptive-field resolution to include every selected structured advantage while retaining the legacy cheat ID as a compatibility source.
+
+
+## Latest continuation batch
+
+- Structured special advantages now resolve dynamic creation fields from both registered and embedded custom definitions.
+- Campaign candidate construction copies the resolved definition snapshot, starting stage, overrides, requirements/conflicts, costs and data-only effects into the protagonist's normalized character profile.
+- Added a multi-select Advantages editor with registered definitions, per-selection starting stages, personal notes, campaign-specific overrides, removal, and a bounded custom-definition creator. The legacy cheat editor and independent Secret Inheritance editor remain available.
+- Added checkpoint/template/durable reload acceptance and campaign IndexedDB save/reload coverage for special advantages.
