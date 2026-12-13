@@ -3,6 +3,7 @@ on:
   push:
     branches:
       - src-r4.6
+      - j5-gameplay-event-integration-r4.6
     paths:
       - 'uwe-r4.6/**'
       - '.github/workflows/uwe-rgs-build.yml'
@@ -16,7 +17,7 @@ jobs:
       - name: Checkout source branch
         uses: actions/checkout@v4
         with:
-          ref: src-r4.6
+          ref: ${{ github.ref }}
       - name: Set up Node
         uses: actions/setup-node@v4
         with:
@@ -114,6 +115,9 @@ jobs:
       - name: Run Phase J4 cross-domain command handler contracts
         working-directory: uwe-r4.6
         run: node tests/phase-j4-command-handlers-check.mjs
+      - name: Run Phase J5 gameplay event integration contracts
+        working-directory: uwe-r4.6
+        run: node tests/phase-j5-gameplay-event-integration-check.mjs
       - name: Run Phase J4.4 NPC lifecycle and profile transaction contracts
         working-directory: uwe-r4.6
         run: |
