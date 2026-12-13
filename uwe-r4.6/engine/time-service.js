@@ -15,7 +15,8 @@ function uweNormalizeCalendarDefinition(raw={},fallback={}) {
     months=prior.reduce((sum,m)=>sum+m.days,0)===daysPerYear?prior:[];
   }
   const normalizeSeasons=value=>Array.isArray(value)?value.slice(0,24).filter(s=>s&&Number.isFinite(Number(s.startDay))&&Number.isFinite(Number(s.endDay))).map((s,i)=>({id:String(s.id||s.name||'season_'+(i+1)).slice(0,64),name:String(s.name||s.id||('Season '+(i+1))).slice(0,60),startDay:Math.floor(Number(s.startDay)),endDay:Math.floor(Number(s.endDay))})).filter(s=>s.startDay>=1&&s.startDay<=daysPerYear&&s.endDay>=1&&s.endDay<=daysPerYear):[];
-  return {minutesPerDay,minutesPerHour,daysPerYear,startYear,months,seasons:normalizeSeasons(source.seasons).length?normalizeSeasons(source.seasons):normalizeSeasons(base.seasons)};
+  const seasons=normalizeSeasons(source.seasons),fallbackSeasons=normalizeSeasons(base.seasons);
+  return {...base,...source,minutesPerDay,minutesPerHour,daysPerYear,startYear,months,seasons:seasons.length?seasons:fallbackSeasons};
 }
 function uweCalendarConfig(source) {
   const raw=source?.worldConfig?.calendar || source?.calendar || source || {};
