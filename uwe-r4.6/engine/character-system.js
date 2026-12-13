@@ -396,6 +396,18 @@ function normalizeUweCharacter(raw={}, options={}) {
     roleBuckets,legacyRoleHistory:mergedLegacyRoles,partyRole:boundedText(source.partyRole||partyRoles[0]||'',80),recruitmentCircumstances:boundedText(source.recruitmentCircumstances,2000),
     customFields:Array.isArray(source.customFields)?source.customFields.slice(0,100).map((field,i)=>({id:boundedText(field?.id||`custom_field_${i+1}`,120),name:boundedText(field?.name,120),value:boundedText(field?.value,2000),type:['text','number','boolean','date','longtext'].includes(field?.type)?field.type:'text',group:boundedText(field?.group||'Custom',80)})).filter(field=>field.name):[],
     adaptiveCreation:source.adaptiveCreation&&typeof source.adaptiveCreation==='object'?{version:1,worldId:boundedText(source.adaptiveCreation.worldId||'custom',80),fields:Array.isArray(source.adaptiveCreation.fields)?source.adaptiveCreation.fields.slice(0,100).map(field=>({id:boundedText(field?.id,100),label:boundedText(field?.label,120),type:boundedText(field?.type,30),group:boundedText(field?.group||'general',80),visibility:boundedText(field?.visibility||'optional',30),options:Array.isArray(field?.options)?field.options.slice(0,100).map(option=>boundedText(option,160)):[]})):[],answers:source.adaptiveCreation.answers&&typeof source.adaptiveCreation.answers==='object'?Object.fromEntries(Object.entries(source.adaptiveCreation.answers).slice(0,100).map(([key,value])=>[boundedText(key,100),Array.isArray(value)?value.slice(0,100).map(item=>boundedText(item,500)):typeof value==='boolean'||typeof value==='number'?value:boundedText(value,10000)])): {},sources:Array.isArray(source.adaptiveCreation.sources)?source.adaptiveCreation.sources.slice(0,100):[],issues:Array.isArray(source.adaptiveCreation.issues)?source.adaptiveCreation.issues.slice(0,100):[]}: {version:1,worldId:'custom',fields:[],answers:{},sources:[],issues:[]},
+    specialAdvantages:(Array.isArray(source.specialAdvantages)?source.specialAdvantages:[]).slice(0,30).map((item,index)=>({
+      id:boundedText(item?.id||`special_advantage_${index+1}`,120),
+      definitionId:boundedText(item?.definitionId||'',120),
+      name:boundedText(item?.name,120),
+      category:boundedText(item?.category||'unique',40),
+      startingStage:boundedText(item?.startingStage||'',80),
+      notes:boundedText(item?.notes||'',5000),
+      overrides:item?.overrides&&typeof item.overrides==='object'&&!Array.isArray(item.overrides)?{...item.overrides}:{},
+      customDefinition:item?.customDefinition&&typeof item.customDefinition==='object'&&!Array.isArray(item.customDefinition)?{...item.customDefinition}:null,
+      costs:Array.isArray(item?.costs)?item.costs.slice(0,20).map(cost=>({...cost})):[],
+      source:boundedText(item?.source||'',80)
+    })).filter(item=>item.definitionId||item.name),
     potential:{entries:(Array.isArray(potential.entries)?potential.entries:[]).slice(0,100).map((item,i)=>({id:boundedText(item?.id||`potential_${i+1}`,120),name:boundedText(item?.name||UWE_POTENTIAL_LIBRARY[item?.id]?.name||item?.id,120),category:boundedText(item?.category||'Custom',80),rating:boundedText(item?.rating,120),notes:boundedText(item?.notes,1000)})).filter(item=>item.name),notes:boundedText(potential.notes,2000)},
     history:Array.isArray(source.history)?source.history.slice(0,200):[],
     legacyMigration:source.legacyMigration&&typeof source.legacyMigration==='object'?{source:boundedText(source.legacyMigration.source,120),sourceSchema:boundedText(source.legacyMigration.sourceSchema,80),reviewRequired:source.legacyMigration.reviewRequired===true,unmappedFields:list(source.legacyMigration.unmappedFields),notes:boundedText(source.legacyMigration.notes,1000)}:null
