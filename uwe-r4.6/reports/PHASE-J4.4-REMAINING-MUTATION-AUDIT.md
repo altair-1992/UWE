@@ -94,3 +94,8 @@ The full source-build workflow is being rerun after the J4.4 handler and test co
 ## CI follow-up — IndexedDB CDP startup race
 
 The J4 command-handler contract suite and grouped I5 integration/simulation/performance suites passed in run 651. The standalone build also completed and passed its headless startup smoke test. The run then failed in the native IndexedDB browser acceptance harness before artifact packaging: CDP reported `Execution context was destroyed` while the harness evaluated the page during its initial document load. The harness now attaches CDP first, explicitly navigates to the acceptance page, and waits for `Page.loadEventFired` before evaluating the test controls. This is a harness synchronization correction; the acceptance scenarios remain enabled and no Playwright dependency is introduced.
+
+
+## RGS relationship field boundary correction
+
+A deeper check of `rgsNormalizeRelationship` showed that relationship records intentionally normalize identity, status, partnership, secrecy, recognition and notes; they do not persist `affection`, `trust`, `role` or `stance`. Those fields were removed from the `relationship.update` allowlist so a handler cannot report success for values the canonical relationship schema discards. A separate `relationship.social_effect` command now routes bounded affection/trust/respect/resentment/fear deltas through `rgsApplySocialEffects`, using the campaign event ID as the RGS source-event ID for duplicate suppression. The J4 handler contract fixture now checks that separate journal/projection path. Legacy `S.rel` bond projection, spouse/family compatibility and durable entity outbox work remain open pending a full migration design.
