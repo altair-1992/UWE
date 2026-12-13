@@ -12,7 +12,7 @@ const draft=fs.readFileSync(path.join(root,'data/creation-draft.js'),'utf8');
 assert.ok(main.includes('//@include data/world-modifier-presets.js'),'preset registry is bundled after the modifier library');
 assert.ok(main.includes('uwe-modifier-preset-select'),'modifier picker exposes a preset dropdown');
 assert.ok(main.includes('getUweRecommendedModifierPresetForVariant'),'modifier picker looks up the current variant recommendation');
-assert.ok(main.includes('Recommended for \\${variantRecommendation.variantName}'),'dropdown groups the recommended preset for the selected variant');
+assert.ok(main.includes('Recommended for ${variantRecommendation.variantName}'),'dropdown groups the recommended preset for the selected variant');
 assert.ok(main.includes('Your current selection is not changed automatically.'),'variant changes only suggest a preset and do not silently overwrite modifiers');
 assert.ok(main.includes("if(nextId==='custom')"),'manual selection clears preset association without changing modifiers');
 assert.ok(main.includes('Save current as preset'),'custom preset save control is available');
