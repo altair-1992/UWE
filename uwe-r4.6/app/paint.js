@@ -947,7 +947,7 @@ Enter JOIN or LEAVE:`, 'JOIN');
                 e.consequenceApplied = !!processed.ok && !!e.consequence;
                 e.consequenceError = processed.ok ? '' : String(processed.reason || 'event_rejected');
                 e.campaignEventId = campaignEventId;
-                recordWorldChronicle(sim, e); await this.save(); this.paint();
+                recordWorldChronicle(normalizeWorldSimulation(S), e); await this.save(); this.paint();
               } }, 'Confirm as Canon'),
               h('button', { type: 'button', class: 'btn g sm', onclick: async () => { e.canonStatus = 'dismissed'; await this.save(); this.paint(); } }, 'Dismiss')
             ) : e.canonStatus === 'confirmed' ? h('div', { class: 'm', style: 'margin-top:6px' }, 'Confirmed as campaign canon') : null
