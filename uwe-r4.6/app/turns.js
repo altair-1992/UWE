@@ -97,7 +97,7 @@
           checkPromotion(this.state, outLog);
           scanStyleCooldown(this.state, outText, this.cfg);   // S16: record watched words used this turn
 
-          if (this.state.options?.autoBondSync !== false) {
+          if (this.state.options?.autoBondSync !== false && !outLog.some(entry => String(entry).startsWith('bond:'))) {
             const relUpdates = await syncRelationshipsFromTurn(this.state, cleanInput, outText);
             if (relUpdates.length) {
               outLog.push(`bonds:${relUpdates.join(', ')}`);
