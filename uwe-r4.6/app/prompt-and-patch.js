@@ -265,7 +265,8 @@
             }
           }
           if(patchAccepted){
-          for(const pending of [...(Array.isArray(S.entityWriteOutbox)?S.entityWriteOutbox:[])]){try{await put('ents',{id:pending.id,type:pending.type||'npc',name:pending.name});S.entityWriteOutbox=S.entityWriteOutbox.filter(item=>item.id!==pending.id);}catch(error){log.push(`entity:pending:${pending.id}`);}}
+          // Entity outbox delivery is centralized in app.save(): it acknowledges
+          // writes only after the campaign snapshot has committed.
           if (Array.isArray(parsedPatch.nextChoices) && parsedPatch.nextChoices.length) {
             S.nextChoices = parsedPatch.nextChoices
               .map(x => String(x || '').trim())

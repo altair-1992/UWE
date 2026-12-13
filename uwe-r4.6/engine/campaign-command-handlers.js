@@ -109,6 +109,9 @@ function registerUweCampaignCommandHandlers() {
     if(profile!==undefined)dossier.characterProfile=profile;
     if(development!==undefined)dossier.development=development;
     if(typeof updates.name==='string'&&S.rel?.[id])S.rel[id].name=updates.name;
+    if(typeof updates.name==='string'&&Array.isArray(S.entityWriteOutbox)){
+      for(const pending of S.entityWriteOutbox)if(pending?.id===id)pending.name=updates.name;
+    }
     if(typeof updates.status==='string'){
       if(S.rel?.[id])S.rel[id].status=updates.status;
       if(updates.status==='Archived'){

@@ -2,6 +2,25 @@
 // ------------------------------------------------------------
     // Startup, save, and appearance.
     // Attached to `app` so it lives in its own file; methods still run with `this` = app.
+
+// Entity records are committed before their outbox acknowledgement. Replaying a write is
+// safe because the entity store is keyed by the stable entity ID.
+async function flushEntityWriteOutbox(state) {
+  const queue=Array.isArray(state?.entityWriteOutbox)?state.entityWriteOutbox:[];
+  const acknowledged=[],failed=[];
+  for(const pending of [...queue]){
+    const id=String(pending?.id||'').trim(),type=String(pending?.type||'').trim(),name=String(pending?.name||'').trim();
+    if(!id||id.length>512||!type||type.length>80||!name||name.length>240||!String(pending?.eventId||'').trim()){
+      failed.push({id,reason:'invalid_outbox_record'});continue;
+    }
+    try{
+      await put('ents',{id,type,name});
+      acknowledged.push(pending);
+      state.entityWriteOutbox=state.entityWriteOutbox.filter(item=>item!==pending&&item?.id!==id);
+    }catch(error){failed.push({id,reason:error?.message||String(error)});}
+  }
+  return {acknowledged,failed};
+}
     Object.assign(app, {
       // STARTUP: loads cfg/state/turns from storage, applies theme, first paint
       async init() {
@@ -90,6 +109,7 @@
         if (this._recoveryMode && !this._recoveryBackupExported) {
           throw new Error('Campaign recovery is active. Export the raw Recovery Backup before saving, importing, or starting a new world.');
         }
+        const outboxFlush=await flushEntityWriteOutbox(this.state);
         sanitizeCampaignState(this.state);
         const records = [
           { k: 'state', v: clone(this.state) },
@@ -102,6 +122,13 @@
           this._campaignRevision = await putCampaignSnapshot(records, this._campaignRevision ?? 0);
           this._saveConflict = false;
         } catch (error) {
+          // If the campaign snapshot did not acknowledge the outbox, restore the
+          // in-memory entries. The entity writes are idempotent and can be replayed.
+          if(outboxFlush.acknowledged.length){
+            if(!Array.isArray(this.state.entityWriteOutbox))this.state.entityWriteOutbox=[];
+            const pendingIds=new Set(this.state.entityWriteOutbox.map(item=>item?.id));
+            for(const item of outboxFlush.acknowledged)if(!pendingIds.has(item?.id))this.state.entityWriteOutbox.push(item);
+          }
           if (error?.code === 'UWE_SAVE_CONFLICT') {
             this._saveConflict = true;
             notify('This campaign was changed in another UWE tab. Reload the campaign before saving again.', 'error');
