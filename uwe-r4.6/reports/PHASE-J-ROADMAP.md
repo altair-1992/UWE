@@ -1,7 +1,7 @@
 # Phase J — Gameplay Architecture and Campaign-State Integration
 
 **Branch:** src-r4.6  
-**Status:** J1 and J2 are implemented and CI-verified. J3.1 event/consequence source audit is recorded; generic campaign event lifecycle implementation is next.
+**Status:** J1–J3 are implemented and CI-verified. J4.1 cross-system command/mutation audit is recorded; domain handler integration is next.
 
 ## Objective
 
@@ -42,8 +42,8 @@ Establish one authoritative runtime model that connects the existing character, 
 |---|---|---|
 | J1 | Authoritative campaign state: canonical namespaces, system-owned state modules, validation boundaries, derived projections, event history and versioned save compatibility. | **Implemented in the first increment**: root S remains canonical; ownership/projection metadata added; campaignStateVersion=1 is normalized and future versions fail closed; normalizeState enforces the read-only contract validator. CI acceptance pending; browser startup contract correction now distinguishes pre-campaign setup from launched campaigns. |
 | J2 | Universal time and calendar: date/time, calendars, schedules, aging, travel duration, seasons and scheduled events. | **Complete and CI-verified**:  shared pure calendar service; duration parsing, clock formatting, protagonist/NPC aging, NPC day periods, optional month/season metadata, daily/weekly schedule occurrence, overnight schedule windows, calendar-scaled default action durations and catch-up budget use campaign calendar parameters. Calendar-aware player travel duration and deterministic daily/weekly schedule primitives are complete. Event queue processing belongs to J3; route-distance travel estimates require the future route-distance model. |
-| J3 | Event and consequence engine: event identity, participants, preconditions, consequences, visibility, history and deterministic application. | **J3.1 audit recorded; J3.2–J3.4 implementation and CI acceptance passed**: S.campaignEvents schema, normalization, stable-ID queueing with bounded non-evicting pending capacity, idempotent handler execution, preconditions, rollback isolation, viewer-scoped projections and a registered world-simulation consequence handler. World event confirmation now uses the campaign event transaction instead of directly applying consequences. J3.4 adds explicit causal-reference validation, due-time gating and deterministic due-event batch processing after each gameplay turn. World event feed/chronicle entries synchronize with canonical event outcomes. J3.5 pending/applied event save-load round-trip is CI-verified through the save-envelope export/import contract. Latest due-event automation acceptance is pending. J3.6 viewer-safe campaign event journal UI and static contract test have been added; CI pending. |
-| J4 | System integration contracts: characters, relationships, organizations, locations, economy, progression and world events exchange validated changes. | Contract tests for accepted/rejected commands, transaction boundaries and cross-system consequences. |
+| J3 | Event and consequence engine: event identity, participants, preconditions, consequences, visibility, history and deterministic application. | **Complete and CI-verified**: S.campaignEvents schema, normalization, stable-ID queueing with bounded non-evicting pending capacity, idempotent handler execution, preconditions, rollback isolation, viewer-scoped projections and a registered world-simulation consequence handler. World event confirmation now uses the campaign event transaction instead of directly applying consequences. J3.4 adds explicit causal-reference validation, due-time gating and deterministic due-event batch processing after each gameplay turn. World event feed/chronicle entries synchronize with canonical event outcomes. J3.5 pending/applied event save-load round-trip is CI-verified through the save-envelope export/import contract. Due-event automation, world-event synchronization, viewer-safe journal UI, save/load round-trip, deterministic causal links and bounded queue safety are CI-verified. |
+| J4 | System integration contracts: characters, relationships, organizations, locations, economy, progression and world events exchange validated changes. | **J4.1 audit recorded** in PHASE-J4-SYSTEM-INTEGRATION-AUDIT.md; typed domain handlers and mixed-patch transaction tests remain. |
 
 ## Invariants
 
@@ -129,3 +129,17 @@ Phase J is complete only when one canonical state/clock contract is documented a
 - J3.4 adds due-time gating: a future campaign event remains pending until the canonical campaign clock reaches its minute. The event can then apply once, and a post-reload duplicate cannot repeat the consequence.
 
 - J3.4 processes due events in stable minute/ID order after each turn advances S.t, with a bounded batch size. Future events remain pending; world-event feed and chronicle state are synchronized when their campaign event is applied.
+
+
+## J3.2–J3.6 implementation and acceptance
+
+- Canonical campaign event queue/history, stable IDs, preconditions, explicit applied cause references, idempotent handler execution, candidate-state rollback, viewer-scoped public/private/secret projections and bounded queue safety are implemented.
+- World-event confirmation and future due events use the campaign event transaction; world feed and chronicle entries retain canonical event IDs and consequence outcomes.
+- Gameplay turns process due campaign events in deterministic minute/ID order with a bounded batch.
+- Campaign event state survives save import/export/reimport; the World panel displays only protagonist-visible event metadata.
+- Full workflow run `49074878285` passed, including J1/J2/J3 contracts, standalone build, headless Chromium, native and multi-context IndexedDB, cross-tab conflict acceptance and source packaging.
+
+## J4.1 implementation update
+
+- Recorded existing mutation paths and domain ownership in `PHASE-J4-SYSTEM-INTEGRATION-AUDIT.md`.
+- J4 will reuse the campaign event engine and existing domain APIs; no second command queue or state root will be introduced.
