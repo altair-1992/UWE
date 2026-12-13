@@ -61,7 +61,7 @@ const storageContext={
 vm.createContext(storageContext);
 vm.runInContext(fs.readFileSync(path.join(root,'data/creation-draft.js'),'utf8'),storageContext);
 const envelope=storageContext.createCreationDraftEnvelope(raw,{draftId:'draft:i6-starting-situation',now:'2026-12-13T00:00:00.000Z'});
-const checkpointed=storageContext.saveCreationDraftCheckpoint(envelope,'I6 starting context baseline',{now:'2026-12-13T00:01:00.000Z'});
+const checkpointed=await storageContext.saveCreationDraftCheckpoint(envelope,'I6 starting context baseline',{now:'2026-12-13T00:01:00.000Z'});
 const edited=storageContext.reviseCreationDraftEnvelope(checkpointed.envelope,{payload:{name:'Edited Mira'}},{now:'2026-12-13T00:02:00.000Z'});
 const restoredEnvelope=storageContext.restoreCreationDraftCheckpoint(edited,checkpointed.checkpoint.checkpointId,{now:'2026-12-13T00:03:00.000Z'});
 assert.equal(restoredEnvelope.payload.name,raw.name);
