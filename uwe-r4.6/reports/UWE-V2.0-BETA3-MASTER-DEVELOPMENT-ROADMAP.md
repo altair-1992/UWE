@@ -29,7 +29,7 @@ The following is a working status assessment based on the latest project handoff
 | Area | Working status | Remaining gate |
 |---|---|---|
 | Phase H — modular content/library migration | H5.6 work substantially progressed | Final catalog activation, parity, dependency, provenance and integration acceptance |
-| Phase I — Creation Studio redesign | I1–I9 implementation and automated acceptance complete on `src-r4.6`; all ten semantic Creation Studio stages are regression-protected | Phase I automated work closed; proceed to B2-I2 — World Modifier Presets. Physical-device/WebView and live-provider checks remain external release gates |
+| Phase I — Creation Studio redesign | I1–I9 and B2-I2 implementation and automated acceptance complete on `src-r4.6`; all ten semantic Creation Studio stages and variant-specific modifier recommendations are regression-protected | Proceed to B2-R relationship-system acceptance; H final integration and physical-device/WebView/live-provider checks remain external release gates |
 | Phase R — relationship systems | Core implementation substantially complete | Full acceptance, end-to-end integration and regression sign-off |
 | Beta 2 integration | Not release-ready until H, I and R gates close | Integrated campaign creation, persistence, compatibility and release candidate validation |
 | Beta 3 gameplay redesign | Proposed; not yet an implementation claim | Confirm architecture and implement phases J–U in dependency order |
