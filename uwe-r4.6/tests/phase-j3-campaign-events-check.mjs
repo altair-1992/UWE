@@ -143,5 +143,5 @@ assert.ok(read('engine/state.js').includes('normalizeCampaignEventState(s)'),'ca
 console.log('PASS J3 campaign event queue: stable IDs, duplicate suppression, validated causal references and visibility projections');
 console.log('PASS J3 consequence application: preconditions, idempotency, world-simulation handler and applied/rejected history');
 console.log('PASS J3 consequence isolation: rejected or throwing handlers cannot leak partial mutations');
-console.log('PASS J3 canonical event state contract validates lifecycle collections without mutating state
-console.log('PASS J3 pending and applied events survive campaign aggregate save/load normalization');');
+console.log('PASS J3 canonical event state contract validates lifecycle collections without mutating state');
+console.log('PASS J3 pending and applied events survive campaign aggregate save/load normalization');
