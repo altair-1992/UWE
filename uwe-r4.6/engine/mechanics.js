@@ -231,7 +231,7 @@
       try { return JSON.parse(t); } catch (_) { throw new Error(`HTTP ${res.status}: ${t.slice(0, 160)}`); }
     }
     // in-world minutes for a turn: AI patch minutes first, else parsed from player text/keywords
-    function estimateStepMins(input, aiText, patchMins) {
+    function estimateStepMins(input, aiText, patchMins, calendarSource = null) {
       const pm = Number(patchMins);
       if (Number.isFinite(pm) && pm > 0) return cl(Math.round(pm), 1, 5256000);
       const t = String(input || '');
@@ -251,8 +251,11 @@
       if (m) {
         const v = Number.isFinite(parseFloat(m[1])) ? parseFloat(m[1]) : (words[m[1]] || 1);
         const u = m[2];
-        const unit = /^mo/.test(u) ? 43200 : /^mi/.test(u) ? 1 : /^h/.test(u) ? 60 : /^d/.test(u) ? 1440 : /^w/.test(u) ? 10080 : 525600;
-        return cl(Math.round(v * unit), 1, 5256000);
+        const source = calendarSource || (typeof app !== 'undefined' ? app.state : null);
+        const converted = typeof uweDurationToMinutes === 'function'
+          ? uweDurationToMinutes(v, u.replace(/s$/, '').replace(/^mins?$/, 'minute').replace(/^hrs?$/, 'hour'), source)
+          : v * (/^mo/.test(u) ? 43200 : /^mi/.test(u) ? 1 : /^h/.test(u) ? 60 : /^d/.test(u) ? 1440 : /^w/.test(u) ? 10080 : 525600);
+        return cl(Math.round(converted), 1, 5256000);
       }
       const rules = [
         [/\b(overnight|sleep|till morning|until morning|until dawn)\b/, 480],
