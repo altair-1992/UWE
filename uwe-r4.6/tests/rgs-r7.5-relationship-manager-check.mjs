@@ -55,6 +55,16 @@ app.commitRgsMutation=(type,payload,actorId)=>{
  return {ok:false};
 };
 new Function(...Object.keys(context),source)(...Object.values(context));
+app.commitRgsMutation=(type,payload,actorId)=>{
+ const options={actorCharacterId:actorId};
+ if(type==='relationship.create')return context.rgsCreateRelationship(S,payload,options);
+ if(type==='parentage.create')return context.rgsCreateParentage(S,payload,options);
+ if(type==='relationship.update')return context.rgsUpdateRelationship(S,payload.relationshipId,payload.changes,options);
+ if(type==='relationship.end')return context.rgsEndRelationship(S,payload.relationshipId,options);
+ if(type==='parentage.update')return context.rgsUpdateParentage(S,payload.parentageId,payload.changes,options);
+ if(type==='parentage.end')return context.rgsEndParentage(S,payload.parentageId,options);
+ return {ok:false};
+};
 app.openRgsRelationshipManager('character:protagonist');
 function findButton(root,label){if(root.tag==='button'&&root.textContent===label)return root;for(const child of root.children){const hit=findButton(child,label);if(hit)return hit;}return null;}
 let button=findButton(document.body,'Create relationship');

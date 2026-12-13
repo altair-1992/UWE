@@ -59,6 +59,15 @@ const endParentage=(S,id)=>{S.rgs.parentageById[id].status='ended';calls.push('e
 new Function('app','document','notify','clone','confirm','rgsEnsureState','rgsResolveCharacterId','rgsDossierCharacterName','rgsCreateRelationship','rgsUpdateRelationship','rgsEndRelationship','rgsCreateParentage','rgsUpdateParentage','rgsEndParentage',source)(
  app,document,notify,clone,()=>true,S=>S.rgs,resolve,name,createRelationship,updateRelationship,endRelationship,createParentage,updateParentage,endParentage
 );
+app.commitRgsMutation=(type,payload)=>{
+ if(type==='relationship.create')return createRelationship(app.state,payload);
+ if(type==='relationship.update')return updateRelationship(app.state,payload.relationshipId,payload.changes);
+ if(type==='relationship.end')return endRelationship(app.state,payload.relationshipId);
+ if(type==='parentage.create')return createParentage(app.state,payload);
+ if(type==='parentage.update')return updateParentage(app.state,payload.parentageId,payload.changes);
+ if(type==='parentage.end')return endParentage(app.state,payload.parentageId);
+ return {ok:false,reason:'unsupported'};
+};
 function findButton(node,label){
  if(node.removed)return null;
  if(node.tag==='button'&&node.textContent===label)return node;

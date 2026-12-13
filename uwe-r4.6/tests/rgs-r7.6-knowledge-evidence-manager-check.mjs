@@ -18,7 +18,7 @@ const document={body:new Node('body'),createElement:tag=>new Node(tag)};
 const S={t:10,party:{playerControlled:[{id:'character:protagonist',identity:{name:'Ari'}}],companions:[{id:'npc:friend',identity:{name:'Bela'}}]},npcRecords:{},rgs:{knowledgeById:{},evidenceById:{publicEvidence:{id:'publicEvidence',factId:'fact:public',type:'record',authenticity:'authentic',reliability:90,secrecy:'public',description:'Public archive'},hiddenEvidence:{id:'hiddenEvidence',factId:'fact:hidden',type:'document',authenticity:'unverified',reliability:40,secrecy:'secret',custodianCharacterId:'npc:friend',description:'Hidden sealed letter'}},parentageClaimsById:{ownClaim:{id:'ownClaim',kind:'claim',childCharacterId:'character:protagonist',parentCharacterId:'npc:friend',type:'biological',state:'proposed',assertedByCharacterId:'character:protagonist'},hiddenClaim:{id:'hiddenClaim',kind:'claim',childCharacterId:'npc:friend',parentCharacterId:'character:protagonist',type:'biological',state:'proposed',assertedByCharacterId:'npc:friend'}},parentageById:{},rumoursById:{},eventJournal:[]}};
 const calls=[];
 const context={
- app:{state:S},document,notify(){},
+ app:{state:S},document,notify(){},clone:value=>structuredClone(value),
  rgsEnsureState:s=>s.rgs,
  rgsResolveCharacterId:(s,id)=>[...s.party.playerControlled,...s.party.companions].some(x=>x.id===id)?{ok:true,id}:{ok:false,reason:'unknown'},
  rgsDossierCharacterName:(_s,id)=>id,
