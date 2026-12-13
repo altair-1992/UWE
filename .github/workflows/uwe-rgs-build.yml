@@ -30,6 +30,15 @@ jobs:
           test_status=${PIPESTATUS[0]}
           echo "exit_code=${test_status}" > rgs-regression-status.txt
           exit "${test_status}"
+      - name: Set up Python for H5 schema validation
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install H5 JSON Schema validator
+        run: python -m pip install --quiet jsonschema
+      - name: Run blocking H5 library migration regression suite
+        working-directory: uwe-r4.6
+        run: node scripts/run-h5-regression.mjs
       - name: Run Creation Studio architecture and semantic migration checks
         working-directory: uwe-r4.6
         run: |
