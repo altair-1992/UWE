@@ -60,7 +60,7 @@ const draft = {
   worldPremise: 'An unsettled frontier.', openingNotes: 'Begin at dawn.',
   extras: { origin_detail: 'Raised near the old road' },
   importedLore: [{ id: 'lore-new', title: 'New lore' }],
-  worldFoundationId:'cultivation', partyConfiguration:'protagonist_companions', companions:[{id:'character:companion-test',control:'ai',identity:{name:'Tamsin Ashford',age:27,gender:'Woman'},archetypes:['guardian'],professions:[{id:'soldier',name:'Soldier',status:'current'}]}], worldComposition:{ modifiers:['academy'], premises:['academy_life'], startingScenario:'academy_arrival', narrativeStyles:['cinematic','character_driven'], narrativeControls:{sceneDetail:90,relationshipFocus:75} }, adaptiveCreationAnswers:{cultivation_realm:'Foundation Establishment',spiritual_root:['Heavenly Root']}
+  worldFoundationId:'cultivation', partyConfiguration:'protagonist_companions', companions:[{id:'character:companion-test',control:'ai',identity:{name:'Tamsin Ashford',age:27,gender:'Woman'},archetypes:['guardian'],professions:[{id:'soldier',name:'Soldier',status:'current'}]}], worldComposition:{ modifiers:['academy'], premises:['academy_life'], startingScenario:'academy_arrival', narrativeStyles:['cinematic','character_driven'], narrativeControls:{sceneDetail:90,relationshipFocus:75}, narrativePreferences:{perspective:'first_person',tense:'past',viewpoint:'rotating_limited',dialogueStyle:'stylized',playerAgency:'guided',content:{violence:'offscreen',romance:'fade_to_black',horror:'atmospheric',language:'clean'},avoidThemes:['animal cruelty'],notes:'Keep graphic detail off-screen.'} }, adaptiveCreationAnswers:{cultivation_realm:'Foundation Establishment',spiritual_root:['Heavenly Root']}
 };
 const originalDraft = structuredClone(draft);
 const originalPreset = structuredClone(preset);
@@ -68,6 +68,10 @@ const { build, context } = loadBuilder();
 const result = build(draft, preset, 'custom', [{ id: 'lore-old', title: 'Existing lore' }]);
 
 assert.equal(result.freshState.char.name, 'Mira Vale');
+assert.equal(result.freshState.worldComposition.selection.narrativePreferences.perspective,'first_person');
+assert.equal(result.freshState.worldComposition.selection.narrativePreferences.playerAgency,'guided');
+assert.ok(result.beginPrompt.includes('Campaign narrative preferences (presentation only)'));
+assert.ok(result.beginPrompt.includes('animal cruelty'));
 assert.equal(result.freshState.options.faction,'Northwatch Guild');
 assert.equal(result.freshState.options.factionRank,'Senior');
 assert.equal(result.freshState.char.loc,'Greyhaven');
