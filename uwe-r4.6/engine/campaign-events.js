@@ -175,8 +175,19 @@ function projectCampaignEventsForViewer(S,viewerCharacterId) {
 if(typeof applyWorldSimConsequence==='function'){
   registerCampaignEventHandler('world_sim',(S,event)=>{
     const consequence=event?.consequence?.payload;
-    if(!consequence||typeof consequence!=='object'||!campaignEventText(consequence.type,100))return {ok:true,applied:false};
-    const applied=applyWorldSimConsequence(S,{...event,consequence});
-    return applied?{ok:true,applied:true}:{ok:false,reason:'world_consequence_rejected'};
+    const hasConsequence=!!(consequence&&typeof consequence==='object'&&campaignEventText(consequence.type,100));
+    const applied=hasConsequence?!!applyWorldSimConsequence(S,{...event,consequence}):false;
+    if(typeof normalizeWorldSimulation==='function'&&typeof recordWorldChronicle==='function'){
+      const sim=normalizeWorldSimulation(S),sourceId=String(event.id||'').replace(/^world:/,'');
+      const feedEvent=sim.events.find(item=>item.id===sourceId);
+      if(feedEvent){
+        feedEvent.canonStatus='confirmed';feedEvent.confirmedAt=Math.max(0,Number(S.t)||Number(event.minute)||0);
+        feedEvent.consequenceApplied=applied;feedEvent.consequenceError=applied||!hasConsequence?'': 'world_consequence_rejected';
+        feedEvent.campaignEventId=String(event.id||'');
+        feedEvent.campaignCauseEventIds=Array.isArray(event.causeEventIds)?event.causeEventIds.slice(0,16):[];
+        recordWorldChronicle(sim,feedEvent);
+      }
+    }
+    return {ok:true,applied,consequenceError:applied||!hasConsequence?'':'world_consequence_rejected'};
   });
 }
