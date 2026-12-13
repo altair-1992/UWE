@@ -4,7 +4,7 @@
 **Repository branch:** `src-r4.6`  
 **Product line:** Universal World Engine v2.0  
 **Scope:** Remaining Beta 2 work, then the proposed Beta 3 gameplay redesign  
-**Last updated:** 2026-12-12
+**Last updated:** 2026-12-13
 
 ---
 
@@ -29,7 +29,7 @@ The following is a working status assessment based on the latest project handoff
 | Area | Working status | Remaining gate |
 |---|---|---|
 | Phase H — modular content/library migration | H5.6 work substantially progressed | Final catalog activation, parity, dependency, provenance and integration acceptance |
-| Phase I — Creation Studio redesign | I1–I4 implementation substantially complete; I2 lifecycle and I4 automated acceptance closed; I3 semantic-stage checks passing | Proceed to I5 — Progression & Abilities; retain external device/provider acceptance as release gates |
+| Phase I — Creation Studio redesign | I1–I6 implementation and automated acceptance complete on `src-r4.6`; I5 progression and I6 starting situation are regression-protected | Proceed to I7 — Special Advantages; retain physical-device/WebView and live-provider acceptance as external release gates |
 | Phase R — relationship systems | Core implementation substantially complete | Full acceptance, end-to-end integration and regression sign-off |
 | Beta 2 integration | Not release-ready until H, I and R gates close | Integrated campaign creation, persistence, compatibility and release candidate validation |
 | Beta 3 gameplay redesign | Proposed; not yet an implementation claim | Confirm architecture and implement phases J–U in dependency order |
@@ -98,10 +98,17 @@ Complete the ten semantic stages and shared CreationDraft lifecycle.
 - Respect world foundation and modifier constraints.
 - Distinguish starting capabilities from future progression.
 
-#### I6 — Starting Situation & Affiliations
+#### I6 — Starting Situation & Affiliations — AUTOMATED ACCEPTANCE CLOSED
 - Configure starting location, circumstances, resources and relevant affiliations.
-- Validate references to locations, organizations and characters.
-- Ensure selected starting context is coherent with the world.
+- Validate party/resource records, relationship targets, numeric resource fields and duplicate IDs.
+- Campaign candidate-builder and IndexedDB save/reload fixtures verify starting context.
+- Guided/Custom/AI-assisted mode parity, standalone smoke test and source packaging pass on `src-r4.6`.
+- Physical-device/WebView and live-provider checks remain external release gates.
+
+#### I7 — Special Advantages
+- Configure advantages, special traits, unique permissions and other supported exceptional starting features.
+- Validate costs, prerequisites, limits and incompatibilities through the existing rules layer.
+- See `reports/PHASE-I7-ROADMAP.md` for the I7.1 source audit and implementation sequence.
 
 #### I7 — Special Advantages
 - Configure advantages, special traits, unique permissions and other supported exceptional starting features.
