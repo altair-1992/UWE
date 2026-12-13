@@ -38,7 +38,7 @@ Give exceptional starting features a clear, validated owner in Creation Studio. 
 |---|---|---|
 | I7.1 | Audit existing advantage, cheat, secret-inheritance, adaptive-field, extension-registry and launch fields. | **Baseline recorded** above; current gaps and compatibility invariants identified. |
 | I7.2 | Define a canonical structured starting-advantage collection and non-destructive adapter from the legacy cheat record. | **Initial canonical draft collection implemented** with bounded records, stable IDs, registry definition IDs, per-selection overrides and optional custom-definition snapshots. Normalization contract added; legacy cheat and Secret Inheritance remain intact. CI acceptance pending. |
-| I7.3 | Define and validate compatibility, requirements, conflicts, costs and limits using existing registries/rules. | Positive/negative validation fixtures; warnings and blocking issues are distinct; no invented effect execution. |
+| I7.3 | Define and validate compatibility, requirements, conflicts, costs and limits using existing registries/rules. | **Initial registry validation implemented** for known/custom definition IDs, duplicate selections, required advantages, conflicts, foundation compatibility, growth stages and bounded non-negative cost metadata. Blocking issues and adaptation warnings are distinguished; no effect execution is implied. CI acceptance pending. |
 | I7.4 | Integrate validated advantages into campaign candidate construction and runtime character profile. | Candidate fixture proves selected advantages and their source/details reach the correct runtime owner exactly once. |
 | I7.5 | Verify autosave, checkpoint, templates, import/export, migration and campaign save/reload. | Legacy and structured advantage records survive round-trips and reload. |
 | I7.6 | Refine Guided/Custom UI, explain preset/registry options, and complete acceptance/build packaging. | Mode parity, UI contract, standalone smoke test and source ZIP from the same tested commit. |
@@ -64,3 +64,8 @@ I7 is complete only when multiple structured advantages can be authored and vali
 
 - Added `specialAdvantages[]` as a bounded canonical CreationDraft collection. Each record carries a stable selection ID, registry definition ID, category, starting stage, notes, editable overrides and optional custom-definition snapshot.
 - Added normalization coverage proving multiple selections, custom definitions and adaptive answers survive repeated normalization while legacy `cheat` and independent `secretInheritance` remain unchanged.
+
+
+- Added `validateUweSpecialAdvantageSelection()` and integrated it into `validateCreationDraft`, so missing requirements, explicit conflicts, unknown definitions, duplicate IDs and invalid starting stages block launch. Foundation mismatch remains a warning.
+- Expanded custom advantage schema validation for stable requirement/conflict IDs, compatible-world lists, growth stages, maximum instances and bounded cost records.
+- Updated adaptive-field resolution to include every selected structured advantage while retaining the legacy cheat ID as a compatibility source.
