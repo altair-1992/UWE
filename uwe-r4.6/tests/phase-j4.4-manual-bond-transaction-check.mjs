@@ -5,7 +5,7 @@ vm.createContext(context);vm.runInContext(fs.readFileSync(path.join(root,'engine
 const S={t:10,char:{id:'character:protagonist'},rel:{'npc:mina':{name:'Mina',role:'friend',affection:20,trust:30}},npcRecords:{'npc:mina':{id:'npc:mina',name:'Mina'}},rgs:{relationshipsById:{},effects:[]}};
 const event={id:'bond-1',minute:10,consequence:{payload:{npcId:'npc:mina',role:'spouse',affection:45,trust:55,stance:'Committed',notes:'Manual update'}}};
 const result=handlers['npc.bond_update'](S,event);
-assert.equal(result.ok,true);assert.equal(S.rel['npc:mina'].affection,45);assert.equal(S.rel['npc:mina'].trust,55);assert.equal(S.rel['npc:mina'].manualRole,true);assert.equal(S.rgs.relationshipsById.bond_mina.type,'spouse');assert.equal(S.rgs.effects.length,1);
+assert.equal(result.ok,true);assert.equal(S.rel['npc:mina'].affection,45);assert.equal(S.rel['npc:mina'].trust,55);assert.equal(S.rel['npc:mina'].manualRole,true);assert.equal(S.rgs.relationshipsById[result.relationshipId].type,'spouse');assert.equal(S.rgs.effects.length,1);
 const invalid=handlers['npc.bond_update'](S,{...event,id:'bond-bad',consequence:{payload:{...event.consequence.payload,affection:101}}});
 assert.equal(invalid.ok,false);assert.equal(S.rel['npc:mina'].affection,45);
 console.log('PASS J4.4 manual NPC bond edits use typed campaign transaction, RGS edge/social journal, validation and stable IDs');
