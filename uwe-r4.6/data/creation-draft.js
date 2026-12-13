@@ -477,6 +477,10 @@ function validateCreationDraft(draft, preset) {
   }
   issues.push(...validateStartingSituationDraft(draft));
   if (typeof validateUweSpecialAdvantageSelection === 'function') issues.push(...validateUweSpecialAdvantageSelection(draft, preset));
+  if (typeof resolveUweWorldComposition === 'function') {
+    const composition=resolveUweWorldComposition({...((draft.worldComposition&&typeof draft.worldComposition==='object')?draft.worldComposition:{}),worldId:draft.worldFoundationId||'custom'});
+    for(const issue of composition.issues||[]) issues.push({level:issue.severity==='error'?'error':'warning',code:issue.code||'world_composition',message:issue.message||'Review this world-composition selection.'});
+  }
   if (typeof validateUwePartyDraft === 'function') {
     for (const issue of validateUwePartyDraft({ configuration:draft.partyConfiguration || 'single', members:[] })) {
       if (issue.level === 'error') issues.push({ level:'error', code:issue.code, message:issue.message });
