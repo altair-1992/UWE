@@ -442,9 +442,9 @@
           const evidenceInput = await uiPrompt('Evidence references, separated by semicolons:', '');
           if (evidenceInput === null) return;
           const evidence = evidenceInput.split(';').map(x => x.trim()).filter(Boolean);
-          result = assertion === 'confirmed'
-            ? rgsCreateParentage(S, { parentCharacterId: a.id, childCharacterId: b.id, type: parentageType, certainty: 'confirmed', source: source.trim(), evidence, assertedByCharacterId: 'character:protagonist' })
-            : rgsCreateParentageClaim(S, { childCharacterId: b.id, parentCharacterId: assertion === 'unknown' ? '' : a.id, assertedByCharacterId: assertion === 'unknown' ? a.id : 'character:protagonist', type: parentageType, state: assertion, certainty: assertion === 'proposed' ? 'probable' : assertion, source: source.trim(), evidence });
+          result = this.commitSocialMutation(assertion === 'confirmed' ? 'parentage.create' : 'parentage.claim', assertion === 'confirmed'
+            ? { parentCharacterId:a.id, childCharacterId:b.id, type:parentageType, certainty:'confirmed', source:source.trim(), evidence, assertedByCharacterId:'character:protagonist' }
+            : { childCharacterId:b.id, parentCharacterId:assertion === 'unknown' ? '' : a.id, assertedByCharacterId:assertion === 'unknown' ? a.id : 'character:protagonist', type:parentageType, state:assertion, certainty:assertion === 'proposed' ? 'probable' : assertion, source:source.trim(), evidence });
           if (!result.ok) { notify(`Could not record parentage (${result.reason}).`); return; }
           await this.save(); this.paint(); notify(assertion === 'confirmed' ? `Recorded ${parentageType} parentage: ${a.name} → ${b.name}` : `Recorded ${assertion} parentage claim for ${b.name}.`); return;
         }
@@ -490,9 +490,9 @@
             if (source === null) return;
             const evidenceInput = await uiPrompt('Evidence references, separated by semicolons:', '');
             if (evidenceInput === null) return;
-            const result = rgsDisputeParentage(this.state, id, {
-              alternativeParentCharacterId: alternative.trim(), source: source.trim(),
-              evidence: evidenceInput.split(';').map(x => x.trim()).filter(Boolean)
+            const result = this.commitSocialMutation('parentage.dispute', { parentageId:id,
+              alternativeParentCharacterId:alternative.trim(), source:source.trim(),
+              evidence:evidenceInput.split(';').map(x => x.trim()).filter(Boolean)
             });
             if (!result.ok) { notify(`Could not dispute parentage (${result.reason}).`); return; }
             await this.save(); this.paint(); notify('Parentage marked disputed; it is excluded from active genealogy until resolved.'); return;
@@ -517,10 +517,10 @@
             if (reason === null || !reason.trim()) { notify('A correction reason is required.'); return; }
             const evidenceInput = await uiPrompt('Evidence references, separated by semicolons:', '');
             if (evidenceInput === null) return;
-            const result = rgsCorrectParentage(this.state, id, {
-              parentCharacterId: participants[parentIndex].id, type, reason: reason.trim(),
-              evidence: evidenceInput.split(';').map(x => x.trim()).filter(Boolean),
-              source: 'campaign_relationship_editor'
+            const result = this.commitSocialMutation('parentage.correct', { parentageId:id,
+              parentCharacterId:participants[parentIndex].id, type, reason:reason.trim(),
+              evidence:evidenceInput.split(';').map(x => x.trim()).filter(Boolean),
+              source:'campaign_relationship_editor'
             });
             if (!result.ok) { notify(`Could not correct parentage (${result.reason}).`); return; }
             await this.save(); this.paint(); notify('Parentage correction recorded; previous assertion retained in history.'); return;
@@ -528,7 +528,7 @@
           if (action !== 'edit') { notify('Choose edit, dispute or correct.'); return; }
           const notes = await uiPrompt('Parentage details / notes (type changes require Correct so history is preserved):', parentage.notes || '');
           if (notes === null) return;
-          const result = rgsUpdateParentage(this.state, id, { notes: notes.trim().slice(0, 1200) });
+          const result = this.commitSocialMutation('parentage.update', { parentageId:id, changes:{notes:notes.trim().slice(0,1200)} });
           if (!result.ok) { notify(`Could not update parentage (${result.reason}).`); return; }
           await this.save(); this.paint(); notify('Parentage updated.'); return;
         }
@@ -577,10 +577,10 @@
           const status = action.trim().toLowerCase();
           if (!['separated','former','annulled'].includes(status)) { notify('Choose separated, former or annulled.'); return; }
           if (!await uiConfirm(`Mark partnership ${status}: ${label}? The historical record will be retained.`)) return;
-          result = rgsChangePartnershipStatus(this.state, id, status);
+          result = this.commitSocialMutation('relationship.partnership_status', { relationshipId:id, status });
         } else {
           if (!await uiConfirm(`End relationship link: ${label}? The historical record will be retained and neither character will be deleted.`)) return;
-          result = parentage ? rgsEndParentage(this.state, id) : rgsEndRelationship(this.state, id);
+          result = this.commitSocialMutation(parentage ? 'parentage.end' : 'relationship.end', parentage ? { parentageId:id } : { relationshipId:id });
         }
         if (!result.ok) { notify(`Could not remove relationship (${result.reason}).`); return; }
         await this.save(); this.paint(); notify('Relationship link removed.');
