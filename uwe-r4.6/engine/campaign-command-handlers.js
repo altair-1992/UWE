@@ -471,6 +471,23 @@ function registerUweCampaignCommandHandlers() {
     }
     return result?.ok?{ok:true,applied:!result.duplicate,duplicate:!!result.duplicate,recordId:result.evidence?.id||result.rumour?.id||result.claim?.id||result.record?.id||p.id||''}:{ok:false,reason:result?.reason||'rgs_mutation_failed'};
   });
+  registerCampaignEventHandler('gameplay.manual_dynasty_mutation',(S,event)=>{
+    const envelope=event.consequence.payload||{},type=campaignCommandText(envelope.type,100),p=envelope.payload&&typeof envelope.payload==='object'&&!Array.isArray(envelope.payload)?envelope.payload:{};
+    const options={eventId:event.id,timestamp:Number(S.t)||event.minute||0,actorCharacterId:event.actorId||'character:protagonist',visibility:'private'};
+    let result;
+    switch(type){
+      case 'house.upsert':
+        result=rgsUpsertHouse(S,{...p,eventId:event.id},options);break;
+      case 'title.upsert':
+        result=rgsUpsertSuccessionTitle(S,{...p,eventId:event.id},options);break;
+      case 'inheritance.claim_create':
+        result=rgsCreateInheritanceClaim(S,{...p,eventId:event.id,assertedByCharacterId:event.actorId||'character:protagonist'});break;
+      case 'succession.assess':
+        result=rgsAssessSuccession(S,p.input||p,p.policy||{},options);break;
+      default:return {ok:false,reason:'unsupported_dynasty_mutation'};
+    }
+    return result?.ok?{ok:true,applied:!result.duplicate,duplicate:!!result.duplicate,recordId:result.house?.id||result.title?.id||result.claim?.id||result.assessment?.id||p.id||''}:{ok:false,reason:result?.reason||'dynasty_mutation_failed'};
+  });
   registerCampaignEventHandler('progression.skill_practice',(S,event)=>{
     const payload=event.consequence.payload||{},skillId=campaignCommandText(payload.skillId,180),skillName=campaignCommandText(payload.skillName,120);
     if(!skillId||!skillName||typeof recordUweSkillPractice!=='function')return {ok:false,reason:'invalid_skill_practice'};
