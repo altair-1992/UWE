@@ -32,7 +32,7 @@ assert.equal(context.__state.getAge(state),21);
 assert.equal(context.__world.npcAgeAt(state,'npc',300000),31);
 assert.equal(context.__mechanics.estimateStepMins('wait 2 days','',null,state),2000);
 assert.equal(context.__mechanics.estimateStepMins('work for 3 hours','',null,state),150);
-assert.equal(context.__mechanics.estimateStepMins('train for 2 months','',null,state),6000);
+assert.equal(context.__mechanics.estimateStepMins('train for 2 months','',null,state),60000);
 assert.equal(context.__mechanics.estimateStepMins('journey for 1 year','',null,state),300000);
 assert.equal(context.__world.worldSimPeriod(0,state),'Night');
 assert.equal(context.__world.worldSimPeriod(250,state),'Morning');
