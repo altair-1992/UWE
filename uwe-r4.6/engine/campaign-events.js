@@ -77,6 +77,7 @@ function queueCampaignEvent(S,input) {
   if(!state||!input||typeof input!=='object')return {ok:false,reason:'invalid_event'};
   const id=campaignEventText(input.id,180);
   if(!id)return {ok:false,reason:'missing_stable_event_id'};
+  if(Array.isArray(input.causeEventIds)&&input.causeEventIds.some(causeId=>campaignEventText(causeId,180)===id))return {ok:false,reason:'self_causation'};
   const existing=state.pending.find(event=>event.id===id)||state.history.find(event=>event.id===id);
   if(existing)return {ok:true,duplicate:true,eventId:id,status:existing.status};
   const event=normalizeCampaignEventRecord(input,{minute:S.t,status:'pending'});
