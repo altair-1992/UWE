@@ -8,6 +8,7 @@ const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const context={console,Date,Math,JSON,structuredClone,clone:value=>value===undefined?undefined:structuredClone(value),cl:(value,min,max)=>Math.max(min,Math.min(max,value))};
 vm.createContext(context);
 vm.runInContext(fs.readFileSync(path.join(root,'engine/world-composition.js'),'utf8'),context);
+vm.runInContext(fs.readFileSync(path.join(root,'engine/creation-extension-system.js'),'utf8'),context);
 vm.runInContext(fs.readFileSync(path.join(root,'data/creation-draft.js'),'utf8'),context);
 
 const raw={age:20,worldComposition:{narrativeStyles:['cinematic'],narrativeControls:{sceneDetail:85},narrativePreferences:{
