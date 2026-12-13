@@ -155,7 +155,7 @@ function processDueCampaignEvents(S,handlers=UWE_CAMPAIGN_EVENT_HANDLERS,limit=5
     rejected:results.filter(result=>result.status==='rejected'||(!result.ok&&!['event_not_due','handler_error','pending_event_not_found'].includes(result.reason))).length,
     attempted:results.length,
     deferred:Math.max(0,(S.campaignEvents?.pending||[]).length),
-    nextMinute:(S.campaignEvents?.pending||[]).reduce((min,event)=>Math.min(min,Number(event.minute)||0),Infinity)
+    nextMinute:(S.campaignEvents?.pending||[]).length?(S.campaignEvents.pending.reduce((min,event)=>Math.min(min,Number(event.minute)||0),Infinity)):null
   };
 }
 function projectCampaignEventsForViewer(S,viewerCharacterId) {
