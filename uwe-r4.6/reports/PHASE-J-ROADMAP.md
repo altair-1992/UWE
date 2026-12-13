@@ -1,7 +1,7 @@
 # Phase J — Gameplay Architecture and Campaign-State Integration
 
 **Branch:** src-r4.6  
-**Status:** J1 canonical state contract is implemented and CI-verified. J2.1–J2.4 shared calendar and recurring schedule primitives are implemented; latest action-duration and schedule refinements are awaiting CI. Persisted event-queue integration and travel-route scheduling remain open.
+**Status:** J1 canonical state contract is implemented and CI-verified. J2.1–J2.5 shared calendar, action-duration and NPC schedule integration are implemented and CI-verified. General scheduled world-event queue integration and route-distance travel scheduling remain open. Persisted event-queue integration and travel-route scheduling remain open.
 
 ## Objective
 
@@ -41,7 +41,7 @@ Establish one authoritative runtime model that connects the existing character, 
 | Increment | Scope | Exit evidence |
 |---|---|---|
 | J1 | Authoritative campaign state: canonical namespaces, system-owned state modules, validation boundaries, derived projections, event history and versioned save compatibility. | **Implemented in the first increment**: root S remains canonical; ownership/projection metadata added; campaignStateVersion=1 is normalized and future versions fail closed; normalizeState enforces the read-only contract validator. CI acceptance pending; browser startup contract correction now distinguishes pre-campaign setup from launched campaigns. |
-| J2 | Universal time and calendar: date/time, calendars, schedules, aging, travel duration, seasons and scheduled events. | **J2.1–J2.3 implemented and CI-verified; J2.4 added pending CI**: shared pure calendar service; duration parsing, clock formatting, protagonist/NPC aging, NPC day periods, optional month/season metadata, daily/weekly schedule occurrence, overnight schedule windows, calendar-scaled default action durations and catch-up budget use campaign calendar parameters. General scheduled world-event queue integration and route-distance travel scheduling remain open. |
+| J2 | Universal time and calendar: date/time, calendars, schedules, aging, travel duration, seasons and scheduled events. | **J2.1–J2.5 implemented and CI-verified**: shared pure calendar service; duration parsing, clock formatting, protagonist/NPC aging, NPC day periods, optional month/season metadata, daily/weekly schedule occurrence, overnight schedule windows, calendar-scaled default action durations and catch-up budget use campaign calendar parameters. General scheduled world-event queue integration and route-distance travel scheduling remain open. |
 | J3 | Event and consequence engine: event identity, participants, preconditions, consequences, visibility, history and deterministic application. | Idempotent event application, causal links, viewer-safe projections and replay/reload tests. |
 | J4 | System integration contracts: characters, relationships, organizations, locations, economy, progression and world events exchange validated changes. | Contract tests for accepted/rejected commands, transaction boundaries and cross-system consequences. |
 
@@ -96,7 +96,7 @@ Phase J is complete only when one canonical state/clock contract is documented a
 - NPC off-screen profiles now preserve up to 32 validated structured schedule windows. World simulation evaluates the active window at the simulated minute and uses its activity as the NPC's scheduled action, while retaining the legacy text-period schedule adapter.
 - Routed formatClock, estimateStepMins, NPC age/period logic and bounded world-simulation catch-up through the shared service. The turn processor now passes its active campaign state to the duration estimator. Keyword defaults for sleep, training, travel, rest and retreat scale by the campaign's configured hours/days; minute-scale combat, search, social and trade actions remain minute-based. Existing 1,440-minute/60-minute-hour/365-day worlds retain their previous behavior.
 - Added phase-j2-time-calendar-check.mjs covering custom calendar date/month/season boundaries, explicit and keyword-derived durations, aging, clock formatting, daily/weekly schedule determinism, overnight windows, structured NPC schedule normalization/execution, catch-up budgets and invalid metadata rejection.
-- Baseline full CI run `49072776576` passed after the pre-campaign state contract and CDP smoke-test fixes; the subsequent J2.4 extensions are undergoing their own acceptance run.
+- Full CI run `49073049387` passed after the J2.4/J2.5 changes, including RGS/H5 regressions, I6–I9 contracts, J1/J2 tests, standalone build, headless Chromium, IndexedDB acceptance and source packaging.
 - Full CI run `49072776576` passed, including the RGS/H5 regressions, I6–I9 contracts, J1/J2 contracts, standalone build, headless Chromium smoke, IndexedDB acceptance and source packaging.
 
 ### J2 implementation order
