@@ -159,7 +159,7 @@ assert.ok(paintSource.includes("projectCampaignEventsForViewer(S, 'character:pro
 assert.ok(paintSource.includes('Only events visible to the protagonist are listed here.'),'World UI labels viewer-filtered event visibility');
 assert.ok(paintSource.includes('event.consequence?.type'),'World UI renders event consequence type without exposing raw payloads');
 assert.ok(paintSource.includes('const savedEvent = updatedSim.events.find'),'world-event confirmation refreshes its record after candidate-state commit');
-assert.ok(paintSource.includes("const retryable = ['handler_error','invalid_cause_event','invalid_event_shape','missing_stable_event_id'].includes(processed.reason)"),'transient or malformed confirmations remain retryable');
+assert.ok(paintSource.includes("const retryable = ['handler_error','invalid_cause_event','invalid_event_shape','missing_stable_event_id','event_not_due'].includes(processed.reason)"),'transient or malformed confirmations remain retryable');
 assert.ok(paintSource.includes('consequenceOutcome.applied !== false'),'world chronicle records the handler outcome, not merely event confirmation');
 assert.ok(!paintSource.includes('e.consequenceApplied = applyWorldSimConsequence(S, e)'),'UI no longer applies world consequences outside the event transaction');
 assert.ok(read('main.js').includes('//@include engine/campaign-events.js'),'campaign event engine is part of the standalone build');
