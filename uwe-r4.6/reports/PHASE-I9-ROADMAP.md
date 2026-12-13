@@ -1,7 +1,7 @@
 # Phase I9 — Review & Launch
 
 **Branch:** `src-r4.6`  
-**Status:** I9.1 source audit baseline recorded; review/preflight and launch hardening implementation underway  
+**Status:** I9.1–I9.6 automated implementation and acceptance complete on `src-r4.6`; physical-device and live-provider checks remain external release gates  
 **Dependency:** Phase I8 automated acceptance passed
 
 ## Objective
@@ -36,7 +36,7 @@ Provide one trustworthy final review of the campaign candidate before launch. Su
 | I9.3 | Consolidate launch preflight for composition, starting context, advantages, party, progression and narrative preferences. | **CI-verified** shared validation includes world-composition/narrative compatibility; candidate builder rejects blocking errors before commit. |
 | I9.4 | Harden launch transaction with draft persistence, duplicate-submission guard and rollback guarantees. | **CI-verified** dynamic transaction tests cover pre-launch draft persistence, durable-before-memory commit order, duplicate-submit protection and rollback of records/state/undo history. |
 | I9.5 | Verify backup/export/import, save/load, autosave and draft recovery around failed/aborted launch. | **CI-verified** simulated post-commit failure restores the previous campaign while the latest CreationDraft remains persisted and recoverable. Existing save/export/import and autosave suites remain in the full pipeline. |
-| I9.6 | Guided/Custom/AI-assisted review parity and standalone launch acceptance. | Shared-draft review parity contract added; final UI/build/smoke/package acceptance pending current workflow run. |
+| I9.6 | Guided/Custom/AI-assisted review parity and standalone launch acceptance. | **CI-verified**: shared-draft review parity, UI contract, standalone build, headless smoke, IndexedDB persistence and source packaging pass in workflow `49069321433`. |
 
 ## Invariants
 
@@ -67,3 +67,7 @@ I9 is complete only when review displays the whole candidate and all validation 
 - Review validation now displays blockers and non-blocking warnings in separate sections and includes all legacy and structured starting features.
 - Added dynamic launch transaction tests for successful commit order, post-commit failure rollback, draft recoverability and duplicate-submit protection.
 - Guided/Custom/AI-assisted review parity is covered by the final I9 UI contract.
+
+
+- Final I9 review, launch transaction, rollback, recoverable-draft, Guided/Custom review parity and standalone acceptance passed in workflow `49069321433`.
+- Build artifact: `UWE-v2.0-beta2-Phase-I9-Review-Launch-build` (artifact ID `16657137456`).
