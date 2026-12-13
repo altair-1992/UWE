@@ -400,7 +400,7 @@ function validateStartingSituationDraft(draft) {
   } else {
     const entries=Array.isArray(resources?.entries)?resources.entries:[];
     const resourceIds=new Set(),resourceNames=new Set();
-    const allowedKinds=new Set(['currency','asset','possession','information']);
+    const allowedKinds=new Set(['currency','asset','possession','information','influence','privilege','obligation']);
     entries.forEach((item,index)=>{
       if (!item||typeof item!=='object'||Array.isArray(item)) {
         add('error','starting.resources.record',`Starting resource ${index+1} must be a record.`);
