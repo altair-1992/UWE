@@ -108,6 +108,27 @@ function registerUweCampaignCommandHandlers() {
     if(payload.family&&typeof ensureFamilyTie==='function')familyTieId=ensureFamilyTie(S,npcId,payload.family)||'';
     return {ok:true,applied:true,npcId,name,role:activeRole,relationshipId,familyTieId};
   });
+  registerCampaignEventHandler('family.child_add',(S,event)=>{
+    const payload=event.consequence.payload||{},name=campaignCommandText(payload.name,100);
+    if(!name||!S?.char||typeof stableNameSlug!=='function'||typeof rgsCreateParentage!=='function')return {ok:false,reason:'invalid_family_child'};
+    if(!S.family||typeof S.family!=='object')S.family={houseName:'',houseRank:'Founding Line',housePrestige:10,spouses:[],children:[]};
+    if(!Array.isArray(S.family.children))S.family.children=[];
+    const existing=S.family.children.find(item=>String(item?.name||'').trim().toLowerCase()===name.toLowerCase());
+    if(existing)return {ok:true,duplicate:true,name,childId:existing.entityId||''};
+    const slug=stableNameSlug(name,'child').replace(/^-|-$/g,'');if(!slug)return {ok:false,reason:'invalid_child_name'};
+    const childId='npc:'+slug;
+    if(!S.rel||typeof S.rel!=='object')S.rel={};
+    if(!S.npcRecords||typeof S.npcRecords!=='object')S.npcRecords={};
+    S.rel[childId]={...(S.rel[childId]||{}),name,role:'family',stance:'Kin',affection:0,trust:0,status:'Background',manualRole:true};
+    S.npcRecords[childId]={...(S.npcRecords[childId]||{}),id:childId,name,status:'Background',age:campaignCommandNumber(payload.age,0,100000)};
+    const parentage=rgsCreateParentage(S,{id:'family_parentage_'+slug,parentCharacterId:'character:protagonist',childCharacterId:childId,type:'social',status:'active',legalRecognition:'unknown',socialRecognition:'unknown',secrecy:{level:'private',reason:'Family child record; genetic parentage is not asserted.'},certainty:'confirmed',notes:'Family child record; genetic parentage is not asserted.'},{eventId:event.id,timestamp:Number(S.t)||event.minute||0,actorCharacterId:'character:protagonist',visibility:'private'});
+    if(!parentage?.ok)return {ok:false,reason:parentage?.reason||'family_parentage_failed'};
+    const child={entityId:childId,name,age:campaignCommandNumber(payload.age,0,100000)??0,aptitude:campaignCommandText(payload.aptitude,100)||'Awakening'};
+    S.family.children.push(child);
+    if(!Array.isArray(S.entityWriteOutbox))S.entityWriteOutbox=[];
+    if(!S.entityWriteOutbox.some(item=>item?.id===childId))S.entityWriteOutbox.push({id:childId,type:'npc',name,eventId:event.id});
+    return {ok:true,applied:true,name,childId,parentageId:parentage.parentage?.id||'family_parentage_'+slug};
+  });
   registerCampaignEventHandler('character.milestone_add',(S,event)=>{
     const payload=event.consequence.payload||{},title=campaignCommandText(payload.title,180),detail=campaignCommandText(payload.detail,1200);
     if(!title||!S?.char||typeof addMilestone!=='function')return {ok:false,reason:'invalid_milestone'};
