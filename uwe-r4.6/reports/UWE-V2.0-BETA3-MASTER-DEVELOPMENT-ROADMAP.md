@@ -29,7 +29,7 @@ The following is a working status assessment based on the latest project handoff
 | Area | Working status | Remaining gate |
 |---|---|---|
 | Phase H — modular content/library migration | H5.6 work substantially progressed | Final catalog activation, parity, dependency, provenance and integration acceptance |
-| Phase I — Creation Studio redesign | I1–I7 implementation and automated acceptance complete on `src-r4.6`; progression, starting situation and special advantages are regression-protected | Proceed to I8 — Narrative Configuration; retain physical-device/WebView and live-provider acceptance as external release gates |
+| Phase I — Creation Studio redesign | I1–I8 implementation and automated acceptance complete on `src-r4.6`; progression, starting situation, special advantages and narrative configuration are regression-protected | Proceed to I9 — Review & Launch; retain physical-device/WebView and live-provider acceptance as external release gates |
 | Phase R — relationship systems | Core implementation substantially complete | Full acceptance, end-to-end integration and regression sign-off |
 | Beta 2 integration | Not release-ready until H, I and R gates close | Integrated campaign creation, persistence, compatibility and release candidate validation |
 | Beta 3 gameplay redesign | Proposed; not yet an implementation claim | Confirm architecture and implement phases J–U in dependency order |
@@ -112,9 +112,17 @@ Complete the ten semantic stages and shared CreationDraft lifecycle.
 - Cost metadata is validated and retained; automatic spending is not applied because no shared advantage-purchase budget or runtime cost consumer is defined.
 - See `reports/PHASE-I7-ROADMAP.md` for the source audit and acceptance evidence.
 
-#### I8 — Narrative Configuration
-- Configure tone, perspective, narrative boundaries, content preferences and AI behavior settings supported by the existing engine.
-- Keep narrative preferences separate from canonical simulation facts.
+#### I8 — Narrative Configuration — AUTOMATED ACCEPTANCE CLOSED
+- Added campaign-level perspective, tense, viewpoint, dialogue, player-agency and content preference settings while retaining legacy pacing and narrative profiles.
+- Preferences are versioned, validated and included in the campaign snapshot, opening prompt and ongoing AI turns; global AI Hub settings remain separate.
+- Hard engine permissions, player agency, character knowledge and platform safety boundaries remain authoritative.
+- Checkpoint/template lifecycle, IndexedDB save/reload, UI contract, standalone smoke and source packaging pass on `src-r4.6`.
+- See `reports/PHASE-I8-ROADMAP.md` for detailed acceptance evidence.
+
+#### I9 — Review & Launch
+- Provide a final coherent review of selected world, protagonist, party, advantages, starting situation and narrative configuration.
+- Validate all launch-critical references and show warnings separately from blocking errors.
+- Commit the validated candidate atomically; preserve draft recovery and save/load compatibility.
 
 #### I7 — Special Advantages
 - Configure advantages, special traits, unique permissions and other supported exceptional starting features.
