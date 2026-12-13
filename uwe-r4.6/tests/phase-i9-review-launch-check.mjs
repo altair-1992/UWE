@@ -14,6 +14,7 @@ const review=main.slice(reviewStart,reviewEnd);
 assert.ok(review.includes('validateCreationDraft(draft,preset)'),'review uses shared draft validation');
 assert.ok(review.includes('blockingIssues'),'blocking errors are separated from warnings');
 assert.ok(review.includes('reviewWarnings'),'non-blocking warnings are surfaced');
+assert.ok(review.includes('BLOCKING ERRORS')&&review.includes('WARNINGS & COMPATIBILITY NOTES'),'blockers and warnings are shown in separate groups');
 assert.ok(review.includes('if(blockingIssues.length)'),'blocking issues prevent candidate confirmation');
 for(const field of ['Starting party','Affiliations','Initial relationships','Special advantages','Starting resources','Starting assets & equipment','Narrative preferences']){
   assert.ok(review.includes(`'${field}'`),`review includes ${field}`);
