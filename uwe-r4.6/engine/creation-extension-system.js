@@ -122,13 +122,17 @@ function getUweAdaptiveCreationSelection(draft={}, preset={}) {
   const progression=composition.progression&&typeof composition.progression==='object'?composition.progression:{};
   const advantageIds=[...(Array.isArray(draft.specialAdvantages)?draft.specialAdvantages.map(item=>String(item?.definitionId||'')).filter(Boolean):[])];
   if(draft.cheat?.enabled&&draft.cheat.advantageId&&!advantageIds.includes(String(draft.cheat.advantageId))) advantageIds.push(String(draft.cheat.advantageId));
+  const customAdvantageDefinitions=(Array.isArray(draft.specialAdvantages)?draft.specialAdvantages:[])
+    .filter(item=>item?.customDefinition&&item.definitionId&&!UWE_SPECIAL_ADVANTAGES[item.definitionId])
+    .map(item=>item.customDefinition);
   return {
     worldId:String(draft.worldFoundationId|| (typeof foundationIdForWorld==='function'?foundationIdForWorld(preset,draft):'custom') || 'custom'),
     modifierIds:Array.isArray(composition.modifiers)?composition.modifiers:[],
     premiseIds:Array.isArray(composition.premises)?composition.premises:[],
     archetypeIds:Array.isArray(draft.characterArchetypes)?draft.characterArchetypes:[],
     progressionIds:[progression.primary,progression.secondary,progression.social].filter(Boolean),
-    advantageIds
+    advantageIds,
+    customAdvantageDefinitions
   };
 }
 
@@ -144,6 +148,7 @@ function resolveUweAdaptiveCreationFields(selection={}) {
   addOptionFields(UWE_CHARACTER_ARCHETYPES,selection.archetypeIds,'archetype');
   addOptionFields(UWE_PROGRESSION_FRAMEWORKS,selection.progressionIds,'progression');
   addOptionFields(UWE_SPECIAL_ADVANTAGES,selection.advantageIds,'advantage');
+  for(const definition of Array.isArray(selection.customAdvantageDefinitions)?selection.customAdvantageDefinitions:[]){for(const field of Array.isArray(definition?.creationFields)?definition.creationFields:[])fields.push({...field,source:'custom_advantage'});if(definition?.id)sources.push({id:definition.id,sourceType:'custom_advantage'});}
   const seen=new Set(),resolved=[],issues=[];
   for(const raw of fields){const v=validateUweCreationField(raw);if(!v.valid){issues.push(...v.issues.map(message=>({severity:'error',message,fieldId:raw?.id||''})));continue;}if(seen.has(raw.id)){issues.push({severity:'warning',message:`Duplicate adaptive field '${raw.id}' was merged; the first definition wins.`,fieldId:raw.id});continue;}seen.add(raw.id);resolved.push({...raw,source:raw.source||'foundation'});}
   return {valid:!issues.some(x=>x.severity==='error'),worldId,fields:resolved,sources,issues,groups:[...new Set(resolved.map(f=>f.group||'general'))]};
