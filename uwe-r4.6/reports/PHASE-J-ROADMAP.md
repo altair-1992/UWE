@@ -1,0 +1,61 @@
+# Phase J — Gameplay Architecture and Campaign-State Integration
+
+**Branch:** src-r4.6  
+**Status:** J1 source audit baseline recorded; implementation not yet started.
+
+## Objective
+
+Establish one authoritative runtime model that connects the existing character, relationship, organization, location, economy, progression and world-simulation systems. Reuse the current campaign state and calendar rather than introducing a second competing state root or clock.
+
+## J1 source audit — authoritative campaign state
+
+| Current owner | Existing representation | Observed responsibility | J1 decision |
+|---|---|---|---|
+| Campaign aggregate | Root state object S | Single in-memory campaign aggregate passed through gameplay, simulation, save/load and UI. | Retain S as the sole canonical aggregate; do not create a second campaign root. |
+| World clock | S.t | Elapsed in-world minutes; normalized non-negative by normalizeState. | Treat as the canonical campaign minute counter. |
+| Calendar definition | S.worldConfig.calendar | minutesPerDay, daysPerYear and startYear used by formatClock and getAge. | Keep calendar configuration owned by the selected world configuration. |
+| World simulation cursor | S.worldSim.lastSimulatedMinute | Monotonic cursor; simulateWorldElapsed prevents rewinds and bounds catch-up ticks. | Treat as a derived processing cursor, never a second clock. |
+| Protagonist | S.char | Identity, attributes, age origin, progression stage, inventory-adjacent and character-specific state. | Character system owns protagonist fields; other systems reference stable character IDs. |
+| NPC dossier compatibility | S.rel and S.npcRecords | Legacy NPC name/role/status and dossier data consumed by UI and off-screen simulation. | Preserve as compatibility/dossier data; do not use name-only values as canonical relationship identity. |
+| Party | S.party and campaign profile records | Player characters and companions assembled at campaign launch. | Party system owns roster and control mode; RGS owns person-to-person relationship edges. |
+| Relationship graph | RGS-owned records and social-link compatibility projections | Stable IDs, typed links, knowledge, evidence, genealogy and relationship events. | RGS remains canonical for relationship identity/edges; family/social projections must remain derived or explicitly marked compatibility. |
+| World simulation | S.worldSim | Factions, diplomacy, settlements, NPC profiles/activities, bounded activity feed and durable world chronicle. | World simulation owns its state namespace; event history ownership must be clarified in J3. |
+| Progression | Character progression fields plus progression event APIs | Stage/skill/technique advancement and achievement events. | Progression owns progression records; event APIs become validated integration commands. |
+| Economy and inventory | S.economy and S.inventory | Assets, market mood, items and techniques; currently updated by separate mechanics/simulation paths. | Keep separate domain owners and route mutations through validated transactions in J4. |
+| Durable campaign storage | IndexedDB stores turns, entities, codex and key/value state plus campaign revision | Atomic campaign replacement, revision conflict detection and reconnect behavior. | Storage is persistence infrastructure, not a second source of truth; in-memory S is committed only after durable replacement. |
+| Save compatibility | normalizeState, sanitizeCampaignState, save import/export envelopes | Legacy repairs, relationship normalization and state sanitization are distributed across load/save paths. | Define a versioned state contract and explicit migration ownership without removing compatibility adapters prematurely. |
+
+### Current architecture observations
+
+- normalizeState(raw) clones/scrubs the loaded aggregate, normalizes S.t, world simulation, atlas, family/relationship records, NPC dossiers, style state, inventory, economy, lore and progression definitions.
+- sanitizeCampaignState(S) scrubs placeholder data, normalizes family/relationship records, NPC dossiers, RGS state and social-link projections before persistence.
+- world-sim.js provides deterministic bounded elapsed simulation, NPC aging/development, settlement economy ticks, faction/diplomacy/territory consequences and confirmed world chronicle records.
+- mechanics.js estimates action duration, sanitizes AI patches and bounds time/resource/attribute/item/technique deltas.
+- core/storage.js provides IndexedDB transactions, campaign revisions, conflict detection and LocalStorage compatibility/fallback behavior.
+- Relationship events and world simulation have separate event/history structures; there is no single generic campaign event/consequence contract yet.
+- Time is represented consistently as elapsed minutes in the primary paths, but action duration, calendar display, NPC schedules, travel, seasons and event scheduling do not yet share one explicit time-service contract.
+- Domain mutation APIs exist (RGS, progression, economy, world simulation), but their cross-system command/validation contract is distributed.
+
+## Work packages
+
+| Increment | Scope | Exit evidence |
+|---|---|---|
+| J1 | Authoritative campaign state: canonical namespaces, system-owned state modules, validation boundaries, derived projections, event history and versioned save compatibility. | Ownership contract and migration tests; one root state; compatibility projections are explicit and non-authoritative. |
+| J2 | Universal time and calendar: date/time, calendars, schedules, aging, travel duration, seasons and scheduled events. | One monotonic minute source; deterministic conversion and scheduling tests; no duplicate clock authority. |
+| J3 | Event and consequence engine: event identity, participants, preconditions, consequences, visibility, history and deterministic application. | Idempotent event application, causal links, viewer-safe projections and replay/reload tests. |
+| J4 | System integration contracts: characters, relationships, organizations, locations, economy, progression and world events exchange validated changes. | Contract tests for accepted/rejected commands, transaction boundaries and cross-system consequences. |
+
+## Invariants
+
+- Root S remains the sole authoritative campaign aggregate.
+- S.t is the sole canonical in-world clock; worldSim.lastSimulatedMinute is a processing cursor.
+- Stable entity IDs, not display names, identify participants and relationships.
+- Derived UI/projection data cannot become a second source of truth.
+- Events are deterministic, idempotent and validated before consequences are committed.
+- Viewer-specific knowledge and RGS privacy boundaries apply to every event projection.
+- Save/load and campaign replacement remain revision-aware and transactional.
+- No Playwright; retain the lightweight Node/Chromium CDP workflow.
+
+## Acceptance
+
+Phase J is complete only when one canonical state/clock contract is documented and enforced, events have stable identities and deterministic consequences, all domain systems exchange validated commands, and save/reload preserves the same canonical result without duplicate state or events.
