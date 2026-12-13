@@ -47,13 +47,16 @@ assert.ok(success.events.indexOf('state:new')<success.events.indexOf('saveUndo')
 assert.ok(success.events.includes('play'));
 assert.equal(success.app._campaignLaunchPending,false);
 
-let saveCalls=0;
+let saveCalls=0;let persistedDraft=null;
 const rollback=makeContext({
+  persistCurrentCreationDraft:async draft=>{persistedDraft=structuredClone(draft);rollback.events.push('persistDraft:guided');},
   appOverrides:{saveUndoHistory:async()=>{saveCalls++;rollback.events.push('saveUndo');if(saveCalls===1)throw new Error('simulated post-commit save failure');}},
   replaceCampaignRecords:async()=>{rollback.events.push('replaceRecords');return {previous:true};}
 });
 await assert.rejects(rollback.context.launchCampaignFromDraft({name:'Mira'},preset),/previous campaign was restored/);
 assert.equal(rollback.getState().campaign,'previous');
+assert.deepEqual(persistedDraft,{name:'Mira'},'draft remains durably recoverable after campaign rollback');
+assert.ok(rollback.events.indexOf('persistDraft:guided')<rollback.events.indexOf('buildCandidate'));
 assert.deepEqual(rollback.getUndo(),[{id:'undo-before'}]);
 assert.ok(rollback.events.includes('restoreRecords'));
 assert.ok(!rollback.events.includes('play'));
