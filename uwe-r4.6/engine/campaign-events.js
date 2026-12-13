@@ -114,7 +114,7 @@ function processCampaignEvent(S,eventId,handlers=UWE_CAMPAIGN_EVENT_HANDLERS) {
   if(typeof handler!=='function')return reject('handler_not_found',{consequenceType:pending.consequence.type});
   const candidate=typeof clone==='function'?clone(S):JSON.parse(JSON.stringify(S));
   try{
-    const result=handler(candidate,pending);
+    const result=handler(candidate,typeof clone==='function'?clone(pending):JSON.parse(JSON.stringify(pending)));
     if(result===false||result?.ok===false)return reject(result?.reason||'consequence_rejected',{handlerResult:result?.data||null});
     const candidateEvents=normalizeCampaignEventState(candidate);
     const candidateIndex=candidateEvents.pending.findIndex(event=>event.id===id);
