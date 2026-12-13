@@ -324,6 +324,118 @@ function registerUweCampaignCommandHandlers() {
     const result=rgsCreateParentage(S,{id:campaignCommandText(payload.id,180)||('parentage:'+event.id),parentCharacterId:parent,childCharacterId:child,type,notes:campaignCommandText(payload.notes,500),status:campaignCommandText(payload.status,40)||'active',legalRecognition:campaignCommandText(payload.legalRecognition,40)||'unknown',socialRecognition:campaignCommandText(payload.socialRecognition,40)||'unknown',secrecy:payload.secrecy||{level:payload.visibility==='secret'?'secret':'private'},certainty:campaignCommandText(payload.certainty,40)||'confirmed',inheritanceEligible:payload.inheritanceEligible===true},{eventId:event.id,timestamp:Number(S.t)||event.minute||0,actorCharacterId:event.actorId||'character:protagonist',visibility:payload.visibility||'private'});
     return result?.ok?{ok:true,applied:true,parentageId:result.parentage?.id||result.id||('parentage:'+event.id)}:{ok:false,reason:result?.reason||'parentage_create_failed'};
   });
+  registerCampaignEventHandler('parentage.create',(S,event)=>{
+    const p=event.consequence.payload||{},parent=campaignCommandText(p.parentCharacterId,180),child=campaignCommandText(p.childCharacterId,180),type=campaignCommandText(p.type,40)||'biological';
+    if(!parent||!child||parent===child||typeof rgsCreateParentage!=='function')return {ok:false,reason:'invalid_parentage'};
+    const result=rgsCreateParentage(S,{id:campaignCommandText(p.id,180)||('parentage:'+event.id),parentCharacterId:parent,childCharacterId:child,type,certainty:campaignCommandText(p.certainty,40)||'confirmed',source:campaignCommandText(p.source,500),evidence:Array.isArray(p.evidence)?p.evidence.slice(0,30):[],notes:campaignCommandText(p.notes,1200),assertedByCharacterId:event.actorId||'character:protagonist'},{eventId:event.id,timestamp:Number(S.t)||event.minute||0,actorCharacterId:event.actorId||'character:protagonist',visibility:p.visibility||'private'});
+    return result?.ok?{ok:true,applied:!result.duplicate,duplicate:!!result.duplicate,parentageId:result.parentage?.id||p.id||('parentage:'+event.id)}:{ok:false,reason:result?.reason||'parentage_create_failed'};
+  });
+  registerCampaignEventHandler('parentage.claim',(S,event)=>{
+    const p=event.consequence.payload||{},child=campaignCommandText(p.childCharacterId,180),parent=campaignCommandText(p.parentCharacterId,180);
+    if(!child||typeof rgsCreateParentageClaim!=='function')return {ok:false,reason:'invalid_parentage_claim'};
+    const result=rgsCreateParentageClaim(S,{id:campaignCommandText(p.id,180)||('parentage-claim:'+event.id),childCharacterId:child,parentCharacterId:parent,assertedByCharacterId:campaignCommandText(p.assertedByCharacterId,180)||event.actorId||'character:protagonist',type:campaignCommandText(p.type,40)||'biological',state:campaignCommandText(p.state,40)||'proposed',certainty:campaignCommandText(p.certainty,40)||'unknown',source:campaignCommandText(p.source,500),evidence:Array.isArray(p.evidence)?p.evidence.slice(0,30):[],evidenceIds:Array.isArray(p.evidenceIds)?p.evidenceIds.slice(0,50):[]},{eventId:event.id,timestamp:Number(S.t)||event.minute||0,actorCharacterId:event.actorId||'character:protagonist',visibility:p.visibility||'private'});
+    return result?.ok?{ok:true,applied:!result.duplicate,duplicate:!!result.duplicate,claimId:result.claim?.id||p.id||('parentage-claim:'+event.id)}:{ok:false,reason:result?.reason||'parentage_claim_failed'};
+  });
+  registerCampaignEventHandler('parentage.dispute',(S,event)=>{
+    const p=event.consequence.payload||{},id=campaignCommandText(p.parentageId,180);
+    if(!id||typeof rgsDisputeParentage!=='function')return {ok:false,reason:'invalid_parentage_dispute'};
+    const result=rgsDisputeParentage(S,id,{id:campaignCommandText(p.id,180)||('parentage-dispute:'+event.id),alternativeParentCharacterId:campaignCommandText(p.alternativeParentCharacterId,180),source:campaignCommandText(p.source,500),evidence:Array.isArray(p.evidence)?p.evidence.slice(0,30):[]},{eventId:event.id,timestamp:Number(S.t)||event.minute||0,actorCharacterId:event.actorId||'character:protagonist',visibility:p.visibility||'private'});
+    return result?.ok?{ok:true,applied:!result.duplicate,duplicate:!!result.duplicate,parentageId:id,claimId:result.claim?.id||''}:{ok:false,reason:result?.reason||'parentage_dispute_failed'};
+  });
+  registerCampaignEventHandler('parentage.correct',(S,event)=>{
+    const p=event.consequence.payload||{},id=campaignCommandText(p.parentageId,180),parent=campaignCommandText(p.parentCharacterId,180),type=campaignCommandText(p.type,40),reason=campaignCommandText(p.reason,500);
+    if(!id||!parent||!reason||typeof rgsCorrectParentage!=='function')return {ok:false,reason:'invalid_parentage_correction'};
+    const result=rgsCorrectParentage(S,id,{id:campaignCommandText(p.replacementId,180)||('parentage-correction:'+event.id),parentCharacterId:parent,type,reason,evidence:Array.isArray(p.evidence)?p.evidence.slice(0,30):[],source:campaignCommandText(p.source,500)||'campaign_relationship_editor'},{eventId:event.id,timestamp:Number(S.t)||event.minute||0,actorCharacterId:event.actorId||'character:protagonist',visibility:p.visibility||'private'});
+    return result?.ok?{ok:true,applied:!result.duplicate,duplicate:!!result.duplicate,previousParentageId:id,parentageId:result.parentage?.id||p.replacementId||''}:{ok:false,reason:result?.reason||'parentage_correction_failed'};
+  });
+  registerCampaignEventHandler('parentage.update',(S,event)=>{
+    const p=event.consequence.payload||{},id=campaignCommandText(p.parentageId,180),changes=p.changes;
+    if(!id||!changes||typeof changes!=='object'||Array.isArray(changes)||typeof rgsUpdateParentage!=='function')return {ok:false,reason:'invalid_parentage_update'};
+    const notes=campaignCommandText(changes.notes,1200);if(!Object.prototype.hasOwnProperty.call(changes,'notes'))return {ok:false,reason:'unsupported_parentage_update'};
+    const result=rgsUpdateParentage(S,id,{notes},{eventId:event.id,timestamp:Number(S.t)||event.minute||0,actorCharacterId:event.actorId||'character:protagonist',visibility:p.visibility||'private'});
+    return result?.ok?{ok:true,applied:!result.duplicate,duplicate:!!result.duplicate,parentageId:id}:{ok:false,reason:result?.reason||'parentage_update_failed'};
+  });
+  registerCampaignEventHandler('parentage.end',(S,event)=>{
+    const p=event.consequence.payload||{},id=campaignCommandText(p.parentageId,180);
+    if(!id||typeof rgsEndParentage!=='function')return {ok:false,reason:'invalid_parentage_end'};
+    const result=rgsEndParentage(S,id,{eventId:event.id,timestamp:Number(S.t)||event.minute||0,actorCharacterId:event.actorId||'character:protagonist',visibility:p.visibility||'private'});
+    return result?.ok?{ok:true,applied:!result.duplicate,duplicate:!!result.duplicate,parentageId:id}:{ok:false,reason:result?.reason||'parentage_end_failed'};
+  });
+  registerCampaignEventHandler('relationship.end',(S,event)=>{
+    const p=event.consequence.payload||{},id=campaignCommandText(p.relationshipId,180);
+    if(!id||typeof rgsEndRelationship!=='function')return {ok:false,reason:'invalid_relationship_end'};
+    const result=rgsEndRelationship(S,id,{eventId:event.id,timestamp:Number(S.t)||event.minute||0,actorCharacterId:event.actorId||'character:protagonist',visibility:p.visibility||'private'});
+    return result?.ok?{ok:true,applied:!result.duplicate,duplicate:!!result.duplicate,relationshipId:id}:{ok:false,reason:result?.reason||'relationship_end_failed'};
+  });
+  registerCampaignEventHandler('relationship.partnership_status',(S,event)=>{
+    const p=event.consequence.payload||{},id=campaignCommandText(p.relationshipId,180),status=campaignCommandText(p.status,40);
+    if(!id||!['separated','former','annulled'].includes(status)||typeof rgsChangePartnershipStatus!=='function')return {ok:false,reason:'invalid_partnership_status'};
+    const result=rgsChangePartnershipStatus(S,id,status,{eventId:event.id,timestamp:Number(S.t)||event.minute||0,actorCharacterId:event.actorId||'character:protagonist',visibility:p.visibility||'private',reason:campaignCommandText(p.reason,500)});
+    return result?.ok?{ok:true,applied:!result.duplicate,duplicate:!!result.duplicate,relationshipId:id,status}:{ok:false,reason:result?.reason||'partnership_status_failed'};
+  });
+  registerCampaignEventHandler('gameplay.manual_social_mutation',(S,event)=>{
+    const p=event.consequence.payload||{},type=campaignCommandText(p.type,80),payload=p.payload&&typeof p.payload==='object'&&!Array.isArray(p.payload)?p.payload:{};
+    const handlers={
+      'relationship.create':'relationship.create','relationship.update':'relationship.update',
+      'parentage.create':'parentage.create','parentage.claim':'parentage.claim','parentage.dispute':'parentage.dispute',
+      'parentage.correct':'parentage.correct','parentage.update':'parentage.update','parentage.end':'parentage.end',
+      'relationship.end':'relationship.end','relationship.partnership_status':'relationship.partnership_status'
+    };
+    const target=handlers[type];if(!target)return {ok:false,reason:'unsupported_social_mutation'};
+    const fn=globalThis.__uweCampaignCommandHandlerRegistry?.[target];
+    if(typeof fn==='function')return fn(S,{...event,consequence:{...event.consequence,payload}});
+    // Registry implementations are not exposed globally; dispatch through the same
+    // validated domain operations to keep manual UI writes on the campaign queue.
+    if(type==='relationship.create'){
+      const from=campaignCommandText(payload.fromCharacterId,180),to=campaignCommandText(payload.toCharacterId,180),kind=payload.partnership;
+      if(!from||!to||from===to)return {ok:false,reason:'invalid_relationship'};
+      const options={eventId:event.id,timestamp:Number(S.t)||event.minute||0,actorCharacterId:event.actorId||'character:protagonist',visibility:'private'};
+      const result=kind?rgsCreatePartnership(S,{id:'relationship:'+event.id,fromCharacterId:from,toCharacterId:to,kind:kind.kind,arrangement:kind.arrangement,secrecy:kind.secrecy,legalRecognition:kind.legalRecognition,culturalRecognition:kind.culturalRecognition,publicRecognition:kind.publicRecognition,notes:campaignCommandText(payload.notes,1200),start:campaignCommandText(payload.start,100),status:'active'},options):rgsCreateRelationship(S,{id:'relationship:'+event.id,fromCharacterId:from,toCharacterId:to,type:campaignCommandText(payload.type,80),notes:campaignCommandText(payload.notes,1200),start:campaignCommandText(payload.start,100),status:'active'},options);
+      return result?.ok?{ok:true,applied:!result.duplicate,duplicate:!!result.duplicate,relationshipId:result.relationship?.id||result.id||'relationship:'+event.id}:{ok:false,reason:result?.reason||'relationship_create_failed'};
+    }
+    if(type==='relationship.update'){
+      const id=campaignCommandText(payload.relationshipId,180),changes=payload.changes||{};
+      if(!id||!changes||typeof changes!=='object'||Array.isArray(changes))return {ok:false,reason:'invalid_relationship_update'};
+      const clean={};for(const key of ['notes','status','secrecy','publicRecognition','partnership','type'])if(Object.prototype.hasOwnProperty.call(changes,key))clean[key]=changes[key];
+      const result=rgsUpdateRelationship(S,id,clean,{eventId:event.id,timestamp:Number(S.t)||event.minute||0,actorCharacterId:event.actorId||'character:protagonist'});
+      return result?.ok?{ok:true,applied:!result.duplicate,duplicate:!!result.duplicate,relationshipId:id}:{ok:false,reason:result?.reason||'relationship_update_failed'};
+    }
+    const options={eventId:event.id,timestamp:Number(S.t)||event.minute||0,actorCharacterId:event.actorId||'character:protagonist',visibility:'private'};
+    if(type==='parentage.create'){
+      const result=rgsCreateParentage(S,{...payload,id:'parentage:'+event.id},{...options,source:payload.source});
+      return result?.ok?{ok:true,applied:!result.duplicate,duplicate:!!result.duplicate,parentageId:result.parentage?.id||'parentage:'+event.id}:{ok:false,reason:result?.reason||'parentage_create_failed'};
+    }
+    if(type==='parentage.claim'){
+      const result=rgsCreateParentageClaim(S,{...payload,id:'parentage-claim:'+event.id},options);
+      return result?.ok?{ok:true,applied:!result.duplicate,duplicate:!!result.duplicate,claimId:result.claim?.id||'parentage-claim:'+event.id}:{ok:false,reason:result?.reason||'parentage_claim_failed'};
+    }
+    if(type==='parentage.dispute'){
+      const result=rgsDisputeParentage(S,payload.parentageId,payload,options);
+      return result?.ok?{ok:true,applied:!result.duplicate,duplicate:!!result.duplicate,parentageId:payload.parentageId}:{ok:false,reason:result?.reason||'parentage_dispute_failed'};
+    }
+    if(type==='parentage.correct'){
+      const result=rgsCorrectParentage(S,payload.parentageId,{...payload,id:'parentage-correction:'+event.id},options);
+      return result?.ok?{ok:true,applied:!result.duplicate,duplicate:!!result.duplicate,parentageId:result.parentage?.id||''}:{ok:false,reason:result?.reason||'parentage_correction_failed'};
+    }
+    if(type==='parentage.update'){
+      const result=rgsUpdateParentage(S,payload.parentageId,payload.changes||{},options);
+      return result?.ok?{ok:true,applied:!result.duplicate,duplicate:!!result.duplicate,parentageId:payload.parentageId}:{ok:false,reason:result?.reason||'parentage_update_failed'};
+    }
+    if(type==='parentage.end'){
+      const result=rgsEndParentage(S,payload.parentageId,options);
+      return result?.ok?{ok:true,applied:!result.duplicate,duplicate:!!result.duplicate,parentageId:payload.parentageId}:{ok:false,reason:result?.reason||'parentage_end_failed'};
+    }
+    if(type==='relationship.end'){
+      const result=rgsEndRelationship(S,payload.relationshipId,options);
+      return result?.ok?{ok:true,applied:!result.duplicate,duplicate:!!result.duplicate,relationshipId:payload.relationshipId}:{ok:false,reason:result?.reason||'relationship_end_failed'};
+    }
+    if(type==='relationship.partnership_status'){
+      if(!['separated','former','annulled'].includes(payload.status))return {ok:false,reason:'invalid_partnership_status'};
+      const result=rgsChangePartnershipStatus(S,payload.relationshipId,payload.status,options);
+      return result?.ok?{ok:true,applied:!result.duplicate,duplicate:!!result.duplicate,relationshipId:payload.relationshipId}:{ok:false,reason:result?.reason||'partnership_status_failed'};
+    }
+    return {ok:false,reason:'unsupported_social_mutation'};
+  });
   registerCampaignEventHandler('progression.skill_practice',(S,event)=>{
     const payload=event.consequence.payload||{},skillId=campaignCommandText(payload.skillId,180),skillName=campaignCommandText(payload.skillName,120);
     if(!skillId||!skillName||typeof recordUweSkillPractice!=='function')return {ok:false,reason:'invalid_skill_practice'};
