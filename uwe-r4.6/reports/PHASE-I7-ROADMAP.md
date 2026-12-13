@@ -37,7 +37,7 @@ Give exceptional starting features a clear, validated owner in Creation Studio. 
 | Increment | Scope | Exit evidence |
 |---|---|---|
 | I7.1 | Audit existing advantage, cheat, secret-inheritance, adaptive-field, extension-registry and launch fields. | **Baseline recorded** above; current gaps and compatibility invariants identified. |
-| I7.2 | Define a canonical structured starting-advantage collection and non-destructive adapter from the legacy cheat record. | Stable IDs, multiple advantages, no loss of existing cheat/secret-inheritance data; normalization tests. |
+| I7.2 | Define a canonical structured starting-advantage collection and non-destructive adapter from the legacy cheat record. | **Initial canonical draft collection implemented** with bounded records, stable IDs, registry definition IDs, per-selection overrides and optional custom-definition snapshots. Normalization contract added; legacy cheat and Secret Inheritance remain intact. CI acceptance pending. |
 | I7.3 | Define and validate compatibility, requirements, conflicts, costs and limits using existing registries/rules. | Positive/negative validation fixtures; warnings and blocking issues are distinct; no invented effect execution. |
 | I7.4 | Integrate validated advantages into campaign candidate construction and runtime character profile. | Candidate fixture proves selected advantages and their source/details reach the correct runtime owner exactly once. |
 | I7.5 | Verify autosave, checkpoint, templates, import/export, migration and campaign save/reload. | Legacy and structured advantage records survive round-trips and reload. |
@@ -58,3 +58,9 @@ Give exceptional starting features a clear, validated owner in Creation Studio. 
 ## Acceptance
 
 I7 is complete only when multiple structured advantages can be authored and validated, legacy cheat data remains compatible, requirements/conflicts/costs/limits have explicit rules owners, launch consumes only validated data, persistence is verified, and the standalone build/regression pipeline passes. Physical-device and live-provider checks remain separate external gates.
+
+
+## Latest continuation batch
+
+- Added `specialAdvantages[]` as a bounded canonical CreationDraft collection. Each record carries a stable selection ID, registry definition ID, category, starting stage, notes, editable overrides and optional custom-definition snapshot.
+- Added normalization coverage proving multiple selections, custom definitions and adaptive answers survive repeated normalization while legacy `cheat` and independent `secretInheritance` remain unchanged.
