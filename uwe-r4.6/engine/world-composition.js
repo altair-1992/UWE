@@ -365,7 +365,7 @@ function resolveUweWorldComposition(selection = {}) {
   const modifierRegistry = { ...UWE_WORLD_MODIFIERS, ...(typeof UWE_USER_WORLD_MODIFIERS === 'object' ? UWE_USER_WORLD_MODIFIERS : {}) };
   const registries = [
     ['modifier',selected.modifiers,modifierRegistry],['premise',selected.premises,UWE_STORY_PREMISES],
-    ['objective',selected.objectives,UWE_CAMPAIGN_OBJECTIVES],['narrative_style',selected.narrativeStyles,UWE_NARRATIVE_STYLES]
+    ['objective',selected.objectives,UWE_CAMPAIGN_OBJECTIVES],['narrative_style',selected.narrativeStyles,(typeof UWE_NARRATIVE_PROFILES!=='undefined'?UWE_NARRATIVE_PROFILES:UWE_NARRATIVE_STYLES)]
   ];
   const resolved = [];
   for (const [kind, ids, registry] of registries) for (const id of ids) {
