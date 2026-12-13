@@ -60,6 +60,24 @@ function normalizeCreationDraft(raw, preset) {
   out.worldComposition = input.worldComposition && typeof input.worldComposition === 'object' && !Array.isArray(input.worldComposition) ? clone(input.worldComposition) : {};
   const legacyCheat=input.cheat&&typeof input.cheat==='object'?input.cheat:{};
   if (input.cheat && typeof input.cheat === 'object') { const c=input.cheat; out.cheat={...c,enabled:c.enabled===true,advantageId:String(c.advantageId||'').slice(0,100),presetId:String(c.presetId||'').slice(0,240),registryCategory:String(c.registryCategory||'').slice(0,40),type:String(c.type||'').slice(0,120),name:String(c.name||'').slice(0,120),description:String(c.description||'').slice(0,20000),capabilities:String(c.capabilities||'').slice(0,20000),activation:String(c.activation||'').slice(0,12000),resources:String(c.resources||'').slice(0,12000),sideEffects:String(c.sideEffects||'').slice(0,12000),unlocks:String(c.unlocks||'').slice(0,12000),discoveryRisks:String(c.discoveryRisks||'').slice(0,12000),limits:String(c.limits||'').slice(0,20000),trigger:String(c.trigger||'').slice(0,20000),stages:Array.isArray(c.stages)?c.stages.slice(0,8).map(x=>String(x).slice(0,40)):[],stage:String(c.stage||'').slice(0,40),full:String(c.full||'').slice(0,200000)}; } else out.cheat={enabled:false,advantageId:'',presetId:'',registryCategory:'',type:'',name:'',description:'',capabilities:'',activation:'',resources:'',sideEffects:'',unlocks:'',discoveryRisks:'',limits:'',trigger:'',stages:[],stage:'',full:''};
+  out.specialAdvantages = Array.isArray(input.specialAdvantages)
+    ? input.specialAdvantages.slice(0,30).filter(item=>item&&typeof item==='object'&&!Array.isArray(item)).map((item,index)=>{
+        const definitionId=String(item.definitionId||item.advantageId||'').slice(0,120);
+        const overrides=item.overrides&&typeof item.overrides==='object'&&!Array.isArray(item.overrides)?clone(item.overrides):{};
+        const customDefinition=item.customDefinition&&typeof item.customDefinition==='object'&&!Array.isArray(item.customDefinition)?clone(item.customDefinition):null;
+        return {
+          ...clone(item),
+          id:String(item.id||`special-advantage:${definitionId||index+1}`).slice(0,120),
+          definitionId,
+          name:String(item.name||'').slice(0,120),
+          category:String(item.category||'unique').slice(0,40),
+          startingStage:String(item.startingStage||item.stage||'').slice(0,80),
+          notes:String(item.notes||'').slice(0,5000),
+          overrides,
+          customDefinition
+        };
+      })
+    : [];
   const si=input.secretInheritance&&typeof input.secretInheritance==='object'?input.secretInheritance:{};
   out.secretInheritance={enabled:si.enabled===true||!!(legacyCheat.secretName||legacyCheat.secretSource),name:String(si.name||legacyCheat.secretName||'').slice(0,200),type:String(si.type||'').slice(0,120),source:String(si.source||legacyCheat.secretSource||'').slice(0,20000),history:String(si.history||'').slice(0,30000),nature:String(si.nature||'').slice(0,20000),inheritedAssets:String(si.inheritedAssets||'').slice(0,20000),capabilities:String(si.capabilities||'').slice(0,30000),restrictions:String(si.restrictions||'').slice(0,20000),awakeningConditions:String(si.awakeningConditions||'').slice(0,20000),hiddenTruths:String(si.hiddenTruths||'').slice(0,20000),knownBy:String(si.knownBy||legacyCheat.secretKnownBy||'').slice(0,10000),exposureRisk:String(si.exposureRisk||legacyCheat.secretRisk||'').slice(0,20000),full:String(si.full||'').slice(0,200000)};
   out.adaptiveCreationAnswers = input.adaptiveCreationAnswers && typeof input.adaptiveCreationAnswers === 'object' && !Array.isArray(input.adaptiveCreationAnswers)
