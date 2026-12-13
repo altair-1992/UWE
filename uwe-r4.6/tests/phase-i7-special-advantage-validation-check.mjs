@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const context={console,Date,Math,JSON,structuredClone,clone:value=>value===undefined?undefined:structuredClone(value),cl:(value,min,max)=>Math.max(min,Math.min(max,value))};
 vm.createContext(context);
-for(const file of ['engine/character-system.js','data/cheat-library.js','data/preset-creation-schema.js','engine/creation-extension-system.js','data/creation-draft.js']){
+for(const file of ['engine/character-system.js','data/cheat-library.js','engine/world-composition.js','data/preset-creation-schema.js','engine/creation-extension-system.js','data/creation-draft.js']){
   vm.runInContext(fs.readFileSync(path.join(root,file),'utf8'),context,{filename:file});
 }
 const validate=draft=>vm.runInContext(`validateUweSpecialAdvantageSelection(${JSON.stringify(draft)},{id:'high_fantasy'})`,context);
