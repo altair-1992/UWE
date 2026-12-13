@@ -119,6 +119,7 @@ function processCampaignEvent(S,eventId,handlers=UWE_CAMPAIGN_EVENT_HANDLERS) {
   const index=state.pending.findIndex(event=>event.id===id);
   if(index<0)return {ok:false,reason:'pending_event_not_found'};
   const pending=state.pending[index];
+  if(Number(pending.minute)>Math.max(0,Number(S.t)||0))return {ok:false,reason:'event_not_due',event:pending};
   const preflight=validateCampaignEventPreconditions(S,pending);
   const reject=(reason,details={})=>{
     const rejected={...pending,status:'rejected',appliedMinute:null,rejectionReason:reason,outcome:details};
