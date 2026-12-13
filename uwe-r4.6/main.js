@@ -1463,6 +1463,11 @@
 
     // builds the first state from the wizard draft and starts play
     async function launchCampaignFromDraft(draft, overridePreset = null, modeOverride = null) {
+      if(app._campaignLaunchPending)return;
+      app._campaignLaunchPending=true;
+      try {
+      const draftMode=app.setupMode==='advanced'?'custom':app.setupMode==='ai'?'ai_assisted':'guided';
+      if(typeof persistCurrentCreationDraft==='function') await persistCurrentCreationDraft(draft,modeOverride||draftMode,true);
       const previousState = clone(app.state);
       const previousUndo = clone(app.undoStack || []);
       const candidate = buildCampaignCandidateFromDraft(
@@ -1506,6 +1511,9 @@
       }
 
       await app.play(beginPrompt);
+      } finally {
+        app._campaignLaunchPending=false;
+      }
     }
 
 
@@ -1714,7 +1722,12 @@
         h('div', { class: 'hdr-kicker' }, label), h('div', { style: 'white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px' }, value)
       ));
       card.append(summary,
-        h('div', { class: 'uw-actionbar' }, h('button', { class: 'btn', type: 'button', style: 'width:100%', onclick: () => launchCampaignFromDraft(draft, preset) }, 'Confirm & Start Campaign'))
+        h('div', { class: 'uw-actionbar' }, h('button', { class: 'btn', type: 'button', style: 'width:100%', disabled:!!app._campaignLaunchPending, onclick: async event => {
+          const button=event.currentTarget;button.disabled=true;const label=button.textContent;button.textContent='Validating & Starting…';
+          try{await launchCampaignFromDraft(draft,preset);}
+          catch(error){notify(error?.message||String(error),'error');}
+          finally{if(button.isConnected){button.disabled=false;button.textContent=label;}}
+        } }, 'Confirm & Start Campaign'))
       );
       return card;
     }
