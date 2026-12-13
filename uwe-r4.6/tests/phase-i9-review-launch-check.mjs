@@ -22,7 +22,8 @@ for(const field of ['Starting party','Affiliations','Initial relationships','Spe
 assert.ok(review.includes('Confirm & Start Campaign'),'review retains an explicit launch confirmation');
 const reviewStageStart=main.indexOf('stageRenderers.review =');
 const reviewStageEnd=main.indexOf('stageRenderers.',reviewStageStart+20);
-assert.ok(reviewStageStart>=0&&reviewStageEnd>reviewStageStart&&main.slice(reviewStageStart,reviewStageEnd).includes('renderCreationReviewCard(draft,preset)'),'semantic review stage mounts the same canonical review in the Creation Studio');
+assert.ok(reviewStageStart>=0&&reviewStageEnd>reviewStageStart&&main.slice(reviewStageStart,reviewStageEnd).includes('openCreationReview()'),'semantic review stage opens the final review surface');
+assert.ok(main.includes('if (app._creationReviewOpen || app._creationProposal) box.append(renderCreationReviewCard(draft, preset));'),'the final review surface mounts the canonical review card from the active shared draft');
 const modeStart=main.indexOf('function setCreationMode(mode)');
 const modeEnd=main.indexOf('\n    function ',modeStart+20);
 assert.ok(modeStart>=0&&modeEnd>modeStart&&main.slice(modeStart,modeEnd).includes('S._setupDraft = normalizeCreationDraft(draft, getWorld(S));'),'Guided/Custom/AI-assisted modes keep the same canonical draft through final review');
