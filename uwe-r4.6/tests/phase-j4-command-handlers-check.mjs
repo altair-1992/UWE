@@ -25,8 +25,8 @@ const context={
   ROMANTIC_BOND_ROLES:new Set(['wife','girlfriend','concubine','mistress','lover','spouse']),
   stableNameSlug:(value,fallback='item')=>String(value||'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||fallback,
   formatClock:()=> 'Year 1',
-  syncSpouseRecord:()=>{},
-  ensureFamilyTie:()=>''
+  syncSpouseRecord:(S,id,name,title)=>{if(!S.family)S.family={spouses:[]};if(!S.family.spouses.some(x=>x.entityId===id))S.family.spouses.push({entityId:id,name,title});},
+  ensureFamilyTie:()=> 'npc:kin'
 };
 vm.createContext(context);
 vm.runInContext(read('engine/campaign-events.js'),context,{filename:'campaign-events.js'});
@@ -57,7 +57,8 @@ const operations=[
   {type:'character.milestone_add',payload:{title:'First Crossing',detail:'Crossed the northern pass'}},
   {type:'character.cheat_stage_advance',payload:{stage:'Awakening'}},
   {type:'style.name_add',payload:{name:'Greyhaven'}},
-  {type:'relationship.bond_upsert',payload:{name:'Ilyra Venn',role:'ally',affectionDelta:4,trustDelta:6,note:'Trusted scout'}}
+  {type:'relationship.bond_upsert',payload:{name:'Ilyra Venn',role:'ally',affectionDelta:4,trustDelta:6,note:'Trusted scout',family:{name:'Tarin Venn',relation:'sibling'}}},
+  {type:'relationship.bond_upsert',payload:{name:'Selene Ardent',role:'spouse'}}
 ];
 const queued=api.queueCampaignEvent(world,{id:'event:gameplay-turn-50',type:'gameplay.patch',minute:50,actorId:'character:protagonist',participantIds:['character:protagonist'],visibility:'private',consequence:{type:'gameplay.patch.batch',payload:{operations}}});
 assert.equal(queued.ok,true);
@@ -92,6 +93,9 @@ assert.equal(world.rel['npc:ilyra-venn'].affection,59);
 assert.equal(world.rel['npc:ilyra-venn'].trust,61);
 assert.equal(world.rgs.relationshipsById['bond_ilyra-venn'].type,'ally');
 assert.equal(world.rgs.socialDynamicsById['character:protagonist|npc:ilyra-venn'].trustDelta,6);
+assert.equal(world.entityWriteOutbox.length,2);
+assert.equal(world.rgs.relationshipsById['bond_selene-ardent'].type,'spouse');
+assert.equal(world.family.spouses[0].entityId,'npc:selene-ardent');
 assert.equal(world.campaignEvents.history[0].status,'applied');
 assert.equal(api.processCampaignEvent(world,'event:gameplay-turn-50').duplicate,true);
 assert.equal(world.char.xp,25,'replaying the same batch must not repeat character effects');
