@@ -36,6 +36,22 @@
             if (this.undoStack.length > 10) this.undoStack.splice(0, this.undoStack.length - 10);
             await this.saveUndoHistory();
           }
+          // Optional structured player intent is validated before model narration or
+          // any turn-side effects. Ordinary free-text turns remain backward compatible.
+          let validatedPlayerActionIntent = null;
+          if (opts.actionIntent !== undefined && opts.actionIntent !== null) {
+            const actionEventId = 'gameplay:turn:' + (Math.max(0, Math.floor(Number(this.state.n) || 0)) + 1) + ':player-action-intent';
+            const queuedAction = queueCampaignEvent(this.state, {
+              id: actionEventId, type: 'gameplay.player_action', minute: Math.max(0, Number(this.state.t) || 0),
+              actorId: 'character:protagonist', participantIds: ['character:protagonist'], visibility: 'private',
+              consequence: { type: 'gameplay.player_action.validate', payload: { intent: opts.actionIntent } }
+            });
+            const checkedAction = queuedAction.ok ? processCampaignEvent(this.state, actionEventId) : queuedAction;
+            if (!checkedAction.ok || !checkedAction.result?.validated) {
+              throw new Error('Player action was rejected: ' + String(checkedAction.reason || checkedAction.result?.reason || 'invalid_action_intent'));
+            }
+            validatedPlayerActionIntent = checkedAction.result.intent;
+          }
           const { sys, msgs } = this.buildPrompt(cleanInput, turns, ents, codex);
 
           const hasKey = Boolean((this.cfg.key || '').trim());
@@ -43,6 +59,7 @@
           let outText = '';
           let outThinking = '';
           let outLog = [];
+          if (validatedPlayerActionIntent) outLog.push('action:validated:' + validatedPlayerActionIntent.actionType);
 
           if (hasKey && effectiveNarrationModel) {
             let shownText = '', shownThink = '', liveTextNode = null, liveThinkNode = null;
