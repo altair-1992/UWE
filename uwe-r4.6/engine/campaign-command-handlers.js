@@ -94,7 +94,7 @@ function registerUweCampaignCommandHandlers() {
   });
   registerCampaignEventHandler('gameplay.patch.batch',(S,event)=>{
     const operations=event?.consequence?.payload?.operations;
-    if(!Array.isArray(operations)||!operations.length||operations.length>64)return {ok:false,reason:'invalid_operation_batch'};
+    if(!Array.isArray(operations)||!operations.length||operations.length>160)return {ok:false,reason:'invalid_operation_batch'};
     const results=[];
     for(let index=0;index<operations.length;index++){
       const operation=operations[index],type=campaignCommandText(operation?.type,100);
