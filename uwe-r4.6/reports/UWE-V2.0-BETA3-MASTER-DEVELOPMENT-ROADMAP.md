@@ -30,7 +30,7 @@ The following is a working status assessment based on the latest project handoff
 |---|---|---|
 | Phase H — modular content/library migration | H5.6 work substantially progressed | Final catalog activation, parity, dependency, provenance and integration acceptance |
 | Phase I — Creation Studio redesign | I1–I9 and B2-I2 implementation and automated acceptance complete on `src-r4.6`; all ten semantic Creation Studio stages and variant-specific modifier recommendations are regression-protected | Proceed to B2-R relationship-system acceptance; H final integration and physical-device/WebView/live-provider checks remain external release gates |
-| Phase R — relationship systems | Core implementation substantially complete | Full acceptance, end-to-end integration and regression sign-off |
+| Phase R — relationship systems | R0–R8 implementation and 35/35 discovered RGS Node regression tests pass on src-r4.6; RGS regression is now a blocking CI gate | Full-browser Link Party Member acceptance, historical owner-save migration, Android/WebView and live-provider privacy checks remain external release gates |
 | Beta 2 integration | Not release-ready until H, I and R gates close | Integrated campaign creation, persistence, compatibility and release candidate validation |
 | Beta 3 gameplay redesign | Proposed; not yet an implementation claim | Confirm architecture and implement phases J–U in dependency order |
 
@@ -175,9 +175,9 @@ These are thematic candidates, not confirmed modifier IDs or guaranteed compatib
 - Draft save/reload, export/import and migration preserve preset and modifier state.
 - All four creation modes can use the same preset data.
 
-### B2-R — Phase R relationship-system acceptance
+### B2-R — Phase R relationship-system acceptance — AUTOMATED ACCEPTANCE CLOSED
 
-Treat Phase R as core-implemented but not closed until acceptance is complete.
+The full discovered RGS Node regression suite passes 35/35 with zero accepted baseline exceptions and zero unaccepted failures. The workflow now treats this suite as a blocking CI gate. See reports/B2-R-RELATIONSHIP-SYSTEMS-ACCEPTANCE.md.
 
 - Validate canonical relationship and family records, parentage, kinship, partnership and relationship dynamics.
 - Validate legitimacy, dynasty, inheritance and succession paths.
@@ -186,7 +186,7 @@ Treat Phase R as core-implemented but not closed until acceptance is complete.
 - Test save/reload, migration, malformed records and long relationship histories.
 - Add cross-system scenarios that connect relationships to organizations, politics and campaign events.
 
-**Exit criteria:** documented regression suite passes; no known privacy/knowledge-boundary leak; persistence and migration are stable; integrated UI and gameplay paths are accepted.
+**Automated exit criteria:** documented RGS regression suite passes; privacy/knowledge-boundary, persistence, migration and campaign-launch contracts pass. **External release gates:** full-browser Link Party Member interaction, representative historical owner saves, Android/WebView and live-provider privacy acceptance.
 
 ### Beta 2 release gate
 
