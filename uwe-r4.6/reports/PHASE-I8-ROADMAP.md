@@ -1,7 +1,7 @@
 # Phase I8 — Narrative Configuration
 
 **Branch:** `src-r4.6`  
-**Status:** I8.1 source audit baseline recorded; implementation not yet started  
+**Status:** I8.1–I8.7 automated implementation and acceptance complete on `src-r4.6`; physical-device and live-provider checks remain external release gates  
 **Dependency:** Phase I7 automated acceptance passed
 
 ## Objective
@@ -36,12 +36,12 @@ Give campaign narrative preferences a clear, validated owner in Creation Studio.
 | Increment | Scope | Exit evidence |
 |---|---|---|
 | I8.1 | Audit narrative profiles, pacing, prompt protocols, campaign candidate mapping and global AI settings. | **Baseline recorded** above; global and campaign-specific ownership boundaries identified. |
-| I8.2 | Define a versioned, bounded campaign narrative-preferences object and non-destructive defaults for legacy drafts/saves. | Normalization and migration tests; old pacing/style fields remain readable. |
-| I8.3 | Add structured viewpoint, tense, viewpoint scope, dialogue/narration and content-boundary controls using explicit enums and bounded custom notes. | Validation tests reject unsupported values and preserve allowed custom notes. |
-| I8.4 | Add explicit player-agency and AI-behavior preferences while retaining hard engine authorization and validation boundaries. | Prompt/candidate tests prove AI cannot turn preferences into state-changing permissions. |
-| I8.5 | Integrate preferences into candidate campaign state, composition snapshot and prompt assembly without changing world mechanics. | Fixture verifies exact preference transfer and presentation-only prompt separation. |
-| I8.6 | Verify Guided/Custom/AI-assisted parity, autosave, checkpoint, templates, import/export and campaign save/reload. | Lifecycle and save/reload tests preserve all narrative preferences. |
-| I8.7 | Complete UI acceptance, standalone build, smoke test and source packaging. | UI contract, build and source artifact from the same tested commit. |
+| I8.2 | Define a versioned, bounded campaign narrative-preferences object and non-destructive defaults for legacy drafts/saves. | **CI-verified**: legacy drafts receive second-person/present/strict defaults; enums and nested content settings are bounded and validated; existing pacing/style IDs remain readable. |
+| I8.3 | Add structured viewpoint, tense, viewpoint scope, dialogue/narration and content-boundary controls using explicit enums and bounded custom notes. | **CI-verified** Narrative stage controls for perspective, tense, viewpoint, dialogue, violence, romance, horror, language, avoid-themes and custom notes. |
+| I8.4 | Add explicit player-agency and AI-behavior preferences while retaining hard engine authorization and validation boundaries. | **CI-verified** strict/guided/cinematic agency guidance; all modes preserve the hard rule against choosing protagonist actions or bypassing engine permissions. |
+| I8.5 | Integrate preferences into candidate campaign state, composition snapshot and prompt assembly without changing world mechanics. | **CI-verified** candidate fixture proves preferences reach campaign snapshot, opening prompt and ongoing AI turns as presentation-only guidance. |
+| I8.6 | Verify Guided/Custom/AI-assisted parity, autosave, checkpoint, templates, import/export and campaign save/reload. | **CI-verified** checkpoint restore, JSON template import/export, durable draft reload and IndexedDB campaign save/reload preserve preferences. |
+| I8.7 | Complete UI acceptance, standalone build, smoke test and source packaging. | **CI-verified** UI contract, standalone build, headless smoke test and source packaging. Artifact naming advanced to I8. |
 
 ## Invariants
 
@@ -57,3 +57,7 @@ Give campaign narrative preferences a clear, validated owner in Creation Studio.
 ## Acceptance
 
 I8 is complete only when campaign narrative preferences have a validated canonical owner, remain separate from global settings and simulation facts, are honored by prompt assembly within existing authorization/knowledge boundaries, survive all persistence paths, and pass the standalone regression/build pipeline. Physical-device and live-provider checks remain separate external gates.
+
+
+- Full I8 validation, UI, candidate/prompt integration, persistence and IndexedDB contracts passed in workflow `49068775896`.
+- Narrative preferences are campaign-specific and remain separate from global AI Hub prompt/settings controls and canonical world rules.
