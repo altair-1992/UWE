@@ -66,3 +66,34 @@ Phase J is complete only when one canonical state/clock contract is documented a
 - Added campaignStateVersion=1 to the normalized campaign aggregate; legacy unversioned states migrate to version 1, while a future unsupported version is rejected rather than silently downgraded.
 - normalizeState now validates the canonical aggregate after existing character, RGS and world-simulation normalizers have run.
 - Added phase-j1-campaign-state-contract-check.mjs and wired it into the blocking CI workflow.
+
+## J2 source audit — universal time and calendar
+
+| Existing path | Current behavior | J2 decision |
+|---|---|---|
+| `S.t` | Campaign elapsed minutes; normalized non-negative by normalizeState. | Keep as the only canonical in-world clock. |
+| `worldConfig.calendar` | Defines minutesPerDay, daysPerYear and startYear. | Keep this as the calendar authority; extend with optional validated month/season metadata only where a world defines it. |
+| `formatClock(S, minute)` | Uses calendar minutesPerDay but assumes 60-minute hours and displays year/day/time. | Route through a shared time service while preserving existing display compatibility by default. |
+| `getAge(S)` / `npcAgeAt(S, id, minute)` | Both use minutesPerDay × daysPerYear; they are already calendar-aware. | Reuse one elapsed-years helper so protagonist and NPC aging cannot diverge. |
+| `estimateStepMins(input, aiText, patchMins)` | Uses fixed 1,440-minute days, 10,080-minute weeks, 43,200-minute months and 525,600-minute years; it has no campaign/calendar argument. | Add a campaign-aware duration conversion path and retain a default-calendar compatibility fallback. |
+| `simulateWorldElapsed(S, targetMinute, cfg)` | Uses S.t-compatible elapsed minutes and a monotonic processing cursor; catch-up budget currently multiplies maxCatchupDays by fixed 1,440. | Keep monotonic cursor semantics; derive catch-up budget from the selected calendar's minutesPerDay. |
+| `worldSimPeriod(S, minute)` | Uses calendar day length but fixed 6/12/18 hour boundaries. | Derive morning/afternoon/evening windows from the calendar day fraction. |
+| `worldSimScheduledActivity(profile, period)` | Reads broad text schedule labels such as Night/Morning/Afternoon/Evening. | Preserve as a legacy adapter; introduce a canonical minute-of-day schedule representation for new records. |
+| Seasons and scheduled world events | No shared season resolver or general calendar schedule API was found in the audited paths. | Add optional season definitions and deterministic next-occurrence helpers; do not invent seasons for worlds that do not define them. |
+
+### J2 gaps
+
+- Duration parsing is not fully calendar-aware: month/year/day/week conversions are fixed constants even when a campaign uses a custom calendar.
+- Catch-up simulation limits use a fixed 1,440-minute day, which can disagree with the configured calendar.
+- The display clock and period scheduler assume a 60-minute hour and four equal day periods.
+- No common pure helper converts elapsed minutes to a calendar date, day-of-year, optional month/season or schedule occurrence.
+- NPC and protagonist aging already share the same conceptual calendar formula but duplicate its implementation.
+- No universal schedule occurrence contract exists for travel, NPC routines and world events.
+
+### J2 implementation order
+
+1. Add a pure time/calendar service that reads `worldConfig.calendar` and never owns a second clock.
+2. Centralize elapsed-year and duration-to-minute conversions.
+3. Route clock formatting, NPC period selection and world-simulation catch-up budgets through the service.
+4. Add optional month/season metadata and deterministic schedule-window helpers without changing existing worlds that have no such data.
+5. Add custom-calendar tests for duration parsing, aging, clock formatting, catch-up limits, season boundaries and schedule determinism.
