@@ -104,6 +104,7 @@ function registerUweCampaignCommandHandlers() {
     if(profile!==undefined&&(!profile||typeof profile!=='object'||Array.isArray(profile)||String(profile.id||id)!==id))return {ok:false,reason:'invalid_npc_character_profile'};
     const development=payload.development;
     if(development!==undefined&&(!development||typeof development!=='object'||Array.isArray(development)))return {ok:false,reason:'invalid_npc_development'};
+    const previousStatus=String(dossier.status||'Active');
     Object.assign(dossier,updates);
     if(profile!==undefined)dossier.characterProfile=profile;
     if(development!==undefined)dossier.development=development;
@@ -114,7 +115,7 @@ function registerUweCampaignCommandHandlers() {
         if(!Array.isArray(dossier.archiveHistory))dossier.archiveHistory=[];
         const archivedAtMinute=Math.max(0,Math.floor(Number(event.minute)||0)),archiveEventId=String(event.id||'');
         if(!dossier.archiveHistory.some(item=>item?.eventId===archiveEventId)){
-          dossier.archiveHistory.push({eventId:archiveEventId,minute:archivedAtMinute,previousStatus:'Active'});
+          dossier.archiveHistory.push({eventId:archiveEventId,minute:archivedAtMinute,previousStatus});
           dossier.archiveHistory=dossier.archiveHistory.slice(-20);
         }
         dossier.archivedAtMinute=archivedAtMinute;dossier.archivedEventId=archiveEventId;
@@ -123,7 +124,7 @@ function registerUweCampaignCommandHandlers() {
     const sim=S.worldSim&&typeof S.worldSim==='object'?S.worldSim:(S.worldSim={});
     if(!sim.npcProfiles||typeof sim.npcProfiles!=='object')sim.npcProfiles={};
     const prior=sim.npcProfiles[id]||{};
-    sim.npcProfiles[id]={...prior,goal:dossier.ambition||prior.goal||'',faction:dossier.faction||prior.faction||'',archived:dossier.status==='Archived'};
+    sim.npcProfiles[id]={...prior,name:dossier.name||prior.name||'',goal:dossier.ambition||prior.goal||'',faction:dossier.faction||prior.faction||'',archived:dossier.status==='Archived'};
     return {ok:true,applied:true,npcId:id,updatedFields:Object.keys(updates)};
   });
   registerCampaignEventHandler('npc.development_update',(S,event)=>{
