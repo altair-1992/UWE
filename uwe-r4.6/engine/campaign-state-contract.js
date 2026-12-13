@@ -15,6 +15,7 @@ const UWE_CAMPAIGN_STATE_OWNERSHIP = Object.freeze([
   {path:'family.houseName/houseRank/housePrestige',owner:'family-system',authority:'canonical',purpose:'House identity and prestige metadata.'},
   {path:'family.spouses/family.children',owner:'relationship-system',authority:'compatibility_projection',purpose:'Legacy family rows; canonical person-to-person links and parentage live in S.rgs.'},
   {path:'worldSim',owner:'world-simulation',authority:'canonical',purpose:'Bounded off-screen simulation state, activity, factions, settlements, diplomacy and world chronicle.'},
+  {path:'campaignEvents',owner:'campaign-event-engine',authority:'canonical',purpose:'Cross-domain validated event queue and applied/rejected campaign event journal.'},
   {path:'inventory',owner:'inventory-system',authority:'canonical',purpose:'Items, techniques and equipment ownership.'},
   {path:'economy',owner:'economy-system',authority:'canonical',purpose:'Assets, market state and resource/economic records.'},
   {path:'atlas',owner:'location-system',authority:'canonical',purpose:'Stable places, routes and current-place references.'},
@@ -68,6 +69,27 @@ function validateUweCampaignStateContract(state) {
   }
   if(!state.rgs||typeof state.rgs!=='object'||Array.isArray(state.rgs))
     add('warning','campaign_state.rgs_missing','rgs','The canonical RGS graph is not initialized; relationship writes must initialize it before use.');
+  if(state.campaignEvents!==undefined){
+    const events=state.campaignEvents;
+    if(!events||typeof events!=='object'||Array.isArray(events))
+      add('error','campaign_state.events_shape','campaignEvents','Campaign event state must be an object.');
+    else {
+      if(Number(events.schemaVersion)!==1)add('error','campaign_state.events_version','campaignEvents.schemaVersion','Campaign event schema version must be 1.');
+      if(!Number.isInteger(Number(events.revision))||Number(events.revision)<0)add('error','campaign_state.events_revision','campaignEvents.revision','Campaign event revision must be a non-negative integer.');
+      if(!Array.isArray(events.pending)||!Array.isArray(events.history))add('error','campaign_state.events_collections','campaignEvents','Campaign event pending and history collections must be arrays.');
+      else {
+        const ids=new Set();
+        for(const [collection,rows] of [['pending',events.pending],['history',events.history]])for(const event of rows){
+          if(!event||typeof event!=='object'||Array.isArray(event)||!String(event.id||'').trim()||!String(event.type||'').trim()||!Number.isFinite(Number(event.minute))||Number(event.minute)<0)
+            add('error','campaign_state.event_record',`campaignEvents.${collection}`,'Campaign event records require stable IDs, types and non-negative minute timestamps.');
+          else if(ids.has(String(event.id)))add('error','campaign_state.event_duplicate',`campaignEvents.${collection}`,'Campaign event IDs must be unique across pending and history.');
+          else ids.add(String(event.id));
+          if(collection==='pending'&&event?.status!=='pending')add('error','campaign_state.event_status',`campaignEvents.${collection}`,'Pending events must have pending status.');
+          if(collection==='history'&&!['applied','rejected'].includes(event?.status))add('error','campaign_state.event_status',`campaignEvents.${collection}`,'History events must have applied or rejected status.');
+        }
+      }
+    }
+  }
   if(!state.party||typeof state.party!=='object'||Array.isArray(state.party))
     add('warning','campaign_state.party_missing','party','Party state is absent; legacy or pre-party saves may require normalization.');
   if(state.socialLinks!==undefined&&state.rgs===undefined)
