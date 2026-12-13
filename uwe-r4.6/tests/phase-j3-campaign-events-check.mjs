@@ -52,13 +52,19 @@ assert.equal(state.counter,2,'duplicate application must not repeat consequences
 assert.deepEqual(Array.from(context.__world.findWorldEventCauses({history:[{id:'legacy-world-id',campaignEventId:'event:canonical-cause',actor:'Mira',location:'Greyhaven'}]},{actor:'Mira'})),['event:canonical-cause']);
 assert.deepEqual(Array.from(context.__world.findWorldEventCauses({history:[{id:'legacy-world-id',actor:'Mira',location:'Greyhaven'}]},{actor:'Mira'})),['legacy-world-id']);
 const worldState=makeState();
-const worldQueued=api.queueCampaignEvent(worldState,{id:'event:world-join',type:'world_sim.confirmed',minute:50,visibility:'public',consequence:{type:'world_sim',payload:{type:'faction_membership',factionId:'guild',npcId:'npc1',action:'join'}}});
+worldState.worldSim.events=[{id:'proposal-1',minute:50,actor:'Night Watcher',location:'Greyhaven',summary:'The guild recruits a new scout.',canonStatus:'unconfirmed',consequence:{type:'faction_membership',factionId:'guild',npcId:'npc1',action:'join'},causeEventIds:[]}];
+const worldQueued=api.queueCampaignEvent(worldState,{id:'world:proposal-1',type:'world_sim.confirmed',minute:50,visibility:'public',consequence:{type:'world_sim',payload:{type:'faction_membership',factionId:'guild',npcId:'npc1',action:'join'}}});
 assert.equal(worldQueued.ok,true);
-const worldApplied=api.processCampaignEvent(worldState,'event:world-join');
+const worldApplied=api.processCampaignEvent(worldState,'world:proposal-1');
 assert.equal(worldApplied.ok,true);
 assert.deepEqual(Array.from(worldState.worldSim.factions.guild.members),['npc1']);
 assert.equal(worldState.worldSim.npcProfiles.npc1.faction,'Northwatch');
-assert.equal(api.processCampaignEvent(worldState,'event:world-join').duplicate,true);
+assert.equal(worldState.worldSim.events[0].canonStatus,'confirmed');
+assert.equal(worldState.worldSim.events[0].campaignEventId,'world:proposal-1');
+assert.equal(worldState.worldSim.events[0].consequenceApplied,true);
+assert.equal(worldState.worldSim.history[0].campaignEventId,'world:proposal-1');
+
+assert.equal(api.processCampaignEvent(worldState,'world:proposal-1').duplicate,true);
 assert.deepEqual(Array.from(worldState.worldSim.factions.guild.members),['npc1'],'world consequences must apply exactly once');
 
 const stateBeforeProjection=structuredClone(state);
@@ -177,6 +183,7 @@ assert.ok(read('engine/world-sim.js').includes('campaignEventId: String(event.ca
 assert.ok(paintSource.includes('const savedEvent = updatedSim.events.find'),'world-event confirmation refreshes its record after candidate-state commit');
 assert.ok(paintSource.includes("const retryable = ['handler_error','invalid_cause_event','invalid_event_shape','missing_stable_event_id','event_not_due','pending_event_limit_reached'].includes(processed.reason)"),'transient or malformed confirmations remain retryable');
 assert.ok(paintSource.includes('consequenceOutcome.applied !== false'),'world chronicle records the handler outcome, not merely event confirmation');
+assert.ok(paintSource.includes('consequenceOutcome.consequenceError'),'world UI surfaces consequence handler rejection reasons');
 assert.ok(!paintSource.includes('e.consequenceApplied = applyWorldSimConsequence(S, e)'),'UI no longer applies world consequences outside the event transaction');
 assert.ok(read('main.js').includes('//@include engine/campaign-events.js'),'campaign event engine is part of the standalone build');
 assert.ok(read('engine/state.js').includes('normalizeCampaignEventState(s)'),'campaign event state is normalized with the canonical aggregate');
