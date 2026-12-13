@@ -56,6 +56,7 @@ const draft = {
     {id:'resource:mill',name:'Old Mill',kind:'asset',category:'Property',value:'500',income:10,upkeep:2,quantity:1},
     {id:'resource:signet',name:'Guild Signet',kind:'possession',category:'Equipment',quantity:1}
   ],notes:'Inherited expedition supplies.'},
+  specialAdvantages:[{id:'adv-soul-brand',definitionId:'custom_soul_brand',name:'Soul Brand',category:'spiritual',startingStage:'Dormant',notes:'A hidden mark.',overrides:{restrictions:'Requires consent'},customDefinition:{id:'custom_soul_brand',name:'Soul Brand',category:'spiritual',description:'A bounded custom definition.'}}],
   worldPremise: 'An unsettled frontier.', openingNotes: 'Begin at dawn.',
   extras: { origin_detail: 'Raised near the old road' },
   importedLore: [{ id: 'lore-new', title: 'New lore' }],
@@ -72,6 +73,10 @@ assert.equal(result.freshState.options.factionRank,'Senior');
 assert.equal(result.freshState.char.loc,'Greyhaven');
 assert.equal(result.freshState.atlas.places.start.region,'North March');
 assert.equal(result.freshState.atlas.places.start.danger,'High');
+assert.equal(result.freshState.char.characterProfile.specialAdvantages.length,1);
+assert.equal(result.freshState.char.characterProfile.specialAdvantages[0].definitionId,'custom_soul_brand');
+assert.equal(result.freshState.char.characterProfile.specialAdvantages[0].startingStage,'Dormant');
+assert.equal(result.freshState.char.characterProfile.specialAdvantages[0].overrides.restrictions,'Requires consent');
 assert.ok(result.freshState.char.characterProfile.affiliations.some(item=>item.name==='Northwatch Guild'));
 assert.ok(result.freshState.char.characterProfile.relationships.some(item=>item.targetCharacterId==='character:companion-test'));
 assert.equal(result.freshState.char.characterProfile.resources.entries.length,3);
