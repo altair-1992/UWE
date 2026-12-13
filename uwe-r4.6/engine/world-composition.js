@@ -303,6 +303,7 @@ const UWE_NARRATIVE_PREFERENCE_DEFAULTS = {
 function normalizeUweNarrativePreferences(raw={}, issues=[]) {
   const source=raw&&typeof raw==='object'&&!Array.isArray(raw)?raw:{};
   const content=source.content&&typeof source.content==='object'&&!Array.isArray(source.content)?source.content:{};
+  if(source.content!==undefined&&(!source.content||typeof source.content!=='object'||Array.isArray(source.content)))issues.push({severity:'error',code:'invalid_narrative_content_object',field:'content',message:'Narrative content preferences must be a key/value object.'});
   const pick=(key,allowed,fallback)=>{
     const value=String(source[key]??fallback);
     if(!allowed.includes(value)){issues.push({severity:'error',code:'invalid_narrative_preference',field:key,message:`Unsupported narrative preference for ${key}: ${value}`});return fallback;}
@@ -314,6 +315,7 @@ function normalizeUweNarrativePreferences(raw={}, issues=[]) {
     return value;
   };
   if(source.avoidThemes!==undefined&&!Array.isArray(source.avoidThemes))issues.push({severity:'error',code:'invalid_narrative_avoid_themes',field:'avoidThemes',message:'Narrative themes to avoid must be a list of short text entries.'});
+  if(Array.isArray(source.avoidThemes)&&source.avoidThemes.some(item=>typeof item!=='string'))issues.push({severity:'error',code:'invalid_narrative_avoid_theme_entry',field:'avoidThemes',message:'Each narrative theme to avoid must be text.'});
   const avoidThemes=(Array.isArray(source.avoidThemes)?source.avoidThemes:[]).slice(0,20).map(item=>String(item||'').trim().slice(0,120)).filter(Boolean);
   if(Array.isArray(source.avoidThemes)&&source.avoidThemes.length>20)issues.push({severity:'warning',code:'narrative_avoid_themes_limit',field:'avoidThemes',message:'Only the first 20 narrative themes to avoid are retained.'});
   return {
