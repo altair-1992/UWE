@@ -70,6 +70,8 @@ assert.equal(api.projectCampaignEventsForViewer(publicState,null).length,1);
 api.queueCampaignEvent(publicState,{id:'event:secret',type:'secret.notice',minute:0,visibility:'secret',visibleToCharacterIds:['character:spy'],consequence:{type:'noop'}});
 assert.equal(api.projectCampaignEventsForViewer(publicState,'character:outsider').length,1);
 assert.equal(api.projectCampaignEventsForViewer(publicState,'character:spy').length,2);
+const malformedProjection=api.projectCampaignEventsForViewer({campaignEvents:{history:[{id:'public-old',visibility:'public'},{id:'private-old',visibility:'private'}],pending:[]}},'character:outsider');
+assert.equal(malformedProjection.length,1,'legacy malformed private records fail closed without breaking public history');
 
 const failedPrecondition=makeState();
 api.queueCampaignEvent(failedPrecondition,{id:'event:missing',type:'test',minute:50,preconditions:[{type:'entity_exists',entityType:'npc',entityId:'missing'}],consequence:{type:'test.increment',payload:{by:9}}});
