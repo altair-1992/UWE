@@ -92,6 +92,37 @@ function registerUweCampaignCommandHandlers() {
     S.economy.assets.push({id,name,type:campaignCommandText(payload.type,60)||'property',location:campaignCommandText(payload.location,120),value:campaignCommandNumber(payload.value,0,100000000)??0,incomePerCycle:campaignCommandNumber(payload.incomePerCycle,0,10000000)??0,upkeepPerCycle:campaignCommandNumber(payload.upkeepPerCycle,0,10000000)??0});
     return {ok:true,applied:true,assetId:id};
   });
+  registerCampaignEventHandler('relationship.update',(S,event)=>{
+    const payload=event.consequence.payload||{},id=campaignCommandText(payload.relationshipId,180),changes=payload.changes;
+    if(!id||!changes||typeof changes!=='object'||Array.isArray(changes)||typeof rgsUpdateRelationship!=='function')return {ok:false,reason:'invalid_relationship_update'};
+    const allowed=['notes','status','secrecy','publicRecognition','partnership','role','stance','affection','trust','type'];
+    const clean={};
+    for(const key of allowed)if(Object.prototype.hasOwnProperty.call(changes,key))clean[key]=changes[key];
+    if(!Object.keys(clean).length)return {ok:false,reason:'no_supported_relationship_changes'};
+    const result=rgsUpdateRelationship(S,id,clean,{eventId:event.id,timestamp:Number(S.t)||event.minute||0,actorCharacterId:event.actorId||'character:protagonist'});
+    return result?.ok?{ok:true,applied:true,relationshipId:id}:{ok:false,reason:result?.reason||'relationship_update_failed'};
+  });
+  registerCampaignEventHandler('relationship.parentage_create',(S,event)=>{
+    const payload=event.consequence.payload||{},parent=campaignCommandText(payload.parentCharacterId,180),child=campaignCommandText(payload.childCharacterId,180),type=campaignCommandText(payload.type,40)||'social';
+    if(!parent||!child||parent===child||typeof rgsCreateParentage!=='function')return {ok:false,reason:'invalid_parentage'};
+    const result=rgsCreateParentage(S,{id:campaignCommandText(payload.id,180)||('parentage:'+event.id),parentCharacterId:parent,childCharacterId:child,type,notes:campaignCommandText(payload.notes,500),status:campaignCommandText(payload.status,40)||'active',legalRecognition:campaignCommandText(payload.legalRecognition,40)||'unknown',socialRecognition:campaignCommandText(payload.socialRecognition,40)||'unknown',secrecy:payload.secrecy||{level:payload.visibility==='secret'?'secret':'private'},certainty:campaignCommandText(payload.certainty,40)||'confirmed',inheritanceEligible:payload.inheritanceEligible===true},{eventId:event.id,timestamp:Number(S.t)||event.minute||0,actorCharacterId:event.actorId||'character:protagonist',visibility:payload.visibility||'private'});
+    return result?.ok?{ok:true,applied:true,parentageId:result.parentage?.id||result.id||('parentage:'+event.id)}:{ok:false,reason:result?.reason||'parentage_create_failed'};
+  });
+  registerCampaignEventHandler('progression.skill_practice',(S,event)=>{
+    const payload=event.consequence.payload||{},skillId=campaignCommandText(payload.skillId,180),skillName=campaignCommandText(payload.skillName,120);
+    if(!skillId||!skillName||typeof recordUweSkillPractice!=='function')return {ok:false,reason:'invalid_skill_practice'};
+    const eventId=event.id+':progression';
+    const existing=(S.progressionState?.events||[]).find(item=>item.id===eventId);
+    if(existing)return {ok:true,duplicate:true,skillId};
+    try{
+      const result=recordUweSkillPractice(S,{id:skillId,name:skillName,acquisitionState:payload.acquisitionState||'starting'},{ownerId:campaignCommandText(payload.ownerId,180)||'character:protagonist',frameworkId:campaignCommandText(payload.frameworkId,100)||undefined,amount:campaignCommandNumber(payload.amount,0,100000)??1,source:'campaign:'+event.id});
+      if(Array.isArray(S.progressionState?.events)){
+        const practice=S.progressionState.events.filter(item=>item.type==='practice'&&item.metadata?.skillId===skillId).at(-1);
+        if(practice)practice.id=eventId;
+      }
+      return {ok:true,applied:true,skillId,level:result.track.level,advanced:result.advanced};
+    }catch(error){return {ok:false,reason:String(error?.message||'skill_practice_failed').slice(0,180)};}
+  });
   registerCampaignEventHandler('gameplay.patch.batch',(S,event)=>{
     const operations=event?.consequence?.payload?.operations;
     if(!Array.isArray(operations)||!operations.length||operations.length>160)return {ok:false,reason:'invalid_operation_batch'};
