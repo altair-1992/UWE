@@ -61,8 +61,8 @@ assert.deepEqual(Array.from(worldState.worldSim.factions.guild.members),['npc1']
 const stateBeforeProjection=structuredClone(state);
 const visible=api.projectCampaignEventsForViewer(state,'character:protagonist');
 assert.equal(JSON.stringify(state),JSON.stringify(stateBeforeProjection),'viewer-safe event projection must be read-only');
-assert.equal(visible.length,1);
-assert.equal(api.projectCampaignEventsForViewer(state,'character:outsider').length,0);
+assert.equal(visible.length,2,'viewer sees the public cause and private event');
+assert.equal(api.projectCampaignEventsForViewer(state,'character:outsider').length,1,'outsider sees only the public cause');
 const publicState=makeState();
 api.queueCampaignEvent(publicState,{id:'event:public',type:'notice',minute:0,visibility:'public',consequence:{type:'noop'}});
 assert.equal(api.projectCampaignEventsForViewer(publicState,null).length,1);
