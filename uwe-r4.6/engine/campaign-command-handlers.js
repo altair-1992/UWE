@@ -438,6 +438,39 @@ function registerUweCampaignCommandHandlers() {
     }
     return {ok:false,reason:'unsupported_social_mutation'};
   });
+  registerCampaignEventHandler('gameplay.manual_rgs_mutation',(S,event)=>{
+    const envelope=event.consequence.payload||{},type=campaignCommandText(envelope.type,100),p=envelope.payload&&typeof envelope.payload==='object'&&!Array.isArray(envelope.payload)?envelope.payload:{};
+    const options={eventId:event.id,timestamp:Number(S.t)||event.minute||0,actorCharacterId:event.actorId||'character:protagonist',visibility:envelope.visibility||'private'};
+    let result;
+    switch(type){
+      case 'knowledge.set':
+        result=rgsSetKnowledge(S,p,{timestamp:options.timestamp});break;
+      case 'evidence.record':
+        result=rgsRecordEvidence(S,p,options);break;
+      case 'evidence.share':
+        result=rgsShareEvidence(S,p,options);break;
+      case 'parentage.claim':
+        result=rgsCreateParentageClaim(S,p,options);break;
+      case 'parentage.dispute':
+        result=rgsDisputeParentage(S,p.parentageId,p,options);break;
+      case 'parentage.claim_resolve':
+        result=rgsResolveParentageClaim(S,p.claimId,p.decision,{...options,reason:campaignCommandText(p.reason,500)});break;
+      case 'parentage.discovery':
+        result=rgsRecordParentageDiscovery(S,p,options);break;
+      case 'rumour.create':
+        result=rgsCreateRumour(S,p,options);break;
+      case 'rumour.transmit':
+        result=rgsTransmitRumour(S,p,options);break;
+      case 'rumour.status':
+        result=rgsUpdateRumourStatus(S,p.rumourId,p.status,{...options,reason:campaignCommandText(p.reason,800)});break;
+      case 'rumour.correct':
+        result=rgsCorrectRumour(S,p,options);break;
+      case 'rumour.retract':
+        result=rgsRetractRumour(S,p,options);break;
+      default:return {ok:false,reason:'unsupported_rgs_mutation'};
+    }
+    return result?.ok?{ok:true,applied:!result.duplicate,duplicate:!!result.duplicate,recordId:result.evidence?.id||result.rumour?.id||result.claim?.id||result.record?.id||p.id||''}:{ok:false,reason:result?.reason||'rgs_mutation_failed'};
+  });
   registerCampaignEventHandler('progression.skill_practice',(S,event)=>{
     const payload=event.consequence.payload||{},skillId=campaignCommandText(payload.skillId,180),skillName=campaignCommandText(payload.skillName,120);
     if(!skillId||!skillName||typeof recordUweSkillPractice!=='function')return {ok:false,reason:'invalid_skill_practice'};
