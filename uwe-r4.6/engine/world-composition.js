@@ -295,10 +295,49 @@ function uweOptionCompatible(option, worldId) {
   return allowed === '*' || (Array.isArray(allowed) && allowed.includes(worldId));
 }
 
+const UWE_NARRATIVE_PREFERENCE_DEFAULTS = {
+  perspective:'second_person',tense:'present',viewpoint:'protagonist_limited',dialogueStyle:'natural',playerAgency:'strict',
+  content:{violence:'moderate',romance:'fade_to_black',horror:'atmospheric',language:'natural'},
+  avoidThemes:[],notes:''
+};
+function normalizeUweNarrativePreferences(raw={}, issues=[]) {
+  const source=raw&&typeof raw==='object'&&!Array.isArray(raw)?raw:{};
+  const content=source.content&&typeof source.content==='object'&&!Array.isArray(source.content)?source.content:{};
+  const pick=(key,allowed,fallback)=>{
+    const value=String(source[key]??fallback);
+    if(!allowed.includes(value)){issues.push({severity:'error',code:'invalid_narrative_preference',field:key,message:`Unsupported narrative preference for ${key}: ${value}`});return fallback;}
+    return value;
+  };
+  const pickContent=(key,allowed,fallback)=>{
+    const value=String(content[key]??fallback);
+    if(!allowed.includes(value)){issues.push({severity:'error',code:'invalid_narrative_content_preference',field:key,message:`Unsupported content preference for ${key}: ${value}`});return fallback;}
+    return value;
+  };
+  if(source.avoidThemes!==undefined&&!Array.isArray(source.avoidThemes))issues.push({severity:'error',code:'invalid_narrative_avoid_themes',field:'avoidThemes',message:'Narrative themes to avoid must be a list of short text entries.'});
+  const avoidThemes=(Array.isArray(source.avoidThemes)?source.avoidThemes:[]).slice(0,20).map(item=>String(item||'').trim().slice(0,120)).filter(Boolean);
+  if(Array.isArray(source.avoidThemes)&&source.avoidThemes.length>20)issues.push({severity:'warning',code:'narrative_avoid_themes_limit',field:'avoidThemes',message:'Only the first 20 narrative themes to avoid are retained.'});
+  return {
+    perspective:pick('perspective',['first_person','second_person','third_person'],'second_person'),
+    tense:pick('tense',['present','past'],'present'),
+    viewpoint:pick('viewpoint',['protagonist_limited','rotating_limited','omniscient'],'protagonist_limited'),
+    dialogueStyle:pick('dialogueStyle',['natural','formal','stylized','minimal'],'natural'),
+    playerAgency:pick('playerAgency',['strict','guided','cinematic'],'strict'),
+    content:{
+      violence:pickContent('violence',['offscreen','moderate','intense'],'moderate'),
+      romance:pickContent('romance',['none','fade_to_black','on_page'],'fade_to_black'),
+      horror:pickContent('horror',['none','atmospheric','intense'],'atmospheric'),
+      language:pickContent('language',['clean','natural','strong'],'natural')
+    },
+    avoidThemes,
+    notes:String(source.notes||'').slice(0,2000)
+  };
+}
+
 function resolveUweWorldComposition(selection = {}) {
   const worldId = String(selection.worldId || 'custom');
   const foundation = UWE_WORLD_FOUNDATIONS[worldId];
   const issues = [];
+  const narrativePreferences=normalizeUweNarrativePreferences(selection.narrativePreferences,issues);
   const selected = {
     modifiers:[...new Set(Array.isArray(selection.modifiers) ? selection.modifiers.map(String) : [])],
     modifierParameters: selection.modifierParameters && typeof selection.modifierParameters === 'object' ? JSON.parse(JSON.stringify(selection.modifierParameters)) : {},
@@ -312,6 +351,7 @@ function resolveUweWorldComposition(selection = {}) {
     archetype: selection.archetype ? String(selection.archetype) : '',
     startingScenario: selection.startingScenario ? String(selection.startingScenario) : '',
     narrativeStyles:[...new Set(Array.isArray(selection.narrativeStyles) ? selection.narrativeStyles.map(String) : [])],
+    narrativePreferences,
     narrativeControls: selection.narrativeControls && typeof selection.narrativeControls === 'object' ? Object.fromEntries(Object.entries(selection.narrativeControls).filter(([key,value]) => /^[a-zA-Z][a-zA-Z0-9_]{0,39}$/.test(key) && Number.isFinite(Number(value))).slice(0,40).map(([key,value]) => [key,Math.max(0,Math.min(100,Number(value)))])) : {},
     progression: {
       primary: selection.progression?.primary ? String(selection.progression.primary) : '',
