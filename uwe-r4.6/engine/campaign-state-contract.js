@@ -16,6 +16,7 @@ const UWE_CAMPAIGN_STATE_OWNERSHIP = Object.freeze([
   {path:'family.spouses/family.children',owner:'relationship-system',authority:'compatibility_projection',purpose:'Legacy family rows; canonical person-to-person links and parentage live in S.rgs.'},
   {path:'worldSim',owner:'world-simulation',authority:'canonical',purpose:'Bounded off-screen simulation state, activity, factions, settlements, diplomacy and world chronicle.'},
   {path:'campaignEvents',owner:'campaign-event-engine',authority:'canonical',purpose:'Cross-domain validated event queue and applied/rejected campaign event journal.'},
+  {path:'entityWriteOutbox',owner:'entity-persistence',authority:'canonical',purpose:'Durable pending entity-store writes; entries remain pending until an idempotent entity-store commit is confirmed.'},
   {path:'inventory',owner:'inventory-system',authority:'canonical',purpose:'Items, techniques and equipment ownership.'},
   {path:'economy',owner:'economy-system',authority:'canonical',purpose:'Assets, market state and resource/economic records.'},
   {path:'atlas',owner:'location-system',authority:'canonical',purpose:'Stable places, routes and current-place references.'},
@@ -94,5 +95,18 @@ function validateUweCampaignStateContract(state) {
     add('warning','campaign_state.party_missing','party','Party state is absent; legacy or pre-party saves may require normalization.');
   if(state.socialLinks!==undefined&&state.rgs===undefined)
     add('warning','campaign_state.legacy_relationship_only','socialLinks','Legacy social links exist without the canonical RGS graph; do not treat them as authoritative until migrated.');
+  if(state.entityWriteOutbox!==undefined){
+    if(!Array.isArray(state.entityWriteOutbox))add('error','campaign_state.entity_outbox_shape','entityWriteOutbox','Entity write outbox must be an array.');
+    else {
+      const ids=new Set();
+      for(const item of state.entityWriteOutbox){
+        const id=String(item?.id||'').trim(),type=String(item?.type||'').trim(),name=String(item?.name||'').trim(),eventId=String(item?.eventId||'').trim();
+        if(!item||typeof item!=='object'||Array.isArray(item)||!id||id.length>512||!type||type.length>80||!name||name.length>240||!eventId||eventId.length>512)
+          add('error','campaign_state.entity_outbox_record','entityWriteOutbox','Outbox entries require stable IDs, entity types, names and originating event IDs.');
+        else if(ids.has(id))add('error','campaign_state.entity_outbox_duplicate','entityWriteOutbox','Outbox entity IDs must be unique until their pending writes are acknowledged.');
+        else ids.add(id);
+      }
+    }
+  }
   return {valid:!issues.some(issue=>issue.level==='error'),schemaVersion:UWE_CAMPAIGN_STATE_SCHEMA_VERSION,canonicalRoot:'S',issues};
 }

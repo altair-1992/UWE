@@ -56,6 +56,13 @@ assert.ok(Array.from(invalid.issues).some(issue=>issue.code==='campaign_state.pr
 assert.equal(api.getUweCampaignStateOwnership('t').authority,'canonical');
 assert.equal(api.getUweCampaignStateOwnership('rgs').authority,'canonical');
 assert.equal(api.getUweCampaignStateOwnership('campaignEvents').authority,'canonical');
+assert.equal(api.getUweCampaignStateOwnership('entityWriteOutbox').authority,'canonical');
+const outboxValid={...valid,entityWriteOutbox:[{id:'npc:mina',type:'npc',name:'Mina',eventId:'npc-create-1'}]};
+assert.equal(api.validateUweCampaignStateContract(outboxValid).valid,true,'pending entity writes are valid canonical campaign state');
+assert.equal(api.validateUweCampaignStateContract({...valid,entityWriteOutbox:{}}).valid,false,'outbox must remain an array');
+assert.ok(api.validateUweCampaignStateContract({...valid,entityWriteOutbox:[{id:'npc:mina',type:'npc',name:'Mina',eventId:'e1'},{id:'npc:mina',type:'npc',name:'Mina Vale',eventId:'e2'}]}).issues.some(issue=>issue.code==='campaign_state.entity_outbox_duplicate'));
+assert.ok(api.validateUweCampaignStateContract({...valid,entityWriteOutbox:[{id:'npc:mina',type:'npc',name:'Mina'}]}).issues.some(issue=>issue.code==='campaign_state.entity_outbox_record'));
+
 assert.equal(api.getUweCampaignStateOwnership('socialLinks').authority,'compatibility_projection');
 assert.ok(Array.from(api.UWE_CAMPAIGN_STATE_PROJECTIONS).some(item=>item.path==='socialLinks'&&item.source==='rgs.relationshipsById'));
 assert.ok(stateSource.includes('normalizeCampaignStateVersion(s);'));
@@ -63,4 +70,5 @@ assert.ok(stateSource.includes('normalizeCampaignStateVersion(S);'));
 assert.ok(stateSource.includes('validateUweCampaignStateContract(s)'),'normalizeState enforces the ownership contract after canonical normalization');
 console.log('PASS J1 campaign aggregate has one explicit schema version and rejects unsupported future versions');
 console.log('PASS J1 canonical state ownership and compatibility projections are explicit and validated read-only');
+console.log('PASS J4.4 entity write outbox is canonical, structurally validated, and rejects duplicate pending entity IDs');
 console.log('PASS J1 world clock and simulation cursor are distinct; cursor-ahead saves surface a migration warning');
