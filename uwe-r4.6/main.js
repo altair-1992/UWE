@@ -391,9 +391,18 @@
       const selected = Array.isArray(composition.modifiers) ? [...composition.modifiers] : [];
       const result = resolveUweWorldComposition({ worldId, modifiers:selected, modifierParameters:composition.modifierParameters || {}, premises:composition.premises || [] });
       const modifierRegistry = { ...UWE_WORLD_MODIFIERS, ...UWE_USER_WORLD_MODIFIERS };
-      const presetOptions = [{id:'custom',name:'Manual selection'},...getUweWorldModifierPresetOptions()];
+      const mainPresetId=basePresetIdOf(getWorld(app.state)||{});
+      const currentVariantId=String(draft.variantId||getWorld(app.state)?.variant?.id||'Standard');
+      const variantRecommendation=getUweRecommendedModifierPresetForVariant(mainPresetId,currentVariantId);
+      const allPresetOptions=getUweWorldModifierPresetOptions();
+      const presetOptions = [{id:'custom',name:'Manual selection'},...allPresetOptions];
       const currentPresetId = composition.modifierPresetId || 'custom';
       const selectedPreset = getUweWorldModifierPreset(currentPresetId);
+      const presetOptionNodes=[
+        h('option',{value:'custom'},'Manual selection'),
+        variantRecommendation?h('optgroup',{label:`Recommended for ${variantRecommendation.variantName}`},h('option',{value:variantRecommendation.presetId},`★ ${variantRecommendation.preset.name}`)):null,
+        h('optgroup',{label:'All modifier presets'},...allPresetOptions.filter(option=>option.id!==variantRecommendation?.presetId).map(option=>h('option',{value:option.id},option.name)))
+      ];
       const presetSelect = h('select', {
         class:'uwe-modifier-preset-select',
         'aria-label':'Choose a world modifier preset',
@@ -429,7 +438,7 @@
           };
           app.paint();
         }
-      }, ...presetOptions.map(option => h('option',{value:option.id},option.name)));
+      }, ...presetOptionNodes);
       presetSelect.value = presetOptions.some(option=>option.id===currentPresetId) ? currentPresetId : 'custom';
       const presetSaveButton = h('button',{type:'button',class:'uwe-modifier-preset-save',onclick:()=>{
         const name=prompt('Name for this modifier preset:','My World Modifier Preset');
@@ -442,11 +451,20 @@
         draft.worldComposition={...composition,modifierPresetId:saved.preset.id,modifierPresetCustomized:false};
         notify('Custom modifier preset saved.');app.paint();
       }},'Save current as preset');
+      const recommendationNote=variantRecommendation?h('div',{class:'uwe-modifier-preset-recommendation',style:'margin-top:8px;padding:8px;border-left:3px solid var(--accent)'},
+        h('strong',{},`Suggested for ${variantRecommendation.variantName}: ${variantRecommendation.preset.name}`),
+        h('p',{},variantRecommendation.reason),
+        h('small',{},'Choose this option in the dropdown to load its preselected modifiers. Your current selection is not changed automatically.')
+      ):null;
       const presetSummary = selectedPreset ? h('div',{class:'uwe-modifier-preset-description'},
         h('strong',{},selectedPreset.name),
         h('p',{},selectedPreset.description),
-        h('small',{},`${selectedPreset.modifiers.length ? `${selectedPreset.modifiers.length} preselected modifiers` : 'No preselected modifiers'}${composition.modifierPresetCustomized ? ' · manually customized' : ''}`)
-      ) : h('div',{class:'uwe-modifier-preset-description'},'Custom modifier selection. Choose a preset to load a curated starting combination.');
+        h('small',{},`${selectedPreset.modifiers.length ? `${selectedPreset.modifiers.length} preselected modifiers` : 'No preselected modifiers'}${composition.modifierPresetCustomized ? ' · manually customized' : ''}${variantRecommendation?.presetId===selectedPreset.id?' · recommended for this variant':''}`),
+        variantRecommendation&&variantRecommendation.presetId!==selectedPreset.id?recommendationNote:null
+      ) : h('div',{class:'uwe-modifier-preset-description'},
+        h('p',{},'Custom modifier selection. Choose a preset to load a curated starting combination.'),
+        recommendationNote
+      );
 
       const statusOrder = ['recommended','available','caution','unavailable'];
       const statusLabels = { recommended:'Recommended', available:'Available', caution:'Add with Caution', unavailable:'Unavailable' };
