@@ -16,7 +16,7 @@
 | Gameplay patch intake | Sanitized AI patch object | sanitizeAIPatch followed by direct mutation in app/prompt-and-patch.js | Input validation exists, but the accepted patch is not committed as one auditable cross-domain command transaction. |
 | Campaign event engine | S.campaignEvents | queueCampaignEvent, processCampaignEvent, processDueCampaignEvents, registered typed handlers | J3 provides stable identity, preconditions, idempotency, atomic candidate-state application, visibility and due-time processing. J4 should add domain handlers rather than create another command/event store. |
 
-## Current direct-mutation hotspots
+## Baseline direct-mutation hotspots (migrated through J4.2/J4.4)
 
 The gameplay turn processor directly applies:
 - XP and tension deltas.
@@ -48,3 +48,27 @@ The sanitizer constrains incoming fields and numeric ranges, but the final accep
 - Cross-domain events preserve causal IDs and viewer visibility.
 - Campaign save/export/import preserves event provenance and all resulting domain state.
 - Existing I5–J3, Creation Studio, IndexedDB and cross-tab conflict suites remain passing.
+
+
+## J4 integration status — 2026-12-13
+
+The original hotspots above are historical findings, not the current implementation state. The typed campaign command layer and the follow-on J4.4 work now cover:
+
+| Domain | Campaign transaction coverage | Acceptance evidence |
+|---|---|---|
+| Character | XP, resources, attributes, tension, milestone and cheat-stage progression | `phase-j4-command-handlers-check.mjs` |
+| Location / atlas | Place registration and protagonist current-place projection | Mixed J4 batch test |
+| Inventory / techniques | Typed item and technique additions with stable IDs and conflict rejection | Mixed J4 batch test |
+| Economy | Market mood and asset registration | Mixed J4 batch test |
+| Relationships / family | Relationship create/update, social effects, parentage, NPC bond upsert, spouse/family compatibility, child records | J4 command tests plus J4.4 social/family transaction fixtures |
+| Progression | Skill practice routed through progression API with campaign causal ID | Mixed J4 batch test |
+| World simulation | Existing `world_sim` typed consequence handler | World simulation regression suites |
+| Manual RGS administration | Relationship, partnership, parentage, knowledge, evidence, rumour, dynasty and succession UI writes | J4.4 RGS admin mutation fixture |
+
+The mixed gameplay patch uses one `gameplay.patch.batch` event and a candidate aggregate. The test verifies cross-domain application, duplicate replay safety, unknown-operation rejection, ID-conflict rejection and rollback when a later operation fails. NPC entity persistence is staged in the candidate outbox and drained after commit; retries remain durable and duplicate-safe.
+
+Transient `S.nextChoices` remains presentation state and is intentionally not promoted to a durable gameplay consequence. Read-only RGS normalization, resolution and query APIs remain direct; manual mutations route through the campaign transaction.
+
+**Verification:** workflow run `49091552971` passed on code commit `7824856d36e2dbcd4f60d31dae893abdaf6cab67`. It included the blocking RGS/J4/J4.4 suites, I5 integration/runtime tests, standalone HTML build, headless Chromium startup, native IndexedDB transaction/reconnect, multi-context upgrade/recovery, cross-tab save-conflict acceptance and artifact packaging.
+
+**Remaining Phase J4 work:** reconcile the implementation matrix against every formal J4 acceptance item, then run one final aggregate acceptance and update the roadmap. J4.4 is closed; this audit does not declare all of J4 or Phase J complete.
