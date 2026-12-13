@@ -1667,6 +1667,20 @@
         card.append(proposalBox);
       }
 
+      const validationIssues=typeof validateCreationDraft==='function'?validateCreationDraft(draft,preset):[];
+      const blockingIssues=validationIssues.filter(issue=>issue.level==='error');
+      const reviewWarnings=validationIssues.filter(issue=>issue.level!=='error');
+      const validationBox=h('div',{class:'card uwe-launch-validation',style:'padding:12px;margin:10px 0'},
+        h('div',{class:'hdr-kicker'},'LAUNCH PREFLIGHT'),
+        h('strong',{},blockingIssues.length?`${blockingIssues.length} blocking issue(s) need attention`:reviewWarnings.length?`No blockers · ${reviewWarnings.length} review note(s)`:'No blocking issues detected'),
+        ...(blockingIssues.length?blockingIssues:reviewWarnings).map(issue=>h('div',{class:'m',style:`padding:5px 0;border-top:1px solid var(--bd);${issue.level==='error'?'color:var(--danger)':''}`},`${issue.level==='error'?'BLOCKER':'REVIEW'} · ${issue.message}`)),
+        !blockingIssues.length&&!reviewWarnings.length?h('p',{class:'m',style:'margin:6px 0 0'},'Creation fields, starting references and world composition passed the current launch checks.'):null
+      );
+      card.append(validationBox);
+      if(blockingIssues.length){
+        card.append(h('p',{class:'m',style:'color:var(--danger)'},'Resolve the blocking items above before confirming launch. Your active campaign remains unchanged.'));
+        return card;
+      }
       let candidate;
       try {
         candidate = buildCampaignCandidateFromDraft(draft, preset, app.setupMode, app.state.lorebook || []);
@@ -1686,6 +1700,13 @@
         ['Faction', `${state.options?.faction || 'Unaffiliated'} · ${state.options?.factionRank || 'Outsider'}`],
         ['Progression', `${state.worldConfig?.progression?.name || 'Progression'} · ${stage}`],
         ['World rules', String(state.worldRules || 'Preset defaults').slice(0, 500)],
+        ['Starting party', [...(state.party?.playerCharacters||[]),...(state.party?.companions||[])].map(member=>member.identity?.name||member.name||member.id).filter(Boolean).join(' · ')||'Protagonist only'],
+        ['Affiliations', (state.char?.characterProfile?.affiliations||[]).map(item=>[item.name,item.role].filter(Boolean).join(' · ')).join(' | ')||'None selected'],
+        ['Initial relationships', (state.char?.characterProfile?.relationships||[]).map(item=>[item.name||item.targetCharacterId,item.type].filter(Boolean).join(' · ')).join(' | ')||'None selected'],
+        ['Special advantages', (state.char?.characterProfile?.specialAdvantages||[]).map(item=>[item.name,item.startingStage].filter(Boolean).join(' · ')).join(' | ')||'No structured advantages'],
+        ['Starting resources', (state.char?.characterProfile?.resources?.entries||[]).map(item=>[item.name,item.amount?'amount '+item.amount:'',item.quantity!==undefined?'qty '+item.quantity:''].filter(Boolean).join(' · ')).join(' | ')||'No structured resources'],
+        ['Starting assets & equipment', [...(state.economy?.assets||[]).map(item=>item.name),...(state.inventory?.items||[]).map(item=>item.name)].filter(Boolean).join(' · ')||'None recorded'],
+        ['Narrative preferences', (()=>{const p=state.worldComposition?.narrativePreferences||{};return [p.perspective,p.tense,p.viewpoint,p.dialogueStyle,'agency: '+(p.playerAgency||'strict')].filter(Boolean).join(' · ');})()],
         ['Opening notes', String(draft.openingNotes || 'No additional opening notes').slice(0, 500)]
       ];
       const summary = h('div', { class: 'uw-grid', style: 'grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:8px' });
