@@ -29,7 +29,7 @@ The following is a working status assessment based on the latest project handoff
 | Area | Working status | Remaining gate |
 |---|---|---|
 | Phase H — modular content/library migration | H5.6 work substantially progressed | Final catalog activation, parity, dependency, provenance and integration acceptance |
-| Phase I — Creation Studio redesign | I1–I6 implementation and automated acceptance complete on `src-r4.6`; I5 progression and I6 starting situation are regression-protected | Proceed to I7 — Special Advantages; retain physical-device/WebView and live-provider acceptance as external release gates |
+| Phase I — Creation Studio redesign | I1–I7 implementation and automated acceptance complete on `src-r4.6`; progression, starting situation and special advantages are regression-protected | Proceed to I8 — Narrative Configuration; retain physical-device/WebView and live-provider acceptance as external release gates |
 | Phase R — relationship systems | Core implementation substantially complete | Full acceptance, end-to-end integration and regression sign-off |
 | Beta 2 integration | Not release-ready until H, I and R gates close | Integrated campaign creation, persistence, compatibility and release candidate validation |
 | Beta 3 gameplay redesign | Proposed; not yet an implementation claim | Confirm architecture and implement phases J–U in dependency order |
@@ -105,10 +105,16 @@ Complete the ten semantic stages and shared CreationDraft lifecycle.
 - Guided/Custom/AI-assisted mode parity, standalone smoke test and source packaging pass on `src-r4.6`.
 - Physical-device/WebView and live-provider checks remain external release gates.
 
-#### I7 — Special Advantages
-- Configure advantages, special traits, unique permissions and other supported exceptional starting features.
-- Validate costs, prerequisites, limits and incompatibilities through the existing rules layer.
-- See `reports/PHASE-I7-ROADMAP.md` for the I7.1 source audit and implementation sequence.
+#### I7 — Special Advantages — AUTOMATED ACCEPTANCE CLOSED
+- Added bounded multi-select structured advantage records while retaining the legacy cheat editor and independent Secret Inheritance canon.
+- Integrated registered and embedded custom definitions, starting stages, requirements/conflicts, foundation compatibility warnings and bounded cost metadata validation.
+- Candidate builder, profile normalization, checkpoint/template lifecycle, IndexedDB campaign save/reload, UI parity, standalone smoke and source packaging pass on `src-r4.6`.
+- Cost metadata is validated and retained; automatic spending is not applied because no shared advantage-purchase budget or runtime cost consumer is defined.
+- See `reports/PHASE-I7-ROADMAP.md` for the source audit and acceptance evidence.
+
+#### I8 — Narrative Configuration
+- Configure tone, perspective, narrative boundaries, content preferences and AI behavior settings supported by the existing engine.
+- Keep narrative preferences separate from canonical simulation facts.
 
 #### I7 — Special Advantages
 - Configure advantages, special traits, unique permissions and other supported exceptional starting features.
