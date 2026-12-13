@@ -280,7 +280,11 @@ function registerUweCampaignCommandHandlers() {
   registerCampaignEventHandler('relationship.create',(S,event)=>{
     const payload=event.consequence.payload||{},from=campaignCommandText(payload.fromCharacterId,180),to=campaignCommandText(payload.toCharacterId,180),type=campaignCommandText(payload.type,80);
     if(!from||!to||from===to||!type||typeof rgsCreateRelationship!=='function')return {ok:false,reason:'invalid_relationship'};
-    const result=rgsCreateRelationship(S,{id:campaignCommandText(payload.id,180)||('relationship:'+event.id),fromCharacterId:from,toCharacterId:to,type,status:campaignCommandText(payload.status,40)||'active',visibility:campaignCommandText(payload.visibility,40)||'private',description:campaignCommandText(payload.description,500)},{eventId:event.id,timestamp:Number(S.t)||event.minute||0,source:'campaign_event'});
+    const options={eventId:event.id,timestamp:Number(S.t)||event.minute||0,source:'campaign_event',actorCharacterId:event.actorId||'character:protagonist'};
+    const part=payload.partnership;
+    const result=part&&typeof rgsCreatePartnership==='function'
+      ?rgsCreatePartnership(S,{id:campaignCommandText(payload.id,180)||('relationship:'+event.id),fromCharacterId:from,toCharacterId:to,kind:campaignCommandText(part.kind,40)||'romantic',arrangement:campaignCommandText(part.arrangement,40)||'unspecified',secrecy:part.secrecy||{level:'private'},legalRecognition:campaignCommandText(part.legalRecognition,40)||'unknown',culturalRecognition:campaignCommandText(part.culturalRecognition,40)||'unknown',publicRecognition:part.publicRecognition||{status:'unknown'},notes:campaignCommandText(payload.notes,1200),start:campaignCommandText(payload.start,100),status:'active'},options)
+      :rgsCreateRelationship(S,{id:campaignCommandText(payload.id,180)||('relationship:'+event.id),fromCharacterId:from,toCharacterId:to,type,notes:campaignCommandText(payload.notes,1200),start:campaignCommandText(payload.start,100),status:campaignCommandText(payload.status,40)||'active',visibility:campaignCommandText(payload.visibility,40)||'private',description:campaignCommandText(payload.description,500)},options);
     return result?.ok?{ok:true,applied:true,relationshipId:result.relationship?.id||result.id||''}:{ok:false,reason:result?.reason||'relationship_create_failed'};
   });
   registerCampaignEventHandler('economy.asset_add',(S,event)=>{

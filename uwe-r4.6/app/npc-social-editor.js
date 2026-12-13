@@ -3,6 +3,17 @@
     // NPC dossier, development, life-event, bond and social-link editors.
     // Attached to `app` so it lives in its own file; methods still run with `this` = app.
     Object.assign(app, {
+      commitSocialMutation(type,payload) {
+        const S=this.state,snapshot=clone(S),minute=Math.max(0,Math.floor(Number(S.t)||0)),revision=Math.max(0,Number(S.campaignEvents?.revision)||0);
+        const key=stableNameSlug(payload.relationshipId||[payload.fromCharacterId,payload.toCharacterId].filter(Boolean).join('-')||'relationship','relationship');
+        const eventId=`manual-social:${key}:${minute}:${revision}`;
+        try {
+          const queued=queueCampaignEvent(S,{id:eventId,type:'gameplay.manual_social_mutation',minute,actorId:'character:protagonist',participantIds:['character:protagonist',payload.fromCharacterId,payload.toCharacterId].filter(Boolean),visibility:'private',consequence:{type,payload}});
+          if(!queued?.ok)throw new Error(queued?.reason||'event_queue_rejected');
+          const applied=processCampaignEvent(S,eventId);if(!applied?.ok)throw new Error(applied?.reason||'event_processing_rejected');
+          return {ok:true,eventId};
+        } catch(error) { this.state=snapshot;return {ok:false,reason:String(error?.message||error).slice(0,180)}; }
+      },
       // Advisory name check against the whole campaign roster. Never blocks; returns
       // { issues, hard, suggestions }. Used to nudge the player/AI away from repeats.
       nameCheck(candidate, opts = {}) {
@@ -454,21 +465,12 @@
           if (!['exclusive','non_exclusive','open','unspecified'].includes(arrangement) || !['public','private','secret','unknown'].includes(secrecy) || !['recognised','unrecognised','contested','unknown'].includes(legalRecognition) || !['recognised','unrecognised','contested','unknown'].includes(culturalRecognition)) {
             notify('Invalid partnership arrangement, visibility or recognition value.'); return;
           }
-          result = rgsCreatePartnership(S, {
-            fromCharacterId: a.id, toCharacterId: b.id,
-            kind: type === 'spouse' ? 'marriage' : type === 'betrothed' ? 'betrothal' : 'romantic',
-            arrangement, secrecy: { level: secrecy }, legalRecognition, culturalRecognition,
-            publicRecognition: { status: culturalRecognition }, notes: notes.trim().slice(0, 1200),
-            start: formatClock(S, S.t || 0), status: 'active'
-          });
+          result = this.commitSocialMutation('relationship.create',{fromCharacterId:a.id,toCharacterId:b.id,type,notes:notes.trim().slice(0,1200),start:formatClock(S,S.t||0),partnership:{kind:type==='spouse'?'marriage':type==='betrothed'?'betrothal':'romantic',arrangement,secrecy:{level:secrecy},legalRecognition,culturalRecognition,publicRecognition:{status:culturalRecognition}}});
         } else {
           const notes = await uiPrompt('Notes (optional):', '') ?? '';
-          result = rgsCreateRelationship(S, {
-            fromCharacterId: a.id, toCharacterId: b.id, type,
-            notes: notes.trim().slice(0, 1200), start: formatClock(S, S.t || 0), status: 'active'
-          });
+          result = this.commitSocialMutation('relationship.create',{fromCharacterId:a.id,toCharacterId:b.id,type,notes:notes.trim().slice(0,1200),start:formatClock(S,S.t||0),status:'active'});
         }
-        if (!result.ok) { notify(result.reason === 'duplicate_relationship' ? 'That relationship link already exists.' : `Could not record relationship (${result.reason}).`); return; }
+        if (!result?.ok) { notify(result?.reason === 'duplicate_relationship' ? 'That relationship link already exists.' : `Could not record relationship (${result?.reason||'transaction_failed'}).`); return; }
         await this.save(); this.paint(); notify(`Recorded ${type.replace('_', ' ')} relationship: ${a.name} ↔ ${b.name}`);
       },
 
@@ -553,7 +555,7 @@
         } else if (link.partnership) {
           changes.partnership = null;
         }
-        const result = rgsUpdateRelationship(this.state, id, changes);
+        const result = this.commitSocialMutation('relationship.update',{relationshipId:id,changes});
         if (!result.ok) { notify(`Could not update relationship (${result.reason}).`); return; }
         await this.save(); this.paint();
       },
