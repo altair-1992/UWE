@@ -963,7 +963,7 @@ Enter JOIN or LEAVE:`, 'JOIN');
                 savedEvent.confirmedAt = retryable ? null : (Number(S.t) || savedEvent.minute || 0);
                 const consequenceOutcome = processed.result || processed.event?.outcome || {};
                 savedEvent.consequenceApplied = !!processed.ok && consequenceOutcome.applied !== false && !!savedEvent.consequence?.type;
-                savedEvent.consequenceError = processed.ok ? '' : String(processed.reason || 'event_rejected');
+                savedEvent.consequenceError = String(consequenceOutcome.consequenceError || (processed.ok ? '' : (processed.reason || 'event_rejected')));
                 savedEvent.campaignEventId = campaignEventId; savedEvent.campaignCauseEventIds = campaignCauseEventIds;
                 recordWorldChronicle(updatedSim, savedEvent); await this.save(); this.paint();
               } }, 'Confirm as Canon'),
