@@ -7,9 +7,13 @@ const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const main=fs.readFileSync(path.join(root,'main.js'),'utf8');
 const presets=fs.readFileSync(path.join(root,'data/world-modifier-presets.js'),'utf8');
 const composition=fs.readFileSync(path.join(root,'engine/world-composition.js'),'utf8');
+const variants=fs.readFileSync(path.join(root,'data/preset-variants.js'),'utf8');
 const draft=fs.readFileSync(path.join(root,'data/creation-draft.js'),'utf8');
 assert.ok(main.includes('//@include data/world-modifier-presets.js'),'preset registry is bundled after the modifier library');
 assert.ok(main.includes('uwe-modifier-preset-select'),'modifier picker exposes a preset dropdown');
+assert.ok(main.includes('getUweRecommendedModifierPresetForVariant'),'modifier picker looks up the current variant recommendation');
+assert.ok(main.includes('Recommended for \\${variantRecommendation.variantName}'),'dropdown groups the recommended preset for the selected variant');
+assert.ok(main.includes('Your current selection is not changed automatically.'),'variant changes only suggest a preset and do not silently overwrite modifiers');
 assert.ok(main.includes("if(nextId==='custom')"),'manual selection clears preset association without changing modifiers');
 assert.ok(main.includes('Save current as preset'),'custom preset save control is available');
 assert.ok(main.includes('Added: ${describe(added)}')&&main.includes('Removed: ${describe(removed)}'),'switching a non-empty selection previews additions/removals before confirmation');
@@ -34,11 +38,25 @@ for(const id of builtins){
 assert.ok(draft.includes('clone(input.worldComposition)'),'CreationDraft preserves modifier preset metadata inside worldComposition');
 const sandbox={localStorage:{getItem:()=>null,setItem:()=>{}},UWE_USER_WORLD_MODIFIERS:{}};
 vm.createContext(sandbox);
-vm.runInContext(composition,pandboxSafe(sandbox));
-function pandboxSafe(context){return context;}
+vm.runInContext(composition,sandbox);
+vm.runInContext(variants,sandbox);
 vm.runInContext(presets,sandbox);
 const audit=vm.runInContext('auditUweBuiltinWorldModifierPresets()',sandbox);
 assert.equal(audit.length,11,'all built-in presets are audited');
 for(const result of audit)assert.ok(result.valid,`preset ${result.id} resolves without hard composition errors: ${result.errors.join('; ')}`);
+const variantRecommendations=vm.runInContext(`Object.keys(VARIANTS).flatMap(mainId=>getVariants(mainId).map(variant=>({mainId,variantId:variant.id,recommendation:getUweRecommendedModifierPresetForVariant(mainId,variant.id)})))`,sandbox);
+assert.ok(variantRecommendations.length>=70,'the curated variant registry is covered by modifier recommendations');
+for(const item of variantRecommendations){
+  assert.ok(item.recommendation, `variant ${item.mainId}/${item.variantId} has a recommended modifier preset`);
+  assert.ok(item.recommendation.preset.modifiers.length>0,`variant ${item.variantId} recommendation has preselected modifiers`);
+  assert.ok(item.recommendation.reason.length>30,`variant ${item.variantId} recommendation has an explanation`);
+  const resolved=vm.runInContext(`resolveUweWorldModifierPreset('${item.recommendation.presetId}','custom')`,sandbox);
+  assert.ok(resolved.valid,`variant ${item.variantId} recommended preset resolves through the canonical composition resolver`);
+}
+assert.equal(vm.runInContext(`getUweRecommendedModifierPresetForVariant('cultivation','demonic_path').presetId`,sandbox),'dark_fantasy');
+assert.equal(vm.runInContext(`getUweRecommendedModifierPresetForVariant('scifi','android_witness').presetId`,sandbox),'technological_advancement');
+assert.equal(vm.runInContext(`getUweRecommendedModifierPresetForVariant('cultivation','Standard')`,sandbox),null);
 
-console.log('PASS Phase I modifier preset contract: canonical IDs, preset dropdown, confirmation diff, custom save, composition resolver and draft persistence.');
+
+console.log('PASS B2-I2 modifier preset contract: canonical IDs, custom save, composition resolver and draft persistence.');
+console.log('PASS B2-I2 every registered world variant receives an explained, valid modifier preset recommendation in the dropdown.');
