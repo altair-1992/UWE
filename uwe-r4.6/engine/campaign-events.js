@@ -31,7 +31,9 @@ function validateCampaignEventPayload(payload) {
     seen.add(value);
     if(!Array.isArray(value)){
       const prototype=Object.getPrototypeOf(value);
-      if(prototype!==Object.prototype&&prototype!==null){errors.push('payload_non_plain_object');continue;}
+      // Accept plain objects from other realms (e.g. test VM contexts) while
+      // rejecting class instances and custom-prototype objects.
+      if(prototype!==null&&Object.getPrototypeOf(prototype)!==null){errors.push('payload_non_plain_object');continue;}
     }
     const keys=Object.keys(value);
     if(Array.isArray(value)){
