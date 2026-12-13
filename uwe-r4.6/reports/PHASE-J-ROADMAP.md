@@ -42,7 +42,7 @@ Establish one authoritative runtime model that connects the existing character, 
 |---|---|---|
 | J1 | Authoritative campaign state: canonical namespaces, system-owned state modules, validation boundaries, derived projections, event history and versioned save compatibility. | **Implemented in the first increment**: root S remains canonical; ownership/projection metadata added; campaignStateVersion=1 is normalized and future versions fail closed; normalizeState enforces the read-only contract validator. CI acceptance pending; browser startup contract correction now distinguishes pre-campaign setup from launched campaigns. |
 | J2 | Universal time and calendar: date/time, calendars, schedules, aging, travel duration, seasons and scheduled events. | **Complete and CI-verified**:  shared pure calendar service; duration parsing, clock formatting, protagonist/NPC aging, NPC day periods, optional month/season metadata, daily/weekly schedule occurrence, overnight schedule windows, calendar-scaled default action durations and catch-up budget use campaign calendar parameters. Calendar-aware player travel duration and deterministic daily/weekly schedule primitives are complete. Event queue processing belongs to J3; route-distance travel estimates require the future route-distance model. |
-| J3 | Event and consequence engine: event identity, participants, preconditions, consequences, visibility, history and deterministic application. | **J3.1 audit recorded** in PHASE-J3-EVENT-ENGINE-AUDIT.md; canonical campaign event lifecycle, handlers, viewer-safe projections and replay/reload tests remain. |
+| J3 | Event and consequence engine: event identity, participants, preconditions, consequences, visibility, history and deterministic application. | **J3.1 audit recorded; J3.2 implementation added**: S.campaignEvents schema, normalization, stable-ID queueing, idempotent handler execution, preconditions, rollback isolation and viewer-scoped projections. CI acceptance pending. |
 | J4 | System integration contracts: characters, relationships, organizations, locations, economy, progression and world events exchange validated changes. | Contract tests for accepted/rejected commands, transaction boundaries and cross-system consequences. |
 
 ## Invariants
@@ -106,3 +106,12 @@ Phase J is complete only when one canonical state/clock contract is documented a
 3. Route clock formatting, NPC period selection and world-simulation catch-up budgets through the service.
 4. Add optional month/season metadata and deterministic schedule-window helpers without changing existing worlds that have no such data.
 5. Add custom-calendar tests for duration parsing, aging, clock formatting, catch-up limits, season boundaries and schedule determinism.
+
+
+## J3.1–J3.2 implementation update
+
+- Recorded the existing RGS journal, world activity feed, confirmed chronicle, consequence handlers and campaign save ownership in `PHASE-J3-EVENT-ENGINE-AUDIT.md`.
+- Added `engine/campaign-events.js` with a canonical `S.campaignEvents` queue/history, stable event IDs, minute timestamps, participants, visibility grants, causal IDs, declarative preconditions and typed consequence payloads.
+- Added deterministic queue deduplication, registered consequence handlers, read-only precondition checks, isolated candidate-state handler execution, applied/rejected outcomes and viewer-scoped public/private/secret projections.
+- Integrated event namespace normalization into `normalizeState` and added campaign-state ownership/shape validation. RGS journals remain specialized and unchanged.
+- Added `phase-j3-campaign-events-check.mjs`; CI acceptance is pending.
