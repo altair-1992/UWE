@@ -32,6 +32,10 @@
         const lastUserPrompts = allPrompts.filter(p => p.position === 'last' && p.role === 'user');
 
         const activeRules = (S.worldRules || W.defaultRules || '').trim();
+        const narrativePreferences=S.worldComposition?.selection?.narrativePreferences||S.worldComposition?.narrativePreferences||null;
+        const narrativePreferencePrompt=narrativePreferences&&typeof narrativePreferences==='object'
+          ? `Campaign narrative preferences (presentation only): ${JSON.stringify(narrativePreferences)}. Follow the player-agency preference, but never decide the protagonist’s intentional actions, bypass world rules/permissions, or reveal information outside character knowledge.`
+          : '';
         const extraMemBudget = cl(Math.round(Number(this.cfg.memoryMaxTokens) || 24000), 1024, 96000);
         const extraMemText = this.cfg.extraMemoryEnabled !== false && S.extraMemory?.text
           ? trimTextToTokenBudget(S.extraMemory.text, extraMemBudget)
@@ -63,6 +67,7 @@
           W.lore?.canon?.length ? `Preset Canon (fixed facts of this world; never contradict): ${W.lore.canon.join(' ')}` : '',
           W.lore?.tone ? `Tone: ${W.lore.tone}.${W.lore.tropes?.length ? ` Familiar tropes to draw on when fitting: ${W.lore.tropes.join(', ')}.` : ''}` : '',
           activeRules ? `World Rules & Canon: ${activeRules}` : '',
+          narrativePreferencePrompt,
           c ? `Protagonist: ${c.name}, Age ${getAge(S)}, Origin: ${c.origin}, ${W.progression?.name || 'Stage'}: ${st.info.name}, Location: ${atlasLocationPath(S) || c.loc}, Naming Convention: ${S.options?.namingConvention || 'English'}.` : '',
           c?.persona ? `Persona & Build: ${c.persona.archetype || ''} (${c.persona.temperament || ''}) · Body: ${c.persona.body || '—'} · Aptitude: ${c.persona.aptitude || '—'} · Profession: ${c.persona.profession || '—'}. Ambition: ${c.persona.ambition || ''}.` : '',
           c ? `Traits: ${c.traitA || 'None'} / ${c.traitB || 'None'}.` : '',
