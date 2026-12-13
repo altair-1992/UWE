@@ -1,13 +1,25 @@
 // J2: shared calendar and elapsed-time primitives. This module never owns campaign time;
 // S.t remains the sole clock and callers pass its current elapsed-minute value.
+function uweNormalizeCalendarDefinition(raw={},fallback={}) {
+  const source=raw&&typeof raw==='object'?raw:{},base=fallback&&typeof fallback==='object'?fallback:{};
+  const bounded=(value,defaultValue,min,max)=>Math.max(min,Math.min(max,Math.floor(Number(value)||defaultValue)));
+  const minutesPerDay=bounded(source.minutesPerDay,Number(base.minutesPerDay)||1440,60,100000);
+  const minutesPerHour=bounded(source.minutesPerHour,Number(base.minutesPerHour)||60,1,1000);
+  const daysPerYear=bounded(source.daysPerYear,Number(base.daysPerYear)||365,1,10000);
+  const startRaw=source.startYear??base.startYear??1000;
+  const startYear=Math.max(-1000000,Math.min(1000000,Number.isFinite(Number(startRaw))?Math.floor(Number(startRaw)):1000));
+  const normalizeMonths=value=>Array.isArray(value)?value.slice(0,24).filter(m=>m&&Number.isFinite(Number(m.days))&&Number(m.days)>0).map((m,i)=>({id:String(m.id||m.name||'month_'+(i+1)).slice(0,64),name:String(m.name||m.id||('Month '+(i+1))).slice(0,60),days:Math.max(1,Math.min(1000,Math.floor(Number(m.days))))})):[];
+  let months=normalizeMonths(source.months);
+  if(!months.length||months.reduce((sum,m)=>sum+m.days,0)!==daysPerYear){
+    const prior=normalizeMonths(base.months);
+    months=prior.reduce((sum,m)=>sum+m.days,0)===daysPerYear?prior:[];
+  }
+  const normalizeSeasons=value=>Array.isArray(value)?value.slice(0,24).filter(s=>s&&Number.isFinite(Number(s.startDay))&&Number.isFinite(Number(s.endDay))).map((s,i)=>({id:String(s.id||s.name||'season_'+(i+1)).slice(0,64),name:String(s.name||s.id||('Season '+(i+1))).slice(0,60),startDay:Math.floor(Number(s.startDay)),endDay:Math.floor(Number(s.endDay))})).filter(s=>s.startDay>=1&&s.startDay<=daysPerYear&&s.endDay>=1&&s.endDay<=daysPerYear):[];
+  return {minutesPerDay,minutesPerHour,daysPerYear,startYear,months,seasons:normalizeSeasons(source.seasons).length?normalizeSeasons(source.seasons):normalizeSeasons(base.seasons)};
+}
 function uweCalendarConfig(source) {
   const raw=source?.worldConfig?.calendar || source?.calendar || source || {};
-  const minutesPerDay=Math.max(1,Math.floor(Number(raw.minutesPerDay)||1440));
-  const minutesPerHour=Math.max(1,Math.floor(Number(raw.minutesPerHour)||60));
-  const daysPerYear=Math.max(1,Math.floor(Number(raw.daysPerYear)||365));
-  const months=Array.isArray(raw.months)?raw.months.filter(m=>m&&Number.isFinite(Number(m.days))&&Number(m.days)>0).map(m=>({id:String(m.id||m.name||''),name:String(m.name||m.id||'Month'),days:Math.floor(Number(m.days))})):[];
-  const seasons=Array.isArray(raw.seasons)?raw.seasons.filter(s=>s&&Number.isFinite(Number(s.startDay))&&Number.isFinite(Number(s.endDay))).map(s=>({id:String(s.id||s.name||''),name:String(s.name||s.id||'Season'),startDay:Math.floor(Number(s.startDay)),endDay:Math.floor(Number(s.endDay))})):[];
-  return {minutesPerDay,minutesPerHour,daysPerYear,startYear:Number.isFinite(Number(raw.startYear))?Math.floor(Number(raw.startYear)):1000,months,seasons};
+  return uweNormalizeCalendarDefinition(raw);
 }
 function uweCalendarElapsedYears(elapsedMinutes,source) {
   const c=uweCalendarConfig(source),yearMinutes=c.minutesPerDay*c.daysPerYear;
