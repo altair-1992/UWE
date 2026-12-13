@@ -177,13 +177,32 @@ Object.assign(app, {
     } else {
       const playerIndex=players.findIndex(item=>item.id===characterId);
       const companionIndex=companions.findIndex(item=>item.id===characterId);
+      const dossier=updated.entityId?S.npcRecords?.[updated.entityId]:null;
+      if(dossier){
+        const snapshot=clone(S);
+        const revision=Math.max(0,Number(S.campaignEvents?.revision)||0);
+        const minute=Math.max(0,Math.floor(Number(S.t)||0));
+        const eventId=`manual-npc-profile:${stableNameSlug(updated.entityId,'npc')}:${minute}:${revision}`;
+        const updates={
+          name:updated.identity.name,age:updated.identity.age,ageBase:updated.identity.age,
+          ageAnchorMinute:minute,gender:updated.identity.gender,species:updated.identity.species||'',
+          appearance:updated.appearance.description||'',
+          personality:updated.personality.temperament||updated.personality.notes||'',
+          ambition:updated.motivations.map(id=>UWE_MOTIVATION_LIBRARY[id]?.name||id).join(', '),
+          background:updated.background.notes||'',
+          abilities:updated.skills.map(item=>item.name).join(', '),
+          faction:updated.affiliations.map(item=>item.name).join(', '),
+          updatedClock:formatClock(S,S.t||0)
+        };
+        try{
+          const queued=queueCampaignEvent(S,{id:eventId,type:'gameplay.npc_profile_editor_sync',minute,actorId:'character:protagonist',participantIds:['character:protagonist',updated.entityId],visibility:'private',consequence:{type:'gameplay.patch.batch',payload:{operations:[{type:'npc.dossier_update',payload:{npcId:updated.entityId,updates,characterProfile:updated}}]}}});
+          if(!queued?.ok)throw new Error(queued?.reason||'event_queue_rejected');
+          const applied=processCampaignEvent(S,eventId);
+          if(!applied?.ok)throw new Error(applied?.reason||'event_processing_rejected');
+        }catch(error){this.state=snapshot;notify(`NPC profile update failed: ${error?.message||error}. The unsaved change was rolled back.`,'error');return;}
+      }
       if(playerIndex>=0)players[playerIndex]=updated;
       if(companionIndex>=0)companions[companionIndex]=updated;
-      if(updated.entityId){
-        const dossier=S.npcRecords?.[updated.entityId];
-        if(dossier){dossier.characterProfile=updated;dossier.name=updated.identity.name;dossier.age=updated.identity.age;dossier.gender=updated.identity.gender;dossier.appearance=updated.appearance.description;dossier.personality=updated.personality.temperament||updated.personality.notes;dossier.ambition=updated.motivations.map(id=>UWE_MOTIVATION_LIBRARY[id]?.name||id).join(', ');dossier.background=updated.background.notes||'';dossier.abilities=updated.skills.map(item=>item.name).join(', ');dossier.faction=updated.affiliations.map(item=>item.name).join(', ');}
-        if(S.rel?.[updated.entityId])S.rel[updated.entityId].name=updated.identity.name;
-      }
     }
     await this.save();this.paint();notify(`${updated.identity.name}'s character profile updated.`,'success');
   }

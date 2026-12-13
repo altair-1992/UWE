@@ -107,6 +107,7 @@ function registerUweCampaignCommandHandlers() {
     Object.assign(dossier,updates);
     if(profile!==undefined)dossier.characterProfile=profile;
     if(development!==undefined)dossier.development=development;
+    if(typeof updates.name==='string'&&S.rel?.[id])S.rel[id].name=updates.name;
     const sim=S.worldSim&&typeof S.worldSim==='object'?S.worldSim:(S.worldSim={});
     if(!sim.npcProfiles||typeof sim.npcProfiles!=='object')sim.npcProfiles={};
     const prior=sim.npcProfiles[id]||{};
