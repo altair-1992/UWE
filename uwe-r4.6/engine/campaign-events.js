@@ -43,10 +43,12 @@ function normalizeCampaignEventState(S) {
   const pending=Array.isArray(state.pending)?state.pending:[];
   const history=Array.isArray(state.history)?state.history:[];
   const seen=new Set();
-  state.pending=pending.map(raw=>normalizeCampaignEventRecord(raw,{minute:S.t,status:'pending'})).filter(event=>{
+  const normalizedPending=pending.map(raw=>normalizeCampaignEventRecord(raw,{minute:S.t,status:'pending'})).filter(event=>{
     if(!event||event.status!=='pending'||seen.has(event.id))return false;
     seen.add(event.id);return true;
-  }).slice(-UWE_CAMPAIGN_EVENT_LIMITS.pending);
+  });
+  if(normalizedPending.length>UWE_CAMPAIGN_EVENT_LIMITS.pending)throw new Error('Pending campaign event queue exceeds supported capacity.');
+  state.pending=normalizedPending;
   state.history=history.map(raw=>normalizeCampaignEventRecord(raw,{minute:S.t,status:'applied'})).filter(event=>{
     if(!event||event.status==='pending'||seen.has(event.id))return false;
     seen.add(event.id);return true;
