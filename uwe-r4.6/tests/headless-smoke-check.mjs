@@ -42,7 +42,7 @@ try {
     '--headless', '--no-sandbox', '--disable-gpu', '--disable-dev-shm-usage',
     '--no-first-run', '--no-default-browser-check', '--disable-background-networking',
     '--disable-extensions', '--remote-debugging-port=0', '--remote-debugging-address=127.0.0.1',
-    '--remote-allow-origins=*', '--user-data-dir=' + profile, url
+    '--remote-allow-origins=*', '--user-data-dir=' + profile, 'about:blank'
   ], { stdio: ['ignore', 'ignore', 'pipe'] });
   chrome.stderr.setEncoding('utf8');
   chrome.stderr.on('data', chunk => { stderr = (stderr + chunk).slice(-12000); });
@@ -83,6 +83,7 @@ try {
 
   await send('Runtime.enable');
   await send('Page.enable');
+  await send('Page.navigate', { url });
   const evaluation = await send('Runtime.evaluate', {
     expression: `(async () => {
       const deadline = Date.now() + 20000;
