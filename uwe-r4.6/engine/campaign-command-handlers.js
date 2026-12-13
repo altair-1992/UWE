@@ -7,6 +7,35 @@ function campaignCommandNumber(value,min,max) {
   const number=Number(value);
   return Number.isFinite(number)?Math.max(min,Math.min(max,number)):null;
 }
+function validateCampaignPlayerActionIntent(S,raw) {
+  const fail=reason=>({ok:false,reason});
+  if(!raw||typeof raw!=='object'||Array.isArray(raw))return fail('invalid_action_intent');
+  const actionType=campaignCommandText(raw.actionType,40).toLowerCase();
+  const allowed=new Set(['move','travel','talk','interact','attack','defend','use_ability','use_item','train','craft','investigate','observe','rest']);
+  if(!allowed.has(actionType))return fail('unsupported_action_type');
+  const actorId=campaignCommandText(raw.actorId,180)||'character:protagonist';
+  const protagonistId=campaignCommandText(S?.char?.id,180)||'character:protagonist';
+  const companions=Array.isArray(S?.party?.companions)?S.party.companions:[];
+  const actorExists=actorId==='character:protagonist'||actorId===protagonistId||
+    companions.some(item=>[item?.id,item?.characterId,item?.entityId].some(id=>String(id||'')===actorId));
+  if(!actorExists)return fail('unknown_actor');
+  const rawTargets=raw.targetIds===undefined?[]:raw.targetIds;
+  if(!Array.isArray(rawTargets)||rawTargets.length>8)return fail('invalid_target_list');
+  const targetIds=[];
+  for(const value of rawTargets){
+    const id=campaignCommandText(value,180);
+    if(!id||targetIds.includes(id))return fail('invalid_target_id');
+    const exists=!!(S?.rel&&Object.prototype.hasOwnProperty.call(S.rel,id))||
+      !!(S?.npcRecords&&Object.prototype.hasOwnProperty.call(S.npcRecords,id))||
+      companions.some(item=>[item?.id,item?.characterId,item?.entityId].some(candidate=>String(candidate||'')===id))||
+      (Array.isArray(S?.inventory?.items)&&S.inventory.items.some(item=>String(item?.id||'')===id))||
+      (Array.isArray(S?.inventory?.techniques)&&S.inventory.techniques.some(item=>String(item?.id||'')===id));
+    if(!exists)return fail('unknown_target');
+    targetIds.push(id);
+  }
+  if(['talk','interact','attack','defend'].includes(actionType)&&!targetIds.length)return fail('target_required');
+  return {ok:true,intent:{actionType,actorId,targetIds}};
+}
 function registerUweCampaignCommandHandlers() {
   registerCampaignEventHandler('character.xp_award',(S,event)=>{
     const amount=campaignCommandNumber(event.consequence.payload.delta,-50,10000);
@@ -553,6 +582,11 @@ function registerUweCampaignCommandHandlers() {
   // Post-turn progression is a single canonical event. The candidate-state
   // dispatcher makes technique mastery, skill practice, achievements and stage
   // breakthroughs atomic and replay-safe with the rest of the turn.
+  registerCampaignEventHandler('gameplay.player_action.validate',(S,event)=>{
+    const checked=validateCampaignPlayerActionIntent(S,event?.consequence?.payload?.intent);
+    if(!checked.ok)return checked;
+    return {ok:true,applied:true,validated:true,intent:checked.intent};
+  });
   registerCampaignEventHandler('gameplay.post_turn.progression',(S,event)=>{
     const payload=event?.consequence?.payload||{},log=[],progressionEvents=[];
     if(payload.allowPractice===true){
