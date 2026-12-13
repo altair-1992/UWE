@@ -182,7 +182,7 @@
         }
         cleanText = cleanText.replace(/```(?:patch|json)\s*\{[^`]*$/i, '').trim();
 
-        const stepMins = estimateStepMins(userInput, cleanText, parsedPatch?.minutes);
+        const stepMins = estimateStepMins(userInput, cleanText, parsedPatch?.minutes, S);
         S.n = (S.n || 0) + 1;
         S.t = (S.t || 0) + stepMins;
         log.push(`+${stepMins}m`);
