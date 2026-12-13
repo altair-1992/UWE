@@ -80,6 +80,31 @@ api.queueCampaignEvent(visibility,{id:'j5:event:private',type:'social.event',min
 assert.equal(api.projectCampaignEventsForViewer(visibility,'npc:scout').length,1);
 assert.equal(api.projectCampaignEventsForViewer(visibility,'npc:outsider').length,0);
 
+// Post-turn progression uses the canonical event processor, not direct turn mutations.
+vm.runInContext(`
+globalThis.__j5Calls=[];
+function trainTechniques(S,input,log){S.char.techniquePractice=(S.char.techniquePractice||0)+1;log.push('technique-trained');}
+function recordUweGameplaySkillPractice(S,input,log){S.char.skillPractice=(S.char.skillPractice||0)+1;return [{type:'stage_advanced',description:'Skill advanced'}];}
+function checkPromotion(S,log){S.char.promotionChecks=(S.char.promotionChecks||0)+1;}
+`,context);
+vm.runInContext(read('engine/campaign-command-handlers.js'),context,{filename:'campaign-command-handlers.js'});
+const progressionState=makeState();
+api.queueCampaignEvent(progressionState,{id:'j5:post-turn:001',type:'gameplay.post_turn.progression',minute:10,
+  actorId:'character:protagonist',visibility:'private',
+  consequence:{type:'gameplay.post_turn.progression',payload:{input:'train sword',allowPractice:true}}});
+assert.equal(api.processCampaignEvent(progressionState,'j5:post-turn:001').ok,true);
+assert.equal(progressionState.char.techniquePractice,1);
+assert.equal(progressionState.char.skillPractice,1);
+assert.equal(progressionState.char.promotionChecks,1);
+assert.equal(api.processCampaignEvent(progressionState,'j5:post-turn:001').duplicate,true);
+assert.equal(progressionState.char.techniquePractice,1,'post-turn progression replay must not double-apply');
+const turnSource=read('app/turns.js');
+assert.ok(turnSource.includes("queueCampaignEvent(this.state"),'post-turn progression must be queued');
+assert.ok(turnSource.includes('processCampaignEvent(this.state, progressionEventId)'),'post-turn progression must use canonical dispatch');
+assert.ok(!turnSource.includes('trainTechniques(this.state'),'turn flow must not directly mutate technique mastery');
+assert.ok(!turnSource.includes('recordUweGameplaySkillPractice(this.state'),'turn flow must not directly mutate skill progression');
+assert.ok(!turnSource.includes('checkPromotion(this.state'),'turn flow must not directly advance stages');
+
 const patchSource=read('app/prompt-and-patch.js');
 assert.ok(patchSource.includes("consequence:{type:'gameplay.patch.batch',payload:{operations:patchOperations}}"),
   'AI gameplay proposals must be wrapped in the typed atomic batch');
@@ -96,4 +121,5 @@ assert.ok(commandSource.includes("registerCampaignEventHandler('gameplay.patch.b
   'typed gameplay batch handler must be registered');
 console.log('PASS J5 bounded JSON-only gameplay event payload contract');
 console.log('PASS J5 deterministic dispatch, duplicate replay, due scheduling and rollback');
+console.log('PASS J5 atomic post-turn progression dispatch and replay idempotency');
 console.log('PASS J5 private event projection and AI/player gameplay transaction integration contracts');
