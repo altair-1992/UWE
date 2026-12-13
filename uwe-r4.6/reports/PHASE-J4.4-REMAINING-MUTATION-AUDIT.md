@@ -120,3 +120,8 @@ The separate `syncRelationshipsFromTurn` narration scanner was another direct `S
 ## Latest CI acceptance
 
 Run `49078941733` passed on commit `cc1d0028f72e670ee0f2a1e45fdb2dc0e6666802`. It includes J4 batch/replay/rollback tests, I5 integration and performance checks, standalone HTML build and headless startup smoke test, plus all three native IndexedDB browser acceptance suites. The artifact was uploaded as `16660823431`. The narration-scanner migration is newer than that run and still requires a fresh full regression before acceptance.
+
+
+## Narration scanner regression acceptance
+
+The narration-derived bond migration and the `autoBondSync` duplicate-application guard passed the full workflow in run `49079219617` on commit `e98c5c1c00a0d12f3b907489bb96cdc6e8b3fa29`. The workflow passed the J4 command tests, I5 suites, standalone HTML build and headless smoke test, and the three native IndexedDB browser acceptance suites. Artifact `16661656470` contains the standalone app, source archive and test log. The scanner's legacy relationship lookup is now optional-safe when `S.rel` is absent. Remaining direct gameplay work is concentrated on manual relationship editor flows and a final audit of all state mutation paths; J4.4 remains open until those are reviewed and the full persistence/reload path is accepted.
