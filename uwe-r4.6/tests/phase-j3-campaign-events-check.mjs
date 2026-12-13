@@ -136,6 +136,9 @@ assert.equal(JSON.stringify(state),JSON.stringify(before),'campaign event contra
 const paintSource=read('app/paint.js');
 assert.ok(paintSource.includes('queueCampaignEvent(S, {'),'world-event confirmation queues a canonical campaign event');
 assert.ok(paintSource.includes('processCampaignEvent(S, campaignEventId)'),'world-event confirmation uses the idempotent event processor');
+assert.ok(paintSource.includes("projectCampaignEventsForViewer(S, 'character:protagonist')"),'World UI uses the viewer-safe campaign event projection');
+assert.ok(paintSource.includes('Only events visible to the protagonist are listed here.'),'World UI labels viewer-filtered event visibility');
+assert.ok(paintSource.includes('event.consequence?.type'),'World UI renders event consequence type without exposing raw payloads');
 assert.ok(paintSource.includes('const savedEvent = updatedSim.events.find'),'world-event confirmation refreshes its record after candidate-state commit');
 assert.ok(paintSource.includes("const retryable = ['handler_error','invalid_cause_event','invalid_event_shape','missing_stable_event_id'].includes(processed.reason)"),'transient or malformed confirmations remain retryable');
 assert.ok(!paintSource.includes('e.consequenceApplied = applyWorldSimConsequence(S, e)'),'UI no longer applies world consequences outside the event transaction');
