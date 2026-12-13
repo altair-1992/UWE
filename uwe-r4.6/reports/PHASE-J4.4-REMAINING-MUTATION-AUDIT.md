@@ -125,3 +125,21 @@ Run `49078941733` passed on commit `cc1d0028f72e670ee0f2a1e45fdb2dc0e6666802`. I
 ## Narration scanner regression acceptance
 
 The narration-derived bond migration and the `autoBondSync` duplicate-application guard passed the full workflow in run `49079219617` on commit `e98c5c1c00a0d12f3b907489bb96cdc6e8b3fa29`. The workflow passed the J4 command tests, I5 suites, standalone HTML build and headless smoke test, and the three native IndexedDB browser acceptance suites. Artifact `16661656470` contains the standalone app, source archive and test log. The scanner's legacy relationship lookup is now optional-safe when `S.rel` is absent. Remaining direct gameplay work is concentrated on manual relationship editor flows and a final audit of all state mutation paths; J4.4 remains open until those are reviewed and the full persistence/reload path is accepted.
+
+
+## Manual social/family editor transaction migration — 2026-12-13
+
+Manual social-editor mutations now enter the canonical campaign event queue through `gameplay.manual_social_mutation`. The event handler dispatches only supported typed operations and rejects unsupported mutation types. The editor no longer directly invokes RGS mutation APIs for these actions.
+
+Covered operations:
+- Relationship create/update/end.
+- Partnership status transitions (separated, former, annulled).
+- Confirmed parentage creation and uncertain parentage claims.
+- Parentage dispute, correction, notes update and end.
+- Parentage correction requires an explicit reason; invalid partnership status values are rejected.
+
+The UI retains the existing confirmation prompts and history-preserving RGS operations. A focused regression fixture covers all ten mutation paths plus invalid correction/status inputs. Legacy source-contract tests were updated to assert campaign transaction routing instead of direct editor API calls.
+
+Commit chain: `f1d4e22` (typed handlers), `cbd8ceb` (editor migration), `aad8491` (regression fixture), `e1256d2` (CI wiring), `320ac1d` (legacy source-contract updates), `aea79b6` (correction validation).
+
+Workflow run `49090226988` has passed the blocking RGS regression suite, Phase J4 cross-domain contracts, Phase J4.4 NPC lifecycle/profile transaction contracts, I5 integration suites, and standalone HTML build. Headless startup and IndexedDB/save-reload acceptance are still running; final J4.4 acceptance remains open until that workflow completes and the wider mutation-path audit is finished.
