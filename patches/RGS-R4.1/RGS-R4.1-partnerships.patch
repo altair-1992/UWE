@@ -1,0 +1,318 @@
+--- a/engine/relationship-schema.js
++++ b/engine/relationship-schema.js
+@@ -55,6 +55,22 @@
+   const type = rgsCleanText(raw.type || raw.category || 'other', 40).toLowerCase();
+   if (!RGS_RELATIONSHIP_TYPES.includes(type)) return null;
+   const status = rgsCleanText(raw.status || 'active', 40).toLowerCase();
++  const isPartnership = ['spouse', 'romantic', 'betrothed'].includes(type) || (raw.partnership && typeof raw.partnership === 'object');
++  const partnershipKind = ['spouse', 'romantic', 'betrothed'].includes(type)
++    ? ({ spouse: 'marriage', romantic: 'romantic', betrothed: 'betrothal' }[type])
++    : 'romantic';
++  const rawPartnershipStatus = rgsCleanText(raw.partnership?.status || raw.partnershipStatus || '', 40).toLowerCase();
++  const partnershipStatus = ['active', 'separated', 'former', 'annulled', 'unknown'].includes(rawPartnershipStatus)
++    ? rawPartnershipStatus
++    : (status === 'ended' ? 'former' : status === 'annulled' ? 'annulled' : 'active');
++  const partnership = isPartnership ? {
++    kind: ['romantic', 'marriage', 'betrothal'].includes(String(raw.partnership?.kind || '')) ? String(raw.partnership.kind) : partnershipKind,
++    status: partnershipStatus,
++    arrangement: ['exclusive', 'non_exclusive', 'open', 'unspecified'].includes(String(raw.partnership?.arrangement || '').toLowerCase()) ? String(raw.partnership.arrangement).toLowerCase() : 'unspecified',
++    legalRecognition: ['recognised', 'unrecognised', 'contested', 'unknown'].includes(String(raw.partnership?.legalRecognition || raw.legalRecognition || '').toLowerCase()) ? String(raw.partnership?.legalRecognition || raw.legalRecognition).toLowerCase() : 'unknown',
++    culturalRecognition: ['recognised', 'unrecognised', 'contested', 'unknown'].includes(String(raw.partnership?.culturalRecognition || '').toLowerCase()) ? String(raw.partnership.culturalRecognition).toLowerCase() : 'unknown',
++    ...(rgsCleanText(raw.partnership?.separationReason, 240) ? { separationReason: rgsCleanText(raw.partnership.separationReason, 240) } : {})
++  } : null;
+   const record = {
+     id: rgsCleanText(raw.id || id, 180) || id,
+     fromCharacterId: from.id,
+@@ -62,6 +78,7 @@
+     type,
+     subtype: rgsCleanText(raw.subtype, 60),
+     status: ['active', 'ended', 'annulled', 'unknown'].includes(status) ? status : 'active',
++    ...(partnership ? { partnership } : {}),
+     start: rgsCleanText(raw.start ?? raw.since, 100),
+     end: rgsCleanText(raw.end, 100),
+     secrecy: {
+@@ -357,10 +374,26 @@
+     const duplicate = Object.values(r.relationshipsById).find(x => x.id !== relationshipId && x.status === 'active' && rgsRelationshipKey(x) === rgsRelationshipKey(merged));
+     if (duplicate) return { ok: false, reason: 'duplicate_relationship', relationshipId: duplicate.id };
+     r.relationshipsById[relationshipId] = merged;
++  } else if (type === 'relationship.partnership_status_changed') {
++    const existing = r.relationshipsById[relationshipId];
++    if (!existing || !existing.partnership) return { ok: false, reason: 'partnership_not_found' };
++    const nextStatus = rgsCleanText(payload.status, 40).toLowerCase();
++    if (!['active', 'separated', 'former', 'annulled', 'unknown'].includes(nextStatus)) return { ok: false, reason: 'invalid_partnership_status' };
++    const outerStatus = nextStatus === 'former' ? 'ended' : nextStatus === 'annulled' ? 'annulled' : 'active';
++    const subtype = nextStatus === 'former'
++      ? (existing.partnership.kind === 'marriage' ? 'former_spouse' : existing.partnership.kind === 'betrothal' ? 'former_betrothed' : 'former_partner')
++      : (existing.subtype.startsWith('former_') ? '' : existing.subtype);
++    r.relationshipsById[relationshipId] = {
++      ...existing, status: outerStatus, subtype,
++      partnership: { ...existing.partnership, status: nextStatus, ...(rgsCleanText(payload.reason, 240) ? { separationReason: rgsCleanText(payload.reason, 240) } : {}) },
++      ...(outerStatus === 'active' && existing.end ? { end: '' } : {}),
++      ...(outerStatus !== 'active' ? { end: now } : {}), updatedAt: now
++    };
+   } else if (type === 'relationship.ended') {
+     const existing = r.relationshipsById[relationshipId];
+     if (!existing || existing.status !== 'active') return { ok: false, reason: 'relationship_not_found' };
+-    r.relationshipsById[relationshipId] = { ...existing, status: 'ended', end: now, updatedAt: now };
++    r.relationshipsById[relationshipId] = { ...existing, status: 'ended', end: now, updatedAt: now,
++      ...(existing.partnership ? { partnership: { ...existing.partnership, status: 'former' }, subtype: existing.partnership.kind === 'marriage' ? 'former_spouse' : existing.partnership.kind === 'betrothal' ? 'former_betrothal' : 'former_partner' } : {}) };
+   } else return { ok: false, reason: 'unsupported_event_type' };
+   r.eventJournal.push({ id: eventId, type, timestamp: now, actorCharacterId: rgsCleanText(event.actorCharacterId, 180), payload: { ...payload }, visibility: event.visibility || 'private', processed: true });
+   r.revision += 1;
+@@ -390,6 +423,32 @@
+   return result.ok ? { ...result, relationship: S.rgs.relationshipsById[id] || S.rgs.relationshipsById[result.relationshipId] } : result;
+ }
+ 
++function rgsCreatePartnership(S, input = {}, options = {}) {
++  const kind = String(input.kind || input.partnership?.kind || 'romantic').toLowerCase();
++  const type = ({ marriage: 'spouse', romantic: 'romantic', betrothal: 'betrothed' })[kind];
++  if (!type) return { ok: false, reason: 'invalid_partnership_kind' };
++  const assessment = rgsAssessPartnership({ kind, relationshipType: kind }, input.policy || {});
++  const partnership = {
++    kind, status: input.status || 'active',
++    arrangement: input.arrangement || 'unspecified',
++    legalRecognition: input.legalRecognition || assessment.recognitionStatus,
++    culturalRecognition: input.culturalRecognition || 'unknown'
++  };
++  return rgsCreateRelationship(S, {
++    ...input, type, partnership,
++    publicRecognition: input.publicRecognition || { status: assessment.recognitionStatus, basis: assessment.policyId ? `policy:${assessment.policyId}` : '' }
++  }, options);
++}
++
++function rgsChangePartnershipStatus(S, relationshipId, status, options = {}) {
++  const eventId = options.eventId || rgsCreateEventId();
++  return rgsApplyRelationshipEvent(S, {
++    id: eventId, type: 'relationship.partnership_status_changed', timestamp: options.timestamp ?? S?.t ?? 0,
++    actorCharacterId: options.actorCharacterId || 'character:protagonist', visibility: options.visibility || 'private',
++    payload: { relationshipId, status, reason: options.reason || '' }
++  });
++}
++
+ function rgsUpdateRelationship(S, id, changes, options = {}) {
+   return rgsApplyRelationshipEvent(S, {
+     id: options.eventId || rgsCreateEventId(), type: 'relationship.updated', timestamp: options.timestamp ?? S?.t ?? 0,
+--- a/engine/relationship-culture.js
++++ b/engine/relationship-culture.js
+@@ -7,3 +7,21 @@
+   const status = rule?.status && ['recognised', 'unrecognised', 'contested', 'unknown'].includes(rule.status) ? rule.status : 'unknown';
+   return { formationAllowed: true, recognitionStatus: status, inheritanceEffect: String(rule?.inheritanceEffect || 'unspecified'), socialConsequence: String(rule?.socialConsequence || ''), policyId: String(policy.id || '') };
+ }
++
++
++// RGS R4.1 partnership assessment. Cultural/legal policy changes recognition and
++// consequences only; it never rejects the existence of a relationship.
++function rgsAssessPartnership(input = {}, policy = {}) {
++  const kind = String(input.kind || input.relationshipType || 'romantic').toLowerCase();
++  const relationshipType = kind === 'marriage' ? 'marriage' : kind === 'betrothal' ? 'betrothal' : 'romantic';
++  const recognition = rgsAssessRecognition({ relationshipType }, policy);
++  return {
++    kind: relationshipType,
++    formationAllowed: true,
++    recognitionStatus: recognition.recognitionStatus,
++    legalRecognition: input.legalRecognition || recognition.recognitionStatus,
++    inheritanceEffect: recognition.inheritanceEffect,
++    socialConsequence: recognition.socialConsequence,
++    policyId: recognition.policyId
++  };
++}
+--- a/engine/relationship-kinship.js
++++ b/engine/relationship-kinship.js
+@@ -132,7 +132,11 @@
+     const targetId = isFrom ? edge.toCharacterId : edge.fromCharacterId;
+     if (targetId !== other.id) continue;
+     if (edge.type === 'spouse') {
+-      if (edge.subtype === 'former_spouse' && edge.status === 'ended') add('former_spouse', 'Former spouse', 'partnership', { relationshipId: edge.id, status: edge.status });
++      if ((edge.subtype === 'former_spouse' || edge.partnership?.status === 'former') && edge.status === 'ended') add('former_spouse', 'Former spouse', 'partnership', { relationshipId: edge.id, status: edge.status });
++      continue;
++    }
++    if (edge.partnership?.status === 'former' && edge.status === 'ended') {
++      add(edge.partnership.kind === 'betrothal' ? 'former_betrothed' : 'former_partner', edge.partnership.kind === 'betrothal' ? 'Former betrothed' : 'Former romantic partner', 'partnership', { relationshipId: edge.id, status: edge.status });
+       continue;
+     }
+     if (edge.status !== 'active') continue;
+--- a/engine/state.js
++++ b/engine/state.js
+@@ -377,7 +377,7 @@
+     // NPC social graph: links are campaign-owned and reference stable participant IDs.
+     // 'player' is the protagonist; all other endpoints must resolve to a known NPC.
+-    const SOCIAL_LINK_TYPES = ['parent_child', 'spouse', 'sibling', 'friend', 'ally', 'mentor', 'rival', 'enemy', 'colleague', 'other'];
++    const SOCIAL_LINK_TYPES = ['parent_child', 'spouse', 'romantic', 'betrothed', 'sibling', 'friend', 'ally', 'mentor', 'rival', 'enemy', 'colleague', 'other'];
+@@ -392,7 +392,7 @@
+         if (!fromKnown || !toKnown) return null;
+         if (!toKnown) return null;
+-        const undirected = ['spouse', 'sibling'].includes(type);
++        const undirected = ['spouse', 'romantic', 'betrothed', 'sibling'].includes(type);
+         const pair = undirected ? [fromId, toId].sort().join('|') : `${fromId}|${toId}`;
+         const key = `${type}|${pair}`;
+--- a/app/npc-social-editor.js
++++ b/app/npc-social-editor.js
+@@ -377,13 +377,39 @@
+         if (toRaw === null) return;
+         const toIndex = Number(toRaw);
+         if (!Number.isInteger(toIndex) || !participants[toIndex] || toIndex === fromIndex) { notify('Choose a different, valid character.'); return; }
+         const allowedTypes = familyOnly ? ['parent_child', 'spouse', 'sibling'] : SOCIAL_LINK_TYPES;
+         const typeInput = await uiPrompt(`Relationship type: ${allowedTypes.join(', ')}\nFor parent_child, FROM is the parent and TO is the child.`, familyOnly ? 'parent_child' : 'friend');
+         if (typeInput === null) return;
+         const type = typeInput.trim().toLowerCase();
+         if (!allowedTypes.includes(type)) { notify('Unsupported relationship type for this view.'); return; }
+-        const notes = await uiPrompt('Notes (optional):', '') ?? '';
+         const a = participants[fromIndex], b = participants[toIndex];
+-        const result = rgsCreateRelationship(S, {
+-          fromCharacterId: a.id, toCharacterId: b.id, type,
+-          notes: notes.trim().slice(0, 1200), start: formatClock(S, S.t || 0), status: 'active'
+-        });
++        const isPartnership = ['spouse', 'romantic', 'betrothed'].includes(type);
++        let result;
++        if (isPartnership) {
++          const arrangementInput = await uiPrompt('Partnership arrangement (exclusive, non_exclusive, open, unspecified):', 'unspecified');
++          if (arrangementInput === null) return;
++          const secrecyInput = await uiPrompt('Visibility (public, private, secret, unknown):', 'public');
++          if (secrecyInput === null) return;
++          const legalInput = await uiPrompt('Legal recognition (recognised, unrecognised, contested, unknown):', 'unknown');
++          if (legalInput === null) return;
++          const culturalInput = await uiPrompt('Cultural recognition (recognised, unrecognised, contested, unknown):', 'unknown');
++          if (culturalInput === null) return;
++          const notes = await uiPrompt('Notes (optional):', '') ?? '';
++          const arrangement = arrangementInput.trim().toLowerCase();
++          const secrecy = secrecyInput.trim().toLowerCase();
++          const legalRecognition = legalInput.trim().toLowerCase();
++          const culturalRecognition = culturalInput.trim().toLowerCase();
++          if (!['exclusive','non_exclusive','open','unspecified'].includes(arrangement) || !['public','private','secret','unknown'].includes(secrecy) || !['recognised','unrecognised','contested','unknown'].includes(legalRecognition) || !['recognised','unrecognised','contested','unknown'].includes(culturalRecognition)) {
++            notify('Invalid partnership arrangement, visibility or recognition value.'); return;
++          }
++          result = rgsCreatePartnership(S, {
++            fromCharacterId: a.id, toCharacterId: b.id,
++            kind: type === 'spouse' ? 'marriage' : type === 'betrothed' ? 'betrothal' : 'romantic',
++            arrangement, secrecy: { level: secrecy }, legalRecognition, culturalRecognition,
++            publicRecognition: { status: culturalRecognition }, notes: notes.trim().slice(0, 1200),
++            start: formatClock(S, S.t || 0), status: 'active'
++          });
++        } else {
++          const notes = await uiPrompt('Notes (optional):', '') ?? '';
++          result = rgsCreateRelationship(S, {
++            fromCharacterId: a.id, toCharacterId: b.id, type,
++            notes: notes.trim().slice(0, 1200), start: formatClock(S, S.t || 0), status: 'active'
++          });
++        }
+         if (!result.ok) { notify(result.reason === 'duplicate_relationship' ? 'That relationship link already exists.' : `Could not record relationship (${result.reason}).`); return; }
+         await this.save(); this.paint(); notify(`Recorded ${type.replace('_', ' ')} relationship: ${a.name} ↔ ${b.name}`);
+@@ -410,7 +436,25 @@
+         const type = typeInput.trim().toLowerCase();
+         if (!RGS_RELATIONSHIP_TYPES.includes(type)) { notify('Unsupported relationship type.'); return; }
+         const notes = await uiPrompt('Relationship details / notes:', link.notes || '');
+         if (notes === null) return;
+-        const result = rgsUpdateRelationship(this.state, id, { type, notes: notes.trim().slice(0, 1200) });
++        const changes = { type, notes: notes.trim().slice(0, 1200) };
++        if (link.partnership || ['spouse','romantic','betrothed'].includes(type)) {
++          const kind = type === 'spouse' ? 'marriage' : type === 'betrothed' ? 'betrothal' : 'romantic';
++          const current = link.partnership || {};
++          const arrangementInput = await uiPrompt('Partnership arrangement (exclusive, non_exclusive, open, unspecified):', current.arrangement || 'unspecified');
++          if (arrangementInput === null) return;
++          const legalInput = await uiPrompt('Legal recognition (recognised, unrecognised, contested, unknown):', current.legalRecognition || 'unknown');
++          if (legalInput === null) return;
++          const culturalInput = await uiPrompt('Cultural recognition (recognised, unrecognised, contested, unknown):', current.culturalRecognition || 'unknown');
++          if (culturalInput === null) return;
++          const arrangement = arrangementInput.trim().toLowerCase(), legalRecognition = legalInput.trim().toLowerCase(), culturalRecognition = culturalInput.trim().toLowerCase();
++          if (!['exclusive','non_exclusive','open','unspecified'].includes(arrangement) || !['recognised','unrecognised','contested','unknown'].includes(legalRecognition) || !['recognised','unrecognised','contested','unknown'].includes(culturalRecognition)) { notify('Invalid partnership arrangement or recognition value.'); return; }
++          changes.partnership = { ...current, kind, arrangement, legalRecognition, culturalRecognition };
++        } else if (link.partnership) {
++          changes.partnership = null;
++        }
++        const result = rgsUpdateRelationship(this.state, id, changes);
+@@ -436,8 +480,18 @@
+         const fromId = parentage?.parentCharacterId || link?.fromCharacterId;
+         const toId = parentage?.childCharacterId || link?.toCharacterId;
+         const type = parentage ? 'parent-child' : link.type;
+         const label = `${socialParticipantName(this.state, fromId === 'character:protagonist' ? 'player' : fromId)} → ${socialParticipantName(this.state, toId === 'character:protagonist' ? 'player' : toId)} (${type})`;
+-        if (!await uiConfirm(`End relationship link: ${label}? The historical record will be retained and neither character will be deleted.`)) return;
+-        const result = parentage ? rgsEndParentage(this.state, id) : rgsEndRelationship(this.state, id);
++        let result;
++        if (link?.partnership) {
++          const action = await uiPrompt('Partnership status: separated, former (divorced / ended), annulled:', 'former');
++          if (action === null) return;
++          const status = action.trim().toLowerCase();
++          if (!['separated','former','annulled'].includes(status)) { notify('Choose separated, former or annulled.'); return; }
++          if (!await uiConfirm(`Mark partnership ${status}: ${label}? The historical record will be retained.`)) return;
++          result = rgsChangePartnershipStatus(this.state, id, status);
++        } else {
++          if (!await uiConfirm(`End relationship link: ${label}? The historical record will be retained and neither character will be deleted.`)) return;
++          result = parentage ? rgsEndParentage(this.state, id) : rgsEndRelationship(this.state, id);
++        }
+         if (!result.ok) { notify(`Could not update relationship (${result.reason}).`); return; }
+         await this.save(); this.paint(); notify('Relationship link removed.');
+--- /dev/null
++++ b/tests/rgs-r4-partnerships-check.mjs
+@@ -0,0 +1,70 @@
++import assert from 'node:assert/strict';
++import fs from 'node:fs';
++import path from 'node:path';
++import vm from 'node:vm';
++import { fileURLToPath } from 'node:url';
++const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
++const files = ['engine/relationship-schema.js','engine/relationship-events.js','engine/relationship-graph.js','engine/genealogy-engine.js','engine/relationship-knowledge.js','engine/relationship-culture.js','engine/relationship-kinship.js'];
++const editorSource = fs.readFileSync(path.join(root, 'app/npc-social-editor.js'), 'utf8');
++const stateSource = fs.readFileSync(path.join(root, 'engine/state.js'), 'utf8');
++const source = files.map(file => fs.readFileSync(path.join(root, file), 'utf8')).join('\n');
++const context = { Date, Math, String, Number, Object, Array, Set, Map, JSON };
++vm.createContext(context);
++vm.runInContext(`${source}\n;globalThis.api={rgsNormalizeState,rgsCreatePartnership,rgsChangePartnershipStatus,rgsListRelationships,rgsGetKinshipBetween,rgsAssessPartnership};`, context);
++const api = context.api;
++const S = {
++  t: 100, char: { name: 'Protagonist' }, rel: {}, npcRecords: {}, socialLinks: [], family: { spouses: [], children: [] }
++};
++for (const id of ['a','b','c','d','e']) { S.rel[id] = { name: id.toUpperCase() }; S.npcRecords[id] = { id, name: id.toUpperCase() }; }
++api.rgsNormalizeState(S);
++
++// There is no global partner cap: one character can maintain multiple concurrent partnerships.
++for (const [id, target] of [['marriage-b','b'],['marriage-c','c'],['romance-d','d']]) {
++  const kind = id.startsWith('marriage') ? 'marriage' : 'romantic';
++  assert.equal(api.rgsCreatePartnership(S, { id, fromCharacterId: 'a', toCharacterId: target, kind }).ok, true);
++}
++assert.equal(api.rgsListRelationships(S, { characterId: 'a' }).filter(x => x.partnership && x.status === 'active').length, 3);
++
++// Distinct partnership forms can coexist for the same pair; no implicit exclusivity is imposed.
++assert.equal(api.rgsCreatePartnership(S, { id: 'romance-b', fromCharacterId: 'a', toCharacterId: 'b', kind: 'romantic', arrangement: 'non_exclusive' }).ok, true);
++assert.equal(api.rgsCreatePartnership(S, { id: 'betrothal-e', fromCharacterId: 'a', toCharacterId: 'e', kind: 'betrothal' }).ok, true);
++assert.equal(api.rgsCreatePartnership(S, { id: 'duplicate-marriage-b', fromCharacterId: 'b', toCharacterId: 'a', kind: 'marriage' }).reason, 'duplicate_relationship');
++
++// Cultural/legal policy affects recognition and consequences, never relationship formation.
++const assessment = api.rgsAssessPartnership({ kind: 'marriage' }, { id: 'culture-x', recognitionRules: [{ relationshipType: 'marriage', status: 'unrecognised', inheritanceEffect: 'excluded', socialConsequence: 'public dispute' }] });
++assert.equal(assessment.formationAllowed, true);
++assert.equal(assessment.recognitionStatus, 'unrecognised');
++const culturallyUnrecognised = api.rgsCreatePartnership(S, { id: 'unrecognised-marriage', fromCharacterId: 'c', toCharacterId: 'd', kind: 'marriage', policy: { id: 'culture-x', recognitionRules: [{ relationshipType: 'marriage', status: 'unrecognised' }] } });
++assert.equal(culturallyUnrecognised.ok, true);
++assert.equal(culturallyUnrecognised.relationship.partnership.legalRecognition, 'unrecognised');
++
++// Separation preserves an existing marriage and its history; divorce ends it without deleting it.
++assert.equal(api.rgsChangePartnershipStatus(S, 'marriage-b', 'separated', { eventId: 'evt-separate-b', reason: 'Living apart' }).ok, true);
++assert.equal(S.rgs.relationshipsById['marriage-b'].status, 'active');
++assert.equal(S.rgs.relationshipsById['marriage-b'].partnership.status, 'separated');
++assert.equal(api.rgsChangePartnershipStatus(S, 'marriage-b', 'former', { eventId: 'evt-divorce-b' }).ok, true);
++assert.equal(S.rgs.relationshipsById['marriage-b'].status, 'ended');
++assert.equal(S.rgs.relationshipsById['marriage-b'].subtype, 'former_spouse');
++assert.equal(S.rgs.relationshipsById['marriage-b'].partnership.status, 'former');
++assert.equal(api.rgsListRelationships(S, { characterId: 'a', status: 'all' }).some(x => x.id === 'marriage-b'), true);
++assert.equal(api.rgsGetKinshipBetween(S, 'a', 'b', { includeSecret: true }).relations.some(x => x.code === 'former_spouse'), true);
++assert.equal(api.rgsChangePartnershipStatus(S, 'marriage-b', 'former', { eventId: 'evt-divorce-b' }).duplicate, true, 'event retry is idempotent');
++
++// Former partnership history does not prevent a renewed marriage with a new stable ID.
++assert.equal(api.rgsCreatePartnership(S, { id: 'marriage-b-renewed', fromCharacterId: 'a', toCharacterId: 'b', kind: 'marriage' }).ok, true);
++assert.equal(api.rgsListRelationships(S, { characterId: 'a', status: 'all' }).filter(x => x.toCharacterId === 'b' || x.fromCharacterId === 'b').length >= 3, true);
++
++// Annulment is distinct from divorce; secret and public-recognition dimensions remain separate.
++assert.equal(api.rgsCreatePartnership(S, { id: 'secret-betrothal', fromCharacterId: 'd', toCharacterId: 'e', kind: 'betrothal', secrecy: { level: 'secret' }, publicRecognition: { status: 'unrecognised' } }).ok, true);
++assert.equal(api.rgsChangePartnershipStatus(S, 'secret-betrothal', 'annulled', { eventId: 'evt-annul-betrothal' }).ok, true);
++assert.equal(S.rgs.relationshipsById['secret-betrothal'].status, 'annulled');
++assert.equal(S.rgs.relationshipsById['secret-betrothal'].partnership.status, 'annulled');
++assert.equal(S.rgs.relationshipsById['secret-betrothal'].secrecy.level, 'secret');
++assert.equal(S.rgs.relationshipsById['secret-betrothal'].publicRecognition.status, 'unrecognised');
++
++// Existing campaign relationship editor exposes the R4.1 lifecycle and recognition controls.
++assert.match(editorSource, /rgsCreatePartnership\(S/);
++assert.match(editorSource, /rgsChangePartnershipStatus\(this.state/);
++assert.match(editorSource, /Partnership status: separated, former \\(divorced \\/ ended\\), annulled/);
++assert.match(stateSource, /'spouse', 'romantic', 'betrothed'/);
++assert.match(stateSource, /'spouse', 'romantic', 'betrothed', 'sibling'/);
++
++console.log('PASS RGS R4.1: concurrent unrestricted partnerships, marriage/romance/betrothal coexistence, cultural recognition without formation veto, separation, former history, renewed partnership, annulment, secrecy and idempotent events.');
