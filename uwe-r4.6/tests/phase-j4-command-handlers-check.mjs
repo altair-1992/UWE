@@ -94,7 +94,7 @@ assert.equal(world.rel['npc:ilyra-venn'].affection,59);
 assert.equal(world.rel['npc:ilyra-venn'].trust,61);
 assert.equal(world.rgs.relationshipsById['bond_ilyra-venn'].type,'ally');
 assert.equal(world.rgs.socialDynamicsById['character:protagonist|npc:ilyra-venn'].trustDelta,6);
-assert.equal(world.entityWriteOutbox.length,2);
+assert.equal(world.entityWriteOutbox.length,3);
 assert.equal(world.rgs.relationshipsById['bond_selene-ardent'].type,'spouse');
 assert.equal(world.family.spouses[0].entityId,'npc:selene-ardent');
 assert.equal(world.family.children[0].entityId,'npc:ari-venn');
