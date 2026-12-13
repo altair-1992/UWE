@@ -221,6 +221,17 @@
             }
           }
           if (parsedPatch.marketMood) patchOperations.push({type:'economy.market_mood',payload:{mood:parsedPatch.marketMood}});
+          if (parsedPatch.cheat?.stage) patchOperations.push({type:'character.cheat_stage_advance',payload:{stage:parsedPatch.cheat.stage}});
+          if (parsedPatch.cheat?.note) patchOperations.push({type:'character.milestone_add',payload:{title:`Cheat: ${S.char?.cheat?.name||S.char?.cheat?.type||'Hidden Gift'}`,detail:parsedPatch.cheat.note}});
+          if (Array.isArray(parsedPatch.milestones)) for (const milestone of parsedPatch.milestones) {
+            const title=typeof milestone==='string'?milestone:milestone?.title;
+            const detail=typeof milestone==='object'?milestone?.detail||'':'';
+            if(title)patchOperations.push({type:'character.milestone_add',payload:{title,detail}});
+          }
+          if (Array.isArray(parsedPatch.names)) for (const nameEntry of parsedPatch.names) {
+            const name=typeof nameEntry==='string'?nameEntry:nameEntry?.name;
+            if(name)patchOperations.push({type:'style.name_add',payload:{name}});
+          }
 
           let patchAccepted=true;
           if(patchOperations.length){
@@ -244,22 +255,6 @@
             }
           }
           if(patchAccepted){
-          if (parsedPatch.cheat && S.char?.cheat) {
-            // the AI may only move the cheat to a stage the player's list defines (case-insensitive match)
-            const cheatStages = S.char.cheat.stages || CHEAT_DEFAULT_STAGES;
-            const cheatHit = parsedPatch.cheat.stage ? cheatStages.find(x => x.toLowerCase() === String(parsedPatch.cheat.stage).toLowerCase()) : null;
-            const currentIndex=cheatStages.findIndex(x=>String(x).toLowerCase()===String(S.char.cheat.stage||'').toLowerCase());
-            const requestedIndex=cheatStages.indexOf(cheatHit);
-            if (cheatHit && requestedIndex===currentIndex+1) { S.char.cheat.stage = cheatHit; log.push(`cheat:${cheatHit}`); }
-            if (parsedPatch.cheat.note) addMilestone(S, `Cheat: ${S.char.cheat.name || S.char.cheat.type || 'Hidden Gift'}`, parsedPatch.cheat.note);
-          }
-          if (Array.isArray(parsedPatch.milestones)) {
-            for (const m of parsedPatch.milestones) {
-              const title = typeof m === 'string' ? m : m?.title;
-              const detail = typeof m === 'object' ? (m?.detail || '') : '';
-              if (title) addMilestone(S, title, detail);
-            }
-          }
           if (Array.isArray(parsedPatch.bonds)) {
             for (const b of parsedPatch.bonds) {
               const bName = cleanLabel(b?.name, 100);
@@ -313,15 +308,6 @@
                 });
                 log.push(`child:+${cName}`);
               }
-            }
-          }
-          if (Array.isArray(parsedPatch.names)) {
-            normalizeStyleState(S);   // S2: persist minor names the model introduced
-            for (const nmRaw of parsedPatch.names) {
-              const nm = cleanLabel(typeof nmRaw === 'string' ? nmRaw : nmRaw?.name, 100);
-              if (!nm) continue;
-              flagNameClash(nm, '');   // check before recording so it does not flag itself
-              if (!S.style.names.includes(nm)) S.style.names.push(nm);
             }
           }
           if (Array.isArray(parsedPatch.nextChoices) && parsedPatch.nextChoices.length) {
