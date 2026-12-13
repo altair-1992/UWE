@@ -70,6 +70,9 @@ jobs:
       - name: Run Phase I7 special advantage draft contracts
         working-directory: uwe-r4.6
         run: node tests/phase-i7-special-advantage-draft-check.mjs
+      - name: Run Phase I7 special advantage validation contracts
+        working-directory: uwe-r4.6
+        run: node tests/phase-i7-special-advantage-validation-check.mjs
       - name: Run grouped Phase I5 integration and simulation contracts
         working-directory: uwe-r4.6
         run: node tests/phase-i5-integration-simulation-contract-check.mjs
