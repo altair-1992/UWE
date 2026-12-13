@@ -27,6 +27,9 @@ const makeState=()=>({
   campaignEvents:{schemaVersion:1,revision:0,pending:[],history:[]}
 });
 const state=makeState();
+api.queueCampaignEvent(state,{id:'event:prior',type:'story.beat',minute:40,visibility:'public',consequence:{type:'test.noop'}});
+api.processCampaignEvent(state,'event:prior',{'test.noop':()=>({ok:true})});
+assert.equal(state.campaignEvents.history[0].status,'applied');
 const input={id:'event:join-guild',type:'faction.membership',minute:50,actorId:'character:protagonist',participantIds:['npc1','npc1'],visibility:'private',visibleToCharacterIds:['character:protagonist'],causeEventIds:['event:prior','event:prior'],preconditions:[{type:'entity_exists',entityType:'faction',entityId:'guild'},{type:'entity_exists',entityType:'npc',entityId:'npc1'}],consequence:{type:'test.increment',payload:{by:2}}};
 const queued=api.queueCampaignEvent(state,input);
 assert.equal(queued.ok,true);
@@ -35,6 +38,7 @@ assert.deepEqual(Array.from(queued.event.causeEventIds),['event:prior']);
 assert.equal(api.queueCampaignEvent(state,input).duplicate,true);
 assert.equal(state.campaignEvents.pending.length,1);
 assert.equal(api.queueCampaignEvent(state,{...input,id:'event:self-cause',causeEventIds:['event:self-cause']}).reason,'self_causation');
+assert.equal(api.queueCampaignEvent(state,{...input,id:'event:unknown-cause',causeEventIds:['event:missing']}).reason,'invalid_cause_event');
 const handler={ 'test.increment':(candidate,event)=>{candidate.counter=(candidate.counter||0)+event.consequence.payload.by;return {ok:true,value:candidate.counter};} };
 const applied=api.processCampaignEvent(state,'event:join-guild',handler);
 assert.equal(applied.ok,true);
@@ -114,7 +118,7 @@ assert.ok(paintSource.includes('const savedEvent = updatedSim.events.find'),'wor
 assert.ok(!paintSource.includes('e.consequenceApplied = applyWorldSimConsequence(S, e)'),'UI no longer applies world consequences outside the event transaction');
 assert.ok(read('main.js').includes('//@include engine/campaign-events.js'),'campaign event engine is part of the standalone build');
 assert.ok(read('engine/state.js').includes('normalizeCampaignEventState(s)'),'campaign event state is normalized with the canonical aggregate');
-console.log('PASS J3 campaign event queue: stable IDs, duplicate suppression, causal IDs and visibility projections');
+console.log('PASS J3 campaign event queue: stable IDs, duplicate suppression, validated causal references and visibility projections');
 console.log('PASS J3 consequence application: preconditions, idempotency, world-simulation handler and applied/rejected history');
 console.log('PASS J3 consequence isolation: rejected or throwing handlers cannot leak partial mutations');
 console.log('PASS J3 canonical event state contract validates lifecycle collections without mutating state');
