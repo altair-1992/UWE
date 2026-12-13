@@ -33,8 +33,13 @@
 
         const activeRules = (S.worldRules || W.defaultRules || '').trim();
         const narrativePreferences=S.worldComposition?.selection?.narrativePreferences||S.worldComposition?.narrativePreferences||null;
+        const agencyGuidance=({
+          strict:'Only narrate actions, thoughts and decisions the player explicitly supplied; stop at every meaningful choice.',
+          guided:'You may add brief sensory continuity and involuntary reactions, but never invent the protagonist’s intentional actions, thoughts or decisions.',
+          cinematic:'You may describe the execution and sensory framing of player-declared actions, but never choose the action, its intent or bypass validated outcomes.'
+        })[narrativePreferences?.playerAgency||'strict'];
         const narrativePreferencePrompt=narrativePreferences&&typeof narrativePreferences==='object'
-          ? `Campaign narrative preferences (presentation only): ${JSON.stringify(narrativePreferences)}. Follow the player-agency preference, but never decide the protagonist’s intentional actions, bypass world rules/permissions, or reveal information outside character knowledge.`
+          ? `Campaign narrative preferences (presentation only): ${JSON.stringify(narrativePreferences)}. ${agencyGuidance} Never bypass world rules/permissions or reveal information outside character knowledge.`
           : '';
         const extraMemBudget = cl(Math.round(Number(this.cfg.memoryMaxTokens) || 24000), 1024, 96000);
         const extraMemText = this.cfg.extraMemoryEnabled !== false && S.extraMemory?.text
