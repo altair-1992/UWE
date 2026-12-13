@@ -156,49 +156,47 @@
         return relationshipText(candidate, '');
       };
 
+      const operations=[];
       for (const { role, re } of roleMatchers) {
         for (const m of combined.matchAll(re)) {
-          const cleanName = sanitizeNpcName(m[1]);
-          if (!cleanName) continue;
-          if (S.char?.name && cleanName.toLowerCase() === String(S.char.name).toLowerCase()) continue;
-          { const ctx = combined.slice(Math.max(0, m.index - 80), m.index + m[0].length + 20); if (!/\b(you|your|I|my)\b/.test(ctx) && !(S.char?.name && ctx.includes(S.char.name))) continue; }
-
-          const slug = stableNameSlug(cleanName, 'npc').replace(/^-|-$/g, '');
-          if (!slug) continue;
-          const npcId = `npc:${slug}`;
-          const prev = S.rel[npcId] || {};
-          const lifecycleStatus = String(S.npcRecords?.[npcId]?.status || prev.status || '').toLowerCase();
-          if (['deceased', 'dead', 'missing', 'retired'].includes(lifecycleStatus)) continue;
-          const prevAff = Number(prev.affection);
-          const nextAff = Number.isFinite(prevAff)
-            ? cl(prevAff + (ROMANTIC_BOND_ROLES.has(role) ? 12 : 8), 0, 100)
-            : (ROMANTIC_BOND_ROLES.has(role) ? 75 : 60);
-          const prevTrust = Number(prev.trust);
-          const nextTrust = Number.isFinite(prevTrust)
-            ? cl(prevTrust + (role === 'enemy' ? -10 : 8), 0, 100)
-            : (role === 'enemy' ? 15 : 65);
-
-          const snippet = String(m[0] || '').trim().replace(/\s+/g, ' ').slice(0, 180);
-          const activeRole = prev.manualRole ? prev.role : role;
-          S.rel[npcId] = {
-            ...prev,
-            name: prev.name || cleanName,
-            role: activeRole,
-            stance: activeRole === 'enemy' ? 'Hostile' : activeRole === 'rival' ? 'Competitive' : ROMANTIC_BOND_ROLES.has(activeRole) ? 'Deeply Attached' : 'Allied',
-            affection: nextAff,
-            trust: nextTrust,
-            status: 'Established',
-            notes: snippet || prev.notes || `Bond established as ${activeRole}.`,
-            updatedClock: formatClock(S, S.t || 0)
-          };
-          if (activeRole === 'wife' || activeRole === 'spouse') {
-            syncSpouseRecord(S, npcId, S.rel[npcId].name, activeRole === 'wife' ? 'Wife' : 'Spouse');
-          }
-          await put('ents', { id: npcId, type: 'npc', name: S.rel[npcId].name });
-          if (!updatedNames.includes(`${S.rel[npcId].name} (${activeRole})`)) {
-            updatedNames.push(`${S.rel[npcId].name} (${activeRole})`);
+          const cleanName=sanitizeNpcName(m[1]);
+          if(!cleanName)continue;
+          if(S.char?.name&&cleanName.toLowerCase()===String(S.char.name).toLowerCase())continue;
+          {const ctx=combined.slice(Math.max(0,m.index-80),m.index+m[0].length+20);if(!/\b(you|your|I|my)\b/.test(ctx)&&!(S.char?.name&&ctx.includes(S.char.name)))continue;}
+          const slug=stableNameSlug(cleanName,'npc').replace(/^-|-$/g,'');
+          if(!slug)continue;
+          const npcId='npc:'+slug,prev=S.rel[npcId]||{};
+          const lifecycleStatus=String(S.npcRecords?.[npcId]?.status||prev.status||'').toLowerCase();
+          if(['deceased','dead','missing','retired'].includes(lifecycleStatus))continue;
+          const romantic=ROMANTIC_BOND_ROLES.has(role),activeRole=prev.manualRole&&prev.role?prev.role:role;
+          const snippet=String(m[0]||'').trim().replace(/\s+/g,' ').slice(0,180);
+          operations.push({type:'relationship.bond_upsert',payload:{
+            name:cleanName,role:activeRole,status:'Established',
+            stance:activeRole==='enemy'?'Hostile':activeRole==='rival'?'Competitive':ROMANTIC_BOND_ROLES.has(activeRole)?'Deeply Attached':'Allied',
+            affectionDelta:romantic?12:8,trustDelta:role==='enemy'?-10:8,
+            initialAffection:romantic?75:60,initialTrust:role==='enemy'?15:65,
+            note:snippet||prev.notes||`Bond established as ${activeRole}.`
+          }});
+        }
+      }
+      if(operations.length&&typeof queueCampaignEvent==='function'&&typeof processCampaignEvent==='function'){
+        const eventId=`gameplay:turn:${Math.max(0,Math.floor(Number(S.n)||0))}:narration-bonds`;
+        const queued=queueCampaignEvent(S,{id:eventId,type:'gameplay.narration.bonds',minute:Math.max(0,Number(S.t)||0),actorId:'character:protagonist',participantIds:['character:protagonist'],visibility:'private',consequence:{type:'gameplay.patch.batch',payload:{operations}}});
+        const processed=queued.ok?processCampaignEvent(S,eventId):queued;
+        if(processed.ok){
+          for(const entry of processed.result?.results||[]){
+            const result=entry.result||{};
+            if(entry.type==='relationship.bond_upsert'&&result.npcId&&!result.duplicate){
+              const label=`${result.name} (${result.role})`;
+              if(!updatedNames.includes(label))updatedNames.push(label);
+            }
           }
         }
+      }
+      // External entity writes are drained only after the campaign candidate commits.
+      for(const pending of [...(Array.isArray(S.entityWriteOutbox)?S.entityWriteOutbox:[])]){
+        try{await put('ents',{id:pending.id,type:pending.type||'npc',name:pending.name});S.entityWriteOutbox=S.entityWriteOutbox.filter(item=>item.id!==pending.id);}
+        catch(error){/* keep the durable outbox entry for a later retry */}
       }
 
       // A name mention alone is not a relationship event. Do not change affection,
