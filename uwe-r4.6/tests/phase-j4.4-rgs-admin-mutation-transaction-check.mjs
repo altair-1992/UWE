@@ -41,7 +41,7 @@ const cases=[
  ['rumour.retract',{rumourId:'rumour-1',actorCharacterId:'npc:a',reason:'withdrawn'}]
 ];
 for(const [type,payload] of cases){const out=handlers['gameplay.manual_rgs_mutation'](S,{id:'evt-'+type,minute:90,actorId:'character:protagonist',consequence:{payload:{type,payload}}});assert.equal(out.ok,true,type+' should route to its RGS operation');}
-assert.equal(calls.length,cases.length);
+assert.equal(calls.length,cases.length+1,'composite partnership update applies details and lifecycle as two domain journal operations');
 for(const [type,payload] of [
  ['house.upsert',{id:'house-a',name:'House A'}],
  ['title.upsert',{id:'title-a',houseId:'house-a',name:'Crown'}],
