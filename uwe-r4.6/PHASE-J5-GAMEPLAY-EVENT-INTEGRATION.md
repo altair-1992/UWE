@@ -81,8 +81,18 @@ Never persist arbitrary executable content, free-form handler names, provider cr
 - Do not treat Node tests as browser/device acceptance.
 - Do not activate experimental content packages by default.
 
+## Source audit correction — existing campaign event engine
+
+The source audit confirms J3 already owns the canonical cross-domain event lifecycle in `S.campaignEvents`, implemented by `engine/campaign-events.js`. J4 adds typed domain commands in `engine/campaign-command-handlers.js` and applies mixed gameplay batches through that transaction. J5 must extend and integrate these systems; it must **not** introduce a second gameplay-event ledger, dispatcher, queue or campaign state root.
+
+The canonical event record already supplies stable IDs, event type, minute, actor/participant IDs, visibility, causal references, preconditions, consequence payload and applied/rejected history. J5 should add only missing gameplay-specific semantics to this contract and preserve the specialized RGS and progression journals.
+
+J4.4 source is present on `src-r4.6`. Its audit records the typed migration of character, inventory, economy, location, progression, relationship, family, child, style, milestone and advantage-stage mutations, plus the post-commit entity-write outbox and manual social-editor transaction routing. The audit distinguishes implementation from acceptance: the latest narration-scanner changes and final persistence/reload paths must be checked against the actual branch head and CI evidence before J4.4 is declared fully accepted.
+
 ## Current checkpoint
 
-- J5 planning contract recorded on top of `src-r4.6`.
-- Runtime dispatcher, patch-schema changes, domain handlers and tests are **not yet implemented**.
-- Next: audit the current J4.4 source and test coverage on `src-r4.6`, then implement J5.1 without replacing existing systems.
+- J5 kickoff document committed on top of `src-r4.6`.
+- J3 canonical event engine and J4 typed command integration identified and audited.
+- No duplicate event ledger or dispatcher will be created.
+- J5.1 implementation must begin with a gap-based contract/test audit, then add only missing validation, gameplay-event types, integration hooks and regression tests.
+- Runtime J5 changes and J5 acceptance tests are **not yet implemented**.
