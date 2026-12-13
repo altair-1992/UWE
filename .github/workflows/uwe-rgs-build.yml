@@ -67,6 +67,9 @@ jobs:
           node tests/phase-i6-starting-situation-renderer-check.mjs
           node tests/phase-i6-starting-situation-validation-check.mjs
           node tests/phase-i6-starting-situation-persistence-check.mjs
+      - name: Run Phase I7 special advantage draft contracts
+        working-directory: uwe-r4.6
+        run: node tests/phase-i7-special-advantage-draft-check.mjs
       - name: Run grouped Phase I5 integration and simulation contracts
         working-directory: uwe-r4.6
         run: node tests/phase-i5-integration-simulation-contract-check.mjs
