@@ -443,6 +443,38 @@ function registerUweCampaignCommandHandlers() {
     const options={eventId:event.id,timestamp:Number(S.t)||event.minute||0,actorCharacterId:event.actorId||'character:protagonist',visibility:envelope.visibility||'private'};
     let result;
     switch(type){
+      case 'relationship.create': {
+        const from=campaignCommandText(p.fromCharacterId,180),to=campaignCommandText(p.toCharacterId,180),relationshipType=campaignCommandText(p.type,80);
+        if(!from||!to||from===to||!relationshipType)return {ok:false,reason:'invalid_relationship'};
+        const input={...p,id:campaignCommandText(p.id,180)||('relationship:'+event.id),fromCharacterId:from,toCharacterId:to,type:relationshipType,subtype:campaignCommandText(p.subtype,120),notes:campaignCommandText(p.notes,1200)};
+        result=['spouse','romantic','betrothed'].includes(relationshipType)&&typeof rgsCreatePartnership==='function'
+          ?rgsCreatePartnership(S,{...input,kind:relationshipType==='spouse'?'marriage':relationshipType==='betrothed'?'betrothal':'romantic',arrangement:'unspecified',secrecy:p.secrecy||{level:'private'},legalRecognition:'unknown',culturalRecognition:'unknown',status:'active'},options)
+          :rgsCreateRelationship(S,input,options);
+        break;
+      }
+      case 'relationship.update': {
+        const id=campaignCommandText(p.relationshipId,180),changes=p.changes;
+        if(!id||!changes||typeof changes!=='object'||Array.isArray(changes))return {ok:false,reason:'invalid_relationship_update'};
+        const clean={};for(const key of ['notes','subtype','status','secrecy','publicRecognition','partnership','type'])if(Object.prototype.hasOwnProperty.call(changes,key))clean[key]=changes[key];
+        if(!Object.keys(clean).length)return {ok:false,reason:'no_supported_relationship_changes'};
+        result=rgsUpdateRelationship(S,id,clean,options);break;
+      }
+      case 'relationship.end':
+        result=rgsEndRelationship(S,p.relationshipId,options);break;
+      case 'relationship.partnership_status':
+        if(!['separated','former','annulled'].includes(p.status))return {ok:false,reason:'invalid_partnership_status'};
+        result=rgsChangePartnershipStatus(S,p.relationshipId,p.status,{...options,reason:campaignCommandText(p.reason,500)});break;
+      case 'parentage.create':
+        result=rgsCreateParentage(S,{...p,id:campaignCommandText(p.id,180)||('parentage:'+event.id)},{...options,visibility:p.visibility||'private'});break;
+      case 'parentage.update': {
+        const id=campaignCommandText(p.parentageId,180),changes=p.changes;
+        if(!id||!changes||typeof changes!=='object'||Array.isArray(changes))return {ok:false,reason:'invalid_parentage_update'};
+        const clean={};for(const key of ['notes','secrecy','certainty'])if(Object.prototype.hasOwnProperty.call(changes,key))clean[key]=changes[key];
+        if(!Object.keys(clean).length)return {ok:false,reason:'unsupported_parentage_update'};
+        result=rgsUpdateParentage(S,id,clean,options);break;
+      }
+      case 'parentage.end':
+        result=rgsEndParentage(S,p.parentageId,options);break;
       case 'knowledge.set':
         result=rgsSetKnowledge(S,p,{timestamp:options.timestamp});break;
       case 'evidence.record':
@@ -477,7 +509,7 @@ function registerUweCampaignCommandHandlers() {
         result=rgsAssessSuccession(S,p.input||p,p.policy||{},options);break;
       default:return {ok:false,reason:'unsupported_rgs_mutation'};
     }
-    return result?.ok?{ok:true,applied:!result.duplicate,duplicate:!!result.duplicate,recordId:result.evidence?.id||result.rumour?.id||result.claim?.id||result.record?.id||p.id||''}:{ok:false,reason:result?.reason||'rgs_mutation_failed'};
+    return result?.ok?{ok:true,applied:!result.duplicate,duplicate:!!result.duplicate,recordId:result.relationship?.id||result.parentage?.id||result.evidence?.id||result.rumour?.id||result.claim?.id||result.record?.id||result.house?.id||result.title?.id||result.assessment?.id||p.id||''}:{ok:false,reason:result?.reason||'rgs_mutation_failed'};
   });
   registerCampaignEventHandler('gameplay.manual_dynasty_mutation',(S,event)=>{
     const envelope=event.consequence.payload||{},type=campaignCommandText(envelope.type,100),p=envelope.payload&&typeof envelope.payload==='object'&&!Array.isArray(envelope.payload)?envelope.payload:{};
