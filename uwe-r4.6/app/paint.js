@@ -957,7 +957,7 @@ Enter JOIN or LEAVE:`, 'JOIN');
                 const processed = queued.ok ? processCampaignEvent(S, campaignEventId) : queued;
                 const updatedSim = normalizeWorldSimulation(S);
                 const savedEvent = updatedSim.events.find(item => item.id === e.id) || e;
-                const retryable = ['handler_error','invalid_cause_event','invalid_event_shape','missing_stable_event_id','event_not_due'].includes(processed.reason);
+                const retryable = ['handler_error','invalid_cause_event','invalid_event_shape','missing_stable_event_id','event_not_due','pending_event_limit_reached'].includes(processed.reason);
                 savedEvent.canonStatus = retryable ? 'unconfirmed' : 'confirmed';
                 savedEvent.confirmedAt = retryable ? null : (Number(S.t) || savedEvent.minute || 0);
                 const consequenceOutcome = processed.result || processed.event?.outcome || {};
