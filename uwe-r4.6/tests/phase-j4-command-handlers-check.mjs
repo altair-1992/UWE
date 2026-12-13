@@ -31,7 +31,7 @@ const operations=[
   {type:'character.resource_delta',payload:{resourceId:'stamina',delta:-5}},
   {type:'character.attribute_delta',payload:{attributeId:'strength',delta:2}},
   {type:'character.tension_delta',payload:{delta:10}},
-  {type:'atlas.place_register',payload:{name:'Greyhaven',parentId:'North March',visited:true,setCurrent:true}},
+  {type:'atlas.place_register',payload:{name:'Greyhaven',parentName:'North March',visited:true,setCurrent:true}},
   {type:'inventory.item_add',payload:{id:'item:compass',name:'Wayfarer Compass',category:'Tool',quantity:1}},
   {type:'inventory.technique_add',payload:{id:'technique:trail-sense',name:'Trail Sense',rank:'Adept',mastery:30}},
   {type:'economy.market_mood',payload:{mood:'volatile'}},
@@ -48,8 +48,12 @@ assert.equal(world.char.attrs.strength,12);
 assert.equal(world.char.tension,30);
 assert.equal(world.char.loc,'Greyhaven');
 assert.equal(world.atlas.currentPlaceId,'place:greyhaven');
+assert.equal(world.atlas.places['place:greyhaven'].parentId,'place:north-march');
 assert.equal(world.inventory.items[0].id,'item:compass');
+assert.equal(world.inventory.items[0].qty,1);
 assert.equal(world.inventory.techniques[0].id,'technique:trail-sense');
+assert.equal(world.inventory.techniques[0].kind,'Art');
+assert.equal(world.inventory.techniques[0].powerBonus,8);
 assert.equal(world.economy.marketMood,'volatile');
 assert.equal(world.economy.assets[0].incomePerCycle,10);
 assert.equal(world.rgs.relationshipsById['relationship:ally'].eventId,'event:gameplay-turn-50:op:9');
