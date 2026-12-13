@@ -48,3 +48,7 @@ Automated acceptance does not equal public release readiness. The following stil
 ## Decision
 
 **Beta 2 automated integration acceptance is closed on src-r4.6.** The branch has blocking RGS and H5 suites, Creation Studio/campaign launch regression, standalone smoke and native IndexedDB acceptance. It is an integration release-candidate baseline, not a claim that Android, live-provider, historical-owner-save or manual UI release gates are complete.
+
+## Final integrated artifact
+
+The labeled Beta 2 integration candidate was packaged by workflow `49070332629` from commit `af32a9ee`; artifact: `UWE-v2.0-beta2-Integration-RC-build` (ID `16658055418`). It contains the standalone HTML and source ZIP. This is an automated integration candidate, not a public release approval; the external gates above remain open.
