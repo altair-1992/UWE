@@ -73,6 +73,15 @@ assert.equal(thrown.reason,'handler_error');
 assert.equal(thrownHandler.counter,undefined,'thrown handler mutations must roll back');
 assert.equal(thrownHandler.campaignEvents.pending.length,1,'unexpected handler errors leave the event retryable');
 
+const normalized=makeState();
+normalized.campaignEvents={schemaVersion:0,revision:0,pending:[
+  {id:'duplicate',type:'test',minute:1,status:'pending',consequence:{type:'test.increment'}},
+  {id:'duplicate',type:'test',minute:2,status:'pending',consequence:{type:'test.increment'}}
+],history:[]};
+api.normalizeCampaignEventState(normalized);
+assert.equal(normalized.campaignEvents.schemaVersion,1);
+assert.equal(normalized.campaignEvents.pending.length,1,'normalization deduplicates stable IDs');
+assert.throws(()=>api.normalizeCampaignEventState({campaignEvents:{schemaVersion:2}}),/newer than this runtime supports/);
 const invalidState=makeState();
 invalidState.campaignEvents.history=[{id:'dup',type:'x',minute:1,status:'applied'}];
 invalidState.campaignEvents.pending=[{id:'dup',type:'x',minute:1,status:'pending'}];
