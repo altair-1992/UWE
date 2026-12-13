@@ -100,6 +100,28 @@ api.normalizeCampaignEventState(normalized);
 assert.equal(normalized.campaignEvents.schemaVersion,1);
 assert.equal(normalized.campaignEvents.pending.length,1,'normalization deduplicates stable IDs');
 assert.throws(()=>api.normalizeCampaignEventState({campaignEvents:{schemaVersion:2}}),/newer than this runtime supports/);
+const unknownHandlerState=makeState();
+api.queueCampaignEvent(unknownHandlerState,{id:'event:unknown-handler',type:'unknown',minute:50,consequence:{type:'not.registered'}});
+const unknownHandler=api.processCampaignEvent(unknownHandlerState,'event:unknown-handler');
+assert.equal(unknownHandler.reason,'handler_not_found');
+const unknownDuplicate=api.processCampaignEvent(unknownHandlerState,'event:unknown-handler');
+assert.equal(unknownDuplicate.ok,false);
+assert.equal(unknownDuplicate.status,'rejected');
+
+const persistenceState=makeState();
+api.queueCampaignEvent(persistenceState,{id:'event:persist-cause',type:'story.beat',minute:40,visibility:'public',consequence:{type:'test.noop'}});
+api.processCampaignEvent(persistenceState,'event:persist-cause',{'test.noop':()=>({ok:true})});
+api.queueCampaignEvent(persistenceState,{id:'event:persist-pending',type:'story.pending',minute:55,actorId:'character:protagonist',participantIds:['npc1'],visibility:'secret',visibleToCharacterIds:['character:spy'],causeEventIds:['event:persist-cause'],consequence:{type:'test.increment',payload:{by:1}}});
+const persisted=JSON.parse(JSON.stringify(persistenceState));
+api.normalizeCampaignEventState(persisted);
+assert.equal(persisted.campaignEvents.history[0].id,'event:persist-cause');
+assert.equal(persisted.campaignEvents.history[0].status,'applied');
+assert.equal(persisted.campaignEvents.pending[0].id,'event:persist-pending');
+assert.equal(persisted.campaignEvents.pending[0].visibility,'secret');
+assert.equal(persisted.campaignEvents.pending[0].causeEventIds[0],'event:persist-cause');
+assert.equal(persisted.campaignEvents.revision,persistenceState.campaignEvents.revision);
+assert.equal(contract(persisted).valid,true,'campaign event queue and history survive JSON save/load normalization');
+
 const invalidState=makeState();
 invalidState.campaignEvents.history=[{id:'dup',type:'x',minute:1,status:'applied'}];
 invalidState.campaignEvents.pending=[{id:'dup',type:'x',minute:1,status:'pending'}];
@@ -121,4 +143,5 @@ assert.ok(read('engine/state.js').includes('normalizeCampaignEventState(s)'),'ca
 console.log('PASS J3 campaign event queue: stable IDs, duplicate suppression, validated causal references and visibility projections');
 console.log('PASS J3 consequence application: preconditions, idempotency, world-simulation handler and applied/rejected history');
 console.log('PASS J3 consequence isolation: rejected or throwing handlers cannot leak partial mutations');
-console.log('PASS J3 canonical event state contract validates lifecycle collections without mutating state');
+console.log('PASS J3 canonical event state contract validates lifecycle collections without mutating state
+console.log('PASS J3 pending and applied events survive campaign aggregate save/load normalization');');
