@@ -108,10 +108,22 @@ function registerUweCampaignCommandHandlers() {
     if(profile!==undefined)dossier.characterProfile=profile;
     if(development!==undefined)dossier.development=development;
     if(typeof updates.name==='string'&&S.rel?.[id])S.rel[id].name=updates.name;
+    if(typeof updates.status==='string'){
+      if(S.rel?.[id])S.rel[id].status=updates.status;
+      if(updates.status==='Archived'){
+        if(!Array.isArray(dossier.archiveHistory))dossier.archiveHistory=[];
+        const archivedAtMinute=Math.max(0,Math.floor(Number(event.minute)||0)),archiveEventId=String(event.id||'');
+        if(!dossier.archiveHistory.some(item=>item?.eventId===archiveEventId)){
+          dossier.archiveHistory.push({eventId:archiveEventId,minute:archivedAtMinute,previousStatus:'Active'});
+          dossier.archiveHistory=dossier.archiveHistory.slice(-20);
+        }
+        dossier.archivedAtMinute=archivedAtMinute;dossier.archivedEventId=archiveEventId;
+      }else if(dossier.status!=='Archived'){delete dossier.archivedAtMinute;delete dossier.archivedEventId;}
+    }
     const sim=S.worldSim&&typeof S.worldSim==='object'?S.worldSim:(S.worldSim={});
     if(!sim.npcProfiles||typeof sim.npcProfiles!=='object')sim.npcProfiles={};
     const prior=sim.npcProfiles[id]||{};
-    sim.npcProfiles[id]={...prior,goal:dossier.ambition||prior.goal||'',faction:dossier.faction||prior.faction||''};
+    sim.npcProfiles[id]={...prior,goal:dossier.ambition||prior.goal||'',faction:dossier.faction||prior.faction||'',archived:dossier.status==='Archived'};
     return {ok:true,applied:true,npcId:id,updatedFields:Object.keys(updates)};
   });
   registerCampaignEventHandler('npc.development_update',(S,event)=>{

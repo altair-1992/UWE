@@ -1,0 +1,11 @@
+import fs from 'node:fs';import path from 'node:path';import vm from 'node:vm';import assert from 'node:assert/strict';import {fileURLToPath} from 'node:url';
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..'),handlers={};
+const context={console,JSON,Math,Number,String,Object,Array,Set,Map,registerCampaignEventHandler:(type,fn)=>{handlers[type]=fn;},formatClock:(_S,minute)=>`Minute ${minute}`};vm.createContext(context);
+vm.runInContext(fs.readFileSync(path.join(root,'engine/campaign-command-handlers.js'),'utf8'),context);
+const state={t:80,npcRecords:{'npc:mina':{id:'npc:mina',name:'Mina',status:'Active'}},rel:{'npc:mina':{name:'Mina',status:'Active',role:'friend'}},worldSim:{npcProfiles:{'npc:mina':{goal:'Explore'}}}};
+const archive=handlers['npc.dossier_update'](state,{id:'archive-1',minute:80,consequence:{payload:{npcId:'npc:mina',updates:{status:'Archived'}}}});
+assert.equal(archive.ok,true);assert.equal(state.npcRecords['npc:mina'].status,'Archived');assert.equal(state.npcRecords['npc:mina'].archivedAtMinute,80);assert.equal(state.rel['npc:mina'].status,'Archived');assert.equal(state.worldSim.npcProfiles['npc:mina'].archived,true);assert.equal(state.npcRecords['npc:mina'].name,'Mina');
+const reactivate=handlers['npc.dossier_update'](state,{id:'reactivate-1',minute:90,consequence:{payload:{npcId:'npc:mina',updates:{status:'Active'}}}});
+assert.equal(reactivate.ok,true);assert.equal(state.npcRecords['npc:mina'].status,'Active');assert.equal(state.worldSim.npcProfiles['npc:mina'].archived,false);assert.equal(state.npcRecords['npc:mina'].archiveHistory.length,1);
+const source=fs.readFileSync(path.join(root,'app/npc-social-editor.js'),'utf8');assert.match(source,/Archived/);assert.match(source,/options:\['Active','Missing','Retired','Deceased','Unknown','Archived'\]/);
+console.log('PASS J4.4 NPC archive is a reversible status transition with preserved dossier and archive history');

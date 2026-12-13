@@ -144,7 +144,7 @@
           ['faction', 'Faction / organization:', dossier.faction],
           ['location', 'Current known location:', dossier.location],
           ['history', 'Important personal history:', dossier.history],
-          ['status', 'Current status (Active, Missing, Retired, Dead, Unknown, etc.):', dossier.status || 'Active']
+          ['status', 'Current status (Active, Missing, Retired, Deceased, Unknown, Archived):', dossier.status || 'Active']
         ];
         const updates = {};
         // One in-app form with every field instead of a chain of 12 separate prompts.
@@ -152,7 +152,7 @@
         const configuredGenderChoices=this.state.worldConfig?.genderOptions||this.state.worldConfig?.characterOptions?.genderOptions||[];
         const genderChoices=[...(Array.isArray(configuredGenderChoices)?configuredGenderChoices:[]).map(String),'Unspecified','Woman','Man','Non-binary','Other','Prefer not to say',dossier.gender].filter(Boolean);
         const speciesChoices=[{value:'',label:'Unspecified'},...Object.values(UWE_SPECIES_LIBRARY).map(item=>({value:item.id,label:item.name})),...(dossier.species&&!UWE_SPECIES_LIBRARY[dossier.species]?[{value:dossier.species,label:dossier.species}]:[])];
-        const formAnswers = await uiForm(`${dossier.name} — Dossier`, fields.map(([key, label, value]) => ({ key, label, value: value ?? '', multiline: !short.has(key), ...(key==='gender'?{options:[...new Set(genderChoices)]}:key==='species'?{options:speciesChoices,optionDescriptions:Object.fromEntries(Object.values(UWE_SPECIES_LIBRARY).map(item=>[item.id,item.description])),description:'Custom species. Define lineage and appearance details in the character profile.'}:{}) })));
+        const formAnswers = await uiForm(`${dossier.name} — Dossier`, fields.map(([key, label, value]) => ({ key, label, value: value ?? '', multiline: !short.has(key), ...(key==='status'?{options:['Active','Missing','Retired','Deceased','Unknown','Archived']}:key==='gender'?{options:[...new Set(genderChoices)]}:key==='species'?{options:speciesChoices,optionDescriptions:Object.fromEntries(Object.values(UWE_SPECIES_LIBRARY).map(item=>[item.id,item.description])),description:'Custom species. Define lineage and appearance details in the character profile.'}:{}) })));
         if (!formAnswers) return;
         for (const [key] of fields) {
           const answer = String(formAnswers[key] ?? '');
