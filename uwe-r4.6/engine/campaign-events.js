@@ -148,7 +148,7 @@ function processCampaignEvent(S,eventId,handlers=UWE_CAMPAIGN_EVENT_HANDLERS) {
 }
 function processDueCampaignEvents(S,handlers=UWE_CAMPAIGN_EVENT_HANDLERS,limit=50) {
   const state=normalizeCampaignEventState(S),now=Math.max(0,Number(S?.t)||0),max=Math.max(1,Math.min(200,Math.floor(Number(limit)||50)));
-  const due=state.pending.filter(event=>Number(event.minute)<=now).sort((a,b)=>Number(a.minute)-Number(b.minute)||String(a.id).localeCompare(String(b.id))).slice(0,max);
+  const due=state.pending.filter(event=>Number(event.minute)<=now).sort((a,b)=>{const minuteOrder=Number(a.minute)-Number(b.minute);if(minuteOrder)return minuteOrder;const left=String(a.id),right=String(b.id);return left<right?-1:left>right?1:0;}).slice(0,max);
   const results=due.map(event=>processCampaignEvent(S,event.id,handlers));
   return {
     processed:results.filter(result=>result.ok&&!result.duplicate).length,
