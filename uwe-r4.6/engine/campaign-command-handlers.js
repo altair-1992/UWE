@@ -550,6 +550,20 @@ function registerUweCampaignCommandHandlers() {
       return {ok:true,applied:true,skillId,level:result.track.level,advanced:result.advanced};
     }catch(error){return {ok:false,reason:String(error?.message||'skill_practice_failed').slice(0,180)};}
   });
+  // Post-turn progression is a single canonical event. The candidate-state
+  // dispatcher makes technique mastery, skill practice, achievements and stage
+  // breakthroughs atomic and replay-safe with the rest of the turn.
+  registerCampaignEventHandler('gameplay.post_turn.progression',(S,event)=>{
+    const payload=event?.consequence?.payload||{},log=[],progressionEvents=[];
+    if(payload.allowPractice===true){
+      if(typeof trainTechniques==='function')trainTechniques(S,String(payload.input||''),log);
+      if(typeof recordUweGameplaySkillPractice==='function'){
+        progressionEvents.push(...recordUweGameplaySkillPractice(S,String(payload.input||''),log));
+      }
+    }
+    if(typeof checkPromotion==='function')checkPromotion(S,log);
+    return {ok:true,applied:true,log,progressionEvents};
+  });
   registerCampaignEventHandler('gameplay.patch.batch',(S,event)=>{
     const operations=event?.consequence?.payload?.operations;
     if(!Array.isArray(operations)||!operations.length||operations.length>160)return {ok:false,reason:'invalid_operation_batch'};
