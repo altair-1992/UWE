@@ -324,42 +324,115 @@ function transitionCreationDraft(raw, fromPreset, toPreset, nextVariantId = 'Sta
 // are required to resolve to a declared party member.
 function validateStartingSituationDraft(draft) {
   const issues = [];
-  if (!draft || typeof draft !== 'object') return issues;
-  const companions = Array.isArray(draft.companions) ? draft.companions : [];
-  const players = Array.isArray(draft.additionalPlayerCharacters) ? draft.additionalPlayerCharacters : [];
-  const knownPartyIds = new Set(['character:protagonist', ...companions, ...players]
-    .map(item => typeof item === 'string' ? item : item?.id)
-    .filter(Boolean).map(String));
-  const affiliations = Array.isArray(draft.characterAffiliations) ? draft.characterAffiliations : [];
-  const affiliationNames = new Set();
-  for (let index = 0; index < affiliations.length; index += 1) {
-    const item = affiliations[index];
-    if (!item || typeof item !== 'object' || Array.isArray(item)) {
-      issues.push({level:'error',code:'starting.affiliation.record',message:`Affiliation ${index + 1} must be a record.`});
-      continue;
+  if (!draft || typeof draft !== 'object' || Array.isArray(draft)) return issues;
+  const add = (level, code, message) => issues.push({level,code,message});
+  const readRecords = (key, label) => {
+    const value = draft[key];
+    if (value === undefined || value === null) return [];
+    if (!Array.isArray(value)) {
+      add('error',`starting.${key}.array`,`${label} must be a list of records.`);
+      return [];
     }
-    const name = String(item.name || '').trim();
-    const hasDetails = ['type','role','status','loyalty','notes'].some(key => String(item[key] || '').trim());
-    if (!name && hasDetails) issues.push({level:'error',code:'starting.affiliation.name',message:`Give affiliation ${index + 1} an organization or group name, or remove the empty record.`});
+    value.forEach((item,index) => {
+      if (!item || typeof item !== 'object' || Array.isArray(item)) {
+        add('error',`starting.${key}.record`,`${label} ${index+1} must be a record.`);
+      }
+    });
+    return value.filter(item => item && typeof item === 'object' && !Array.isArray(item));
+  };
+  const checkUniqueIds = (records, code, label) => {
+    const seen = new Set();
+    records.forEach((item,index) => {
+      const id=String(item.id||'').trim();
+      if (!id) return;
+      if (seen.has(id)) add('error',code,`${label} contains a duplicate record ID: ${id}.`);
+      seen.add(id);
+    });
+  };
+
+  const companions = readRecords('companions','Companion');
+  const players = readRecords('additionalPlayerCharacters','Additional player character');
+  checkUniqueIds(companions,'starting.party.duplicate_id','Starting party');
+  checkUniqueIds(players,'starting.party.duplicate_id','Starting party');
+  const partyIds = new Set();
+  for (const [label,records] of [['Companion',companions],['Additional player character',players]]) {
+    records.forEach((item,index) => {
+      const id=String(item.id||'').trim();
+      if (!id) add('error','starting.party.id',`${label} ${index+1} needs a stable character ID.`);
+      else if (partyIds.has(id)) add('error','starting.party.duplicate_id',`Starting party character ID ${id} is declared more than once.`);
+      else partyIds.add(id);
+      const name=String(item.identity?.name||item.name||'').trim();
+      if (!name) add('warning','starting.party.name',`${label} ${index+1} has no display name yet.`);
+    });
+  }
+  const knownPartyIds = new Set(['character:protagonist',...partyIds]);
+  const affiliations = readRecords('characterAffiliations','Affiliation');
+  checkUniqueIds(affiliations,'starting.affiliation.duplicate_id','Affiliations');
+  const affiliationNames = new Set();
+  for (let index=0;index<affiliations.length;index+=1) {
+    const item=affiliations[index],name=String(item.name||'').trim();
+    const hasDetails=['type','role','status','loyalty','notes'].some(key=>String(item[key]||'').trim());
+    if (!name && hasDetails) add('error','starting.affiliation.name',`Give affiliation ${index+1} an organization or group name, or remove the empty record.`);
     if (name) {
-      const key = name.toLocaleLowerCase();
-      if (affiliationNames.has(key)) issues.push({level:'warning',code:'starting.affiliation.duplicate',message:`“${name}” appears more than once in starting affiliations.`});
+      const key=name.toLocaleLowerCase();
+      if (affiliationNames.has(key)) add('warning','starting.affiliation.duplicate',`“${name}” appears more than once in starting affiliations.`);
       affiliationNames.add(key);
     }
   }
-  const relationships = Array.isArray(draft.protagonistRelationships) ? draft.protagonistRelationships : [];
+
+  const relationships = readRecords('protagonistRelationships','Starting relationship');
+  checkUniqueIds(relationships,'starting.relationship.duplicate_id','Starting relationships');
   const relationshipTargets = new Set();
-  for (let index = 0; index < relationships.length; index += 1) {
-    const item = relationships[index];
-    if (!item || typeof item !== 'object') continue;
-    const targetId = String(item.targetCharacterId || '').trim();
-    if (targetId && !knownPartyIds.has(targetId)) {
-      issues.push({level:'error',code:'starting.relationship.target',message:`Starting relationship ${index + 1} refers to an undeclared party character (${targetId}). Add that character or clear the target reference.`});
-    }
-    if (targetId && relationshipTargets.has(targetId)) issues.push({level:'warning',code:'starting.relationship.duplicate',message:`More than one protagonist relationship targets ${targetId}; review for duplicates.`});
+  relationships.forEach((item,index) => {
+    const targetId=String(item.targetCharacterId||'').trim();
+    if (targetId && !knownPartyIds.has(targetId)) add('error','starting.relationship.target',`Starting relationship ${index+1} refers to an undeclared party character (${targetId}). Add that character or clear the target reference.`);
+    if (targetId && relationshipTargets.has(targetId)) add('warning','starting.relationship.duplicate',`More than one protagonist relationship targets ${targetId}; review for duplicates.`);
     if (targetId) relationshipTargets.add(targetId);
-    if (!targetId && !String(item.name || '').trim()) issues.push({level:'error',code:'starting.relationship.identity',message:`Starting relationship ${index + 1} needs either a party target or a person’s name.`});
+    if (!targetId && !String(item.name||'').trim()) add('error','starting.relationship.identity',`Starting relationship ${index+1} needs either a party target or a person’s name.`);
+    if (targetId==='character:protagonist') add('error','starting.relationship.self',`Starting relationship ${index+1} cannot target the protagonist itself.`);
+  });
+
+  const resources=draft.characterResources;
+  if (resources!==undefined && resources!==null && (typeof resources!=='object'||Array.isArray(resources))) {
+    add('error','starting.resources.record','Starting resources must be a structured record.');
+  } else if (resources && resources.entries!==undefined && !Array.isArray(resources.entries)) {
+    add('error','starting.resources.entries','Starting resource entries must be a list.');
+  } else {
+    const entries=Array.isArray(resources?.entries)?resources.entries:[];
+    const resourceIds=new Set(),resourceNames=new Set();
+    const allowedKinds=new Set(['currency','asset','possession','information']);
+    entries.forEach((item,index)=>{
+      if (!item||typeof item!=='object'||Array.isArray(item)) {
+        add('error','starting.resources.record',`Starting resource ${index+1} must be a record.`);
+        return;
+      }
+      const name=String(item.name||'').trim(),id=String(item.id||'').trim(),kind=String(item.kind||'').trim();
+      if (!name) add('error','starting.resources.name',`Starting resource ${index+1} needs a name.`);
+      else {
+        const key=name.toLocaleLowerCase();
+        if (resourceNames.has(key)) add('warning','starting.resources.duplicate_name',`Starting resource “${name}” appears more than once.`);
+        resourceNames.add(key);
+      }
+      if (id) {
+        if (resourceIds.has(id)) add('error','starting.resources.duplicate_id',`Starting resources contain duplicate ID ${id}.`);
+        resourceIds.add(id);
+      }
+      if (kind && !allowedKinds.has(kind)) add('error','starting.resources.kind',`Starting resource ${index+1} has unsupported kind “${kind}”.`);
+      const quantity=Number(item.quantity??1);
+      if (!Number.isFinite(quantity)||quantity<0) add('error','starting.resources.quantity',`Quantity for starting resource ${index+1} must be a non-negative number.`);
+      if (kind==='currency') {
+        const amount=Number(String(item.amount??'').replace(/,/g,''));
+        if (item.amount===''||item.amount===undefined||!Number.isFinite(amount)||amount<0) add('error','starting.resources.amount',`Currency resource ${index+1} needs a non-negative numeric amount.`);
+      }
+      if (kind==='asset') {
+        for (const field of ['income','upkeep']) {
+          if (item[field]!==undefined&&item[field]!==''&&(!Number.isFinite(Number(item[field]))||Number(item[field])<0)) add('error',`starting.resources.${field}`,`${field==='income'?'Income':'Upkeep'} for starting asset ${index+1} must be a non-negative number.`);
+        }
+      }
+    });
   }
+  if (String(draft.factionRank||'').trim()&&!String(draft.factionName||'').trim()) add('warning','starting.faction.rank_without_name','A starting faction rank is set without a faction name.');
+  if (String(draft.place||'').trim()&&!String(draft.region||'').trim()) add('warning','starting.location.place_without_region','A starting place is set without a region; confirm that the place name is unambiguous.');
   return issues;
 }
 
