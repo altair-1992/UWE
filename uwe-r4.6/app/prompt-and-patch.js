@@ -224,6 +224,10 @@
           if (Array.isArray(parsedPatch.bonds)) for (const bond of parsedPatch.bonds) {
             if(bond?.name)patchOperations.push({type:'relationship.bond_upsert',payload:{name:bond.name,role:bond.role,stance:bond.stance,affectionDelta:bond.affectionDelta,trustDelta:bond.trustDelta,note:bond.note,family:bond.family}});
           }
+          if (Array.isArray(parsedPatch.children)) for (const child of parsedPatch.children) {
+            const name=typeof child==='string'?child:child?.name;
+            if(name)patchOperations.push({type:'family.child_add',payload:{name,age:child?.age,aptitude:child?.aptitude}});
+          }
           if (parsedPatch.cheat?.stage) patchOperations.push({type:'character.cheat_stage_advance',payload:{stage:parsedPatch.cheat.stage}});
           if (parsedPatch.cheat?.note) patchOperations.push({type:'character.milestone_add',payload:{title:`Cheat: ${S.char?.cheat?.name||S.char?.cheat?.type||'Hidden Gift'}`,detail:parsedPatch.cheat.note}});
           if (Array.isArray(parsedPatch.milestones)) for (const milestone of parsedPatch.milestones) {
@@ -255,26 +259,13 @@
                 else if(entry.type==='inventory.technique_add'&&!result.duplicate)log.push(`art:+${result.name}`);
                 else if(entry.type==='economy.market_mood')log.push(`market:${result.mood}`);
                 else if(entry.type==='relationship.bond_upsert'&&!result.duplicate)log.push(`bond:${result.name}(${result.role})`);
+                else if(entry.type==='family.child_add'&&!result.duplicate)log.push(`child:+${result.name}`);
               }
-              for(const entry of processed.result?.results||[])if(entry.type==='relationship.bond_upsert'&&entry.result?.npcId)flagNameClash(entry.result.name,entry.result.npcId);
+              for(const entry of processed.result?.results||[]){if(entry.type==='relationship.bond_upsert'&&entry.result?.npcId)flagNameClash(entry.result.name,entry.result.npcId);else if(entry.type==='family.child_add'&&entry.result?.childId)flagNameClash(entry.result.name,entry.result.childId);}
             }
           }
           if(patchAccepted){
           for(const pending of [...(Array.isArray(S.entityWriteOutbox)?S.entityWriteOutbox:[])]){try{await put('ents',{id:pending.id,type:pending.type||'npc',name:pending.name});S.entityWriteOutbox=S.entityWriteOutbox.filter(item=>item.id!==pending.id);}catch(error){log.push(`entity:pending:${pending.id}`);}}
-          if (Array.isArray(parsedPatch.children)) {
-            for (const ch of parsedPatch.children) {
-              const cName = cleanLabel(typeof ch === 'string' ? ch : ch?.name, 100);
-              if (cName && !S.family.children.some(x => String(x?.name || '').toLowerCase() === cName.toLowerCase())) {
-                flagNameClash(cName, '');
-                S.family.children.push({
-                  name: cName,
-                  age: Number(ch?.age) || 0,
-                  aptitude: String(ch?.aptitude || 'Awakening')
-                });
-                log.push(`child:+${cName}`);
-              }
-            }
-          }
           if (Array.isArray(parsedPatch.nextChoices) && parsedPatch.nextChoices.length) {
             S.nextChoices = parsedPatch.nextChoices
               .map(x => String(x || '').trim())
