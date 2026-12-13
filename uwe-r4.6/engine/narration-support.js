@@ -122,7 +122,6 @@
     // regex-detects bonds/spouses in the text and updates S.rel
     async function syncRelationshipsFromTurn(S, userInput, narrativeText) {
       if (!S || typeof S !== 'object') return [];
-      if (!S.rel || typeof S.rel !== 'object') S.rel = {};
       const combined = `${String(userInput || '')}\n${String(narrativeText || '')}`;
       const updatedNames = [];
 
