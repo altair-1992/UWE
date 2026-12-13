@@ -16,9 +16,10 @@ function normalizeCampaignStateVersion(state) {
     function getAge(S) {
       const c = S?.char;
       if (!c) return 0;
-      const W = getWorld(S);
-      const mpy = (W.calendar?.minutesPerDay || 1440) * (W.calendar?.daysPerYear || 365);
-      const elapsedYears = Math.max(0, ((Number(S.t) || 0) - (Number(c.t0) || 0)) / mpy);
+      const elapsedMinutes = Math.max(0, (Number(S.t) || 0) - (Number(c.t0) || 0));
+      const elapsedYears = typeof uweCalendarElapsedYears === 'function'
+        ? uweCalendarElapsedYears(elapsedMinutes, S)
+        : elapsedMinutes / (1440 * 365);
       return Math.floor((Number(c.age0) || 18) + elapsedYears);
     }
 
