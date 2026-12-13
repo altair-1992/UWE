@@ -99,6 +99,11 @@ function validateUweCreationExtension(raw, kind='advantage') {
   if(kind==='advantage'&&!['knowledge','talent','physiology','spiritual','equipment','authority','system','economic','social','unique','temporal','companion'].includes(raw.category)) issues.push('Unsupported advantage category.');
   if(kind==='narrative'&&(!Array.isArray(raw.tags)||raw.tags.length>20)) issues.push('Narrative tags must be an array of at most 20 items.');
   if(raw.effects!==undefined&&(!Array.isArray(raw.effects)||raw.effects.length>UWE_CREATION_EXTENSION_LIMITS.effects||raw.effects.some(e=>!e||typeof e!=='object'||Array.isArray(e)))) issues.push('Effects must be bounded data-only objects.');
+  for(const key of ['requires','conflictsWith']) if(raw[key]!==undefined&&(!Array.isArray(raw[key])||raw[key].length>40||raw[key].some(id=>typeof id!=='string'||!/^[a-z][a-z0-9_]{1,119}$/.test(id)))) issues.push(`${key} must be a bounded list of stable advantage IDs.`);
+  if(raw.compatibleWorlds!==undefined&&raw.compatibleWorlds!=='*'&&(!Array.isArray(raw.compatibleWorlds)||raw.compatibleWorlds.length>40||raw.compatibleWorlds.some(id=>typeof id!=='string'||id.length>100))) issues.push('compatibleWorlds must be * or a bounded list of world IDs.');
+  if(raw.growthStages!==undefined&&(!Array.isArray(raw.growthStages)||raw.growthStages.length>20||raw.growthStages.some(stage=>typeof stage!=='string'||stage.length>80))) issues.push('growthStages must be a bounded list of stage names.');
+  if(raw.maxInstances!==undefined&&(!Number.isInteger(Number(raw.maxInstances))||Number(raw.maxInstances)<1||Number(raw.maxInstances)>100)) issues.push('maxInstances must be an integer from 1 to 100.');
+  if(raw.costs!==undefined&&(!Array.isArray(raw.costs)||raw.costs.length>20||raw.costs.some(cost=>!cost||typeof cost!=='object'||Array.isArray(cost)||!String(cost.resourceId||cost.name||'').trim()||!Number.isFinite(Number(cost.amount))||Number(cost.amount)<0))) issues.push('Costs must be bounded records with a resource name/ID and a non-negative numeric amount.');
   if(raw.creationFields!==undefined){if(!Array.isArray(raw.creationFields)||raw.creationFields.length>UWE_CREATION_EXTENSION_LIMITS.fields) issues.push('creationFields must be a bounded array.');else for(const f of raw.creationFields){const v=validateUweCreationField(f);if(!v.valid)issues.push(...v.issues);}}
   return {valid:issues.length===0,issues};
 }
@@ -115,7 +120,8 @@ function registerUweCustomNarrativeProfile(raw) {
 function getUweAdaptiveCreationSelection(draft={}, preset={}) {
   const composition=draft.worldComposition&&typeof draft.worldComposition==='object'?draft.worldComposition:{};
   const progression=composition.progression&&typeof composition.progression==='object'?composition.progression:{};
-  const advantageIds=[draft.cheat?.advantageId].filter(Boolean);
+  const advantageIds=[...(Array.isArray(draft.specialAdvantages)?draft.specialAdvantages.map(item=>String(item?.definitionId||'')).filter(Boolean):[])];
+  if(draft.cheat?.enabled&&draft.cheat.advantageId&&!advantageIds.includes(String(draft.cheat.advantageId))) advantageIds.push(String(draft.cheat.advantageId));
   return {
     worldId:String(draft.worldFoundationId|| (typeof foundationIdForWorld==='function'?foundationIdForWorld(preset,draft):'custom') || 'custom'),
     modifierIds:Array.isArray(composition.modifiers)?composition.modifiers:[],
@@ -141,6 +147,56 @@ function resolveUweAdaptiveCreationFields(selection={}) {
   const seen=new Set(),resolved=[],issues=[];
   for(const raw of fields){const v=validateUweCreationField(raw);if(!v.valid){issues.push(...v.issues.map(message=>({severity:'error',message,fieldId:raw?.id||''})));continue;}if(seen.has(raw.id)){issues.push({severity:'warning',message:`Duplicate adaptive field '${raw.id}' was merged; the first definition wins.`,fieldId:raw.id});continue;}seen.add(raw.id);resolved.push({...raw,source:raw.source||'foundation'});}
   return {valid:!issues.some(x=>x.severity==='error'),worldId,fields:resolved,sources,issues,groups:[...new Set(resolved.map(f=>f.group||'general'))]};
+}
+
+
+function validateUweSpecialAdvantageSelection(draft={}, preset={}) {
+  const issues=[];
+  const add=(level,code,message)=>issues.push({level,code,message});
+  const records=draft.specialAdvantages;
+  if(records!==undefined&&!Array.isArray(records)){add('error','advantages.collection','Special advantages must be a list.');return issues;}
+  const selected=Array.isArray(records)?records:[];
+  const definitions={...UWE_SPECIAL_ADVANTAGES};
+  const seenRecordIds=new Set(),seenDefinitionIds=new Set(),counts=new Map();
+  selected.forEach((record,index)=>{
+    if(!record||typeof record!=='object'||Array.isArray(record)){add('error','advantages.record',`Special advantage ${index+1} must be a record.`);return;}
+    const recordId=String(record.id||'').trim(),definitionId=String(record.definitionId||'').trim();
+    if(!recordId)add('error','advantages.id',`Special advantage ${index+1} needs a stable selection ID.`);
+    else if(seenRecordIds.has(recordId))add('error','advantages.duplicate_id',`Special advantage selection ID ${recordId} is duplicated.`);
+    seenRecordIds.add(recordId);
+    if(!definitionId){add('error','advantages.definition_id',`Special advantage ${index+1} must reference a registered or embedded custom definition.`);return;}
+    if(seenDefinitionIds.has(definitionId))add('error','advantages.duplicate_definition',`Advantage definition ${definitionId} is selected more than once.`);
+    seenDefinitionIds.add(definitionId);counts.set(definitionId,(counts.get(definitionId)||0)+1);
+    let definition=definitions[definitionId];
+    if(record.customDefinition){
+      const custom=record.customDefinition;
+      const validation=validateUweCreationExtension(custom,'advantage');
+      if(!validation.valid)add('error','advantages.custom_definition',`Custom advantage ${definitionId}: ${validation.issues.join(' ')}`);
+      else if(String(custom.id)!==definitionId)add('error','advantages.custom_definition_id',`Embedded custom advantage ID must match ${definitionId}.`);
+      else definition=custom;
+    }
+    if(!definition){add('error','advantages.unknown_definition',`Unknown special advantage definition: ${definitionId}.`);return;}
+    if(!String(record.name||definition.name||'').trim())add('error','advantages.name',`Special advantage ${definitionId} needs a display name.`);
+    if(record.overrides!==undefined&&(!record.overrides||typeof record.overrides!=='object'||Array.isArray(record.overrides)))add('error','advantages.overrides',`Overrides for ${definitionId} must be a key/value object.`);
+    const stages=Array.isArray(definition.growthStages)?definition.growthStages:(Array.isArray(definition.stages)?definition.stages:[]);
+    const stage=String(record.startingStage||'').trim();
+    if(stage&&stages.length&&!stages.includes(stage))add('error','advantages.stage',`Starting stage “${stage}” is not defined for ${definition.name||definitionId}.`);
+    if(definition.maxInstances!==undefined&&counts.get(definitionId)>Number(definition.maxInstances))add('error','advantages.max_instances',`${definition.name||definitionId} allows at most ${definition.maxInstances} selection(s).`);
+    const costs=record.costs??definition.costs;
+    if(costs!==undefined&&(!Array.isArray(costs)||costs.length>20||costs.some(cost=>!cost||typeof cost!=='object'||Array.isArray(cost)||!String(cost.resourceId||cost.name||'').trim()||!Number.isFinite(Number(cost.amount))||Number(cost.amount)<0)))add('error','advantages.costs',`Costs for ${definition.name||definitionId} must contain a resource name/ID and a non-negative numeric amount.`);
+  });
+  const selectedIds=new Set(seenDefinitionIds);
+  if(draft.cheat?.enabled&&draft.cheat.advantageId)selectedIds.add(String(draft.cheat.advantageId));
+  const worldId=String(draft.worldFoundationId||preset?.id||'custom');
+  for(const id of selectedIds){
+    const definition=definitions[id]||selected.find(record=>record.definitionId===id)?.customDefinition;
+    if(!definition)continue;
+    for(const required of Array.isArray(definition.requires)?definition.requires:[])if(!selectedIds.has(required))add('error','advantages.requirement',`${definition.name||id} requires ${definitions[required]?.name||required} to also be selected.`);
+    for(const conflict of Array.isArray(definition.conflictsWith)?definition.conflictsWith:[])if(selectedIds.has(conflict))add('error','advantages.conflict',`${definition.name||id} conflicts with ${definitions[conflict]?.name||conflict}.`);
+    const compatible=definition.compatibleWorlds;
+    if(Array.isArray(compatible)&&!compatible.includes('*')&&!compatible.includes(worldId))add('warning','advantages.world_compatibility',`${definition.name||id} is not designed for the ${worldId} foundation; review its adaptation.`);
+  }
+  return issues;
 }
 
 function resolveUweAdvantageCompatibility(advantageId, selection = {}) {
