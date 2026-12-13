@@ -44,8 +44,34 @@ assert.ok(Array.from(duplicate).some(issue=>issue.code==='starting.affiliation.d
 const unnamedRelationship=validate({protagonistRelationships:[{type:'Ally'}]});
 assert.ok(Array.from(unnamedRelationship).some(issue=>issue.code==='starting.relationship.identity'));
 
+const invalidParty=validate({
+  companions:[{id:'character:duplicate',identity:{name:'A'}},{id:'character:duplicate',identity:{name:'B'}}],
+  protagonistRelationships:[{targetCharacterId:'character:protagonist',type:'Ally'}]
+});
+assert.ok(Array.from(invalidParty).some(issue=>issue.code==='starting.party.duplicate_id'));
+assert.ok(Array.from(invalidParty).some(issue=>issue.code==='starting.relationship.self'));
+
+const invalidResources=validate({characterResources:{entries:[
+  {id:'resource:coins',name:'Coins',kind:'currency',amount:'not-a-number',quantity:1},
+  {id:'resource:coins',name:'Broken Pack',kind:'possession',quantity:-2},
+  {id:'resource:estate',name:'Old Estate',kind:'asset',income:-10,upkeep:'bad'}
+]}});
+for(const code of ['starting.resources.amount','starting.resources.duplicate_id','starting.resources.quantity','starting.resources.income','starting.resources.upkeep']){
+  assert.ok(Array.from(invalidResources).some(issue=>issue.code===code),`invalid resource fixture reports ${code}`);
+}
+const malformedResources=validate({characterResources:{entries:{name:'Not a list'}}});
+assert.ok(Array.from(malformedResources).some(issue=>issue.code==='starting.resources.entries'));
+const malformedParty=validate({companions:'not-a-list'});
+assert.ok(Array.from(malformedParty).some(issue=>issue.code==='starting.companions.array'));
+const ambiguousLocation=validate({place:'Greyhaven'});
+assert.ok(Array.from(ambiguousLocation).some(issue=>issue.code==='starting.location.place_without_region'&&issue.level==='warning'));
+const rankWithoutFaction=validate({factionRank:'Senior'});
+assert.ok(Array.from(rankWithoutFaction).some(issue=>issue.code==='starting.faction.rank_without_name'&&issue.level==='warning'));
+
 const legacy=validate({characterAffiliations:[],protagonistRelationships:[]});
 assert.deepEqual(Array.from(legacy),[]);
 console.log('PASS I6 starting affiliation completeness and duplicate guidance');
 console.log('PASS I6 party relationship target integrity and free-text NPC compatibility');
+console.log('PASS I6 malformed party/resource records, duplicate IDs, numeric bounds and self-links are rejected');
+console.log('PASS I6 ambiguous free-text location and faction-rank context receives non-blocking guidance');
 console.log('PASS I6 empty legacy starting-context payload remains valid');
