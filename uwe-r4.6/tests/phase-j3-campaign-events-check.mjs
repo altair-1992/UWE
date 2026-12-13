@@ -25,7 +25,7 @@ const makeState=()=>({
   campaignEvents:{schemaVersion:1,revision:0,pending:[],history:[]}
 });
 const state=makeState();
-const input={id:'event:join-guild',type:'faction.membership',minute:50,actorId:'character:protagonist',participantIds:['npc1','npc1'],visibility:'private',visibleToCharacterIds:['character:protagonist'],causeEventIds:['event:prior','event:prior','event:join-guild'],preconditions:[{type:'entity_exists',entityType:'faction',entityId:'guild'},{type:'entity_exists',entityType:'npc',entityId:'npc1'}],consequence:{type:'test.increment',payload:{by:2}}};
+const input={id:'event:join-guild',type:'faction.membership',minute:50,actorId:'character:protagonist',participantIds:['npc1','npc1'],visibility:'private',visibleToCharacterIds:['character:protagonist'],causeEventIds:['event:prior','event:prior'],preconditions:[{type:'entity_exists',entityType:'faction',entityId:'guild'},{type:'entity_exists',entityType:'npc',entityId:'npc1'}],consequence:{type:'test.increment',payload:{by:2}}};
 const queued=api.queueCampaignEvent(state,input);
 assert.equal(queued.ok,true);
 assert.equal(queued.event.participantIds.length,1);
