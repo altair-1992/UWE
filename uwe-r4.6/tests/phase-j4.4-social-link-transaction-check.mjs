@@ -1,0 +1,12 @@
+import fs from 'node:fs';import path from 'node:path';import vm from 'node:vm';import assert from 'node:assert/strict';import {fileURLToPath} from 'node:url';
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..'),handlers={};
+const context={console,JSON,Math,Number,String,Object,Array,Set,Map,registerCampaignEventHandler:(t,f)=>handlers[t]=f,rgsCreateRelationship:(S,v)=>{const id=v.id||'edge-1';if(Object.values(S.rgs.relationshipsById).some(x=>x.fromCharacterId===v.fromCharacterId&&x.toCharacterId===v.toCharacterId&&x.type===v.type))return {ok:false,reason:'duplicate_relationship'};S.rgs.relationshipsById[id]=v;return {ok:true,relationship:{id}};},rgsUpdateRelationship:(S,id,v)=>{if(!S.rgs.relationshipsById[id])return {ok:false,reason:'not_found'};S.rgs.relationshipsById[id]={...S.rgs.relationshipsById[id],...v};return {ok:true};}};
+vm.createContext(context);vm.runInContext(fs.readFileSync(path.join(root,'engine/campaign-command-handlers.js'),'utf8'),context);
+const S={t:20,rgs:{relationshipsById:{}}};
+const create=handlers['relationship.create'](S,{id:'social-1',minute:20,actorId:'character:protagonist',consequence:{payload:{fromCharacterId:'character:protagonist',toCharacterId:'npc:mina',type:'friend',notes:'Trusted ally',start:'Day 1'}}});
+assert.equal(create.ok,true);assert.equal(S.rgs.relationshipsById[create.relationshipId].notes,'Trusted ally');
+const update=handlers['relationship.update'](S,{id:'social-2',minute:21,consequence:{payload:{relationshipId:create.relationshipId,changes:{notes:'Long-standing ally',status:'active'}}}});
+assert.equal(update.ok,true);assert.equal(S.rgs.relationshipsById[create.relationshipId].notes,'Long-standing ally');
+const invalid=handlers['relationship.update'](S,{id:'social-3',minute:22,consequence:{payload:{relationshipId:'missing',changes:{notes:'bad'}}}});
+assert.equal(invalid.ok,false);
+console.log('PASS J4.4 social relationship create/update typed handlers validate and preserve canonical RGS edges');
