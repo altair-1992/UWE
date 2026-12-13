@@ -30,3 +30,15 @@ assert.ok(main.includes('draft.characterResources'),'structured starting resourc
 assert.ok(main.includes('draft.factionName')&&main.includes('draft.factionRank'),'legacy faction and rank fields remain editable');
 console.log('PASS I6.2 starting situation has distinct location, origin, affiliation, resource, bond, asset, party and opening sections');
 console.log('PASS I6.2 existing CreationDraft fields and specialized editors remain preserved');
+const modeStart=main.indexOf('function setCreationMode(mode)');
+const modeEnd=main.indexOf('\n    function ',modeStart+20);
+assert.ok(modeStart>=0&&modeEnd>modeStart,'Creation Studio mode adapter is present');
+const modeAdapter=main.slice(modeStart,modeEnd);
+assert.ok(modeAdapter.includes('const draft = ensureSetupDraft(S);'),'mode changes reuse the existing canonical draft');
+assert.ok(modeAdapter.includes('S._setupDraft = normalizeCreationDraft(draft, getWorld(S));'),'mode changes normalize the shared draft instead of creating a separate copy');
+assert.ok(modeAdapter.includes('syncCreationDraftEnvelope(S, S._setupDraft, mode);'),'mode changes synchronize the same draft envelope');
+assert.ok(modeAdapter.includes('app.paint();'),'mode changes repaint the shared Creation Studio');
+assert.ok(main.includes('const renderActiveStage = stageRenderers[app.setupStep];'),'all modes dispatch the same semantic stage renderer');
+assert.ok(main.includes('if (renderActiveStage) renderActiveStage();'),'active Starting Situation stage is rendered by the common stage registry');
+
+console.log('PASS I6.6 Guided, Custom and AI-assisted mode adapters retain the same canonical draft and stage renderer');
