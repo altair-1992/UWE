@@ -95,12 +95,21 @@ function registerUweCampaignCommandHandlers() {
   registerCampaignEventHandler('relationship.update',(S,event)=>{
     const payload=event.consequence.payload||{},id=campaignCommandText(payload.relationshipId,180),changes=payload.changes;
     if(!id||!changes||typeof changes!=='object'||Array.isArray(changes)||typeof rgsUpdateRelationship!=='function')return {ok:false,reason:'invalid_relationship_update'};
-    const allowed=['notes','status','secrecy','publicRecognition','partnership','role','stance','affection','trust','type'];
+    const allowed=['notes','status','secrecy','publicRecognition','partnership','type'];
     const clean={};
     for(const key of allowed)if(Object.prototype.hasOwnProperty.call(changes,key))clean[key]=changes[key];
     if(!Object.keys(clean).length)return {ok:false,reason:'no_supported_relationship_changes'};
     const result=rgsUpdateRelationship(S,id,clean,{eventId:event.id,timestamp:Number(S.t)||event.minute||0,actorCharacterId:event.actorId||'character:protagonist'});
     return result?.ok?{ok:true,applied:true,relationshipId:id}:{ok:false,reason:result?.reason||'relationship_update_failed'};
+  });
+  registerCampaignEventHandler('relationship.social_effect',(S,event)=>{
+    const payload=event.consequence.payload||{},from=campaignCommandText(payload.fromCharacterId,180),to=campaignCommandText(payload.toCharacterId,180),effects=payload.effects;
+    if(!from||!to||from===to||!effects||typeof effects!=='object'||Array.isArray(effects)||typeof rgsApplySocialEffects!=='function')return {ok:false,reason:'invalid_social_effect'};
+    const allowed=['affectionDelta','trustDelta','respectDelta','resentmentDelta','fearDelta'],clean={};
+    for(const key of allowed){if(!Object.prototype.hasOwnProperty.call(effects,key))continue;const value=campaignCommandNumber(effects[key],-20,20);if(value===null)return {ok:false,reason:'invalid_social_effect_value'};if(value)clean[key]=value;}
+    if(!Object.keys(clean).length)return {ok:false,reason:'no_supported_social_effects'};
+    const result=rgsApplySocialEffects(S,{fromCharacterId:from,toCharacterId:to,effects:clean,sourceEventId:event.id},{timestamp:Number(S.t)||event.minute||0});
+    return result?.ok?{ok:true,applied:!result.duplicate,duplicate:!!result.duplicate,pairId:result.dynamics?.id||''}:{ok:false,reason:result?.reason||'social_effect_failed'};
   });
   registerCampaignEventHandler('relationship.parentage_create',(S,event)=>{
     const payload=event.consequence.payload||{},parent=campaignCommandText(payload.parentCharacterId,180),child=campaignCommandText(payload.childCharacterId,180),type=campaignCommandText(payload.type,40)||'social';
