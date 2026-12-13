@@ -187,16 +187,19 @@ The full discovered RGS Node regression suite passes 35/35 with zero accepted ba
 
 ### Beta 2 release gate
 
-Beta 2 is ready for release-candidate evaluation only when:
+**Automated integration acceptance is complete** on `src-r4.6`: H5 27/27, RGS 35/35, Phase I/B2-I2, campaign launch/rollback, standalone smoke and native IndexedDB acceptance passed in the blocking workflow. The integrated standalone/source artifact is being packaged under the Beta 2 Integration-RC label.
 
-- H final integration is accepted.
-- All ten Creation Studio stages are implemented and accepted.
-- Modifier presets are integrated and tested.
-- Phase R acceptance is signed off.
-- Campaign creation, launch, save, reload and legacy migration pass end-to-end tests.
-- Standalone HTML and supported mobile/browser runtime checks pass.
-- Source ZIP and standalone application artifacts are generated from the same tested commit.
-- Release notes and known limitations are documented.
+Public release remains gated on:
+
+- Campaign-specific approval before any H5 experimental package is promoted to campaign-selectable status.
+- Full-browser Link Party Member and relationship dossier interaction.
+- Representative historical owner-save migration/import/export acceptance.
+- Android/WebView and supported mobile storage/reconnect acceptance.
+- Live AI-provider privacy, action-validation and narrative-consistency checks.
+- Long-duration campaign balance/performance for any newly activated mechanics.
+- Release notes and known limitations.
+
+The H catalog remains experimental by default; no blanket activation of the 172 authored packages or 1,359 review-gated legacy completions is permitted.
 
 ---
 
