@@ -467,6 +467,14 @@ function registerUweCampaignCommandHandlers() {
         result=rgsCorrectRumour(S,p,options);break;
       case 'rumour.retract':
         result=rgsRetractRumour(S,p,options);break;
+      case 'house.upsert':
+        result=rgsUpsertHouse(S,{...p,eventId:event.id},options);break;
+      case 'title.upsert':
+        result=rgsUpsertSuccessionTitle(S,{...p,eventId:event.id},options);break;
+      case 'inheritance.claim_create':
+        result=rgsCreateInheritanceClaim(S,{...p,eventId:event.id,assertedByCharacterId:event.actorId||'character:protagonist'});break;
+      case 'succession.assess':
+        result=rgsAssessSuccession(S,p.input||p,p.policy||{},options);break;
       default:return {ok:false,reason:'unsupported_rgs_mutation'};
     }
     return result?.ok?{ok:true,applied:!result.duplicate,duplicate:!!result.duplicate,recordId:result.evidence?.id||result.rumour?.id||result.claim?.id||result.record?.id||p.id||''}:{ok:false,reason:result?.reason||'rgs_mutation_failed'};
