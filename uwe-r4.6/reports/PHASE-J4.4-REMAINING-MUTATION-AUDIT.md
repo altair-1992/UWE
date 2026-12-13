@@ -63,3 +63,24 @@ The bond path also writes an entity record through asynchronous `put('ents', ...
 - Do not put UI-only next-choice suggestions into the durable event journal.
 - Do not bypass RGS privacy or genealogy validation.
 - Do not claim J4 or Phase J complete based only on the presence of handlers.
+
+## Implementation update — 2026-12-13
+
+Initial typed handlers have now been added in `engine/campaign-command-handlers.js`:
+
+- `relationship.update` — routes supported relationship-field changes through `rgsUpdateRelationship` with the campaign event ID.
+- `relationship.parentage_create` — routes parent-child/family edges through `rgsCreateParentage`, retaining genealogy validation and visibility.
+- `progression.skill_practice` — routes practice through `recordUweSkillPractice` and stamps a stable campaign-derived ID on the practice event for replay recognition.
+
+The J4 command contract test now exercises these handlers in the same atomic batch as the existing character, inventory, economy and relationship-create commands.
+
+### CI result and correction
+
+The first GitHub Actions run reached the J4 test and failed on an existing assertion mismatch: the batch handler returns the specific `unknown_operation` reason, while the test expected the more generic `operation_rejected`. The assertion has been corrected to match the fail-closed behavior. The first run's preceding RGS, H5, I6–I9, J1–J3 suites passed. A new full workflow run after the correction is still required; J4.4 is not yet accepted.
+
+### Remaining J4.4 work
+
+- Route spouse/family compatibility projection changes through canonical RGS state and ensure legacy views are refreshed from that state.
+- Decide whether bounded special-advantage stage advancement belongs in a progression command or its existing dedicated API.
+- Add save/reload and replay tests against the real RGS/progression modules, not only handler-level test doubles.
+- Confirm no external IndexedDB writes occur before campaign event commit.
