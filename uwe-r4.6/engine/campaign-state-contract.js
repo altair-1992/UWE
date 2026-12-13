@@ -52,8 +52,11 @@ function validateUweCampaignStateContract(state) {
     add('error','campaign_state.world_config','worldConfig','The campaign requires one canonical world configuration.');
   else if(!state.worldConfig.calendar||typeof state.worldConfig.calendar!=='object')
     add('warning','campaign_state.calendar_fallback','worldConfig.calendar','Calendar fields are missing; the runtime may fall back to default calendar values.');
-  if(!state.char||typeof state.char!=='object'||Array.isArray(state.char))
-    add('error','campaign_state.protagonist','char','The campaign requires a canonical protagonist record.');
+  const hasCampaignActivity=Number(state.n)>0||Number(state.worldSim?.totalTicks)>0||(Array.isArray(state.turns)&&state.turns.length>0)||state.campaignStarted===true;
+  if(state.char===undefined&&!hasCampaignActivity)
+    add('warning','campaign_state.pre_campaign','char','No protagonist is required until a campaign has been launched.');
+  else if(!state.char||typeof state.char!=='object'||Array.isArray(state.char))
+    add('error','campaign_state.protagonist','char','A launched campaign requires a canonical protagonist record.');
   if(!state.worldSim||typeof state.worldSim!=='object'||Array.isArray(state.worldSim))
     add('warning','campaign_state.world_sim_missing','worldSim','World simulation state is absent and will be initialized by the simulation normalizer.');
   else {
