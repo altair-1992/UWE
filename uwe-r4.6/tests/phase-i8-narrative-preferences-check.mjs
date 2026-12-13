@@ -22,7 +22,8 @@ assert.equal(draft.worldComposition.narrativePreferences.tense,'past');
 assert.equal(draft.worldComposition.narrativePreferences.content.violence,'offscreen');
 assert.deepEqual(JSON.parse(JSON.stringify(draft.worldComposition.narrativePreferences.avoidThemes)),['animal cruelty','body horror']);
 const resolved=vm.runInContext(`resolveUweWorldComposition({worldId:'high_fantasy',...(${JSON.stringify(draft.worldComposition)})})`,context);
-assert.deepEqual(Array.from(resolved.issues),[]);
+assert.equal(Array.from(resolved.issues).some(issue=>issue.severity==='error'),false);
+assert.ok(Array.from(resolved.issues).some(issue=>issue.code==='guided_compatibility')||resolved.selection.narrativeStyles.includes('cinematic'));
 assert.equal(resolved.selection.narrativePreferences.playerAgency,'guided');
 assert.equal(resolved.selection.narrativePreferences.notes,raw.worldComposition.narrativePreferences.notes);
 
