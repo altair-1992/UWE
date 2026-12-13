@@ -943,11 +943,13 @@ Enter JOIN or LEAVE:`, 'JOIN');
                   consequence: { type: 'world_sim', payload: e.consequence && typeof e.consequence === 'object' ? e.consequence : {} }
                 });
                 const processed = queued.ok ? processCampaignEvent(S, campaignEventId) : queued;
-                e.canonStatus = 'confirmed'; e.confirmedAt = Number(S.t) || e.minute || 0;
-                e.consequenceApplied = !!processed.ok && !!e.consequence;
-                e.consequenceError = processed.ok ? '' : String(processed.reason || 'event_rejected');
-                e.campaignEventId = campaignEventId;
-                recordWorldChronicle(normalizeWorldSimulation(S), e); await this.save(); this.paint();
+                const updatedSim = normalizeWorldSimulation(S);
+                const savedEvent = updatedSim.events.find(item => item.id === e.id) || e;
+                savedEvent.canonStatus = 'confirmed'; savedEvent.confirmedAt = Number(S.t) || savedEvent.minute || 0;
+                savedEvent.consequenceApplied = !!processed.ok && !!savedEvent.consequence;
+                savedEvent.consequenceError = processed.ok ? '' : String(processed.reason || 'event_rejected');
+                savedEvent.campaignEventId = campaignEventId;
+                recordWorldChronicle(updatedSim, savedEvent); await this.save(); this.paint();
               } }, 'Confirm as Canon'),
               h('button', { type: 'button', class: 'btn g sm', onclick: async () => { e.canonStatus = 'dismissed'; await this.save(); this.paint(); } }, 'Dismiss')
             ) : e.canonStatus === 'confirmed' ? h('div', { class: 'm', style: 'margin-top:6px' }, 'Confirmed as campaign canon') : null
