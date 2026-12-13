@@ -32,6 +32,11 @@ const valid={
   npcRecords:{},rel:{},socialLinks:[],
   inventory:{items:[],techniques:[]},economy:{assets:[]},atlas:{places:{},routes:[]}
 };
+const preCampaign={campaignStateVersion:1,t:0,n:0,worldConfig:{calendar:{minutesPerDay:1440,daysPerYear:365}},worldSim:{lastSimulatedMinute:0}};
+const preCampaignResult=api.validateUweCampaignStateContract(preCampaign);
+assert.equal(preCampaignResult.valid,true,'pre-campaign setup may exist before protagonist creation');
+assert.ok(Array.from(preCampaignResult.issues).some(issue=>issue.code==='campaign_state.pre_campaign'&&issue.level==='warning'));
+assert.equal(api.validateUweCampaignStateContract({...preCampaign,char:null}).valid,false,'an explicitly malformed protagonist remains invalid');
 const before=structuredClone(valid);
 const result=api.validateUweCampaignStateContract(valid);
 assert.equal(result.valid,true);
