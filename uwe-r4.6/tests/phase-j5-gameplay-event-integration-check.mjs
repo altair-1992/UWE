@@ -87,6 +87,10 @@ assert.ok(patchSource.includes('processCampaignEvent(S,patchEventId)'),
   'AI gameplay batch must be applied through the canonical campaign event processor');
 assert.ok(patchSource.includes('processDueCampaignEvents(S)'),
   'scheduled gameplay/world events must be processed through the canonical due-event processor');
+assert.ok(patchSource.includes('The proposed gameplay changes were rejected by the rules engine'),
+  'rejected gameplay proposals must be visibly marked as unapplied in the returned narration');
+assert.ok(patchSource.includes('Treat any claimed item, resource, attribute, location, relationship or progression changes from that proposal as unconfirmed.'),
+  'narration must not present rejected patch effects as established campaign facts');
 const commandSource=read('engine/campaign-command-handlers.js');
 assert.ok(commandSource.includes("registerCampaignEventHandler('gameplay.patch.batch'"),
   'typed gameplay batch handler must be registered');
