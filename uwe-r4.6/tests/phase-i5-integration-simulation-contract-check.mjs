@@ -59,13 +59,16 @@ assert.match(campaignCreation, /Do not claim a mechanic has changed campaign sta
 const mechanics = read('engine/mechanics.js');
 const turns = read('app/turns.js');
 const prompt = read('app/prompt-and-patch.js');
+const commands = read('engine/campaign-command-handlers.js');
 assert.ok(mechanics.includes('function recordUweGameplaySkillPractice('), 'mechanics exposes a gameplay-to-skill-practice adapter');
 assert.ok(mechanics.includes("text.includes('[skill:' + id + ']') || low.includes(name.toLowerCase())"), 'skill practice requires an explicit skill ID or exact skill name');
 assert.ok(mechanics.includes('if (!focused && !applied) return [];'), 'non-productive turns cannot award skill practice');
 assert.ok(mechanics.includes("ownerId: owner.id, amount: focused ? 5 : 2, source: 'player_gameplay_action:' + actionType"), 'explicitly named skills receive bounded practice with a deterministic action category');
 for (const category of ['combat','crafting','social','healing','exploration','investigation','stealth','survival','travel']) assert.ok(mechanics.includes("['" + category + "',"), 'skill practice recognizes the ' + category + ' action category');
 assert.ok(mechanics.includes("S?.party?.companions"), 'party companion skill profiles are included in the practice adapter');
-assert.ok(turns.includes('recordUweGameplaySkillPractice(this.state, cleanInput, outLog)'), 'completed player turns invoke the gameplay skill-practice adapter');
+assert.ok(turns.includes('processCampaignEvent(this.state, progressionEventId)'), 'completed player turns dispatch progression through the canonical campaign event engine');
+assert.ok(commands.includes("registerCampaignEventHandler('gameplay.post_turn.progression'"), 'post-turn progression is registered as a typed campaign event');
+assert.ok(commands.includes('recordUweGameplaySkillPractice(S,String(payload.input||\'\'),log)'), 'the typed post-turn handler invokes the gameplay skill-practice adapter');
 assert.ok(mechanics.includes('result?.advancementEvent'), 'skill adapter returns mastery advancement events to the turn layer');
 assert.ok(mechanics.includes("'skill_mastery:' + String(skill.id) + ':' + String(result.track.level)"), 'mastery thresholds award deterministic skill-specific achievement IDs');
 assert.ok(mechanics.includes("'primary_stage:' + frameworkId + ':' + String(c.stage)"), 'authoritative primary breakthroughs award stable stage-specific achievements');
