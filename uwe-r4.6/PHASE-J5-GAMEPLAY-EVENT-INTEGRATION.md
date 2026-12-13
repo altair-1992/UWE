@@ -93,6 +93,9 @@ J4.4 source is present on `src-r4.6`. Its audit records the typed migration of c
 
 - J5 kickoff document committed on top of `src-r4.6`.
 - J3 canonical event engine and J4 typed command integration identified and audited.
-- No duplicate event ledger or dispatcher will be created.
-- J5.1 implementation must begin with a gap-based contract/test audit, then add only missing validation, gameplay-event types, integration hooks and regression tests.
-- Runtime J5 changes and J5 acceptance tests are **not yet implemented**.
+- No duplicate event ledger or dispatcher is being created.
+- **J5.1 implementation increment:** added bounded JSON-only payload validation to the canonical campaign event engine. New queued events reject functions, non-finite numbers, cycles/shared references, non-plain objects, unsafe object keys, sparse/oversized arrays, excessive nesting, oversized strings and serialized payloads above 64 KiB. Persisted malformed event payloads are excluded during normalization.
+- **J5.1 regression coverage:** added `tests/phase-j5-gameplay-event-integration-check.mjs` for payload validation, dispatch, replay idempotency, due-event scheduling, rollback, viewer privacy and AI patch integration contracts.
+- **CI wiring:** the source-build workflow now includes the J5 contract test, accepts pushes to this J5 branch and checks out the triggering ref rather than always checking out `src-r4.6`.
+- Automated execution of the new J5 test and full CI are still pending confirmation; do not treat this increment as CI-accepted yet.
+- Next: validate the J5 test and full workflow, then move to J5.2 player-command and AI patch boundary coverage.
