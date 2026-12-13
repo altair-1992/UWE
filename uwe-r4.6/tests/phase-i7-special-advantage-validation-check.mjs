@@ -46,11 +46,13 @@ const customBad=validate({specialAdvantages:[{id:'adv-custom',definitionId:custo
 assert.ok(Array.from(customBad).some(issue=>issue.code==='advantages.custom_definition'));
 const worldWarning=validate({worldFoundationId:'low_fantasy',specialAdvantages:[{id:'adv-custom',definitionId:custom.id,name:custom.name,customDefinition:custom}]});
 assert.ok(Array.from(worldWarning).some(issue=>issue.code==='advantages.world_compatibility'&&issue.level==='warning'));
-const selected=vm.runInContext(`getUweAdaptiveCreationSelection({worldFoundationId:'high_fantasy',specialAdvantages:[{definitionId:'custom_soul_brand'}],cheat:{enabled:true,advantageId:'legacy_cheat_cl0'}},{id:'high_fantasy'})`,context);
+const selected=vm.runInContext(`getUweAdaptiveCreationSelection({worldFoundationId:'high_fantasy',specialAdvantages:[{definitionId:'custom_soul_brand',customDefinition:${JSON.stringify({id:'custom_soul_brand',name:'Soul Brand',category:'spiritual',creationFields:[{id:'soul_brand_mark',label:'Soul Brand Mark',type:'text',group:'metaphysical',visibility:'recommended'}]})}}],cheat:{enabled:true,advantageId:'legacy_cheat_cl0'}},{id:'high_fantasy'})`,context);
 assert.deepEqual(Array.from(selected.advantageIds),['custom_soul_brand','legacy_cheat_cl0']);
+const customAdaptive=vm.runInContext(`resolveUweAdaptiveCreationFields(${JSON.stringify({worldId:'high_fantasy',advantageIds:selected.advantageIds,customAdvantageDefinitions:selected.customAdvantageDefinitions})})`,context);
+assert.ok(customAdaptive.fields.some(field=>field.id==='soul_brand_mark'&&field.source==='custom_advantage'));
 const draftIssues=vm.runInContext(`validateCreationDraft({age:18,specialAdvantages:[{id:'adv-required',definitionId:'test_requires',name:'Required Pair'}]},{id:'high_fantasy'})`,context);
 assert.ok(Array.from(draftIssues).some(issue=>issue.code==='advantages.requirement'),'campaign draft validation enforces missing advantage prerequisites');
 console.log('PASS I7.3 required advantages, conflicts, duplicate IDs and invalid stages are blocked');
 console.log('PASS I7.3 custom definitions and structured cost metadata are validated; foundation mismatch is a warning');
-console.log('PASS I7.3 adaptive fields resolve from multiple structured advantages and legacy cheat IDs');
+console.log('PASS I7.3 adaptive fields resolve from multiple structured advantages, embedded custom definitions and legacy cheat IDs');
 console.log('PASS I7.3 validateCreationDraft enforces advantage rules before campaign launch');
