@@ -7,10 +7,12 @@ import {fileURLToPath} from 'node:url';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const read=file=>fs.readFileSync(path.join(root,file),'utf8');
 const context={console,JSON,Math,Number,String,Object,Array,Set,Map,structuredClone,
+  cl:(value,min,max)=>Math.max(min,Math.min(max,value)),
   clone:value=>value===undefined?undefined:structuredClone(value)};
 vm.createContext(context);
 vm.runInContext(read('engine/state.js'),context,{filename:'state.js'});
 vm.runInContext(read('engine/campaign-state-contract.js'),context,{filename:'campaign-state-contract.js'});
+vm.runInContext(read('engine/world-sim.js'),context,{filename:'world-sim.js'});
 vm.runInContext(read('engine/campaign-events.js')+'\nglobalThis.__events={normalizeCampaignEventState,normalizeCampaignEventRecord,queueCampaignEvent,processCampaignEvent,projectCampaignEventsForViewer,validateCampaignEventPreconditions};',context,{filename:'campaign-events.js'});
 const api=context.__events;
 const makeState=()=>({
@@ -41,6 +43,16 @@ assert.equal(state.campaignEvents.pending.length,0);
 assert.equal(state.campaignEvents.history[0].status,'applied');
 assert.equal(api.processCampaignEvent(state,'event:join-guild',handler).duplicate,true);
 assert.equal(state.counter,2,'duplicate application must not repeat consequences');
+
+const worldState=makeState();
+const worldQueued=api.queueCampaignEvent(worldState,{id:'event:world-join',type:'world_sim.confirmed',minute:50,visibility:'public',consequence:{type:'world_sim',payload:{type:'faction_membership',factionId:'guild',npcId:'npc1',action:'join'}}});
+assert.equal(worldQueued.ok,true);
+const worldApplied=api.processCampaignEvent(worldState,'event:world-join');
+assert.equal(worldApplied.ok,true);
+assert.deepEqual(Array.from(worldState.worldSim.factions.guild.members),['npc1']);
+assert.equal(worldState.worldSim.npcProfiles.npc1.faction,'Northwatch');
+assert.equal(api.processCampaignEvent(worldState,'event:world-join').duplicate,true);
+assert.deepEqual(Array.from(worldState.worldSim.factions.guild.members),['npc1'],'world consequences must apply exactly once');
 
 const stateBeforeProjection=structuredClone(state);
 const visible=api.projectCampaignEventsForViewer(state,'character:protagonist');
@@ -96,6 +108,6 @@ const validContract=contract(state);
 assert.equal(validContract.valid,true);
 assert.equal(JSON.stringify(state),JSON.stringify(before),'campaign event contract validation must be read-only');
 console.log('PASS J3 campaign event queue: stable IDs, duplicate suppression, causal IDs and visibility projections');
-console.log('PASS J3 consequence application: preconditions, idempotency and applied/rejected history');
+console.log('PASS J3 consequence application: preconditions, idempotency, world-simulation handler and applied/rejected history');
 console.log('PASS J3 consequence isolation: rejected or throwing handlers cannot leak partial mutations');
 console.log('PASS J3 canonical event state contract validates lifecycle collections without mutating state');
