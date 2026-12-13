@@ -91,7 +91,7 @@ function registerUweCampaignCommandHandlers() {
   registerCampaignEventHandler('npc.dossier_update',(S,event)=>{
     const payload=event.consequence.payload||{},id=campaignCommandText(payload.npcId,180),dossier=S?.npcRecords?.[id];
     const updates=payload.updates;
-    const allowed=new Set(['age','ageBase','ageAnchorMinute','aliases','nameOrder','surname','familyStatus','gender','species','appearance','personality','ambition','background','progression','abilities','faction','location','history','status','updatedClock']);
+    const allowed=new Set(['name','age','ageBase','ageAnchorMinute','aliases','nameOrder','surname','familyStatus','gender','species','appearance','personality','ambition','background','progression','abilities','faction','location','history','status','updatedClock']);
     if(!id||!dossier||!updates||typeof updates!=='object'||Array.isArray(updates))return {ok:false,reason:'invalid_npc_dossier_update'};
     for(const [key,value] of Object.entries(updates)){
       if(!allowed.has(key))return {ok:false,reason:'unsupported_npc_dossier_field'};
