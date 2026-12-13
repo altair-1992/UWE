@@ -12,6 +12,7 @@ assert.ok(start>=0&&end>start,'launch function source boundaries exist');
 const source=main.slice(start,end)+'\nglobalThis.launchCampaignFromDraft=launchCampaignFromDraft;';
 
 function makeContext(overrides={}){
+  const {appOverrides={},...toolOverrides}=overrides;
   const events=[];
   let state={campaign:'previous'},undo=[{id:'undo-before'}];
   const app={
@@ -23,6 +24,7 @@ function makeContext(overrides={}){
     save:async()=>events.push('save'),
     play:async()=>events.push('play')
   };
+  Object.assign(app,appOverrides);
   const context={
     app,events,clone:value=>value===undefined?undefined:structuredClone(value),
     persistCurrentCreationDraft:async(draft,mode,quiet)=>{events.push('persistDraft:'+mode);},
@@ -30,7 +32,7 @@ function makeContext(overrides={}){
     all:async store=>{events.push('read:'+store);return [];},
     replaceCampaignRecords:async(records,state)=>{events.push('replaceRecords');return {previous:true};},
     restoreCampaignRecords:async snapshot=>{events.push('restoreRecords');},
-    ...overrides
+    ...toolOverrides
   };
   vm.createContext(context);vm.runInContext(source,context);
   return {context,app,events,getState:()=>state,getUndo:()=>undo};
@@ -46,12 +48,10 @@ assert.ok(success.events.includes('play'));
 assert.equal(success.app._campaignLaunchPending,false);
 
 let saveCalls=0;
-const failed=makeContext({app:undefined});
 const rollback=makeContext({
-  app:undefined,
+  appOverrides:{saveUndoHistory:async()=>{saveCalls++;rollback.events.push('saveUndo');if(saveCalls===1)throw new Error('simulated post-commit save failure');}},
   replaceCampaignRecords:async()=>{rollback.events.push('replaceRecords');return {previous:true};}
 });
-rollback.context.app.saveUndoHistory=async()=>{saveCalls++;rollback.events.push('saveUndo');if(saveCalls===1)throw new Error('simulated post-commit save failure');};
 await assert.rejects(rollback.context.launchCampaignFromDraft({name:'Mira'},preset),/previous campaign was restored/);
 assert.equal(rollback.getState().campaign,'previous');
 assert.deepEqual(rollback.getUndo(),[{id:'undo-before'}]);
