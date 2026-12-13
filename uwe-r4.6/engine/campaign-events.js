@@ -72,6 +72,17 @@ function validateCampaignEventPreconditions(S,event) {
   }
   return {ok:failures.length===0,failures};
 }
+function validateCampaignEventCausality(S,event) {
+  const history=Array.isArray(S?.campaignEvents?.history)?S.campaignEvents.history:[];
+  const failures=[];
+  for(const causeId of event?.causeEventIds||[]){
+    if(causeId===event.id){failures.push({causeId,reason:'self_causation'});continue;}
+    const cause=history.find(item=>item.id===causeId);
+    if(!cause||cause.status!=='applied'){failures.push({causeId,reason:'cause_not_applied'});continue;}
+    if(Number(cause.minute)>Number(event.minute))failures.push({causeId,reason:'cause_after_event'});
+  }
+  return {ok:failures.length===0,failures};
+}
 function queueCampaignEvent(S,input) {
   const state=normalizeCampaignEventState(S);
   if(!state||!input||typeof input!=='object')return {ok:false,reason:'invalid_event'};
@@ -83,6 +94,8 @@ function queueCampaignEvent(S,input) {
   const event=normalizeCampaignEventRecord(input,{minute:S.t,status:'pending'});
   if(!event||event.status!=='pending')return {ok:false,reason:'invalid_event_shape'};
   if(event.causeEventIds.some(causeId=>causeId===id))return {ok:false,reason:'self_causation'};
+  const causality=validateCampaignEventCausality(S,event);
+  if(!causality.ok)return {ok:false,reason:'invalid_cause_event',failures:causality.failures};
   state.pending.push(event);
   state.pending=state.pending.slice(-UWE_CAMPAIGN_EVENT_LIMITS.pending);
   state.revision+=1;
