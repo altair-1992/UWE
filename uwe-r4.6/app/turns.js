@@ -85,16 +85,26 @@
             outLog = localRes.log;
           }
 
-          if (!cleanInput.startsWith('[BEGIN]')) {
-            trainTechniques(this.state, cleanInput, outLog);
-            if (typeof recordUweGameplaySkillPractice === 'function') {
-              const progressionEvents = recordUweGameplaySkillPractice(this.state, cleanInput, outLog);
-              for (const event of progressionEvents.filter(item => item?.type === 'stage_advanced' || item?.metadata?.abilityId)) {
-                if (typeof notify === 'function') notify(event.description || (event.metadata?.abilityId ? 'A new ability has been unlocked.' : 'A skill mastery stage advanced.'), 'success');
-              }
-            }
+          // Post-turn progression is applied by the same canonical event processor
+          // used for AI proposals. A rejected handler cannot leak partial XP/mastery.
+          const progressionEventId = 'gameplay:turn:' + (Math.max(0, Math.floor(Number(this.state.n) || 0)) + 1) + ':post-turn-progression';
+          const progressionQueued = queueCampaignEvent(this.state, {
+            id: progressionEventId, type: 'gameplay.post_turn.progression',
+            minute: Math.max(0, Number(this.state.t) || 0),
+            actorId: 'character:protagonist',
+            participantIds: ['character:protagonist'], visibility: 'private',
+            consequence: { type: 'gameplay.post_turn.progression', payload: {
+              input: cleanInput.slice(0, 12000), allowPractice: !cleanInput.startsWith('[BEGIN]')
+            }}
+          });
+          if (!progressionQueued.ok) throw new Error('Post-turn progression could not be queued: ' + String(progressionQueued.reason || 'unknown'));
+          const progressionApplied = processCampaignEvent(this.state, progressionEventId);
+          if (!progressionApplied.ok) throw new Error('Post-turn progression was rejected: ' + String(progressionApplied.reason || 'unknown'));
+          const progressionResult = progressionApplied.result || {};
+          for (const event of (progressionResult.progressionEvents || []).filter(item => item?.type === 'stage_advanced' || item?.metadata?.abilityId)) {
+            if (typeof notify === 'function') notify(event.description || (event.metadata?.abilityId ? 'A new ability has been unlocked.' : 'A skill mastery stage advanced.'), 'success');
           }
-          checkPromotion(this.state, outLog);
+          if (Array.isArray(progressionResult.log)) outLog.push(...progressionResult.log);
           scanStyleCooldown(this.state, outText, this.cfg);   // S16: record watched words used this turn
 
           if (this.state.options?.autoBondSync !== false && !outLog.some(entry => String(entry).startsWith('bond:'))) {
