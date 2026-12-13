@@ -84,3 +84,8 @@ The first GitHub Actions run reached the J4 test and failed on an existing asser
 - Decide whether bounded special-advantage stage advancement belongs in a progression command or its existing dedicated API.
 - Add save/reload and replay tests against the real RGS/progression modules, not only handler-level test doubles.
 - Confirm no external IndexedDB writes occur before campaign event commit.
+
+
+## CI revalidation trigger
+
+The full source-build workflow is being rerun after the J4.4 handler and test corrections. Release artifacts are to be distributed only from the resulting successful workflow artifact, not from older beta2 dist files.
