@@ -73,7 +73,8 @@ try {
   ws.addEventListener('message', event => {
     let message;
     try { message = JSON.parse(event.data); } catch { return; }
-    if (message.method === 'Runtime.exceptionThrown') runtimeErrors.push(message.params.exceptionDetails?.text || 'Uncaught browser exception');
+    if (message.method === 'Runtime.exceptionThrown') runtimeErrors.push(message.params.exceptionDetails?.exception?.description || message.params.exceptionDetails?.text || 'Uncaught browser exception');
+    if (message.method === 'Runtime.consoleAPICalled' && message.params.type === 'error') runtimeErrors.push('console.error: ' + (message.params.args || []).map(arg => arg.value ?? arg.description ?? '').join(' '));
     if (message.id && pending.has(message.id)) {
       const item = pending.get(message.id); pending.delete(message.id); clearTimeout(item.timer);
       if (message.error) item.reject(new Error(message.error.message)); else item.resolve(message.result || {});
@@ -100,8 +101,8 @@ try {
   const result = evaluation.result?.value;
   if (!result) throw new Error('Chrome did not return browser evaluation results: ' + JSON.stringify(evaluation.exceptionDetails || {}));
   if (result.title !== 'Universal World Engine v2.0 Beta 2') throw new Error('Unexpected document title: ' + result.title);
-  if (!result.appFound || result.appHtmlLength < 40) throw new Error('Application mount #app did not render content: ' + JSON.stringify(result));
-  if (runtimeErrors.length) throw new Error('Uncaught browser exception(s): ' + runtimeErrors.join(' | '));
+  if (runtimeErrors.length) throw new Error('Browser runtime error(s): ' + runtimeErrors.join(' | ') + ' | mount=' + JSON.stringify(result));
+  if (!result.appFound || result.appHtmlLength < 40) throw new Error('Application mount #app did not render content and no uncaught exception was captured: ' + JSON.stringify(result));
   console.log('Headless Chromium smoke test passed.');
   console.log('HTTP served standalone app; title verified; #app rendered ' + result.appHtmlLength + ' HTML characters and ' + result.appTextLength + ' text characters.');
 } finally {
