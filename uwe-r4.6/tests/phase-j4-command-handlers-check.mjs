@@ -20,7 +20,13 @@ const context={
   recordUweSkillPractice:(S,skill,options)=>{if(!S.progressionState)S.progressionState={events:[]};const track={id:'track:'+skill.id,level:2};S.progressionState.events.push({id:'generated',type:'practice',metadata:{skillId:skill.id}});return {track,advanced:true};},
   addMilestone:(S,title,detail)=>{if(!Array.isArray(S.char.milestones))S.char.milestones=[];if(!S.char.milestones.some(x=>x.title===title))S.char.milestones.push({title,detail,clock:'Year 1'});},
   normalizeStyleState:S=>{if(!S.style)S.style={};if(!Array.isArray(S.style.names))S.style.names=[];return S;},
-  CHEAT_DEFAULT_STAGES:['Dormant','Awakening','Mastery']
+  CHEAT_DEFAULT_STAGES:['Dormant','Awakening','Mastery'],
+  BOND_TYPES:['wife','girlfriend','concubine','mistress','lover','spouse','ally','friend','mentor','rival','enemy','acquaintance'],
+  ROMANTIC_BOND_ROLES:new Set(['wife','girlfriend','concubine','mistress','lover','spouse']),
+  stableNameSlug:(value,fallback='item')=>String(value||'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||fallback,
+  formatClock:()=> 'Year 1',
+  syncSpouseRecord:()=>{},
+  ensureFamilyTie:()=>''
 };
 vm.createContext(context);
 vm.runInContext(read('engine/campaign-events.js'),context,{filename:'campaign-events.js'});
@@ -50,7 +56,8 @@ const operations=[
   {type:'progression.skill_practice',payload:{skillId:'skill:tracking',skillName:'Tracking',amount:5}},
   {type:'character.milestone_add',payload:{title:'First Crossing',detail:'Crossed the northern pass'}},
   {type:'character.cheat_stage_advance',payload:{stage:'Awakening'}},
-  {type:'style.name_add',payload:{name:'Greyhaven'}}
+  {type:'style.name_add',payload:{name:'Greyhaven'}},
+  {type:'relationship.bond_upsert',payload:{name:'Ilyra Venn',role:'ally',affectionDelta:4,trustDelta:6,note:'Trusted scout'}}
 ];
 const queued=api.queueCampaignEvent(world,{id:'event:gameplay-turn-50',type:'gameplay.patch',minute:50,actorId:'character:protagonist',participantIds:['character:protagonist'],visibility:'private',consequence:{type:'gameplay.patch.batch',payload:{operations}}});
 assert.equal(queued.ok,true);
@@ -80,6 +87,11 @@ assert.equal(world.progressionState.events[0].id,'event:gameplay-turn-50:op:13:p
 assert.equal(world.char.milestones[0].title,'First Crossing');
 assert.equal(world.char.cheat.stage,'Awakening');
 assert.deepEqual(world.style.names,['Greyhaven']);
+assert.equal(world.rel['npc:ilyra-venn'].role,'ally');
+assert.equal(world.rel['npc:ilyra-venn'].affection,59);
+assert.equal(world.rel['npc:ilyra-venn'].trust,61);
+assert.equal(world.rgs.relationshipsById['bond_ilyra-venn'].type,'ally');
+assert.equal(world.rgs.socialDynamicsById['character:protagonist|npc:ilyra-venn'].trustDelta,6);
 assert.equal(world.campaignEvents.history[0].status,'applied');
 assert.equal(api.processCampaignEvent(world,'event:gameplay-turn-50').duplicate,true);
 assert.equal(world.char.xp,25,'replaying the same batch must not repeat character effects');
