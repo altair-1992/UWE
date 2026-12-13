@@ -31,8 +31,33 @@
           for (const ch of (this.state.family?.children || [])) if (String(ch?.name || '').toLowerCase() === oldLower) ch.name = next;
           const slug = stableNameSlug(item.name, 'npc').replace(/^-|-$/g, '');
           const npcId = `npc:${slug}`;
-          if (this.state.rel?.[npcId]) this.state.rel[npcId].name = next;
-          if (this.state.npcRecords?.[npcId]) this.state.npcRecords[npcId].name = next;
+          const dossier = this.state.npcRecords?.[npcId];
+          if (dossier) {
+            const S = this.state, snapshot = clone(S);
+            const minute = Math.max(0, Math.floor(Number(S.t) || 0));
+            const revision = Math.max(0, Number(S.campaignEvents?.revision) || 0);
+            const eventId = `manual-npc-rename:${stableNameSlug(npcId, 'npc')}:${minute}:${revision}`;
+            try {
+              const queued = queueCampaignEvent(S, {
+                id:eventId, type:'gameplay.npc_name_clash_rename', minute,
+                actorId:'character:protagonist', participantIds:['character:protagonist', npcId],
+                visibility:'private',
+                consequence:{type:'gameplay.patch.batch',payload:{operations:[{
+                  type:'npc.dossier_update',
+                  payload:{npcId,updates:{name:next,updatedClock:formatClock(S,S.t||0)}}
+                }]}}
+              });
+              if (!queued?.ok) throw new Error(queued?.reason || 'event_queue_rejected');
+              const applied = processCampaignEvent(S,eventId);
+              if (!applied?.ok) throw new Error(applied?.reason || 'event_processing_rejected');
+            } catch (error) {
+              this.state = snapshot;
+              notify(`NPC rename failed: ${error?.message || error}. The change was rolled back.`,'error');
+              continue;
+            }
+          } else if (this.state.rel?.[npcId]) {
+            this.state.rel[npcId].name = next;
+          }
           changed = true;
         }
         if (changed) { await this.save(); this.paint(); notify('Naming notice reviewed'); }
