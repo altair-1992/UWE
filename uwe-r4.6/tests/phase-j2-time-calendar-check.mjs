@@ -34,6 +34,10 @@ assert.equal(context.__mechanics.estimateStepMins('wait 2 days','',null,state),2
 assert.equal(context.__mechanics.estimateStepMins('work for 3 hours','',null,state),150);
 assert.equal(context.__mechanics.estimateStepMins('train for 2 months','',null,state),60000);
 assert.equal(context.__mechanics.estimateStepMins('journey for 1 year','',null,state),300000);
+assert.equal(context.__mechanics.estimateStepMins('travel to the next town','',null,state),150);
+assert.equal(context.__mechanics.estimateStepMins('sleep until dawn','',null,state),400);
+assert.equal(context.__mechanics.estimateStepMins('train hard today','',null,state),200);
+assert.equal(context.__mechanics.estimateStepMins('fight the guard','',null,state),5);
 assert.equal(context.__world.worldSimPeriod(0,state),'Night');
 assert.equal(context.__world.worldSimPeriod(250,state),'Morning');
 assert.equal(context.__world.worldSimPeriod(500,state),'Afternoon');
