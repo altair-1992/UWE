@@ -1681,7 +1681,8 @@
       const validationBox=h('div',{class:'card uwe-launch-validation',style:'padding:12px;margin:10px 0'},
         h('div',{class:'hdr-kicker'},'LAUNCH PREFLIGHT'),
         h('strong',{},blockingIssues.length?`${blockingIssues.length} blocking issue(s) need attention`:reviewWarnings.length?`No blockers · ${reviewWarnings.length} review note(s)`:'No blocking issues detected'),
-        ...(blockingIssues.length?blockingIssues:reviewWarnings).map(issue=>h('div',{class:'m',style:`padding:5px 0;border-top:1px solid var(--bd);${issue.level==='error'?'color:var(--danger)':''}`},`${issue.level==='error'?'BLOCKER':'REVIEW'} · ${issue.message}`)),
+        blockingIssues.length?h('div',{},h('div',{class:'hdr-kicker',style:'margin-top:8px;color:var(--danger)'},'BLOCKING ERRORS'),...blockingIssues.map(issue=>h('div',{class:'m',style:'padding:5px 0;border-top:1px solid var(--bd);color:var(--danger)'},issue.message))):null,
+        reviewWarnings.length?h('div',{},h('div',{class:'hdr-kicker',style:'margin-top:8px'},'WARNINGS & COMPATIBILITY NOTES'),...reviewWarnings.map(issue=>h('div',{class:'m',style:'padding:5px 0;border-top:1px solid var(--bd)'},issue.message))):null,
         !blockingIssues.length&&!reviewWarnings.length?h('p',{class:'m',style:'margin:6px 0 0'},'Creation fields, starting references and world composition passed the current launch checks.'):null
       );
       card.append(validationBox);
