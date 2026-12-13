@@ -40,7 +40,7 @@ Establish one authoritative runtime model that connects the existing character, 
 
 | Increment | Scope | Exit evidence |
 |---|---|---|
-| J1 | Authoritative campaign state: canonical namespaces, system-owned state modules, validation boundaries, derived projections, event history and versioned save compatibility. | **Implemented in the first increment**: root S remains canonical; ownership/projection metadata added; campaignStateVersion=1 is normalized and future versions fail closed; normalizeState enforces the read-only contract validator. CI acceptance pending. |
+| J1 | Authoritative campaign state: canonical namespaces, system-owned state modules, validation boundaries, derived projections, event history and versioned save compatibility. | **Implemented in the first increment**: root S remains canonical; ownership/projection metadata added; campaignStateVersion=1 is normalized and future versions fail closed; normalizeState enforces the read-only contract validator. CI acceptance pending; browser startup contract correction now distinguishes pre-campaign setup from launched campaigns. |
 | J2 | Universal time and calendar: date/time, calendars, schedules, aging, travel duration, seasons and scheduled events. | **Initial implementation added**: shared pure calendar service; duration parsing, clock formatting, protagonist/NPC aging, NPC day periods and catch-up budget now use campaign calendar parameters. Custom calendar contract test added; CI pending. |
 | J3 | Event and consequence engine: event identity, participants, preconditions, consequences, visibility, history and deterministic application. | Idempotent event application, causal links, viewer-safe projections and replay/reload tests. |
 | J4 | System integration contracts: characters, relationships, organizations, locations, economy, progression and world events exchange validated changes. | Contract tests for accepted/rejected commands, transaction boundaries and cross-system consequences. |
@@ -64,7 +64,7 @@ Phase J is complete only when one canonical state/clock contract is documented a
 
 - Added engine/campaign-state-contract.js with explicit canonical owners, compatibility projections and a read-only validator.
 - Added campaignStateVersion=1 to the normalized campaign aggregate; legacy unversioned states migrate to version 1, while a future unsupported version is rejected rather than silently downgraded.
-- normalizeState now validates the canonical aggregate after existing character, RGS and world-simulation normalizers have run.
+- normalizeState now validates the canonical aggregate after existing character, RGS and world-simulation normalizers have run. Pre-campaign setup states are explicitly allowed to omit a protagonist; a launched campaign still requires a canonical protagonist record.
 - Added phase-j1-campaign-state-contract-check.mjs and wired it into the blocking CI workflow.
 
 ## J2 source audit — universal time and calendar
