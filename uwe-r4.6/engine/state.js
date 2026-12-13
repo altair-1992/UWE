@@ -1,5 +1,16 @@
 // State shape, migrations and normalizers. normalizeState runs on every load; sanitizeCampaignState before saves.
 // DEBUG: a field missing after load -> give it a default in normalizeState.
+// Canonical campaign aggregate schema version. Save-envelope versions remain
+// separate: this version tracks the normalized in-memory campaign state itself.
+const UWE_CAMPAIGN_STATE_SCHEMA_VERSION = 1;
+function normalizeCampaignStateVersion(state) {
+  if(!state||typeof state!=='object'||Array.isArray(state))throw new Error('Campaign state must be a plain object.');
+  const incoming=Math.max(0,Math.floor(Number(state.campaignStateVersion)||0));
+  if(incoming>UWE_CAMPAIGN_STATE_SCHEMA_VERSION)throw new Error(`Campaign state version ${incoming} is newer than this runtime supports (current ${UWE_CAMPAIGN_STATE_SCHEMA_VERSION}).`);
+  state.campaignStateVersion=UWE_CAMPAIGN_STATE_SCHEMA_VERSION;
+  return state;
+}
+
 // ------------------------------------------------------------
     // protagonist age from birth year and S.t
     function getAge(S) {
@@ -211,6 +222,7 @@
     // MAIN save loader: fills defaults/migrates old saves. DEBUG: missing field after load -> add default here
     function normalizeState(raw = {}) {
       const s = (raw && typeof raw === 'object') ? scrubPlaceholderData(clone(raw)) : {};
+      normalizeCampaignStateVersion(s);
       s.t = Math.max(0, Number(s.t) || 0);
       s.n = Math.max(0, Math.floor(Number(s.n) || 0));
       if (!s.worldConfig || typeof s.worldConfig !== 'object') s.worldConfig = clone(PRESETS.blank);
@@ -421,6 +433,7 @@
     function sanitizeCampaignState(S) {
       if (!S || typeof S !== 'object') return S;
       scrubPlaceholderData(S);
+      normalizeCampaignStateVersion(S);
       normalizeFamilyRelationshipRecords(S);
       normalizeRelationshipRecords(S);
       normalizeNpcDossiers(S);
