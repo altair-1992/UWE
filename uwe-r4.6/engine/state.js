@@ -357,6 +357,7 @@ function normalizeCampaignStateVersion(state) {
       }
       if (typeof rgsNormalizeState === 'function') rgsNormalizeState(s);
       normalizeSocialLinks(s);
+      if (typeof normalizeCampaignEventState === 'function') normalizeCampaignEventState(s);
       if (typeof validateUweCampaignStateContract === 'function') {
         const contract = validateUweCampaignStateContract(s);
         if (!contract.valid) throw new Error('Campaign state contract failed: ' + contract.issues.filter(issue => issue.level === 'error').map(issue => issue.path + ': ' + issue.message).join('; '));
