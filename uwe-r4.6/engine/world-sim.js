@@ -173,7 +173,7 @@
         return (!!actor && String(entry.actor || '').toLowerCase() === actor)
           || (!!location && String(entry.location || '').toLowerCase() === location);
       });
-      return matches.slice(-3).map(entry => entry.id);
+      return matches.slice(-3).map(entry => entry.campaignEventId || entry.id);
     }
 
     // applies an event's effect to factions/settlements/diplomacy
