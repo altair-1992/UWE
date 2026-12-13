@@ -717,6 +717,8 @@
     //@include engine/relationship-dynasty.js
 
     //@include engine/state.js
+
+    //@include engine/campaign-state-contract.js
     //@include engine/name-registry.js
     //@include data/name-pools.js
     //@include engine/name-bank.js
