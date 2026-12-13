@@ -99,7 +99,7 @@ function processCampaignEvent(S,eventId,handlers=UWE_CAMPAIGN_EVENT_HANDLERS) {
   const state=normalizeCampaignEventState(S),id=campaignEventText(eventId,180);
   if(!state||!id)return {ok:false,reason:'invalid_event_id'};
   const prior=state.history.find(event=>event.id===id);
-  if(prior)return {ok:true,duplicate:true,status:prior.status,event:prior};
+  if(prior)return {ok:prior.status==='applied',duplicate:true,status:prior.status,event:prior,reason:prior.status==='rejected'?prior.rejectionReason:undefined};
   const index=state.pending.findIndex(event=>event.id===id);
   if(index<0)return {ok:false,reason:'pending_event_not_found'};
   const pending=state.pending[index];
@@ -138,4 +138,13 @@ function projectCampaignEventsForViewer(S,viewerCharacterId) {
     if(event.visibility==='private')return !!viewer&&(event.actorId===viewer||event.participantIds.includes(viewer)||event.visibleToCharacterIds.includes(viewer));
     return !!viewer&&event.visibleToCharacterIds.includes(viewer);
   }).map(event=>typeof clone==='function'?clone(event):JSON.parse(JSON.stringify(event)));
+}
+
+if(typeof applyWorldSimConsequence==='function'){
+  registerCampaignEventHandler('world_sim',(S,event)=>{
+    const consequence=event?.consequence?.payload;
+    if(!consequence||typeof consequence!=='object'||!campaignEventText(consequence.type,100))return {ok:true,applied:false};
+    const applied=applyWorldSimConsequence(S,{...event,consequence});
+    return applied?{ok:true,applied:true}:{ok:false,reason:'world_consequence_rejected'};
+  });
 }
