@@ -14,7 +14,7 @@ const context={console,JSON,Math,Number,String,Array,Object,Set,Map,Date,structu
 };
 vm.createContext(context);
 vm.runInContext(read('engine/time-service.js'),context,{filename:'time-service.js'});
-vm.runInContext(read('engine/world-sim.js')+'\nglobalThis.__world={formatClock,worldSimPeriod,npcAgeAt};',context,{filename:'world-sim.js'});
+vm.runInContext(read('engine/world-sim.js')+'\nglobalThis.__world={formatClock,worldSimPeriod,npcAgeAt,worldSimScheduledActivity,worldSimNpcDecision,normalizeWorldSimulation};',context,{filename:'world-sim.js'});
 vm.runInContext(read('engine/state.js')+'\nglobalThis.__state={getAge};',context,{filename:'state.js'});
 vm.runInContext(read('engine/mechanics.js')+'\nglobalThis.__mechanics={estimateStepMins};',context,{filename:'mechanics.js'});
 
@@ -54,6 +54,17 @@ assert.equal(context.uweScheduleWindowActive(900,{startMinuteOfDay:800,endMinute
 assert.equal(context.uweScheduleWindowActive(100,{startMinuteOfDay:800,endMinuteOfDay:200},state),true);
 assert.equal(context.uweScheduleWindowActive(300,{startMinuteOfDay:800,endMinuteOfDay:200},state),false);
 assert.equal(context.uweScheduleWindowActive(900,{startMinuteOfDay:800,endMinuteOfDay:200,daysOfWeek:[1]},state),false);
+const scheduleWindow=context.uweNormalizeScheduleWindowRecord({id:'night-watch',startMinuteOfDay:800,endMinuteOfDay:200,activity:'Patrols the north wall'},state);
+assert.equal(scheduleWindow.activity,'Patrols the north wall');
+assert.equal(context.uweNormalizeScheduleWindowRecord({startMinuteOfDay:1000,endMinuteOfDay:200,activity:'Invalid'},state),null);
+const scheduledProfile={scheduleEntries:[scheduleWindow]};
+assert.equal(context.__world.worldSimScheduledActivity(scheduledProfile,'Night',900,state),'Patrols the north wall');
+assert.equal(context.__world.worldSimScheduledActivity(scheduledProfile,'Night',300,state),'');
+const scheduledDecision=context.__world.worldSimNpcDecision({id:'npc-scheduler',profile:scheduledProfile},'Night','seed',900,state);
+assert.equal(scheduledDecision.action,'Patrols the north wall');
+const normalizedSimState={t:0,char:{loc:'Greyhaven'},rel:{npc:{name:'Night Watcher'}},worldConfig:{calendar},worldSim:{npcProfiles:{npc:{scheduleEntries:[{id:'night-watch',startMinuteOfDay:800,endMinuteOfDay:200,activity:'Patrols the north wall'}]}}}};
+context.__world.normalizeWorldSimulation(normalizedSimState);
+assert.equal(normalizedSimState.worldSim.npcProfiles.npc.scheduleEntries[0].activity,'Patrols the north wall');
 assert.equal(context.uweCalendarCatchupMinutes(5,state),5000);
 const normalized=context.uweNormalizeCalendarDefinition(calendar,{});
 assert.equal(normalized.months.length,10);
