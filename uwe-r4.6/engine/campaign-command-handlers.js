@@ -75,6 +75,48 @@ function registerUweCampaignCommandHandlers() {
     S.economy.marketMood=mood;
     return {ok:true,applied:true,mood};
   });
+  registerCampaignEventHandler('npc.dossier_create',(S,event)=>{
+    const payload=event.consequence.payload||{},id=campaignCommandText(payload.npcId,180),name=campaignCommandText(payload.name,120),role=campaignCommandText(payload.role,40).toLowerCase()||'acquaintance';
+    if(!id||!name||!S?.char)return {ok:false,reason:'invalid_npc_dossier_create'};
+    if(S.npcRecords?.[id]||S.rel?.[id])return {ok:false,reason:'npc_identity_conflict'};
+    if(!Array.isArray(BOND_TYPES)||!BOND_TYPES.includes(role))return {ok:false,reason:'invalid_npc_role'};
+    if(!S.rel||typeof S.rel!=='object')S.rel={};if(!S.npcRecords||typeof S.npcRecords!=='object')S.npcRecords={};
+    const clock=campaignCommandText(payload.clock,80)||formatClock(S,S.t||0);
+    S.rel[id]={name,role,stance:'Unspecified',affection:0,trust:0,status:'Known',manualRole:true,notes:''};
+    S.npcRecords[id]={id,name,age:null,gender:'',appearance:'',personality:'',ambition:'',background:'',progression:'',abilities:'',faction:'',location:'',history:'',status:'Active',updatedClock:clock};
+    if(!Array.isArray(S.entityWriteOutbox))S.entityWriteOutbox=[];
+    if(!S.entityWriteOutbox.some(item=>item?.id===id))S.entityWriteOutbox.push({id,type:'npc',name,eventId:event.id});
+    return {ok:true,applied:true,npcId:id,name};
+  });
+  registerCampaignEventHandler('npc.lifecycle_record',(S,event)=>{
+    const payload=event.consequence.payload||{},id=campaignCommandText(payload.npcId,180),type=campaignCommandText(payload.type,80),clock=campaignCommandText(payload.clock,80),detail=campaignCommandText(payload.detail,600);
+    const dossier=S?.npcRecords?.[id];
+    if(!id||!dossier||!type||!clock)return {ok:false,reason:'invalid_npc_lifecycle_record'};
+    const statusByType={'Birth':'Active','Retirement':'Retired','Missing':'Missing','Death':'Deceased','Return':'Active'};
+    const status=statusByType[type]||'';
+    const rawMinute=Number(payload.minute),minute=Number.isFinite(rawMinute)&&rawMinute>=0?Math.floor(rawMinute):null;
+    if(minute===null)return {ok:false,reason:'invalid_lifecycle_minute'};
+    const rawAge=payload.age===undefined?undefined:Number(payload.age);
+    if(rawAge!==undefined&&(!Number.isFinite(rawAge)||rawAge<0||rawAge>100000))return {ok:false,reason:'invalid_lifecycle_age'};
+    const progression=type==='Progression breakthrough'?campaignCommandText(payload.progression,160):'';
+    if(type==='Progression breakthrough'&&!progression)return {ok:false,reason:'missing_lifecycle_progression'};
+    if(rawAge!==undefined){dossier.age=rawAge;dossier.ageBase=rawAge;dossier.ageAnchorMinute=minute;}
+    const lifeEvent={id:campaignCommandText(payload.lifeEventId,220)||('life:'+event.id),type,minute,clock,detail};
+    dossier.lifeEvents=[...(Array.isArray(dossier.lifeEvents)?dossier.lifeEvents:[]),lifeEvent].slice(-40);
+    dossier.history=[dossier.history,`${clock}: ${type}${detail?` — ${detail}`:''}`].filter(Boolean).join('\\n').slice(-2000);
+    dossier.updatedClock=clock;
+    if(status){dossier.status=status;if(S.rel?.[id])S.rel[id].status=status;}
+    if(type==='Progression breakthrough'){
+      dossier.progression=progression;dossier.development=dossier.development||{};
+      if(payload.stageId){dossier.development.stageId=campaignCommandText(payload.stageId,120);dossier.development.progress=0;dossier.development.lastTickMinute=minute;}
+      else {dossier.development.enabled=false;dossier.development.stageId='';dossier.development.progress=0;}
+    }
+    if(!S.worldSim||typeof S.worldSim!=='object')S.worldSim={};
+    if(!Array.isArray(S.worldSim.events))S.worldSim.events=[];
+    S.worldSim.events.push({id:lifeEvent.id,minute,clock,kind:'npc_lifecycle',actorId:id,actor:dossier.name,canonStatus:'confirmed',confirmedAt:Math.max(0,Number(S.t)||0),summary:`${dossier.name}: ${type}${detail?` — ${detail}`:''}${payload.progression?` New progression: ${campaignCommandText(payload.progression,160)}.`:''}`});
+    S.worldSim.events=S.worldSim.events.slice(-120);S.worldSim.totalEvents=Math.max(0,Number(S.worldSim.totalEvents)||0)+1;
+    return {ok:true,applied:true,npcId:id,lifeEventId:lifeEvent.id,status:dossier.status||'Active'};
+  });
   registerCampaignEventHandler('relationship.bond_upsert',(S,event)=>{
     const payload=event.consequence.payload||{},name=campaignCommandText(payload.name,100);
     if(!name||!S?.char||typeof stableNameSlug!=='function'||typeof rgsCreateRelationship!=='function'||typeof rgsApplySocialEffects!=='function')return {ok:false,reason:'invalid_bond'};

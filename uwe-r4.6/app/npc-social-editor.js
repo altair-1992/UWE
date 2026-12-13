@@ -55,13 +55,27 @@
         const uid = globalThis.crypto?.randomUUID?.() || `${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 10)}`;
         const id = `npc_${uid}`;
         const cleanName = cleanInputName;
-        this.state.rel[id] = { name: cleanName, role, stance: 'Unspecified', affection: 0, trust: 0, status: 'Known', manualRole: true, notes: '' };
-        this.state.npcRecords[id] = { id, name: cleanName, age: null, gender: '', appearance: '', personality: '', ambition: '', background: '', progression: '', abilities: '', faction: '', location: '', history: '', status: 'Active', updatedClock: formatClock(this.state, this.state.t || 0) };
-        await put('ents', { id, type: 'npc', name: cleanName });
-        normalizeNpcDossiers(this.state);
-        await this.save();
-        this.paint();
-        notify(`Added ${cleanName} to the character register`);
+        const revision = Math.max(0, Number(this.state.campaignEvents?.revision) || 0);
+        const minute = Math.max(0, Math.floor(Number(this.state.t) || 0));
+        const eventId = `manual-npc-create:${stableNameSlug(id, 'npc')}:${minute}:${revision}`;
+        const snapshot = clone(this.state);
+        try {
+          const queued = queueCampaignEvent(this.state, {
+            id:eventId,type:'gameplay.manual_npc_create',minute,actorId:'character:protagonist',
+            participantIds:['character:protagonist',id],visibility:'private',
+            consequence:{type:'gameplay.patch.batch',payload:{operations:[{type:'npc.dossier_create',payload:{npcId:id,name:cleanName,role,clock:formatClock(this.state,this.state.t||0)}}]}}
+          });
+          if (!queued?.ok) throw new Error(queued?.reason || 'event_queue_rejected');
+          const applied = processCampaignEvent(this.state,eventId);
+          if (!applied?.ok) throw new Error(applied?.reason || 'event_processing_rejected');
+          normalizeNpcDossiers(this.state);
+          await this.save();
+          this.paint();
+          notify(`Added ${cleanName} to the character register`);
+        } catch (error) {
+          this.state = snapshot;
+          notify(`NPC creation failed: ${error?.message || error}. The unsaved change was rolled back.`, 'error');
+        }
       },
 
       // edit an NPC dossier
@@ -237,15 +251,9 @@
         if (!type) { notify('Unrecognized life event type. No changes were made.'); return; }
         const detail = await uiPrompt(`Details for ${type} — ${dossier.name}:`, '');
         if (detail === null) return;
-        let nextProgression = null;
-        if (type === 'Progression breakthrough') {
-          nextProgression = await uiPrompt(`New progression / realm / rank for ${dossier.name}:`, dossier.progression || '');
-          if (nextProgression === null) return;
-          nextProgression = cleanLabel(nextProgression, 160);
-          if (!nextProgression) { notify('Enter the new progression value. No changes were made.'); return; }
-        }
         const nowMinute = Math.max(0, Number(this.state.t) || 0);
         let minute = nowMinute;
+        let age = undefined;
         if (type === 'Birth') {
           const W = getWorld(this.state);
           const minutesPerYear = Math.max(1, Number(W.calendar?.minutesPerDay) || 1440) * Math.max(1, Number(W.calendar?.daysPerYear) || 365);
@@ -254,65 +262,40 @@
           if (yearsAgoInput === null) return;
           const yearsAgo = Number(yearsAgoInput);
           if (!Number.isFinite(yearsAgo) || yearsAgo < 0 || yearsAgo > 100000) { notify('Birth age must be a valid non-negative number.'); return; }
-          dossier.age = Math.floor(yearsAgo);
-          dossier.ageBase = Math.floor(yearsAgo);
-          dossier.ageAnchorMinute = nowMinute;
-          minute = Math.max(0, nowMinute - Math.floor(yearsAgo * minutesPerYear));
+          age = Math.floor(yearsAgo);
+          minute = Math.max(0, nowMinute - Math.floor(age * minutesPerYear));
+        }
+        let nextProgression = '';
+        let stageId = '';
+        if (type === 'Progression breakthrough') {
+          nextProgression = await uiPrompt(`New progression / realm / rank for ${dossier.name}:`, dossier.progression || '');
+          if (nextProgression === null) return;
+          nextProgression = cleanLabel(nextProgression, 160);
+          if (!nextProgression) { notify('Enter the new progression value. No changes were made.'); return; }
+          const configuredStages = Array.isArray(getWorld(this.state).progression?.stages) ? getWorld(this.state).progression.stages : [];
+          const matchedStageIndex = configuredStages.findIndex(stage => String(stage.name || '').trim().toLocaleLowerCase() === nextProgression.trim().toLocaleLowerCase());
+          if (matchedStageIndex >= 0) stageId = String(configuredStages[matchedStageIndex].id || `stage_${matchedStageIndex + 1}`);
         }
         const clock = formatClock(this.state, minute);
-        const event = {
-          id: `life_${id}_${nowMinute}_${(dossier.lifeEvents || []).length + 1}`,
-          type,
-          minute,
-          clock,
-          detail: cleanLabel(detail, 600)
-        };
-        dossier.lifeEvents = [...(Array.isArray(dossier.lifeEvents) ? dossier.lifeEvents : []), event].slice(-40);
-        dossier.history = [dossier.history, `${clock}: ${type}${event.detail ? ` — ${event.detail}` : ''}`].filter(Boolean).join('\n').slice(-2000);
-        dossier.updatedClock = clock;
-
-        if (type === 'Birth') {
-          dossier.status = 'Active';
-          bond.status = 'Active';
-        } else if (type === 'Retirement') {
-          dossier.status = 'Retired';
-          bond.status = 'Retired';
-        } else if (type === 'Missing') {
-          dossier.status = 'Missing';
-          bond.status = 'Missing';
-        } else if (type === 'Death') {
-          dossier.status = 'Deceased';
-          bond.status = 'Deceased';
-        } else if (type === 'Return') {
-          dossier.status = 'Active';
-          bond.status = 'Active';
-        } else if (type === 'Progression breakthrough') {
-          dossier.progression = nextProgression;
-          const configuredStages = Array.isArray(getWorld(this.state).progression?.stages) ? getWorld(this.state).progression.stages : [];
-          const matchedStageIndex = configuredStages.findIndex(stage => String(stage.name || '').trim().toLocaleLowerCase() === String(nextProgression).trim().toLocaleLowerCase());
-          dossier.development = dossier.development || {};
-          if (matchedStageIndex >= 0) {
-            dossier.development.stageId = String(configuredStages[matchedStageIndex].id || `stage_${matchedStageIndex + 1}`);
-            dossier.development.progress = 0;
-            dossier.development.lastTickMinute = nowMinute;
-          } else {
-            dossier.development.enabled = false;
-            dossier.development.stageId = '';
-            dossier.development.progress = 0;
-          }
+        const revision = Math.max(0, Number(this.state.campaignEvents?.revision) || 0);
+        const eventId = `manual-npc-life:${stableNameSlug(id, 'npc')}:${nowMinute}:${revision}`;
+        const snapshot = clone(this.state);
+        try {
+          const queued = queueCampaignEvent(this.state, {
+            id:eventId,type:'gameplay.manual_npc_lifecycle',minute:nowMinute,
+            actorId:'character:protagonist',participantIds:['character:protagonist',id],visibility:'private',
+            consequence:{type:'gameplay.patch.batch',payload:{operations:[{type:'npc.lifecycle_record',payload:{npcId:id,type,minute,clock,detail:cleanLabel(detail,600),...(age!==undefined?{age}:{}),...(nextProgression?{progression:nextProgression,stageId}:{})}}]}}
+          });
+          if (!queued?.ok) throw new Error(queued?.reason || 'event_queue_rejected');
+          const applied = processCampaignEvent(this.state,eventId);
+          if (!applied?.ok) throw new Error(applied?.reason || 'event_processing_rejected');
+          await this.save();
+          this.paint();
+          notify(`${type} recorded for ${dossier.name}`);
+        } catch (error) {
+          this.state = snapshot;
+          notify(`NPC life-event update failed: ${error?.message || error}. The unsaved change was rolled back.`, 'error');
         }
-
-        const sim = normalizeWorldSimulation(this.state);
-        sim.events.push({
-          id: event.id, minute, clock, kind: 'npc_lifecycle', actorId: id, actor: dossier.name,
-          canonStatus: 'confirmed', confirmedAt: nowMinute,
-          summary: `${dossier.name}: ${type}${event.detail ? ` — ${event.detail}` : ''}${nextProgression ? ` New progression: ${nextProgression}.` : ''}`
-        });
-        sim.events = sim.events.slice(-120);
-        sim.totalEvents = Math.max(0, Number(sim.totalEvents) || 0) + 1;
-        await this.save();
-        this.paint();
-        notify(`${type} recorded for ${dossier.name}`);
       },
 
       // edit an NPC's bond with the player
