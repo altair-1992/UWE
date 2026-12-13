@@ -414,7 +414,9 @@ function registerUweCampaignCommandHandlers() {
       return result?.ok?{ok:true,applied:!result.duplicate,duplicate:!!result.duplicate,parentageId:payload.parentageId}:{ok:false,reason:result?.reason||'parentage_dispute_failed'};
     }
     if(type==='parentage.correct'){
-      const result=rgsCorrectParentage(S,payload.parentageId,{...payload,id:'parentage-correction:'+event.id},options);
+      const parentageId=campaignCommandText(payload.parentageId,180),parentCharacterId=campaignCommandText(payload.parentCharacterId,180),reason=campaignCommandText(payload.reason,500);
+      if(!parentageId||!parentCharacterId||!reason)return {ok:false,reason:'invalid_parentage_correction'};
+      const result=rgsCorrectParentage(S,parentageId,{...payload,parentCharacterId,reason,id:'parentage-correction:'+event.id},options);
       return result?.ok?{ok:true,applied:!result.duplicate,duplicate:!!result.duplicate,parentageId:result.parentage?.id||''}:{ok:false,reason:result?.reason||'parentage_correction_failed'};
     }
     if(type==='parentage.update'){
