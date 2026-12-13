@@ -3039,6 +3039,37 @@
               'Custom pacing...'
             );
             const narrativeState = draft.worldComposition || {};
+            const narrativePrefs=narrativeState.narrativePreferences&&typeof narrativeState.narrativePreferences==='object'?narrativeState.narrativePreferences:{perspective:'second_person',tense:'present',viewpoint:'protagonist_limited',dialogueStyle:'natural',playerAgency:'strict',content:{violence:'moderate',romance:'fade_to_black',horror:'atmospheric',language:'natural'},avoidThemes:[],notes:''};
+            const updateNarrativePreference=(key,value)=>{draft.worldComposition={...(draft.worldComposition||{}),narrativePreferences:{...(draft.worldComposition?.narrativePreferences||narrativePrefs),[key]:value}};app.paint();};
+            const narrativeSelect=(label,key,options)=>h('label',{},label,h('select',{value:narrativePrefs[key]||options[0][0],onchange:event=>updateNarrativePreference(key,event.target.value)},...options.map(([value,name])=>h('option',{value},name))));
+            const contentSelect=(label,key,options)=>h('label',{},label,h('select',{value:narrativePrefs.content?.[key]||options[0][0],onchange:event=>{draft.worldComposition={...(draft.worldComposition||{}),narrativePreferences:{...narrativePrefs,content:{...(narrativePrefs.content||{}),[key]:event.target.value}}};app.paint();}},...options.map(([value,name])=>h('option',{value},name))));
+            const avoidThemes=h('textarea',{style:'min-height:72px',value:(narrativePrefs.avoidThemes||[]).join('\\n'),placeholder:'One theme per line to avoid or keep off-screen…',oninput:event=>{draft.worldComposition={...(draft.worldComposition||{}),narrativePreferences:{...narrativePrefs,avoidThemes:event.target.value.split(/\\r?\\n/).map(x=>x.trim()).filter(Boolean).slice(0,20)}};}});
+            const narrativeNotes=h('textarea',{style:'min-height:72px',value:narrativePrefs.notes||'',placeholder:'Additional campaign-specific narrative boundaries or preferences…',oninput:event=>{draft.worldComposition={...(draft.worldComposition||{}),narrativePreferences:{...narrativePrefs,notes:event.target.value.slice(0,2000)}};}});
+            const narrativePreferencesSection=h('section',{class:'card uwe-narrative-preferences',style:'padding:12px'},
+              h('div',{class:'hdr-kicker'},'CAMPAIGN NARRATIVE CONTRACT'),
+              h('p',{class:'m',style:'font-size:12px'},'These settings guide presentation and content boundaries for this campaign. They do not change simulation rules, character permissions or what the engine can commit.'),
+              h('div',{class:'row'},
+                narrativeSelect('Point of view','perspective',[['second_person','Second person (you)'],['first_person','First person (I)'],['third_person','Third person']]),
+                narrativeSelect('Tense','tense',[['present','Present'],['past','Past']])
+              ),
+              h('div',{class:'row'},
+                narrativeSelect('Viewpoint scope','viewpoint',[['protagonist_limited','Protagonist-limited'],['rotating_limited','Rotating limited viewpoints'],['omniscient','Omniscient narrator']]),
+                narrativeSelect('Dialogue style','dialogueStyle',[['natural','Natural'],['formal','Formal'],['stylized','Stylized'],['minimal','Minimal']])
+              ),
+              narrativeSelect('Player agency','playerAgency',[['strict','Strict — never invent protagonist choices'],['guided','Guided — connective details only'],['cinematic','Cinematic — frame actions after player intent']]),
+              h('p',{class:'m',style:'font-size:11px'},'All modes preserve the hard rule: the narrator never chooses the protagonist’s intentional actions or bypasses engine validation.'),
+              h('div',{class:'hdr-kicker',style:'margin-top:12px'},'CONTENT PREFERENCES'),
+              h('div',{class:'row'},
+                contentSelect('Violence','violence',[['offscreen','Off-screen / implied'],['moderate','Moderate detail'],['intense','Intense fictional detail']]),
+                contentSelect('Romance','romance',[['none','None'],['fade_to_black','Fade to black'],['on_page','On-page romance']])
+              ),
+              h('div',{class:'row'},
+                contentSelect('Horror','horror',[['none','None'],['atmospheric','Atmospheric'],['intense','Intense']]),
+                contentSelect('Language','language',[['clean','Clean'],['natural','Natural'],['strong','Strong']])
+              ),
+              h('label',{},'Themes to avoid or keep off-screen (one per line)'),avoidThemes,
+              h('label',{},'Additional narrative notes'),narrativeNotes
+            );
             const selectedNarrativeIds = Array.isArray(narrativeState.narrativeStyles) ? narrativeState.narrativeStyles : [];
             const narrativeProfiles = Object.values(UWE_NARRATIVE_PROFILES || {}).sort((a,b)=>a.name.localeCompare(b.name));
             const narrativeCards = narrativeProfiles.map(profile => {
@@ -3055,6 +3086,7 @@
             });
             const narrativeSection = h('section',{class:'uwe-scenario-picker uwe-narrative-picker','aria-label':'Narrative style'},h('div',{class:'hdr-kicker'},'NARRATIVE STYLE'),h('h3',{},'How should the story be told?'),h('p',{},'Select one or more presentation styles. These guide prose, pacing and scene emphasis; they do not alter simulation rules or outcomes.'),selectedNarrativeIds.length?h('div',{class:'uwe-catalogue-selected'},h('strong',{},'Selected styles'),h('span',{},selectedNarrativeIds.map(id=>UWE_NARRATIVE_PROFILES?.[id]?.name||id).join(' · ')),h('button',{type:'button',class:'btn sm',onclick:()=>{draft.worldComposition={...(draft.worldComposition||{}),narrativeStyles:[],narrativeControls:{}};app.paint();}},'Clear')):h('div',{class:'uwe-catalogue-empty'},'No style selected; balanced default will be used.'),h('div',{class:'uwe-scenario-grid'},...narrativeCards),narrativeControlInputs.length?h('div',{class:'uwe-narrative-controls'},h('strong',{},'Fine-tune selected styles'),...narrativeControlInputs):null);
             appendNonNull(panel,
+              wrapCreationSection('narrative-preferences','Narrative Preferences',narrativePreferencesSection,'Viewpoint, player agency and content boundaries','🧭',true),
               wrapCreationSection('narrative-pacing','Narrative Pacing',h('div',{},
                 h('p',{class:'m'},'Set the overall tempo of story progression. This affects narrative delivery, not simulation speed or world time.'),
                 h('label',{},'Pacing Profile'),paceCombo.element
