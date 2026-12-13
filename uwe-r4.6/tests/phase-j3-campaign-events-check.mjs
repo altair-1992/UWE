@@ -1,0 +1,90 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import vm from 'node:vm';
+import assert from 'node:assert/strict';
+import {fileURLToPath} from 'node:url';
+
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
+const read=file=>fs.readFileSync(path.join(root,file),'utf8');
+const context={console,JSON,Math,Number,String,Object,Array,Set,Map,structuredClone,
+  clone:value=>value===undefined?undefined:structuredClone(value)};
+vm.createContext(context);
+vm.runInContext(read('engine/state.js'),context,{filename:'state.js'});
+vm.runInContext(read('engine/campaign-state-contract.js'),context,{filename:'campaign-state-contract.js'});
+vm.runInContext(read('engine/campaign-events.js')+'\nglobalThis.__events={normalizeCampaignEventState,normalizeCampaignEventRecord,queueCampaignEvent,processCampaignEvent,projectCampaignEventsForViewer,validateCampaignEventPreconditions};',context,{filename:'campaign-events.js'});
+const api=context.__events;
+const makeState=()=>({
+  campaignStateVersion:1,t:50,n:1,
+  worldConfig:{calendar:{minutesPerDay:1440,daysPerYear:365,startYear:1000}},
+  char:{id:'character:protagonist',name:'Mira'},
+  party:{playerControlled:[],companions:[]},
+  rel:{npc1:{name:'Tamsin'}},npcRecords:{npc1:{id:'npc1',name:'Tamsin'}},
+  rgs:{schemaVersion:4,relationshipsById:{},eventJournal:[]},
+  worldSim:{lastSimulatedMinute:40,totalTicks:1,factions:{guild:{id:'guild',name:'Northwatch'}},settlements:{}},
+  inventory:{items:[],techniques:[]},economy:{assets:[]},atlas:{places:{},routes:[]},
+  campaignEvents:{schemaVersion:1,revision:0,pending:[],history:[]}
+});
+const state=makeState();
+const input={id:'event:join-guild',type:'faction.membership',minute:50,actorId:'character:protagonist',participantIds:['npc1','npc1'],visibility:'private',visibleToCharacterIds:['character:protagonist'],causeEventIds:['event:prior','event:prior','event:join-guild'],preconditions:[{type:'entity_exists',entityType:'faction',entityId:'guild'},{type:'entity_exists',entityType:'npc',entityId:'npc1'}],consequence:{type:'test.increment',payload:{by:2}}};
+const queued=api.queueCampaignEvent(state,input);
+assert.equal(queued.ok,true);
+assert.equal(queued.event.participantIds.length,1);
+assert.deepEqual(Array.from(queued.event.causeEventIds),['event:prior']);
+assert.equal(api.queueCampaignEvent(state,input).duplicate,true);
+assert.equal(state.campaignEvents.pending.length,1);
+assert.equal(api.queueCampaignEvent(state,{...input,id:'event:self-cause',causeEventIds:['event:self-cause']}).reason,'self_causation');
+const handler={ 'test.increment':(candidate,event)=>{candidate.counter=(candidate.counter||0)+event.consequence.payload.by;return {ok:true,value:candidate.counter};} };
+const applied=api.processCampaignEvent(state,'event:join-guild',handler);
+assert.equal(applied.ok,true);
+assert.equal(state.counter,2);
+assert.equal(state.campaignEvents.pending.length,0);
+assert.equal(state.campaignEvents.history[0].status,'applied');
+assert.equal(api.processCampaignEvent(state,'event:join-guild',handler).duplicate,true);
+assert.equal(state.counter,2,'duplicate application must not repeat consequences');
+
+const visible=api.projectCampaignEventsForViewer(state,'character:protagonist');
+assert.equal(visible.length,1);
+assert.equal(api.projectCampaignEventsForViewer(state,'character:outsider').length,0);
+const publicState=makeState();
+api.queueCampaignEvent(publicState,{id:'event:public',type:'notice',minute:0,visibility:'public',consequence:{type:'noop'}});
+assert.equal(api.projectCampaignEventsForViewer(publicState,null).length,1);
+api.queueCampaignEvent(publicState,{id:'event:secret',type:'secret.notice',minute:0,visibility:'secret',visibleToCharacterIds:['character:spy'],consequence:{type:'noop'}});
+assert.equal(api.projectCampaignEventsForViewer(publicState,'character:outsider').length,1);
+assert.equal(api.projectCampaignEventsForViewer(publicState,'character:spy').length,2);
+
+const failedPrecondition=makeState();
+api.queueCampaignEvent(failedPrecondition,{id:'event:missing',type:'test',minute:50,preconditions:[{type:'entity_exists',entityType:'npc',entityId:'missing'}],consequence:{type:'test.increment',payload:{by:9}}});
+const rejected=api.processCampaignEvent(failedPrecondition,'event:missing',handler);
+assert.equal(rejected.reason,'precondition_failed');
+assert.equal(failedPrecondition.counter,undefined);
+assert.equal(failedPrecondition.campaignEvents.history[0].status,'rejected');
+
+const failedHandler=makeState();
+api.queueCampaignEvent(failedHandler,{id:'event:reject',type:'test',minute:50,consequence:{type:'test.reject'}});
+const rejectResult=api.processCampaignEvent(failedHandler,'event:reject',{'test.reject':candidate=>{candidate.counter=999;return {ok:false,reason:'domain_rejected'};}});
+assert.equal(rejectResult.reason,'domain_rejected');
+assert.equal(failedHandler.counter,undefined,'rejected handler mutations must roll back');
+assert.equal(failedHandler.campaignEvents.history[0].status,'rejected');
+
+const thrownHandler=makeState();
+api.queueCampaignEvent(thrownHandler,{id:'event:throw',type:'test',minute:50,consequence:{type:'test.throw'}});
+const thrown=api.processCampaignEvent(thrownHandler,'event:throw',{'test.throw':candidate=>{candidate.counter=777;throw new Error('test failure');}});
+assert.equal(thrown.reason,'handler_error');
+assert.equal(thrownHandler.counter,undefined,'thrown handler mutations must roll back');
+assert.equal(thrownHandler.campaignEvents.pending.length,1,'unexpected handler errors leave the event retryable');
+
+const invalidState=makeState();
+invalidState.campaignEvents.history=[{id:'dup',type:'x',minute:1,status:'applied'}];
+invalidState.campaignEvents.pending=[{id:'dup',type:'x',minute:1,status:'pending'}];
+const contract=vm.runInContext('validateUweCampaignStateContract',context);
+const validation=contract(invalidState);
+assert.equal(validation.valid,false);
+assert.ok(Array.from(validation.issues).some(issue=>issue.code==='campaign_state.event_duplicate'));
+const before=structuredClone(state);
+const validContract=contract(state);
+assert.equal(validContract.valid,true);
+assert.deepEqual(state,before,'campaign event contract validation must be read-only');
+console.log('PASS J3 campaign event queue: stable IDs, duplicate suppression, causal IDs and visibility projections');
+console.log('PASS J3 consequence application: preconditions, idempotency and applied/rejected history');
+console.log('PASS J3 consequence isolation: rejected or throwing handlers cannot leak partial mutations');
+console.log('PASS J3 canonical event state contract validates lifecycle collections without mutating state');
