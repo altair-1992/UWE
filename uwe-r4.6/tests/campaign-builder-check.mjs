@@ -68,8 +68,8 @@ const { build, context } = loadBuilder();
 const result = build(draft, preset, 'custom', [{ id: 'lore-old', title: 'Existing lore' }]);
 
 assert.equal(result.freshState.char.name, 'Mira Vale');
-assert.equal(result.freshState.worldComposition.selection.narrativePreferences.perspective,'first_person');
-assert.equal(result.freshState.worldComposition.selection.narrativePreferences.playerAgency,'guided');
+assert.equal(result.freshState.worldComposition.narrativePreferences.perspective,'first_person');
+assert.equal(result.freshState.worldComposition.narrativePreferences.playerAgency,'guided');
 assert.ok(result.beginPrompt.includes('Campaign narrative preferences (presentation only)'));
 assert.ok(result.beginPrompt.includes('animal cruelty'));
 assert.equal(result.freshState.options.faction,'Northwatch Guild');
