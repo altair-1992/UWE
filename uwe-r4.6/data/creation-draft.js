@@ -467,6 +467,7 @@ function validateCreationDraft(draft, preset) {
     issues.push({ level: 'error', code: 'protagonist.age', message: 'Starting age must be between 1 and 100,000.' });
   }
   issues.push(...validateStartingSituationDraft(draft));
+  if (typeof validateUweSpecialAdvantageSelection === 'function') issues.push(...validateUweSpecialAdvantageSelection(draft, preset));
   if (typeof validateUwePartyDraft === 'function') {
     for (const issue of validateUwePartyDraft({ configuration:draft.partyConfiguration || 'single', members:[] })) {
       if (issue.level === 'error') issues.push({ level:'error', code:issue.code, message:issue.message });
