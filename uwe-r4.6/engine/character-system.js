@@ -405,6 +405,13 @@ function normalizeUweCharacter(raw={}, options={}) {
       notes:boundedText(item?.notes||'',5000),
       overrides:item?.overrides&&typeof item.overrides==='object'&&!Array.isArray(item.overrides)?{...item.overrides}:{},
       customDefinition:item?.customDefinition&&typeof item.customDefinition==='object'&&!Array.isArray(item.customDefinition)?{...item.customDefinition}:null,
+      definition:item?.definition&&typeof item.definition==='object'&&!Array.isArray(item.definition)?{...item.definition}:null,
+      requires:Array.isArray(item?.requires)?item.requires.slice(0,40).map(id=>boundedText(id,120)):[],
+      conflictsWith:Array.isArray(item?.conflictsWith)?item.conflictsWith.slice(0,40).map(id=>boundedText(id,120)):[],
+      compatibleWorlds:Array.isArray(item?.compatibleWorlds)?item.compatibleWorlds.slice(0,40).map(id=>boundedText(id,100)):boundedText(item?.compatibleWorlds||'*',100),
+      growthStages:Array.isArray(item?.growthStages)?item.growthStages.slice(0,20).map(stage=>boundedText(stage,80)):[],
+      maxInstances:Number.isInteger(Number(item?.maxInstances))?Math.max(1,Math.min(100,Number(item.maxInstances))):null,
+      effects:Array.isArray(item?.effects)?item.effects.slice(0,40).filter(effect=>effect&&typeof effect==='object'&&!Array.isArray(effect)).map(effect=>({...effect})):[],
       costs:Array.isArray(item?.costs)?item.costs.slice(0,20).map(cost=>({...cost})):[],
       source:boundedText(item?.source||'',80)
     })).filter(item=>item.definitionId||item.name),
