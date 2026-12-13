@@ -151,6 +151,8 @@
         location: String(event.location || '').slice(0, 160),
         summary: String(event.summary || 'A world event was confirmed.').slice(0, 1200),
         causeEventIds: Array.isArray(event.causeEventIds) ? [...new Set(event.causeEventIds.map(String))].filter(x => x && x !== id).slice(0, 5) : [],
+        campaignEventId: String(event.campaignEventId || '').slice(0, 180),
+        campaignCauseEventIds: Array.isArray(event.campaignCauseEventIds) ? [...new Set(event.campaignCauseEventIds.map(String))].filter(x => x && x !== event.campaignEventId).slice(0, 16) : [],
         consequence: event.consequence && typeof event.consequence === 'object' ? JSON.parse(JSON.stringify(event.consequence)) : null
       });
       sim.history = sim.history.slice(-500);
