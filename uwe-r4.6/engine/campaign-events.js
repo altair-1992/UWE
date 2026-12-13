@@ -11,12 +11,59 @@ function campaignEventText(value,max=180) {
 function campaignEventIds(values,limit=32) {
   return Array.isArray(values)?[...new Set(values.map(value=>campaignEventText(value,180)).filter(Boolean))].slice(0,limit):[];
 }
+// J5: keep event payloads bounded and JSON-data-only before they enter the
+// canonical campaign queue. This is validation, not a second event model.
+const UWE_CAMPAIGN_EVENT_PAYLOAD_LIMITS = Object.freeze({depth:12,nodes:5000,array:250,keys:250,string:12000,serialized:65536});
+function validateCampaignEventPayload(payload) {
+  const limits=UWE_CAMPAIGN_EVENT_PAYLOAD_LIMITS,errors=[];
+  if(!payload||typeof payload!=='object'||Array.isArray(payload))return {ok:false,reason:'payload_must_be_object',errors:['payload_must_be_object']};
+  const seen=new Set(),stack=[{value:payload,depth:0}];let nodes=0;
+  while(stack.length){
+    const current=stack.pop(),value=current.value,depth=current.depth;
+    nodes+=1;
+    if(nodes>limits.nodes){errors.push('payload_node_limit');break;}
+    if(depth>limits.depth){errors.push('payload_depth_limit');break;}
+    if(value===null||typeof value==='boolean')continue;
+    if(typeof value==='string'){if(value.length>limits.string)errors.push('payload_string_limit');continue;}
+    if(typeof value==='number'){if(!Number.isFinite(value))errors.push('payload_non_finite_number');continue;}
+    if(typeof value!=='object'){errors.push('payload_non_json_value');continue;}
+    if(seen.has(value)){errors.push('payload_cycle_or_shared_reference');continue;}
+    seen.add(value);
+    if(!Array.isArray(value)){
+      const prototype=Object.getPrototypeOf(value);
+      if(prototype!==Object.prototype&&prototype!==null){errors.push('payload_non_plain_object');continue;}
+    }
+    const keys=Object.keys(value);
+    if(Array.isArray(value)){
+      if(value.length>limits.array)errors.push('payload_array_limit');
+      for(let index=0;index<value.length;index++){
+        if(!Object.prototype.hasOwnProperty.call(value,index)){errors.push('payload_sparse_array');continue;}
+        stack.push({value:value[index],depth:depth+1});
+      }
+    }else{
+      if(keys.length>limits.keys)errors.push('payload_key_limit');
+      for(const key of keys){
+        if(key.length>180)errors.push('payload_key_length');
+        if(key==='__proto__'||key==='prototype'||key==='constructor'){errors.push('payload_unsafe_key');continue;}
+        stack.push({value:value[key],depth:depth+1});
+      }
+    }
+    if(errors.length>=8)break;
+  }
+  if(!errors.length){
+    try{if(JSON.stringify(payload).length>limits.serialized)errors.push('payload_serialized_size_limit');}
+    catch{errors.push('payload_not_serializable');}
+  }
+  return {ok:errors.length===0,reason:errors[0]||'',errors};
+}
 function normalizeCampaignEventRecord(raw,defaults={}) {
   if(!raw||typeof raw!=='object'||Array.isArray(raw))return null;
   const id=campaignEventText(raw.id,180),type=campaignEventText(raw.type,100);
   const minute=Number(raw.minute??raw.createdMinute??defaults.minute??0);
   const consequence=raw.consequence&&typeof raw.consequence==='object'&&!Array.isArray(raw.consequence)?raw.consequence:null;
   if(!id||!type||!Number.isFinite(minute)||minute<0||!consequence||!campaignEventText(consequence.type,100))return null;
+  const payload=consequence.payload===undefined?{}:consequence.payload;
+  if(!validateCampaignEventPayload(payload).ok)return null;
   const status=['pending','applied','rejected'].includes(raw.status)?raw.status:(defaults.status||'pending');
   const visibility=['public','private','secret'].includes(raw.visibility)?raw.visibility:'private';
   const createdMinute=Number(raw.createdMinute??minute),appliedMinute=raw.appliedMinute===null||raw.appliedMinute===undefined?null:Number(raw.appliedMinute);
@@ -91,6 +138,9 @@ function queueCampaignEvent(S,input) {
   if(!state||!input||typeof input!=='object')return {ok:false,reason:'invalid_event'};
   const id=campaignEventText(input.id,180);
   if(!id)return {ok:false,reason:'missing_stable_event_id'};
+  const rawPayload=input.consequence?.payload===undefined?{}:input.consequence?.payload;
+  const payloadCheck=validateCampaignEventPayload(rawPayload);
+  if(!payloadCheck.ok)return {ok:false,reason:'invalid_consequence_payload',details:payloadCheck.errors};
   if(Array.isArray(input.causeEventIds)&&input.causeEventIds.some(causeId=>campaignEventText(causeId,180)===id))return {ok:false,reason:'self_causation'};
   const existing=state.pending.find(event=>event.id===id)||state.history.find(event=>event.id===id);
   if(existing)return {ok:true,duplicate:true,eventId:id,status:existing.status};
