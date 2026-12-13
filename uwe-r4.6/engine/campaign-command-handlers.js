@@ -75,6 +75,33 @@ function registerUweCampaignCommandHandlers() {
     S.economy.marketMood=mood;
     return {ok:true,applied:true,mood};
   });
+  registerCampaignEventHandler('character.milestone_add',(S,event)=>{
+    const payload=event.consequence.payload||{},title=campaignCommandText(payload.title,180),detail=campaignCommandText(payload.detail,1200);
+    if(!title||!S?.char||typeof addMilestone!=='function')return {ok:false,reason:'invalid_milestone'};
+    const milestones=Array.isArray(S.char.milestones)?S.char.milestones:[];
+    if(milestones.some(item=>String(item?.title||'').trim().toLowerCase()===title.toLowerCase()))return {ok:true,duplicate:true,title};
+    addMilestone(S,title,detail);
+    const applied=Array.isArray(S.char.milestones)&&S.char.milestones.some(item=>item?.title===title);
+    return applied?{ok:true,applied:true,title}:{ok:false,reason:'milestone_not_added'};
+  });
+  registerCampaignEventHandler('character.cheat_stage_advance',(S,event)=>{
+    const payload=event.consequence.payload||{},requested=campaignCommandText(payload.stage,120);
+    if(!requested||!S?.char?.cheat)return {ok:false,reason:'invalid_cheat_stage'};
+    const stages=Array.isArray(S.char.cheat.stages)?S.char.cheat.stages:CHEAT_DEFAULT_STAGES;
+    const current=stages.findIndex(value=>String(value).toLowerCase()===String(S.char.cheat.stage||'').toLowerCase());
+    const next=stages.findIndex(value=>String(value).toLowerCase()===requested.toLowerCase());
+    if(next!==current+1||next<0)return {ok:false,reason:'cheat_stage_must_advance_one_step'};
+    S.char.cheat.stage=stages[next];
+    return {ok:true,applied:true,stage:stages[next]};
+  });
+  registerCampaignEventHandler('style.name_add',(S,event)=>{
+    const name=campaignCommandText(event.consequence.payload?.name,100);
+    if(!name||typeof normalizeStyleState!=='function')return {ok:false,reason:'invalid_style_name'};
+    normalizeStyleState(S);
+    if(S.style.names.some(value=>String(value).toLowerCase()===name.toLowerCase()))return {ok:true,duplicate:true,name};
+    S.style.names.push(name);
+    return {ok:true,applied:true,name};
+  });
   registerCampaignEventHandler('relationship.create',(S,event)=>{
     const payload=event.consequence.payload||{},from=campaignCommandText(payload.fromCharacterId,180),to=campaignCommandText(payload.toCharacterId,180),type=campaignCommandText(payload.type,80);
     if(!from||!to||from===to||!type||typeof rgsCreateRelationship!=='function')return {ok:false,reason:'invalid_relationship'};
