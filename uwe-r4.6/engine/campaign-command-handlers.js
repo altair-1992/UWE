@@ -1,0 +1,108 @@
+// J4: domain command handlers composed through the canonical campaign event transaction.
+function campaignCommandText(value,max=180) {
+  if(value===null||value===undefined||typeof value==='object')return '';
+  return String(value).trim().slice(0,max);
+}
+function campaignCommandNumber(value,min,max) {
+  const number=Number(value);
+  return Number.isFinite(number)?Math.max(min,Math.min(max,number)):null;
+}
+function registerUweCampaignCommandHandlers() {
+  registerCampaignEventHandler('character.xp_award',(S,event)=>{
+    const amount=campaignCommandNumber(event.consequence.payload.delta,-50,10000);
+    if(amount===null||!amount||typeof awardXP!=='function')return {ok:false,reason:'invalid_xp_award'};
+    const applied=awardXP(S,amount);
+    return applied!==0?{ok:true,applied:true,amount:applied}:{ok:false,reason:'xp_award_not_applied'};
+  });
+  registerCampaignEventHandler('character.resource_delta',(S,event)=>{
+    const id=campaignCommandText(event.consequence.payload.resourceId,100),delta=campaignCommandNumber(event.consequence.payload.delta,-100000,100000);
+    if(!id||delta===null||typeof applyResourceDelta!=='function')return {ok:false,reason:'invalid_resource_delta'};
+    const applied=applyResourceDelta(S,id,delta);
+    return applied===null?{ok:false,reason:'unknown_resource'}:{ok:true,applied:true,resourceId:id,delta:applied};
+  });
+  registerCampaignEventHandler('character.attribute_delta',(S,event)=>{
+    const id=campaignCommandText(event.consequence.payload.attributeId,100),delta=campaignCommandNumber(event.consequence.payload.delta,-1000,1000);
+    if(!id||delta===null||typeof applyAttributeDelta!=='function')return {ok:false,reason:'invalid_attribute_delta'};
+    const applied=applyAttributeDelta(S,id,delta);
+    return applied===null?{ok:false,reason:'unknown_attribute'}:{ok:true,applied:true,attributeId:id,delta:applied};
+  });
+  registerCampaignEventHandler('character.tension_delta',(S,event)=>{
+    const delta=campaignCommandNumber(event.consequence.payload.delta,-100,100);
+    if(!S?.char||delta===null)return {ok:false,reason:'invalid_tension_delta'};
+    const before=campaignCommandNumber(S.char.tension,0,100)??0;
+    S.char.tension=Math.max(0,Math.min(100,before+delta));
+    return {ok:true,applied:true,delta:S.char.tension-before};
+  });
+  registerCampaignEventHandler('atlas.place_register',(S,event)=>{
+    const name=campaignCommandText(event.consequence.payload.name,120);
+    if(!name||typeof registerAtlasPlace!=='function')return {ok:false,reason:'invalid_place'};
+    const place=registerAtlasPlace(S,{name,parentId:campaignCommandText(event.consequence.payload.parentId,120),visited:event.consequence.payload.visited!==false});
+    if(!place)return {ok:false,reason:'place_registration_failed'};
+    if(event.consequence.payload.setCurrent!==false&&S.char)S.char.loc=place.name;
+    return {ok:true,applied:true,placeId:place.id,name:place.name};
+  });
+  registerCampaignEventHandler('inventory.item_add',(S,event)=>{
+    const payload=event.consequence.payload||{},name=campaignCommandText(payload.name,120);
+    if(!name)return {ok:false,reason:'invalid_item_name'};
+    if(!S.inventory||typeof S.inventory!=='object')S.inventory={items:[],techniques:[]};
+    if(!Array.isArray(S.inventory.items))S.inventory.items=[];
+    const id=campaignCommandText(payload.id,180)||('item:'+event.id);
+    const existing=S.inventory.items.find(item=>item?.id===id);
+    if(existing)return existing.name===name?{ok:true,duplicate:true,itemId:id}:{ok:false,reason:'item_id_conflict'};
+    const quantity=Math.floor(campaignCommandNumber(payload.quantity,1,999)??1);
+    const item={id,name,category:campaignCommandText(payload.category,60)||'Miscellaneous',description:campaignCommandText(payload.description,500),quantity,powerBonus:campaignCommandNumber(payload.powerBonus,0,1000)??0};
+    S.inventory.items.push(item);
+    return {ok:true,applied:true,itemId:id};
+  });
+  registerCampaignEventHandler('inventory.technique_add',(S,event)=>{
+    const payload=event.consequence.payload||{},name=campaignCommandText(payload.name,120);
+    if(!name)return {ok:false,reason:'invalid_technique_name'};
+    if(!S.inventory||typeof S.inventory!=='object')S.inventory={items:[],techniques:[]};
+    if(!Array.isArray(S.inventory.techniques))S.inventory.techniques=[];
+    const id=campaignCommandText(payload.id,180)||('technique:'+event.id);
+    const existing=S.inventory.techniques.find(item=>item?.id===id);
+    if(existing)return existing.name===name?{ok:true,duplicate:true,techniqueId:id}:{ok:false,reason:'technique_id_conflict'};
+    S.inventory.techniques.push({id,name,description:campaignCommandText(payload.description,500),rank:campaignCommandText(payload.rank,40)||'Unranked',mastery:campaignCommandNumber(payload.mastery,0,100)??0});
+    return {ok:true,applied:true,techniqueId:id};
+  });
+  registerCampaignEventHandler('economy.market_mood',(S,event)=>{
+    const mood=campaignCommandText(event.consequence.payload.mood,80);
+    if(!mood)return {ok:false,reason:'invalid_market_mood'};
+    if(!S.economy||typeof S.economy!=='object')S.economy={assets:[]};
+    S.economy.marketMood=mood;
+    return {ok:true,applied:true,mood};
+  });
+  registerCampaignEventHandler('relationship.create',(S,event)=>{
+    const payload=event.consequence.payload||{},from=campaignCommandText(payload.fromCharacterId,180),to=campaignCommandText(payload.toCharacterId,180),type=campaignCommandText(payload.type,80);
+    if(!from||!to||from===to||!type||typeof rgsCreateRelationship!=='function')return {ok:false,reason:'invalid_relationship'};
+    const result=rgsCreateRelationship(S,{id:campaignCommandText(payload.id,180)||('relationship:'+event.id),fromCharacterId:from,toCharacterId:to,type,status:campaignCommandText(payload.status,40)||'active',visibility:campaignCommandText(payload.visibility,40)||'private',description:campaignCommandText(payload.description,500)},{eventId:event.id,timestamp:Number(S.t)||event.minute||0,source:'campaign_event'});
+    return result?.ok?{ok:true,applied:true,relationshipId:result.relationship?.id||result.id||''}:{ok:false,reason:result?.reason||'relationship_create_failed'};
+  });
+  registerCampaignEventHandler('economy.asset_add',(S,event)=>{
+    const payload=event.consequence.payload||{},name=campaignCommandText(payload.name,120);
+    if(!name)return {ok:false,reason:'invalid_asset_name'};
+    if(!S.economy||typeof S.economy!=='object')S.economy={assets:[]};
+    if(!Array.isArray(S.economy.assets))S.economy.assets=[];
+    const id=campaignCommandText(payload.id,180)||('asset:'+event.id);
+    const existing=S.economy.assets.find(asset=>asset?.id===id);
+    if(existing)return existing.name===name?{ok:true,duplicate:true,assetId:id}:{ok:false,reason:'asset_id_conflict'};
+    S.economy.assets.push({id,name,type:campaignCommandText(payload.type,60)||'property',location:campaignCommandText(payload.location,120),value:campaignCommandNumber(payload.value,0,100000000)??0,incomePerCycle:campaignCommandNumber(payload.incomePerCycle,0,10000000)??0,upkeepPerCycle:campaignCommandNumber(payload.upkeepPerCycle,0,10000000)??0});
+    return {ok:true,applied:true,assetId:id};
+  });
+  registerCampaignEventHandler('gameplay.patch.batch',(S,event)=>{
+    const operations=event?.consequence?.payload?.operations;
+    if(!Array.isArray(operations)||!operations.length||operations.length>64)return {ok:false,reason:'invalid_operation_batch'};
+    const results=[];
+    for(let index=0;index<operations.length;index++){
+      const operation=operations[index],type=campaignCommandText(operation?.type,100);
+      if(!type||type==='gameplay.patch.batch'||!operation.payload||typeof operation.payload!=='object'||Array.isArray(operation.payload))return {ok:false,reason:'invalid_operation',operationIndex:index};
+      const handler=UWE_CAMPAIGN_EVENT_HANDLERS[type];
+      if(typeof handler!=='function')return {ok:false,reason:'unknown_operation',operationIndex:index,operationType:type};
+      const result=handler(S,{...event,id:`${event.id}:op:${index}`,consequence:{type,payload:operation.payload}});
+      if(result===false||result?.ok===false)return {ok:false,reason:'operation_rejected',operationIndex:index,operationType:type,detail:result?.reason||'rejected'};
+      results.push({type,result:result&&typeof result==='object'?{...result}:{}});
+    }
+    return {ok:true,applied:true,operationCount:results.length,results};
+  });
+}
+if(typeof registerCampaignEventHandler==='function')registerUweCampaignCommandHandlers();
