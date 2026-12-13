@@ -346,6 +346,16 @@
           S.nextChoices = [];
         }
 
+        if (typeof processDueCampaignEvents === 'function') {
+          try {
+            const eventBatch = processDueCampaignEvents(S);
+            if (eventBatch.processed) log.push(`events:+${eventBatch.processed}`);
+            if (eventBatch.rejected) log.push(`events-rejected:${eventBatch.rejected}`);
+          } catch (eventError) {
+            log.push('events:deferred');
+          }
+        }
+
         if (nameClashes.length && this.cfg?.styleRules?.names !== false) this.pendingNameClash = nameClashes;
         return { text: cleanText, log };
       },
