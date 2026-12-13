@@ -934,7 +934,21 @@ Enter JOIN or LEAVE:`, 'JOIN');
             h('div', { class: 'm', style: 'margin-top:4px' }, e.summary || 'Activity recorded.'),
             ...(e.causeEventIds?.length ? [h('div', { class: 'm', style: 'margin-top:4px' }, `Possible context: ${e.causeEventIds.map(id => sim.history.find(x => x.id === id)?.actor || 'Earlier event').join(' · ')}`)] : []),
             e.canonStatus === 'unconfirmed' ? h('div', { style: 'display:flex;gap:6px;margin-top:7px' },
-              h('button', { type: 'button', class: 'btn g sm', onclick: async () => { e.canonStatus = 'confirmed'; e.confirmedAt = Number(S.t) || e.minute || 0; e.consequenceApplied = applyWorldSimConsequence(S, e); recordWorldChronicle(sim, e); await this.save(); this.paint(); } }, 'Confirm as Canon'),
+              h('button', { type: 'button', class: 'btn g sm', onclick: async () => {
+                const campaignEventId = 'world:' + String(e.id || '').slice(0, 160);
+                const queued = queueCampaignEvent(S, {
+                  id: campaignEventId, type: 'world_sim.confirmed', minute: e.minute,
+                  actorId: e.actorId || '', participantIds: Array.isArray(e.participantIds) ? e.participantIds : [],
+                  visibility: 'public', causeEventIds: Array.isArray(e.causeEventIds) ? e.causeEventIds : [],
+                  consequence: { type: 'world_sim', payload: e.consequence && typeof e.consequence === 'object' ? e.consequence : {} }
+                });
+                const processed = queued.ok ? processCampaignEvent(S, campaignEventId) : queued;
+                e.canonStatus = 'confirmed'; e.confirmedAt = Number(S.t) || e.minute || 0;
+                e.consequenceApplied = !!processed.ok && !!e.consequence;
+                e.consequenceError = processed.ok ? '' : String(processed.reason || 'event_rejected');
+                e.campaignEventId = campaignEventId;
+                recordWorldChronicle(sim, e); await this.save(); this.paint();
+              } }, 'Confirm as Canon'),
               h('button', { type: 'button', class: 'btn g sm', onclick: async () => { e.canonStatus = 'dismissed'; await this.save(); this.paint(); } }, 'Dismiss')
             ) : e.canonStatus === 'confirmed' ? h('div', { class: 'm', style: 'margin-top:6px' }, 'Confirmed as campaign canon') : null
           )) : [h('div', { class: 'm' }, 'No off-screen activity has been recorded yet. Advance in-world time through play to let the simulation run.') ]));
