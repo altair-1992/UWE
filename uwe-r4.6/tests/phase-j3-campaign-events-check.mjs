@@ -132,6 +132,15 @@ assert.equal(persisted.campaignEvents.pending[0].visibility,'secret');
 assert.equal(persisted.campaignEvents.pending[0].causeEventIds[0],'event:persist-cause');
 assert.equal(persisted.campaignEvents.revision,persistenceState.campaignEvents.revision);
 assert.equal(contract(persisted).valid,true,'campaign event queue and history survive JSON save/load normalization');
+const futureReplay=api.processCampaignEvent(persisted,'event:persist-pending',{'test.increment':(candidate,event)=>{candidate.counter=(candidate.counter||0)+event.consequence.payload.by;return {ok:true,value:candidate.counter};}});
+assert.equal(futureReplay.reason,'event_not_due');
+assert.equal(persisted.campaignEvents.pending.length,1,'future events remain queued until their campaign minute');
+persisted.t=55;
+const dueReplay=api.processCampaignEvent(persisted,'event:persist-pending',{'test.increment':(candidate,event)=>{candidate.counter=(candidate.counter||0)+event.consequence.payload.by;return {ok:true,value:candidate.counter};}});
+assert.equal(dueReplay.ok,true);
+assert.equal(persisted.counter,1);
+assert.equal(api.processCampaignEvent(persisted,'event:persist-pending',{'test.increment':()=>{throw new Error('must not replay');}}).duplicate,true);
+assert.equal(persisted.counter,1,'applied events remain idempotent after save/load replay');
 
 const invalidState=makeState();
 invalidState.campaignEvents.history=[{id:'dup',type:'x',minute:1,status:'applied'}];
