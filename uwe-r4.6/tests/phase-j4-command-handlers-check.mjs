@@ -17,14 +17,17 @@ const context={
   rgsUpdateRelationship:(S,id,changes,options)=>{if(!S.rgs.relationshipsById[id])return {ok:false,reason:'relationship_not_found'};Object.assign(S.rgs.relationshipsById[id],changes,{lastEventId:options.eventId});return {ok:true};},
   rgsApplySocialEffects:(S,input,options)=>{const pairId=input.fromCharacterId+'|'+input.toCharacterId;const journalId=pairId+'|'+input.sourceEventId;if(S.rgs.socialEffectJournal[journalId])return {ok:true,duplicate:true,dynamics:S.rgs.socialDynamicsById[pairId]};const dynamics=S.rgs.socialDynamicsById[pairId]||(S.rgs.socialDynamicsById[pairId]={id:pairId,fromCharacterId:input.fromCharacterId,toCharacterId:input.toCharacterId,affectionDelta:0,trustDelta:0,respectDelta:0,resentmentDelta:0,fearDelta:0});for(const [key,value] of Object.entries(input.effects))dynamics[key]=Math.max(-100,Math.min(100,dynamics[key]+value));dynamics.updatedAt=String(options.timestamp);S.rgs.socialEffectJournal[journalId]={id:journalId,sourceEventId:input.sourceEventId};return {ok:true,dynamics};},
   rgsCreateParentage:(S,raw,options)=>{if(raw.parentCharacterId===raw.childCharacterId)return {ok:false,reason:'self_parentage'};if(S.rgs.parentageById[raw.id])return {ok:false,reason:'duplicate_parentage'};S.rgs.parentageById[raw.id]={...raw,eventId:options.eventId};return {ok:true,parentage:S.rgs.parentageById[raw.id]};},
-  recordUweSkillPractice:(S,skill,options)=>{if(!S.progressionState)S.progressionState={events:[]};const track={id:'track:'+skill.id,level:2};S.progressionState.events.push({id:'generated',type:'practice',metadata:{skillId:skill.id}});return {track,advanced:true};}
+  recordUweSkillPractice:(S,skill,options)=>{if(!S.progressionState)S.progressionState={events:[]};const track={id:'track:'+skill.id,level:2};S.progressionState.events.push({id:'generated',type:'practice',metadata:{skillId:skill.id}});return {track,advanced:true};},
+  addMilestone:(S,title,detail)=>{if(!Array.isArray(S.char.milestones))S.char.milestones=[];if(!S.char.milestones.some(x=>x.title===title))S.char.milestones.push({title,detail,clock:'Year 1'});},
+  normalizeStyleState:S=>{if(!S.style)S.style={};if(!Array.isArray(S.style.names))S.style.names=[];return S;},
+  CHEAT_DEFAULT_STAGES:['Dormant','Awakening','Mastery']
 };
 vm.createContext(context);
 vm.runInContext(read('engine/campaign-events.js'),context,{filename:'campaign-events.js'});
 vm.runInContext(read('engine/campaign-command-handlers.js')+'\nglobalThis.__commands={queueCampaignEvent,processCampaignEvent};',context,{filename:'campaign-command-handlers.js'});
 const api=context.__commands;
 const state=()=>({
-  t:50,char:{id:'character:protagonist',xp:10,tension:20,res:{stamina:50},attrs:{strength:10},loc:'Old Town'},
+  t:50,char:{id:'character:protagonist',xp:10,tension:20,res:{stamina:50},attrs:{strength:10},loc:'Old Town',cheat:{stage:'Dormant',stages:['Dormant','Awakening','Mastery']}},style:{names:[]},
   economy:{marketMood:'stable',assets:[]},inventory:{items:[],techniques:[]},
   atlas:{places:{},routes:[],currentPlaceId:''},
   rgs:{relationshipsById:{},parentageById:{},socialDynamicsById:{},socialEffectJournal:{}},progressionState:{events:[]},campaignEvents:{schemaVersion:1,revision:0,pending:[],history:[]}
@@ -44,7 +47,10 @@ const operations=[
   {type:'relationship.update',payload:{relationshipId:'relationship:ally',changes:{trust:75,notes:'Proven ally'}}},
   {type:'relationship.social_effect',payload:{fromCharacterId:'character:protagonist',toCharacterId:'npc:ilyra',effects:{affectionDelta:3,trustDelta:4}}},
   {type:'relationship.parentage_create',payload:{id:'parentage:heir',parentCharacterId:'character:protagonist',childCharacterId:'npc:heir',type:'legal',legalRecognition:'recognised',inheritanceEligible:true}},
-  {type:'progression.skill_practice',payload:{skillId:'skill:tracking',skillName:'Tracking',amount:5}}
+  {type:'progression.skill_practice',payload:{skillId:'skill:tracking',skillName:'Tracking',amount:5}},
+  {type:'character.milestone_add',payload:{title:'First Crossing',detail:'Crossed the northern pass'}},
+  {type:'character.cheat_stage_advance',payload:{stage:'Awakening'}},
+  {type:'style.name_add',payload:{name:'Greyhaven'}}
 ];
 const queued=api.queueCampaignEvent(world,{id:'event:gameplay-turn-50',type:'gameplay.patch',minute:50,actorId:'character:protagonist',participantIds:['character:protagonist'],visibility:'private',consequence:{type:'gameplay.patch.batch',payload:{operations}}});
 assert.equal(queued.ok,true);
@@ -71,6 +77,9 @@ assert.equal(world.rgs.socialDynamicsById['character:protagonist|npc:ilyra'].tru
 assert.equal(world.rgs.relationshipsById['relationship:ally'].lastEventId,'event:gameplay-turn-50:op:10');
 assert.equal(world.rgs.parentageById['parentage:heir'].eventId,'event:gameplay-turn-50:op:12');
 assert.equal(world.progressionState.events[0].id,'event:gameplay-turn-50:op:13:progression');
+assert.equal(world.char.milestones[0].title,'First Crossing');
+assert.equal(world.char.cheat.stage,'Awakening');
+assert.deepEqual(world.style.names,['Greyhaven']);
 assert.equal(world.campaignEvents.history[0].status,'applied');
 assert.equal(api.processCampaignEvent(world,'event:gameplay-turn-50').duplicate,true);
 assert.equal(world.char.xp,25,'replaying the same batch must not repeat character effects');
