@@ -105,10 +105,14 @@ assert.equal(world.entityWriteOutbox.length,3);
 assert.equal(world.campaignEvents.history[0].status,'applied');
 assert.equal(api.processCampaignEvent(world,'event:gameplay-turn-50').duplicate,true);
 assert.equal(world.char.xp,25,'replaying the same batch must not repeat character effects');
+assert.equal(world.rgs.socialDynamicsById['character:protagonist|npc:ilyra-venn'].trustDelta,6,'replay must not repeat social effects');
+assert.equal(world.family.children.length,1,'replay must not duplicate children');
+assert.equal(world.entityWriteOutbox.length,3,'replay must not duplicate outbox entries');
 
 const rollback=state();
 const failed=api.queueCampaignEvent(rollback,{id:'event:atomic-failure',type:'gameplay.patch',minute:50,consequence:{type:'gameplay.patch.batch',payload:{operations:[
   {type:'character.xp_award',payload:{delta:20}},
+  {type:'relationship.bond_upsert',payload:{name:'Rollback NPC',role:'ally',trustDelta:10}},
   {type:'character.resource_delta',payload:{resourceId:'unknown',delta:5}}
 ]}}});
 assert.equal(failed.ok,true);
@@ -116,6 +120,8 @@ const rejected=api.processCampaignEvent(rollback,'event:atomic-failure');
 assert.equal(rejected.reason,'operation_rejected');
 assert.equal(rollback.char.xp,10,'a failed later operation rolls back earlier candidate mutations');
 assert.equal(rollback.char.res.stamina,50);
+assert.equal(rollback.rel,undefined,'a later rejection rolls back bond compatibility projections');
+assert.equal(rollback.entityWriteOutbox,undefined,'a later rejection rolls back pending entity writes');
 assert.equal(rollback.campaignEvents.history[0].status,'rejected');
 
 const unknown=state();
