@@ -1,7 +1,7 @@
 # Phase I7 — Special Advantages
 
 **Branch:** `src-r4.6`  
-**Status:** I7.1 source audit baseline recorded; implementation not yet started  
+**Status:** I7.1–I7.6 automated implementation and acceptance complete on `src-r4.6`; physical-device and live-provider checks remain external release gates  
 **Dependency:** Phase I6 automated acceptance passed
 
 ## Objective
@@ -40,8 +40,8 @@ Give exceptional starting features a clear, validated owner in Creation Studio. 
 | I7.2 | Define a canonical structured starting-advantage collection and non-destructive adapter from the legacy cheat record. | **Implemented and CI-verified** with bounded records, stable IDs, registry definition IDs, per-selection overrides and optional custom-definition snapshots. Legacy cheat and Secret Inheritance remain intact. |
 | I7.3 | Define and validate compatibility, requirements, conflicts, costs and limits using existing registries/rules. | **Implemented and CI-verified** for known/custom IDs, duplicates, requirements, conflicts, foundation compatibility, growth stages and bounded non-negative cost metadata. Blocking issues and adaptation warnings are distinct; effect execution is not implied. |
 | I7.4 | Integrate validated advantages into campaign candidate construction and runtime character profile. | **Candidate-builder fixture passes CI**; selected definitions, custom snapshots, starting stages and adaptive fields reach the protagonist profile. |
-| I7.5 | Verify autosave, checkpoint, templates, import/export, migration and campaign save/reload. | **Checkpoint/template/durable draft lifecycle fixture added**, plus native IndexedDB campaign save/reload assertions for structured advantages. CI acceptance pending. |
-| I7.6 | Refine Guided/Custom UI, explain preset/registry options, and complete acceptance/build packaging. | **Structured multi-select and custom-definition editor implemented** in the semantic Advantages stage; UI contract added. CI acceptance pending. |
+| I7.5 | Verify autosave, checkpoint, templates, import/export, migration and campaign save/reload. | **CI-verified**: checkpoint restore, JSON template export/import, durable draft/template reload, and IndexedDB campaign save/reload preserve structured advantages and legacy records. |
+| I7.6 | Refine Guided/Custom UI, explain preset/registry options, and complete acceptance/build packaging. | **CI-verified**: structured multi-select and custom-definition editor in the semantic Advantages stage; Guided/Custom/AI-assisted parity, standalone smoke test and source ZIP pass. |
 
 ## Invariants
 
@@ -77,3 +77,7 @@ I7 is complete only when multiple structured advantages can be authored and vali
 - Campaign candidate construction copies the resolved definition snapshot, starting stage, overrides, requirements/conflicts, costs and data-only effects into the protagonist's normalized character profile.
 - Added a multi-select Advantages editor with registered definitions, per-selection starting stages, personal notes, campaign-specific overrides, removal, and a bounded custom-definition creator. The legacy cheat editor and independent Secret Inheritance editor remain available.
 - Added checkpoint/template/durable reload acceptance and campaign IndexedDB save/reload coverage for special advantages.
+
+
+- Full Phase I7 validation, candidate-builder, persistence, IndexedDB campaign reload and UI contract suite passed in workflow `49068232636`.
+- Build artifact naming is being advanced from I6 to I7 for the next packaging run.
