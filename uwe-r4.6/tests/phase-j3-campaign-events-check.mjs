@@ -137,6 +137,7 @@ const paintSource=read('app/paint.js');
 assert.ok(paintSource.includes('queueCampaignEvent(S, {'),'world-event confirmation queues a canonical campaign event');
 assert.ok(paintSource.includes('processCampaignEvent(S, campaignEventId)'),'world-event confirmation uses the idempotent event processor');
 assert.ok(paintSource.includes('const savedEvent = updatedSim.events.find'),'world-event confirmation refreshes its record after candidate-state commit');
+assert.ok(paintSource.includes("const retryable = ['handler_error','invalid_cause_event','invalid_event_shape','missing_stable_event_id'].includes(processed.reason)"),'transient or malformed confirmations remain retryable');
 assert.ok(!paintSource.includes('e.consequenceApplied = applyWorldSimConsequence(S, e)'),'UI no longer applies world consequences outside the event transaction');
 assert.ok(read('main.js').includes('//@include engine/campaign-events.js'),'campaign event engine is part of the standalone build');
 assert.ok(read('engine/state.js').includes('normalizeCampaignEventState(s)'),'campaign event state is normalized with the canonical aggregate');
