@@ -59,7 +59,7 @@ try {
   while (Date.now() < targetDeadline && !target) {
     const response = await fetch('http://127.0.0.1:' + port + '/json/list');
     const targets = await response.json();
-    target = targets.find(item => item.type === 'page' && item.url === url);
+    target = targets.find(item => item.type === 'page' && (item.url === 'about:blank' || item.url === url));
     if (!target) await new Promise(resolve => setTimeout(resolve, 100));
   }
   if (!target?.webSocketDebuggerUrl) throw new Error('Chrome did not expose a DevTools page target for ' + url + ': ' + stderr);
