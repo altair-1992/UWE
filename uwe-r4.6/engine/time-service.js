@@ -76,6 +76,13 @@ function uweNextScheduleOccurrence(fromMinute,schedule,source) {
 function uweNextDailyScheduleMinute(fromMinute,minuteOfDay,source) {
   return uweNextScheduleOccurrence(fromMinute,{minuteOfDay},source);
 }
+function uweNormalizeScheduleWindowRecord(raw,source) {
+  if(!raw||typeof raw!=='object'||Array.isArray(raw))return null;
+  const c=uweCalendarConfig(source),start=Number(raw.startMinuteOfDay),end=Number(raw.endMinuteOfDay),activity=String(raw.activity||'').trim();
+  if(!Number.isInteger(start)||!Number.isInteger(end)||start<0||end<0||start>=c.minutesPerDay||end>=c.minutesPerDay||!activity)return null;
+  const days=Array.isArray(raw.daysOfWeek)?[...new Set(raw.daysOfWeek.map(Number).filter(day=>Number.isInteger(day)&&day>=0&&day<=6))].sort((a,b)=>a-b):[];
+  return {id:String(raw.id||'').slice(0,100),startMinuteOfDay:start,endMinuteOfDay:end,daysOfWeek:days,activity:activity.slice(0,200)};
+}
 function uweScheduleWindowActive(minute,window,source) {
   const c=uweCalendarConfig(source),record=window&&typeof window==='object'?window:{};
   const current=Math.max(0,Math.floor(Number(minute)||0))%c.minutesPerDay;
