@@ -256,10 +256,11 @@
                 else if(entry.type==='economy.market_mood')log.push(`market:${result.mood}`);
                 else if(entry.type==='relationship.bond_upsert'&&!result.duplicate)log.push(`bond:${result.name}(${result.role})`);
               }
-              for(const entry of processed.result?.results||[]){if(entry.type==='relationship.bond_upsert'&&entry.result?.npcId){const npcId=entry.result.npcId;flagNameClash(entry.result.name,npcId);try{await put('ents',{id:npcId,type:'npc',name:entry.result.name});}catch(error){log.push(`entity:pending:${npcId}`);}}}
+              for(const entry of processed.result?.results||[])if(entry.type==='relationship.bond_upsert'&&entry.result?.npcId)flagNameClash(entry.result.name,entry.result.npcId);
             }
           }
           if(patchAccepted){
+          for(const pending of [...(Array.isArray(S.entityWriteOutbox)?S.entityWriteOutbox:[])]){try{await put('ents',{id:pending.id,type:pending.type||'npc',name:pending.name});S.entityWriteOutbox=S.entityWriteOutbox.filter(item=>item.id!==pending.id);}catch(error){log.push(`entity:pending:${pending.id}`);}}
           if (Array.isArray(parsedPatch.children)) {
             for (const ch of parsedPatch.children) {
               const cName = cleanLabel(typeof ch === 'string' ? ch : ch?.name, 100);
