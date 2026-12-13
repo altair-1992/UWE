@@ -147,9 +147,12 @@ function projectCampaignEventsForViewer(S,viewerCharacterId) {
   if(!state||typeof state!=='object'||Array.isArray(state))return [];
   const history=Array.isArray(state.history)?state.history:[],pending=Array.isArray(state.pending)?state.pending:[];
   return [...history,...pending].filter(event=>{
+    if(!event||typeof event!=='object')return false;
     if(event.visibility==='public')return true;
-    if(event.visibility==='private')return !!viewer&&(event.actorId===viewer||event.participantIds.includes(viewer)||event.visibleToCharacterIds.includes(viewer));
-    return !!viewer&&event.visibleToCharacterIds.includes(viewer);
+    const participants=Array.isArray(event.participantIds)?event.participantIds:[];
+    const grants=Array.isArray(event.visibleToCharacterIds)?event.visibleToCharacterIds:[];
+    if(event.visibility==='private')return !!viewer&&(event.actorId===viewer||participants.includes(viewer)||grants.includes(viewer));
+    return !!viewer&&grants.includes(viewer);
   }).map(event=>typeof clone==='function'?clone(event):JSON.parse(JSON.stringify(event)));
 }
 
