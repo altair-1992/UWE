@@ -221,6 +221,9 @@
             }
           }
           if (parsedPatch.marketMood) patchOperations.push({type:'economy.market_mood',payload:{mood:parsedPatch.marketMood}});
+          if (Array.isArray(parsedPatch.bonds)) for (const bond of parsedPatch.bonds) {
+            if(bond?.name)patchOperations.push({type:'relationship.bond_upsert',payload:{name:bond.name,role:bond.role,stance:bond.stance,affectionDelta:bond.affectionDelta,trustDelta:bond.trustDelta,note:bond.note,family:bond.family}});
+          }
           if (parsedPatch.cheat?.stage) patchOperations.push({type:'character.cheat_stage_advance',payload:{stage:parsedPatch.cheat.stage}});
           if (parsedPatch.cheat?.note) patchOperations.push({type:'character.milestone_add',payload:{title:`Cheat: ${S.char?.cheat?.name||S.char?.cheat?.type||'Hidden Gift'}`,detail:parsedPatch.cheat.note}});
           if (Array.isArray(parsedPatch.milestones)) for (const milestone of parsedPatch.milestones) {
@@ -251,51 +254,12 @@
                 else if(entry.type==='inventory.item_add'&&!result.duplicate)log.push(`item:+${result.name}`);
                 else if(entry.type==='inventory.technique_add'&&!result.duplicate)log.push(`art:+${result.name}`);
                 else if(entry.type==='economy.market_mood')log.push(`market:${result.mood}`);
+                else if(entry.type==='relationship.bond_upsert'&&!result.duplicate)log.push(`bond:${result.name}(${result.role})`);
               }
+              for(const entry of processed.result?.results||[]){if(entry.type==='relationship.bond_upsert'&&entry.result?.npcId){const npcId=entry.result.npcId;flagNameClash(entry.result.name,npcId);try{await put('ents',{id:npcId,type:'npc',name:entry.result.name});}catch(error){log.push(`entity:pending:${npcId}`);}}}
             }
           }
           if(patchAccepted){
-          if (Array.isArray(parsedPatch.bonds)) {
-            for (const b of parsedPatch.bonds) {
-              const bName = cleanLabel(b?.name, 100);
-              if (!bName) continue;
-              const slug = stableNameSlug(bName, 'npc').replace(/^-|-$/g, '');
-              if (!slug) continue;
-              const npcId = `npc:${slug}`;
-              const prev = S.rel[npcId] || {};
-              if (!prev.name) flagNameClash(bName, npcId);
-              const proposedRole = cleanLabel(b.role, 40).toLowerCase();
-              const role = BOND_TYPES.includes(proposedRole)
-                ? proposedRole
-                : (prev.role || 'ally');
-              const affDelta = Number(b.affectionDelta) || 0;
-              const trDelta = Number(b.trustDelta) || 0;
-              const nextAff = cl((Number(prev.affection) || 55) + affDelta, 0, 100);
-              const nextTrust = cl((Number(prev.trust) || 55) + trDelta, 0, 100);
-              const activeRole = prev.manualRole ? prev.role : role;
-              S.rel[npcId] = {
-                ...prev,
-                name: prev.name || bName,
-                role: activeRole,
-                stance: cleanLabel(b.stance, 60) || relationshipText(prev.stance, ROMANTIC_BOND_ROLES.has(activeRole) ? 'Deeply Attached' : 'Allied'),
-                affection: nextAff,
-                trust: nextTrust,
-                status: 'Active',
-                notes: cleanLabel(b.note, 240) || relationshipText(prev.notes, ''),
-                updatedClock: formatClock(S, S.t || 0)
-              };
-              if (activeRole === 'wife' || activeRole === 'spouse') {
-                syncSpouseRecord(S, npcId, bName, activeRole === 'wife' ? 'Wife' : 'Spouse');
-              }
-              await put('ents', { id: npcId, type: 'npc', name: bName });
-              log.push(`bond:${bName}(${activeRole})`);
-              // S11: process family-tie entries -> stub dossier + hidden social link
-              if (b?.family) {
-                const tieId = ensureFamilyTie(S, npcId, b.family);
-                if (tieId) log.push(`family:${b.family.name}(${b.family.relation || 'sibling'})`);
-              }
-            }
-          }
           if (Array.isArray(parsedPatch.children)) {
             for (const ch of parsedPatch.children) {
               const cName = cleanLabel(typeof ch === 'string' ? ch : ch?.name, 100);
