@@ -1,7 +1,7 @@
 # Phase J — Gameplay Architecture and Campaign-State Integration
 
 **Branch:** src-r4.6  
-**Status:** J1 implementation in place; J2.1–J2.2 shared calendar service implemented; automated acceptance pending.
+**Status:** J1 canonical state contract is implemented and CI-verified. J2.1–J2.3 shared calendar service is implemented and CI-verified for the current contract scope; recurring event integration and travel-specific scheduling remain open.
 
 ## Objective
 
@@ -41,7 +41,7 @@ Establish one authoritative runtime model that connects the existing character, 
 | Increment | Scope | Exit evidence |
 |---|---|---|
 | J1 | Authoritative campaign state: canonical namespaces, system-owned state modules, validation boundaries, derived projections, event history and versioned save compatibility. | **Implemented in the first increment**: root S remains canonical; ownership/projection metadata added; campaignStateVersion=1 is normalized and future versions fail closed; normalizeState enforces the read-only contract validator. CI acceptance pending; browser startup contract correction now distinguishes pre-campaign setup from launched campaigns. |
-| J2 | Universal time and calendar: date/time, calendars, schedules, aging, travel duration, seasons and scheduled events. | **Initial implementation added**: shared pure calendar service; duration parsing, clock formatting, protagonist/NPC aging, NPC day periods and catch-up budget now use campaign calendar parameters. Custom calendar contract test added; CI pending. |
+| J2 | Universal time and calendar: date/time, calendars, schedules, aging, travel duration, seasons and scheduled events. | **J2.1–J2.3 implemented and CI-verified**: shared pure calendar service; duration parsing, clock formatting, protagonist/NPC aging, NPC day periods, optional month/season metadata, daily schedule occurrence and catch-up budget use campaign calendar parameters. Further scheduled-event and travel-route integration remains open. |
 | J3 | Event and consequence engine: event identity, participants, preconditions, consequences, visibility, history and deterministic application. | Idempotent event application, causal links, viewer-safe projections and replay/reload tests. |
 | J4 | System integration contracts: characters, relationships, organizations, locations, economy, progression and world events exchange validated changes. | Contract tests for accepted/rejected commands, transaction boundaries and cross-system consequences. |
 
@@ -81,14 +81,12 @@ Phase J is complete only when one canonical state/clock contract is documented a
 | `worldSimScheduledActivity(profile, period)` | Reads broad text schedule labels such as Night/Morning/Afternoon/Evening. | Preserve as a legacy adapter; introduce a canonical minute-of-day schedule representation for new records. |
 | Seasons and scheduled world events | No shared season resolver or general calendar schedule API was found in the audited paths. | Add optional season definitions and deterministic next-occurrence helpers; do not invent seasons for worlds that do not define them. |
 
-### J2 gaps
+### J2 remaining gaps
 
-- Duration parsing is not fully calendar-aware: month/year/day/week conversions are fixed constants even when a campaign uses a custom calendar.
-- Catch-up simulation limits use a fixed 1,440-minute day, which can disagree with the configured calendar.
-- The display clock and period scheduler assume a 60-minute hour and four equal day periods.
-- No common pure helper converts elapsed minutes to a calendar date, day-of-year, optional month/season or schedule occurrence.
-- NPC and protagonist aging already share the same conceptual calendar formula but duplicate its implementation.
-- No universal schedule occurrence contract exists for travel, NPC routines and world events.
+- Daily schedule occurrence is available as a deterministic pure helper, but recurring NPC routines and world events do not yet persist a canonical schedule record or consume a shared event queue.
+- Player-described action durations now use campaign calendar units, but route/path travel estimates and arrival scheduling still need to consume the same calendar contract.
+- Month and season definitions are optional and validated at normalization time; season-aware simulation consequences and calendar-specific holidays remain unimplemented.
+- Further edge-case coverage is needed for calendars whose day length is not evenly divisible by the hour length, wraparound seasons, leap-day rules and schedule collision ordering.
 
 ### J2 implementation update
 
@@ -96,7 +94,8 @@ Phase J is complete only when one canonical state/clock contract is documented a
 - Centralized elapsed-year conversion for protagonist and NPC aging.
 - Added optional month and season interpretation, custom minutes-per-hour formatting, calendar-aware duration conversion, four equal day-period windows, daily schedule occurrence calculation and catch-up budget calculation.
 - Routed formatClock, estimateStepMins, NPC age/period logic and bounded world-simulation catch-up through the shared service. Existing 1,440-minute/60-minute-hour/365-day worlds retain their previous behavior.
-- Added phase-j2-time-calendar-check.mjs covering custom calendar date/month/season boundaries, durations, aging, clock formatting, schedule determinism and catch-up budgets.
+- Added phase-j2-time-calendar-check.mjs covering custom calendar date/month/season boundaries, durations, aging, clock formatting, schedule determinism, catch-up budgets and invalid metadata rejection.
+- Full CI run `49072776576` passed, including the RGS/H5 regressions, I6–I9 contracts, J1/J2 contracts, standalone build, headless Chromium smoke, IndexedDB acceptance and source packaging.
 
 ### J2 implementation order
 
