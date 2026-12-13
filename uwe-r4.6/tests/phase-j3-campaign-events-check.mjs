@@ -15,6 +15,7 @@ vm.runInContext(read('engine/campaign-state-contract.js'),context,{filename:'cam
 vm.runInContext(read('engine/world-sim.js'),context,{filename:'world-sim.js'});
 vm.runInContext(read('engine/campaign-events.js')+'\nglobalThis.__events={normalizeCampaignEventState,normalizeCampaignEventRecord,queueCampaignEvent,processCampaignEvent,projectCampaignEventsForViewer,validateCampaignEventPreconditions};',context,{filename:'campaign-events.js'});
 const api=context.__events;
+const contract=vm.runInContext('validateUweCampaignStateContract',context);
 const makeState=()=>({
   campaignStateVersion:1,t:50,n:1,
   worldConfig:{calendar:{minutesPerDay:1440,daysPerYear:365,startYear:1000}},
@@ -125,7 +126,6 @@ assert.equal(contract(persisted).valid,true,'campaign event queue and history su
 const invalidState=makeState();
 invalidState.campaignEvents.history=[{id:'dup',type:'x',minute:1,status:'applied'}];
 invalidState.campaignEvents.pending=[{id:'dup',type:'x',minute:1,status:'pending'}];
-const contract=vm.runInContext('validateUweCampaignStateContract',context);
 const validation=contract(invalidState);
 assert.equal(validation.valid,false);
 assert.ok(Array.from(validation.issues).some(issue=>issue.code==='campaign_state.event_duplicate'));
