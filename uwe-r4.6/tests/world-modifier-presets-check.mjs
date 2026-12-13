@@ -36,7 +36,9 @@ for(const id of builtins){
   for(const item of list[1].matchAll(/'([a-z0-9_]+)'/g))assert.ok(ids.includes(item[1]),`preset ${id} uses existing modifier ${item[1]}`);
 }
 assert.ok(draft.includes('clone(input.worldComposition)'),'CreationDraft preserves modifier preset metadata inside worldComposition');
-const sandbox={localStorage:{getItem:()=>null,setItem:()=>{}},UWE_USER_WORLD_MODIFIERS:{}};
+const customPresetStorage=new Map();
+const makeLocalStorage=()=>({getItem:key=>customPresetStorage.get(key)||null,setItem:(key,value)=>customPresetStorage.set(key,String(value))});
+const sandbox={localStorage:makeLocalStorage(),UWE_USER_WORLD_MODIFIERS:{}};
 vm.createContext(sandbox);
 vm.runInContext(composition,sandbox);
 vm.runInContext(variants,sandbox);
@@ -56,7 +58,20 @@ for(const item of variantRecommendations){
 assert.equal(vm.runInContext(`getUweRecommendedModifierPresetForVariant('cultivation','demonic_path').presetId`,sandbox),'dark_fantasy');
 assert.equal(vm.runInContext(`getUweRecommendedModifierPresetForVariant('scifi','android_witness').presetId`,sandbox),'technological_advancement');
 assert.equal(vm.runInContext(`getUweRecommendedModifierPresetForVariant('cultivation','Standard')`,sandbox),null);
+const savedCustom=vm.runInContext(`saveUweCustomWorldModifierPreset({name:'My Test Preset',description:'A test preset for persistent modifier selection.',modifiers:['living_world','world_quests'],modifierParameters:{living_world:{intensity:'high',scope:'global'}}})`,sandbox);
+assert.equal(savedCustom.valid,true,'custom modifier preset saves against canonical modifier IDs');
+const invalidCustom=vm.runInContext(`validateUweWorldModifierPreset({id:'invalid_custom',name:'Invalid',description:'Unknown modifier test',modifiers:['not_a_real_modifier']},{allowBuiltinIds:false})`,sandbox);
+assert.equal(invalidCustom.valid,false,'custom presets reject unknown modifier IDs');
+const reloadedSandbox={localStorage:makeLocalStorage(),UWE_USER_WORLD_MODIFIERS:{}};
+vm.createContext(reloadedSandbox);
+vm.runInContext(composition,reloadedSandbox);vm.runInContext(variants,reloadedSandbox);vm.runInContext(presets,reloadedSandbox);
+const reloadedCustom=vm.runInContext(`getUweWorldModifierPreset('my_test_preset')`,reloadedSandbox);
+assert.ok(reloadedCustom,'custom modifier preset reloads from local storage');
+assert.deepEqual(Array.from(reloadedCustom.modifiers),['living_world','world_quests']);
+assert.equal(reloadedCustom.modifierParameters.living_world.intensity,'high');
+
 
 
 console.log('PASS B2-I2 modifier preset contract: canonical IDs, custom save, composition resolver and draft persistence.');
 console.log('PASS B2-I2 every registered world variant receives an explained, valid modifier preset recommendation in the dropdown.');
+console.log('PASS B2-I2 custom modifier presets reject unknown IDs and survive local-storage reload.');
