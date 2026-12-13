@@ -742,6 +742,8 @@
     //@include ui/atlas-map.js
 
     //@include engine/mechanics.js
+
+    //@include engine/campaign-command-handlers.js
     //@include engine/narration-support.js
 
     //@include engine/campaign-creation.js
