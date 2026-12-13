@@ -93,8 +93,9 @@ function registerUweCampaignCommandHandlers() {
     if(!id||!rel||!dossier||!S?.char||typeof rgsCreateRelationship!=='function'||typeof rgsUpdateRelationship!=='function'||typeof rgsApplySocialEffects!=='function')return {ok:false,reason:'invalid_npc_bond_update'};
     const role=campaignCommandText(p.role,40).toLowerCase(),stance=campaignCommandText(p.stance,100),notes=campaignCommandText(p.notes,1200);
     if(!Array.isArray(BOND_TYPES)||!BOND_TYPES.includes(role))return {ok:false,reason:'invalid_npc_bond_role'};
-    const affection=campaignCommandNumber(p.affection,0,100),trust=campaignCommandNumber(p.trust,0,100);
-    if(affection===null||trust===null)return {ok:false,reason:'invalid_npc_bond_score'};
+    const rawAffection=Number(p.affection),rawTrust=Number(p.trust);
+    if(!Number.isFinite(rawAffection)||!Number.isFinite(rawTrust)||rawAffection<0||rawAffection>100||rawTrust<0||rawTrust>100)return {ok:false,reason:'invalid_npc_bond_score'};
+    const affection=Math.round(rawAffection),trust=Math.round(rawTrust);
     const previousAffection=campaignCommandNumber(rel.affection,0,100)??0,previousTrust=campaignCommandNumber(rel.trust,0,100)??0;
     const type=['wife','spouse'].includes(role)?'spouse':ROMANTIC_BOND_ROLES?.has(role)?'romantic':['ally','friend','mentor','rival','enemy'].includes(role)?role:'other';
     const relationshipId='bond_'+stableNameSlug(id,'npc').replace(/^-|-$/g,'');
