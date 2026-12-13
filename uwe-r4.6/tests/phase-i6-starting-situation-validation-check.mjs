@@ -15,8 +15,8 @@ vm.runInContext(fs.readFileSync(path.join(root,'data/creation-draft.js'),'utf8')
 
 const validate=source=>vm.runInContext(`validateStartingSituationDraft(${JSON.stringify(source)})`,context);
 const valid=validate({
-  companions:[{id:'character:companion-1'}],
-  additionalPlayerCharacters:[{id:'character:player-2'}],
+  companions:[{id:'character:companion-1',identity:{name:'Tamsin'}}],
+  additionalPlayerCharacters:[{id:'character:player-2',identity:{name:'Rhea'}}],
   characterAffiliations:[{id:'aff-1',name:'The Wayfarers',type:'Guild',role:'Scout',status:'Member'}],
   protagonistRelationships:[
     {id:'rel-1',targetCharacterId:'character:companion-1',type:'Ally',trustLevel:65},
