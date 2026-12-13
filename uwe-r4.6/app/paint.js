@@ -939,7 +939,7 @@ Enter JOIN or LEAVE:`, 'JOIN');
                 const queued = queueCampaignEvent(S, {
                   id: campaignEventId, type: 'world_sim.confirmed', minute: e.minute,
                   actorId: e.actorId || '', participantIds: Array.isArray(e.participantIds) ? e.participantIds : [],
-                  visibility: 'public', causeEventIds: Array.isArray(e.causeEventIds) ? e.causeEventIds : [],
+                  visibility: 'public', causeEventIds: Array.isArray(e.causeEventIds) ? e.causeEventIds.filter(id => (S.campaignEvents?.history || []).some(item => item.id === id && item.status === 'applied')) : [],
                   consequence: { type: 'world_sim', payload: e.consequence && typeof e.consequence === 'object' ? e.consequence : {} }
                 });
                 const processed = queued.ok ? processCampaignEvent(S, campaignEventId) : queued;
