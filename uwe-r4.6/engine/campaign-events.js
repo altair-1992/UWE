@@ -146,6 +146,18 @@ function processCampaignEvent(S,eventId,handlers=UWE_CAMPAIGN_EVENT_HANDLERS) {
     return {ok:false,reason:'handler_error',message:campaignEventText(error?.message||error,240)};
   }
 }
+function processDueCampaignEvents(S,handlers=UWE_CAMPAIGN_EVENT_HANDLERS,limit=50) {
+  const state=normalizeCampaignEventState(S),now=Math.max(0,Number(S?.t)||0),max=Math.max(1,Math.min(200,Math.floor(Number(limit)||50)));
+  const due=state.pending.filter(event=>Number(event.minute)<=now).sort((a,b)=>Number(a.minute)-Number(b.minute)||String(a.id).localeCompare(String(b.id))).slice(0,max);
+  const results=due.map(event=>processCampaignEvent(S,event.id,handlers));
+  return {
+    processed:results.filter(result=>result.ok&&!result.duplicate).length,
+    rejected:results.filter(result=>result.status==='rejected'||(!result.ok&&!['event_not_due','handler_error','pending_event_not_found'].includes(result.reason))).length,
+    attempted:results.length,
+    deferred:Math.max(0,(S.campaignEvents?.pending||[]).length),
+    nextMinute:(S.campaignEvents?.pending||[]).reduce((min,event)=>Math.min(min,Number(event.minute)||0),Infinity)
+  };
+}
 function projectCampaignEventsForViewer(S,viewerCharacterId) {
   const viewer=campaignEventText(viewerCharacterId,180),state=S?.campaignEvents;
   if(!state||typeof state!=='object'||Array.isArray(state))return [];
