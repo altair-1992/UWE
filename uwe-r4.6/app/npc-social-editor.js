@@ -230,21 +230,30 @@
           return;
         }
         const enabled = await uiConfirm(`Enable autonomous advancement for ${dossier.name}?\n\nTheir progress will advance with in-world time using this world's configured progression stages.`);
-        dossier.progression = String(stages[stageIndex].name || '');
-        dossier.development = {
-          enabled,
-          stageId: String(stages[stageIndex].id || `stage_${stageIndex + 1}`),
-          progress,
-          aptitude: Math.round(aptitude),
-          discipline: Math.round(discipline),
-          trainingHoursPerDay,
-          requiredHoursPerStage,
-          lastTickMinute: Math.max(0, Number(this.state.t) || 0)
-        };
-        dossier.updatedClock = formatClock(this.state, this.state.t || 0);
-        await this.save();
-        this.paint();
-        notify(enabled ? `${dossier.name}'s independent advancement enabled` : `${dossier.name}'s development profile saved; autonomous advancement paused`);
+        const snapshot = clone(this.state);
+        const revision = Math.max(0, Number(this.state.campaignEvents?.revision) || 0);
+        const minute = Math.max(0, Math.floor(Number(this.state.t) || 0));
+        const eventId = `manual-npc-development:${stableNameSlug(id, 'npc')}:${minute}:${revision}`;
+        try {
+          const queued = queueCampaignEvent(this.state, {
+            id:eventId,type:'gameplay.manual_npc_development_edit',minute,actorId:'character:protagonist',
+            participantIds:['character:protagonist',id],visibility:'private',
+            consequence:{type:'gameplay.patch.batch',payload:{operations:[{type:'npc.development_update',payload:{
+              npcId:id,progression:String(stages[stageIndex].name||''),
+              development:{enabled,stageId:String(stages[stageIndex].id||`stage_${stageIndex+1}`),progress,aptitude:Math.round(aptitude),discipline:Math.round(discipline),trainingHoursPerDay,requiredHoursPerStage,lastTickMinute:minute},
+              updatedClock:formatClock(this.state,this.state.t||0)
+            }}]}}
+          });
+          if (!queued?.ok) throw new Error(queued?.reason || 'event_queue_rejected');
+          const applied = processCampaignEvent(this.state,eventId);
+          if (!applied?.ok) throw new Error(applied?.reason || 'event_processing_rejected');
+          await this.save();
+          this.paint();
+          notify(enabled ? `${dossier.name}'s independent advancement enabled` : `${dossier.name}'s development profile saved; autonomous advancement paused`);
+        } catch (error) {
+          this.state = snapshot;
+          notify(`NPC development update failed: ${error?.message || error}. The unsaved change was rolled back.`, 'error');
+        }
       },
 
       // log a life event for an NPC

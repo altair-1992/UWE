@@ -113,6 +113,18 @@ function registerUweCampaignCommandHandlers() {
     sim.npcProfiles[id]={...prior,goal:dossier.ambition||prior.goal||'',faction:dossier.faction||prior.faction||''};
     return {ok:true,applied:true,npcId:id,updatedFields:Object.keys(updates)};
   });
+  registerCampaignEventHandler('npc.development_update',(S,event)=>{
+    const payload=event.consequence.payload||{},id=campaignCommandText(payload.npcId,180),dossier=S?.npcRecords?.[id],development=payload.development||{};
+    if(!id||!dossier||!development||typeof development!=='object'||Array.isArray(development))return {ok:false,reason:'invalid_npc_development_update'};
+    const stageId=campaignCommandText(development.stageId,120),progress=Number(development.progress),aptitude=Number(development.aptitude),discipline=Number(development.discipline),trainingHoursPerDay=Number(development.trainingHoursPerDay),requiredHoursPerStage=Number(development.requiredHoursPerStage),lastTickMinute=Number(development.lastTickMinute);
+    if(!stageId||!Number.isFinite(progress)||progress<0||progress>=100||!Number.isFinite(aptitude)||aptitude<1||aptitude>100||!Number.isFinite(discipline)||discipline<1||discipline>100||!Number.isFinite(trainingHoursPerDay)||trainingHoursPerDay<0||trainingHoursPerDay>16||!Number.isFinite(requiredHoursPerStage)||requiredHoursPerStage<10||requiredHoursPerStage>100000||!Number.isFinite(lastTickMinute)||lastTickMinute<0)return {ok:false,reason:'invalid_npc_development_values'};
+    if(typeof development.enabled!=='boolean')return {ok:false,reason:'invalid_npc_development_enabled'};
+    dossier.progression=campaignCommandText(payload.progression,160);
+    if(!dossier.progression)return {ok:false,reason:'missing_npc_progression'};
+    dossier.development={enabled:development.enabled,stageId,progress,aptitude:Math.round(aptitude),discipline:Math.round(discipline),trainingHoursPerDay,requiredHoursPerStage,lastTickMinute:Math.floor(lastTickMinute)};
+    dossier.updatedClock=campaignCommandText(payload.updatedClock,80)||dossier.updatedClock||'';
+    return {ok:true,applied:true,npcId:id,stageId};
+  });
   registerCampaignEventHandler('npc.lifecycle_record',(S,event)=>{
     const payload=event.consequence.payload||{},id=campaignCommandText(payload.npcId,180),type=campaignCommandText(payload.type,80),clock=campaignCommandText(payload.clock,80),detail=campaignCommandText(payload.detail,600);
     const dossier=S?.npcRecords?.[id];
