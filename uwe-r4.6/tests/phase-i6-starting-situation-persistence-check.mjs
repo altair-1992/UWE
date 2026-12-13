@@ -49,3 +49,39 @@ assert.equal(second.characterResources.entries.length,2);
 assert.equal(second.worldComposition.openingEvent,'sealed_letter');
 console.log('PASS I6.5 all legacy and structured starting-context fields survive repeated CreationDraft normalization');
 console.log('PASS I6.5 affiliation, party, resource and opening-situation records remain canonical and draft-backed');
+
+const kv=new Map();
+const storageContext={
+  console,Date,Math,JSON,structuredClone,
+  put:async(store,record)=>{if(store!=='kv')throw new Error('unexpected store');kv.set(record.k,JSON.parse(JSON.stringify(record)));},
+  get:async(store,key)=>kv.has(key)?JSON.parse(JSON.stringify(kv.get(key))):undefined,
+  all:async store=>[...kv.values()].map(value=>JSON.parse(JSON.stringify(value))),
+  del:async(store,key)=>kv.delete(key)
+};
+vm.createContext(storageContext);
+vm.runInContext(fs.readFileSync(path.join(root,'data/creation-draft.js'),'utf8'),storageContext);
+const envelope=storageContext.createCreationDraftEnvelope(raw,{draftId:'draft:i6-starting-situation',now:'2026-12-13T00:00:00.000Z'});
+const checkpointed=storageContext.saveCreationDraftCheckpoint(envelope,'I6 starting context baseline',{now:'2026-12-13T00:01:00.000Z'});
+const edited=storageContext.reviseCreationDraftEnvelope(checkpointed.envelope,{payload:{name:'Edited Mira'}},{now:'2026-12-13T00:02:00.000Z'});
+const restoredEnvelope=storageContext.restoreCreationDraftCheckpoint(edited,checkpointed.checkpoint.checkpointId,{now:'2026-12-13T00:03:00.000Z'});
+assert.equal(restoredEnvelope.payload.name,raw.name);
+assert.equal(restoredEnvelope.payload.characterAffiliations[0].name,'Northwatch Guild');
+assert.equal(restoredEnvelope.payload.companions[0].identity.name,'Tamsin Ashford');
+assert.equal(restoredEnvelope.payload.characterResources.entries[1].name,'Old Mill');
+const template=storageContext.createCampaignCreationTemplate(restoredEnvelope,{name:'I6 Starting Context',templateId:'template:i6-starting-context'});
+const importedTemplate=storageContext.instantiateCampaignCreationTemplate(JSON.parse(JSON.stringify(template)));
+assert.equal(importedTemplate.payload.factionName,raw.factionName);
+assert.equal(importedTemplate.payload.protagonistRelationships[0].targetCharacterId,'character:companion-1');
+assert.equal(importedTemplate.payload.worldComposition.customStartingScenarioText,raw.worldComposition.customStartingScenarioText);
+await storageContext.persistCreationDraftEnvelope(restoredEnvelope);
+await storageContext.persistCampaignCreationTemplate(template);
+const freshContext={console,Date,Math,JSON,structuredClone,put:storageContext.put,get:storageContext.get,all:storageContext.all,del:storageContext.del};
+vm.createContext(freshContext);
+vm.runInContext(fs.readFileSync(path.join(root,'data/creation-draft.js'),'utf8'),freshContext);
+const reloadedEnvelope=await freshContext.loadCreationDraftEnvelope(restoredEnvelope.draftId);
+const reloadedTemplate=await freshContext.loadCampaignCreationTemplate('template:i6-starting-context');
+assert.equal(reloadedEnvelope.payload.startingAsset,raw.startingAsset);
+assert.equal(reloadedEnvelope.payload.characterAffiliations[0].role,'Senior Scout');
+assert.equal(reloadedEnvelope.payload.characterResources.entries[0].amount,'125');
+assert.equal(reloadedTemplate.payload.startingTechnique,raw.startingTechnique);
+console.log('PASS I6.5 starting context survives checkpoint restore, JSON template export/import and fresh-context durable reload');
