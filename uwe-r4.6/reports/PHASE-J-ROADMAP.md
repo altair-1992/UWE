@@ -1,7 +1,7 @@
 # Phase J — Gameplay Architecture and Campaign-State Integration
 
 **Branch:** src-r4.6  
-**Status:** J1 canonical state contract is implemented and CI-verified. J2.1–J2.5 shared calendar, action-duration and NPC schedule integration are implemented and CI-verified. General scheduled world-event queue integration and route-distance travel scheduling remain open. Persisted event-queue integration and travel-route scheduling remain open.
+**Status:** J1 and J2 are implemented and CI-verified. J3.1 event/consequence source audit is recorded; generic campaign event lifecycle implementation is next.
 
 ## Objective
 
@@ -41,8 +41,8 @@ Establish one authoritative runtime model that connects the existing character, 
 | Increment | Scope | Exit evidence |
 |---|---|---|
 | J1 | Authoritative campaign state: canonical namespaces, system-owned state modules, validation boundaries, derived projections, event history and versioned save compatibility. | **Implemented in the first increment**: root S remains canonical; ownership/projection metadata added; campaignStateVersion=1 is normalized and future versions fail closed; normalizeState enforces the read-only contract validator. CI acceptance pending; browser startup contract correction now distinguishes pre-campaign setup from launched campaigns. |
-| J2 | Universal time and calendar: date/time, calendars, schedules, aging, travel duration, seasons and scheduled events. | **J2.1–J2.5 implemented and CI-verified**: shared pure calendar service; duration parsing, clock formatting, protagonist/NPC aging, NPC day periods, optional month/season metadata, daily/weekly schedule occurrence, overnight schedule windows, calendar-scaled default action durations and catch-up budget use campaign calendar parameters. General scheduled world-event queue integration and route-distance travel scheduling remain open. |
-| J3 | Event and consequence engine: event identity, participants, preconditions, consequences, visibility, history and deterministic application. | Idempotent event application, causal links, viewer-safe projections and replay/reload tests. |
+| J2 | Universal time and calendar: date/time, calendars, schedules, aging, travel duration, seasons and scheduled events. | **Complete and CI-verified**:  shared pure calendar service; duration parsing, clock formatting, protagonist/NPC aging, NPC day periods, optional month/season metadata, daily/weekly schedule occurrence, overnight schedule windows, calendar-scaled default action durations and catch-up budget use campaign calendar parameters. Calendar-aware player travel duration and deterministic daily/weekly schedule primitives are complete. Event queue processing belongs to J3; route-distance travel estimates require the future route-distance model. |
+| J3 | Event and consequence engine: event identity, participants, preconditions, consequences, visibility, history and deterministic application. | **J3.1 audit recorded** in PHASE-J3-EVENT-ENGINE-AUDIT.md; canonical campaign event lifecycle, handlers, viewer-safe projections and replay/reload tests remain. |
 | J4 | System integration contracts: characters, relationships, organizations, locations, economy, progression and world events exchange validated changes. | Contract tests for accepted/rejected commands, transaction boundaries and cross-system consequences. |
 
 ## Invariants
@@ -81,12 +81,12 @@ Phase J is complete only when one canonical state/clock contract is documented a
 | `worldSimScheduledActivity(profile, period)` | Reads broad text schedule labels such as Night/Morning/Afternoon/Evening. | Preserve as a legacy adapter; introduce a canonical minute-of-day schedule representation for new records. |
 | Seasons and scheduled world events | No shared season resolver or general calendar schedule API was found in the audited paths. | Add optional season definitions and deterministic next-occurrence helpers; do not invent seasons for worlds that do not define them. |
 
-### J2 remaining gaps
+### J2 hand-off notes
 
-- Daily/weekly occurrence and overnight schedule-window helpers are available. NPC off-screen simulation now normalizes and consumes structured schedule-window records; general world-event queues and scheduled consequence application remain open.
-- Player-described action durations now use campaign calendar units, but route/path travel estimates and arrival scheduling still need to consume the same calendar contract.
-- Month and season definitions are optional and validated at normalization time; season-aware simulation consequences and calendar-specific holidays remain unimplemented.
-- Further edge-case coverage is needed for calendars whose day length is not evenly divisible by the hour length, wraparound seasons, leap-day rules and schedule collision ordering.
+- Daily/weekly occurrence and overnight schedule-window helpers are available. NPC off-screen simulation normalizes and consumes structured schedule-window records. The generic scheduled event queue is explicitly assigned to J3.
+- Player-described travel actions use campaign calendar units. Route-distance estimates and arrival scheduling remain an optional location/travel integration for J4 once route distance and speed semantics are defined.
+- Month and season definitions are optional and validated at normalization time. Season-specific world consequences and holidays can be added by J3 event handlers or later world-content packages.
+- Leap-day rules and calendar-specific schedule collision ordering remain future calendar extensions; the current J2 contract covers custom day/hour lengths, wraparound seasons and deterministic schedule windows.
 
 ### J2 implementation update
 
