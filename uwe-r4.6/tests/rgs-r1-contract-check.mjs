@@ -142,11 +142,11 @@ function harness(initial = {}) {
 assert.ok(mainSource.indexOf('//@include engine/relationship-schema.js') < mainSource.indexOf('//@include engine/state.js'));
 assert.ok(stateSource.includes('rgsNormalizeState(s)'));
 assert.ok(stateSource.includes('Name-only rows are retained for review; identity is never guessed'));
-assert.ok(editorSource.includes('rgsCreateRelationship(S'));
+assert.ok(editorSource.includes("commitSocialMutation('relationship.create'"));
 assert.ok(editorSource.includes('S.party?.playerControlled'));
 assert.ok(editorSource.includes('S.party?.companions'));
 assert.ok(!fs.readFileSync(path.join(root, 'app/character-profile-editor.js'), 'utf8').includes("key:'relationships'"), 'profile editor no longer exposes a competing free-text relationship writer');
-assert.ok(editorSource.includes('rgsUpdateRelationship(this.state'));
+assert.ok(editorSource.includes("commitSocialMutation('relationship.update'"));
 assert.ok(editorSource.includes('rgsEndRelationship(this.state'));
 assert.ok(householdSource.includes('rgsCreateRelationship(S'));
 assert.ok(worldSimSource.includes('rgsCreateRelationship(S'));
