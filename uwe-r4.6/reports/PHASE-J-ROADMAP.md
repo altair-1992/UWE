@@ -149,3 +149,12 @@ Phase J is complete only when one canonical state/clock contract is documented a
 - Added `engine/campaign-command-handlers.js` with typed handlers for character XP/resource/attribute/tension changes, atlas place registration, inventory item/technique additions, economy market mood/assets and RGS relationship creation.
 - Added `gameplay.patch.batch`, which composes up to 64 typed operations on the campaign event candidate state. Any unknown or rejected operation aborts the complete batch; duplicate event IDs do not repeat effects.
 - Registered handlers in the standalone build after the domain APIs are loaded and added a focused atomicity/rollback test to CI.
+
+
+## J4.4 acceptance update — 2026-12-13
+
+J4.4 manual gameplay/RGS mutation integration is accepted. The NPC social editor, standalone relationship manager, knowledge/evidence manager and dynasty manager now route their manual writes through typed campaign event transactions and the existing domain APIs. The allow-listed transaction handlers cover relationship/partnership lifecycle, parentage assertions and corrections, character knowledge, evidence, rumours, house/title records, inheritance claims and succession assessment. Save failure rolls the UI aggregate back; event IDs protect retry-sensitive domain operations.
+
+Verification: workflow run `49091552971` passed on code commit `7824856d36e2dbcd4f60d31dae893abdaf6cab67`, including RGS and J4.4 contracts, I5 integration/runtime suites, standalone HTML build, headless Chromium startup, native IndexedDB transaction/reconnect, multi-context upgrade/recovery, cross-tab save-conflict acceptance and source/app packaging.
+
+This closes J4.4 only. It does not imply the entire J4 integration scope or Phase J is complete; reconcile the remaining system-integration gaps and final acceptance criteria before closing J4.
