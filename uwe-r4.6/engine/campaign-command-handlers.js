@@ -459,10 +459,17 @@ function registerUweCampaignCommandHandlers() {
         if(!Object.keys(clean).length)return {ok:false,reason:'no_supported_relationship_changes'};
         result=rgsUpdateRelationship(S,id,clean,options);break;
       }
+      case 'relationship.update_partnership': {
+        const id=campaignCommandText(p.relationshipId,180),changes=p.changes,status=campaignCommandText(p.status,40);
+        if(!id||!changes||typeof changes!=='object'||Array.isArray(changes)||!['active','separated','former','annulled','unknown'].includes(status))return {ok:false,reason:'invalid_relationship_partnership_update'};
+        const clean={};for(const key of ['notes','subtype','secrecy','publicRecognition','type'])if(Object.prototype.hasOwnProperty.call(changes,key))clean[key]=changes[key];
+        if(Object.keys(clean).length){const updated=rgsUpdateRelationship(S,id,clean,{...options,eventId:event.id+':details'});if(!updated?.ok)return updated;}
+        result=rgsChangePartnershipStatus(S,id,status,{...options,eventId:event.id+':partnership-status',reason:campaignCommandText(p.reason,500)});break;
+      }
       case 'relationship.end':
         result=rgsEndRelationship(S,p.relationshipId,options);break;
       case 'relationship.partnership_status':
-        if(!['separated','former','annulled'].includes(p.status))return {ok:false,reason:'invalid_partnership_status'};
+        if(!['active','separated','former','annulled','unknown'].includes(p.status))return {ok:false,reason:'invalid_partnership_status'};
         result=rgsChangePartnershipStatus(S,p.relationshipId,p.status,{...options,reason:campaignCommandText(p.reason,500)});break;
       case 'parentage.create':
         result=rgsCreateParentage(S,{...p,id:campaignCommandText(p.id,180)||('parentage:'+event.id)},{...options,visibility:p.visibility||'private'});break;

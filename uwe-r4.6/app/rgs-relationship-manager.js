@@ -125,8 +125,8 @@ Object.assign(app, {
         const partnershipStatus=edge.partnership?select([['active','Active'],['separated','Separated'],['former','Former'],['annulled','Annulled'],['unknown','Unknown']],edge.partnership.status||'active'):null;
         const save=button('Save relationship changes',async()=>{
           const changes={notes:notes.value,subtype:subtype.value,secrecy:{...(edge.secrecy||{}),level:visibility.value},publicRecognition:{...(edge.publicRecognition||{}),status:recognition.value}};
-          if(partnershipStatus){changes.status=partnershipStatus.value==='former'?'ended':partnershipStatus.value==='annulled'?'annulled':'active';changes.partnership={...edge.partnership,status:partnershipStatus.value};}
-          await commitMutation('relationship.update',{relationshipId:edge.id,changes},'Relationship updated.','Relationship update failed');
+          if(partnershipStatus) await commitMutation('relationship.update_partnership',{relationshipId:edge.id,changes,status:partnershipStatus.value},'Relationship updated.','Relationship update failed');
+          else await commitMutation('relationship.update',{relationshipId:edge.id,changes},'Relationship updated.','Relationship update failed');
         });
         edit.append(grid(rgsManagerField('Subtype',subtype),rgsManagerField('Visibility',visibility),rgsManagerField('Public recognition',recognition),...(partnershipStatus?[rgsManagerField('Partnership status',partnershipStatus)]:[]),rgsManagerField('Notes',notes)),save);
         edit.scrollIntoView?.({block:'nearest'});
