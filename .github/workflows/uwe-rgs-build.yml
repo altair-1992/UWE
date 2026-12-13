@@ -21,8 +21,7 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Run RGS regression suite (record failures without blocking packaging)
-        continue-on-error: true
+      - name: Run blocking RGS regression suite
         working-directory: uwe-r4.6
         shell: bash
         run: |
