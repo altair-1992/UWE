@@ -164,7 +164,7 @@
           {const ctx=combined.slice(Math.max(0,m.index-80),m.index+m[0].length+20);if(!/\b(you|your|I|my)\b/.test(ctx)&&!(S.char?.name&&ctx.includes(S.char.name)))continue;}
           const slug=stableNameSlug(cleanName,'npc').replace(/^-|-$/g,'');
           if(!slug)continue;
-          const npcId='npc:'+slug,prev=S.rel[npcId]||{};
+          const npcId='npc:'+slug,prev=S.rel?.[npcId]||{};
           const lifecycleStatus=String(S.npcRecords?.[npcId]?.status||prev.status||'').toLowerCase();
           if(['deceased','dead','missing','retired'].includes(lifecycleStatus))continue;
           const romantic=ROMANTIC_BOND_ROLES.has(role),activeRole=prev.manualRole&&prev.role?prev.role:role;
